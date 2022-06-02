@@ -1,0 +1,40 @@
+{
+  "name": "wdio.hds.autotest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "wdio.conf.js",
+  "scripts": {
+    "test": "npx wdio run wdio.conf.js",
+    "testondocker": "npx wdio run wdio.docker.conf.js",
+    "generatetestresults": "allure serve"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@babel/core": "^7.14.6",
+    "@babel/preset-env": "^7.14.7",
+    "@babel/register": "^7.14.5",
+    "@cucumber/cucumber": "^7.3.0",
+    "@wdio/allure-reporter": "^7.7.3",
+    "@wdio/cli": "^7.7.4",
+    "@wdio/cucumber-framework": "^7.7.3",
+    "@wdio/junit-reporter": "^7.7.3",
+    "@wdio/local-runner": "^7.7.4",
+    "@wdio/spec-reporter": "^7.7.3",
+    "allure-commandline": "^2.13.8",
+    "chai": "^4.3.6",
+    "chromedriver": "^101.0.0",
+    "core-js": "^3.18.3",
+    "file-regex": "^3.1.0",
+    "fs-extra": "^10.0.0",
+    "geckodriver": "^3.0.1",
+    "moment": "^2.29.3",
+    "pactum": "^3.0.17",
+    "wdio-chromedriver-service": "^7.1.1",
+    "wdio-cucumber-parallel-execution": "^3.6.15",
+    "wdio-geckodriver-service": "^2.0.2"
+  },
+  "dependencies": {
+    "@babel/cli": "^7.14.5"
+  }
+}
