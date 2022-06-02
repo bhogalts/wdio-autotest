@@ -1,0 +1,290 @@
+var allure           = require('allure-commandline')
+const fsextra        = require('fs-extra')
+const path           = require('path')
+const fs             = require('fs')
+var baseUrl          = 'https://qa.homedesignsystems.com';
+const commands       = require('./test/helpers/customcommands.js')
+const pactum         = require('pactum');
+const { clear } = require('console');
+const request        = pactum.request;
+const response       = pactum.response;
+const folderPaths    = ['./Reports/downloads','./Reports/screenshots','./allure-report','./allure-results']
+global.downloadDir   = path.join(__dirname, './Reports/downloads')
+
+let testBrowser      = 'chrome';
+var browserService   = 'geckodriver';
+var baseUrlapi       = 'https://api-uat.homedesignsystems.com/';
+
+if(testBrowser === 'firefox'){
+    browserService = 'geckodriver'
+}else{
+    browserService = 'chromedriver'
+}
+exports.config = {
+    runner: 'local',
+    specs: [
+        './test/features/**/**/*.feature'
+    ],
+    exclude: [
+        // 'path/to/excluded/files'
+    ],
+    maxInstances: 3,
+    capabilities: [{
+        maxInstances:4,
+        browserName: testBrowser,
+        'goog:chromeOptions': {
+            // to run chrome headless the following flags are required
+            // (see https://developers.google.com/web/updates/2017/04/headless-chrome)
+            args: ['--no-sandbox','--headless','--disable-dev-shm-usage','--window-size=1920x1080'],
+            prefs:{
+            'directory_upgrade': true,
+            'prompt_for_download': false,
+            'download.default_directory': global.downloadDir
+            }
+           
+            },
+        acceptInsecureCerts: true
+    }],
+    sync: true,
+    logLevel: 'debug',
+    bail: 0,
+    baseUrl: baseUrl,
+    //waitforTimeout: 300000,
+    connectionRetryTimeout: 120000,
+    connectionRetryCount: 3,
+    services: [browserService],
+    framework: 'cucumber',
+    reporters: [
+        ['junit', {
+            outputDir: './junit',
+            outputFileFormat: function(options) { // optional
+                console.log('****JUnit Report Is Generated****')
+                return `TEST-${options.cid}.${options.capabilities.browserName}.xml`
+            }
+        }]
+        // ['allure',{
+        //     outputDir: 'allure-results',
+        //     disableWebdriverStepsReporting: true,
+        //     disableWebdriverScreenshotsReporting: false,
+        // }]
+    ],
+    cucumberOpts: {
+        // <string[]> (file/dir) require files before executing features
+        require: ['./test/stepDefs/**/*.js'],
+        // <boolean> show full backtrace for errors
+        backtrace: false,
+        // <string[]> ("extension:module") require files with the given EXTENSION after requiring MODULE (repeatable)
+        requireModule: ['@babel/register'],
+        // <boolean> invoke formatters without executing steps
+        dryRun: false,
+        // <boolean> abort the run on first failure
+        failFast: false,
+        // <string[]> (type[:path]) specify the output format, optionally supply PATH to redirect formatter output (repeatable)
+        format: ['pretty'],
+        // <boolean> hide step definition snippets for pending steps
+        snippets: true,
+        // <boolean> hide source uris
+        source: true,
+        // <string[]> (name) specify the profile to use
+        profile: [],
+        // <boolean> fail if there are any undefined or pending steps
+        strict: false,
+        // <string> (expression) only execute the features or scenarios with tags matching the expression
+        tagExpression: '',
+        // <number> timeout for step definitions
+        timeout: 180000,
+        // <boolean> Enable this config to treat undefined definitions as warnings.
+        ignoreUndefinedDefinitions: false
+    },
+    
+    //
+    // =====
+    // Hooks
+    // =====
+    // WebdriverIO provides several hooks you can use to interfere with the test process in order to enhance
+    // it and to build services around it. You can either apply a single function or an array of
+    // methods to it. If one of them returns with a promise, WebdriverIO will wait until that promise got
+    // resolved to continue.
+    /**
+     * Gets executed once before all workers get launched.
+     * @param {Object} config wdio configuration object
+     * @param {Array.<Object>} capabilities list of capabilities details
+     */
+    onPrepare: function (config, capabilities) {
+        // fs.readdir(directory, (err, files) => {
+        //     if (err) throw err;
+          
+        //     for (const file of files) {
+        //       fs.unlink(path.join(directory, file), err => {
+        //         if (err) throw err;
+        //       });
+        //     }
+        //   });
+        folderPaths.forEach(path =>{
+            fsextra.emptyDirSync(path);
+        })
+    },
+    /**
+     * Gets executed before a worker process is spawned and can be used to initialise specific service
+     * for that worker as well as modify runtime environments in an async fashion.
+     * @param  {String} cid      capability id (e.g 0-0)
+     * @param  {[type]} caps     object containing capabilities for session that will be spawn in the worker
+     * @param  {[type]} specs    specs to be run in the worker process
+     * @param  {[type]} args     object that will be merged with the main configuration once worker is initialised
+     * @param  {[type]} execArgv list of string arguments passed to the worker process
+     */
+    // onWorkerStart: function (cid, caps, specs, args, execArgv) {
+    // },
+    /**
+     * Gets executed just before initialising the webdriver session and test framework. It allows you
+     * to manipulate configurations depending on the capability or spec.
+     * @param {Object} config wdio configuration object
+     * @param {Array.<Object>} capabilities list of capabilities details
+     * @param {Array.<String>} specs List of spec file paths that are to be run
+     */
+    // beforeSession: function (config, capabilities, specs) {
+    // },
+    /**
+     * Gets executed before test execution begins. At this point you can access to all global
+     * variables like `browser`. It is the perfect place to define custom commands.
+     * @param {Array.<Object>} capabilities list of capabilities details
+     * @param {Array.<String>} specs        List of spec file paths that are to be run
+     * @param {Object}         browser      instance of created browser/device session
+     */
+    before: function (capabilities, specs) {
+        Object.keys(commands).forEach(key =>{
+            browser.addCommand(key, commands[key]);
+        })
+    },
+    /**
+     * Runs before a WebdriverIO command gets executed.
+     * @param {String} commandName hook command name
+     * @param {Array} args arguments that command would receive
+     */
+    // beforeCommand: function (commandName, args) {
+    // },
+    /**
+     ***********************************************
+     ************** Cucumber Hooks *****************
+     ***********************************************
+     * Runs before a Cucumber Feature.
+     * @param {String}                   uri      path to feature file
+     * @param {GherkinDocument.IFeature} feature  Cucumber feature object
+     */
+    // beforeFeature: function (uri, feature) {
+    // },
+    /**
+     *
+     * Runs before a Cucumber Scenario.
+     * @param {ITestCaseHookParameter} world world object containing information on pickle and test step
+     */
+    beforeScenario: function (scenario) {
+                browser.maximizeWindow();
+                request.setBaseUrl(baseUrlapi);
+                request.setDefaultTimeout(20000);
+    },
+    /**
+     *
+     * Runs before a Cucumber Step.
+     * @param {Pickle.IPickleStep} step     step data
+     * @param {IPickle}            scenario scenario pickle
+     */
+    // beforeStep: function (step, scenario) {
+    // },
+    /**
+     *
+     * Runs after a Cucumber Step.
+     * @param {Pickle.IPickleStep} step     step data
+     * @param {IPickle}            scenario scenario pickle
+     * @param {Object}             result   results object containing scenario results
+     * @param {boolean}            result.passed   true if scenario has passed
+     * @param {string}             result.error    error stack if scenario failed
+     * @param {number}             result.duration duration of scenario in milliseconds
+     */
+    // afterStep: function (step, scenario, result) {
+    // },
+    // afterStep: function (test, scenario, { error, duration, passed }) {
+    //    browser.takeScree
+    //   },
+    /**
+     *
+     * Runs before a Cucumber Scenario.
+     * @param {ITestCaseHookParameter} world  world object containing information on pickle and test step
+     * @param {Object}                 result results object containing scenario results
+     * @param {boolean}                result.passed   true if scenario has passed
+     * @param {string}                 result.error    error stack if scenario failed
+     * @param {number}                 result.duration duration of scenario in milliseconds
+     */
+    // afterScenario: function (world, result) {
+
+    // },
+    /**
+     *
+     * Runs after a Cucumber Feature.
+     * @param {String}                   uri      path to feature file
+     * @param {GherkinDocument.IFeature} feature  Cucumber feature object
+     */
+    // afterFeature: function (uri, feature) {
+    // },
+    
+    /**
+     * Runs after a WebdriverIO command gets executed
+     * @param {String} commandName hook command name
+     * @param {Array} args arguments that command would receive
+     * @param {Number} result 0 - command success, 1 - command error
+     * @param {Object} error error object if any
+     */
+    // afterCommand: function (commandName, args, result, error) {
+    // },
+    /**
+     * Gets executed after all tests are done. You still have access to all global variables from
+     * the test.
+     * @param {Number} result 0 - test pass, 1 - test fail
+     * @param {Array.<Object>} capabilities list of capabilities details
+     * @param {Array.<String>} specs List of spec file paths that ran
+     */
+    // after: function (result, capabilities, specs) {
+    // },
+    /**
+     * Gets executed right after terminating the webdriver session.
+     * @param {Object} config wdio configuration object
+     * @param {Array.<Object>} capabilities list of capabilities details
+     * @param {Array.<String>} specs List of spec file paths that ran
+     */
+    // afterSession: function (config, capabilities, specs) {
+    // },
+    /**
+     * Gets executed after all workers got shut down and the process is about to exit. An error
+     * thrown in the onComplete hook will result in the test run failing.
+     * @param {Object} exitCode 0 - success, 1 - fail
+     * @param {Object} config wdio configuration object
+     * @param {Array.<Object>} capabilities list of capabilities details
+     * @param {<Object>} results object containing test results
+     */
+    // onComplete: function(exitCode, config, capabilities, results) {
+    // },
+    onComplete: function() {
+        const generation = allure(['generate', 'allure-results', '--clean'])
+        return new Promise((resolve, reject) => {
+            const generationTimeout = setTimeout(
+                () => reject(new Error('Could not generate Allure report')),
+                5000)
+            generation.on('exit', function (exitCode) {
+                clearTimeout(generationTimeout)
+
+                if (exitCode !== 0) {
+                    return reject(new Error('Could not generate Allure report'))
+                }
+                console.log('Allure report successfully generated')
+                resolve()
+            })
+        })
+    }
+    /**
+    * Gets executed when a refresh happens.
+    * @param {String} oldSessionId session ID of the old session
+    * @param {String} newSessionId session ID of the new session
+    */
+    //onReload: function(oldSessionId, newSessionId) {
+    //}
+}

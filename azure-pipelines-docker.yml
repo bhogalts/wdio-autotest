@@ -1,0 +1,62 @@
+# Docker
+# Build a Docker image
+# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
+parameters:
+
+  - name: environment
+    displayName: Test Environment
+    type : string
+    default : qa
+    values :
+    - qa
+    - dev
+    - staging
+    - prod
+
+  - name: suiteName
+    displayName : Test Suite
+    type: string
+    default: tier1
+    values :
+    - tier1
+    - tier2
+    - clickthrough
+    - bvt
+    - wip
+  
+pool:
+  vmImage: 'ubuntu-latest'
+
+resources:
+- repo: self
+
+variables:
+  TEST_BROWSER       :  ${parameters.browser}
+  SUITE_NAME         :  ${parameters.suiteName}
+  TEST_ENVIRONMENT   :  ${parameters.environment}
+  autotest-image-name: 'autotest-design-systems'
+
+steps:
+
+- script: |
+      docker build -f Dockerfile -t $(autotest-image-name) .
+      docker run --name autotest $(autotest-image-name) npm run testondocker -- --cucumberOpts.tagExpression=@${{ parameters.suiteName }}
+  displayName: 'build docker image and run tests'
+
+- script: |
+      docker cp autotest:app/junit ${PWD}/test
+      docker cp autotest:app/allure-report ${PWD}/test
+      docker cp autotest:app/allure-results ${PWD}/test
+  condition: always()    
+  displayName: 'Copy Generated Test Reports'
+
+- task: PublishTestResults@2
+  condition: always()
+  inputs:
+    testResultsFormat: 'JUnit'
+    testResultsFiles: 'TEST-*.xml'
+    searchFolder:  '$(System.DefaultWorkingDirectory)/test/junit'
+    mergeTestResults: true
+    failTaskOnFailedTests: true
+    publishRunAttachments: true
+    testRunTitle : 'HDS Tests'
