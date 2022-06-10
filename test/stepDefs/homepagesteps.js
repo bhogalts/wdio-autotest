@@ -1,1368 +1,1302 @@
 import { Given, When, Then } from "@cucumber/cucumber";
-import { pauseBrowser,switchToPreviousWindow, expectToHaveTitle } from "../helpers/customcommands";
+import { pauseBrowser, switchToPreviousWindow, expectToHaveTitle } from "../helpers/customcommands";
 import buyersPage from "../pageobjects/buyers.page";
 import buyersReportsPage from "../pageobjects/buyers.reports.page";
 import HomePage from '../pageobjects/home.page'
 import quotePage from '../pageobjects/quote.page'
 
-Then(/^The appropriate settings pertaining to the (.+) should be validated$/, function(subscriber){
-    console.log("subscriber is"+subscriber)
-    HomePage.navigateToProductListPage()
-    HomePage.validateProductDetails(subscriber)
+Then(/^The appropriate settings pertaining to the (.+) should be validated$/, async function (subscriber) {
+    console.log("subscriber is" + subscriber)
+    await HomePage.navigateToProductListPage()
+    await HomePage.validateProductDetails(subscriber)
 });
 
-Given(/^HDS Home page is displayed$/, function(){
-    expectToHaveTitle('- HDS');
+Given(/^HDS Home page is displayed$/, async function () {
+    await expectToHaveTitle('- HDS');
 })
 
-When(/^Manage User link under Security Menu is clicked$/, function(){
-    HomePage.getManageUsers();
+When(/^Manage User link under Security Menu is clicked$/, async function () {
+    await HomePage.getManageUsers();
 })
 
-Then(/^Manage Users page is loaded$/,  function(){   
-    expectToHaveTitle('Manage Users - HDS')
+Then(/^Manage Users page is loaded$/, async function () {
+    await expectToHaveTitle('Manage Users - HDS')
 })
-When(/^Area Types link under Site Administration Menu is clicked$/, function(){
-    HomePage.clcikingOnAreaTypesInSiteAdmin();
+When(/^Area Types link under Site Administration Menu is clicked$/, async function () {
+    await HomePage.clcikingOnAreaTypesInSiteAdmin();
 })
-When(/^Edge Types link under Site Administration Menu is clicked$/, function(){
-    HomePage.clcikingOnEdgeTypesInSiteAdmin();
-    //expectToHaveTitle('Edge Types');
+When(/^Edge Types link under Site Administration Menu is clicked$/, async function () {
+    await HomePage.clcikingOnEdgeTypesInSiteAdmin();
+    //await expectToHaveTitle('Edge Types');
 })
-When(/^Logo Management link under Site Administration Menu is clicked$/, function(){
-    HomePage.clcikingOnLogoManagementInSiteAdmin();
+When(/^Logo Management link under Site Administration Menu is clicked$/, async function () {
+    await HomePage.clcikingOnLogoManagementInSiteAdmin();
 })
-When(/^Logo Management link under Site Administration Menu is clicked and loaded$/, function(){
-    HomePage.clcikingOnLogoManagementInSiteAdmin(); 
+When(/^Logo Management link under Site Administration Menu is clicked and loaded$/, async function () {
+    await HomePage.clcikingOnLogoManagementInSiteAdmin();
 })
-When(/^Option Filter Rules page is loaded$/, function(){
-    expectToHaveTitle('Option Filter Rules - HDS');
+When(/^Option Filter Rules page is loaded$/, async function () {
+    await expectToHaveTitle('Option Filter Rules - HDS');
 })
-When(/^Option Filter Rules link under Site Administration Menu is clicked$/, function(){
-    HomePage.clcikingOnOptionFilterRulesInSiteAdmin();   
-    expectToHaveTitle('Option Filter Rules - HDS');
+When(/^Option Filter Rules link under Site Administration Menu is clicked$/, async function () {
+    await HomePage.clcikingOnOptionFilterRulesInSiteAdmin();
+    await expectToHaveTitle('Option Filter Rules - HDS');
 })
-When(/^the New Edge type button is clicked$/, function(){
-    HomePage.clcikingOnNewEdgeTypesButton();
+When(/^the New Edge type button is clicked$/, async function () {
+    await HomePage.clcikingOnNewEdgeTypesButton();
 })
-When(/^the Edge type Edit button is clicked$/, function(){
-    HomePage.clcikingOnEdgeTypesEditButton();
+When(/^the Edge type Edit button is clicked$/, async function () {
+    await HomePage.clcikingOnEdgeTypesEditButton();
 })
-When(/^the Edge type Subscribers button is clicked$/, function(){
-    HomePage.clickOnEdgeTypeSubscribersButton();
-   // HomePage.validateEdgeTypeSubscribersModal();
+When(/^the Edge type Subscribers button is clicked$/, async function () {
+    await HomePage.clickOnEdgeTypeSubscribersButton();
+    // await HomePage.validateEdgeTypeSubscribersModal();
 })
-When(/^searching for Subscriber Name on Subscribers Search Box$/, function(){
-    HomePage.clickingOnSubscribersSearchBox();
+When(/^searching for Subscriber Name on Subscribers Search Box$/, async function () {
+    await HomePage.clickingOnSubscribersSearchBox();
 })
-When(/^Edit Subscribers List modal should only filter the Subscriber Name$/, function(){
-    HomePage.validateSubscribersSearchResult();
+When(/^Edit Subscribers List modal should only filter the Subscriber Name$/, async function () {
+    await HomePage.validateSubscribersSearchResult();
 })
-Then(/^Edge Type Subscribers Modal displayed$/, function(){
-    HomePage.validateEdgeTypeSubscribersModal();
+Then(/^Edge Type Subscribers Modal displayed$/, async function () {
+    await HomePage.validateEdgeTypeSubscribersModal();
 })
-When(/^New Edge Type Modal displayed$/, function(){
-    HomePage.validateNewEdgeTypesModal();    
+When(/^New Edge Type Modal displayed$/, async function () {
+    await HomePage.validateNewEdgeTypesModal();
 })
-Then(/^Edge Types Edit Modal displayed$/, function(){
-    HomePage.validateEdgeTypesEditModal();
+Then(/^Edge Types Edit Modal displayed$/, async function () {
+    await HomePage.validateEdgeTypesEditModal();
 })
-Then(/^Close (.+) Modal$/, async function(modal){
+Then(/^Close (.+) Modal$/, async function (modal) {
     await HomePage.CloseTheModal(modal);
 })
 
-When(/^the Edge type Disable button is clicked$/, function () {
-    HomePage.clickDisableEdgeTypesButton();
-  });
+When(/^the Edge type Disable button is clicked$/, async function () {
+    await HomePage.clickDisableEdgeTypesButton();
+});
 
 Then(/^Edge Types Disable Alert displayed$/, async function () {
-     HomePage.validateConfirmAlert()
-  });
+    await HomePage.validateConfirmAlert()
+});
 
 Then(/^logo Delete confimation Alert displayed$/, async function () {
-    HomePage.validateConfirmAlert()
- });
-
-Then(/^Close the Alert with No button$/, function () {
-    HomePage.dismissDisableEdgeTypesAlert()
-  });
-
-Then(/^Area Typespage is loaded$/,  function(){
-    expectToHaveTitle('Area Types - HDS');
-})
-Then(/^Logo Management page is loaded$/,  function(){
-    expectToHaveTitle('Logo Management - HDS')
-})
-Then(/^Edge Types page is loaded$/,  function(){
-    expectToHaveTitle('Edge Types - HDS');
-})
-When(/^the New button is clicked in the site-level Area Type page$/, function(){
-    HomePage.clickingONNewButtonInAreaType();
-})
-When(/^the New Logo button is clicked in the site-level Logo Management page$/, function(){
-    HomePage.clickingONNewButtonInLogoManagement();
-})
-When(/^the Edit button is clicked in the site-level Logo Management page$/, function(){
-    HomePage.clickingONEditButtonInLogoManagement();
-})
-When(/^the Edit Builders button is clicked in the site-level Logo Management page$/, function(){
-    HomePage.clickingONEditBuildersButtonInLogoManagement();
-})
-
-When(/^the Delete button is clicked in the site-level Logo Management page$/, function(){
-    HomePage.clickDeleteLogoButtonInLogoManagement();
-})
-
-Then(/^the modal for creating new Area type is displayed in the site-level Area Type page$/, function(){
-    HomePage.validateAddDefaultAreaPopUpIsDisplayed();
-})
-Then(/^the modal for creating new Logo is displayed in the Logo Management page$/, function(){
-    HomePage.validateNewLogoModalIsDisplayed();
-})
-Then(/^the modal for Edit Logo is displayed in the Logo Management page$/, function(){
-    HomePage.validateEditLogoModalIsDisplayed();
-})
-Then(/^the modal for Edit Assigned Builders is displayed in the Logo Management page$/, function(){
-    HomePage.validateEditBuildersModalIsDisplayed();
-})
-Then(/^searching for Taylor Morrison NC Raleigh Subscriber Name on the search Box$/, function(){
-    HomePage.searchforSubscriberNameonEditBuilderModal();
-})
-Then(/^only displayed the searched subscriber$/, function(){
-    HomePage.validateOnlySearchedSubscriberDisplayed();
-})
-When(/^the Edit button is clicked for a randomly selected AreaType in the site-level Area Type page$/, function(){
-    HomePage.clckingOnEditButtonINAreaType();
-})
-Then(/^the Area Type editor Modal is displayed in the site-level Area Type page$/, function(){
-    HomePage.valiadteEditDefaultAreaPopUpIsDisplayed();
-})
-When(/^the Disable button is clicked for a randomly selected AreaType in the site-level Area Type page$/, function(){
-    HomePage.clickingOnDisableButtonInAreaTypes();
-})
-Then(/^the modal for disabling an Area type is displayed in the site-level Area Type page$/, function(){
-    HomePage.validateDisableDefaultAreaPopUpIsDisplayed();
-    })
-When(/^the Delete button is clicked for a randomly selected AreaType in the site-level Area Type page$/, function(){
-    HomePage.clickingOnDeleteButtonAreaTypes();
-    })
-Then(/^the modal for deleting an Area type is displayed in the site-level Area Type page$/, function(){
-    HomePage.validateDeleteDefaultArea();
-})
-When(/^Assign Take Offs page link under Site Administration Menu is clicked$/, function(){
-    HomePage.clickingOnAssignTakeOffs();
-})
-Then(/^Assign Take Offs page is loaded$/,  function(){
-    expectToHaveTitle('Assign Take Offs - HDS');
-})
-When(/^the Missing Quantities Report link in the Site Admin menu is clicked$/, function(){ 
-    HomePage.clickingOnMissingQuantitiesReport();
-})    
-Then(/^the Report Viewer page loaded$/,  function() {
-    expectToHaveTitle('Report Viewer - HDS');
-})
-When(/^the Edit button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page$/, function(){
-    HomePage.clickingOnEditButtonInAssignTakeOffs();
-})
-Then(/^the take Off editor Modal is displayed in the site-level Assign Take Offs list page$/, function(){
-    HomePage.validateTakeOffEditorModalIsDisplayed();
-})
-When(/^the Delete button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page$/, function(){
-    HomePage.clickingOnDeleteBtnInAssignTakeOff();
-})
-Then(/^the Modal for deleteing a take off is displayed in the site-level Assign Take Offs list page$/, function(){
-    HomePage.validateDeleteModalAT();
-})
-
-When(/^the Disable button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page$/, function(){
-    HomePage.clickingOnDisableButtonAssignTakeOffs();
-})
-Then(/^the Modal for disabling a take off is displayed in the site-level Assign Take Offs list page$/, function(){
-    HomePage.validateDisableTakeOffPopUpIsDisplayed();
-})
-When(/^the Add take off button is clicked for a randomly selected Area Type in the site-level Assign Take Offs list page$/, function(){
-    HomePage.clickingOnAddTakeOffButtonInareaType();
-})
-Then(/^the Modal for adding a take off is displayed in the site-level Assign Take Offs list page$/, function(){
-    HomePage.validateAddTakeOffPopUpIsDisplayed();
-})
-When(/^Patterns link under Site Administration Menu is clicked$/, function(){
-    HomePage.clickingOnPatterns();
-})
-Then(/^Patterns page is loaded$/,  function(){
-    expectToHaveTitle('Patterns - HDS');
-})
-When(/^the New Pattern button is clicked in the site-level Patterns list page$/, function(){
-    HomePage.clickingOnNewPatternButtonInPatterns();
-    })
-Then(/^the New Pattern Modal is displayed in the site-level patterns list page$/, function(){
-    HomePage.validateAddPatternPopUpIsDisplayed();
-})
-Given(/^Area Type Selected$/, function(){
-    HomePage.selectingAreaTypeInPatterns();
-})
-When(/^the Edit button is clicked for a randomly selected Pattern in the site-level Pattern page$/, function(){
-    HomePage.clckingOnEditBtnInSelectedPattern();
-})
-When(/^the Disable button is clicked for a randomly selected Pattern in the site-level Patterns list page$/, function()  { 
-    HomePage.clickingOnDisableBtnInPatterns()
-})
-
-Then(/^the pattern editor Modal is displayed in the site-level patterns list page$/, function(){
-    HomePage.valiadteEditPatternModalIsDisplayed();
-})
-When(/^the Copy button is clicked for a randomly selected Pattern in the site-level Patterns list page$/, function(){
-    HomePage.clckingOnCopyButtonInPatterns();
-})
-Then(/^the Copy Pattern Modal is displayed in the site-level patterns list page$/, function(){
-    HomePage.validateCopyPatternModalIsDisplayed();
-})
-Given(/^the (.+) is clicked for a randomly selected Pattern in the  Patterns list page$/, function(button){
-    HomePage.clickingOnButtonsInPatterns (button);
-})
-When(/^the hide link is clicked in the modal displayed in the site-level (.+) page$/, function(pattern) { 
-    HomePage.clickingOnHideLinkInPatternModal (pattern);
-}) 
-Then(/^the pattern image in (.+) modal is not displayed$/, function(pattern) { 
-    HomePage.validatePatternImgIsNotDisplayed();
-})
-
-
-When(/^the show link is clicked in the modal displayed in the site-level (.+) page$/, function(pattern) { 
-    HomePage.clickingOnShowLinkInPatternModal (pattern);
-}) 
-Then(/^the pattern image in (.+) modal is displayed$/, function(pattern) { 
-    HomePage.validatePatternImgIsDisplayed(pattern);
-})
-
-Then(/^Close the (.+) Modal$/, function(button) { 
-    HomePage.closeModal(button);
-})
-
-
-
-When(/^the image is clicked in the Pattern Editor modal$/, function() {
-    HomePage.clickingOnPatternUpdateImg();
-}) 
-Then(/^file upload field is displayed in the Pattern editor modal$/, function() {
-    HomePage.validateUploadFieldIsDisplayedInThePatternEditorModal();
-})
-When(/^Tagging Product Categories page link under Site Administration Menu is clicked$/, function(){
-    HomePage.clickingOnTaggingProductCategories();
-})
-Then(/^the Disable Pattern Modal is displayed in the site-level patterns list page$/, function(){
-    HomePage.validateDisablePatternModalIsDisplayed();
-})
-When(/^the Add New TakeOff button is clicked for a randomly selected Pattern in the site-level Patterns list page$/, function(){
-    HomePage.clickingOnAddNewTakeOffButton();
-})
-Then(/^the Add New TakeOff Modal is displayed in the site-level patterns list page$/, function(){
-    HomePage.validateAddTakeOffPopUpIsDisplayed();
-})
-When(/^the 'Tracer' button is clicked for a randomly selected Pattern in the site-level Patterns list page$/, function(){
-       
-    HomePage.clickingOnTracerBtnInPatterns();
-})
-Then(/^A new window for editing CW Pattern tracer is opened from the Site-Admin Patterns page$/, function() {
-    HomePage.validateNewWindowForEditingCWPatternTracerIsOpened();
-}) 
-
-When(/^Category Service Offering Next Page button is clicked the page count increases$/, function () {
-    HomePage.clickNextPageButton()
+    await HomePage.validateConfirmAlert()
 });
 
-Then(/^Category Service Offering Prev Page button is clicked the page count descreases$/, function () {
-    HomePage.clickPreviousPageButton()
+Then(/^Close the Alert with No button$/, async function () {
+    await HomePage.dismissDisableEdgeTypesAlert()
+});
+
+Then(/^Area Typespage is loaded$/, async function () {
+    await expectToHaveTitle('Area Types - HDS');
+})
+Then(/^Logo Management page is loaded$/, async function () {
+    await expectToHaveTitle('Logo Management - HDS')
+})
+Then(/^Edge Types page is loaded$/, async function () {
+    await expectToHaveTitle('Edge Types - HDS');
+})
+When(/^the New button is clicked in the site-level Area Type page$/, async function () {
+    await HomePage.clickingONNewButtonInAreaType();
+})
+When(/^the New Logo button is clicked in the site-level Logo Management page$/, async function () {
+    await HomePage.clickingONNewButtonInLogoManagement();
+})
+When(/^the Edit button is clicked in the site-level Logo Management page$/, async function () {
+    await HomePage.clickingONEditButtonInLogoManagement();
+})
+When(/^the Edit Builders button is clicked in the site-level Logo Management page$/, async function () {
+    await HomePage.clickingONEditBuildersButtonInLogoManagement();
+})
+
+When(/^the Delete button is clicked in the site-level Logo Management page$/, async function () {
+    await HomePage.clickDeleteLogoButtonInLogoManagement();
+})
+
+Then(/^the modal for creating new Area type is displayed in the site-level Area Type page$/, async function () {
+    await HomePage.validateAddDefaultAreaPopUpIsDisplayed();
+})
+Then(/^the modal for creating new Logo is displayed in the Logo Management page$/, async function () {
+    await HomePage.validateNewLogoModalIsDisplayed();
+})
+Then(/^the modal for Edit Logo is displayed in the Logo Management page$/, async function () {
+    await HomePage.validateEditLogoModalIsDisplayed();
+})
+Then(/^the modal for Edit Assigned Builders is displayed in the Logo Management page$/, async function () {
+    await HomePage.validateEditBuildersModalIsDisplayed();
+})
+Then(/^searching for Taylor Morrison NC Raleigh Subscriber Name on the search Box$/, async function () {
+    await HomePage.searchforSubscriberNameonEditBuilderModal();
+})
+Then(/^only displayed the searched subscriber$/, async function () {
+    await HomePage.validateOnlySearchedSubscriberDisplayed();
+})
+When(/^the Edit button is clicked for a randomly selected AreaType in the site-level Area Type page$/, async function () {
+    await HomePage.clckingOnEditButtonINAreaType();
+})
+Then(/^the Area Type editor Modal is displayed in the site-level Area Type page$/, async function () {
+    await HomePage.valiadteEditDefaultAreaPopUpIsDisplayed();
+})
+When(/^the Disable button is clicked for a randomly selected AreaType in the site-level Area Type page$/, async function () {
+    await HomePage.clickingOnDisableButtonInAreaTypes();
+})
+Then(/^the modal for disabling an Area type is displayed in the site-level Area Type page$/, async function () {
+    await HomePage.validateDisableDefaultAreaPopUpIsDisplayed();
+})
+When(/^the Delete button is clicked for a randomly selected AreaType in the site-level Area Type page$/, async function () {
+    await HomePage.clickingOnDeleteButtonAreaTypes();
+})
+Then(/^the modal for deleting an Area type is displayed in the site-level Area Type page$/, async function () {
+    await HomePage.validateDeleteDefaultArea();
+})
+When(/^Assign Take Offs page link under Site Administration Menu is clicked$/, async function () {
+    await HomePage.clickingOnAssignTakeOffs();
+})
+Then(/^Assign Take Offs page is loaded$/, async function () {
+    await expectToHaveTitle('Assign Take Offs - HDS');
+})
+When(/^the Missing Quantities Report link in the Site Admin menu is clicked$/, async function () {
+    await HomePage.clickingOnMissingQuantitiesReport();
+})
+Then(/^the Report Viewer page loaded$/, async function () {
+    await expectToHaveTitle('Report Viewer - HDS');
+})
+When(/^the Edit button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page$/, async function () {
+    await HomePage.clickingOnEditButtonInAssignTakeOffs();
+})
+Then(/^the take Off editor Modal is displayed in the site-level Assign Take Offs list page$/, async function () {
+    await HomePage.validateTakeOffEditorModalIsDisplayed();
+})
+When(/^the Delete button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page$/, async function () {
+    await HomePage.clickingOnDeleteBtnInAssignTakeOff();
+})
+Then(/^the Modal for deleteing a take off is displayed in the site-level Assign Take Offs list page$/, async function () {
+    await HomePage.validateDeleteModalAT();
+})
+
+When(/^the Disable button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page$/, async function () {
+    await HomePage.clickingOnDisableButtonAssignTakeOffs();
+})
+Then(/^the Modal for disabling a take off is displayed in the site-level Assign Take Offs list page$/, async function () {
+    await HomePage.validateDisableTakeOffPopUpIsDisplayed();
+})
+When(/^the Add take off button is clicked for a randomly selected Area Type in the site-level Assign Take Offs list page$/, async function () {
+    await HomePage.clickingOnAddTakeOffButtonInareaType();
+})
+Then(/^the Modal for adding a take off is displayed in the site-level Assign Take Offs list page$/, async function () {
+    await HomePage.validateAddTakeOffPopUpIsDisplayed();
+})
+When(/^Patterns link under Site Administration Menu is clicked$/, async function () {
+    await HomePage.clickingOnPatterns();
+})
+Then(/^Patterns page is loaded$/, async function () {
+    await expectToHaveTitle('Patterns - HDS');
+})
+When(/^the New Pattern button is clicked in the site-level Patterns list page$/, async function () {
+    await HomePage.clickingOnNewPatternButtonInPatterns();
+})
+Then(/^the New Pattern Modal is displayed in the site-level patterns list page$/, async function () {
+    await HomePage.validateAddPatternPopUpIsDisplayed();
+})
+Given(/^Area Type Selected$/, async function () {
+    await HomePage.selectingAreaTypeInPatterns();
+})
+When(/^the Edit button is clicked for a randomly selected Pattern in the site-level Pattern page$/, async function () {
+    await HomePage.clckingOnEditBtnInSelectedPattern();
+})
+When(/^the Disable button is clicked for a randomly selected Pattern in the site-level Patterns list page$/, async function () {
+    await HomePage.clickingOnDisableBtnInPatterns()
+})
+
+Then(/^the pattern editor Modal is displayed in the site-level patterns list page$/, async function () {
+    await HomePage.valiadteEditPatternModalIsDisplayed();
+})
+When(/^the Copy button is clicked for a randomly selected Pattern in the site-level Patterns list page$/, async function () {
+    await HomePage.clckingOnCopyButtonInPatterns();
+})
+Then(/^the Copy Pattern Modal is displayed in the site-level patterns list page$/, async function () {
+    await HomePage.validateCopyPatternModalIsDisplayed();
+})
+Given(/^the (.+) is clicked for a randomly selected Pattern in the  Patterns list page$/, async function (button) {
+    await HomePage.clickingOnButtonsInPatterns(button);
+})
+When(/^the hide link is clicked in the modal displayed in the site-level (.+) page$/, async function (pattern) {
+    await HomePage.clickingOnHideLinkInPatternModal(pattern);
+})
+Then(/^the pattern image in (.+) modal is not displayed$/, async function (pattern) {
+    await HomePage.validatePatternImgIsNotDisplayed();
+})
+
+
+When(/^the show link is clicked in the modal displayed in the site-level (.+) page$/, async function (pattern) {
+    await HomePage.clickingOnShowLinkInPatternModal(pattern);
+})
+Then(/^the pattern image in (.+) modal is displayed$/, async function (pattern) {
+    await HomePage.validatePatternImgIsDisplayed(pattern);
+})
+
+Then(/^Close the (.+) Modal$/, async function (button) {
+    await HomePage.closeModal(button);
+})
+
+When(/^the image is clicked in the Pattern Editor modal$/, async function () {
+    await HomePage.clickingOnPatternUpdateImg();
+})
+Then(/^file upload field is displayed in the Pattern editor modal$/, async function () {
+    await HomePage.validateUploadFieldIsDisplayedInThePatternEditorModal();
+})
+When(/^Tagging Product Categories page link under Site Administration Menu is clicked$/, async function () {
+    await HomePage.clickingOnTaggingProductCategories();
+})
+Then(/^the Disable Pattern Modal is displayed in the site-level patterns list page$/, async function () {
+    await HomePage.validateDisablePatternModalIsDisplayed();
+})
+When(/^the Add New TakeOff button is clicked for a randomly selected Pattern in the site-level Patterns list page$/, async function () {
+    await HomePage.clickingOnAddNewTakeOffButton();
+})
+Then(/^the Add New TakeOff Modal is displayed in the site-level patterns list page$/, async function () {
+    await HomePage.validateAddTakeOffPopUpIsDisplayed();
+})
+When(/^the 'Tracer' button is clicked for a randomly selected Pattern in the site-level Patterns list page$/, async function () {
+
+    await HomePage.clickingOnTracerBtnInPatterns();
+})
+Then(/^A new window for editing CW Pattern tracer is opened from the Site-Admin Patterns page$/, async function () {
+    await HomePage.validateNewWindowForEditingCWPatternTracerIsOpened();
+})
+
+When(/^Category Service Offering Next Page button is clicked the page count increases$/, async function () {
+    await HomePage.clickNextPageButton()
+});
+
+Then(/^Category Service Offering Prev Page button is clicked the page count descreases$/, async function () {
+    await HomePage.clickPreviousPageButton()
 });
 
 
-Then(/^Tagging Product Categories page is loaded$/, function () {
-    expectToHaveTitle('Tagging Product Categories - HDS');
-}) 
-When(/^Buyer Types Page link under Site Administration Menu is clicked$/, function(){
-    HomePage.clickingOnBuyerTypes();
+Then(/^Tagging Product Categories page is loaded$/, async function () {
+    await expectToHaveTitle('Tagging Product Categories - HDS');
 })
-Then(/^Buyer Types Page is loaded$/,  function () {
-    expectToHaveTitle('Buy Type List - HDS');
-}) 
-When(/^the New button is clicked in the Buyer Type list page$/, function(){
-    HomePage.clickingOnNewButtonInBuyerTypes();
-    })
-Then(/^the Buyer type editor page under Site Admin menu is loaded$/,  function(){
-    expectToHaveTitle('HDS (QA) - Buyer Types Editor - HDS');
+When(/^Buyer Types Page link under Site Administration Menu is clicked$/, async function () {
+    await HomePage.clickingOnBuyerTypes();
 })
-When(/^the Open button is clicked for a randomly selected Buyer type in the Buyer Types list page$/, function(){
-    HomePage.clickingOnOpenButtonInBuyerTypes();
+Then(/^Buyer Types Page is loaded$/, async function () {
+    await expectToHaveTitle('Buy Type List - HDS');
 })
-When(/^Category Service Offering page link under Administration Menu is clicked$/, function(){
-    HomePage.clickingOnCategoryServiceOffering();
+When(/^the New button is clicked in the Buyer Type list page$/, async function () {
+    await HomePage.clickingOnNewButtonInBuyerTypes();
 })
-Then(/^Category Service Offering page is loaded$/,  function(){
-    expectToHaveTitle('Category Service Offering - HDS');
+Then(/^the Buyer type editor page under Site Admin menu is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Buyer Types Editor - HDS');
 })
-When(/^the New button is clicked in the Category Service Offering list page$/, function(){
-    HomePage.clickingOnCategoryServiceOffering();
+When(/^the Open button is clicked for a randomly selected Buyer type in the Buyer Types list page$/, async function () {
+    await HomePage.clickingOnOpenButtonInBuyerTypes();
 })
-Then(/^the Category Service Offering editor page is loaded$/,  function(){
-    expectToHaveTitle('Category Service Offering Editor - HDS')
+When(/^Category Service Offering page link under Administration Menu is clicked$/, async function () {
+    await HomePage.clickingOnCategoryServiceOffering();
 })
-When(/^the Open button is clicked for a randomly selected Category in the Category Service Offering list page$/, function(){
-    HomePage.clickingOnOpenButtonInCategoryServiceOffering();
+Then(/^Category Service Offering page is loaded$/, async function () {
+    await expectToHaveTitle('Category Service Offering - HDS');
 })
-Given(/^Subscriber Settings page link under Administration Menu is clicked$/, function(){
-    HomePage.clicikingSubscriberSettings();
+When(/^the New button is clicked in the Category Service Offering list page$/, async function () {
+    await HomePage.clickingOnCategoryServiceOffering();
 })
-Then(/^Subscriber Settings page is loaded$/,  function() {
-    expectToHaveTitle('HDS (QA) - Subscriber Settings - HDS');
-}) 
-//When(/^drop down install for (.+) clicked$/, function(Service_Offering){
-//HomePage.clickingOnSubscriberSettingsPageTab2(Service_Offering);
+Then(/^the Category Service Offering editor page is loaded$/, async function () {
+    await expectToHaveTitle('Category Service Offering Editor - HDS')
+})
+When(/^the Open button is clicked for a randomly selected Category in the Category Service Offering list page$/, async function () {
+    await HomePage.clickingOnOpenButtonInCategoryServiceOffering();
+})
+Given(/^Subscriber Settings page link under Administration Menu is clicked$/, async function () {
+    await HomePage.clicikingSubscriberSettings();
+})
+Then(/^Subscriber Settings page is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Subscriber Settings - HDS');
+})
+//When(/^drop down install for (.+) clicked$/, async function(Service_Offering){
+//await HomePage.clickingOnSubscriberSettingsPageTab2(Service_Offering);
 //})
 
-When(/^the Global Settings Tab is clicked$/, function(){
-    HomePage.clicikingSubscriberSettingsGlobal();
+When(/^the Global Settings Tab is clicked$/, async function () {
+    await HomePage.clicikingSubscriberSettingsGlobal();
 })
-When(/^the ERP Settings Tab is clicked$/, function(){
-    HomePage.clicikingSubscriberSettingsERP();
+When(/^the ERP Settings Tab is clicked$/, async function () {
+    await HomePage.clicikingSubscriberSettingsERP();
 })
-When(/^ERP New button clicked$/, function(){
-    HomePage.clicikingERPNewButton();
+When(/^ERP New button clicked$/, async function () {
+    await HomePage.clicikingERPNewButton();
 })
-When(/^the Modal search clicked and results are shown in the modal$/, function(){
-    HomePage.clicikingERPModalSearchButton();
-})
-
-Then(/^ERP Modal is closed$/, function(){
-    HomePage.closeERPSearchModal();
+When(/^the Modal search clicked and results are shown in the modal$/, async function () {
+    await HomePage.clicikingERPModalSearchButton();
 })
 
-When(/^each ERP Branch Available Lists Displayed$/, function(){
-    HomePage.valiadteAvailableBranches();
-})
-When(/^ERP New button clicked, ERP Modal box displayed$/, function(){
-    HomePage.clicikingERPNewButton();
-   // HomePage.valiadteErpImportMessageDialogModalOpen();
-})
-When(/^ERP Available branches model popped up ErpImportMessageDialogOpen$/, function(){
-    HomePage.valiadteErpImportMessageDialogModalOpen();
-})
-When(/^drop down install for (.+) clicked$/, function(Service_Offering){
-    HomePage.ClickOnFlrgInstallWasteFactor2(Service_Offering);
-})
-Then(/^drop down for showing max install Method waste factor is displayed$/, function(){
-    HomePage.valiadteInstallWasteFactorTablePanelIsDisplayed();
-})
-When(/^the (.+) tab is clicked in the Subscriber Settings page$/, function(SubscriberSettingsPageTab){
-    HomePage.clickingOnSubscriberSettingsPageTab(SubscriberSettingsPageTab);
-})
-Then(/^the panel for (.+) tab is displayed in the Subscriber Settings page$/, function(SubscriberSettingsPageTab){
-    HomePage.validatePanelForSubscriberSettingsPageTabIsDisplayed(SubscriberSettingsPageTab);
-})
-When(/^Pattern Availability page link under Administration Menu is clicked$/, function(){
-    HomePage.clickingOnPatternAvailability();
-})
-Then(/^Pattern Availability page is loaded$/,  function() {
-    expectToHaveTitle('Pattern Availability - HDS');
-}) 
-
-Then(/^Expand All button is clicked pattren images appear for every block$/,  function() {
-    HomePage.ClickPattrenAvailabilityExpandAllBtn();
-}) 
-Then(/^Collapse All button is clicked pattren images disappear for every block$/,  function() {
-    HomePage.ClickPattrenAvailabilityCollapseAllBtn();  
-}) 
-
-When(/^Flooring Groups page link under Administration Menu is clicked$/, function(){
-    HomePage.clickingOnFlooringGroups();
-})
-Then(/^Flooring Groups page is loaded$/,  function() {
-    expectToHaveTitle('Flooring Groups - HDS');
-}) 
-When(/^the New button is clicked in the in the Flooring Groups list page under Administration Menu$/, function(){
-    HomePage.clckingOnNewButtonInFlooringGroups();
-})
-Then(/^the Flooring Groups editor page is loaded$/,  function(){
-    expectToHaveTitle('Flooring Group Editor - HDS');
-})
-When(/^the Open button is clicked for a randomly selected group in the flooring group list page$/, function(){
-    HomePage.clickingOnOpenButtonFlooringGroups();
-})
-When(/^the 'view' button is clicked in the Flooring Group Editor page under Administration menu$/,function () {
-    HomePage.clickingOnViewButtonFlooringGroups();
-})
-Then(/^the view history page for the flooring group is loaded$/,  function(){
-    expectToHaveTitle('Flooring Group History - HDS');
-})
-When(/^Diagram Colors page link under Administration Menu is clicked$/, function(){
-    HomePage.clickingOnDiagramColors();
-})
-Then(/^Diagram Colors page is loaded$/,  function(){
-    expectToHaveTitle('Diagram Color Preferences - HDS');
+Then(/^ERP Modal is closed$/, async function () {
+    await HomePage.closeERPSearchModal();
 })
 
-When(/^About page link under Administration Menu is clicked$/, function(){
-    HomePage.clickingOnAboutLink();
+When(/^each ERP Branch Available Lists Displayed$/, async function () {
+    await HomePage.valiadteAvailableBranches();
 })
-Then(/^About page is loaded$/,  function(){
-    expectToHaveTitle('About - HDS');
-}) 
-When(/^Design Extras page link under Administration Menu is clicked for (.+) service offering$/, function(ServiceOffering){
-    HomePage.clickingOnDesignExtras(ServiceOffering);
+When(/^ERP New button clicked, ERP Modal box displayed$/, async function () {
+    await HomePage.clicikingERPNewButton();
+    // await HomePage.valiadteErpImportMessageDialogModalOpen();
 })
-Then(/^Design Extras page is loaded$/,  function(){
-    expectToHaveTitle(' HDS (QA) - Design Extras - HDS');
+When(/^ERP Available branches model popped up ErpImportMessageDialogOpen$/, async function () {
+    await HomePage.valiadteErpImportMessageDialogModalOpen();
 })
-When(/^the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page$/, function(){
-    HomePage.clickingOnOpenButtonInCounterWallDesignExtras();
+When(/^drop down install for (.+) clicked$/, async function (Service_Offering) {
+    await HomePage.ClickOnFlrgInstallWasteFactor2(Service_Offering);
 })
-Then(/^the design extra editor panel is displayed in the subscriber design extra page$/, function() { 
-    HomePage.valiadteDesignExtrasEditorPanelIsDisplayed();
+Then(/^drop down for showing max install Method waste factor is displayed$/, async function () {
+    await HomePage.valiadteInstallWasteFactorTablePanelIsDisplayed();
 })
-When(/^the New button is clicked in the subscriber Design Extra list page$/, function(){
-    HomePage.clickingOnNewButtonInDECounterWall();
+When(/^the (.+) tab is clicked in the Subscriber Settings page$/, async function (SubscriberSettingsPageTab) {
+    await HomePage.clickingOnSubscriberSettingsPageTab(SubscriberSettingsPageTab);
 })
-When(/^the product search button is clicked in the design Extra page$/, function() {
-
-}) 
-Then(/^the Design Extra Item Selector Modal is displayed in the subscriber design extra page$/, function() { 
-
+Then(/^the panel for (.+) tab is displayed in the Subscriber Settings page$/, async function (SubscriberSettingsPageTab) {
+    await HomePage.validatePanelForSubscriberSettingsPageTabIsDisplayed(SubscriberSettingsPageTab);
 })
-When(/^the Cancel button is clicked in the design Extra page$/, function() {
-    HomePage.clickingOnCancelButton();
-}) 
-Then(/^the design extra editor panel is no longer displayed in the subscriber design extra page$/, function(){
-    HomePage.valiadteDesignExtrasEditorPanelIsNOTDisplayed();
+When(/^Pattern Availability page link under Administration Menu is clicked$/, async function () {
+    await HomePage.clickingOnPatternAvailability();
 })
-When(/^Tagging Install Methods page link under Administration Menu is clicked$/, function(){
-    HomePage.clickingOnTaggingInstallMethods();
-})
-Then(/^Tagging Install Methods page is loaded$/,  function(){
-    expectToHaveTitle('Tagging Install Methods - HDS');
-}) 
-When(/^Audit Report page link under Administration Menu is clicked$/, function(){
-    HomePage.clickingOnAuditReports();
-})
-Then(/^Admin Audit Report page is loaded$/,  function(){
-    expectToHaveTitle('Audit Reports - HDS');
-}) 
-When(/^Complete Quote or Buyers page link under Accounting Menu is clicked$/, function(){
-    HomePage.clickingOnCompleteQuotesBuyers();
-})
-When(/^the Go button is clicked in the complete quote buyer page$/, function(){
-    HomePage.clickOnGoButton();
-})
-Then(/^a complete quote for the buyers displayed$/, function(){
-    HomePage.validateCompleteQuoteIsDisplayed();
+Then(/^Pattern Availability page is loaded$/, async function () {
+    await expectToHaveTitle('Pattern Availability - HDS');
 })
 
-Then(/^click first View button in glades list$/, function(){
-    HomePage.clickOnViewButton()
+Then(/^Expand All button is clicked pattren images appear for every block$/, async function () {
+    await HomePage.ClickPattrenAvailabilityExpandAllBtn();
+})
+Then(/^Collapse All button is clicked pattren images disappear for every block$/, async function () {
+    await HomePage.ClickPattrenAvailabilityCollapseAllBtn();
 })
 
-Then(/^Complete Quote or Buyers page is loaded$/,  function(){
-    expectToHaveTitle('Complete Quotes or Buyers - HDS');
+When(/^Flooring Groups page link under Administration Menu is clicked$/, async function () {
+    await HomePage.clickingOnFlooringGroups();
 })
-When(/^Set Cut Off Dates page link under Accounting Menu is clicked$/, function(){
-    HomePage.clickingOnSetCutoffDate();
+Then(/^Flooring Groups page is loaded$/, async function () {
+    await expectToHaveTitle('Flooring Groups - HDS');
 })
-Then(/^Set Cut Off Dates page is loaded$/,  function(){
-    expectToHaveTitle('	Set Completion Cut-off Date - HDS');
-}) 
-When(/^Commission Forms page link under Accounting Menu is clicked$/, function(){
-    HomePage.clickingOnCommissionForms();
+When(/^the New button is clicked in the in the Flooring Groups list page under Administration Menu$/, async function () {
+    await HomePage.clckingOnNewButtonInFlooringGroups();
 })
-Then(/^the Commission Forms list page under Accounting menu is loaded$/,  function(){
-    expectToHaveTitle('HDS (QA) - Commission Forms - HDS')
-}) 
-When(/^the Open button for the first Commission form  listed in the commission forms list page is clicked$/, function(){ 
-    HomePage.clickingOnOpenButtonInCommissionForms();
-}) 
-Then(/^the Commission Form detail page under Accounting menu is loaded$/,  function(){
-    expectToHaveTitle('Commission Form - HDS');
+Then(/^the Flooring Groups editor page is loaded$/, async function () {
+    await expectToHaveTitle('Flooring Group Editor - HDS');
 })
-When(/^Catalogs page link under Product Management Menu is clicked$/, function(){
-    HomePage.clickingOnCatalogs();
+When(/^the Open button is clicked for a randomly selected group in the flooring group list page$/, async function () {
+    await HomePage.clickingOnOpenButtonFlooringGroups();
 })
-Then(/^Catalogs page is loaded$/, function(){
-    expectToHaveTitle('Catalog List - HDS')
-}) 
-When(/^the Edit button for the first catalog listed is clicked$/, function(){
-    HomePage.clickingOnEditButtonInCatalogList();
+When(/^the 'view' button is clicked in the Flooring Group Editor page under Administration menu$/, async function () {
+    await HomePage.clickingOnViewButtonFlooringGroups();
 })
-Then(/^Excluded Offering text element is displayed$/, function(){
-    HomePage.validateExcludedOfferingIsDisplayed();
+Then(/^the view history page for the flooring group is loaded$/, async function () {
+    await expectToHaveTitle('Flooring Group History - HDS');
 })
-When(/^the Show Products button for the first catalog listed is clicked$/, function(){
-    HomePage.clickingOnShowProducts();
+When(/^Diagram Colors page link under Administration Menu is clicked$/, async function () {
+    await HomePage.clickingOnDiagramColors();
 })
-Then(/^Product List page is loaded$/,  function() {
-    expectToHaveTitle('HDS (QA) - Product List - HDS');
+Then(/^Diagram Colors page is loaded$/, async function () {
+    await expectToHaveTitle('Diagram Color Preferences - HDS');
 })
-When(/^new button is clicked in the Catalog list page$/, function(){
-    HomePage.clickingOnNewButtonInCatalogList();
+
+When(/^About page link under Administration Menu is clicked$/, async function () {
+    await HomePage.clickingOnAboutLink();
 })
-Then(/^the catalog drop down field is displayed$/,  function(){
-    HomePage.validateCatalogDDIsDisplayed();
+Then(/^About page is loaded$/, async function () {
+    await expectToHaveTitle('About - HDS');
 })
-When(/^Product List page link under Product Management Menu is clicked$/, function(){
-    HomePage.clickingOnProductsList();
+When(/^Design Extras page link under Administration Menu is clicked for (.+) service offering$/, async function (ServiceOffering) {
+    await HomePage.clickingOnDesignExtras(ServiceOffering);
 })
-When(/^the Import button in the Product list page is clicked$/, function(){
-    HomePage.clickingOnImportButtonInProductList();
+Then(/^Design Extras page is loaded$/, async function () {
+    await expectToHaveTitle(' HDS (QA) - Design Extras - HDS');
 })
-Then(/^Subscriber Catalog Import page is loaded$/,  function(){
-    HomePage.validateCatalogImportPage();
-}) 
-When(/^the Open button for the first product listed in the Product list page is clicked$/, function(){
-    HomePage.clickingOnOpenButtonInProductList();
+When(/^the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page$/, async function () {
+    await HomePage.clickingOnOpenButtonInCounterWallDesignExtras();
 })
-When(/^clicking on the Cost Tab$/, function(){
-    HomePage.clickingOnCostTab();
+Then(/^the design extra editor panel is displayed in the subscriber design extra page$/, async function () {
+    await HomePage.valiadteDesignExtrasEditorPanelIsDisplayed();
+})
+When(/^the New button is clicked in the subscriber Design Extra list page$/, async function () {
+    await HomePage.clickingOnNewButtonInDECounterWall();
+})
+When(/^the product search button is clicked in the design Extra page$/, async function () {
+
+})
+Then(/^the Design Extra Item Selector Modal is displayed in the subscriber design extra page$/, async function () {
+
+})
+When(/^the Cancel button is clicked in the design Extra page$/, async function () {
+    await HomePage.clickingOnCancelButton();
+})
+Then(/^the design extra editor panel is no longer displayed in the subscriber design extra page$/, async function () {
+    await HomePage.valiadteDesignExtrasEditorPanelIsNOTDisplayed();
+})
+When(/^Tagging Install Methods page link under Administration Menu is clicked$/, async function () {
+    await HomePage.clickingOnTaggingInstallMethods();
+})
+Then(/^Tagging Install Methods page is loaded$/, async function () {
+    await expectToHaveTitle('Tagging Install Methods - HDS');
+})
+When(/^Audit Report page link under Administration Menu is clicked$/, async function () {
+    await HomePage.clickingOnAuditReports();
+})
+Then(/^Admin Audit Report page is loaded$/, async function () {
+    await expectToHaveTitle('Audit Reports - HDS');
+})
+When(/^Complete Quote or Buyers page link under Accounting Menu is clicked$/, async function () {
+    await HomePage.clickingOnCompleteQuotesBuyers();
+})
+When(/^the Go button is clicked in the complete quote buyer page$/, async function () {
+    await HomePage.clickOnGoButton();
+})
+Then(/^a complete quote for the buyers displayed$/, async function () {
+    await HomePage.validateCompleteQuoteIsDisplayed();
+})
+
+Then(/^click first View button in glades list$/, async function () {
+    await HomePage.clickOnViewButton()
+})
+
+Then(/^Complete Quote or Buyers page is loaded$/, async function () {
+    await expectToHaveTitle('Complete Quotes or Buyers - HDS');
+})
+When(/^Set Cut Off Dates page link under Accounting Menu is clicked$/, async function () {
+    await HomePage.clickingOnSetCutoffDate();
+})
+Then(/^Set Cut Off Dates page is loaded$/, async function () {
+    await expectToHaveTitle('	Set Completion Cut-off Date - HDS');
+})
+When(/^Commission Forms page link under Accounting Menu is clicked$/, async function () {
+    await HomePage.clickingOnCommissionForms();
+})
+Then(/^the Commission Forms list page under Accounting menu is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Commission Forms - HDS')
+})
+When(/^the Open button for the first Commission form  listed in the commission forms list page is clicked$/, async function () {
+    await HomePage.clickingOnOpenButtonInCommissionForms();
+})
+Then(/^the Commission Form detail page under Accounting menu is loaded$/, async function () {
+    await expectToHaveTitle('Commission Form - HDS');
+})
+When(/^Catalogs page link under Product Management Menu is clicked$/, async function () {
+    await HomePage.clickingOnCatalogs();
+})
+Then(/^Catalogs page is loaded$/, async function () {
+    await expectToHaveTitle('Catalog List - HDS')
+})
+When(/^the Edit button for the first catalog listed is clicked$/, async function () {
+    await HomePage.clickingOnEditButtonInCatalogList();
+})
+Then(/^Excluded Offering text element is displayed$/, async function () {
+    await HomePage.validateExcludedOfferingIsDisplayed();
+})
+When(/^the Show Products button for the first catalog listed is clicked$/, async function () {
+    await HomePage.clickingOnShowProducts();
+})
+Then(/^Product List page is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Product List - HDS');
+})
+When(/^new button is clicked in the Catalog list page$/, async function () {
+    await HomePage.clickingOnNewButtonInCatalogList();
+})
+Then(/^the catalog drop down field is displayed$/, async function () {
+    await HomePage.validateCatalogDDIsDisplayed();
+})
+When(/^Product List page link under Product Management Menu is clicked$/, async function () {
+    await HomePage.clickingOnProductsList();
+})
+When(/^the Import button in the Product list page is clicked$/, async function () {
+    await HomePage.clickingOnImportButtonInProductList();
+})
+Then(/^Subscriber Catalog Import page is loaded$/, async function () {
+    await HomePage.validateCatalogImportPage();
+})
+When(/^the Open button for the first product listed in the Product list page is clicked$/, async function () {
+    await HomePage.clickingOnOpenButtonInProductList();
+})
+When(/^clicking on the Cost Tab$/, async function () {
+    await HomePage.clickingOnCostTab();
     pauseBrowser(5000);
 })
-When(/^clicking on the Summary Tab$/, function(){
-    HomePage.clickingOnSummaryTab();
+When(/^clicking on the Summary Tab$/, async function () {
+    await HomePage.clickingOnSummaryTab();
     pauseBrowser(5000);
 })
-When(/^clicking on the Details Tab$/, function(){
-    HomePage.clickingOnDetailsTab();
+When(/^clicking on the Details Tab$/, async function () {
+    await HomePage.clickingOnDetailsTab();
     pauseBrowser(5000);
 })
-When(/^Check the data on product editor page under Summary Table$/, function(){
-    HomePage.validateDataOnSummaryTable();
+When(/^Check the data on product editor page under Summary Table$/, async function () {
+    await HomePage.validateDataOnSummaryTable();
 })
-When(/^Check the data on product editor page under Cost Table$/, function(){
-    HomePage.validateDataOnCostTable();
+When(/^Check the data on product editor page under Cost Table$/, async function () {
+    await HomePage.validateDataOnCostTable();
 })
-When(/^Check the data on product editor page under Details Table$/, function(){
-    HomePage.validateDataOnDetailsTable();
+When(/^Check the data on product editor page under Details Table$/, async function () {
+    await HomePage.validateDataOnDetailsTable();
 })
-When(/^the New button in the Product list page is clicked$/, function(){
-    HomePage.clickingOnNewButtonInProductList();
+When(/^the New button in the Product list page is clicked$/, async function () {
+    await HomePage.clickingOnNewButtonInProductList();
 })
-Then(/^Product Editor page is loaded$/,  function() {
-    expectToHaveTitle('HDS (QA) - Product Editor - HDS');
+Then(/^Product Editor page is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Product Editor - HDS');
 })
-When(/^the 'Open Communities' link is clicked in the Product Editor page$/, function()    {
-    HomePage.clickingOnOpenCommunitiesInProductInfo();
+When(/^the 'Open Communities' link is clicked in the Product Editor page$/, async function () {
+    await HomePage.clickingOnOpenCommunitiesInProductInfo();
 })
-Then(/^Communities page of the Community Management Menu is loaded$/,  function(){
-    expectToHaveTitle('HDS (QA) - Communities List - HDS');
+Then(/^Communities page of the Community Management Menu is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Communities List - HDS');
 })
-When(/^the 'Any Open Buyer Scenarios' link is clicked in the Product Editor page$/, function() {
-    HomePage.clickingOnAnyOpenBuyerScenariosInDetailsTab();
+When(/^the 'Any Open Buyer Scenarios' link is clicked in the Product Editor page$/, async function () {
+    await HomePage.clickingOnAnyOpenBuyerScenariosInDetailsTab();
 })
-Then(/^the Buyers list page is loaded$/,  function(){
-    expectToHaveTitle('HDS (QA) - Buyers - HDS');
+Then(/^the Buyers list page is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Buyers - HDS');
 })
-Then(/^the product information page is loaded$/,  function(){
-    expectToHaveTitle('HDS (QA) - Product Editor - HDS');
+Then(/^the product information page is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Product Editor - HDS');
 })
-When(/^the 'Open Buyer Active Scenarios' link is clicked in the Product Editor page#$/, function() {
-    HomePage.clickingOnOpenBuyerActiveScenariosInDetailsTab();
+When(/^the 'Open Buyer Active Scenarios' link is clicked in the Product Editor page#$/, async function () {
+    await HomePage.clickingOnOpenBuyerActiveScenariosInDetailsTab();
 })
-When(/^Global HDS Catalog Search List page link under Product Management Menu is clicked$/, function(){
-    HomePage.clickingOnGlobalHDSCatalogSearch();
+When(/^Global HDS Catalog Search List page link under Product Management Menu is clicked$/, async function () {
+    await HomePage.clickingOnGlobalHDSCatalogSearch();
 })
-Then(/^Global HDS Catalog Search List page is loaded$/,  function(){
-    expectToHaveTitle('Global HDS Catalog Search - HDS');
+Then(/^Global HDS Catalog Search List page is loaded$/, async function () {
+    await expectToHaveTitle('Global HDS Catalog Search - HDS');
 })
-Then(/^verify the search filter products according to the given keyword for Style Number$/, function() {
-    HomePage.validateSearchFilterProductsIsDisplayedForSN();
+Then(/^verify the search filter products according to the given keyword for Style Number$/, async function () {
+    await HomePage.validateSearchFilterProductsIsDisplayedForSN();
 })
-Then(/^Write F70ACCE on Style Number textbox and Searched$/, function(){
-    HomePage.setValueToStyleNumberTextBox();
+Then(/^Write F70ACCE on Style Number textbox and Searched$/, async function () {
+    await HomePage.setValueToStyleNumberTextBox();
 })
-Then(/^Write COMMERCIAL LEVEL CUT LOOP on Style Type textbox and Searched$/, function() {
-    HomePage.setValueToStyleTypeTextBox();
+Then(/^Write COMMERCIAL LEVEL CUT LOOP on Style Type textbox and Searched$/, async function () {
+    await HomePage.setValueToStyleTypeTextBox();
 })
-Then(/^verify the search filter products according to the given keyword for Style Type$/, function() {
-    HomePage.validateSearchFilterProductsIsDisplayedForST();
+Then(/^verify the search filter products according to the given keyword for Style Type$/, async function () {
+    await HomePage.validateSearchFilterProductsIsDisplayedForST();
 })
-Then(/^Write ante on Style Name textbox and Searched$/,  function(){
-    HomePage.setValueToStyleNameTextBox();
+Then(/^Write ante on Style Name textbox and Searched$/, async function () {
+    await HomePage.setValueToStyleNameTextBox();
 })
-Then(/^verify the search filter products according to the given keyword for Style Name$/, function() {
-    HomePage.validateSearchFilterProductsIsDisplayedForStyleName();
+Then(/^verify the search filter products according to the given keyword for Style Name$/, async function () {
+    await HomePage.validateSearchFilterProductsIsDisplayedForStyleName();
 })
-Then(/^Write ARIZONA TILE LLC 11067 on Vendor textbox and Searched$/, function(){
-    HomePage.setValueToVendorTextBox();
+Then(/^Write ARIZONA TILE LLC 11067 on Vendor textbox and Searched$/, async function () {
+    await HomePage.setValueToVendorTextBox();
 })
-Then(/^verify the search filter products according to the given keyword for vendor$/, function() {
-    HomePage.validateSearchFilterProductsIsDisplayedForVendor();
+Then(/^verify the search filter products according to the given keyword for vendor$/, async function () {
+    await HomePage.validateSearchFilterProductsIsDisplayedForVendor();
 })
-Then(/^Write ILG-1001-10040 on ILG Number textbox and Searched$/, function(){
-    HomePage.setValueToILGNumberTextBox();
+Then(/^Write ILG-1001-10040 on ILG Number textbox and Searched$/, async function () {
+    await HomePage.setValueToILGNumberTextBox();
 })
-Then(/^verify the search filter products according to the given keyword for ILG Number$/, function() {
-    HomePage.validateILGNumberColumnInTable();
+Then(/^verify the search filter products according to the given keyword for ILG Number$/, async function () {
+    await HomePage.validateILGNumberColumnInTable();
 })
-Then(/^Write hardwood on Product Category textbox and Searched$/,  function(){
-    HomePage.setValueToProductCategoryTextBox();
+Then(/^Write hardwood on Product Category textbox and Searched$/, async function () {
+    await HomePage.setValueToProductCategoryTextBox();
 })
-Then(/^verify the search filter products according to the given keyword for Product Category$/, function() {
-    HomePage.validateSearchFilterProductsIsDisplayedForPC();
+Then(/^verify the search filter products according to the given keyword for Product Category$/, async function () {
+    await HomePage.validateSearchFilterProductsIsDisplayedForPC();
 })
-Then(/^Write TOUR  on Color Name textbox and Searched$/,  function(){
-    HomePage.setValueToColorNameTextBox();
+Then(/^Write TOUR  on Color Name textbox and Searched$/, async function () {
+    await HomePage.setValueToColorNameTextBox();
 })
-Then(/^verify the search filter products according to the given keyword for Color Name$/, function() {
-    HomePage.validateSearchFilterProductsIsDisplayedForCN();
+Then(/^verify the search filter products according to the given keyword for Color Name$/, async function () {
+    await HomePage.validateSearchFilterProductsIsDisplayedForCN();
 })
-When(/^Product Types  page link under Product Management Menu is clicked$/, function(){
-    HomePage.clickingOnproductTypes();
+When(/^Product Types  page link under Product Management Menu is clicked$/, async function () {
+    await HomePage.clickingOnproductTypes();
 })
-When(/^Product Reports page link under Product Management Menu is clicked$/, function(){
-    HomePage.clickingOnproductReports();
+When(/^Product Reports page link under Product Management Menu is clicked$/, async function () {
+    await HomePage.clickingOnproductReports();
 })
-When(/^enter date and click on download button$/, function(){
-    HomePage.enterStartDate();
+When(/^enter date and click on download button$/, async function () {
+    await HomePage.enterStartDate();
 })
-When(/^an excel product report downloaded$/, function(){
+When(/^an excel product report downloaded$/, async function () {
     buyersReportsPage.validateFlooringQuoteBreakDownReportIsDownloaded();
 })
-Then(/^Product Types  page is loaded$/,  function() {
-    expectToHaveTitle('Product Types - HDS')
-}) 
-Then(/^Product Reports page is loaded$/,  function() {
-    expectToHaveTitle('Product Reports - HDS')
+Then(/^Product Types  page is loaded$/, async function () {
+    await expectToHaveTitle('Product Types - HDS')
 })
-When(/^the Open button for the first product type In the product types list page is clicked$/, function(){
-    HomePage.clickingOnOpenButtonInProductTypes();
+Then(/^Product Reports page is loaded$/, async function () {
+    await expectToHaveTitle('Product Reports - HDS')
 })
-Then(/^Product Types Editor page is loaded$/,  function(){
-    expectToHaveTitle('Product Type Editor - HDS')
+When(/^the Open button for the first product type In the product types list page is clicked$/, async function () {
+    await HomePage.clickingOnOpenButtonInProductTypes();
 })
-When(/^the product view button is clicked$/,  function(){
-    HomePage.clickingOnViewButtonInProductTypes();
+Then(/^Product Types Editor page is loaded$/, async function () {
+    await expectToHaveTitle('Product Type Editor - HDS')
 })
-When(/^flooring labor history pop over to the right$/,  function(){
-    HomePage.validateFlooringLaborRateHistoryDisplayed();
+When(/^the product view button is clicked$/, async function () {
+    await HomePage.clickingOnViewButtonInProductTypes();
 })
-When(/^the New button in the Product Type list page is clicked$/, function(){
-    HomePage.clickingOnNewButtonInProductTypes();
+When(/^flooring labor history pop over to the right$/, async function () {
+    await HomePage.validateFlooringLaborRateHistoryDisplayed();
 })
-When(/^Install Methods page link under Product Management Menu is clicked$/, function(){
-    HomePage.clickingOnInstallMethods();
+When(/^the New button in the Product Type list page is clicked$/, async function () {
+    await HomePage.clickingOnNewButtonInProductTypes();
 })
-When(/^Import or Export XLS button is clicked in the Product Install Methods list page$/, function(){
-    HomePage.clickingOnImportExportXLS();
+When(/^Install Methods page link under Product Management Menu is clicked$/, async function () {
+    await HomePage.clickingOnInstallMethods();
 })
-When(/^Export XLS button is clicked in the Product Install Methods list page$/, function(){
-    HomePage.clickingOnExportXLS();
+When(/^Import or Export XLS button is clicked in the Product Install Methods list page$/, async function () {
+    await HomePage.clickingOnImportExportXLS();
 })
-When(/^Import Install Methods modal displayed$/, function(){
-    HomePage.validateImportExportModalDisplayed();
+When(/^Export XLS button is clicked in the Product Install Methods list page$/, async function () {
+    await HomePage.clickingOnExportXLS();
 })
-Then(/^Install Methods list page is loaded$/,  function(){
-    expectToHaveTitle('Install Methods - HDS');
-}) 
-When(/^the Open button for the first Install method is clicked in the Install methods page$/, function() {
-    HomePage.clickingOnOpenButtonInInstallmethods();
+When(/^Import Install Methods modal displayed$/, async function () {
+    await HomePage.validateImportExportModalDisplayed();
 })
-Then(/^the install Methods Editor page is loaded$/,  function() {
-    expectToHaveTitle('Install Method Editor - HDS');
+Then(/^Install Methods list page is loaded$/, async function () {
+    await expectToHaveTitle('Install Methods - HDS');
 })
-When(/^the New button is clicked in the Install Methods list page$/, function(){
-    HomePage.clickingOnNewButtonInInstallMethods();
+When(/^the Open button for the first Install method is clicked in the Install methods page$/, async function () {
+    await HomePage.clickingOnOpenButtonInInstallmethods();
 })
-When(/^the View button is clicked in the Install Method Editor page$/, function() { 
-    HomePage.clickingOnViewButtonInInstallmethodsEDitorPage();
+Then(/^the install Methods Editor page is loaded$/, async function () {
+    await expectToHaveTitle('Install Method Editor - HDS');
 })
-Then(/^the Install Method History page is loaded$/,  function(){
-    expectToHaveTitle('Install Method History List - HDS')
+When(/^the New button is clicked in the Install Methods list page$/, async function () {
+    await HomePage.clickingOnNewButtonInInstallMethods();
 })
-When(/^the (.+) Install Methods Group link under Product Management Menu is clicked$/, function (ServiceOffering){
-    HomePage.clickOnServiceOfferingInInstallMethods(ServiceOffering);
-})           
-Then(/^the (.+) Install Methods Group page is loaded$/, function (ServiceOffering) {
-    if (ServiceOffering == 'Flooring'){
-        expectToHaveTitle('Flooring Install Method Groups - HDS')
-    }else if (ServiceOffering == 'Counter & Wall'){
-        expectToHaveTitle('Counter & Wall Install Method Groups - HDS')
+When(/^the View button is clicked in the Install Method Editor page$/, async function () {
+    await HomePage.clickingOnViewButtonInInstallmethodsEDitorPage();
+})
+Then(/^the Install Method History page is loaded$/, async function () {
+    await expectToHaveTitle('Install Method History List - HDS')
+})
+When(/^the (.+) Install Methods Group link under Product Management Menu is clicked$/, async function (ServiceOffering) {
+    await HomePage.clickOnServiceOfferingInInstallMethods(ServiceOffering);
+})
+Then(/^the (.+) Install Methods Group page is loaded$/, async function (ServiceOffering) {
+    if (ServiceOffering == 'Flooring') {
+        await expectToHaveTitle('Flooring Install Method Groups - HDS')
+    } else if (ServiceOffering == 'Counter & Wall') {
+        await expectToHaveTitle('Counter & Wall Install Method Groups - HDS')
     }
-})       
-When(/^the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring$/, function() { 
-    HomePage.clickingOnEditButtonInInstallMethodsForFlooring();
-})       
-Then(/^the selected install method group displays in edit mode in the in the Install Method group page$/, function() {
-    HomePage.validateInstallMethodPageDisplayedInEditMode();
-}) 
-When(/^the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for CW$/, function() { 
-    HomePage.clickingOnEditButtonInInstallMethodsForCW();
 })
-When(/^the Delete button is clicked for a randomly selected Install Method Group in the Install Method group page for CW$/, function() { 
-    HomePage.clickingOnDeleteButtonInInstallMethodsForCW();
+When(/^the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring$/, async function () {
+    await HomePage.clickingOnEditButtonInInstallMethodsForFlooring();
 })
-Then(/^a confirmation dialog or alert is displayed in the Install Method group page$/, function(){ 
-    HomePage.validateConfirmationDialogIsDisplayed();
+Then(/^the selected install method group displays in edit mode in the in the Install Method group page$/, async function () {
+    await HomePage.validateInstallMethodPageDisplayedInEditMode();
 })
-When(/^the Delete button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring$/, function() {
-    HomePage.clickingOnDeleteButtonInInstallMethodsForFlooring();
+When(/^the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for CW$/, async function () {
+    await HomePage.clickingOnEditButtonInInstallMethodsForCW();
 })
-When(/^Communities page link under Design Center Menu is clicked$/, function(){
-    HomePage.clickingOnDCCommunities();
+When(/^the Delete button is clicked for a randomly selected Install Method Group in the Install Method group page for CW$/, async function () {
+    await HomePage.clickingOnDeleteButtonInInstallMethodsForCW();
 })
-Then(/^Communities page of the Design Center Menu is loaded$/,  function(){
-    expectToHaveTitle('HDS (QA) - Communities - HDS')
+Then(/^a confirmation dialog or alert is displayed in the Install Method group page$/, async function () {
+    await HomePage.validateConfirmationDialogIsDisplayed();
 })
-When(/^the open button is clicked for Bella Fiore-25522250000 Community in the Design Center Communities list page$/, function(){
-    HomePage.clickingOnOpenButtonInDCCommunities();
+When(/^the Delete button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring$/, async function () {
+    await HomePage.clickingOnDeleteButtonInInstallMethodsForFlooring();
 })
-Then(/^the design center community home page is loaded$/,  function(){
-    expectToHaveTitle('Community Details - HDS');
+When(/^Communities page link under Design Center Menu is clicked$/, async function () {
+    await HomePage.clickingOnDCCommunities();
 })
-When(/^Commission Forms page link under Design Center Menu is clicked$/, function(){
-    HomePage.clickingOnCommissionFormDC();
+Then(/^Communities page of the Design Center Menu is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Communities - HDS')
 })
-Then(/^the design center Commission Form page is loaded$/,  function(){
-    expectToHaveTitle('Commission Form - HDS')
-}) 
-When(/^the Homesite setup link is clikced in the design center community home page$/, function() {
-    HomePage.clickingOnHomesiteSetupDC();
-} )
-Then(/^the Homesite list page for the  design center community is loaded$/, function() {
-    expectToHaveTitle("Homesite Setup - HDS")
+When(/^the open button is clicked for Bella Fiore-25522250000 Community in the Design Center Communities list page$/, async function () {
+    await HomePage.clickingOnOpenButtonInDCCommunities();
 })
-When(/^the New button is clikced in the design center Community Homesite list page$/, function(){
-    HomePage.clickingOnNewButtonInHomesites();
+Then(/^the design center community home page is loaded$/, async function () {
+    await expectToHaveTitle('Community Details - HDS');
 })
-Then(/^the Homesite editor or information page for the design center community homesite is loaded$/,  function(){
-    expectToHaveTitle('HDS (QA) - Homesite Information - HDS')
+When(/^Commission Forms page link under Design Center Menu is clicked$/, async function () {
+    await HomePage.clickingOnCommissionFormDC();
 })
-Then(/^ignore Homesite unsaved alert message$/,  function() {
-    HomePage.valiadateUnsavedChangesIsDisplayed();
-}) 
-When(/^the Edit button is clikced for a randomly selected homesite in the design center Community Homesite list page$/, function(){
-    HomePage.clickingOnEditButtonInHomesites();
+Then(/^the design center Commission Form page is loaded$/, async function () {
+    await expectToHaveTitle('Commission Form - HDS')
 })
-When(/^Buyers page link under Design Center Menu is clicked$/,  function(){
-    HomePage.clickingOnBuyersDC();
+When(/^the Homesite setup link is clikced in the design center community home page$/, async function () {
+    await HomePage.clickingOnHomesiteSetupDC();
 })
-When(/^the New button is clicked in the Buyers List Page$/, function() {
-    HomePage.clickingOnNewButtonInBuyerListPage();
+Then(/^the Homesite list page for the  design center community is loaded$/, async function () {
+    await expectToHaveTitle("Homesite Setup - HDS")
 })
-Then(/^The buyers info page loaded$/,  function() {
-    expectToHaveTitle('HDS (QA) - Buyer Information - HDS')
-}) 
-When(/^A buyer with the following attributes is opened: (.+) and (.+)$/, function(Community_Name, Buyer_Name) {
-    HomePage.setValueToSerchBoxBuyers(Buyer_Name, Community_Name);
+When(/^the New button is clikced in the design center Community Homesite list page$/, async function () {
+    await HomePage.clickingOnNewButtonInHomesites();
 })
-When(/^the Estimate Monthly Payment button is clicked in the Buyer's Info page$/, function() {
-    HomePage.clickingOnMonthlyPaymentButton();
+Then(/^the Homesite editor or information page for the design center community homesite is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Homesite Information - HDS')
 })
-Then(/^a new window for displaying the buyer's monthly payment is loaded$/,  function(){
-    HomePage.validateMonthlyPaymentWindowIsDisplayed();
-}) 
-When(/^the Add Additional Buyer button is clicked in the Buyer info Page$/, function() {
-    HomePage.clickingOnAddAdditionalBuyerButton();
+Then(/^ignore Homesite unsaved alert message$/, async function () {
+    await HomePage.valiadateUnsavedChangesIsDisplayed();
 })
-Then(/^the Additional Buyer Info page is loaded$/,  function(){
-    expectToHaveTitle('Additional Buyer Information - HDS')
-}) 
-When(/^the Update Costs button under Counter and Wall Serivce offering is clicked in the Buyer's info page$/, function() {
-    HomePage.clickingOnUpdateCostsButton();
+When(/^the Edit button is clikced for a randomly selected homesite in the design center Community Homesite list page$/, async function () {
+    await HomePage.clickingOnEditButtonInHomesites();
 })
-Then(/^the Update Costs modal is dislayed in the buyer's info page$/, function() {
-    HomePage.clickingOnUpdateCostsPopUpIsDisplayed();
+When(/^Buyers page link under Design Center Menu is clicked$/, async function () {
+    await HomePage.clickingOnBuyersDC();
 })
-When(/^the view Quote Button is clicked for (.+) service offering in the buyer info page$/, function(Service_Offering) {
-    HomePage.clickingOnService_Offering (Service_Offering);
+When(/^the New button is clicked in the Buyers List Page$/, async function () {
+    await HomePage.clickingOnNewButtonInBuyerListPage();
 })
-Then(/^The Buyers Report page is loaded for (.+)$/,  function(Service_Offering){
+Then(/^The buyers info page loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Buyer Information - HDS')
+})
+When(/^A buyer with the following attributes is opened: (.+) and (.+)$/, async function (Community_Name, Buyer_Name) {
+    await HomePage.setValueToSerchBoxBuyers(Buyer_Name, Community_Name);
+})
+When(/^the Estimate Monthly Payment button is clicked in the Buyer's Info page$/, async function () {
+    await HomePage.clickingOnMonthlyPaymentButton();
+})
+Then(/^a new window for displaying the buyer's monthly payment is loaded$/, async function () {
+    await HomePage.validateMonthlyPaymentWindowIsDisplayed();
+})
+When(/^the Add Additional Buyer button is clicked in the Buyer info Page$/, async function () {
+    await HomePage.clickingOnAddAdditionalBuyerButton();
+})
+Then(/^the Additional Buyer Info page is loaded$/, async function () {
+    await expectToHaveTitle('Additional Buyer Information - HDS')
+})
+When(/^the Update Costs button under Counter and Wall Serivce offering is clicked in the Buyer's info page$/, async function () {
+    await HomePage.clickingOnUpdateCostsButton();
+})
+Then(/^the Update Costs modal is dislayed in the buyer's info page$/, async function () {
+    await HomePage.clickingOnUpdateCostsPopUpIsDisplayed();
+})
+When(/^the view Quote Button is clicked for (.+) service offering in the buyer info page$/, async function (Service_Offering) {
+    await HomePage.clickingOnService_Offering(Service_Offering);
+})
+Then(/^The Buyers Report page is loaded for (.+)$/, async function (Service_Offering) {
     pauseBrowser(5000);
-    expectToHaveTitle('Buyer Report - HDS');
+    await expectToHaveTitle('Buyer Report - HDS');
 })
-When(/^the link for the first tracer diagram listed is clicked in the Buyer Report page$/, function(){
-    HomePage.clickingOnFirstTracerDiagram();
+When(/^the link for the first tracer diagram listed is clicked in the Buyer Report page$/, async function () {
+    await HomePage.clickingOnFirstTracerDiagram();
 })
-Then(/^A new window for displaying tracer diagram selected from Buyer Report page is loaded$/,  function(){
-    expectToHaveTitle('Floor Plan Diagram Tracer');
+Then(/^A new window for displaying tracer diagram selected from Buyer Report page is loaded$/, async function () {
+    await expectToHaveTitle('Floor Plan Diagram Tracer');
     switchToPreviousWindow();
 })
-When(/^the Current Quote link for (.+) service offering is clicked in the buyer info page$/, function(Service_Offering)  { 
-    HomePage.clickingOnCurrentQuoteLinkfor(Service_Offering);
+When(/^the Current Quote link for (.+) service offering is clicked in the buyer info page$/, async function (Service_Offering) {
+    await HomePage.clickingOnCurrentQuoteLinkfor(Service_Offering);
 })
-When(/^the link for the (.+) scenario list or Options selector page is clicked$/, function(Service_Offering){
-    HomePage.clickingOnScenarioList(Service_Offering);
+When(/^the link for the (.+) scenario list or Options selector page is clicked$/, async function (Service_Offering) {
+    await HomePage.clickingOnScenarioList(Service_Offering);
 })
-Then(/^the (.+) scenario list or Options selector page loaded$/,  function(Service_Offering) {
-if(Service_Offering == 'Flooring') {
-    expectToHaveTitle('Flooring Scenario List - HDS');
-} else if(Service_Offering == 'Counter & Wall') {
-    expectToHaveTitle('Counter & Wall Scenario List - HDS');
-} else if (Service_Offering == 'Lifestyle Options') {
-    expectToHaveTitle('Options List - HDS');
-}
-})
-When(/^the 'New' button is clicked in the Flooring scenario list page$/, function(){
-    HomePage.clickingOnNewButtonInFlooringScenarioList();
-})
-Then(/^the flooring selector page is displayed$/, function(){
-    HomePage.validateFlooringSelectorPage();
-})
-When(/^The active (.+) design scenario is opened if Svc Offering is Flooring or CW$/, function(Service_Offering) {
-    if ((Service_Offering == 'Flooring') || (Service_Offering == 'Counter & Wall')){
-    HomePage.clickingOnOpenButtonInActiveService_OfferingDS();
+Then(/^the (.+) scenario list or Options selector page loaded$/, async function (Service_Offering) {
+    if (Service_Offering == 'Flooring') {
+        await expectToHaveTitle('Flooring Scenario List - HDS');
+    } else if (Service_Offering == 'Counter & Wall') {
+        await expectToHaveTitle('Counter & Wall Scenario List - HDS');
+    } else if (Service_Offering == 'Lifestyle Options') {
+        await expectToHaveTitle('Options List - HDS');
     }
 })
-When(/^user clicks on the Selections link under the Flooring link in the Design Center Menu$/, function() {
-    HomePage.clickingOnSelectionsFl_DC();
+When(/^the 'New' button is clicked in the Flooring scenario list page$/, async function () {
+    await HomePage.clickingOnNewButtonInFlooringScenarioList();
 })
-When(/^User Navigates to The Buyer's Report page in Design Center$/, function() { 
+Then(/^the flooring selector page is displayed$/, async function () {
+    await HomePage.validateFlooringSelectorPage();
+})
+When(/^The active (.+) design scenario is opened if Svc Offering is Flooring or CW$/, async function (Service_Offering) {
+    if ((Service_Offering == 'Flooring') || (Service_Offering == 'Counter & Wall')) {
+        await HomePage.clickingOnOpenButtonInActiveService_OfferingDS();
+    }
+})
+When(/^user clicks on the Selections link under the Flooring link in the Design Center Menu$/, async function () {
+    await HomePage.clickingOnSelectionsFl_DC();
+})
+When(/^User Navigates to The Buyer's Report page in Design Center$/, async function () {
     buyersPage.navigateToBuyersReportsPage();
 })
-Then(/^the flooring selector page is displayed in the design center$/, function() {
-    expectToHaveTitle('HDS (QA) - Flooring Selector - HDS')
+Then(/^the flooring selector page is displayed in the design center$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Flooring Selector - HDS')
 })
-When(/^the Print preliminary Quote button in the design scenario or option selector page is clicked for (.+)$/,  function(Service_Offering) {
-   HomePage.clickingOnPrintPriliminaryQuoteBtn (Service_Offering);
+When(/^the Print preliminary Quote button in the design scenario or option selector page is clicked for (.+)$/, async function (Service_Offering) {
+    await HomePage.clickingOnPrintPriliminaryQuoteBtn(Service_Offering);
 })
-When(/^the Calculator Breakdown Report button is clicked in the Buyer's flooring selector page for Flooring$/, function() {
-    HomePage.clickingOnCalculatorBreakdownReportButtonForFlooring();
+When(/^the Calculator Breakdown Report button is clicked in the Buyer's flooring selector page for Flooring$/, async function () {
+    await HomePage.clickingOnCalculatorBreakdownReportButtonForFlooring();
 })
-When(/^the link for the first diagram listed is clicked in the Buyer's flooring selector page$/, function() {
-    HomePage.clickingOnFirstTracerDiagramForBuyers();
+When(/^the link for the first diagram listed is clicked in the Buyer's flooring selector page$/, async function () {
+    await HomePage.clickingOnFirstTracerDiagramForBuyers();
 })
-Then(/^A new window for displaying tracer diagram selected from Buyer's flooring selector page is loaded$/, function() { 
-    expectToHaveTitle('Floor Plan Diagram Tracer');
+Then(/^A new window for displaying tracer diagram selected from Buyer's flooring selector page is loaded$/, async function () {
+    await expectToHaveTitle('Floor Plan Diagram Tracer');
     switchToPreviousWindow();
 })
-When(/^the link for the room named (.+) is clicked in the Flooring Selector page$/, function(RoomName) {
-    HomePage.clickingOnRoomLink(RoomName);
+When(/^the link for the room named (.+) is clicked in the Flooring Selector page$/, async function (RoomName) {
+    await HomePage.clickingOnRoomLink(RoomName);
 })
-Then(/^the flooring room editor page is displayed$/,  function(){
-    expectToHaveTitle('HDS (QA) - Room Editor - HDS');
+Then(/^the flooring room editor page is displayed$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Room Editor - HDS');
 })
-When(/^flooring Room Editor page for the room named (.+) is opened$/, function(RoomName) {
-    HomePage.clickingOnRoomLink(RoomName);
+When(/^flooring Room Editor page for the room named (.+) is opened$/, async function (RoomName) {
+    await HomePage.clickingOnRoomLink(RoomName);
 })
-When(/^the (.+) tab is clicked in the flooring room editor page$/, function(Tab) {
-    HomePage.clickingOnTabInRoomEditor(Tab);
+When(/^the (.+) tab is clicked in the flooring room editor page$/, async function (Tab) {
+    await HomePage.clickingOnTabInRoomEditor(Tab);
 })
-Then(/^the panel for the (.+) is displayed in the flooring room editor page$/, function(Tab) {
-    HomePage.validatePanelForTabIsDisplayed(Tab);
+Then(/^the panel for the (.+) is displayed in the flooring room editor page$/, async function (Tab) {
+    await HomePage.validatePanelForTabIsDisplayed(Tab);
 })
 
-When(/^the Add New Item button is clicked in the Additional Items tab of the flooring room editor page$/, function() {
-    HomePage.clickingOnAddNewItemBtn();
+When(/^the Add New Item button is clicked in the Additional Items tab of the flooring room editor page$/, async function () {
+    await HomePage.clickingOnAddNewItemBtn();
 })
-Then(/^the Additional Items Editor field is displayed in the flooring room editor page$/, function() {
-    HomePage.validateAddlItemsEditorFieldIsDisplayed();
+Then(/^the Additional Items Editor field is displayed in the flooring room editor page$/, async function () {
+    await HomePage.validateAddlItemsEditorFieldIsDisplayed();
 })
-When(/^the Cancel button is clicked in the Additional Items tab of the flooring room editor page$/, function() {
-    HomePage.clickingOnCancelButtonInAddlItemsTab();
+When(/^the Cancel button is clicked in the Additional Items tab of the flooring room editor page$/, async function () {
+    await HomePage.clickingOnCancelButtonInAddlItemsTab();
 })
-Then(/^the Additional Items Editor field is not displayed in the flooring room editor page$/, function() {
-    HomePage.validateAddlItemsEditorFieldIsNotDisplayed();
+Then(/^the Additional Items Editor field is not displayed in the flooring room editor page$/, async function () {
+    await HomePage.validateAddlItemsEditorFieldIsNotDisplayed();
 })
-When(/^the Add New Adjustment button is clicked in the Adjustments tab of the flooring room editor page$/, function() {
-    HomePage.clickingOnAddNewAdjustmentBtn();
+When(/^the Add New Adjustment button is clicked in the Adjustments tab of the flooring room editor page$/, async function () {
+    await HomePage.clickingOnAddNewAdjustmentBtn();
 })
-Then(/^the Adjustment Editor field is displayed in the flooring room editor page$/, function() {
-    HomePage.validateAdjustmentEditorFieldIsDisplayed();
+Then(/^the Adjustment Editor field is displayed in the flooring room editor page$/, async function () {
+    await HomePage.validateAdjustmentEditorFieldIsDisplayed();
 })
-When(/^the Cancel button is clicked in the Adjustments tab of the flooring room editor page$/, function() {
-    HomePage.clickingOnCancelBtnInAdjustments();
+When(/^the Cancel button is clicked in the Adjustments tab of the flooring room editor page$/, async function () {
+    await HomePage.clickingOnCancelBtnInAdjustments();
 })
-Then(/^the Adjustments Editor field is not displayed in the flooring room editor page$/, function()  {
-    HomePage.validateAdjustmentEditorFieldIsNotDisplayed();
+Then(/^the Adjustments Editor field is not displayed in the flooring room editor page$/, async function () {
+    await HomePage.validateAdjustmentEditorFieldIsNotDisplayed();
 })
-When(/^the 'Select From Product List' button is clicked in the flooring room editor page$/, function() {
-    HomePage.clickingOnSelectFromProductListButton();
+When(/^the 'Select From Product List' button is clicked in the flooring room editor page$/, async function () {
+    await HomePage.clickingOnSelectFromProductListButton();
 })
-Then(/^the Product search modal in the flooring room editor page is displayed$/, function(){
-    HomePage.validateProductSearchModalIsDisplayed();
+Then(/^the Product search modal in the flooring room editor page is displayed$/, async function () {
+    await HomePage.validateProductSearchModalIsDisplayed();
 })
-When(/^the 'Go' button for quick product search is clicked in the flooring room editor page$/, function() {
-    HomePage.clickingOnGoButtonInRoomEditor();
+When(/^the 'Go' button for quick product search is clicked in the flooring room editor page$/, async function () {
+    await HomePage.clickingOnGoButtonInRoomEditor();
 })
-Then(/^The active (.+) design scenario page is opened$/, function(Service_Offering) {
+Then(/^The active (.+) design scenario page is opened$/, async function (Service_Offering) {
     if (Service_Offering == 'Flooring') {
-        expectToHaveTitle('HDS (QA) - Flooring Selector - HDS')
-    }else if  (Service_Offering == 'Counter & Wall') { 
-        pauseBrowser(5000)       
-        expectToHaveTitle('Counter & Wall Scenario Editor - HDS')
+        await expectToHaveTitle('HDS (QA) - Flooring Selector - HDS')
+    } else if (Service_Offering == 'Counter & Wall') {
+        pauseBrowser(5000)
+        await expectToHaveTitle('Counter & Wall Scenario Editor - HDS')
     }
 })
-When(/^A product is randmoly selected for upgrade in the the flooring room editor product search modal$/, function(){
-    HomePage.clickingOnProductInProductSearchModal();
+When(/^A product is randmoly selected for upgrade in the the flooring room editor product search modal$/, async function () {
+    await HomePage.clickingOnProductInProductSearchModal();
 })
-// Then(/^the product for the room is changed to the selected product in the flooring room editor page$/, function() { 
-//     // HomePage.validateSelectedProductInTheFlooringRoomEditorPage();
+// Then(/^the product for the room is changed to the selected product in the flooring room editor page$/, async function() { 
+//     // await HomePage.validateSelectedProductInTheFlooringRoomEditorPage();
 // })
-When(/^the 'Copy' button is clicked in the CW scenario overview page$/, function() { 
-    HomePage.clckingOnCopyBtnInCWScenarioPage();
+When(/^the 'Copy' button is clicked in the CW scenario overview page$/, async function () {
+    await HomePage.clckingOnCopyBtnInCWScenarioPage();
 })
-Then(/^a modal for copying the design scenario is displayed in the CW scenario overview page$/, function() { 
-    HomePage.validateCopyDesignScenario();
+Then(/^a modal for copying the design scenario is displayed in the CW scenario overview page$/, async function () {
+    await HomePage.validateCopyDesignScenario();
 })
-When(/^the 'New' button is clicked in the Counter and Wall scenario list page$/, function(){
-    HomePage.clickingOnNewBtnInCWScenarioListPage();
+When(/^the 'New' button is clicked in the Counter and Wall scenario list page$/, async function () {
+    await HomePage.clickingOnNewBtnInCWScenarioListPage();
 })
-Then(/^the 'Create New Scenario' modal is displayed in the Counter and Wall Scenario list page$/, function(){
-    HomePage.valiadteCreateNewScenarioModalIsDisplayed();
+Then(/^the 'Create New Scenario' modal is displayed in the Counter and Wall Scenario list page$/, async function () {
+    await HomePage.valiadteCreateNewScenarioModalIsDisplayed();
 })
-When(/^the 'View Latest Quote' button is clicked in the (.+) scenario list or option selector page$/, function(Service_Offering) { 
-    HomePage.clickingOnViewLatestQuoteBtnInScenarioListPage(Service_Offering);
+When(/^the 'View Latest Quote' button is clicked in the (.+) scenario list or option selector page$/, async function (Service_Offering) {
+    await HomePage.clickingOnViewLatestQuoteBtnInScenarioListPage(Service_Offering);
 })
-When(/^the 'View Quote History' button is clicked in the buyer info page for (.+) service offering$/, function(Service_Offering)  {
-    HomePage.clickingOnViewQuoteHistoryButton(Service_Offering);
+When(/^the 'View Quote History' button is clicked in the buyer info page for (.+) service offering$/, async function (Service_Offering) {
+    await HomePage.clickingOnViewQuoteHistoryButton(Service_Offering);
 })
-Then(/^the Quote History dialog box for (.+) service offering is displayed in the Buyer info page$/, function(Service_Offering) {
-    HomePage.validateQuoteHistoryDialogBox(Service_Offering);
+Then(/^the Quote History dialog box for (.+) service offering is displayed in the Buyer info page$/, async function (Service_Offering) {
+    await HomePage.validateQuoteHistoryDialogBox(Service_Offering);
 })
-When(/^the 'View' link is clicked in Quote History dialog box for the first quote listed in the  Buyer info page$/, function() { 
-    HomePage.clickingOnQuoteHistoryDialogBox();
+When(/^the 'View' link is clicked in Quote History dialog box for the first quote listed in the  Buyer info page$/, async function () {
+    await HomePage.clickingOnQuoteHistoryDialogBox();
 })
-Then(/^the Buyer's report page loads successfully$/, function() {
-     expectToHaveTitle('HDS (QA) - Report List - HDS');
+Then(/^the Buyer's report page loads successfully$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Report List - HDS');
 })
-When(/^User Navigates to The Buyer's Report page in DC$/, function()  {
+When(/^User Navigates to The Buyer's Report page in DC$/, async function () {
     buyersPage.navigateToBuyersReportsPage();
 })
-When(/^the (.+) link is cliked in the buyer's report page$/, function(Report_Type) {
-    HomePage.clickingOnReportTypeInReportsPage(Report_Type);
+When(/^the (.+) link is cliked in the buyer's report page$/, async function (Report_Type) {
+    await HomePage.clickingOnReportTypeInReportsPage(Report_Type);
 })
-Then(/^the (.+) page of the selected (.+) of the Buyer is loaded$/, function(Expected_Page, Report_Type) {
-    if (Report_Type == 'hypSaleCalculatorSummary'){
+Then(/^the (.+) page of the selected (.+) of the Buyer is loaded$/, async function (Expected_Page, Report_Type) {
+    if (Report_Type == 'hypSaleCalculatorSummary') {
         quotePage.validateDownloadedFilesFor(Expected_Page);
-    }  else if (Report_Type == 'hypCalculatorBreakdown'){
+    } else if (Report_Type == 'hypCalculatorBreakdown') {
         quotePage.validateDownloadedFilesFor(Expected_Page);
-    }  else if (Report_Type == 'hypCWCalculatorBreakdownReport') {
+    } else if (Report_Type == 'hypCWCalculatorBreakdownReport') {
         quotePage.validateDownloadedFilesFor(Expected_Page);
     } else {
-        expectToHaveTitle(Expected_Page);
+        await expectToHaveTitle(Expected_Page);
     }
 })
-When(/^the link for one of the areas listed in the CW Scenario overview page is clicked$/, function() { 
-    HomePage.clickingOnStandardAreaCW();
+When(/^the link for one of the areas listed in the CW Scenario overview page is clicked$/, async function () {
+    await HomePage.clickingOnStandardAreaCW();
 })
-Then(/^the CW design scenario details page is loaded$/,  function(){
-    expectToHaveTitle ('Counter & Wall: Design Scenario Detail Editor - HDS')
+Then(/^the CW design scenario details page is loaded$/, async function () {
+    expectToHaveTitle('Counter & Wall: Design Scenario Detail Editor - HDS')
 })
-When(/^the Change Pattern button is clicked in the CW design scenario details page$/, function() {
-    HomePage.clickingOnChangeLayoutBtn();
+When(/^the Change Pattern button is clicked in the CW design scenario details page$/, async function () {
+    await HomePage.clickingOnChangeLayoutBtn();
 })
-Then(/^the Pattern selection modal is displayed in the CW scenario details page$/, function() {
-    HomePage.validateChangeLayoutModalIsDisplayed();
-}) 
+Then(/^the Pattern selection modal is displayed in the CW scenario details page$/, async function () {
+    await HomePage.validateChangeLayoutModalIsDisplayed();
+})
 
-When(/^the select Grout buttn is clicked in the CW design scenario details page$/, function() {
-    HomePage.clickingOnSelectGroutBtn();
+When(/^the select Grout buttn is clicked in the CW design scenario details page$/, async function () {
+    await HomePage.clickingOnSelectGroutBtn();
 })
-Then(/^the Grout selection modal is displayed in the CW scenario details page$/, function() {
-    HomePage.validateSelectGroutModalIsDisplayed();
-}) 
-When(/^the Optional Design Feature buttn is clicked in the CW design scenario details page$/, function() {
-    HomePage.clickingOnOptionalDesignFeatureBtn();
+Then(/^the Grout selection modal is displayed in the CW scenario details page$/, async function () {
+    await HomePage.validateSelectGroutModalIsDisplayed();
 })
-Then(/^the Optional Design Feature selection modal is displayed in the CW scenario details page$/, function() {
-    HomePage.validateOptionalDesignFeaturesModal();
-}) 
-When(/^the Speciality Items buttn is clicked in the CW design scenario details page$/, function() {
-    HomePage.clickingOnSpecialityItemsBtn();
+When(/^the Optional Design Feature buttn is clicked in the CW design scenario details page$/, async function () {
+    await HomePage.clickingOnOptionalDesignFeatureBtn();
 })
-Then(/^the Speciality Items selection modal is displayed in the CW scenario details page$/, function() {
-    HomePage.validateSpecialityItemsModalIsDisplayed();
-}) 
-When(/^the Extras buttn is clicked in the CW design scenario details page$/, function() {
-    HomePage.clickingOnExtrasBtn();
+Then(/^the Optional Design Feature selection modal is displayed in the CW scenario details page$/, async function () {
+    await HomePage.validateOptionalDesignFeaturesModal();
 })
-Then(/^the Optional Extras selection modal is displayed in the CW scenario details page$/, function() {
-    HomePage.validateExtrasModalIsDisplayed();
-}) 
-When(/^the Adjustments buttn is clicked in the CW design scenario details page$/, function() {
-    HomePage.clickingOnAdjustmentsBtn();
+When(/^the Speciality Items buttn is clicked in the CW design scenario details page$/, async function () {
+    await HomePage.clickingOnSpecialityItemsBtn();
 })
-Then(/^the Adjustments modal is displayed in the CW scenario details page$/, function() {
-    HomePage.validateAdjustmentsModalIsDisplayed();
-}) 
-When(/^the Search button for any one of the required design features is clicked in the CW design scenario details page$/, function() {
-    HomePage.clickingOnRequiredDesignFeaturesSearch();
+Then(/^the Speciality Items selection modal is displayed in the CW scenario details page$/, async function () {
+    await HomePage.validateSpecialityItemsModalIsDisplayed();
 })
-Then(/^the Product Search modal is displayed in the CW scenario details page$/, function() {
-    HomePage.validateSearchProductsModalIsDisplayed();
-}) 
-When(/^Communities page link under Community Management Menu is clicked$/,  function(){
-    HomePage.clickingOnCommmunitiesCMLink();
+When(/^the Extras buttn is clicked in the CW design scenario details page$/, async function () {
+    await HomePage.clickingOnExtrasBtn();
 })
-When(/^User opens community named (.+)$/, function(Community_Name) {
-    HomePage.setValueToCommunitiesSearchBox (Community_Name);
+Then(/^the Optional Extras selection modal is displayed in the CW scenario details page$/, async function () {
+    await HomePage.validateExtrasModalIsDisplayed();
 })
-Then(/^Community info page is loaded$/,  function() {
-    expectToHaveTitle('Community Editor - HDS');
+When(/^the Adjustments buttn is clicked in the CW design scenario details page$/, async function () {
+    await HomePage.clickingOnAdjustmentsBtn();
 })
-When(/^the tab (.+) is clicked in the Community Home page$/, function(CommunityTab) {
-    HomePage.clickingOnCommunityTab (CommunityTab);
+Then(/^the Adjustments modal is displayed in the CW scenario details page$/, async function () {
+    await HomePage.validateAdjustmentsModalIsDisplayed();
 })
-Then(/^the panel (.+) for (.+) tab is displayed in the Community Home page$/, function(CommunityPanel, CommunityTab) {
-   HomePage.validatePanelForCommunityTabIsDisplayed(CommunityPanel, CommunityTab);
-   
+When(/^the Search button for any one of the required design features is clicked in the CW design scenario details page$/, async function () {
+    await HomePage.clickingOnRequiredDesignFeaturesSearch();
 })
-When(/^the Add New Contact link is clicked in the contact setup tab of the community home page$/, function() { 
-    HomePage.clickingOnAddNewContactLink();
+Then(/^the Product Search modal is displayed in the CW scenario details page$/, async function () {
+    await HomePage.validateSearchProductsModalIsDisplayed();
 })
-Then(/^a new row is added to the contact setup tab of the community home page$/, function() {
-    HomePage.validateNewRowAddedInContactSetup();
+When(/^Communities page link under Community Management Menu is clicked$/, async function () {
+    await HomePage.clickingOnCommmunitiesCMLink();
 })
-When(/^the Builders Link is clicked under community management$/,  function(){
-    HomePage.clickingOnBuildersCM();
+When(/^User opens community named (.+)$/, async function (Community_Name) {
+    await HomePage.setValueToCommunitiesSearchBox(Community_Name);
 })
-Then(/^The builders list page for the community is loaded$/, function() {
-    expectToHaveTitle('Builder List - HDS');
+Then(/^Community info page is loaded$/, async function () {
+    await expectToHaveTitle('Community Editor - HDS');
 })
-When(/^the Open button is clicked for the first builder listed in the Community Builders list page$/, function() {
-    HomePage.clickingOnFirstBuildersCM();
+When(/^the tab (.+) is clicked in the Community Home page$/, async function (CommunityTab) {
+    await HomePage.clickingOnCommunityTab(CommunityTab);
 })
-Then(/^the community Builder Editor page is opened$/,  function(){
-    expectToHaveTitle("Builder Editor - HDS");
-}) 
-When(/^the New button is clicked in the Community builders list page$/, function() {
-    HomePage.clickingOnnewBtnInCM();
-})
-When(/^the Add New Cutoff button is clicked in the community home page$/, function() {
-    HomePage.clickingOnAddNewCutOffBtn();
-})
-Then(/^the LSO cutoff page for the community is loaded$/, function() {
-    HomePage.validateLSOCutOffPageHeadingIsDisplayed();
-})
-When(/^the Open button is clicked for a randomly selected LSO Cutoff in the community home page$/, function() {
-    HomePage.clickingOnOpenBtnInLSOCutOffPage();
-})
-When(/^User clicks on Product Setup Link under Community Management$/, function(){
-    HomePage.clickingOnProductSetupLinkCM();
-})
-Then(/^the Community Product setup page is loaded$/,  function(){
-    expectToHaveTitle('Product List - HDS');
-})
-When(/^the Open button is clicked for a randomly selected product in the community product setup list page$/, function() { 
-    HomePage.clickingOnOpenBtnInCommunityProductSetupListPage();
-})
-Then(/^the Product Editor page for the community product setup is loaded$/, function() { 
-    expectToHaveTitle('Available Product Editor - HDS')
-})
-When(/^the View button in the community product setup product editor page is clicked$/, function() { 
+Then(/^the panel (.+) for (.+) tab is displayed in the Community Home page$/, async function (CommunityPanel, CommunityTab) {
+    await HomePage.validatePanelForCommunityTabIsDisplayed(CommunityPanel, CommunityTab);
 
 })
-Then(/^the history page for the selected Product of the community product setup is loaded$/, function() { 
+When(/^the Add New Contact link is clicked in the contact setup tab of the community home page$/, async function () {
+    await HomePage.clickingOnAddNewContactLink();
+})
+Then(/^a new row is added to the contact setup tab of the community home page$/, async function () {
+    await HomePage.validateNewRowAddedInContactSetup();
+})
+When(/^the Builders Link is clicked under community management$/, async function () {
+    await HomePage.clickingOnBuildersCM();
+})
+Then(/^The builders list page for the community is loaded$/, async function () {
+    await expectToHaveTitle('Builder List - HDS');
+})
+When(/^the Open button is clicked for the first builder listed in the Community Builders list page$/, async function () {
+    await HomePage.clickingOnFirstBuildersCM();
+})
+Then(/^the community Builder Editor page is opened$/, async function () {
+    await expectToHaveTitle("Builder Editor - HDS");
+})
+When(/^the New button is clicked in the Community builders list page$/, async function () {
+    await HomePage.clickingOnnewBtnInCM();
+})
+When(/^the Add New Cutoff button is clicked in the community home page$/, async function () {
+    await HomePage.clickingOnAddNewCutOffBtn();
+})
+Then(/^the LSO cutoff page for the community is loaded$/, async function () {
+    await HomePage.validateLSOCutOffPageHeadingIsDisplayed();
+})
+When(/^the Open button is clicked for a randomly selected LSO Cutoff in the community home page$/, async function () {
+    await HomePage.clickingOnOpenBtnInLSOCutOffPage();
+})
+When(/^User clicks on Product Setup Link under Community Management$/, async function () {
+    await HomePage.clickingOnProductSetupLinkCM();
+})
+Then(/^the Community Product setup page is loaded$/, async function () {
+    await expectToHaveTitle('Product List - HDS');
+})
+When(/^the Open button is clicked for a randomly selected product in the community product setup list page$/, async function () {
+    await HomePage.clickingOnOpenBtnInCommunityProductSetupListPage();
+})
+Then(/^the Product Editor page for the community product setup is loaded$/, async function () {
+    await expectToHaveTitle('Available Product Editor - HDS')
+})
+When(/^the View button in the community product setup product editor page is clicked$/, async function () {
 
 })
-When(/^User clicks on Standards Setup link under Community Management$/, function(){
-    HomePage.clickingOnStandardSetupLinkCM();
+Then(/^the history page for the selected Product of the community product setup is loaded$/, async function () {
+
 })
-Then(/^the Community Standards setup page is loaded$/,  function(){
-    expectToHaveTitle('HDS (QA) - Standards Setup - HDS');
+When(/^User clicks on Standards Setup link under Community Management$/, async function () {
+    await HomePage.clickingOnStandardSetupLinkCM();
 })
-When(/^User clicks on Edit button for one of the standard products listed in the Community standard setup page$/, function()  {
-    HomePage.clickingOnEditBtnInStandardProducts();
+Then(/^the Community Standards setup page is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Standards Setup - HDS');
 })
-Then(/^the product search modal is displayed in the community standard setup page$/, function() { 
-    HomePage.validateSearchProductsModalIsDisplayed();
+When(/^User clicks on Edit button for one of the standard products listed in the Community standard setup page$/, async function () {
+    await HomePage.clickingOnEditBtnInStandardProducts();
 })
-When(/^User clicks on 'Add Product' button in the Community standard setup page$/, function() {
-    HomePage.clickingOnAddProductBtnInStandardProducts();
+Then(/^the product search modal is displayed in the community standard setup page$/, async function () {
+    await HomePage.validateSearchProductsModalIsDisplayed();
 })
-When(/^the (.+) is clicked in the Community standard setup page$/, function(tabname)  {
-    HomePage.clickingOnTabCommunityStandardSetupPage(tabname);
+When(/^User clicks on 'Add Product' button in the Community standard setup page$/, async function () {
+    await HomePage.clickingOnAddProductBtnInStandardProducts();
 })
-Then(/^(.+) are displayed in the Community standard setup page$/, function(Categories) {
-    HomePage.validateCatgryCommunityStandardSetupPageIsDisplayed (Categories);
+When(/^the (.+) is clicked in the Community standard setup page$/, async function (tabname) {
+    await HomePage.clickingOnTabCommunityStandardSetupPage(tabname);
 })
-When(/^User clicks on Floor Plan Link under Community Management$/, function(){
-    HomePage.clickingOnFloorPlansCM();
+Then(/^(.+) are displayed in the Community standard setup page$/, async function (Categories) {
+    await HomePage.validateCatgryCommunityStandardSetupPageIsDisplayed(Categories);
 })
-Then(/^the Community Floor Plan list page is loaded$/,  function(){
-    expectToHaveTitle('Floor Plans - HDS');
+When(/^User clicks on Floor Plan Link under Community Management$/, async function () {
+    await HomePage.clickingOnFloorPlansCM();
 })
-When(/^User clicks on Flooring Group Link under Community Management$/, function(){
-    HomePage.clickingOnFlooringGroupLinkCM();
+Then(/^the Community Floor Plan list page is loaded$/, async function () {
+    await expectToHaveTitle('Floor Plans - HDS');
 })
-Then(/^the Community Flooring Group list page is loaded$/,  function(){
-    expectToHaveTitle('HDS (QA) - Flooring Group Setup - HDS');
-}) 
-When(/^User clicks on Lifestyle Options Link under CM$/, function(){
-    HomePage.clickingOnLifestyleOptionsLinkCM();
+When(/^User clicks on Flooring Group Link under Community Management$/, async function () {
+    await HomePage.clickingOnFlooringGroupLinkCM();
 })
-Then(/^the Community Lifestyle Options list page is displayed$/,  function(){
-    expectToHaveTitle('Lifestyle Options - HDS');
+Then(/^the Community Flooring Group list page is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Flooring Group Setup - HDS');
 })
-When(/^the Open button is clicked for a randomly selected LSO in the community LSO page$/, function() {
-    HomePage.clickingOnOpenBtnInLSOCommunityPage();
+When(/^User clicks on Lifestyle Options Link under CM$/, async function () {
+    await HomePage.clickingOnLifestyleOptionsLinkCM();
 })
-Then(/^the Community LSO editor page is loaded$/,  function(){
-    expectToHaveTitle('Lifestyle Option Editor - HDS');
+Then(/^the Community Lifestyle Options list page is displayed$/, async function () {
+    await expectToHaveTitle('Lifestyle Options - HDS');
 })
-When(/^the New button is clicked in the community LSO page$/, function() {
-    HomePage.clickingOnNewBtnInCommunityLSOPage();
+When(/^the Open button is clicked for a randomly selected LSO in the community LSO page$/, async function () {
+    await HomePage.clickingOnOpenBtnInLSOCommunityPage();
 })
-When(/^User clicks on Lifestyle Options (.+) under Community Management$/, function(link){
-    HomePage.clickingOnLSOOptions (link);
+Then(/^the Community LSO editor page is loaded$/, async function () {
+    await expectToHaveTitle('Lifestyle Option Editor - HDS');
 })
-Then(/^the Community Lifestyle Options (.+) is loaded$/,  function(linkpage){
-    expectToHaveTitle(linkpage);    
+When(/^the New button is clicked in the community LSO page$/, async function () {
+    await HomePage.clickingOnNewBtnInCommunityLSOPage();
 })
-When(/^User clicks on Homesite Link under Community Management$/,  function(){
-    HomePage.clickingOnHomesiteSetupLinkCM();
+When(/^User clicks on Lifestyle Options (.+) under Community Management$/, async function (link) {
+    await HomePage.clickingOnLSOOptions(link);
 })
-Then(/^the Community Homesite Setup page is loaded$/,  function(){
-    expectToHaveTitle('Homesite Setup - HDS');
+Then(/^the Community Lifestyle Options (.+) is loaded$/, async function (linkpage) {
+    await expectToHaveTitle(linkpage);
 })
-When(/^the Edit button for the first homesite listed in the commmunity Homesite setup page is clicked$/, function(){
-    HomePage.clickingOnEditButtonInHomesiteSetupPageCM();
+When(/^User clicks on Homesite Link under Community Management$/, async function () {
+    await HomePage.clickingOnHomesiteSetupLinkCM();
 })
-Then(/^the Community Homesite Editor page is loaded$/,  function() {
-    expectToHaveTitle('HDS (QA) - Homesite Information - HDS');
+Then(/^the Community Homesite Setup page is loaded$/, async function () {
+    await expectToHaveTitle('Homesite Setup - HDS');
 })
-When(/^the New button is clicked in the commmunity Homesite setup page$/, function() {
-    HomePage.clickingOnNewBtnInHomesiteSetupCM();
+When(/^the Edit button for the first homesite listed in the commmunity Homesite setup page is clicked$/, async function () {
+    await HomePage.clickingOnEditButtonInHomesiteSetupPageCM();
 })
-When(/^User clicks on Copy Utilities Link under Community Management$/,  function(){
-    HomePage.clickingOnCopyUtilityCM();
+Then(/^the Community Homesite Editor page is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Homesite Information - HDS');
 })
-Then(/^the Community Copy Utilities page is loaded$/,  function(){
-    expectToHaveTitle('Data Management Community Copy - HDS');
+When(/^the New button is clicked in the commmunity Homesite setup page$/, async function () {
+    await HomePage.clickingOnNewBtnInHomesiteSetupCM();
 })
-When(/^User clicks on Flooring Extra rules Link under Community Management$/, function(){
-    HomePage.clickingOnFlooringExtraRules();
+When(/^User clicks on Copy Utilities Link under Community Management$/, async function () {
+    await HomePage.clickingOnCopyUtilityCM();
 })
-Then(/^the Community Flooring Extra rules page is loaded$/, function(){
-    expectToHaveTitle ('Flooring Extra Rules - HDS')
+Then(/^the Community Copy Utilities page is loaded$/, async function () {
+    await expectToHaveTitle('Data Management Community Copy - HDS');
 })
-When(/^the New button is clicked in the Flooring Extra Rules list page$/, function() {
-    HomePage.clickingOnNewBtnInFlooringExtraRules();
+When(/^User clicks on Flooring Extra rules Link under Community Management$/, async function () {
+    await HomePage.clickingOnFlooringExtraRules();
 })
-Then(/^the Flooring Extra Rules Editor page is loaded$/,  function() {
-    expectToHaveTitle('HDS (QA) - Flooring Extra Rules Editor - HDS');
+Then(/^the Community Flooring Extra rules page is loaded$/, async function () {
+    expectToHaveTitle('Flooring Extra Rules - HDS')
 })
-When(/^the first flooring extra rule is opened from the Flooring Extra Rules list page$/, function() {
-    HomePage.clickingOnOpenBtnFlooringExtraRules();
+When(/^the New button is clicked in the Flooring Extra Rules list page$/, async function () {
+    await HomePage.clickingOnNewBtnInFlooringExtraRules();
 })
-When(/^the 'Change Plans and Takeoffs' button is clicked in the Flooring Extra Rules Editor Page$/, function() {
-    HomePage.clickingOnChangeplansTakeoffsBtn();
+Then(/^the Flooring Extra Rules Editor page is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Flooring Extra Rules Editor - HDS');
 })
-Then(/^the Change Plans and Takeoffs dialog is displayed in the Flooring Extra Rules Editor Page$/, function() {
-    HomePage.validateChangeplansTakeoffsModalIsDisplayed();
+When(/^the first flooring extra rule is opened from the Flooring Extra Rules list page$/, async function () {
+    await HomePage.clickingOnOpenBtnFlooringExtraRules();
 })
-When(/^the 'New' button is clicked in the Floor Plan List page$/, function() {
-    HomePage.clickingOnNewBtnInFloorPlans();
+When(/^the 'Change Plans and Takeoffs' button is clicked in the Flooring Extra Rules Editor Page$/, async function () {
+    await HomePage.clickingOnChangeplansTakeoffsBtn();
 })
-Then(/^the Community Floor Plan Editor page is loaded$/,  function() {
-    expectToHaveTitle('Floor Plan Editor - HDS');
-}) 
-When(/^the 'Edit' button is clicked for the first plan listed in the Floor Plan List page$/, function() {
-    HomePage.clickingOnEditBtnInFloorPlans();
+Then(/^the Change Plans and Takeoffs dialog is displayed in the Flooring Extra Rules Editor Page$/, async function () {
+    await HomePage.validateChangeplansTakeoffsModalIsDisplayed();
 })
-When(/^the 'Upload New' link is clikced in the Community Floor Plan Editor page$/, function() {
-    HomePage.clickingOnUploadNewLink();
+When(/^the 'New' button is clicked in the Floor Plan List page$/, async function () {
+    await HomePage.clickingOnNewBtnInFloorPlans();
 })
-Then(/^A new window for uploading new tracer diagram to the community floor plan editor page is displayed$/, function(){
-    HomePage.validateNewWindowForUploadingTracerDiagramIsDisplayed();
+Then(/^the Community Floor Plan Editor page is loaded$/, async function () {
+    await expectToHaveTitle('Floor Plan Editor - HDS');
 })
-When(/^the 'Update Image' link is clicked for the first diagram listed in the Community Floor Plan Editor page$/, function() {
-    HomePage.clickingOnUpdateDiagramLink();
+When(/^the 'Edit' button is clicked for the first plan listed in the Floor Plan List page$/, async function () {
+    await HomePage.clickingOnEditBtnInFloorPlans();
 })
-When(/^the 'Import Diagrams' link is clikced in the Community Floor Plan Editor page$/, function() {
-    HomePage.clickingOnImportDiagrams();
+When(/^the 'Upload New' link is clikced in the Community Floor Plan Editor page$/, async function () {
+    await HomePage.clickingOnUploadNewLink();
 })
-Then(/^A new window for importing tracer diagrams to the community floor plan editor page is displayed$/, function(){
-    HomePage.validateNewWindowForImportingTracerDiagrams();
+Then(/^A new window for uploading new tracer diagram to the community floor plan editor page is displayed$/, async function () {
+    await HomePage.validateNewWindowForUploadingTracerDiagramIsDisplayed();
 })
-When(/^the 'Edit' link is clicked for the first diagram listed in the Community Floor Plan Editor page$/, function() {
-    HomePage.clickingOnEditLinkFloorPlanListpage();
+When(/^the 'Update Image' link is clicked for the first diagram listed in the Community Floor Plan Editor page$/, async function () {
+    await HomePage.clickingOnUpdateDiagramLink();
 })
-Then(/^A Tracer diagram editor window is displayed for the floor plan$/, function() {
-    HomePage.validateTracerDiagramEditorWindowIsDisplayed();
+When(/^the 'Import Diagrams' link is clikced in the Community Floor Plan Editor page$/, async function () {
+    await HomePage.clickingOnImportDiagrams();
 })
-When(/^the 'Create Diagram' link is clicked for the first background Image listed in the Community Floor Plan Editor page$/, function() {
-    HomePage.clickingOnCreateDiagramLink();
+Then(/^A new window for importing tracer diagrams to the community floor plan editor page is displayed$/, async function () {
+    await HomePage.validateNewWindowForImportingTracerDiagrams();
 })
-When(/^the Copy button is clicked in the Community Floor Plan list page$/, function() {
-    HomePage.clickingOnCopyBtnInFloorPlanListPage();
+When(/^the 'Edit' link is clicked for the first diagram listed in the Community Floor Plan Editor page$/, async function () {
+    await HomePage.clickingOnEditLinkFloorPlanListpage();
 })
-Then(/^the Floor Plan Copy page for the community is loaded$/, function() {
-    expectToHaveTitle('Floor Plan Copy - HDS');
+Then(/^A Tracer diagram editor window is displayed for the floor plan$/, async function () {
+    await HomePage.validateTracerDiagramEditorWindowIsDisplayed();
 })
-When(/^the 'Rooms' button is clicked for the first plan listed in the Floor Plan List page$/, function() {
-    HomePage.clickingOnRoomsLink();
+When(/^the 'Create Diagram' link is clicked for the first background Image listed in the Community Floor Plan Editor page$/, async function () {
+    await HomePage.clickingOnCreateDiagramLink();
 })
-Then(/^the room editor page for the Community floor plan is loaded$/, function() {
-    expectToHaveTitle('Counter & Wall Room Editor - HDS');
+When(/^the Copy button is clicked in the Community Floor Plan list page$/, async function () {
+    await HomePage.clickingOnCopyBtnInFloorPlanListPage();
 })
-When(/^the Add New Room button is clicked in the Room editor page for the community floor plan$/, function(){
-    HomePage.clickingOnAddNewRoom();
+Then(/^the Floor Plan Copy page for the community is loaded$/, async function () {
+    await expectToHaveTitle('Floor Plan Copy - HDS');
 })
-Then(/^A new row is added in the Room editor page of the community floor plan$/, function() {
-    HomePage.validateNewRowIsAddedInRoomEditorPage();
-}) 
-When(/^the takeoff option in the Flooring drop down of the first floor plan listed is clicked$/, function() {
-    HomePage.clickingOnTakeOffOptionInTheFlooringDD();
+When(/^the 'Rooms' button is clicked for the first plan listed in the Floor Plan List page$/, async function () {
+    await HomePage.clickingOnRoomsLink();
 })
-Then(/^the takeoff page for the community floor plan is loaded$/, function() { 
-    expectToHaveTitle('HDS (QA) - Community Floor Plan Take-offs - HDS')
+Then(/^the room editor page for the Community floor plan is loaded$/, async function () {
+    await expectToHaveTitle('Counter & Wall Room Editor - HDS');
 })
-When(/^the 'Allowance Comparison' button is clicked in the commpunity floorplan Takeoffs page$/, function() {
-    HomePage.clickingOnAllowanceComaparisonBtn();
+When(/^the Add New Room button is clicked in the Room editor page for the community floor plan$/, async function () {
+    await HomePage.clickingOnAddNewRoom();
 })
-Then(/^the Allowance Comparison modal is displayed in the Community floorplan Takeoffs page$/, function() {
-    HomePage.validateAllowanceComparisonModalIsDisplayed();
+Then(/^A new row is added in the Room editor page of the community floor plan$/, async function () {
+    await HomePage.validateNewRowIsAddedInRoomEditorPage();
 })
-When(/^the edit rule button is clicked for a randomly selected room in the community floorplan takeoff page$/, function() {
-    HomePage.clickingOnEditRuleBtn();
+When(/^the takeoff option in the Flooring drop down of the first floor plan listed is clicked$/, async function () {
+    await HomePage.clickingOnTakeOffOptionInTheFlooringDD();
 })
-Then(/^the Edit Takeoff Extra Rule modal is displayed in the community floorplan takeoff page$/, function() {
-    HomePage.validateEditRulesMoadlIsDisplayed();
+Then(/^the takeoff page for the community floor plan is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Community Floor Plan Take-offs - HDS')
 })
-When(/^the Add Takeoff button is clicked in the community flooring takeoff page$/, function() {
-    HomePage.clickingOnAddTakeOffBtn();
+When(/^the 'Allowance Comparison' button is clicked in the commpunity floorplan Takeoffs page$/, async function () {
+    await HomePage.clickingOnAllowanceComaparisonBtn();
 })
-Then(/^a new row is added to the takeoff table of the community flooring takeoff page$/, function() {
-    HomePage.validateNewRowIsAddedToTheTakeoffTable();
+Then(/^the Allowance Comparison modal is displayed in the Community floorplan Takeoffs page$/, async function () {
+    await HomePage.validateAllowanceComparisonModalIsDisplayed();
 })
-When(/^the 'Alternate Room Configuration' button is clicked in the Community floor plan take off page$/, function() {
-    HomePage.clickingOnAlterntRmconfigBtn();
+When(/^the edit rule button is clicked for a randomly selected room in the community floorplan takeoff page$/, async function () {
+    await HomePage.clickingOnEditRuleBtn();
 })
-Then(/^The Alternate Room Configuration page of the community floor plan is loaded$/, function() {
-    expectToHaveTitle('Alternate Room Configurations - HDS');
+Then(/^the Edit Takeoff Extra Rule modal is displayed in the community floorplan takeoff page$/, async function () {
+    await HomePage.validateEditRulesMoadlIsDisplayed();
 })
-When(/^the Control option in the Flooring drop down of the first floor plan listed is clicked$/, function() {
-    HomePage.clickingOnControlOptionInFlooringDD();
+When(/^the Add Takeoff button is clicked in the community flooring takeoff page$/, async function () {
+    await HomePage.clickingOnAddTakeOffBtn();
 })
-Then(/^Product control By Area page of the selected Community floor plan is loaded$/, function() {
-    expectToHaveTitle('HDS (QA) - Product Control by Area - HDS');
+Then(/^a new row is added to the takeoff table of the community flooring takeoff page$/, async function () {
+    await HomePage.validateNewRowIsAddedToTheTakeoffTable();
 })
-When(/^the Import Template option in the Window Treatments drop down of the first floor plan listed is clicked$/, function() {
-    HomePage.clickingOnImportTemplateOption();
+When(/^the 'Alternate Room Configuration' button is clicked in the Community floor plan take off page$/, async function () {
+    await HomePage.clickingOnAlterntRmconfigBtn();
 })
-Then(/^the Import Window Treatement Template modal is displayed in the Community floorplan list page$/, function() {
-    HomePage.validateImportWindowTreatementTemplateModalIsDisplayed();
+Then(/^The Alternate Room Configuration page of the community floor plan is loaded$/, async function () {
+    await expectToHaveTitle('Alternate Room Configurations - HDS');
 })
-When(/^the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked$/, function(){
-    HomePage.clickingOnStructureOptionCWDD();
+When(/^the Control option in the Flooring drop down of the first floor plan listed is clicked$/, async function () {
+    await HomePage.clickingOnControlOptionInFlooringDD();
 })
-Then(/^the community Counter and Wall structure page for the floor plan is loaded$/,  function(){
-    expectToHaveTitle('Floorplan Structure Editor - HDS');
+Then(/^Product control By Area page of the selected Community floor plan is loaded$/, async function () {
+    await expectToHaveTitle('HDS (QA) - Product Control by Area - HDS');
 })
-Given(/^all the rooms are expanded in the community CW structure page$/, function() {
-    HomePage.clickingOnExpandAllRoomsBtn();
+When(/^the Import Template option in the Window Treatments drop down of the first floor plan listed is clicked$/, async function () {
+    await HomePage.clickingOnImportTemplateOption();
 })
-When(/^the copy button for the first area displayed is clicked in the community CW structure page$/, function() {
-    HomePage.clickingOnCopyBtnAreaInCWStructre();
+Then(/^the Import Window Treatement Template modal is displayed in the Community floorplan list page$/, async function () {
+    await HomePage.validateImportWindowTreatementTemplateModalIsDisplayed();
 })
-Then(/^the modal for copying area is displayed in the community CW structure page$/, function() {
-    HomePage.validateCopyAreaModalIsDisplayed();
+When(/^the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked$/, async function () {
+    await HomePage.clickingOnStructureOptionCWDD();
 })
-Then(/^all the rooms in the CW community strucutre page are expanded$/, function() {
-    HomePage.validateAllTheRoomsAreExpanded();
+Then(/^the community Counter and Wall structure page for the floor plan is loaded$/, async function () {
+    await expectToHaveTitle('Floorplan Structure Editor - HDS');
 })
-When(/^the Collapse All button is clicked in the CW community strucutre page$/, function() {
-    HomePage.clickingOnCollapseRoomBtn();
+Given(/^all the rooms are expanded in the community CW structure page$/, async function () {
+    await HomePage.clickingOnExpandAllRoomsBtn();
 })
-Then(/^all the rooms in the CW community strucutre page are collapsed$/, function() {
-    HomePage.validateAllTheRoomsAreCollapsed();
+When(/^the copy button for the first area displayed is clicked in the community CW structure page$/, async function () {
+    await HomePage.clickingOnCopyBtnAreaInCWStructre();
 })
-When(/^the 'Add New Room' button is clicked in the Community CW Strucutre page$/, function() {
-    HomePage.clickingOnAddNewRoomBtnCWStrucutrePage();
+Then(/^the modal for copying area is displayed in the community CW structure page$/, async function () {
+    await HomePage.validateCopyAreaModalIsDisplayed();
 })
-Then(/^the modal for adding new room to the Community CW structure page is displayed$/, function(){
-    HomePage.validateAddNewRoomModalIsDisplayed();
+Then(/^all the rooms in the CW community strucutre page are expanded$/, async function () {
+    await HomePage.validateAllTheRoomsAreExpanded();
 })
-When(/^the 'Details' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked$/, function(){
-    HomePage.clickingOnDetailsOptionCWDropdown();
+When(/^the Collapse All button is clicked in the CW community strucutre page$/, async function () {
+    await HomePage.clickingOnCollapseRoomBtn();
 })
-Then(/^the community Counter and Wall details page for the floor plan is loaded$/, function() {
-    expectToHaveTitle('Room Detail Editor - HDS');
+Then(/^all the rooms in the CW community strucutre page are collapsed$/, async function () {
+    await HomePage.validateAllTheRoomsAreCollapsed();
 })
-When(/^the Expand All Rooms button is clicked in the CW community details page$/, function()  {
-    HomePage.clickingOnExpandAllRoomsBtn();
+When(/^the 'Add New Room' button is clicked in the Community CW Strucutre page$/, async function () {
+    await HomePage.clickingOnAddNewRoomBtnCWStrucutrePage();
 })
-Then(/^all the rooms in the CW community details page are expanded$/, function()  {
+Then(/^the modal for adding new room to the Community CW structure page is displayed$/, async function () {
+    await HomePage.validateAddNewRoomModalIsDisplayed();
+})
+When(/^the 'Details' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked$/, async function () {
+    await HomePage.clickingOnDetailsOptionCWDropdown();
+})
+Then(/^the community Counter and Wall details page for the floor plan is loaded$/, async function () {
+    await expectToHaveTitle('Room Detail Editor - HDS');
+})
+When(/^the Expand All Rooms button is clicked in the CW community details page$/, async function () {
+    await HomePage.clickingOnExpandAllRoomsBtn();
+})
+Then(/^all the rooms in the CW community details page are expanded$/, async function () {
     pauseBrowser(15000);
-    HomePage.validateAllRoomsexpandedInCWDetails();
+    await HomePage.validateAllRoomsexpandedInCWDetails();
 })
-When(/^the collapse All button is clicked in the CW community details page$/,  function() {
-    HomePage.clickingOnCollapseRoomBtn();
+When(/^the collapse All button is clicked in the CW community details page$/, async function () {
+    await HomePage.clickingOnCollapseRoomBtn();
 })
-Then(/^all the rooms in the CW community details page are collapsed$/, function() {
-    HomePage.validateAllTheRoomsAreCollapsedDetails();
+Then(/^all the rooms in the CW community details page are collapsed$/, async function () {
+    await HomePage.validateAllTheRoomsAreCollapsedDetails();
 })
-When(/^the View Options button is clicked in the community LSO (.+) page$/, function(link) {
-    HomePage.clickingOnViewOptionsBtnInLSOPage(link);
+When(/^the View Options button is clicked in the community LSO (.+) page$/, async function (link) {
+    await HomePage.clickingOnViewOptionsBtnInLSOPage(link);
 })
-Then(/^the options table is displayed in the community LSO (.+) page$/, function(link) {
-    HomePage.validateOptionsTableIsDisplayedInLSOPage(link);
+Then(/^the options table is displayed in the community LSO (.+) page$/, async function (link) {
+    await HomePage.validateOptionsTableIsDisplayedInLSOPage(link);
 })
-When(/^the history button in the community product setup product editor page is clicked$/, function(){
-    HomePage.clickingOnHistoryBtnProductSetupProductEditorPage();
+When(/^the history button in the community product setup product editor page is clicked$/, async function () {
+    await HomePage.clickingOnHistoryBtnProductSetupProductEditorPage();
 })
-Then(/^the history modal for the selected Product of the community product setup is loaded$/, function() {
-    HomePage.validateHistoryModalProductSetupPage();
+Then(/^the history modal for the selected Product of the community product setup is loaded$/, async function () {
+    await HomePage.validateHistoryModalProductSetupPage();
 })
 
-Then(/^the Report Viewer is successfully generated$/, function(){ 
+Then(/^the Report Viewer is successfully generated$/, async function () {
     buyersReportsPage.validateReportViewer();
 })
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
