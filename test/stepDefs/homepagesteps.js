@@ -67,7 +67,9 @@ When(/^New Edge Type Modal displayed$/, async function () {
 Then(/^Edge Types Edit Modal displayed$/, async function () {
     await HomePage.validateEdgeTypesEditModal();
 })
+
 Then(/^Close (.+) Modal$/, async function (modal) {
+    console.log('modal ----------- ' + modal)
     await HomePage.CloseTheModal(modal);
 })
 
@@ -235,8 +237,8 @@ Then(/^the pattern image in (.+) modal is displayed$/, async function (pattern) 
     await HomePage.validatePatternImgIsDisplayed(pattern);
 })
 
-Then(/^Close the (.+) Modal$/, async function (button) {
-    await HomePage.closeModal(button);
+Then(/^Close (.+) Modal with click$/, async function (button) {
+        await HomePage.closeModal(button);
 })
 
 When(/^the image is clicked in the Pattern Editor modal$/, async function () {

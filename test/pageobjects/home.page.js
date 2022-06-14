@@ -301,7 +301,7 @@ class HomePage extends BasePage {
       "//div[@id='disablePatternModal']//div[@class='modal-body']//div[2]"
     );
   }
-  get closeEditModalBtn() {
+  get closeEditPatModalBtn() {
     return $("div[id='editPatternModal'] a[class='btn']");
   }
   get closeDisableModalBtn() {
@@ -361,6 +361,10 @@ class HomePage extends BasePage {
   get newButton() {
     return $('//a[@class="btn btn-success btn-xs"]');
   }
+  get newButton2() {
+    return $("(//a[normalize-space()='New'])[1]");
+  }
+
   get categoryServiceOffering() {
     return $("//a[text()='Category Service Offering']");
   }
@@ -1113,6 +1117,11 @@ class HomePage extends BasePage {
   get closeNewPattrenModalBtn() {
     return $("//div[@id='newPatternModal']//a[normalize-space()='Close']");
   }
+
+  get closeNewTakeOffModalBtn() {
+    return $("//div[@id='newTakeOffModal']//a[@class='btn'][normalize-space()='Close']");
+  }
+
   get closeAddNewTakeOffModalBtn() {
     return $("//div[@id='newTakeOffModal']//a[normalize-space()='Close']");
   }
@@ -1123,13 +1132,11 @@ class HomePage extends BasePage {
   }
 
   get closeCopyPattrenModalBtn() {
-    return $(
-    "//*[@id='copyPatternModal']/div/div/div[3]/a[1]"    
-    );
+    return $("//*[@id='copyPatternModal']/div/div/div[3]/a[1]");
   }
 
-   // "//div[@class='modal-dialog modal-lg']//a[@class='btn'][normalize-space()='Cancel']"
-  
+  // "//div[@class='modal-dialog modal-lg']//a[@class='btn'][normalize-space()='Cancel']"
+
   get expandAllPattrenAvailBtn() {
     return $("//a[@id='expandAll']");
   }
@@ -1402,17 +1409,10 @@ class HomePage extends BasePage {
         break;
 
       case '"AddNewTakeOff"':
-        await scrollIntoViewfn(await this.closeNewPattrenModalBtn);
-        await waitAndClick(await this.closeNewPattrenModalBtn, "AddNewTakeOff Button");
+        await scrollIntoViewfn(await this.closeNewTakeOffModalBtn);
+        await waitAndClick(await this.closeNewTakeOffModalBtn, "AddNewTakeOff Button");
         break;
-      case '"EditPattern"':
-        await scrollIntoViewfn(await this.closeEditPattrenModalBtn);
-        await waitAndClick(await this.closeEditPattrenModalBtn, "EditPattrenModal Button");
-        break;
-      case '"Copy"':
-        await scrollIntoViewfn(await this.closeCopyPattrenModalBtn);
-        await waitAndClick(await this.closeCopyPattrenModalBtn, "CopyPattern Button");
-        break;
+
       default:
         console.log("default case--modal--------------- " + modalType);
         break;
@@ -1607,21 +1607,40 @@ class HomePage extends BasePage {
     }
   }
 
-  async closeModal(button) {
-    if (button == "Copy") {
+  async closeModal(modalBtn) {
+
+    console.log('modal button -------------' + modalBtn)
+    if (modalBtn == "Copy") {
+
       await scrollIntoViewfn(await this.cancelCopyModalBtn);
       await waitAndClick(await this.cancelCopyModalBtn, "cancel Copy Modal");
       await expectNotToBeDisplayed(await this.copyPatternModal, "Copy pattern modal");
-    } else if (button == "Edit") {
-      await scrollIntoViewfn(await this.closeEditModalBtn);
-      await waitAndClick(await this.closeEditModalBtn, "Edit pattern modal");
+      /*
+      case 'Copy':
+              await scrollIntoViewfn(await this.closeCopyPattrenModalBtn);
+              await waitAndClick(await this.closeCopyPattrenModalBtn, "CopyPattern Button");
+              break;
+      */
+    } else if (modalBtn == "Edit") {
+      await scrollIntoViewfn(await this.closeEditPatModalBtn);
+      await waitAndClick(await this.closeEditPatModalBtn, "Edit pattern modal");
       await expectNotToBeDisplayed(await this.editpatternModal, "edit pattern modal");
-    } else if (button == "Disable") {
+
+
+      /*
+      case '"EditPattern"':
+        await scrollIntoViewfn(await this.closeEditPattrenModalBtn);
+        await waitAndClick(await this.closeEditPattrenModalBtn, "EditPattrenModal Button");
+        break;
+      */
+
+    } else if (modalBtn == "Disable") {
       await scrollIntoViewfn(await this.closeDisableModalBtn);
       await waitAndClick(await this.closeDisableModalBtn, "Disable pattern modal");
       await expectNotToBeDisplayed(await this.disablePatternModal, "edit pattern modal");
     }
   }
+
   async validatePatternImgIsNotDisplayed() {
     await expectNotToBeDisplayed(await this.patternImg, "  pattern image");
   }
@@ -1656,14 +1675,9 @@ class HomePage extends BasePage {
   }
 
   async validateUploadFieldIsDisplayedInThePatternEditorModal() {
-    await expectToBeDisplayed(
-      await this.fileUploadTxtBox,
-      "upload field in the edit pattern"
-    );
-    let isClickable = await this.fileUploadTxtBox.isClickable();
-    allureReporter.addStep(
-      "upload field in the edit pattern is clickable>>>>" + isClickable
-    );
+    await expectToBeDisplayed(await this.fileUploadTxtBox, "upload field in the edit pattern");
+    let isClickable = (await this.fileUploadTxtBox).isClickable();
+    allureReporter.addStep("upload field in the edit pattern is clickable>>>>" + isClickable);
     return true;
   }
   async clickingOnTaggingProductCategories() {
@@ -1673,7 +1687,7 @@ class HomePage extends BasePage {
     await waitAndClick(await this.buyerTypes, "Buyer types");
   }
   async clickingOnNewButtonInBuyerTypes() {
-    await waitAndClick(await this.newButton2, "New button  in buyer types");
+    await waitAndClick(await this.newButton2, "New button in buyer types");
   }
   async clickingOnOpenButtonInBuyerTypes() {
     await waitAndClick(await this.openButton, "Open button");

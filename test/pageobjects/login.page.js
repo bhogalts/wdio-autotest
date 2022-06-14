@@ -29,7 +29,6 @@ class LoginPage extends BasePage {
     }
 
     async open() {
-
         const signoutLink = await waitUntilElementExist(await this.signoutLink);
         console.log('signOutBtn -------------------' + signoutLink)
         if (!(signoutLink)) {
