@@ -6,7 +6,7 @@
   "scripts": {
     "test": "npx wdio run wdio.conf.js",
     "testondocker": "npx wdio run wdio.docker.conf.js",
-    "test:smoke": "npx wdio run wdio.conf.js --spec .\\test\\features\\clickthrough\\siteAdministrationMenu.feature --cucumberOpts.tagExpression='@bvt1'",
+    "test:bvt": "npx wdio run wdio.conf.js --spec .\\test\\features\\clickthrough\\siteAdministrationMenu.feature --cucumberOpts.tagExpression='@bvt'",
     "generatetestresults": "allure serve"
   },
   "author": "",
