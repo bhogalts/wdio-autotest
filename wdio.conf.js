@@ -35,13 +35,14 @@ exports.config = {
     ],
     maxInstances: 1,
     capabilities: [{
-        maxInstances: 1,
+        maxInstances: 2,
         browserName: testBrowser,
         'goog:chromeOptions': {
             
             // to run chrome headless the following flags are required
             // (see https://developers.google.com/web/updates/2017/04/headless-chrome)
             //args: ['--no-sandbox','--headless','--disable-dev-shm-usage','--window-size=1920x1080'],
+            args: ['--start-maximized','--headless'],
             prefs:{
             'directory_upgrade': true,
             'prompt_for_download': false,
@@ -53,6 +54,7 @@ exports.config = {
     }],
     sync: true,
     logLevel: 'debug',
+    outputDir: "./test/logs",
     bail: 0,
     baseUrl: baseUrl,
     //waitforTimeout: 300000,
