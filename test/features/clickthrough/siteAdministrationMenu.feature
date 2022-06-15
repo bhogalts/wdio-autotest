@@ -8,7 +8,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	# ##SITE ADMINISTRATION MENU======================================================
 
-	@tc:SA_3000 @clickthrough @bvt @siteAdmin 
+	@tc:SA_3000 @clickthrough @siteAdmin
 	Scenario: Verify_Site_Admin_Area_Types_page
 		Given HDS Home page is displayed
 		When  Area Types link under Site Administration Menu is clicked
@@ -16,7 +16,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	#Area Types-New
-	@tc:SA_3001 @clickthrough @bvt @siteAdmin 
+	@tc:SA_3001 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Site_Admin_Area_Types_New
 		#Given HDS Home page is displayed
 		Given Area Types link under Site Administration Menu is clicked
@@ -26,7 +26,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	#Area Types-Edit
-	@tc:SA_3002 @clickthrough @bvt @siteAdmin 
+	@tc:SA_3002 @clickthrough @siteAdmin
 	Scenario: Verify_Site_Admin_Area_Types_Edit
 		#Given HDS Home page is displayed
 		Given Area Types link under Site Administration Menu is clicked
@@ -35,7 +35,7 @@ Feature: BVT Click Through Functionality of HDS application
 		And Close "EditArea" Modal
 
 	#Area Types-Disable
-	@tc:SA_3003 @clickthrough @bvt @siteAdmin 
+	@tc:SA_3003 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Site_Admin_Area_Types_disable
 		# HDS Home page is displayed
 		Given Area Types link under Site Administration Menu is clicked
@@ -51,7 +51,7 @@ Feature: BVT Click Through Functionality of HDS application
 	# 	When the Delete button is clicked for a randomly selected AreaType in the site-level Area Type page
 	# 	Then the modal for deleting an Area type is displayed in the site-level Area Type page
 
-	@tc:SA_3004 @clickthrough @bvt @siteAdmin 
+	@tc:SA_3004 @clickthrough @siteAdmin
 	Scenario: Verify_Site_Admin_Assign_Take_Off_page
 		Given HDS Home page is displayed
 		When  Assign Take Offs page link under Site Administration Menu is clicked
@@ -59,13 +59,13 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	#Assign Take Off--Missing Quantities Report
-	@tc:SA_2064 @clickthrough @bvt @siteAdmin 
+	@tc:SA_2064 @clickthrough @siteAdmin
 	Scenario: Verify_Site_Admin_Assign_Take_Off_Missing_Qty's_Rprt_link
 		#Given HDS Home page is displayed
 		When the Missing Quantities Report link in the Site Admin menu is clicked
 		Then the Report Viewer page loaded
 
-	@tc:SA_2083 @clickthrough @bvt @siteAdmin 
+	@tc:SA_2083 @clickthrough @siteAdmin
 	Scenario: Verify_Site_Admin_Assign_Take_Off_Missing_Qty's_Rprt_link
 		#Given HDS Home page is displayed
 		Given the Missing Quantities Report link in the Site Admin menu is clicked
@@ -73,7 +73,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Then the Report Viewer is successfully generated
 
 	#Assign Take Offs-Edit
-	@tc:SA_2065 @clickthrough @bvt @siteAdmin 
+	@tc:SA_2065 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Site_Admin_Assign_Take_Off_page_edit_bttn
 		#Given HDS Home page is displayed
 		Given Assign Take Offs page link under Site Administration Menu is clicked
@@ -83,7 +83,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	#Assign Take Offs-Disable
-	@tc:SA_2067 @clickthrough @bvt @siteAdmin 
+	@tc:SA_2067 @clickthrough @siteAdmin
 	Scenario: Verify_Site_Admin_Assign_Take_Off_page_disable_bttn
 		# Given HDS Home page is displayed
 		Given  Assign Take Offs page link under Site Administration Menu is clicked
@@ -92,7 +92,7 @@ Feature: BVT Click Through Functionality of HDS application
 		And Close "DisableAssignTakeOff" Modal
 
 	#Assign Take Offs-Add Take Off
-	@tc:SA_2068 @clickthrough @bvt @siteAdmin 
+	@tc:SA_2068 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Site_Admin_Assign_Take_Off_page_add_TakeOff_bttn
 		# Given HDS Home page is displayed
 		Given  Assign Take Offs page link under Site Administration Menu is clicked
@@ -100,16 +100,16 @@ Feature: BVT Click Through Functionality of HDS application
 		Then the Modal for adding a take off is displayed in the site-level Assign Take Offs list page
 		And Close "AddTakeOff" Modal
 
-	@tc:SA_2069 @clickthrough @bvt @siteAdmin 
+	@tc:SA_2069 @clickthrough @siteAdmin
 	Scenario: Verify_Site_Admin_Patterns_page
 		Given HDS Home page is displayed
 		When  Patterns link under Site Administration Menu is clicked
 		Then  Patterns page is loaded
 
-	@tc:SA_2070 @clickthrough @bvt @siteAdmin 
+	@tc:SA_2070 @clickthrough @siteAdmin
 	Scenario: Verify_Site_Admin_Patterns_New_Pattern_bttn
-		Given HDS Home page is displayed
-		And Patterns link under Site Administration Menu is clicked
+		#Given HDS Home page is displayed
+		Given Patterns link under Site Administration Menu is clicked
 		When the New Pattern button is clicked in the site-level Patterns list page
 		Then the New Pattern Modal is displayed in the site-level patterns list page
 		And Close "NewPattern" Modal
@@ -149,14 +149,15 @@ Feature: BVT Click Through Functionality of HDS application
 			| Edit    | Edit_Pattern    |
 			| Disable | Disable_Pattern |
 
-	@tc:2074 @clickthrough @bvt @siteAdmin
+	@tc:2074 @clickthrough @siteAdmin @bvt
 	Scenario: Verify_Site_Admin_Patterns_Edit_uploadNew Image
 		# Given HDS Home page is displayed
-		And Patterns link under Site Administration Menu is clicked
+		Given Patterns link under Site Administration Menu is clicked
 		And Area Type Selected
 		And the Edit button is clicked for a randomly selected Pattern in the site-level Pattern page
 		When the image is clicked in the Pattern Editor modal
 		Then file upload field is displayed in the Pattern editor modal
+		And Close "EditPattern" Modal
 
 	# this scenerio covered in @tc:SA_2073
 	# @tc:2075_2  @clickthrough @bvt @siteAdmin
@@ -167,10 +168,10 @@ Feature: BVT Click Through Functionality of HDS application
 	# 	When the Disable button is clicked for a randomly selected Pattern in the site-level Patterns list page
 	# 	Then the Disable Pattern Modal is displayed in the site-level patterns list page
 
-	@tc:2075_3 @clickthrough @bvt @siteAdmin  
+	@tc:2075_3 @clickthrough @siteAdmin @bvt
 	Scenario: Verify_Site_Admin_Patterns_AddNewTakeOff_Button
 		# Given HDS Home page is displayed
-		And Patterns link under Site Administration Menu is clicked
+		Given Patterns link under Site Administration Menu is clicked
 		And Area Type Selected
 		When the Add New TakeOff button is clicked for a randomly selected Pattern in the site-level Patterns list page
 		Then the Add New TakeOff Modal is displayed in the site-level patterns list page
@@ -179,18 +180,18 @@ Feature: BVT Click Through Functionality of HDS application
 	@tc:2075_4 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Site_Admin_Patterns_Tracer_bttn
 		# Given HDS Home page is displayed
-		And Patterns link under Site Administration Menu is clicked
+		Given Patterns link under Site Administration Menu is clicked
 		And Area Type Selected
 		When the 'Tracer' button is clicked for a randomly selected Pattern in the site-level Patterns list page
 		Then A new window for editing CW Pattern tracer is opened from the Site-Admin Patterns page
 
-	@tc:2075 @clickthrough @bvt @siteAdmin 
+	@tc:2075 @clickthrough @siteAdmin
 	Scenario: Verify_Tagging_Prod_Categories_page
 		# Given HDS Home page is displayed
 		When  Tagging Product Categories page link under Site Administration Menu is clicked
 		Then  Tagging Product Categories page is loaded
 
-	@tc:2076 @clickthrough @bvt @siteAdmin 
+	@tc:2076 @clickthrough @siteAdmin
 	Scenario: Verify_Buyer_Types_page
 		Given HDS Home page is displayed
 		When  Buyer Types Page link under Site Administration Menu is clicked
@@ -198,7 +199,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Buyer Types - New
 	#46
-	@tc:2077 @clickthrough @bvt @siteAdmin 
+	@tc:2077 @clickthrough @siteAdmin
 	Scenario: Verify_Buyer_Types_page_New_bttn
 		# Given HDS Home page is displayed
 		And Buyer Types Page link under Site Administration Menu is clicked
@@ -208,14 +209,14 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Buyer Types - Edit
 	#47
-	@tc:2078 @clickthrough @bvt @siteAdmin 
+	@tc:2078 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Buyer_Types_page_Open
 		Given HDS Home page is displayed
 		And Buyer Types Page link under Site Administration Menu is clicked
 		When the Open button is clicked for a randomly selected Buyer type in the Buyer Types list page
 		Then the Buyer type editor page under Site Admin menu is loaded
 
-	@tc:2079 @clickthrough @bvt @siteAdmin 
+	@tc:2079 @clickthrough @siteAdmin
 	Scenario: Verify_Admin_Category_Svc_Offering_listPage
 		Given HDS Home page is displayed
 		When  Category Service Offering page link under Administration Menu is clicked
@@ -223,7 +224,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Category Svc Offerings - New
 	#50
-	@tc:2080 @clickthrough @bvt @siteAdmin 
+	@tc:2080 @clickthrough @siteAdmin
 	Scenario: Verify_Admin_Category_Svc_Offering_New_bttn
 		# Given HDS Home page is displayed
 		And Category Service Offering page link under Administration Menu is clicked
@@ -232,7 +233,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Category Svc Offerings  - Edit
 	#51
-	@tc:SA_2081 @clickthrough @bvt @siteAdmin 
+	@tc:SA_2081 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Admin_Category_Svc_Offering_Open
 		# Given HDS Home page is displayed
 		And Category Service Offering page link under Administration Menu is clicked
@@ -240,7 +241,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Then the Category Service Offering editor page is loaded
 
 
-	@tc:SA_2082 @clickthrough @bvt @test @security 
+	@tc:SA_2082 @clickthrough @bvt @test @security
 	Scenario: Verify_Admin_Category_Service_Offering_Next_Prev_Pages
 		# Given HDS Home page is displayed
 		And Category Service Offering page link under Administration Menu is clicked
@@ -248,13 +249,13 @@ Feature: BVT Click Through Functionality of HDS application
 		Then Category Service Offering Prev Page button is clicked the page count descreases
 
 
-	@tc:101 @clickthrough @bvt @siteAdmin 
+	@tc:101 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Site_Admin_Edge_Types_page
 		#Given HDS Home page is displayed
 		When Edge Types link under Site Administration Menu is clicked
 		Then Edge Types page is loaded
 
-	@tc:SA_102 @clickthrough @bvt @siteAdmin 
+	@tc:SA_102 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Site_Admin_Edge_Types_page_New_Edge_Type_Modal
 		#Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked
@@ -263,7 +264,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Then New Edge Type Modal displayed
 		And Close "NewEdgeType" Modal
 
-	@tc:SA_103 @clickthrough @bvt @siteAdmin 
+	@tc:SA_103 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Site_Admin_Edge_Types_page_close_Edit_Modal
 		#Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked
@@ -272,7 +273,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Then Edge Types Edit Modal displayed
 		And Close "EditEdgeType" Modal
 
-	@tc:SA_104 @clickthrough @bvt @siteAdmin 
+	@tc:SA_104 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Site_Admin_Edge_Types_page_Close_Subscribers_Modal
 		#Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked
@@ -281,7 +282,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Then Edge Type Subscribers Modal displayed
 		And Close "SubsEdgeType" Modal
 
-	@tc:SA_105 @clickthrough @bvt @siteAdmin 
+	@tc:SA_105 @clickthrough @siteAdmin
 	Scenario: Verify_Site_Admin_Edge_Types_page
 		#Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked
@@ -290,7 +291,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Then Edit Subscribers List modal should only filter the Subscriber Name
 		And Close "SubsEdgeType" Modal
 
-	@tc:SA_106 @clickthrough @bvt @siteAdmin 
+	@tc:SA_106 @clickthrough @siteAdmin
 	Scenario: Verify_Site_Admin_Edge_Types_Disable_Edge
 		#Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked
@@ -299,13 +300,13 @@ Feature: BVT Click Through Functionality of HDS application
 		Then Edge Types Disable Alert displayed
 		And Close the Alert with No button
 
-	@tc:SA_107 @clickthrough @bvt @siteAdmin1 
+	@tc:SA_107 @clickthrough @siteAdmin1
 	Scenario: Verify_Site_Admin_Logo_Management_page
 		Given HDS Home page is displayed
 		When Logo Management link under Site Administration Menu is clicked
 		Then Logo Management page is loaded
 
-	@tc:SA_108 @clickthrough @bvt @siteAdmin1 
+	@tc:SA_108 @clickthrough @bvt @siteAdmin1
 	Scenario: Verify_Site_Admin_Logo_Management_page_New_Logo
 		#Given HDS Home page is displayed
 		Given Logo Management link under Site Administration Menu is clicked
@@ -313,7 +314,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Then the modal for creating new Logo is displayed in the Logo Management page
 		And Close "NewLogoMngt" Modal
 
-	@tc:SA_109 @clickthrough @bvt @siteAdmin1 
+	@tc:SA_109 @clickthrough @bvt @siteAdmin1
 	Scenario: Verify_Site_Admin_Logo_Management_page_Edit_logo
 		#Given HDS Home page is displayed
 		Given Logo Management link under Site Administration Menu is clicked and loaded
@@ -321,14 +322,14 @@ Feature: BVT Click Through Functionality of HDS application
 		Then the modal for Edit Logo is displayed in the Logo Management page
 		And Close "EditLogoMngt" Modal
 
-	@tc:SA_110 @clickthrough @bvt @siteAdmin1 
+	@tc:SA_110 @clickthrough @siteAdmin1
 	Scenario: Verify_Site_Admin_Logo_Management_page_Edit_Assigned_Builders
 		Given Logo Management link under Site Administration Menu is clicked and loaded
 		When the Edit Builders button is clicked in the site-level Logo Management page
 		Then the modal for Edit Assigned Builders is displayed in the Logo Management page
 		And Close "EditBuilders" Modal
 
-	@tc:SA_111 @clickthrough @bvt @siteAdmin1 
+	@tc:SA_111 @clickthrough @siteAdmin1
 	Scenario: Verify_Site_Admin_Logo_Management_page_Edit_Assigned_Builders_Search
 		#Given HDS Home page is displayed
 		Given Logo Management link under Site Administration Menu is clicked and loaded
@@ -338,7 +339,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Then only displayed the searched subscriber
 		And Close "EditBuilders" Modal
 
-	@tc:SA_113 @clickthrough @bvt @siteAdmin1 
+	@tc:SA_113 @clickthrough @siteAdmin1
 	Scenario: Verify_Site_Admin_Logo_Management_page_Delete_logo
 		#Given HDS Home page is displayed
 		Given Logo Management link under Site Administration Menu is clicked and loaded
@@ -346,7 +347,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Then logo Delete confimation Alert displayed
 		And Close the Alert with No button
 
-	@tc:SA_112 @clickthrough @bvt @siteAdmin1 
+	@tc:SA_112 @clickthrough @bvt @siteAdmin1
 	Scenario: Verify_Site_Admin_Option_Filter_Rules_page_Loading
 		Given HDS Home page is displayed
 		When Option Filter Rules link under Site Administration Menu is clicked

@@ -1075,7 +1075,7 @@ class HomePage extends BasePage {
     return $("//div[@id='newEdgeModal']//a[normalize-space()='Close']");
   }
   get closeEditModalBtn() {
-    return $("//div[@id='editEdgeModal']//a[normalize-space()='Close']");
+    return $("//div[@id='editEdgeModal']//a[normalize-space()='Close']")
   }
   get closeEditSubsModalBtn() {
     return $("//div[@id='editSubscribersModal']//a[normalize-space()='Close']");
@@ -1413,6 +1413,11 @@ class HomePage extends BasePage {
         await waitAndClick(await this.closeNewTakeOffModalBtn, "AddNewTakeOff Button");
         break;
 
+      case '"EditPattern"':
+        await scrollIntoViewfn(await this.closeEditPattrenModalBtn);
+        await waitAndClick(await this.closeEditPattrenModalBtn, "EditPattrenModal Button");
+        break;
+
       default:
         console.log("default case--modal--------------- " + modalType);
         break;
@@ -1626,14 +1631,6 @@ class HomePage extends BasePage {
       await waitAndClick(await this.closeEditPatModalBtn, "Edit pattern modal");
       await expectNotToBeDisplayed(await this.editpatternModal, "edit pattern modal");
 
-
-      /*
-      case '"EditPattern"':
-        await scrollIntoViewfn(await this.closeEditPattrenModalBtn);
-        await waitAndClick(await this.closeEditPattrenModalBtn, "EditPattrenModal Button");
-        break;
-      */
-
     } else if (modalBtn == "Disable") {
       await scrollIntoViewfn(await this.closeDisableModalBtn);
       await waitAndClick(await this.closeDisableModalBtn, "Disable pattern modal");
@@ -1676,9 +1673,12 @@ class HomePage extends BasePage {
 
   async validateUploadFieldIsDisplayedInThePatternEditorModal() {
     await expectToBeDisplayed(await this.fileUploadTxtBox, "upload field in the edit pattern");
-    let isClickable = (await this.fileUploadTxtBox).isClickable();
-    allureReporter.addStep("upload field in the edit pattern is clickable>>>>" + isClickable);
-    return true;
+    if ((await this.fileUploadTxtBox).isClickable()) {
+      allureReporter.addStep("upload field in the edit pattern is clickable");
+      return true;
+    } else {
+      allureReporter.addStep("upload field in the edit pattern is NOT clickable");
+    }
   }
   async clickingOnTaggingProductCategories() {
     await waitAndClick(await this.taggingProductCategories, "tagging  Product categories");

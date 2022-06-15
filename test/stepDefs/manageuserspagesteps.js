@@ -1,81 +1,75 @@
 const { When, Then } = require("@cucumber/cucumber");
 const { default: manageusersPage } = require("../pageobjects/manageusers.page");
 
-When(/^the New button is clicked in the Manage Users list page$/, function () {
-  manageusersPage.clickNewUser();
+When(/^the New button is clicked in the Manage Users list page$/, async function () {
+  await manageusersPage.clickNewUser();
 });
 
 Then(/^the User editor page is loaded$/, async function () {
-  manageusersPage.validateUserEditorPageIsloaded();
+  await manageusersPage.validateUserEditorPageIsloaded();
 });
 
 
-Then(/^Click Link to ERP button - ERP Designer Search Modal opens$/, function () {
-  manageusersPage.clickLinktoERPbutton()
+Then(/^Click Link to ERP button - ERP Designer Search Modal opens$/, async function () {
+  await manageusersPage.clickLinktoERPbutton()
 });
 
-Then(/^Click on the search icon ERP designer result populated$/, function () {
-  manageusersPage.clickErpDesignerSearchIcon();
+Then(/^Click on the search icon ERP designer result populated$/, async function () {
+  await manageusersPage.clickErpDesignerSearchIcon();
 });
 
-Then(/^Modal is closed by clicking Close link$/, function () {
-  manageusersPage.clickModalCloseLink();
+Then(/^Modal is closed by clicking Close link$/, async function () {
+  await manageusersPage.clickModalCloseLink();
 });
 
-When(/^the New ERP Linked button is clicked in the Manage Users list page$/, function () {
-    manageusersPage.clickNewERPLink();  
-  });
-
-Then(/^The ERP Designer Search modal is displayed and Closed$/, function () {
-  manageusersPage.validateERPsrcpopup();
+When(/^the New ERP Linked button is clicked in the Manage Users list page$/, async function () {
+  await manageusersPage.clickNewERPLink();
 });
 
-Then(/^The ERP Designer Search modal is displayed and Skipped$/, function () {
-  manageusersPage.validateERPsrcpopupSkip();
+Then(/^The ERP Designer Search modal is displayed and Closed$/, async function () {
+  await manageusersPage.validateERPsrcpopup();
 });
 
-When(
-  /^The ERP Designer Search modal is displayed and search button is clicked$/,
-  function () {
-    // manageusersPage.listsOfERPsrci();
-  }
+Then(/^The ERP Designer Search modal is displayed and Skipped$/, async function () {
+  await manageusersPage.validateERPsrcpopupSkip();
+});
+
+When(/^The ERP Designer Search modal is displayed and search button is clicked$/, async function () {
+  // await manageusersPage.listsOfERPsrci();
+}
 );
 
-Then(/^lists of Erp Designer found with search critera$/, function () {
-  manageusersPage.clickSrcButtonAndDisplay();
-  manageusersPage.validateERPSearchPageIsloaded();
+Then(/^lists of Erp Designer found with search critera$/, async function () {
+  await manageusersPage.clickSrcButtonAndDisplay();
+  await manageusersPage.validateERPSearchPageIsloaded();
 });
 
-Then(/^lists of Erp Designer for Next Page displayed$/, function () {
+Then(/^lists of Erp Designer for Next Page displayed$/, async function () {
   console.log("Erp Designer for Next Page");
 });
 
-When(
-  /^the Open button is clicked for the first user listed in the Manage users list page$/,
-  function () {
-    manageusersPage.clickFirstRecordFromManageUsers();
-  }
+When(/^the Open button is clicked for the first user listed in the Manage users list page$/, async function () {
+  await manageusersPage.clickFirstRecordFromManageUsers();
+}
 );
 
-When(
-  /^the Next Page button is clicked in the Manage Users list page$/,
-  function () {
-    //manageusersPage.validateERPSearchPageIsloaded();
-    manageusersPage.clickNextPageButton();
-    manageusersPage.validateNextButton();
-  }
+When(/^the Next Page button is clicked in the Manage Users list page$/, async function () {
+  //await manageusersPage.validateERPSearchPageIsloaded();
+  await manageusersPage.clickNextPageButton();
+  await manageusersPage.validateNextButton();
+}
 );
 
-When(/^the back button clicked$/, function () {
+When(/^the back button clicked$/, async function () {
   //manageusersPage.backButton();
-  manageusersPage.ValidateBackButton();
+  await manageusersPage.ValidateBackButton();
 });
 
-When(/^Next Page button is clicked the page count increases$/, function () {
-    manageusersPage.clickNextPageButton()
+When(/^Next Page button is clicked the page count increases$/, async function () {
+  await manageusersPage.clickNextPageButton()
 });
 
-Then(/^Prev Page button is clicked the page count descreases$/, function () {
-    manageusersPage.clickPreviousPageButton()
+Then(/^Prev Page button is clicked the page count descreases$/, async function () {
+  await manageusersPage.clickPreviousPageButton()
 });
 

@@ -62,123 +62,119 @@ class ManagerUserPage extends BasePage {
   get ERPSearchResult() {
     return $('//*[@id="designerSearchModa"]/div/div/div[2]/table/tbody');
   }
-  get h2div() {return $("(//h2)[1]");
-  }
+  get h2div() { return $("(//h2)[1]"); }
 
-  get linktoERPBtn()            { return $("#linkModal")};
-  get searchERPDesignersBtn()   { return $("#searchERPDesigners")};
-  get searchERPDesignersTbl()   { return $("(//table[@class='table table-condensed'])[1]")};
-  get modalCloseLink()          { return $("//a[normalize-space()='Close']")};
+  get linktoERPBtn() { return $("#linkModal") };
+  get searchERPDesignersBtn() { return $("#searchERPDesigners") };
+  get searchERPDesignersTbl() { return $("(//table[@class='table table-condensed'])[1]") };
+  get modalCloseLink() { return $("//a[normalize-space()='Close']") };
 
 
-  clickNewUser() {
+  async clickNewUser() {
     //console.log("IN NEWUSER");
-    waitAndClick(this.newUserBtn, "New User");
+    await waitAndClick(await this.newUserBtn, "New User");
   }
 
   async validateUserEditorPageIsloaded() {
     //console.log("IN PAGETITLE");
-    expectToHaveTitle(USER_EDITOR_PAGE_TITLE);
+    await expectToHaveTitle(USER_EDITOR_PAGE_TITLE);
   }
 
-  clickNewERPLink() {
-    waitAndClick(this.newERPLinkbtn, "New ERP Linked");
+  async clickNewERPLink() {
+    await waitAndClick(await this.newERPLinkbtn, "New ERP Linked");
   }
 
-  validateERPsrcpopup() {
-    //waitForDisplay(this.erpDesignerSearchText,"ERP Search popup")
-    expectToBeDisplayed(this.erpDesignerSearchText, "ERP Search popup");
-    waitAndClick(this.closeERPsrch, "Close ERP popup");
+  async validateERPsrcpopup() {
+    //waitForDisplay(await this.erpDesignerSearchText,"ERP Search popup")
+    await expectToBeDisplayed(await this.erpDesignerSearchText, "ERP Search popup");
+    await waitAndClick(await this.closeERPsrch, "Close ERP popup");
   }
 
-  validateERPsrcpopupSkip() {
-    //waitForDisplay(this.erpDesignerSearchText,"ERP Search popup")
-    expectToBeDisplayed(this.erpDesignerSearchText, "ERP Search popup");
-    waitAndClick(this.skipERPsrch, "Skip ERP popup");
+  async validateERPsrcpopupSkip() {
+    //waitForDisplay(await this.erpDesignerSearchText,"ERP Search popup")
+    await expectToBeDisplayed(await this.erpDesignerSearchText, "ERP Search popup");
+    await waitAndClick(await this.skipERPsrch, "Skip ERP popup");
   }
 
-  listsOfERPsrci() {
-    //waitForDisplay(this.erpDesignerSearchText,"ERP Search popup")
-    expectToBeDisplayed(this.ValidateERPList, "ERP Search Lists");
-    // waitAndClick(this.closeERPsrch, 'Close ERP popup');
+  async listsOfERPsrci() {
+    //waitForDisplay(await this.erpDesignerSearchText,"ERP Search popup")
+    await expectToBeDisplayed(await this.ValidateERPList, "ERP Search Lists");
+    // await waitAndClick(await this.closeERPsrch, 'Close ERP popup');
   }
 
-  clickFirstRecordFromManageUsers() {
-    waitAndClick(this.firstRecordinManageUsersPage, "First Record");
+  async clickFirstRecordFromManageUsers() {
+    await waitAndClick(await this.firstRecordinManageUsersPage, "First Record");
   }
 
-  clickSearchButton() {
-    waitAndClick(this.searchButton, "Search Button");
+  async clickSearchButton() {
+    await waitAndClick(await this.searchButton, "Search Button");
   }
 
-  clickSrcButtonAndDisplay() {
-    waitAndClick(this.searchButton, "Search Button");
-    // waitForDisplay(this.erpDesignerSearchText,"ERP Sear popup")
+  async clickSrcButtonAndDisplay() {
+    await waitAndClick(await this.searchButton, "Search Button");
+    // waitForDisplay(await this.erpDesignerSearchText,"ERP Sear popup")
   }
   async validateERPSearchPageIsloaded() {
     // console.log('IN PAGETITLE')
-    expectToHaveTitle("ERP Sear");
+    await expectToHaveTitle("ERP Sear");
   }
   async clickSearchButton2() {
-    //expectToBeDisplayed(this.ERPSearchResult, "design extras Editor  Panel")
-    waitUntilElementIsEnabled(this.ERPSearchResult, "ko");
+    //await expectToBeDisplayed(await this.ERPSearchResult, "design extras Editor  Panel")
+    await waitUntilElementIsEnabled(await this.ERPSearchResult, "ko");
   }
 
-
-  clickLinktoERPbutton() {
-    waitAndClick(this.linktoERPBtn, "Link to ERP")
+  async clickLinktoERPbutton() {
+    await waitAndClick(await this.linktoERPBtn, "Link to ERP")
   }
 
-  clickErpDesignerSearchIcon() {
-    waitAndClick(this.searchERPDesignersBtn, 'search ERP Designers');
-    expectToBeDisplayed(this.searchERPDesignersTbl, 'Search result')
+  async clickErpDesignerSearchIcon() {
+    await waitAndClick(await this.searchERPDesignersBtn, 'search ERP Designers');
+    await expectToBeDisplayed(await this.searchERPDesignersTbl, 'Search result')
   }
 
-  clickModalCloseLink(){
-    scrollIntoViewfn(this.modalCloseLink);
-    waitAndClick(this.modalCloseLink, 'Modal Close')
+  async clickModalCloseLink() {
+    await scrollIntoViewfn(await this.modalCloseLink);
+    await waitAndClick(await this.modalCloseLink, 'Modal Close')
   }
 
-  clickNextPageButton() {
-    let i; 
-      for (i = 1; i <= 10; i++) {
-        while (isElmDispalyed(this.nextPageButton)) {
-        waitAndClick(this.nextPageButton, "Next Page");
-        assertEquals(getTextOfElement(this.pageCountLabel), i + 1);
+  async clickNextPageButton() {
+    let i;
+    for (i = 1; i <= 10; i++) {
+      while (await isElmDispalyed(await this.nextPageButton)) {
+        await waitAndClick(await this.nextPageButton, "Next Page");
+        assertEquals(await getTextOfElement(await this.pageCountLabel), i + 1);
         break;
       }
     }
   }
-  clickPreviousPageButton() {
-   
-
-    while (isElmDispalyed(this.prevPageButton)) {
-      let pageCount = getTextOfElement(this.pageCountLabel);
-      pauseBrowser(100);
-      waitAndClick(this.prevPageButton, "Prev Page");      
-      assertEquals(getTextOfElement(this.pageCountLabel), pageCount -1);
+  async clickPreviousPageButton() {
+    while (await isElmDispalyed(await this.prevPageButton)) {
+      let pageCount = await getTextOfElement(await this.pageCountLabel);
+      await pauseBrowser(100);
+      await waitAndClick(await this.prevPageButton, "Prev Page");
+      assertEquals(await getTextOfElement(await this.pageCountLabel), pageCount - 1);
     }
   }
 
-  validateNextButton() {
-    //pauseBrowser(5000);
-    //waitForDisplay(this.erpDesignerSearchText,"ERP Search popup")
-    expectToBeDisplayed(this.validateSecondPageButton, "Second Page Appear");
-    //  waitAndClick(this.closeERPsrch, 'Close ERP popup');
+  async validateNextButton() {
+    //await pauseBrowser(5000);
+    //waitForDisplay(await this.erpDesignerSearchText,"ERP Search popup")
+    await expectToBeDisplayed(await this.validateSecondPageButton, "Second Page Appear");
+    //  await waitAndClick(await this.closeERPsrch, 'Close ERP popup');
   }
   async backButton() {
     console.log("IN NEWUSER");
-    expectToHaveTitle("ERP Sear");
+    await expectToHaveTitle("ERP Sear");
   }
 
-  ValidateBackButton() {
-    movetTowebelm(this.backButtonElm);
-    //pauseBrowser(5000)
+  async validateBackButton() {
+    movetTowebelm(await this.backButtonElm);
+    //await pauseBrowser(5000)
 
     // console.log("IN movetTowebelm 11");
-    waitAndClick(this.backButtonElm, "Back Page Button");
-    browser.refresh();
-    expectToHaveUrlContaining("user_list");
+    await waitAndClick(await this.backButtonElm, "Back Page Button");
+    await browser.refresh();
+    await expectToHaveUrlContaining("user_list");
   }
 }
 

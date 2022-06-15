@@ -238,7 +238,7 @@ Then(/^the pattern image in (.+) modal is displayed$/, async function (pattern) 
 })
 
 Then(/^Close (.+) Modal with click$/, async function (button) {
-        await HomePage.closeModal(button);
+    await HomePage.closeModal(button);
 })
 
 When(/^the image is clicked in the Pattern Editor modal$/, async function () {

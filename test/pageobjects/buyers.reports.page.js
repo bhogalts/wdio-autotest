@@ -22,56 +22,56 @@ class ReportsPage extends BasePage {
 
 
 
-    navigateToPreliminaryDesignSummaryBuyer() {
-        waitAndClick(this.PreliminaryDesignSummaryBuyer, "Design Buyer Summary Report")
+    async navigateToPreliminaryDesignSummaryBuyer() {
+        await waitAndClick(await this.PreliminaryDesignSummaryBuyer, "Design Buyer Summary Report")
     }
 
-    setServiceOfferingToViewReport(svcOffering) {
-        selectByTxt(this.ddlServiceOffering, svcOffering, svcOffering);
+    async setServiceOfferingToViewReport(svcOffering) {
+        await selectByTxt(await this.ddlServiceOffering, svcOffering, svcOffering);
     }
 
-    calcualteAndViewReport() {
-        waitAndClick(this.recalcualteReportValue, "Recalcualte");
+    async calcualteAndViewReport() {
+        await waitAndClick(await this.recalcualteReportValue, "Recalcualte");
     }
 
-    calculateAndViewPDFReport() {
-        waitAndClick(this.recalculatePDF, "Recalcualte PDF Report")
+    async calculateAndViewPDFReport() {
+        await waitAndClick(await this.recalculatePDF, "Recalcualte PDF Report")
     }
 
     async validateReportViewer() {
         // waitUntilElementIsDisplayed(this.pdfCreated,"Missing Quantities report container")
-        browser.switchToFrame(this.PDFiFrame);
+        await browser.switchToFrame(await this.PDFiFrame);
         let reportPageHeadingText = await getTextOfElement(await this.PDFiFrameHeading);
 
         //console.log('browser.getTitle()------------- '+ browser.getTitle())
         if (reportPageHeadingText == undefined) {
-            isElmDispalyed(this.EmbedPlayer);
-            markTestPassed("Missing Quantities report")
+            await isElmDispalyed(await this.EmbedPlayer);
+            await markTestPassed("Missing Quantities report")
         } else if (reportPageHeadingText != undefined && reportPageHeadingText.indexOf('504') == -1) {
-            markTestFailed("Missing Quantities report")
+            await markTestFailed("Missing Quantities report")
         }
 
     }
 
-    getFlooringQuoteCalculator() {
-        waitAndClick(this.flooringQuoteCalculator, "Flooring Quote Calculator Breakdown")
+    async getFlooringQuoteCalculator() {
+        await waitAndClick(await this.flooringQuoteCalculator, "Flooring Quote Calculator Breakdown")
     }
 
-    validateFlooringQuoteBreakDownReportIsDownloaded() {
-        quotePage.validateDownloadedFilesFor('Job');
+    async validateFlooringQuoteBreakDownReportIsDownloaded() {
+        await quotePage.validateDownloadedFilesFor('Job');
         //waitForFileToDownload(FLOORING_QUOTE_FILE_NAME);
     }
 
-    navigateToJobDetailsReport() {
-        waitAndClick(this.jobDetailedReport, "Job Details Report")
+    async navigateToJobDetailsReport() {
+        await waitAndClick(await this.jobDetailedReport, "Job Details Report")
     }
 
-    navigateToParticipantReport() {
-        waitAndClick(this.participantReport, "Design Summary Participant")
+    async navigateToParticipantReport() {
+        await waitAndClick(await this.participantReport, "Design Summary Participant")
     }
 
-    navigateToBuyerDesignSummary() {
-        waitAndClick(this.buyerDesignSummary, "Design Summary - Buyer")
+    async navigateToBuyerDesignSummary() {
+        await waitAndClick(await this.buyerDesignSummary, "Design Summary - Buyer")
     }
 
 
