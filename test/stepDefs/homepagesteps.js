@@ -347,7 +347,7 @@ When(/^ERP Available branches model popped up ErpImportMessageDialogOpen$/, asyn
     await HomePage.valiadteErpImportMessageDialogModalOpen();
 })
 When(/^drop down install for (.+) clicked$/, async function (Service_Offering) {
-    await HomePage.ClickOnFlrgInstallWasteFactor2(Service_Offering);
+    await HomePage.clickOnFlrgInstallWasteFactor2(Service_Offering);
 })
 Then(/^drop down for showing max install Method waste factor is displayed$/, async function () {
     await HomePage.valiadteInstallWasteFactorTablePanelIsDisplayed();
@@ -366,10 +366,10 @@ Then(/^Pattern Availability page is loaded$/, async function () {
 })
 
 Then(/^Expand All button is clicked pattren images appear for every block$/, async function () {
-    await HomePage.ClickPattrenAvailabilityExpandAllBtn();
+    await HomePage.clickPattrenAvailabilityExpandAllBtn();
 })
 Then(/^Collapse All button is clicked pattren images disappear for every block$/, async function () {
-    await HomePage.ClickPattrenAvailabilityCollapseAllBtn();
+    await HomePage.clickPattrenAvailabilityCollapseAllBtn();
 })
 
 When(/^Flooring Groups page link under Administration Menu is clicked$/, async function () {
@@ -518,15 +518,15 @@ When(/^the Open button for the first product listed in the Product list page is 
 })
 When(/^clicking on the Cost Tab$/, async function () {
     await HomePage.clickingOnCostTab();
-    pauseBrowser(5000);
+    pauseBrowser(500);
 })
 When(/^clicking on the Summary Tab$/, async function () {
     await HomePage.clickingOnSummaryTab();
-    pauseBrowser(5000);
+    pauseBrowser(500);
 })
 When(/^clicking on the Details Tab$/, async function () {
     await HomePage.clickingOnDetailsTab();
-    pauseBrowser(5000);
+    pauseBrowser(500);
 })
 When(/^Check the data on product editor page under Summary Table$/, async function () {
     await HomePage.validateDataOnSummaryTable();
@@ -706,7 +706,7 @@ When(/^Communities page link under Design Center Menu is clicked$/, async functi
 Then(/^Communities page of the Design Center Menu is loaded$/, async function () {
     await expectToHaveTitle('HDS (QA) - Communities - HDS')
 })
-When(/^the open button is clicked for Bella Fiore-25522250000 Community in the Design Center Communities list page$/, async function () {
+When(/^the open button is clicked for Bella Fiore-2552225000 Community in the Design Center Communities list page$/, async function () {
     await HomePage.clickingOnOpenButtonInDCCommunities();
 })
 Then(/^the design center community home page is loaded$/, async function () {
@@ -770,7 +770,7 @@ When(/^the view Quote Button is clicked for (.+) service offering in the buyer i
     await HomePage.clickingOnService_Offering(Service_Offering);
 })
 Then(/^The Buyers Report page is loaded for (.+)$/, async function (Service_Offering) {
-    pauseBrowser(5000);
+    pauseBrowser(500);
     await expectToHaveTitle('Buyer Report - HDS');
 })
 When(/^the link for the first tracer diagram listed is clicked in the Buyer Report page$/, async function () {
@@ -881,7 +881,7 @@ Then(/^The active (.+) design scenario page is opened$/, async function (Service
     if (Service_Offering == 'Flooring') {
         await expectToHaveTitle('HDS (QA) - Flooring Selector - HDS')
     } else if (Service_Offering == 'Counter & Wall') {
-        pauseBrowser(5000)
+        pauseBrowser(500)
         await expectToHaveTitle('Counter & Wall Scenario Editor - HDS')
     }
 })
@@ -1277,7 +1277,7 @@ When(/^the Expand All Rooms button is clicked in the CW community details page$/
     await HomePage.clickingOnExpandAllRoomsBtn();
 })
 Then(/^all the rooms in the CW community details page are expanded$/, async function () {
-    pauseBrowser(15000);
+    pauseBrowser(1500);
     await HomePage.validateAllRoomsexpandedInCWDetails();
 })
 When(/^the collapse All button is clicked in the CW community details page$/, async function () {

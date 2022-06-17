@@ -29,6 +29,8 @@ import {
   acceptAlert,
   selectByTxt,
   scrollIntoViewfn,
+  assertTextPresentOnElement
+
 } from "../helpers/customcommands";
 import { default as BasePage } from "./base.page";
 const allureReporter = require("@wdio/allure-reporter").default;
@@ -127,9 +129,7 @@ class HomePage extends BasePage {
     return $('//*[@class="btn btn-info btn-xs"]');
   }
   get SubscriberSearchGoButton() {
-    return $(
-      '//*[@id="editSubscribersModal"]/div/div/div[2]/div[2]/div[3]/div[2]/span/a'
-    );
+    return $('//*[@id="editSubscribersModal"]/div/div/div[2]/div[2]/div[3]/div[2]/span/a');
   }
   get EdgeTypeSubscribersButton() {
     return $("(//a[@title='Subscribers List'])[1]");
@@ -141,9 +141,7 @@ class HomePage extends BasePage {
     return $("//input[@id='SearchBuilderText']");
   }
   get SubscribersBuilderGoButton() {
-    return $(
-      "//body[1]/form[1]/div[3]/div[1]/div[2]/div[3]/div[1]/div[1]/div[2]/div[2]/div[2]/div[2]/span[1]/a[1]"
-    );
+    return $("//body[1]/form[1]/div[3]/div[1]/div[2]/div[3]/div[1]/div[1]/div[2]/div[2]/div[2]/div[2]/span[1]/a[1]");
   }
   get newButton() {
     return $("//a[@title='New']");
@@ -1130,9 +1128,12 @@ class HomePage extends BasePage {
       "//div[@data-bind='foreach: patternarray']//a[normalize-space()='Close']"
     );
   }
-
+  
   get closeCopyPattrenModalBtn() {
     return $("//*[@id='copyPatternModal']/div/div/div[3]/a[1]");
+  }
+   get closeEditTakeoffExtraRuleModalBtn() {
+    return $("//button[@data-bind='click: $root.closeRulesDialog']");
   }
 
   // "//div[@class='modal-dialog modal-lg']//a[@class='btn'][normalize-space()='Cancel']"
@@ -1207,7 +1208,7 @@ class HomePage extends BasePage {
       //expectToBeEnabled(await this.productTypeDD1,'Product Type Drop Down');
       await expectToBePresent(await this.makeUnsitedbtn, "make unsuite button");
       await expectToBeDisabled(await this.floorGroupDD1, "Floor Group Drop Down");
-      await pauseBrowser(5000);
+      await pauseBrowser(500);
       const gvalOld = getTextOfElement(
         await this.getFloorGroupVal(await this.floorGroupDD1.getValue())
       );
@@ -1230,7 +1231,7 @@ class HomePage extends BasePage {
       await waitAndClick(await this.signOutOfHDS);
     } else {
       await expectToBeDisabled(await this.floorGroupDD1); // this should be enabled
-      await pauseBrowser(5000);
+      await pauseBrowser(500);
       const groupval = getTextOfElement(
         await this.getFloorGroupVal(await this.floorGroupDD1.getValue())
       );
@@ -1298,7 +1299,7 @@ class HomePage extends BasePage {
   }
   async clcikingOnNewEdgeTypesButton() {
     await waitAndClick(await this.newEdgeTypeButton, "New Edge Types");
-    //await pauseBrowser(5000);
+    //await pauseBrowser(500);
   }
   async clcikingOnEdgeTypesEditButton() {
     await waitAndClick(await this.EdgeTypesEditButton, "Edge Types Edit Button");
@@ -1308,7 +1309,7 @@ class HomePage extends BasePage {
       await this.EdgeTypeSubscribersButton,
       "Edge Type Subscribers Button"
     );
-    //await pauseBrowser(5000);
+    //await pauseBrowser(500);
   }
   async clickingOnSubscribersSearchBox() {
     await waitUntilElementIsDisplayed(
@@ -1320,7 +1321,7 @@ class HomePage extends BasePage {
       await this.SubscriberSearchGoButton,
       "click on Subscriber Search Button"
     );
-    //await pauseBrowser(5000);
+    //await pauseBrowser(500);
   }
   async validateNewEdgeTypesModal() {
     await expectToBeDisplayed(await this.newEdgeModal, "New Edge Modal pop up");
@@ -1418,6 +1419,11 @@ class HomePage extends BasePage {
         await waitAndClick(await this.closeEditPattrenModalBtn, "EditPattrenModal Button");
         break;
 
+        case '"EditTakeoffExtraRule"':
+          await scrollIntoViewfn(await this.closeEditTakeoffExtraRuleModalBtn);
+          await waitAndClick(await this.closeEditTakeoffExtraRuleModalBtn, "EditTakeoffExtraRule Close button");
+          break;
+  
       default:
         console.log("default case--modal--------------- " + modalType);
         break;
@@ -1516,7 +1522,7 @@ class HomePage extends BasePage {
   async clickingOnAssignTakeOffs() {
     await waitAndClick(await this.assignTakeOffs, "Assign Take Offs");
     await waitUntilElementIsDisabled(await this.LoadingGif);
-    await pauseBrowser(10000);
+    // await pauseBrowser(1000);
   }
   async clickingOnMissingQuantitiesReport() {
     await waitAndClick(await this.missingQuantitiesReport, "Missing Quantities Report");
@@ -1736,14 +1742,14 @@ class HomePage extends BasePage {
   }
   async clicikingSubscriberSettingsGlobal() {
     await waitAndClick(await this.globalSettingsPage2, "subscriber settings");
-    // await pauseBrowser(10000)
+    // await pauseBrowser(1000)
   }
   async clicikingSubscriberSettingsERP() {
     await waitAndClick(await this.erpSettingsPage, "subscriber settings");
   }
   async clicikingERPNewButton() {
     await waitAndClick(await this.erpEditNew, "subscriber settings");
-    //await pauseBrowser(10000);
+    //await pauseBrowser(1000);
     // switchToNewWindow();
   }
   async clicikingERPModalSearchButton() {
@@ -1772,20 +1778,20 @@ class HomePage extends BasePage {
     );
   }
   async clickOnFlrgInstallWasteFactor() {
-    await this.flrgInstallWasteFactor.scrollIntoView();
+    (await this.flrgInstallWasteFactor).scrollIntoView();
     await waitAndClick(await this.flrgInstallWasteFactor, "subscriber settings page tab");
-    await pauseBrowser(10000);
+    await pauseBrowser(1000);
   }
   async clickOnFlrgInstallWasteFactor2(Service_Offering) {
-    //await this.flrgInstallWasteFactor.scrollIntoView();
+    //await this.flrgInstallWasteFactor).scrollIntoView();
     if (Service_Offering == "Counter & Wall") {
-      await this.cwInstallWasteFactor.scrollIntoView();
+      (await this.cwInstallWasteFactor).scrollIntoView();
       await waitAndClick(await this.cwInstallWasteFactor, "subscriber settings page tab");
-      //await pauseBrowser(10000);
+      //await pauseBrowser(1000);
     } else if (Service_Offering == "Flooring") {
-      await this.flrgInstallWasteFactor.scrollIntoView();
+      (await this.flrgInstallWasteFactor).scrollIntoView();
       await waitAndClick(await this.flrgInstallWasteFactor, "subscriber settings page tab");
-      //await pauseBrowser(10000);
+      //await pauseBrowser(1000);
     }
   }
   async validatePanelForSubscriberSettingsPageTabIsDisplayed(
@@ -1895,10 +1901,10 @@ class HomePage extends BasePage {
 
   async clickOnViewButton() {
     await waitAndClick(await this.gladesViewbtn, "Glades view button");
-    const handles = browser.getWindowHandles();
+    const handles = await browser.getWindowHandles();
     // console.log('handles.count ------------ '+ handles.length)
-    browser.switchToWindow(handles[1]); // new tab
-    expectToHaveUrlContaining("BuyerReportPopup");
+    await browser.switchToWindow(handles[1]); // new tab
+    await expectToHaveUrlContaining("BuyerReportPopup");
   }
 
   async validateCompleteQuoteIsDisplayed() {
@@ -1998,27 +2004,32 @@ class HomePage extends BasePage {
     );
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
-    await pauseBrowser(15000);
+    //await pauseBrowser(1500);
   }
   async validateSearchFilterProductsIsDisplayedForSN() {
-    await this.styleNumberColumnInTable.scrollIntoView();
-    let text = await this.styleNumberColumnInTable.getText();
-    let isDisplayed = text.includes(await this.getData()["stylenumber"]);
-    allureReporter.addStep(
-      "search filter products according to the given keyword isDisplayed>>>>" +
-      isDisplayed
-    );
-    return isDisplayed;
+    // (await this.styleNumberColumnInTable).scrollIntoView();
+
+    await assertTextPresentOnElement(await this.styleNumberColumnInTable, await this.getData()["stylenumber"])
+    /*
+     let text = (await this.styleNumberColumnInTable).getText();
+     console.log('text ---------  ' + text)
+     let isDisplayed = text.includes(await this.getData()["stylenumber"]);
+      allureReporter.addStep(
+        "search filter products according to the given keyword isDisplayed" +
+        isDisplayed
+      );
+      return isDisplayed;
+      */
   }
   async setValueToStyleTypeTextBox() {
     await sendKeys(await this.styleTypeTextBox, await this.getData()["styletype"], "style type");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
-    await pauseBrowser(10000);
+    // await pauseBrowser(1000);
   }
   async validateSearchFilterProductsIsDisplayedForST() {
-    await pauseBrowser(10000);
-    await this.commercialLevelCutLoop.scrollIntoView();
+    await pauseBrowser(1000);
+    (await this.commercialLevelCutLoop).scrollIntoView();
     await expectToBeDisplayed(
       await this.commercialLevelCutLoop,
       "commercial level cut loop"
@@ -2028,43 +2039,49 @@ class HomePage extends BasePage {
     await sendKeys(await this.styleNameTextBox, await this.getData()["stylename"], "style name");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
-    await pauseBrowser(25000);
+    //await pauseBrowser(2500);
   }
   async validateSearchFilterProductsIsDisplayedForStyleName() {
-    await this.styleNameCoumnInTable.scrollIntoView();
-    let text = await this.styleNameCoumnInTable.getText();
-    let isDisplayed = text.includes(await this.getData()["stylename"]);
-    allureReporter.addStep(
-      "search filter products according to the given keyword isDisplayed>>>>" +
-      isDisplayed
-    );
-    return isDisplayed;
+    // (await this.styleNameCoumnInTable).scrollIntoView();
+
+    await assertTextPresentOnElement(await this.styleNameCoumnInTable, await this.getData()["stylename"])
+
+
+    // let text = (await this.styleNameCoumnInTable).getText();
+    // let isDisplayed = text.includes(await this.getData()["stylename"]);
+    // allureReporter.addStep(
+    //   "search filter products according to the given keyword isDisplayed>>>>" +
+    //   isDisplayed
+    // );
+    // return isDisplayed;
   }
   async setValueToVendorTextBox() {
     await sendKeys(await this.vendorTextBox, await this.getData()["vendor"], "vendor");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
-    //await pauseBrowser(25000);
+    //await pauseBrowser(2500);
   }
   async validateSearchFilterProductsIsDisplayedForVendor() {
-    //await this.arizonaTileLLC.scrollIntoView();
+    //await this.arizonaTileLLC).scrollIntoView();
     await expectToBeDisplayed(await this.arizonaTileLLC, "ARIZONA TILE LLC (11067)");
   }
   async setValueToILGNumberTextBox() {
     await sendKeys(await this.ILGNumber, await this.getData()["ilgnumber"], "ILG Number");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
-    await pauseBrowser(10000);
+    //await pauseBrowser(1000);
   }
   async validateILGNumberColumnInTable() {
-    await this.ILGNumberColumnInTable.scrollIntoView();
-    let text = await this.ILGNumberColumnInTable.getText();
-    let isDisplayed = text.includes(await this.getData()["ilgnumber"]);
-    allureReporter.addStep(
-      "search filter products according to the given keyword isDisplayed>>>>" +
-      isDisplayed
-    );
-    return isDisplayed;
+    // (await this.ILGNumberColumnInTable).scrollIntoView();
+    await assertTextPresentOnElement(await this.ILGNumberColumnInTable, await this.getData()["ilgnumber"])
+
+    // let text = (await this.ILGNumberColumnInTable).getText();
+    // let isDisplayed = text.includes(await this.getData()["ilgnumber"]);
+    // allureReporter.addStep(
+    //   "search filter products according to the given keyword isDisplayed>>>>" +
+    //   isDisplayed
+    // );
+    // return isDisplayed;
   }
   async setValueToProductCategoryTextBox() {
     await sendKeys(
@@ -2074,27 +2091,30 @@ class HomePage extends BasePage {
     );
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
-    await pauseBrowser(20000);
+    //await pauseBrowser(20000);
   }
   async validateSearchFilterProductsIsDisplayedForPC() {
-    await this.hardwood.scrollIntoView();
+    (await this.hardwood).scrollIntoView();
     await expectToBeDisplayed(await this.hardwood, "hardwood");
   }
   async setValueToColorNameTextBox() {
     await sendKeys(await this.colorNameTextBox, await this.getData()["colorname"], "colorName");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
-    await pauseBrowser(15000);
+    //await pauseBrowser(1500);
   }
   async validateSearchFilterProductsIsDisplayedForCN() {
-    await this.colorColumnInTable.scrollIntoView();
-    let text = await this.colorColumnInTable.getText();
-    let isDisplayed = text.includes(await this.getData()["colorname"]);
-    allureReporter.addStep(
-      "search filter products according to the given keyword isDisplayed>>>>" +
-      isDisplayed
-    );
-    return isDisplayed;
+    // (await this.colorColumnInTable).scrollIntoView();
+
+    await assertTextPresentOnElement(await this.colorColumnInTable, await this.getData()["colorname"])
+
+    // let text = (await this.colorColumnInTable).getText();
+    // let isDisplayed = text.includes(await this.getData()["colorname"]);
+    // allureReporter.addStep(
+    //   "search filter products according to the given keyword isDisplayed>>>>" +
+    //   isDisplayed
+    // );
+    // return isDisplayed;
   }
   async clickingOnproductTypes() {
     await waitAndClick(await this.productTypes, "product Types");
@@ -2122,12 +2142,12 @@ class HomePage extends BasePage {
   async clickingOnImportExportXLS() {
     await waitAndClick(await this.importExportButton, "Import/Export Button");
     await waitAndClick(await this.importFromXLS, "Import/Export From XLS");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnExportXLS() {
     await waitAndClick(await this.importExportButton, "Import/Export Button");
     await waitAndClick(await this.exportToXLS, "Export To XLS");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnOpenButtonInInstallmethods() {
     await waitAndClick(await this.openButton, "open button");
@@ -2137,7 +2157,7 @@ class HomePage extends BasePage {
   }
   async clickingOnViewButtonInInstallmethodsEDitorPage() {
     await waitAndClick(await this.viewButton, "view button");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickOnServiceOfferingInInstallMethods(ServiceOffering) {
     if (ServiceOffering == "Counter & Wall") {
@@ -2176,7 +2196,7 @@ class HomePage extends BasePage {
   }
   async clickingOnDeleteButtonInInstallMethodsForFlooring() {
     await waitAndClick(await this.deleteButton2, " delete button");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnDCCommunities() {
     await waitAndClick(await this.DCCommunities, "DC Communities");
@@ -2213,7 +2233,7 @@ class HomePage extends BasePage {
     await waitAndClick(await this.openButton, "open button");
   }
   async clickingOnMonthlyPaymentButton() {
-    await this.monthlyPaymentButton.scrollIntoView();
+    (await this.monthlyPaymentButton).scrollIntoView();
     await waitAndClick(await this.monthlyPaymentButton, "monthly payment button");
     await switchToNewWindow("https://qa.homedesignsystems.com/dc__loan_values.aspx");
   }
@@ -2222,11 +2242,11 @@ class HomePage extends BasePage {
     await switchToPreviousWindow();
   }
   async clickingOnAddAdditionalBuyerButton() {
-    await this.addAdditionalBuyerButton.scrollIntoView();
+    (await this.addAdditionalBuyerButton).scrollIntoView();
     await waitAndClick(await this.addAdditionalBuyerButton, "additional buyer button");
   }
   async clickingOnUpdateCostsButton() {
-    await this.updateCostsButton.scrollIntoView();
+    (await this.updateCostsButton).scrollIntoView();
     await waitAndClick(await this.updateCostsButton, "update costs button");
   }
   async clickingOnUpdateCostsPopUpIsDisplayed() {
@@ -2234,19 +2254,19 @@ class HomePage extends BasePage {
   }
   async clickingOnService_Offering(Service_Offering) {
     if (Service_Offering == "Flooring") {
-      await this.viewQuoteButtonFlooring.scrollIntoView();
+      (await this.viewQuoteButtonFlooring).scrollIntoView();
       await waitAndClick(
         await this.viewQuoteButtonFlooring,
         " view quote button for flooring"
       );
     } else if (Service_Offering == "Counter & Wall") {
-      await this.viewQuoteButtonCW.scrollIntoView();
+      (await this.viewQuoteButtonCW).scrollIntoView();
       await waitAndClick(
         await this.viewQuoteButtonCW,
         " view quote button for counter and wall"
       );
     } else if (Service_Offering == "Lifestyle Options") {
-      await this.viewQuoteButtonLo.scrollIntoView();
+      (await this.viewQuoteButtonLo).scrollIntoView();
       await waitAndClick(
         await this.viewQuoteButtonLo,
         " view quote button for Lifestyle options"
@@ -2258,29 +2278,29 @@ class HomePage extends BasePage {
     switchToNewWindow(
       "https://qa.homedesignsystems.com/dc__floorplan_viewer.aspx?subscriberID=75&quoteid=502463&roomGraphID=152429"
     );
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnCurrentQuoteLinkfor(Service_Offering) {
     if (Service_Offering == "Flooring") {
-      await this.flooringQuoteLink.scrollIntoView();
+      (await this.flooringQuoteLink).scrollIntoView();
       await waitAndClick(await this.flooringQuoteLink, "flooring quote link");
     } else if (Service_Offering == "Counter & Wall") {
-      await this.CWQuoteLink.scrollIntoView();
+      (await this.CWQuoteLink).scrollIntoView();
       await waitAndClick(await this.CWQuoteLink, "CW quote link");
     } else if (Service_Offering == "Lifestyle Options") {
-      await this.LOQuotedLink.scrollIntoView();
+      (await this.LOQuotedLink).scrollIntoView();
       await waitAndClick(await this.LOQuotedLink, "LO quote link");
     }
   }
   async clickingOnScenarioList(Service_Offering) {
     if (Service_Offering == "Flooring") {
-      await this.scenarioListFl.scrollIntoView();
+      (await this.scenarioListFl).scrollIntoView();
       await waitAndClick(await this.scenarioListFl, " scenario list  flooring");
     } else if (Service_Offering == "Counter & Wall") {
-      await this.scenarioListCW.scrollIntoView();
+      (await this.scenarioListCW).scrollIntoView();
       await waitAndClick(await this.scenarioListCW, " scenario list counter & wall");
     } else if (Service_Offering == "Lifestyle Options") {
-      await this.scenarioListLo.scrollIntoView();
+      (await this.scenarioListLo).scrollIntoView();
       await waitAndClick(await this.scenarioListLo, " scenario list   lifestyle options");
     }
   }
@@ -2288,7 +2308,7 @@ class HomePage extends BasePage {
     await waitAndClick(await this.newButton2, " new button");
   }
   async validateFlooringSelectorPage() {
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
     await this.FlSelectorPageHeading.scrollIntoView({ block: "start" });
     await expectToBeDisplayed(
       await this.FlSelectorPageHeading,
@@ -2297,7 +2317,7 @@ class HomePage extends BasePage {
   }
   async clickingOnOpenButtonInActiveService_OfferingDS() {
     await waitAndClick(await this.openButton, " open button");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnSelectionsFl_DC() {
     await waitAndClick(await this.selectionsFl, " selections fl");
@@ -2326,7 +2346,7 @@ class HomePage extends BasePage {
     switchToNewWindow(
       "https://qa.homedesignsystems.com/dc__floorplan_viewer.aspx?subscriberID=75&fdsid=315159&roomGraphID=152429"
     );
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnRoomLink(RoomName) {
     if (RoomName == "Whole House Carpet") {
@@ -2338,22 +2358,22 @@ class HomePage extends BasePage {
   async clickingOnTabInRoomEditor(Tab) {
     if (Tab == "Additional Items") {
       await waitAndClick(await this.addlItemsTab, " additional items  tab");
-      await pauseBrowser(5000);
+      await pauseBrowser(500);
     } else if (Tab == "Adjustments") {
       await waitAndClick(await this.adjustmentsTab, " adjustments tab");
-      await pauseBrowser(5000);
+      await pauseBrowser(500);
     } else if (Tab == "Modify Flooring Selection") {
       await waitAndClick(
         await this.modifyFlooringSelectionTab,
         " modify flooring selection tab"
       );
-      await pauseBrowser(5000);
+      await pauseBrowser(500);
     } else if (Tab == "Room Standards") {
       await waitAndClick(await this.roomStandardsTab, " room standards tab");
-      await pauseBrowser(5000);
+      await pauseBrowser(500);
     } else if (Tab == "Flooring Extras") {
       await waitAndClick(await this.flooringExtrsaTab, " flooring Extras tab");
-      await pauseBrowser(5000);
+      await pauseBrowser(500);
     }
   }
   async validatePanelForTabIsDisplayed(Tab) {
@@ -2412,17 +2432,17 @@ class HomePage extends BasePage {
     await waitAndClick(await this.goButton, "go button  in room editor");
   }
   async clickingOnProductInProductSearchModal() {
-    let text = await this.productInProductSearchModal.getText();
+    let text = (await this.productInProductSearchModal).getText();
     await waitAndClick(
       await this.productInProductSearchModal,
       "product in product search modal"
     );
     await waitAndClick(await this.applyBtn, "apply button");
-    await pauseBrowser(10000);
-    assertEquals(text, await this.selectedProductLabel.getText());
+    await pauseBrowser(1000);
+    assertEquals(text, (await this.selectedProductLabel).getText());
   }
   async validateSelectedProductInTheFlooringRoomEditorPage() {
-    let text = await this.selectedProductLabel.getText();
+    let text = (await this.selectedProductLabel).getText();
     expect(text).to.beEqual(productName);
   }
   async clckingOnCopyBtnInCWScenarioPage() {
@@ -2482,7 +2502,7 @@ class HomePage extends BasePage {
   }
   async clickingOnStandardAreaCW() {
     await waitAndClick(await this.standardArea, "standard area CW");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnChangeLayoutBtn() {
     await waitAndClick(await this.changeLayoutBtn, "change layout button");
@@ -2545,7 +2565,7 @@ class HomePage extends BasePage {
   }
   async clickingOnCommunityTab(CommunityTab) {
     await waitAndClick(await this.getCommunityTab(CommunityTab), CommunityTab);
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async validatePanelForCommunityTabIsDisplayed(CommunityPanel, CommunityTab) {
     if (CommunityTab == "Community Setup") {
@@ -2602,36 +2622,27 @@ class HomePage extends BasePage {
     await expectToBeDisplayed(await this.LSOCutOffPageHeading, "LSOCutOff page heading");
   }
   async clickingOnOpenBtnInLSOCutOffPage() {
-    await this.LSOOpenBtn.scrollIntoView();
+    (await this.LSOOpenBtn).scrollIntoView();
     await waitAndClick(await this.LSOOpenBtn, " open button  in LSO CutOff page");
   }
   async clickingOnProductSetupLinkCM() {
-    await this.productSetup.scrollIntoView();
+    (await this.productSetup).scrollIntoView();
     await waitAndClick(await this.productSetup, " product setup link");
   }
   async clickingOnOpenBtnInCommunityProductSetupListPage() {
-    await waitAndClick(
-      await this.openButton2,
-      " open button in Community product setup list page"
-    );
-    await pauseBrowser(5000);
+    await waitAndClick(await this.openButton2, " open button in Community product setup list page");
+    await pauseBrowser(500);
   }
   async clickingOnStandardSetupLinkCM() {
-    await this.standardSetUp.scrollIntoView();
+    (await this.standardSetUp).scrollIntoView();
     await waitAndClick(await this.standardSetUp, " standard SetUp");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnEditBtnInStandardProducts() {
-    await waitAndClick(
-      await this.editButton,
-      " edit button in Community Standards setup list page"
-    );
+    await waitAndClick(await this.editButton, " edit button in Community Standards setup list page");
   }
   async clickingOnAddProductBtnInStandardProducts() {
-    await waitAndClick(
-      await this.addProductBtn,
-      " add product button in  Community Standards setup"
-    );
+    await waitAndClick(await this.addProductBtn, " add product button in  Community Standards setup");
   }
   async clickingOnTabCommunityStandardSetupPage(tabname) {
     await waitAndClick(await this.getStandardSetupTabname(tabname), tabname);
@@ -2640,15 +2651,15 @@ class HomePage extends BasePage {
     await expectToBeDisplayed(await this.getStndrdProdCtgry(Categories), Categories);
   }
   async clickingOnFloorPlansCM() {
-    await this.floorPlansCM.scrollIntoView();
+    (await this.floorPlansCM).scrollIntoView();
     await waitAndClick(await this.floorPlansCM, " floor plans  CM");
   }
   async clickingOnFlooringGroupLinkCM() {
-    await this.flooringGroupLinkCM.scrollIntoView();
+    (await this.flooringGroupLinkCM).scrollIntoView();
     await waitAndClick(await this.flooringGroupLinkCM, " flooring group link CM");
   }
   async clickingOnLifestyleOptionsLinkCM() {
-    await this.lifestyleOptionsCM.scrollIntoView();
+    (await this.lifestyleOptionsCM).scrollIntoView();
     await waitAndClick(await this.lifestyleOptionsCM, "lifestyle options link CM");
   }
   async clickingOnOpenBtnInLSOCommunityPage() {
@@ -2658,11 +2669,11 @@ class HomePage extends BasePage {
     await waitAndClick(await this.newButton2, "new button in Community LSO  page");
   }
   async clickingOnLSOOptions(link) {
-    await this.getLSOOptions(link).scrollIntoView();
+    (await this.getLSOOptions(link)).scrollIntoView();
     await waitAndClick(await this.getLSOOptions(link), link);
   }
   async clickingOnHomesiteSetupLinkCM() {
-    await this.homesiteSetup.scrollIntoView();
+    (await this.homesiteSetup).scrollIntoView();
     await waitAndClick(await this.homesiteSetup, "homesite setup link");
   }
   async clickingOnEditButtonInHomesiteSetupPageCM() {
@@ -2670,7 +2681,7 @@ class HomePage extends BasePage {
   }
   async clickingOnNewBtnInHomesiteSetupCM() {
     await waitAndClick(await this.newButton2, "new button in homesite");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnCopyUtilityCM() {
     await waitAndClick(await this.copyUtilityCM, "  copying utility");
@@ -2680,11 +2691,11 @@ class HomePage extends BasePage {
   }
   async clickingOnNewBtnInFlooringExtraRules() {
     await waitAndClick(await this.newButton2, "new button in flooring extra rules");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnOpenBtnFlooringExtraRules() {
     await waitAndClick(await this.openButton2, "open button in flooring extra rules");
-    await pauseBrowser(10000);
+    await pauseBrowser(1000);
   }
   async clickingOnChangeplansTakeoffsBtn() {
     await waitAndClick(await this.changeplansTakeoffsBtn, "changeplans takeoffs Button");
@@ -2747,7 +2758,7 @@ class HomePage extends BasePage {
     let rows = await this.roomsTr.length;
     console.log("==========rows>>>>" + rows);
     await waitAndClick(await this.addNewRoomBtn, "add New Room Button");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
     if (await this.roomsTr.length == rows + 1) {
       console.log("==========rows+1>>>>", rows + 1);
       return true;
@@ -2768,7 +2779,7 @@ class HomePage extends BasePage {
     await waitAndClick(await this.flooringDDCM, "flooring DD Options");
     await pauseBrowser(2000);
     await waitAndClick(await this.takeOffOption, "take off option");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnAllowanceComaparisonBtn() {
     await waitAndClick(await this.allowanceComaparisonBtn, "allowance comparision btn");
@@ -2786,10 +2797,10 @@ class HomePage extends BasePage {
     await expectToBeDisplayed(await this.editRulesMoadl, "  Edit rules modal");
   }
   async clickingOnAddTakeOffBtn() {
-    let trSize = await this.takeOffTable.length;
+    let trSize = (await this.takeOffTable).length;
     console.log("=====trSize is==========", trSize);
     await waitAndClick(await this.addTakeOffBtn2, "add take off  button");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
     if (await this.takeOffTable.length == trSize + 1) {
       console.log("=====trSize+1 is==========", trSize + 1);
       return true;
@@ -2813,13 +2824,13 @@ class HomePage extends BasePage {
     await waitAndClick(await this.flooringDDCM, "flooring DD Options");
     await pauseBrowser(2000);
     await waitAndClick(await this.controlOption, "control option in flooring  DD");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnImportTemplateOption() {
     await waitAndClick(await this.windowTreatementsDD, "window Treatements DD");
     await pauseBrowser(2000);
     await waitAndClick(await this.importTemplateOption, "import template option");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async validateImportWindowTreatementTemplateModalIsDisplayed() {
     await expectToBeDisplayed(
@@ -2831,7 +2842,7 @@ class HomePage extends BasePage {
     await waitAndClick(await this.CWDD, "CWDD");
     await pauseBrowser(2000);
     await waitAndClick(await this.structureOption, "structure option in CWDD");
-    await pauseBrowser(5000);
+    await pauseBrowser(500);
   }
   async clickingOnExpandAllRoomsBtn() {
     await waitAndClick(await this.expandAllRooms, " expand All Rooms button");

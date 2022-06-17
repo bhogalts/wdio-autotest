@@ -62,7 +62,7 @@ When(/^the Next Page button is clicked in the Manage Users list page$/, async fu
 
 When(/^the back button clicked$/, async function () {
   //manageusersPage.backButton();
-  await manageusersPage.ValidateBackButton();
+  await manageusersPage.validateBackButton();
 });
 
 When(/^Next Page button is clicked the page count increases$/, async function () {

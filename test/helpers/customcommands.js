@@ -111,7 +111,7 @@ module.exports = {
 
     switchToNewWindow: async function (windowName) {
         await browser.switchWindow(windowName);
-        console.log("switched to window>>>" + windowName)
+        console.log("switched to window " + windowName)
         allureReporter.addStep("switched to window" + windowName)
     },
 
@@ -121,9 +121,8 @@ module.exports = {
 
     assertTextPresentOnElement: async function (element, expectedText) {
         try {
-            const assertionElement = element;
-            assertionElement.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
-            await expect(assertionElement).toHaveTextContaining(expectedText)
+            await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
+            await expect(element).toHaveTextContaining(expectedText)
             allureReporter.addStep('Verified that ' + expectedText + ' successfully ', getScreenshot(), 'passed');
         } catch (Error) {
             allureReporter.addStep(expectedText + ' not present ', getScreenshot(), 'failed');
@@ -306,12 +305,9 @@ module.exports = {
 
     waitUntilElementExist: async function (element, elementLabel) {
         try {
-            // return await browser.waitUntil(async () => {
-            //     await element.waitForExist(), WAIT_UNTIL_TIMEOUT, '**= ELEMENT IS NOT DISPLAYED AFTER WAITING FOR=** ' + WAIT_UNTIL_TIMEOUT
-            // });
-            return await element.waitForExist()
+            await element.waitForExist()
             allureReporter.addStep(elementLabel + ' element is displayed', 'passed');
-            //return true;
+            return true;
 
         } catch (Error) {
             allureReporter.addStep('Element is not Displayed', getScreenshot(), 'failed');

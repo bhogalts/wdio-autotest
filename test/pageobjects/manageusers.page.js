@@ -168,7 +168,7 @@ class ManagerUserPage extends BasePage {
   }
 
   async validateBackButton() {
-    movetTowebelm(await this.backButtonElm);
+   await movetTowebelm(await this.backButtonElm);
     //await pauseBrowser(5000)
 
     // console.log("IN movetTowebelm 11");

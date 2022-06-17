@@ -30,7 +30,7 @@ class LoginPage extends BasePage {
 
     async open() {
         const signoutLink = await waitUntilElementExist(await this.signoutLink);
-        console.log('signOutBtn -------------------' + signoutLink)
+        console.log('signed-in-------------------' + signoutLink)
         if (!(signoutLink)) {
             return await super.open();
         }

@@ -8,7 +8,7 @@ class DesignerPage extends BasePage {
     get buyersLink() { return $('=Buyers') }
 
     async navigateToBuyersPage() {
-        await pauseBrowser(10000);
+        await pauseBrowser(1000);
         await waitAndClick(await this.buyersLink);
     }
 }
