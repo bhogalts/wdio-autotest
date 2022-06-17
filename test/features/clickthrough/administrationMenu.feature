@@ -7,7 +7,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Given I am logged in to HDS as a Admin
 
 	# ##ADMINISTRATION MENU======================================================
-	@tc:200 @clickthrough @bvt @admin
+	@tc:200 @clickthrough @admin
 	Scenario: Verify_Admin_Subscriber_Settings_page
 		Given HDS Home page is displayed
 		When  Subscriber Settings page link under Administration Menu is clicked
@@ -31,7 +31,7 @@ Feature: BVT Click Through Functionality of HDS application
 	#Subscriber Settings - Repot setup -
 	#Subscriber Settings - Email setup -
 	#Subscriber Settings - Available Patterns-
-	@tc:AM_202 @clickthrough @bvt @admin
+	@tc:AM_202 @clickthrough @admin
 	Scenario Outline: Verify_Admin_Subscriber_Settings_ERP_Edit_New_Modal
 		#Given HDS Home page is displayed
 		Given Subscriber Settings page link under Administration Menu is clicked
@@ -63,20 +63,20 @@ Feature: BVT Click Through Functionality of HDS application
 			| Report Setup              |
 			| Features                  |
 			| ERP                       |
-	@tc:205 @clickthrough @bvt @admin
+	@tc:205 @clickthrough @admin
 	Scenario Outline: Verify_Admin_Subscriber_Settings_page_tabs
 		Given HDS Home page is displayed
 		And Subscriber Settings page link under Administration Menu is clicked
 		When the Global Settings Tab is clicked
 
-	@tc:206 @clickthrough @bvt @admin
+	@tc:206 @clickthrough  @admin
 	Scenario: Verify_Pattern_Availability_page
 		Given HDS Home page is displayed
 		When  Pattern Availability page link under Administration Menu is clicked
 		Then  Pattern Availability page is loaded
 
 
-	@tc:AM_210 @clickthrough @bvt @admin
+	@tc:AM_210 @clickthrough @admin
 	Scenario: Verify_Pattern_Availability_page
 		#Given HDS Home page is displayed
 		When Pattern Availability page link under Administration Menu is clicked
@@ -85,7 +85,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Then Collapse All button is clicked pattren images disappear for every block
 
 
-	@tc:207 @clickthrough @bvt @admin
+	@tc:207 @clickthrough @admin
 	Scenario: Verify_Admin_Flooring_Groups_listpage
 		Given HDS Home page is displayed
 		When  Flooring Groups page link under Administration Menu is clicked
@@ -101,7 +101,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	#Flooring Groups - Open
-	@tc:209 @clickthrough @bvt @admin
+	@tc:209 @clickthrough @admin
 	Scenario: Verify_Admin_Flooring_Groups_pg_Open
 		Given HDS Home page is displayed
 		And Flooring Groups page link under Administration Menu is clicked
@@ -117,13 +117,13 @@ Feature: BVT Click Through Functionality of HDS application
 		When the 'view' button is clicked in the Flooring Group Editor page under Administration menu
 		Then the view history page for the flooring group is loaded
 
-	@tc:2011 @clickthrough @bvt @admin
+	@tc:2011 @clickthrough  @admin
 	Scenario: Verify_Diagram_Colors_page
 		Given HDS Home page is displayed
 		When  Diagram Colors page link under Administration Menu is clicked
 		Then  Diagram Colors page is loaded
 
-	@tc:2012 @clickthrough @bvt @admin
+	@tc:2012 @clickthrough @admin
 	Scenario: Verify_Admin_About_page
 		Given HDS Home page is displayed
 		When  About page link under Administration Menu is clicked
@@ -153,7 +153,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Design Extras - New
 	#68
-	@tc:2015 @clickthrough @bvt @admin
+	@tc:2015 @clickthrough  @admin
 	Scenario Outline: Verify_Admin_Design_Extras_New
 		Given HDS Home page is displayed
 		And  Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
@@ -187,13 +187,13 @@ Feature: BVT Click Through Functionality of HDS application
 			| ServiceOffering |
 			| Counter & Wall  |
 
-	@tc:2017 @clickthrough @bvt @admin
+	@tc:2017 @clickthrough @admin
 	Scenario: Verify_Admin_Tagging_Install_Methods_page
 		Given HDS Home page is displayed
 		When  Tagging Install Methods page link under Administration Menu is clicked
 		Then  Tagging Install Methods page is loaded
 
-	@tc:2018 @clickthrough @bvt @admin
+	@tc:2018 @clickthrough @admin
 	Scenario: Verify_Admin_Audit_Report_page
 		Given HDS Home page is displayed
 		When  Audit Report page link under Administration Menu is clicked
@@ -205,8 +205,6 @@ Feature: BVT Click Through Functionality of HDS application
 		And Subscriber Settings page link under Administration Menu is clicked
 		And the <SubscriberSettingsPageTab> tab is clicked in the Subscriber Settings page
 		And the panel for <SubscriberSettingsPageTab> tab is displayed in the Subscriber Settings page
-
-
 		Examples:
 			| SubscriberSettingsPageTab |
 			| Global Settings           |

@@ -15,7 +15,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Communities list
 	#105
-	@tc:300 @clickthrough @bvt @CM
+	@tc:300 @clickthrough @CM
 	Scenario: Verify_Comm_Communities_List page
 		Given HDS Home page is displayed
 		When  Communities page link under Community Management Menu is clicked
@@ -69,7 +69,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Builders (Community Management)
 	#101
-	@tc:304 @clickthrough @bvt @CM
+	@tc:304 @clickthrough  @CM
 	Scenario: Verify_Comm_Builders
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -78,7 +78,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	# #Builders - Open (Community Management)
 	# #102
-	@tc:305 @clickthrough @bvt @CM
+	@tc:305 @clickthrough  @CM
 	Scenario: Verify_Comm_Builders_Open
 		#Given HDS Home page is displayed
 		Given the Builders Link is clicked under community management
@@ -88,7 +88,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Builders - New (Community Management)
 	#104
-	@tc:306 @clickthrough @bvt @CM
+	@tc:306 @clickthrough @CM
 	Scenario: Verify_Comm_Builders_New_
 		#Given HDS Home page is displayed
 		Given the Builders Link is clicked under community management
@@ -110,7 +110,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#CM - Open - Community Setup -Open LSO cutff
 	#12
-	@tc:308 @clickthrough @bvt @CM
+	@tc:308 @clickthrough @CM
 	Scenario: Verify_Comm_HomePage_Open_LSO_Cutoff
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -136,7 +136,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#CM - Open - Prod Setup	- Open
 	#121
-	@tc:310 @clickthrough @bvt @CM
+	@tc:310 @clickthrough @CM
 	Scenario:  Verify_Comm_ProdSetupPage_Open
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -165,7 +165,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#CM - Open - Standards Setup
 	#126
-	@tc:2193 @clickthrough @bvt @CM
+	@tc:2193 @clickthrough @CM
 	Scenario Outline:  Verify_Comm_Standard_Setup_page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -178,7 +178,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#CM - Open - Standards Setup - Edit
 	#127
-	@tc:2194 @clickthrough @bvt @CM
+	@tc:2194 @clickthrough @CM
 	Scenario Outline:  Verify_Comm_Standard_Setup_page_edit_Prod
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -221,7 +221,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| edge_tab     | edge_types        | Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans
-	@tc:2197 @clickthrough @bvt @CM
+	@tc:2197 @clickthrough  @CM
 	Scenario Outline:  Verify_Comm_FloorPlan_Pg
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -233,7 +233,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Westford 3s PH 2 |
 
 	#CM - Open - Flooring Group Setup
-	@tc:2198 @clickthrough @bvt @CM
+	@tc:2198 @clickthrough  @CM
 	Scenario Outline:  Verify_Comm_FlrngGrpSetUp_Pg
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -245,7 +245,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Westford 3s PH 2 |
 
 	#CM - Open - LifeStyle Option
-	@tc:2199 @clickthrough @bvt @CM2
+	@tc:2199 @clickthrough @CM2
 	Scenario Outline:  Verify_Comm_LSO_list_Pg
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -272,7 +272,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#CM - Open - LifeStyle Options  - New
 	#167
-	@tc:2201 @clickthrough @bvt @CM2
+	@tc:2201 @clickthrough @CM2
 	Scenario Outline:  Verify_Comm_LSO_list_Pg New
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -301,7 +301,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#  CM - Open - LifeStyle Options Export  - View Options
 	#173
-	@tc:2203 @clickthrough @bvt @communityManagement
+	@tc:2203 @clickthrough @communityManagement
 	Scenario Outline:  Verify_Comm_LSO_Option_Export_ViewOption_Bttn
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -328,7 +328,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Westford 3s PH 2 | plan_export |
 
 	#CM - Open - Homesites
-	@tc:2205 @clickthrough @bvt @communityManagement
+	@tc:2205 @clickthrough @communityManagement
 	Scenario Outline:  Verify_Comm_Homesite_Setup_Pg
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -366,7 +366,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Westford 3s PH 2 |
 
 	#CM - Open - Copy Utilities
-	@tc:2208 @clickthrough @bvt @communityManagement
+	@tc:2208 @clickthrough @communityManagement
 	Scenario Outline:  Verify_Comm_Copy_Utilities_Pg
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -390,7 +390,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Westford 3s PH 2 |
 
 	#CM - Open - Flooring Extra rules - New
-	@tc:2210 @clickthrough @bvt @communityManagement
+	@tc:2210 @clickthrough  @communityManagement
 	Scenario Outline:  Verify_Comm_Flring_ExtrRls_New_Pg
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -403,7 +403,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Westford 3s PH 2 |
 
 	#CM - Open - Flooring Extra rules - Edit
-	@tc:2211 @clickthrough @bvt @communityManagement
+	@tc:2211 @clickthrough  @communityManagement
 	Scenario Outline:  Verify_Comm_Flring_ExtrRls_Open
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -564,7 +564,7 @@ Feature: BVT Click Through Functionality of HDS application
 	# |Westford 3s PH 2|
 
 	#CM - Open - Floor Plans  - Copy
-	@tc:2222 @clickthrough @bvt @communityManagement
+	@tc:2222 @clickthrough  @communityManagement
 	Scenario Outline:  Verify_Comm_FloorPlan_Copy
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -577,7 +577,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  - Rooms
-	@tc:2223 @clickthrough @bvt @communityManagement
+	@tc:2223 @clickthrough @communityManagement
 	Scenario Outline:  Verify_Comm_FloorPlan_Rooms
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -604,7 +604,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  -  - Flooring Take off
-	@tc:2225 @clickthrough @bvt @communityManagement
+	@tc:2225 @clickthrough  @communityManagement
 	Scenario Outline:  Verify_Comm_FloorPlan_Flring_TakeOffs_pg
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -676,7 +676,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#CM - Open - Floor Plans  -  - Flooring Control
 	#159
-	@tc:2230 @clickthrough @bvt @communityManagement
+	@tc:2230 @clickthrough @communityManagement
 	Scenario Outline:  Verify_Comm_FloorPlan_Flooring_Control
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -704,7 +704,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#CM - Open - Floor Plans - CW Structure
 	#161
-	@tc:2233 @clickthrough @bvt    @tip1 @communityManagement
+	@tc:2233 @clickthrough @bvt @tip1 @communityManagement
 	Scenario Outline:  Verify_Comm_FloorPlan_CW Strucutre_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -765,7 +765,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#CM - Open - Floor Plans  -  - CW Structure - Collapse All Rooms
 	#129
-	@tc:2237 @clickthrough @bvt @communityManagement
+	@tc:2237 @clickthrough  @communityManagement
 	Scenario Outline:  Verify_Comm_FloorPlan_CW Strucutre_Page_CollapseAllRooms
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked

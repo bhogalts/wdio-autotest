@@ -7,7 +7,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Given I am logged in to HDS as a Admin
 
 	# ##PRODUCT MANAGEMENT========================================================
-	@tc:2103 @clickthrough @bvt @productManagement
+	@tc:2103 @clickthrough @productManagement
 	#Product Management - Catalogs
 	Scenario: Verify_Prod_Mgmt_Catalogs_page
 		# Given HDS Home page is displayed
@@ -38,7 +38,7 @@ Feature: BVT Click Through Functionality of HDS application
 		When new button is clicked in the Catalog list page
 		Then  the catalog drop down field is displayed
 
-	@tc:2107    @clickthrough @bvt @productManagement
+	@tc:2107    @clickthrough @productManagement
 	# Product Management Product list
 	Scenario: Verify_Prod_Mgmt_Product_List_page
 		# Given HDS Home page is displayed
@@ -55,14 +55,14 @@ Feature: BVT Click Through Functionality of HDS application
 		When the Import button in the Product list page is clicked
 		Then Subscriber Catalog Import page is loaded
 
-	@tc:PM_2108 @clickthrough @bvt @productManagement
+	@tc:PM_2108 @clickthrough @productManagement
 	#Product list - Open
 	#81
 	Scenario: Verify_Prod_Mgmt_Product_Editor_page
 		# Given HDS Home page is displayed
-		Given  Product List page link under Product Management Menu is clicked
+		Given Product List page link under Product Management Menu is clicked
 		When the Open button for the first product listed in the Product list page is clicked
-		Then  Product Editor page is loaded
+		Then Product Editor page is loaded
 
 	@tc:2109 @clickthrough @bvt @productManagement
 	#Product list - Open - Open communities
@@ -84,7 +84,7 @@ Feature: BVT Click Through Functionality of HDS application
 		When the 'Any Open Buyer Scenarios' link is clicked in the Product Editor page
 		Then the Buyers list page is loaded
 
-	@tc:21109 @clickthrough @bvt @productManagement
+	@tc:21109 @clickthrough @productManagement
 	#Product list - Open - Any Open  Buyer Scenario
 	#83
 	Scenario: Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
@@ -113,7 +113,7 @@ Feature: BVT Click Through Functionality of HDS application
 		When clicking on the Summary Tab
 		Then Check the data on product editor page under Details Table
 
-	@tc:21112 @clickthrough @bvt @productManagement
+	@tc:21112 @clickthrough @productManagement
 	#Product list - Open - Any Open  Buyer Scenario
 	#83
 	Scenario: Verify_Prod_Mgmt_Product_Editor_DetailsTab
@@ -123,7 +123,7 @@ Feature: BVT Click Through Functionality of HDS application
 		When clicking on the Details Tab
 		Then Check the data on product editor page under Details Table
 
-	@tc:21111 @clickthrough @bvt @productManagement
+	@tc:21111 @clickthrough @productManagement
 	#Product list - Open - Any Open  Buyer Scenario
 	#83
 	Scenario: Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
@@ -142,14 +142,14 @@ Feature: BVT Click Through Functionality of HDS application
 		When the 'Open Buyer Active Scenarios' link is clicked in the Product Editor page#
 		Then the Buyers list page is loaded
 
-	@tc:PM_2100 @clickthrough @bvt @productManagement
+	@tc:PM_2100 @clickthrough @productManagement
 	Scenario: Verify_Prod_Mgmt_Product_Editor_New_Button_click
 		# Given HDS Home page is displayed
 		Given  Product List page link under Product Management Menu is clicked
 		When the New button in the Product list page is clicked
 		Then the product information page is loaded
 
-	@tc:2112 @clickthrough @bvt @productManagement
+	@tc:2112 @clickthrough @productManagement
 	# 86 Global HDS Catalog Search - HDS
 	Scenario: Verify_Global_HDS_Catalog_Search
 		# Given HDS Home page is displayed
@@ -165,7 +165,7 @@ Feature: BVT Click Through Functionality of HDS application
 	# 	   And click on Export Button to export the product to the spreadsheet
 
 	#05EE
-	@tc:2113 @clickthrough @bvt @productManagement @tan1
+	@tc:2113 @clickthrough @productManagement @tan1
 	Scenario: Verify_Global_HDS_Catalog_Search_for_Style_Number
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -189,7 +189,7 @@ Feature: BVT Click Through Functionality of HDS application
 	# 	And  Write THRESHOLD  on Sales Description textbox and Searched
 
 	# 	#THRESHOLD
-	@tc:2115 @clickthrough @bvt @productManagement @tan1
+	@tc:2115 @clickthrough @productManagement @tan1
 	Scenario: Verify_Global_HDS_Catalog_Search_for_Style_Name
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -214,7 +214,7 @@ Feature: BVT Click Through Functionality of HDS application
 		And verify the search filter products according to the given keyword for ILG Number
 
 
-	@tc:2118 @clickthrough @bvt @productManagement @tan1
+	@tc:2118 @clickthrough @productManagement @tan1
 	Scenario: Verify_Global_HDS_Catalog_Search_for_Product_Category
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -232,7 +232,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Product Report
 	#88
-	@tc:21200 @clickthrough @bvt @productManagement
+	@tc:21200 @clickthrough  @productManagement
 	Scenario: Verify_Prod_Mgmt_Product_Types_List_page
 		# Given HDS Home page is displayed
 		When  Product Reports page link under Product Management Menu is clicked
@@ -250,7 +250,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Product Type
 	#88
-	@tc:2120 @clickthrough @bvt @productManagement
+	@tc:2120 @clickthrough @productManagement
 	Scenario: Verify_Prod_Mgmt_Product_Types_List_page
 		# Given HDS Home page is displayed
 		When  Product Types  page link under Product Management Menu is clicked
@@ -258,7 +258,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Product Type - Open
 	#89
-	@tc:2121 @clickthrough @bvt @productManagement
+	@tc:2121 @clickthrough @productManagement
 	Scenario: Verify_Prod_Mgmt_Product_Types_Editor_page
 		# Given HDS Home page is displayed
 		Given Product Types  page link under Product Management Menu is clicked
@@ -286,14 +286,14 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Product Type - New
 	#90
-	@tc:2122 @clickthrough @bvt @productManagement
+	@tc:2122 @clickthrough  @productManagement
 	Scenario: Verify_Prod_Mgmt_Product_Types_List_page_New
 		# Given HDS Home page is displayed
 		Given Product Types  page link under Product Management Menu is clicked
 		When the New button in the Product Type list page is clicked
 		Then  Product Types Editor page is loaded
 
-	@tc:2123 @clickthrough @bvt @productManagement
+	@tc:2123 @clickthrough  @productManagement
 	Scenario: Verify_Prod_Mgmt_Install_Methods_page
 		# Given HDS Home page is displayed
 		When  Install Methods page link under Product Management Menu is clicked
@@ -311,7 +311,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Install Methods - New
 	#94
-	@tc:2125 @clickthrough @bvt @productManagement
+	@tc:2125 @clickthrough  @productManagement
 	Scenario: Verify_Prod_Mgmt_Install_Methods_page_New
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
@@ -338,7 +338,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Install Methods - Open -  View history
 	#96
-	@tc:2126 @clickthrough @bvt @productManagement
+	@tc:2126 @clickthrough @productManagement
 	Scenario: Verify_Prod_Mgmt_Install_Methods_Editor_ViewHistory
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
@@ -376,7 +376,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| ServiceOffering |
 			| Counter & Wall  |
 
-	@tc:2130 @clickthrough @bvt @productManagement
+	@tc:2130 @clickthrough @productManagement
 	Scenario Outline: Verify_Prod_Mgmt_Install_Methods_Group_pg_delete_bttn_CW
 		# Given HDS Home page is displayed
 		Given  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked

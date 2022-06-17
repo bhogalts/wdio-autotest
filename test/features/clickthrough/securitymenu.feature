@@ -8,12 +8,12 @@ Feature: BVT Click Through Functionality of HDS application
         Given I am logged in to HDS as a Admin
  
  
-    @tc:SM_2052 @clickthrough @bvt @security
+    @tc:SM_2052 @clickthrough  @security
     Scenario: Verify HDS Home Page
         Then HDS Home page is displayed
  
  
-    @tc:SM_2053 @clickthrough @bvt @security
+    @tc:SM_2053 @clickthrough @security
     Scenario: Verify_Security_Manage_Users_page
         Given HDS Home page is displayed
         When Manage User link under Security Menu is clicked
@@ -38,7 +38,7 @@ Feature: BVT Click Through Functionality of HDS application
         Then Click on the search icon ERP designer result populated
         Then Modal is closed by clicking Close link 
  
-    @tc:SM_2055 @clickthrough @bvt @test @security
+    @tc:SM_2055 @clickthrough  @test @security
     Scenario: Verify_Security_Users_New_ERP_Linked_button_and_Modal_Closed
         Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
@@ -55,7 +55,7 @@ Feature: BVT Click Through Functionality of HDS application
  
     # # Manage Users - Open
  
-    @tc:SM_2056 @clickthrough @bvt @security
+    @tc:SM_2056 @clickthrough @security
     Scenario: Verify_Security_User_Editor_Page_for_existing_User
         Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
@@ -70,7 +70,7 @@ Feature: BVT Click Through Functionality of HDS application
         #When The ERP Designer Search modal is displayed and search button is clicked
         Then lists of Erp Designer found with search critera
  
-    @tc:SM_2058 @clickthrough @bvt @test @security @i
+    @tc:SM_2058 @clickthrough @test @security @i
     Scenario: Verify_Security_Users_New_ERP_Linked_bttn
         Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked

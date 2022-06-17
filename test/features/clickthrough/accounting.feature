@@ -7,7 +7,7 @@ Feature: BVT Click Through Functionality of HDS application
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@tc:100 @clickthrough @bvt @accounting @tan1
+	@tc:100 @clickthrough @accounting 
 	Scenario: Verify_Accounting_Complete_Qoute_Buyers_page
 		# Given HDS Home page is displayed
 		When  Complete Quote or Buyers page link under Accounting Menu is clicked
@@ -21,7 +21,7 @@ Feature: BVT Click Through Functionality of HDS application
 	# 	When the Go button is clicked in the complete quote buyer page
 	# 	Then a complete quote for the buyers displayed
 
-	@tc:101 @clickthrough @bvt @accounting @tan1
+	@tc:101 @clickthrough @bvt @accounting 
 	Scenario: Verify_Accounting_Complete_Qoute_Buyers_page_view_glades
 		# Given HDS Home page is displayed
 		Given  Complete Quote or Buyers page link under Accounting Menu is clicked
@@ -30,13 +30,13 @@ Feature: BVT Click Through Functionality of HDS application
 		Then a complete quote for the buyers displayed
 		Then click first View button in glades list
 
-	@tc:102 @clickthrough @bvt @accounting @tan1
+	@tc:102 @clickthrough @accounting 
 	Scenario: Verify_Accounting_Set_Cut_Off_Dates_page
 		# Given HDS Home page is displayed
 		When  Set Cut Off Dates page link under Accounting Menu is clicked
 		Then  Set Cut Off Dates page is loaded
 
-	@tc:103 @clickthrough @bvt @accounting
+	@tc:103 @clickthrough  @accounting
 	#Commission Forms  16
 	Scenario: Verify_Accounting_CommissionForms_list page
 		# Given HDS Home page is displayed
