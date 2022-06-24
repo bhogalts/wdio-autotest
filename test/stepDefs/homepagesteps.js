@@ -1,7 +1,8 @@
 import { Given, When, Then } from "@cucumber/cucumber";
-import { pauseBrowser, switchToPreviousWindow, expectToHaveTitle } from "../helpers/customcommands";
+import { pauseBrowser, switchToPreviousWindow, expectToHaveTitle, closeTheWindow } from "../helpers/customcommands";
 import buyersPage from "../pageobjects/buyers.page";
 import buyersReportsPage from "../pageobjects/buyers.reports.page";
+import homePage from "../pageobjects/home.page";
 import HomePage from '../pageobjects/home.page'
 import quotePage from '../pageobjects/quote.page'
 
@@ -12,6 +13,7 @@ Then(/^The appropriate settings pertaining to the (.+) should be validated$/, as
 });
 
 Given(/^HDS Home page is displayed$/, async function () {
+    await homePage.open('/')
     await expectToHaveTitle('- HDS');
 })
 
@@ -71,6 +73,11 @@ Then(/^Edge Types Edit Modal displayed$/, async function () {
 Then(/^Close (.+) Modal$/, async function (modal) {
     console.log('modal ----------- ' + modal)
     await HomePage.CloseTheModal(modal);
+})
+
+Then(/^Close (.+) window$/, async function (page) {
+    console.log('modal ----------- ' + page)
+    await HomePage.CloseTheWindow(page);
 })
 
 When(/^the Edge type Disable button is clicked$/, async function () {
@@ -706,7 +713,7 @@ When(/^Communities page link under Design Center Menu is clicked$/, async functi
 Then(/^Communities page of the Design Center Menu is loaded$/, async function () {
     await expectToHaveTitle('HDS (QA) - Communities - HDS')
 })
-When(/^the open button is clicked for Bella Fiore-2552225000 Community in the Design Center Communities list page$/, async function () {
+When(/^the open button is clicked for the first Community in the Design Center Communities list page$/, async function () {
     await HomePage.clickingOnOpenButtonInDCCommunities();
 })
 Then(/^the design center community home page is loaded$/, async function () {
@@ -730,8 +737,10 @@ When(/^the New button is clikced in the design center Community Homesite list pa
 Then(/^the Homesite editor or information page for the design center community homesite is loaded$/, async function () {
     await expectToHaveTitle('HDS (QA) - Homesite Information - HDS')
 })
-Then(/^ignore Homesite unsaved alert message$/, async function () {
+Then(/^ignore Homesite unsaved alert message and go back$/, async function () {
     await HomePage.valiadateUnsavedChangesIsDisplayed();
+    await HomePage.goBackToPreviousage()
+    
 })
 When(/^the Edit button is clikced for a randomly selected homesite in the design center Community Homesite list page$/, async function () {
     await HomePage.clickingOnEditButtonInHomesites();
@@ -806,11 +815,18 @@ When(/^The active (.+) design scenario is opened if Svc Offering is Flooring or 
         await HomePage.clickingOnOpenButtonInActiveService_OfferingDS();
     }
 })
+
+When(/^The active (.+) design scenario is opened$/, async function (Service_Offering) {
+    if ((Service_Offering == 'Flooring') || (Service_Offering == 'Counter & Wall')) {
+        await HomePage.clickOnOpenButtonInActiveFlooringService();
+    }
+})
+
 When(/^user clicks on the Selections link under the Flooring link in the Design Center Menu$/, async function () {
     await HomePage.clickingOnSelectionsFl_DC();
 })
 When(/^User Navigates to The Buyer's Report page in Design Center$/, async function () {
-    buyersPage.navigateToBuyersReportsPage();
+    await buyersPage.navigateToBuyersReportsPage();
 })
 Then(/^the flooring selector page is displayed in the design center$/, async function () {
     await expectToHaveTitle('HDS (QA) - Flooring Selector - HDS')
@@ -821,12 +837,13 @@ When(/^the Print preliminary Quote button in the design scenario or option selec
 When(/^the Calculator Breakdown Report button is clicked in the Buyer's flooring selector page for Flooring$/, async function () {
     await HomePage.clickingOnCalculatorBreakdownReportButtonForFlooring();
 })
+
 When(/^the link for the first diagram listed is clicked in the Buyer's flooring selector page$/, async function () {
     await HomePage.clickingOnFirstTracerDiagramForBuyers();
 })
-Then(/^A new window for displaying tracer diagram selected from Buyer's flooring selector page is loaded$/, async function () {
-    await expectToHaveTitle('Floor Plan Diagram Tracer');
-    switchToPreviousWindow();
+
+Then(/^A new window for displaying tracer diagram selected from Buyer's flooring selector page: (.+) is loaded$/, async function (Page_Title) {
+    await HomePage.validatePageTitle(Page_Title)
 })
 When(/^the link for the room named (.+) is clicked in the Flooring Selector page$/, async function (RoomName) {
     await HomePage.clickingOnRoomLink(RoomName);

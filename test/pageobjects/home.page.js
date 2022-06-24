@@ -4,7 +4,7 @@ import {
   waitForDisappear,
   clearTextBox,
   switchToPreviousWindow,
-  closeWindow,
+  closeTheWindow,
   expectToBeDisabled,
   assertEquals,
   switchToNextWindowArray,
@@ -29,7 +29,10 @@ import {
   acceptAlert,
   selectByTxt,
   scrollIntoViewfn,
-  assertTextPresentOnElement
+  assertTextPresentOnElement,
+  acceptTheAlert,
+  getTheWindowHandles,
+  validatePageTitle
 
 } from "../helpers/customcommands";
 import { default as BasePage } from "./base.page";
@@ -305,6 +308,13 @@ class HomePage extends BasePage {
   get closeDisableModalBtn() {
     return $("div[id='disablePatternModal'] a[class='btn']");
   }
+  get closeBuyersUpdateCostsModalBtn() {
+    return $("(//button[@class='btn btn-default pull-left'])[1]");
+  }
+
+  get floorImage() {
+    return $("//img[@class='output-image']");
+  }
 
   get cancelCopyModalBtn() {
     return $("div[class='modal-dialog modal-lg'] a[class='btn']");
@@ -350,6 +360,13 @@ class HomePage extends BasePage {
   get openButton() {
     return $("//tbody/tr[4]/td/a");
   } /// //a[@class="btn btn-info btn-xs"]
+  get openButton_DS() {
+    return $("(//a[@class='btn btn-info btn-xs'][normalize-space()='Open'])[1]");
+  }
+
+  get openButton3() {
+    return $("(//a[normalize-space()='Open'])[1]");
+  }
   get newFlooringButton() {
     return $('//a[@class="btn btn-success btn-xs"]');
   }
@@ -1057,6 +1074,9 @@ class HomePage extends BasePage {
   get historyBtn() {
     return $("//a[text()=' History']");
   }
+  get goBackbutton() {
+    return $("(//a[normalize-space()='Back'])[1]");
+  }
   get historyModal() {
     return $('//table[@class="table dataTable no-footer"]');
   }
@@ -1128,11 +1148,11 @@ class HomePage extends BasePage {
       "//div[@data-bind='foreach: patternarray']//a[normalize-space()='Close']"
     );
   }
-  
+
   get closeCopyPattrenModalBtn() {
     return $("//*[@id='copyPatternModal']/div/div/div[3]/a[1]");
   }
-   get closeEditTakeoffExtraRuleModalBtn() {
+  get closeEditTakeoffExtraRuleModalBtn() {
     return $("//button[@data-bind='click: $root.closeRulesDialog']");
   }
 
@@ -1224,10 +1244,9 @@ class HomePage extends BasePage {
         "Floor group value after setting misc material text is " + gvalNew,
         "passed"
       );
+
       await expectToBePresent(await this.redAlert, "YOU HAVE UNSAVED CHANGES! - ALERT");
-
       await this.saveChangeAndConfirm();
-
       await waitAndClick(await this.signOutOfHDS);
     } else {
       await expectToBeDisabled(await this.floorGroupDD1); // this should be enabled
@@ -1419,15 +1438,27 @@ class HomePage extends BasePage {
         await waitAndClick(await this.closeEditPattrenModalBtn, "EditPattrenModal Button");
         break;
 
-        case '"EditTakeoffExtraRule"':
-          await scrollIntoViewfn(await this.closeEditTakeoffExtraRuleModalBtn);
-          await waitAndClick(await this.closeEditTakeoffExtraRuleModalBtn, "EditTakeoffExtraRule Close button");
-          break;
-  
+      case '"EditTakeoffExtraRule"':
+        await scrollIntoViewfn(await this.closeEditTakeoffExtraRuleModalBtn);
+        await waitAndClick(await this.closeEditTakeoffExtraRuleModalBtn, "EditTakeoffExtraRule Close button");
+        break;
+
+
+      case '"BuyersUpdateCosts"':
+        await scrollIntoViewfn(await this.closeBuyersUpdateCostsModalBtn);
+        await waitAndClick(await this.closeBuyersUpdateCostsModalBtn, "BuyersUpdateCosts Close button");
+        break;
+
+
       default:
         console.log("default case--modal--------------- " + modalType);
         break;
     }
+  }
+
+  async goBackToPreviousage() {
+    await waitAndClick(await this.goBackbutton)
+    await acceptTheAlert()
   }
 
   async clickDisableEdgeTypesButton() {
@@ -1727,7 +1758,7 @@ class HomePage extends BasePage {
   }
   async validateNewWindowForEditingCWPatternTracerIsOpened() {
     switchToNextWindowArray();
-    expectToHaveUrlContaining("https://qa.homedesignsystems.com/dm__cw_tracer");
+    expectToHaveUrlContaining("/dm__cw_tracer");
     switchToPreviousWindow();
   }
 
@@ -2212,14 +2243,13 @@ class HomePage extends BasePage {
   }
   async clickingOnNewButtonInHomesites() {
     await waitAndClick(await this.newButton2, " new button");
-    await pauseBrowser(7000);
   }
   async valiadateUnsavedChangesIsDisplayed() {
+    await waitForDisappear(await this.LoadingGif)
     await expectToBeDisplayed(await this.unsavedChanges, " unsaved changes");
   }
   async clickingOnEditButtonInHomesites() {
     await waitAndClick(await this.editButton2, " edit button");
-    await pauseBrowser(7000);
   }
   async clickingOnBuyersDC() {
     await waitAndClick(await this.buyersDC, " buyers DC");
@@ -2230,16 +2260,19 @@ class HomePage extends BasePage {
   async setValueToSerchBoxBuyers(Buyer_Name, Community_Name) {
     await sendKeys(await this.serchBox, Buyer_Name, "serch Box Buyers");
     await waitAndClick(await this.searchGo, "search Go");
-    await waitAndClick(await this.openButton, "open button");
+    await waitAndClick(await this.openButton3, "open button");
   }
   async clickingOnMonthlyPaymentButton() {
     (await this.monthlyPaymentButton).scrollIntoView();
     await waitAndClick(await this.monthlyPaymentButton, "monthly payment button");
-    await switchToNewWindow("https://qa.homedesignsystems.com/dc__loan_values.aspx");
+    await switchToNewWindow("/dc__loan_values.aspx");
+
   }
   async validateMonthlyPaymentWindowIsDisplayed() {
     await expectToBeDisplayed(await this.monthlyPaymentWindow, "monthly payment window");
-    await switchToPreviousWindow();
+    await browser.closeWindow();
+    await browser.switchToNewWindow("HDS (QA) - Buyer Information - HDS");
+
   }
   async clickingOnAddAdditionalBuyerButton() {
     (await this.addAdditionalBuyerButton).scrollIntoView();
@@ -2275,11 +2308,11 @@ class HomePage extends BasePage {
   }
   async clickingOnFirstTracerDiagram() {
     await waitAndClick(await this.firstTracerDiagram, " first tracer diagram");
-    switchToNewWindow(
-      "https://qa.homedesignsystems.com/dc__floorplan_viewer.aspx?subscriberID=75&quoteid=502463&roomGraphID=152429"
-    );
+    //switchToNewWindow("/dc__floorplan_viewer.aspx?subscriberID=75&quoteid=502463&roomGraphID=152429");
+    await switchToNewWindow("Floor Plan Diagram Tracer")  //switch to new window with page title
     await pauseBrowser(500);
   }
+
   async clickingOnCurrentQuoteLinkfor(Service_Offering) {
     if (Service_Offering == "Flooring") {
       (await this.flooringQuoteLink).scrollIntoView();
@@ -2309,7 +2342,7 @@ class HomePage extends BasePage {
   }
   async validateFlooringSelectorPage() {
     await pauseBrowser(500);
-    await this.FlSelectorPageHeading.scrollIntoView({ block: "start" });
+    (await this.FlSelectorPageHeading).scrollIntoView({ block: "start" });
     await expectToBeDisplayed(
       await this.FlSelectorPageHeading,
       " Fl Selector Page Heading"
@@ -2317,10 +2350,15 @@ class HomePage extends BasePage {
   }
   async clickingOnOpenButtonInActiveService_OfferingDS() {
     await waitAndClick(await this.openButton, " open button");
-    await pauseBrowser(500);
+
   }
+  async clickOnOpenButtonInActiveFlooringService() {
+    await waitAndClick(await this.openButton_DS, " open Design Scenerio button");
+
+  }
+
   async clickingOnSelectionsFl_DC() {
-    await waitAndClick(await this.selectionsFl, " selections fl");
+    await waitAndClick(await this.selectionsFl, " selections flooring");
   }
   async clickingOnPrintPriliminaryQuoteBtn(Service_Offering) {
     if (Service_Offering == "Counter & Wall") {
@@ -2336,18 +2374,41 @@ class HomePage extends BasePage {
     }
   }
   async clickingOnCalculatorBreakdownReportButtonForFlooring() {
-    await waitAndClick(
-      await this.calculatorBreakdownReportButton,
-      " calculator Breakdown Report Button"
-    );
+    await waitAndClick(await this.calculatorBreakdownReportButton, " calculator Breakdown Report Button");
   }
   async clickingOnFirstTracerDiagramForBuyers() {
-    await waitAndClick(await this.firstTracerDiagram, " first tracer  diagram");
-    switchToNewWindow(
-      "https://qa.homedesignsystems.com/dc__floorplan_viewer.aspx?subscriberID=75&fdsid=315159&roomGraphID=152429"
-    );
-    await pauseBrowser(500);
+    await waitAndClick(await this.firstTracerDiagram, " first tracer diagram link");
+    //await pauseBrowser(2000);
   }
+
+  async CloseTheWindowusingEscape(window) {
+  }
+
+  async validatePageTitle(key) {
+    console.log("case key-------------------- " + key)
+    switch (key) {
+      case "Floor Plan Diagram Tracer":
+        // await pauseBrowser(1000);
+        await switchToNewWindow("Floor Plan Diagram Tracer"); // page title used
+        await expectToHaveTitle(key);
+        if (await browser.isAlertOpen()) {
+          console.log('in alert territory .......')
+          allureReporter.addStep("Floor Plan Diagram Image Not Loaded, Alert text: " + ", " + await browser.getAlertText() + " ," + "failed");
+          await acceptTheAlert();
+        }
+        else {
+          await waitForDisplay(await this.floorImage, "floor image")
+         // await closeTheWindow()
+          // await switchToPreviousWindow();
+        }
+        break;
+
+      default:
+        console.log("case key-------------------- " + key)
+        break;
+    }
+  }
+
   async clickingOnRoomLink(RoomName) {
     if (RoomName == "Whole House Carpet") {
       await waitAndClick(await this.wholeHouseCarpet, " whole house carpet");
@@ -2718,7 +2779,7 @@ class HomePage extends BasePage {
   async validateNewWindowForUploadingTracerDiagramIsDisplayed() {
     switchToNextWindowArray();
     expectToHaveUrlContaining(
-      "https://qa.homedesignsystems.com/dm__upload_floorplan_image.aspx"
+      "/dm__upload_floorplan_image.aspx"
     );
     browser.quit();
   }
@@ -2731,7 +2792,7 @@ class HomePage extends BasePage {
   async validateNewWindowForImportingTracerDiagrams() {
     switchToNextWindowArray();
     expectToHaveUrlContaining(
-      "https://qa.homedesignsystems.com/dm__import_floorplan_diagrams"
+      "/dm__import_floorplan_diagrams"
     );
     switchToPreviousWindow();
   }
@@ -2741,7 +2802,7 @@ class HomePage extends BasePage {
   async validateTracerDiagramEditorWindowIsDisplayed() {
     switchToNextWindowArray();
     expectToHaveUrlContaining(
-      "https://qa.homedesignsystems.com/dm__floorplan_tracer.aspx"
+      "/dm__floorplan_tracer.aspx"
     );
     switchToPreviousWindow();
   }

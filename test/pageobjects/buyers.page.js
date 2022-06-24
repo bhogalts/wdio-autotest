@@ -10,30 +10,32 @@ class BuyersPage extends BasePage {
     get openSearchedRecord() { return $('//a[text()="Open"]') }
     get buyersReportsPage() { return $('//a[text()="Reports"]') }
 
-    searchBuyer(buyerName) {
-        sendKeys(this.searchKeyWordTxt, buyerName);
-        waitAndClick(this.cmdSearchbtn, 'search buyer');
+    async searchBuyer(buyerName) {
+        await sendKeys(await this.searchKeyWordTxt, buyerName);
+        await waitAndClick(await this.cmdSearchbtn, 'search buyer');
 
     }
 
-    openActiveBuyer() {
-        waitAndClick(this.openBuyer, 'open searched buyer')
+    async openActiveBuyer() {
+        await waitAndClick(await this.openBuyer, 'open searched buyer')
     }
 
-    navigateToServiceOffering(svcOfferingName) {
-        waitAndClick(this.getServiceOffering(svcOfferingName), svcOfferingName);
+    async navigateToServiceOffering(svcOfferingName) {
+        await waitAndClick(await this.getServiceOffering(svcOfferingName), svcOfferingName);
     }
 
-    openSVCRecord() {
-        waitAndClick(this.openSearchedRecord, "Open Searched Record")
+    async openSVCRecord() {
+        await waitAndClick(await this.openSearchedRecord, "Open Searched Record")
 
     }
 
-    navigateToBuyersReportsPage() {
-        waitAndClick(this.buyersReportsPage, "Buyers Reports")
+    async navigateToBuyersReportsPage() {
+        await waitAndClick(await this.buyersReportsPage, "Buyers Reports")
     }
 
-    getServiceOffering(svcName) { return $('//strong[text()="Design Center"]/../following-sibling::div//a[text()="' + svcName + '"]') }
+    async getServiceOffering(svcName) {
+        return $('//strong[text()="Design Center"]/../following-sibling::div//a[text()="' + svcName + '"]')
+    }
 }
 
 export default new BuyersPage();

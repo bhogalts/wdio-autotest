@@ -1,11 +1,11 @@
 # Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+WebdriverIO framework with JavaScript (async) to create automation tests for HDS
 
 # Getting Started
 Installation Process
 
 Prerequisites :
-1) node.js installed in your machine.
+1) node.js installed in your machine - LTS version.
 2) set node home path(e.g C:\Program Files\nodejs\) to PATH variable for Environment variables 
 3) IDE like visual studio code in downloaded
 
@@ -15,9 +15,12 @@ TODO: How to checkout , build and run tests in the project.
 
 Build the project
 1) Clone the project from gitlab master branch to local.
-clone location --> https://interiorlogicgroup@dev.azure.com/interiorlogicgroup/ILG_Home_Technology_Solutions/_git/wdio.hds.autotest
+clone location --> https://interiorlogicgroup@dev.azure.com/interiorlogicgroup/ILG_Home_Technology_Solutions/_git/hds-wdio-tests
 2) Open the project in visual studio code.
-3) From terminal run command 'npm install' , this will install all the required dependencies.
+3) From terminal run command 'npm install', this will install all the required dependencies.
+
+Allure -reports:
+To run commandline application, Java Runtime Environment must be installed.
 
 Run the Tests.
 1) Run all the tests within the framework.
