@@ -4,7 +4,7 @@ import {
   waitForDisappear,
   clearTextBox,
   switchToPreviousWindow,
-  closeTheWindow,
+  closePageWindow,
   expectToBeDisabled,
   assertEquals,
   switchToNextWindowArray,
@@ -32,7 +32,9 @@ import {
   assertTextPresentOnElement,
   acceptTheAlert,
   getTheWindowHandles,
-  validatePageTitle
+  validatePageTitle,
+  sendKeyStroke,
+  dismissTheAlert
 
 } from "../helpers/customcommands";
 import { default as BasePage } from "./base.page";
@@ -312,6 +314,11 @@ class HomePage extends BasePage {
     return $("(//button[@class='btn btn-default pull-left'])[1]");
   }
 
+  get closeProModalBtn() {
+    return $("(//*[@class='btn btn-default pull-left'])[1]");
+  }
+
+
   get floorImage() {
     return $("//img[@class='output-image']");
   }
@@ -359,7 +366,11 @@ class HomePage extends BasePage {
   }
   get openButton() {
     return $("//tbody/tr[4]/td/a");
-  } /// //a[@class="btn btn-info btn-xs"]
+  }
+  get openButtonBCW() {
+    return $("//a[@class='btn btn-info btn-xs']");
+  }
+
   get openButton_DS() {
     return $("(//a[@class='btn btn-info btn-xs'][normalize-space()='Open'])[1]");
   }
@@ -690,7 +701,8 @@ class HomePage extends BasePage {
     return $("//input[@id='_ctl0_body_ctlLifeOptsQuoteInfo_btnViewQuote']");
   }
   get firstTracerDiagram() {
-    return $("//a[@id='_ctl0_body_repTracerDiagrams__ctl0_lnkEditTracing']");
+    return $("(//a[normalize-space()='First Floor'])[1]");
+    //return $("//a[@id='_ctl0_body_repTracerDiagrams__ctl0_lnkEditTracing']");
   }
   get CWQuoteLink() {
     return $("//a[@id='_ctl0_MS_hypCounterWallQuote']");
@@ -1089,9 +1101,17 @@ class HomePage extends BasePage {
   get gladesViewbtn() {
     return $("//*[@id='searchResults']/div[2]/table[1]/tbody/tr[2]/td[2]/a");
   }
+  get closeModalBtn() {
+    return $("//button[@id='btnCloseHistoryDlg']");
+  }
+
   get closeNewModalBtn() {
     return $("//div[@id='newEdgeModal']//a[normalize-space()='Close']");
   }
+  get closeCommonModalBtn() {
+    return $("//a[normalize-space()='Close']");
+  }
+
   get closeEditModalBtn() {
     return $("//div[@id='editEdgeModal']//a[normalize-space()='Close']")
   }
@@ -1147,6 +1167,10 @@ class HomePage extends BasePage {
     return $(
       "//div[@data-bind='foreach: patternarray']//a[normalize-space()='Close']"
     );
+  }
+
+  get closeModalCommonBtn() {
+    return $("//a[normalize-space()='Close']");
   }
 
   get closeCopyPattrenModalBtn() {
@@ -1303,26 +1327,33 @@ class HomePage extends BasePage {
   async navigateToBuyerList() {
     await waitAndClick(await this.buyersListPage, "Buyers");
   }
+
   async clcikingOnAreaTypesInSiteAdmin() {
     await waitAndClick(await this.areaTypes, "Area Types");
     await waitUntilElementIsDisabled(await this.LoadingGif);
   }
+
   async clcikingOnEdgeTypesInSiteAdmin() {
     await waitAndClick(await this.edgeTypes, "Area Types");
   }
+
   async clcikingOnLogoManagementInSiteAdmin() {
     await waitAndClick(await this.logoManagement, "Logo Management");
   }
+
   async clcikingOnOptionFilterRulesInSiteAdmin() {
     await waitAndClick(await this.optionFilterRule, "Option Filter Rule");
   }
+
   async clcikingOnNewEdgeTypesButton() {
     await waitAndClick(await this.newEdgeTypeButton, "New Edge Types");
     //await pauseBrowser(500);
   }
+
   async clcikingOnEdgeTypesEditButton() {
     await waitAndClick(await this.EdgeTypesEditButton, "Edge Types Edit Button");
   }
+
   async clickOnEdgeTypeSubscribersButton() {
     await waitAndClick(
       await this.EdgeTypeSubscribersButton,
@@ -1330,6 +1361,7 @@ class HomePage extends BasePage {
     );
     //await pauseBrowser(500);
   }
+
   async clickingOnSubscribersSearchBox() {
     await waitUntilElementIsDisplayed(
       await this.EdgeTypeSubscribersTbl,
@@ -1342,120 +1374,148 @@ class HomePage extends BasePage {
     );
     //await pauseBrowser(500);
   }
+
   async validateNewEdgeTypesModal() {
     await expectToBeDisplayed(await this.newEdgeModal, "New Edge Modal pop up");
   }
+
   async validateEdgeTypeSubscribersModal() {
     await expectToBeDisplayed(await this.EdgeTypeSubscribersModal, "Edge Type Subscribers Modal");
 
     await waitUntilElementIsDisplayed(
       await this.EdgeTypeSubscribersTbl, "Edge Type Subscribers table");
   }
+
   async validateSubscribersSearchResult() {
     await waitUntilElementIsDisplayed(await this.EdgeTypeSubscribersTbl, "Edge Type Subscribers table");
     //await expectNotToBeDisplayed(await this.subscribersSearchResult, "Edge Type Subscribers Modal");
   }
+
   async validateEdgeTypesEditModal() {
     await expectToBeDisplayed(await this.EdgeTypesEditModal, "Edit Edge Modal pop up");
   }
 
-  async CloseTheModal(modalType) {
-    console.log("modalType--------------- " + modalType);
+  async CloseTheModal(modal) {
 
-    switch (modalType) {
-      case '"NewEdgeType"':
+    modal = modal.replace(/^"(.+(?="$))"$/, '$1');  // leading and ending double qoutes removed
+    //console.log('modal qoutes removed ----------- ' + modal)
+    switch (modal) {
+      case 'NewEdgeType':
         await scrollIntoViewfn(await this.closeNewModalBtn);
         await waitAndClick(await this.closeNewModalBtn, "NewEdgeType Close Button");
         break;
 
-      case '"EditEdgeType"':
+      case 'EditEdgeType':
         await scrollIntoViewfn(await this.closeEditModalBtn);
         await waitAndClick(await this.closeEditModalBtn, "EditEdgeType Close Button");
         break;
 
-      case '"SubsEdgeType"':
+      case 'SubsEdgeType':
         await scrollIntoViewfn(await this.closeEditSubsModalBtn);
         await waitAndClick(await this.closeEditSubsModalBtn, "SubsEdgeType Close Button");
         break;
 
-      case '"NewLogoMngt"':
+      case 'NewLogoMngt':
         await scrollIntoViewfn(await this.closeNewLogoBtn);
         await waitAndClick(await this.closeNewLogoBtn, "closeNewLogo Button");
         break;
 
-      case '"EditLogoMngt"':
+      case 'EditLogoMngt':
         await scrollIntoViewfn(await this.closeEditLogoBtn);
         await waitAndClick(await this.closeEditLogoBtn, "closeEditLogo Button");
         break;
 
-      case '"EditBuilders"':
+      case 'EditBuilders':
         await scrollIntoViewfn(await this.closeEditBuildersBtn);
         await waitAndClick(await this.closeEditBuildersBtn, "closeEditBuilders Button");
         break;
 
-      case '"NewArea"':
+      case 'NewArea':
         await scrollIntoViewfn(await this.closeNewAreaModalLink);
         await waitAndClick(await this.closeNewAreaModalLink, "NewAreaTypeModal Link");
         break;
 
-      case '"EditArea"':
+      case 'EditArea':
         await scrollIntoViewfn(await this.closeEditAreaModalLink);
         await waitAndClick(await this.closeEditAreaModalLink, "EditAreaTypeModal Link");
         break;
 
-      case '"DisableArea"':
+      case 'DisableArea':
         await scrollIntoViewfn(await this.closeDisableAreaModalLink);
         await waitAndClick(await this.closeDisableAreaModalLink, "DisableAreaTypeModal Link");
         break;
 
-      case '"EditAssignTakeOff"':
+      case 'EditAssignTakeOff':
         await scrollIntoViewfn(await this.closeEditAreaModalLink);
         await waitAndClick(await this.closeEditAreaModalLink, "EditAreaTypeModal Link");
         break;
 
-      case '"DisableAssignTakeOff"':
+      case 'DisableAssignTakeOff':
         await scrollIntoViewfn(await this.cancelModalBtn);
         await waitAndClick(await this.cancelModalBtn, "EditAreaTypeModal Link");
         break;
 
-      case '"AddTakeOff"':
+      case 'AddTakeOff':
         await scrollIntoViewfn(await this.closeNewAreaModalLink);
         await waitAndClick(await this.closeNewAreaModalLink, "NewAreaTypeModal Link");
         break;
 
-      case '"NewPattern"':
+      case 'NewPattern':
         await scrollIntoViewfn(await this.closeNewPattrenModalBtn);
         await waitAndClick(await this.closeNewPattrenModalBtn, "NewPattrenModal Button");
         break;
 
-      case '"AddNewTakeOff"':
+      case 'AddNewTakeOff':
         await scrollIntoViewfn(await this.closeNewTakeOffModalBtn);
         await waitAndClick(await this.closeNewTakeOffModalBtn, "AddNewTakeOff Button");
         break;
 
-      case '"EditPattern"':
+      case 'EditPattern':
         await scrollIntoViewfn(await this.closeEditPattrenModalBtn);
         await waitAndClick(await this.closeEditPattrenModalBtn, "EditPattrenModal Button");
         break;
 
-      case '"EditTakeoffExtraRule"':
+      case 'EditTakeoffExtraRule':
         await scrollIntoViewfn(await this.closeEditTakeoffExtraRuleModalBtn);
         await waitAndClick(await this.closeEditTakeoffExtraRuleModalBtn, "EditTakeoffExtraRule Close button");
         break;
 
 
-      case '"BuyersUpdateCosts"':
+      case 'BuyersUpdateCosts':
         await scrollIntoViewfn(await this.closeBuyersUpdateCostsModalBtn);
         await waitAndClick(await this.closeBuyersUpdateCostsModalBtn, "BuyersUpdateCosts Close button");
         break;
 
+      case 'ProductSearch':
+        await scrollIntoViewfn(await this.closeProModalBtn);
+        await waitAndClick(await this.closeProModalBtn, "ProductSearch Modal Close button");
+        break;
+      case 'ScenarioName':
+        await scrollIntoViewfn(await this.closeCommonModalBtn);
+        await waitAndClick(await this.closeCommonModalBtn, "ScenarioName Modal Close button");
+        break;
+
 
       default:
-        console.log("default case--modal--------------- " + modalType);
+        console.log("no case matched-default case--modal--------------- " + modal);
         break;
     }
   }
+  async CloseModalWindow(modal) {
+    console.log("modalType--------------- " + modal);
+    switch (modal) {
+      case "CW_Copy":
+        await scrollIntoViewfn(await this.closeModalCommonBtn)
+        await waitAndClick(await this.closeModalCommonBtn, modal + "Close Button");
+        break;
 
+      default:
+        await scrollIntoViewfn(await this.closeModalBtn)
+        await waitAndClick(await this.closeModalBtn, modal + "Close Button");
+        break;
+    }
+
+  }
   async goBackToPreviousage() {
     await waitAndClick(await this.goBackbutton)
     await acceptTheAlert()
@@ -1476,12 +1536,15 @@ class HomePage extends BasePage {
   async clickingONNewButtonInAreaType() {
     await waitAndClick(await this.newButton, "new Button in AreaTypes");
   }
+
   async clickingONNewButtonInLogoManagement() {
     await waitAndClick(await this.newLogoButton, "new Button in Logo Management");
   }
+
   async clickingONEditButtonInLogoManagement() {
     await waitAndClick(await this.editLogoButton, "Edit Logo Button in Logo Management");
   }
+
   async clickingONEditBuildersButtonInLogoManagement() {
     await waitAndClick(
       await this.editBuildersButton,
@@ -1496,9 +1559,11 @@ class HomePage extends BasePage {
   async clickingONEditButtonInLogoManagement() {
     await waitAndClick(await this.editLogoButton, "Edit Button in Logo Management");
   }
+
   async validateAddDefaultAreaPopUpIsDisplayed() {
     await expectToBeDisplayed(await this.addDefaultArea, "Add Default Area Modal");
   }
+
   async validateNewLogoModalIsDisplayed() {
     await expectToBeDisplayed(await this.newLogoModaldiv, "newLogoModal");
   }
@@ -1513,12 +1578,14 @@ class HomePage extends BasePage {
       "only searched subscribers"
     );
   }
+
   async validateEditBuildersModalIsDisplayed() {
     await expectToBeDisplayed(
       await this.editAssignedBuildersModaldiv,
       "editAssignedBuildersModal"
     );
   }
+
   async searchforSubscriberNameonEditBuilderModal() {
     await sendKeys(await this.SubscribersBuilderSearchBox, "Taylor Morrison Bay Area");
     await waitAndClick(
@@ -1526,88 +1593,113 @@ class HomePage extends BasePage {
       "click on Subscriber Search Button"
     );
   }
+
   async validateAddDefaultAreaPopUpIsDisplayed() {
     await expectToBeDisplayed(await this.addNewLogo, "Add New Logo Modal displayed");
   }
+
   async clckingOnEditButtonINAreaType() {
     await waitAndClick(await this.editButton, "Edit Button in Area Types");
   }
+
   async valiadteEditDefaultAreaPopUpIsDisplayed() {
     await expectToBeDisplayed(await this.editDefaultArea, "Edit Default Area pop up");
   }
+
   async clickingOnDisableButtonInAreaTypes() {
     await waitAndClick(await this.disableButton, "Disable button Area Types");
   }
+
   async validateDisableDefaultAreaPopUpIsDisplayed() {
     await expectToBeDisplayed(await this.disableDefaultArea, "Disable Default Area pop up");
   }
+
   async clickingOnDeleteButtonAreaTypes() {
     let isDisplayed = await this.deleteButton.isDisplayed();
     if (isDisplayed == true) {
       await waitAndClick(await this.deleteButton, "Delete button Area Types");
     }
   }
+
   async validateDeleteDefaultArea() {
     await expectToBeDisplayed(await this.deleteDefaultArea, "Delete Default Area pop up");
   }
+
   async clickingOnAssignTakeOffs() {
     await waitAndClick(await this.assignTakeOffs, "Assign Take Offs");
     await waitUntilElementIsDisabled(await this.LoadingGif);
     // await pauseBrowser(1000);
   }
+
   async clickingOnMissingQuantitiesReport() {
     await waitAndClick(await this.missingQuantitiesReport, "Missing Quantities Report");
   }
+
   async clickingOnEditButtonInAssignTakeOffs() {
     await waitAndClick(await this.editButton, "Edit button");
   }
+
   async validateTakeOffEditorModalIsDisplayed() {
     await expectToBeDisplayed(await this.editTakeOff, "Edit take off pop up");
   }
+
   async clickingOnDisableButtonAssignTakeOffs() {
     await waitAndClick(await this.disableButton, "Disable button");
   }
+
   async validateDisableTakeOffPopUpIsDisplayed() {
     await expectToBeDisplayed(await this.disableTakeOff, "Disable take off pop up");
   }
+
   async clickingOnAddTakeOffButtonInareaType() {
     await waitAndClick(await this.addTakeOffButton, "Add take off button");
   }
+
   async validateAddTakeOffPopUpIsDisplayed() {
     await expectToBeDisplayed(await this.addTakeOffPopUp, "Add take off pop up");
   }
+
   async clickingOnPatterns() {
     await waitAndClick(await this.patterns, "Patterns");
     await waitUntilElementIsDisabled(await this.LoadingGif);
 
     //await pauseBrowser(500);
   }
+
   async clickingOnNewPatternButtonInPatterns() {
     await waitAndClick(await this.newPattern, "New pattern button");
   }
+
   async valiadteEditPatternModalIsDisplayed() {
     await expectToBeDisplayed(await this.editpatternModal, " Edit pattern modal");
   }
+
   async validateAddPatternPopUpIsDisplayed() {
     await expectToBeDisplayed(await this.addPatternPopUp, "Add pattern pop up");
   }
+
   async selectingAreaTypeInPatterns() {
     // const areaType = await this.getData()["areaType"]
     await selectByTxt(await this.areaTypeDD, await this.getData()["areaType"], "areaTypeDD");
   }
+
   async clckingOnEditBtnInSelectedPattern() {
     await waitAndClick(await this.editBtn3, "Edit button  in selected pattern");
   }
+
   async clickingOnDisableBtnInPatterns() {
     //await pauseBrowser(8000)
     await waitAndClick(await this.disableButton2, "Disable button in  pattern");
   }
+
   async clckingOnCopyButtonInPatterns() {
     await waitAndClick(await this.copyButton2, "Copy button in selected pattern");
   }
+
   async validateCopyPatternModalIsDisplayed() {
     await expectToBeDisplayed(await this.copyPatternModal, "Copy pattern modal");
   }
+
   async clickingOnHideLinkInPatternModal(pattern) {
 
     console.log("pattern ------------------- " + pattern);
@@ -1699,6 +1791,7 @@ class HomePage extends BasePage {
       }
     }
   }
+
   async clickPreviousPageButton() {
     while (await isElmDisplayed(await this.prevPageButton)) {
       let pageCount = getTextOfElement(await this.pageCountLabel);
@@ -1717,45 +1810,59 @@ class HomePage extends BasePage {
       allureReporter.addStep("upload field in the edit pattern is NOT clickable");
     }
   }
+
   async clickingOnTaggingProductCategories() {
     await waitAndClick(await this.taggingProductCategories, "tagging  Product categories");
   }
+
   async clickingOnBuyerTypes() {
     await waitAndClick(await this.buyerTypes, "Buyer types");
   }
+
   async clickingOnNewButtonInBuyerTypes() {
     await waitAndClick(await this.newButton2, "New button in buyer types");
   }
+
   async clickingOnOpenButtonInBuyerTypes() {
     await waitAndClick(await this.openButton, "Open button");
   }
+
   async clickingOnCategoryServiceOffering() {
     await waitAndClick(await this.categoryServiceOffering, "Category service offering");
   }
+
   async clickingOnNewButtonInCategoryServiceOffering() {
     await waitAndClick(await this.newButton2, "New button in category service  offering");
   }
+
   async clickingOnOpenButtonInCategoryServiceOffering() {
     await waitAndClick(await this.openButton, "Open button");
   }
+
   async clickingOnDeleteBtnInAssignTakeOff() {
     await waitAndClick(await this.deleteButton2, "Delete button");
   }
+
   async clickingOnTracerBtnInPatterns() {
     await waitAndClick(await this.tracerBtn, "Tracer button");
   }
+
   async validateDeleteModalAT() {
     await expectToBeDisplayed(await this.deleteModalAT, "Delete Modal AT");
   }
+
   async clickingOnPatternUpdateImg() {
     await waitAndClick(await this.patternUpdateImg, "Update pattern image");
   }
+
   async validateDisablePatternModalIsDisplayed() {
     await expectToBeDisplayed(await this.disablePatternModal, "Disable pattern modal");
   }
+
   async clickingOnAddNewTakeOffButton() {
     await waitAndClick(await this.addNewTakeOffButton, "Add new take off button");
   }
+
   async validateNewWindowForEditingCWPatternTracerIsOpened() {
     switchToNextWindowArray();
     expectToHaveUrlContaining("/dm__cw_tracer");
@@ -1765,24 +1872,29 @@ class HomePage extends BasePage {
   async clicikingSubscriberSettings() {
     await waitAndClick(await this.subscriberSettings, "subscriber settings");
   }
+
   async clickingOnSubscriberSettingsPageTab(SubscriberSettingsPageTab) {
     await waitAndClick(
       await this.getSubscriberSettingsPageTab(SubscriberSettingsPageTab),
       "subscriber settings page tab"
     );
   }
+
   async clicikingSubscriberSettingsGlobal() {
     await waitAndClick(await this.globalSettingsPage2, "subscriber settings");
     // await pauseBrowser(1000)
   }
+
   async clicikingSubscriberSettingsERP() {
     await waitAndClick(await this.erpSettingsPage, "subscriber settings");
   }
+
   async clicikingERPNewButton() {
     await waitAndClick(await this.erpEditNew, "subscriber settings");
     //await pauseBrowser(1000);
     // switchToNewWindow();
   }
+
   async clicikingERPModalSearchButton() {
     //await waitUntilElementIsDisabled(await this.erpModalSearchbttn);
     //console.log('blah');
@@ -1802,17 +1914,20 @@ class HomePage extends BasePage {
       "Erp Available Branches Modal Panel"
     );
   }
+
   async valiadteAvailableBranches() {
     await expectToBeDisplayed(
       await this.validateERPModalSearch,
       "Erp Available Branches Modal Panel"
     );
   }
+
   async clickOnFlrgInstallWasteFactor() {
     (await this.flrgInstallWasteFactor).scrollIntoView();
     await waitAndClick(await this.flrgInstallWasteFactor, "subscriber settings page tab");
     await pauseBrowser(1000);
   }
+
   async clickOnFlrgInstallWasteFactor2(Service_Offering) {
     //await this.flrgInstallWasteFactor).scrollIntoView();
     if (Service_Offering == "Counter & Wall") {
@@ -1825,6 +1940,7 @@ class HomePage extends BasePage {
       //await pauseBrowser(1000);
     }
   }
+
   async validatePanelForSubscriberSettingsPageTabIsDisplayed(
     SubscriberSettingsPageTab
   ) {
@@ -1840,26 +1956,19 @@ class HomePage extends BasePage {
       await expectToBeDisplayed(await this.erpPage, " ERP Page");
     }
   }
+
   async clickingOnPatternAvailability() {
     await waitAndClick(await this.patternAvailability, "pattern availability");
     await waitUntilElementIsDisabled(await this.LoadingGif);
   }
 
   async clickPattrenAvailabilityExpandAllBtn() {
-    await waitUntilElementIsDisplayed(
-      await this.expandAllPattrenAvailBtn,
-      "expandAllPattrenAvailability Btn"
-    );
-    await waitAndClick(
-      await this.expandAllPattrenAvailBtn,
-      "expandAllPattrenAvailability Btn"
-    );
+    //await waitUntilElementIsDisplayed(await this.expandAllPattrenAvailBtn, "expandAllPattrenAvailability Btn");
+    await waitAndClick(await this.expandAllPattrenAvailBtn, "expandAllPattrenAvailability Btn"); /// take screenshot false
     await pauseBrowser(2000);
-    await waitUntilElementIsDisplayed(
-      await this.expandAllPattrenImages,
-      "Pattren block expanded"
-    );
+    await waitUntilElementIsDisplayed(await this.expandAllPattrenImages, "Pattren block expanded", false); /// take screenshot: false | (Page.captureScreenshot): Unable to capture screenshot
   }
+
   async clickPattrenAvailabilityCollapseAllBtn() {
     await waitAndClick(
       await this.collapseAllPattrenAvailBtn,
@@ -1875,21 +1984,27 @@ class HomePage extends BasePage {
   async clickingOnFlooringGroups() {
     await waitAndClick(await this.flooringGroups, "flooring groups");
   }
+
   async clckingOnNewButtonInFlooringGroups() {
     await waitAndClick(await this.newFlooringButton, "new Flooring Group Button");
   }
+
   async clickingOnOpenButtonFlooringGroups() {
     await waitAndClick(await this.openButton, "Open button");
   }
+
   async clickingOnViewButtonFlooringGroups() {
     await waitAndClick(await this.viewButton, "View button");
   }
+
   async clickingOnDiagramColors() {
     await waitAndClick(await this.diagramColors, "diagram Colors");
   }
+
   async clickingOnAboutLink() {
     await waitAndClick(await this.aboutLink, "about");
   }
+
   async clickingOnDesignExtras(ServiceOffering) {
     if (ServiceOffering == "Counter & Wall") {
       await waitAndClick(await this.DECounterWall, "DE CounterWall");
@@ -1899,33 +2014,43 @@ class HomePage extends BasePage {
       await waitUntilElementIsDisabled(await this.LoadingGif);
     }
   }
+
   async clickingOnOpenButtonInCounterWallDesignExtras() {
     await waitAndClick(await this.openButton2, " Open button");
   }
+
   async valiadteDesignExtrasEditorPanelIsDisplayed() {
     await expectToBeDisplayed(await this.DEeditorPanel, "design extras Editor  Panel");
   }
+
   async valiadteInstallWasteFactorTablePanelIsDisplayed() {
     await expectToBeDisabled(await this.validateFWasteFactorTable);
   }
+
   async clickingOnNewButtonInDECounterWall() {
     await waitAndClick(await this.NewDesignExtra, " New button   in DE CounterWall");
   }
+
   async clickingOnCancelButton() {
     await waitAndClick(await this.cancelButton, " Cancel button");
   }
+
   async valiadteDesignExtrasEditorPanelIsNOTDisplayed() {
     await expectNotToBeDisplayed(await this.DEeditorPanel2, "design extras Editor  Panel");
   }
+
   async clickingOnTaggingInstallMethods() {
     await waitAndClick(await this.taggingInstallMethods, "Tagging Install Methods");
   }
+
   async clickingOnAuditReports() {
     await waitAndClick(await this.auditReports, "Audit Reports");
   }
+
   async clickingOnCompleteQuotesBuyers() {
     await waitAndClick(await this.completeQuotesBuyers, "CompleteQuotes");
   }
+
   async clickOnGoButton() {
     await waitAndClick(await this.GobuttonOnCompleteQuotePage, "Complete Quotes Go Button");
   }
@@ -1942,67 +2067,88 @@ class HomePage extends BasePage {
     await waitForDisappear(await this.redLoading);
     await expectToBePresent(await this.CompleteQuoteDisplayed, "Complete Quotes viewed");
   }
+
   async clickingOnSetCutoffDate() {
     await waitAndClick(await this.setCutoffDate, "Set Cutoff Date");
   }
+
   async clickingOnCommissionForms() {
     await waitAndClick(await this.commissionForms, "Commission Forms");
   }
+
   async clickingOnOpenButtonInCommissionForms() {
     await waitAndClick(await this.openButton, "Open button");
   }
+
   async clickingOnCatalogs() {
     await waitAndClick(await this.catalogs, "Catalogs");
   }
+
   async clickingOnEditButtonInCatalogList() {
     await waitAndClick(await this.editButton2, "Edit button");
   }
+
   async validateExcludedOfferingIsDisplayed() {
     await expectToBeDisplayed(await this.excludedOffering, " excluded Offering");
   }
+
   async clickingOnShowProducts() {
     await waitAndClick(await this.showProducts, " show  Products");
   }
+
   async clickingOnNewButtonInCatalogList() {
     await waitAndClick(await this.newButton2, "New button");
   }
+
   async validateCatalogDDIsDisplayed() {
     await expectToBeDisplayed(await this.catalogDD, " catalog Drop Down");
   }
+
   async clickingOnProductsList() {
     await waitAndClick(await this.productsList, " products List");
   }
+
   async clickingOnImportButtonInProductList() {
     await waitAndClick(await this.importButton, "Import button");
   }
+
   async validateCatalogImportPage() {
     await expectToBeDisplayed(await this.catalogImportPage, " catalog Import Page");
   }
+
   async clickingOnOpenButtonInProductList() {
     await waitAndClick(await this.openButton, "Open button");
     await waitUntilElementIsDisabled(await this.LoadingGif);
   }
+
   async validateDataOnSummaryTable() {
     await expectToBeDisplayed(await this.catalogImportPage, "Summary Table Data");
   }
+
   async clickingOnCostTab() {
     await waitAndClick(await this.costTab, "Cost Tab");
   }
+
   async clickingOnSummaryTab() {
     await waitAndClick(await this.summaryTab, "Summary Tab");
   }
+
   async clickingOnDetailsTab() {
     await waitAndClick(await this.productDetailsTab, "Details Tab");
   }
+
   async validateDataOnCostTable() {
     await expectToBeDisplayed(await this.catalogImportPage, "Cost Table Data");
   }
+
   async validateDataOnDetailsTable() {
     await expectToBeDisplayed(await this.catalogImportPage, "Details Table Data");
   }
+
   async clickingOnNewButtonInProductList() {
     await waitAndClick(await this.newButton, "new product button");
   }
+
   async clickingOnOpenCommunitiesInProductInfo() {
     await waitAndClick(await this.detailsTabInProductInfo, "  details tab in product info");
     await waitAndClick(
@@ -2010,6 +2156,7 @@ class HomePage extends BasePage {
       " open communities in details tab"
     );
   }
+
   async clickingOnAnyOpenBuyerScenariosInDetailsTab() {
     await waitAndClick(await this.detailsTabInProductInfo, "details tab in product info");
     await waitAndClick(
@@ -2017,6 +2164,7 @@ class HomePage extends BasePage {
       " any open scenarios in details tab"
     );
   }
+
   async clickingOnOpenBuyerActiveScenariosInDetailsTab() {
     await waitAndClick(await this.detailsTabInProductInfo, "details tab in product info");
     await waitAndClick(
@@ -2024,9 +2172,11 @@ class HomePage extends BasePage {
       "open buyer active scenarios in details tab"
     );
   }
+
   async clickingOnGlobalHDSCatalogSearch() {
     await waitAndClick(await this.globalHDSCatalogSearch, "global catalog search");
   }
+
   async setValueToStyleNumberTextBox() {
     await sendKeys(
       await this.styleNumberTextBox,
@@ -2037,6 +2187,7 @@ class HomePage extends BasePage {
     await waitUntilElementIsDisabled(await this.LoadingGif);
     //await pauseBrowser(1500);
   }
+
   async validateSearchFilterProductsIsDisplayedForSN() {
     // (await this.styleNumberColumnInTable).scrollIntoView();
 
@@ -2052,12 +2203,14 @@ class HomePage extends BasePage {
       return isDisplayed;
       */
   }
+
   async setValueToStyleTypeTextBox() {
     await sendKeys(await this.styleTypeTextBox, await this.getData()["styletype"], "style type");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
     // await pauseBrowser(1000);
   }
+
   async validateSearchFilterProductsIsDisplayedForST() {
     await pauseBrowser(1000);
     (await this.commercialLevelCutLoop).scrollIntoView();
@@ -2066,12 +2219,14 @@ class HomePage extends BasePage {
       "commercial level cut loop"
     );
   }
+
   async setValueToStyleNameTextBox() {
     await sendKeys(await this.styleNameTextBox, await this.getData()["stylename"], "style name");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
     //await pauseBrowser(2500);
   }
+
   async validateSearchFilterProductsIsDisplayedForStyleName() {
     // (await this.styleNameCoumnInTable).scrollIntoView();
 
@@ -2086,22 +2241,26 @@ class HomePage extends BasePage {
     // );
     // return isDisplayed;
   }
+
   async setValueToVendorTextBox() {
     await sendKeys(await this.vendorTextBox, await this.getData()["vendor"], "vendor");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
     //await pauseBrowser(2500);
   }
+
   async validateSearchFilterProductsIsDisplayedForVendor() {
     //await this.arizonaTileLLC).scrollIntoView();
     await expectToBeDisplayed(await this.arizonaTileLLC, "ARIZONA TILE LLC (11067)");
   }
+
   async setValueToILGNumberTextBox() {
     await sendKeys(await this.ILGNumber, await this.getData()["ilgnumber"], "ILG Number");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
     //await pauseBrowser(1000);
   }
+
   async validateILGNumberColumnInTable() {
     // (await this.ILGNumberColumnInTable).scrollIntoView();
     await assertTextPresentOnElement(await this.ILGNumberColumnInTable, await this.getData()["ilgnumber"])
@@ -2114,6 +2273,7 @@ class HomePage extends BasePage {
     // );
     // return isDisplayed;
   }
+
   async setValueToProductCategoryTextBox() {
     await sendKeys(
       await this.productCategory,
@@ -2124,16 +2284,19 @@ class HomePage extends BasePage {
     await waitUntilElementIsDisabled(await this.LoadingGif);
     //await pauseBrowser(20000);
   }
+
   async validateSearchFilterProductsIsDisplayedForPC() {
     (await this.hardwood).scrollIntoView();
     await expectToBeDisplayed(await this.hardwood, "hardwood");
   }
+
   async setValueToColorNameTextBox() {
     await sendKeys(await this.colorNameTextBox, await this.getData()["colorname"], "colorName");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
     //await pauseBrowser(1500);
   }
+
   async validateSearchFilterProductsIsDisplayedForCN() {
     // (await this.colorColumnInTable).scrollIntoView();
 
@@ -2147,49 +2310,62 @@ class HomePage extends BasePage {
     // );
     // return isDisplayed;
   }
+
   async clickingOnproductTypes() {
     await waitAndClick(await this.productTypes, "product Types");
   }
+
   async clickingOnproductReports() {
     await waitAndClick(await this.productReports, "product Reports");
   }
+
   async enterStartDate() {
     await sendKeys(await this.startDateBox, "1/1/2022");
     await waitAndClick(await this.downloadReportButton, "download report");
     await pauseBrowser(7000);
   }
+
   async clickingOnOpenButtonInProductTypes() {
     await waitAndClick(await this.openButton, "open button");
   }
+
   async clickingOnViewButtonInProductTypes() {
     await waitAndClick(await this.openViewButton, "open view button");
   }
+
   async clickingOnNewButtonInProductTypes() {
     await waitAndClick(await this.newButton2, "new button");
   }
+
   async clickingOnInstallMethods() {
     await waitAndClick(await this.installMethods, "install methods");
   }
+
   async clickingOnImportExportXLS() {
     await waitAndClick(await this.importExportButton, "Import/Export Button");
     await waitAndClick(await this.importFromXLS, "Import/Export From XLS");
     await pauseBrowser(500);
   }
+
   async clickingOnExportXLS() {
     await waitAndClick(await this.importExportButton, "Import/Export Button");
     await waitAndClick(await this.exportToXLS, "Export To XLS");
     await pauseBrowser(500);
   }
+
   async clickingOnOpenButtonInInstallmethods() {
     await waitAndClick(await this.openButton, "open button");
   }
+
   async clickingOnNewButtonInInstallMethods() {
     await waitAndClick(await this.newButton2, "new button");
   }
+
   async clickingOnViewButtonInInstallmethodsEDitorPage() {
     await waitAndClick(await this.viewButton, "view button");
     await pauseBrowser(500);
   }
+
   async clickOnServiceOfferingInInstallMethods(ServiceOffering) {
     if (ServiceOffering == "Counter & Wall") {
       await waitAndClick(await this.IMCounterAndWall, "IM Counter And Wall");
@@ -2197,94 +2373,122 @@ class HomePage extends BasePage {
       await waitAndClick(await this.IMFlooring, "IM Flooring ");
     }
   }
+
   async clickingOnEditButtonInInstallMethodsForFlooring() {
     await waitAndClick(await this.editButton2, " edit button");
   }
+
   async validateInstallMethodPageDisplayedInEditMode() {
     await expectToBeDisplayed(await this.updateButton, "Install Method Page  In Edit Mode");
   }
+
   async validateFlooringLaborRateHistoryDisplayed() {
     await expectToBeDisplayed(
       await this.verifyViewHistoryButton,
       "Flooring Labor Rate History pop"
     );
   }
+
   async validateImportExportModalDisplayed() {
     await expectToBeDisplayed(
       await this.verifyImportExportModal,
       "Flooring Labor Rate History pop"
     );
   }
+
   async clickingOnEditButtonInInstallMethodsForCW() {
     await waitAndClick(await this.editButton2, " edit button");
   }
+
   async clickingOnDeleteButtonInInstallMethodsForCW() {
     await waitAndClick(await this.deleteButton2, " delete button");
   }
+
   async validateConfirmationDialogIsDisplayed() {
     await acceptAlert();
     allureReporter.addStep("alert/confirmation dialog is displayed");
   }
+
   async clickingOnDeleteButtonInInstallMethodsForFlooring() {
     await waitAndClick(await this.deleteButton2, " delete button");
     await pauseBrowser(500);
   }
+
   async clickingOnDCCommunities() {
     await waitAndClick(await this.DCCommunities, "DC Communities");
   }
+
   async clickingOnOpenButtonInDCCommunities() {
     await waitAndClick(await this.openButton2, " open button");
   }
+
   async clickingOnCommissionFormDC() {
     await waitAndClick(await this.commissionFormDC, "commission Form DC");
   }
+
   async clickingOnHomesiteSetupDC() {
     await waitAndClick(await this.homesiteSetupDC, "homesite Setup DC");
   }
+
   async clickingOnNewButtonInHomesites() {
     await waitAndClick(await this.newButton2, " new button");
   }
+
   async valiadateUnsavedChangesIsDisplayed() {
     await waitForDisappear(await this.LoadingGif)
     await expectToBeDisplayed(await this.unsavedChanges, " unsaved changes");
   }
+
   async clickingOnEditButtonInHomesites() {
     await waitAndClick(await this.editButton2, " edit button");
   }
+
   async clickingOnBuyersDC() {
+
+    await (await this.buyersDC).scrollIntoView();
     await waitAndClick(await this.buyersDC, " buyers DC");
   }
+
   async clickingOnNewButtonInBuyerListPage() {
     await waitAndClick(await this.newButton2, " new button");
   }
+
   async setValueToSerchBoxBuyers(Buyer_Name, Community_Name) {
     await sendKeys(await this.serchBox, Buyer_Name, "serch Box Buyers");
     await waitAndClick(await this.searchGo, "search Go");
     await waitAndClick(await this.openButton3, "open button");
   }
+
   async clickingOnMonthlyPaymentButton() {
-    (await this.monthlyPaymentButton).scrollIntoView();
+    await (await this.monthlyPaymentButton).scrollIntoView();
     await waitAndClick(await this.monthlyPaymentButton, "monthly payment button");
-    await switchToNewWindow("/dc__loan_values.aspx");
+
+    await closePageWindow(false);
+    //  await switchToNewWindow("/dc__loan_values.aspx");
 
   }
+
   async validateMonthlyPaymentWindowIsDisplayed() {
     await expectToBeDisplayed(await this.monthlyPaymentWindow, "monthly payment window");
-    await browser.closeWindow();
-    await browser.switchToNewWindow("HDS (QA) - Buyer Information - HDS");
-
+    //await browser.closeWindow();
+    //await browser.switchToNewWindow("HDS (QA) - Buyer Information - HDS");
+    await closePageWindow();
   }
+
   async clickingOnAddAdditionalBuyerButton() {
     (await this.addAdditionalBuyerButton).scrollIntoView();
     await waitAndClick(await this.addAdditionalBuyerButton, "additional buyer button");
   }
+
   async clickingOnUpdateCostsButton() {
     (await this.updateCostsButton).scrollIntoView();
     await waitAndClick(await this.updateCostsButton, "update costs button");
   }
+
   async clickingOnUpdateCostsPopUpIsDisplayed() {
     await expectToBeDisplayed(await this.updateCostsPopUp, "update cost popup");
   }
+
   async clickingOnService_Offering(Service_Offering) {
     if (Service_Offering == "Flooring") {
       (await this.viewQuoteButtonFlooring).scrollIntoView();
@@ -2306,10 +2510,11 @@ class HomePage extends BasePage {
       );
     }
   }
+
   async clickingOnFirstTracerDiagram() {
     await waitAndClick(await this.firstTracerDiagram, " first tracer diagram");
     //switchToNewWindow("/dc__floorplan_viewer.aspx?subscriberID=75&quoteid=502463&roomGraphID=152429");
-    await switchToNewWindow("Floor Plan Diagram Tracer")  //switch to new window with page title
+    await closePageWindow("Floor Plan Diagram Tracer")  //switch to new window with page title
     await pauseBrowser(500);
   }
 
@@ -2325,6 +2530,7 @@ class HomePage extends BasePage {
       await waitAndClick(await this.LOQuotedLink, "LO quote link");
     }
   }
+
   async clickingOnScenarioList(Service_Offering) {
     if (Service_Offering == "Flooring") {
       (await this.scenarioListFl).scrollIntoView();
@@ -2337,9 +2543,11 @@ class HomePage extends BasePage {
       await waitAndClick(await this.scenarioListLo, " scenario list   lifestyle options");
     }
   }
+
   async clickingOnNewButtonInFlooringScenarioList() {
     await waitAndClick(await this.newButton2, " new button");
   }
+
   async validateFlooringSelectorPage() {
     await pauseBrowser(500);
     (await this.FlSelectorPageHeading).scrollIntoView({ block: "start" });
@@ -2348,18 +2556,19 @@ class HomePage extends BasePage {
       " Fl Selector Page Heading"
     );
   }
+
   async clickingOnOpenButtonInActiveService_OfferingDS() {
     await waitAndClick(await this.openButton, " open button");
-
   }
+
   async clickOnOpenButtonInActiveFlooringService() {
     await waitAndClick(await this.openButton_DS, " open Design Scenerio button");
-
   }
 
   async clickingOnSelectionsFl_DC() {
     await waitAndClick(await this.selectionsFl, " selections flooring");
   }
+
   async clickingOnPrintPriliminaryQuoteBtn(Service_Offering) {
     if (Service_Offering == "Counter & Wall") {
       await waitAndClick(
@@ -2373,34 +2582,54 @@ class HomePage extends BasePage {
       );
     }
   }
+
   async clickingOnCalculatorBreakdownReportButtonForFlooring() {
     await waitAndClick(await this.calculatorBreakdownReportButton, " calculator Breakdown Report Button");
   }
+
   async clickingOnFirstTracerDiagramForBuyers() {
     await waitAndClick(await this.firstTracerDiagram, " first tracer diagram link");
     //await pauseBrowser(2000);
   }
 
-  async CloseTheWindowusingEscape(window) {
+  async closeTheWindowusingEscape(window) {
+    closeTheWindow();
+  }
+
+  async closeTheWindow(window) {
+    await closePageWindow(window);
   }
 
   async validatePageTitle(key) {
-    console.log("case key-------------------- " + key)
+    //  console.log("case key-------------------- " + key)
     switch (key) {
       case "Floor Plan Diagram Tracer":
-        // await pauseBrowser(1000);
-        await switchToNewWindow("Floor Plan Diagram Tracer"); // page title used
-        await expectToHaveTitle(key);
-        if (await browser.isAlertOpen()) {
-          console.log('in alert territory .......')
-          allureReporter.addStep("Floor Plan Diagram Image Not Loaded, Alert text: " + ", " + await browser.getAlertText() + " ," + "failed");
-          await acceptTheAlert();
+        // try {
+
+        const handles = await browser.getWindowHandles();
+        if (handles.length > 1) {
+          //console.log("win handles -------------------- " + handles.length)
+          await browser.switchToWindow(handles[1]);
+
+          pauseBrowser(4000)  // pause is required - verified
+          if (await browser.isAlertOpen()) {
+            console.log('in alert territory .......')
+            await browser.acceptTheAlert();
+
+            await browser.closeWindow();
+            allureReporter.addStep("Floor Plan Diagram Image Not Loaded, Alert text: " + ", " + browser.getAlertText() + " ," + "failed");
+          }
+          else {
+            await waitForDisplay(await this.floorImage, "floor image")
+            await closePageWindow()
+            // await switchToPreviousWindow();
+          }
+          await browser.switchToWindow(handles[0]);
         }
         else {
-          await waitForDisplay(await this.floorImage, "floor image")
-         // await closeTheWindow()
-          // await switchToPreviousWindow();
+          allureReporter.addStep("Floor Plan Diagram Image Not Loaded, Alert text: " + ", " + await browser.getAlertText() + " ," + "failed");
         }
+
         break;
 
       default:
@@ -2416,6 +2645,7 @@ class HomePage extends BasePage {
       await waitAndClick(await this.diningroomLink, " dining room Link");
     }
   }
+
   async clickingOnTabInRoomEditor(Tab) {
     if (Tab == "Additional Items") {
       await waitAndClick(await this.addlItemsTab, " additional items  tab");
@@ -2437,6 +2667,7 @@ class HomePage extends BasePage {
       await pauseBrowser(500);
     }
   }
+
   async validatePanelForTabIsDisplayed(Tab) {
     if (Tab == "Additional Items") {
       await expectToBeDisplayed(await this.addlItemsPanel, " addl items panel");
@@ -2453,45 +2684,57 @@ class HomePage extends BasePage {
       await expectToBeDisplayed(await this.flooringExtrasPanel, "flooring Extras Panel");
     }
   }
+
   async clickingOnAddNewItemBtn() {
     await waitAndClick(await this.addNewItemBtn, " add new item   button");
   }
+
   async validateAddlItemsEditorFieldIsDisplayed() {
     await expectToBeDisplayed(await this.addlItemsEditorField, "addl items editor field");
   }
+
   async clickingOnCancelButtonInAddlItemsTab() {
     await waitAndClick(await this.cancelButton2, "cancel button");
   }
+
   async validateAddlItemsEditorFieldIsNotDisplayed() {
     await expectNotToBeDisplayed(
       await this.addlItemsEditorField,
       "addl items editor field"
     );
   }
+
   async clickingOnAddNewAdjustmentBtn() {
     await waitAndClick(await this.addNewAdjustmentBtn, "add new adjustment button");
   }
+
   async validateAdjustmentEditorFieldIsDisplayed() {
     await expectToBeDisplayed(await this.adjustmentEditorField, "adjustment editor field");
   }
+
   async clickingOnCancelBtnInAdjustments() {
     await waitAndClick(await this.cancelButton2, " cancel button  in adjustments");
   }
+
   async validateAdjustmentEditorFieldIsNotDisplayed() {
     await expectNotToBeDisplayed(
       await this.adjustmentEditorField,
       "adjustment editor field"
     );
   }
+
   async clickingOnSelectFromProductListButton() {
     await waitAndClick(await this.selectFromProductListButton, " select from product list");
   }
+
   async validateProductSearchModalIsDisplayed() {
     await expectToBeDisplayed(await this.productSearchModal, "product search  modal");
   }
+
   async clickingOnGoButtonInRoomEditor() {
     await waitAndClick(await this.goButton, "go button  in room editor");
   }
+
   async clickingOnProductInProductSearchModal() {
     let text = (await this.productInProductSearchModal).getText();
     await waitAndClick(
@@ -2502,22 +2745,28 @@ class HomePage extends BasePage {
     await pauseBrowser(1000);
     assertEquals(text, (await this.selectedProductLabel).getText());
   }
+
   async validateSelectedProductInTheFlooringRoomEditorPage() {
     let text = (await this.selectedProductLabel).getText();
     expect(text).to.beEqual(productName);
   }
+
   async clckingOnCopyBtnInCWScenarioPage() {
     await waitAndClick(await this.copyButton, "copy button in CW scenario");
   }
+
   async validateCopyDesignScenario() {
     await expectToBeDisplayed(await this.copyDesignScenario, "copy design scenario in CW");
   }
+
   async clickingOnNewBtnInCWScenarioListPage() {
     await waitAndClick(await this.NewBtn3, "New Btn in CW scenario");
   }
+
   async valiadteCreateNewScenarioModalIsDisplayed() {
     await expectToBeDisplayed(await this.createNewScenario, "Create new scenario in CW");
   }
+
   async clickingOnViewLatestQuoteBtnInScenarioListPage(Service_Offering) {
     if (Service_Offering == "Lifestyle Options") {
       await waitAndClick(
@@ -2531,6 +2780,7 @@ class HomePage extends BasePage {
       );
     }
   }
+
   async clickingOnViewQuoteHistoryButton(Service_Offering) {
     if (Service_Offering == "Lifestyle Options") {
       await waitAndClick(
@@ -2546,7 +2796,11 @@ class HomePage extends BasePage {
       await waitAndClick(await this.viewQuoteHistoryFl, " View quote history in Flooring");
     }
   }
+
   async validateQuoteHistoryDialogBox(Service_Offering) {
+
+    console.log('service--------------- ' + Service_Offering)
+
     if (Service_Offering == "Flooring") {
       await expectToBeDisplayed(await this.flooringQuoteHistory, "flooring Quote History");
     } else if (Service_Offering == "Counter & Wall") {
@@ -2555,79 +2809,100 @@ class HomePage extends BasePage {
       await expectToBeDisplayed(await this.LOQuoteHistory, "LO Quote History");
     }
   }
+
   async clickingOnReportTypeInReportsPage(Report_Type) {
     await waitAndClick(await this.getReportType(Report_Type), Report_Type);
   }
+
   async clickingOnQuoteHistoryDialogBox() {
     await waitAndClick(await this.viewButton, "view button");
   }
+
   async clickingOnStandardAreaCW() {
     await waitAndClick(await this.standardArea, "standard area CW");
     await pauseBrowser(500);
   }
+
   async clickingOnChangeLayoutBtn() {
     await waitAndClick(await this.changeLayoutBtn, "change layout button");
   }
+
   async validateChangeLayoutModalIsDisplayed() {
     await expectToBeDisplayed(await this.changeLayoutModal, "change layout modal");
   }
+
   async clickingOnSelectGroutBtn() {
     await waitAndClick(await this.selectGroutBtn, "select grout button");
   }
+
   async validateSelectGroutModalIsDisplayed() {
     await expectToBeDisplayed(await this.selectGroutModal, "select grout modal");
   }
+
   async clickingOnOptionalDesignFeatureBtn() {
     await waitAndClick(
       await this.optionalDesignFeatureBtn,
       "optional design feature  button"
     );
   }
+
   async validateOptionalDesignFeaturesModal() {
     await expectToBeDisplayed(
       await this.optionalDesignFeaturesModal,
       "optional design feature modal"
     );
   }
+
   async clickingOnSpecialityItemsBtn() {
     await waitAndClick(await this.specialityItemsBtn, "speciality items  button");
   }
+
   async validateSpecialityItemsModalIsDisplayed() {
     await expectToBeDisplayed(await this.specialityItemsModal, "speciality items modal");
   }
+
   async clickingOnExtrasBtn() {
     await waitAndClick(await this.extrasBtn, "extras button");
   }
+
   async validateExtrasModalIsDisplayed() {
     await expectToBeDisplayed(await this.extrasModal, "  Extras modal");
   }
+
   async clickingOnAdjustmentsBtn() {
     await waitAndClick(await this.adjustmentsBtn, "adjustments button");
   }
+
   async validateAdjustmentsModalIsDisplayed() {
     await expectToBeDisplayed(await this.adjustmentsModal, " adjustments modal");
   }
+
   async clickingOnRequiredDesignFeaturesSearch() {
     await waitAndClick(
       await this.requiredDesignFeaturesSearch,
       "required design features search"
     );
   }
+
   async validateSearchProductsModalIsDisplayed() {
     await expectToBeDisplayed(await this.searchProductsModal, " search products modal");
   }
+
   async clickingOnCommmunitiesCMLink() {
     await waitAndClick(await this.commmunitiesCM, " commmunities link in CM");
   }
+
   async setValueToCommunitiesSearchBox(Community_Name) {
     await sendKeys(await this.serchBox, Community_Name, Community_Name);
     await waitAndClick(await this.searchGo, " search go");
     await waitAndClick(await this.openButton2, " open button");
   }
+
   async clickingOnCommunityTab(CommunityTab) {
     await waitAndClick(await this.getCommunityTab(CommunityTab), CommunityTab);
     await pauseBrowser(500);
   }
+
   async validatePanelForCommunityTabIsDisplayed(CommunityPanel, CommunityTab) {
     if (CommunityTab == "Community Setup") {
       await expectToBeDisplayed(
@@ -2661,121 +2936,155 @@ class HomePage extends BasePage {
       );
     }
   }
+
   async clickingOnAddNewContactLink() {
     await waitAndClick(await this.addNewContact, "Add New Contact link");
   }
+
   async validateNewRowAddedInContactSetup() {
     await expectToBeDisplayed(await this.newContactRow, "New Contact row");
   }
+
   async clickingOnBuildersCM() {
     await waitAndClick(await this.buildersCM, "Builders CM link");
   }
+
   async clickingOnFirstBuildersCM() {
     await waitAndClick(await this.openButton2, " open button");
   }
+
   async clickingOnnewBtnInCM() {
     await waitAndClick(await this.newButton, " new builder button");
   }
+
   async clickingOnAddNewCutOffBtn() {
     await waitAndClick(await this.addNewCutOff, " add new cut off  button");
   }
+
   async validateLSOCutOffPageHeadingIsDisplayed() {
     await expectToBeDisplayed(await this.LSOCutOffPageHeading, "LSOCutOff page heading");
   }
+
   async clickingOnOpenBtnInLSOCutOffPage() {
     (await this.LSOOpenBtn).scrollIntoView();
     await waitAndClick(await this.LSOOpenBtn, " open button  in LSO CutOff page");
   }
+
   async clickingOnProductSetupLinkCM() {
     (await this.productSetup).scrollIntoView();
     await waitAndClick(await this.productSetup, " product setup link");
   }
+
   async clickingOnOpenBtnInCommunityProductSetupListPage() {
     await waitAndClick(await this.openButton2, " open button in Community product setup list page");
     await pauseBrowser(500);
   }
+
   async clickingOnStandardSetupLinkCM() {
     (await this.standardSetUp).scrollIntoView();
     await waitAndClick(await this.standardSetUp, " standard SetUp");
     await pauseBrowser(500);
   }
+
   async clickingOnEditBtnInStandardProducts() {
     await waitAndClick(await this.editButton, " edit button in Community Standards setup list page");
   }
+
   async clickingOnAddProductBtnInStandardProducts() {
     await waitAndClick(await this.addProductBtn, " add product button in  Community Standards setup");
   }
+
   async clickingOnTabCommunityStandardSetupPage(tabname) {
     await waitAndClick(await this.getStandardSetupTabname(tabname), tabname);
   }
+
   async validateCatgryCommunityStandardSetupPageIsDisplayed(Categories) {
     await expectToBeDisplayed(await this.getStndrdProdCtgry(Categories), Categories);
   }
+
   async clickingOnFloorPlansCM() {
     (await this.floorPlansCM).scrollIntoView();
     await waitAndClick(await this.floorPlansCM, " floor plans  CM");
   }
+
   async clickingOnFlooringGroupLinkCM() {
     (await this.flooringGroupLinkCM).scrollIntoView();
     await waitAndClick(await this.flooringGroupLinkCM, " flooring group link CM");
   }
+
   async clickingOnLifestyleOptionsLinkCM() {
     (await this.lifestyleOptionsCM).scrollIntoView();
     await waitAndClick(await this.lifestyleOptionsCM, "lifestyle options link CM");
   }
+
   async clickingOnOpenBtnInLSOCommunityPage() {
     await waitAndClick(await this.openButton2, "open button in LSO Community page");
   }
+
   async clickingOnNewBtnInCommunityLSOPage() {
     await waitAndClick(await this.newButton2, "new button in Community LSO  page");
   }
+
   async clickingOnLSOOptions(link) {
     (await this.getLSOOptions(link)).scrollIntoView();
     await waitAndClick(await this.getLSOOptions(link), link);
   }
+
   async clickingOnHomesiteSetupLinkCM() {
     (await this.homesiteSetup).scrollIntoView();
     await waitAndClick(await this.homesiteSetup, "homesite setup link");
   }
+
   async clickingOnEditButtonInHomesiteSetupPageCM() {
     await waitAndClick(await this.editButton2, "edit button in homesite setup page");
   }
+
   async clickingOnNewBtnInHomesiteSetupCM() {
     await waitAndClick(await this.newButton2, "new button in homesite");
     await pauseBrowser(500);
   }
+
   async clickingOnCopyUtilityCM() {
     await waitAndClick(await this.copyUtilityCM, "  copying utility");
   }
+
   async clickingOnFlooringExtraRules() {
     await waitAndClick(await this.flooringExtraRules, "flooring extra rules");
   }
+
   async clickingOnNewBtnInFlooringExtraRules() {
     await waitAndClick(await this.newButton2, "new button in flooring extra rules");
     await pauseBrowser(500);
   }
+
   async clickingOnOpenBtnFlooringExtraRules() {
     await waitAndClick(await this.openButton2, "open button in flooring extra rules");
     await pauseBrowser(1000);
   }
+
   async clickingOnChangeplansTakeoffsBtn() {
     await waitAndClick(await this.changeplansTakeoffsBtn, "changeplans takeoffs Button");
   }
+
   async validateChangeplansTakeoffsModalIsDisplayed() {
     await expectToBeDisplayed(
       await this.changeplansTakeoffsModal,
       "  changing takeoffs modal"
     );
   }
+
   async clickingOnNewBtnInFloorPlans() {
     await waitAndClick(await this.newButton2, " new button in floor plans");
   }
+
   async clickingOnEditBtnInFloorPlans() {
     await waitAndClick(await this.editBtn4, " edit button in floor plans");
   }
+
   async clickingOnUploadNewLink() {
     await waitAndClick(await this.uploadNewLink, " upload new link");
   }
+
   async validateNewWindowForUploadingTracerDiagramIsDisplayed() {
     switchToNextWindowArray();
     expectToHaveUrlContaining(
@@ -2783,12 +3092,15 @@ class HomePage extends BasePage {
     );
     browser.quit();
   }
+
   async clickingOnUpdateDiagramLink() {
     await waitAndClick(await this.updateDiagramLink, " update diagram link");
   }
+
   async clickingOnImportDiagrams() {
     await waitAndClick(await this.importDiagrams, " import diagram");
   }
+
   async validateNewWindowForImportingTracerDiagrams() {
     switchToNextWindowArray();
     expectToHaveUrlContaining(
@@ -2796,9 +3108,11 @@ class HomePage extends BasePage {
     );
     switchToPreviousWindow();
   }
+
   async clickingOnEditLinkFloorPlanListpage() {
     await waitAndClick(await this.editBtn4, " edit floor plan list page");
   }
+
   async validateTracerDiagramEditorWindowIsDisplayed() {
     switchToNextWindowArray();
     expectToHaveUrlContaining(
@@ -2806,15 +3120,19 @@ class HomePage extends BasePage {
     );
     switchToPreviousWindow();
   }
+
   async clickingOnCreateDiagramLink() {
     await waitAndClick(await this.createDiagramLink, "create Diagram Link");
   }
+
   async clickingOnCopyBtnInFloorPlanListPage() {
     await waitAndClick(await this.copyBtn3, "copy Btn  in Floor Plan List Page");
   }
+
   async clickingOnRoomsLink() {
     await waitAndClick(await this.roomsLink, "  rooms Link");
   }
+
   async clickingOnAddNewRoom() {
     let rows = await this.roomsTr.length;
     console.log("==========rows>>>>" + rows);
@@ -2825,6 +3143,7 @@ class HomePage extends BasePage {
       return true;
     }
   }
+
   async validateNewRowIsAddedInRoomEditorPage() {
     if (await this.clickingOnAddNewRoom() == true) {
       allureReporter.addStep(
@@ -2836,27 +3155,33 @@ class HomePage extends BasePage {
       );
     }
   }
+
   async clickingOnTakeOffOptionInTheFlooringDD() {
     await waitAndClick(await this.flooringDDCM, "flooring DD Options");
     await pauseBrowser(2000);
     await waitAndClick(await this.takeOffOption, "take off option");
     await pauseBrowser(500);
   }
+
   async clickingOnAllowanceComaparisonBtn() {
     await waitAndClick(await this.allowanceComaparisonBtn, "allowance comparision btn");
   }
+
   async validateAllowanceComparisonModalIsDisplayed() {
     await expectToBeDisplayed(
       await this.allowanceComparisonModal,
       "allowance comparision modal"
     );
   }
+
   async clickingOnEditRuleBtn() {
     await waitAndClick(await this.editRuleBtn, "edit rule button");
   }
+
   async validateEditRulesMoadlIsDisplayed() {
     await expectToBeDisplayed(await this.editRulesMoadl, "  Edit rules modal");
   }
+
   async clickingOnAddTakeOffBtn() {
     let trSize = (await this.takeOffTable).length;
     console.log("=====trSize is==========", trSize);
@@ -2867,6 +3192,7 @@ class HomePage extends BasePage {
       return true;
     }
   }
+
   async validateNewRowIsAddedToTheTakeoffTable() {
     if (await this.clickingOnAddTakeOffBtn() == true) {
       allureReporter.addStep(
@@ -2878,94 +3204,114 @@ class HomePage extends BasePage {
       );
     }
   }
+
   async clickingOnAlterntRmconfigBtn() {
     await waitAndClick(await this.alterntRmconfigBtn, "alter config button");
   }
+
   async clickingOnControlOptionInFlooringDD() {
     await waitAndClick(await this.flooringDDCM, "flooring DD Options");
     await pauseBrowser(2000);
     await waitAndClick(await this.controlOption, "control option in flooring  DD");
     await pauseBrowser(500);
   }
+
   async clickingOnImportTemplateOption() {
     await waitAndClick(await this.windowTreatementsDD, "window Treatements DD");
     await pauseBrowser(2000);
     await waitAndClick(await this.importTemplateOption, "import template option");
     await pauseBrowser(500);
   }
+
   async validateImportWindowTreatementTemplateModalIsDisplayed() {
     await expectToBeDisplayed(
       await this.importWindowTreatementTemplateModal,
       "import template  modal"
     );
   }
+
   async clickingOnStructureOptionCWDD() {
     await waitAndClick(await this.CWDD, "CWDD");
     await pauseBrowser(2000);
     await waitAndClick(await this.structureOption, "structure option in CWDD");
     await pauseBrowser(500);
   }
+
   async clickingOnExpandAllRoomsBtn() {
     await waitAndClick(await this.expandAllRooms, " expand All Rooms button");
   }
+
   async clickingOnCopyBtnAreaInCWStructre() {
     await waitAndClick(await this.copyCWArea, "Copy CW area in CW structure");
     await waitAndClick(await this.closeBtn, " close btn");
   }
+
   async validateCopyAreaModalIsDisplayed() {
     await expectToBeDisplayed(await this.copyAreaModal, "copy Area Modal");
   }
+
   async validateAllTheRoomsAreExpanded() {
     await expectToBeDisplayed(await this.roomExpandIcon, "All room Expand Icons");
   }
+
   async clickingOnCollapseRoomBtn() {
     await waitAndClick(await this.collapseRoomBtn, "collapse Room button");
   }
+
   async validateAllTheRoomsAreCollapsed() {
     await expectToBeDisplayed(await this.roomCollapseIcon, "All Rooms collapse Icons");
   }
+
   async clickingOnAddNewRoomBtnCWStrucutrePage() {
     await waitAndClick(
       await this.addNewRoomBtnCW,
       "add New Room button in CW   Strucutre page"
     );
   }
+
   async validateAddNewRoomModalIsDisplayed() {
     await expectToBeDisplayed(await this.addNewRoomModal, "  Add New Room Modal");
   }
+
   async clickingOnDetailsOptionCWDropdown() {
     await waitAndClick(await this.CWDD, " CW DD");
     await pauseBrowser(2000);
     await waitAndClick(await this.detailsOption, "details option in CWDD");
     await pauseBrowser(3000);
   }
+
   async validateAllRoomsexpandedInCWDetails() {
     await expectToBeDisplayed(await this.applyProducts, "Apply Products");
   }
+
   async validateAllTheRoomsAreCollapsedDetails() {
     await expectToBeDisplayed(
       await this.roomCollapseIcon2,
       "All Rooms collapse Icons in details"
     );
   }
+
   async clickingOnViewOptionsBtnInLSOPage(link) {
     await waitAndClick(
       await this.viewOptionsBtn,
       '  view options button in LSO"' + link + '"  page'
     );
   }
+
   async validateOptionsTableIsDisplayedInLSOPage(link) {
     await expectToBeDisplayed(
       await this.lsoEXportTable,
       'options table in LSO "' + link + '" page'
     );
   }
+
   async clickingOnHistoryBtnProductSetupProductEditorPage() {
     await waitAndClick(
       await this.historyBtn,
       " history button in product  setup product editor page"
     );
   }
+
   async validateHistoryModalProductSetupPage() {
     await expectToBeDisplayed(
       await this.historyModal,

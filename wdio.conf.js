@@ -1,28 +1,28 @@
-var allure           = require('allure-commandline')
-const fsextra        = require('fs-extra')
-const path           = require('path')
-const fs             = require('fs')
-var baseUrl          = 'https://qa.homedesignsystems.com/';
+var allure = require('allure-commandline')
+const fsextra = require('fs-extra')
+const path = require('path')
+const fs = require('fs')
+var baseUrl = 'https://qa.homedesignsystems.com/';
 //var baseUrl          = 'https://uat.homedesignsystems.com';
-const commands       = require('./test/helpers/customcommands.js')
-const pactum         = require('pactum');
+const commands = require('./test/helpers/customcommands.js')
+const pactum = require('pactum');
 const { clear } = require('console');
-const request        = pactum.request;
-const response       = pactum.response;
+const request = pactum.request;
+const response = pactum.response;
 
-const folderPaths    = ['./Reports/downloads','./Reports/screenshots','./allure-report','./allure-results']
-global.downloadDir   = path.join(__dirname, './Reports/downloads')
+const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results']
+global.downloadDir = path.join(__dirname, './Reports/downloads')
 // console.log('TEST_BROWSER is '+process.env.TEST_BROWSER)
 // console.log('SUITE_NAME is '+process.env.SUITE_NAME)
 // console.log('TEST_ENVIRONMENT is '+process.env.TEST_ENVIRONMENT)
 // console.log('ENVIRONMENT IS '+process.env['env'])
-let testBrowser      = 'chrome';
-var browserService   = 'geckodriver';
+let testBrowser = 'chrome';  //  firefox  | chrome
+var browserService = 'geckodriver';
 var baseUrlapi = 'https://api-uat.homedesignsystems.com/';
 
-if(testBrowser === 'firefox'){
+if (testBrowser === 'chrome') {
     browserService = 'geckodriver'
-}else{
+} else {
     browserService = 'chromedriver'
 }
 exports.config = {
@@ -37,39 +37,48 @@ exports.config = {
     capabilities: [{
         maxInstances: 2,
         browserName: testBrowser,
+        //    port: 5555,   // when selenium standalone service used
+        acceptInsecureCerts: true,
+
         'goog:chromeOptions': {
-            
             // to run chrome headless the following flags are required
             // (see https://developers.google.com/web/updates/2017/04/headless-chrome)
-            //args: ['--no-sandbox','--headless','--disable-dev-shm-usage','--window-size=1920x1080'],
-            args: ['--start-maximized','--headless'],
-            prefs:{
-            'directory_upgrade': true,
-            'prompt_for_download': false,
-            'download.default_directory': global.downloadDir
+            //args: ['--no-sandbox','--headless','--disable-dev-shm-usage','--window-size=1920x1080','--start-maximized', '--start-fullscreen'],
+            args: ['--headless','--no-sandbox', '--start-maximized','--window-size=1920x1080'],
+            prefs: {
+                'directory_upgrade': true,
+                'prompt_for_download': false,
+                'download.default_directory': global.downloadDir
             }
-           
-            },
-        acceptInsecureCerts: true
+        },
+        "moz:firefoxOptions": {
+            //"binary": "C:\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+            args: ['--no-sandbox', '--start-maximized'],
+
+        }
     }],
-    sync: true,
     logLevel: 'debug',
-    outputDir: "./test/logs",
+    outputDir: path.join(__dirname, './test/logs'),
     bail: 0,
     baseUrl: baseUrl,
     //waitforTimeout: 300000,
-    connectionRetryTimeout: 120000,
+    connectionRetryTimeout: 20000,
     connectionRetryCount: 3,
+    //version: 'latest',  // browser version
     services: [browserService],
+    // services: ['selenium-standalone', {
+    //     logPath: './test/SeleniumLogs',
+    //     seleniumArgs: ['-port', '5555']
+    // }],
     framework: 'cucumber',
     reporters: [
         ['junit', {
             outputDir: './Reports/testReports',
-            outputFileFormat: function(options) { // optional
+            outputFileFormat: function (options) { // optional
                 return `TEST-${options.cid}.${options.capabilities.browserName}.xml`
             }
         }],
-        ['allure',{
+        ['allure', {
             outputDir: 'allure-results',
             disableWebdriverStepsReporting: true,
             disableWebdriverScreenshotsReporting: false,
@@ -103,7 +112,7 @@ exports.config = {
         // <boolean> Enable this config to treat undefined definitions as warnings.
         ignoreUndefinedDefinitions: false
     },
-    
+
     //
     // =====
     // Hooks
@@ -117,17 +126,17 @@ exports.config = {
      * @param {Object} config wdio configuration object
      * @param {Array.<Object>} capabilities list of capabilities details
      */
-    onPrepare: function (config, capabilities) {
+    onPrepare: async function (config, capabilities) {
         // fs.readdir(directory, (err, files) => {
         //     if (err) throw err;
-          
+
         //     for (const file of files) {
         //       fs.unlink(path.join(directory, file), err => {
         //         if (err) throw err;
         //       });
         //     }
         //   });
-        folderPaths.forEach(path =>{
+        folderPaths.forEach(path => {
             fsextra.emptyDirSync(path);
         })
     },
@@ -159,7 +168,7 @@ exports.config = {
      * @param {Object}         browser      instance of created browser/device session
      */
     before: function (capabilities, specs) {
-        Object.keys(commands).forEach(key =>{
+        Object.keys(commands).forEach(key => {
             browser.addCommand(key, commands[key]);
         })
     },
@@ -185,10 +194,10 @@ exports.config = {
      * Runs before a Cucumber Scenario.
      * @param {ITestCaseHookParameter} world world object containing information on pickle and test step
      */
-    beforeScenario: function (scenario) {
-                browser.maximizeWindow();
-                request.setBaseUrl(baseUrlapi);
-                request.setDefaultTimeout(20000);
+    beforeScenario: async function (scenario) {
+        //await browser.maximizeWindow();
+        request.setBaseUrl(baseUrlapi);
+        request.setDefaultTimeout(20000);
     },
     /**
      *
@@ -208,12 +217,15 @@ exports.config = {
      * @param {string}             result.error    error stack if scenario failed
      * @param {number}             result.duration duration of scenario in milliseconds
      */
-    //  afterStep: function (step, scenario, result) {
-    //      browser.pause(3000)
-    //  },
+
+  //  afterStep: async function (step, scenario, result) {
+    //    await browser.pause(2000)
+    //},
+
     // afterStep: function (test, scenario, { error, duration, passed }) {
-    //    browser.takeScree
-    //   },
+    //     browser.takeScree
+    // },
+
     /**
      *
      * Runs before a Cucumber Scenario.
@@ -234,7 +246,7 @@ exports.config = {
      */
     // afterFeature: function (uri, feature) {
     // },
-    
+
     /**
      * Runs after a WebdriverIO command gets executed
      * @param {String} commandName hook command name
@@ -271,7 +283,7 @@ exports.config = {
      */
     // onComplete: function(exitCode, config, capabilities, results) {
     // },
-    onComplete: function() {
+    onComplete: function () {
         const generation = allure(['generate', 'allure-results', '--clean'])
         return new Promise((resolve, reject) => {
             const generationTimeout = setTimeout(

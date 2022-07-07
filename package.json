@@ -1,5 +1,5 @@
 {
-  "name": "wdio.hds.autotest",
+  "name": "hds-wdio-tests",
   "version": "1.0.0",
   "description": "",
   "main": "wdio.conf.js",
@@ -22,6 +22,7 @@
     "@wdio/cucumber-framework": "^7.7.3",
     "@wdio/junit-reporter": "^7.7.3",
     "@wdio/local-runner": "^7.7.4",
+    "@wdio/selenium-standalone-service": "^7.20.3",
     "@wdio/spec-reporter": "^7.7.3",
     "allure-commandline": "^2.13.8",
     "chai": "^4.3.6",
@@ -29,7 +30,7 @@
     "core-js": "^3.18.3",
     "file-regex": "^3.1.0",
     "fs-extra": "^10.0.0",
-    "geckodriver": "^3.0.1",
+    "geckodriver": "^3.0.2",
     "moment": "^2.29.3",
     "pactum": "^3.0.17",
     "wdio-chromedriver-service": "^7.1.1",

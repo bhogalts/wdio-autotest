@@ -75,9 +75,13 @@ Then(/^Close (.+) Modal$/, async function (modal) {
     await HomePage.CloseTheModal(modal);
 })
 
+Then(/^Close (.+) modal pop-up$/, async function (modal) {
+       await HomePage.CloseModalWindow(modal);
+})
+
 Then(/^Close (.+) window$/, async function (page) {
     console.log('modal ----------- ' + page)
-    await HomePage.CloseTheWindow(page);
+    await HomePage.closeTheWindow(page);
 })
 
 When(/^the Edge type Disable button is clicked$/, async function () {
@@ -525,15 +529,15 @@ When(/^the Open button for the first product listed in the Product list page is 
 })
 When(/^clicking on the Cost Tab$/, async function () {
     await HomePage.clickingOnCostTab();
-    pauseBrowser(500);
+    await pauseBrowser(500);
 })
 When(/^clicking on the Summary Tab$/, async function () {
     await HomePage.clickingOnSummaryTab();
-    pauseBrowser(500);
+    await pauseBrowser(500);
 })
 When(/^clicking on the Details Tab$/, async function () {
     await HomePage.clickingOnDetailsTab();
-    pauseBrowser(500);
+    await pauseBrowser(500);
 })
 When(/^Check the data on product editor page under Summary Table$/, async function () {
     await HomePage.validateDataOnSummaryTable();
@@ -779,7 +783,7 @@ When(/^the view Quote Button is clicked for (.+) service offering in the buyer i
     await HomePage.clickingOnService_Offering(Service_Offering);
 })
 Then(/^The Buyers Report page is loaded for (.+)$/, async function (Service_Offering) {
-    pauseBrowser(500);
+    await pauseBrowser(500);
     await expectToHaveTitle('Buyer Report - HDS');
 })
 When(/^the link for the first tracer diagram listed is clicked in the Buyer Report page$/, async function () {
@@ -898,7 +902,7 @@ Then(/^The active (.+) design scenario page is opened$/, async function (Service
     if (Service_Offering == 'Flooring') {
         await expectToHaveTitle('HDS (QA) - Flooring Selector - HDS')
     } else if (Service_Offering == 'Counter & Wall') {
-        pauseBrowser(500)
+        await  pauseBrowser(500)
         await expectToHaveTitle('Counter & Wall Scenario Editor - HDS')
     }
 })
@@ -926,10 +930,10 @@ When(/^the 'View Latest Quote' button is clicked in the (.+) scenario list or op
 When(/^the 'View Quote History' button is clicked in the buyer info page for (.+) service offering$/, async function (Service_Offering) {
     await HomePage.clickingOnViewQuoteHistoryButton(Service_Offering);
 })
-Then(/^the Quote History dialog box for (.+) service offering is displayed in the Buyer info page$/, async function (Service_Offering) {
+Then(/^the Quote History modal for (.+) service offering is displayed in the Buyer info page$/, async function (Service_Offering) {
     await HomePage.validateQuoteHistoryDialogBox(Service_Offering);
 })
-When(/^the 'View' link is clicked in Quote History dialog box for the first quote listed in the  Buyer info page$/, async function () {
+When(/^the 'View' link is clicked in Quote History modal for the first quote listed in the  Buyer info page$/, async function () {
     await HomePage.clickingOnQuoteHistoryDialogBox();
 })
 Then(/^the Buyer's report page loads successfully$/, async function () {
@@ -1294,7 +1298,7 @@ When(/^the Expand All Rooms button is clicked in the CW community details page$/
     await HomePage.clickingOnExpandAllRoomsBtn();
 })
 Then(/^all the rooms in the CW community details page are expanded$/, async function () {
-    pauseBrowser(1500);
+    await pauseBrowser(1500);
     await HomePage.validateAllRoomsexpandedInCWDetails();
 })
 When(/^the collapse All button is clicked in the CW community details page$/, async function () {
