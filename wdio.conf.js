@@ -10,6 +10,7 @@ const { clear } = require('console');
 const request = pactum.request;
 const response = pactum.response;
 
+
 const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results']
 global.downloadDir = path.join(__dirname, './Reports/downloads')
 // console.log('TEST_BROWSER is '+process.env.TEST_BROWSER)
@@ -20,20 +21,21 @@ let testBrowser = 'chrome';  //  firefox  | chrome
 var browserService = 'geckodriver';
 var baseUrlapi = 'https://api-uat.homedesignsystems.com/';
 
-if (testBrowser === 'chrome') {
+if (testBrowser === 'firefox') {
     browserService = 'geckodriver'
 } else {
     browserService = 'chromedriver'
 }
+
 exports.config = {
-    runner: 'local',
+    //runner: 'local',
     specs: [
         './test/features/**/**/*.feature'
     ],
     exclude: [
         // 'path/to/excluded/files'
     ],
-    maxInstances: 1,
+    maxInstances: 2,
     capabilities: [{
         maxInstances: 2,
         browserName: testBrowser,
@@ -43,8 +45,8 @@ exports.config = {
         'goog:chromeOptions': {
             // to run chrome headless the following flags are required
             // (see https://developers.google.com/web/updates/2017/04/headless-chrome)
-            //args: ['--no-sandbox','--headless','--disable-dev-shm-usage','--window-size=1920x1080','--start-maximized', '--start-fullscreen'],
-            args: ['--headless','--no-sandbox', '--start-maximized','--window-size=1920x1080'],
+            //args: ['--no-sandbox','--headless','--disable-dev-shm-usage','--window-size=1920,1080','--start-maximized', '--start-fullscreen'],
+            args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
             prefs: {
                 'directory_upgrade': true,
                 'prompt_for_download': false,
@@ -62,7 +64,7 @@ exports.config = {
     bail: 0,
     baseUrl: baseUrl,
     //waitforTimeout: 300000,
-    connectionRetryTimeout: 20000,
+    connectionRetryTimeout: 60000,
     connectionRetryCount: 3,
     //version: 'latest',  // browser version
     services: [browserService],
@@ -135,7 +137,7 @@ exports.config = {
         //         if (err) throw err;
         //       });
         //     }
-        //   });
+        //   });      
         folderPaths.forEach(path => {
             fsextra.emptyDirSync(path);
         })
@@ -218,9 +220,9 @@ exports.config = {
      * @param {number}             result.duration duration of scenario in milliseconds
      */
 
-  //  afterStep: async function (step, scenario, result) {
-    //    await browser.pause(2000)
-    //},
+    // afterStep: async function (step, scenario, result) {
+    //     await browser.pause(5000)
+    // },
 
     // afterStep: function (test, scenario, { error, duration, passed }) {
     //     browser.takeScree

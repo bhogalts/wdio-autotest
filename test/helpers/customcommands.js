@@ -51,15 +51,16 @@ module.exports = {
     },
     waitAndClick: async function (element, elementLabel = '') {
         try {
+            await element.scrollIntoView();
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
             await expect(element).toBeEnabled();
             await element.click();
             allureReporter.addStep("Clicked on Webelement " + elementLabel, 'passed');
-        } catch (Error) {
+        } catch (error) {
             await browser.refresh();
             allureReporter.addStep(elementLabel + ' Webelement is not Clickable after waiting for ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds', await getScreenshot(), 'failed');
-            ASSERT(element, 'WebElement ' + elementLabel + ' is not clickable');
-            throw new ElementNotFoundError(elementLabel + ' Element is not clickable')
+            ASSERT(element, 'WebElement ' + elementLabel + ' not clicked - error: ' + error.message)
+            throw new ElementNotFoundError(elementLabel + ' Element is not clicked - error: ' + error.message)
         }
     },
 
@@ -112,6 +113,7 @@ module.exports = {
 
     },
 
+
     clearTextBox: async function (element) {
         await element.waitForExist();
         await element.doubleClick();
@@ -158,7 +160,7 @@ module.exports = {
         }
     },
 
-    selectByTxt: async function (element, visibleTxt, elementLabel) {
+    selectByTxt: async function (element, visibleTxt, elementLabel = "") {
         try {
             await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
             await expect(element).toBeEnabled();
@@ -169,6 +171,35 @@ module.exports = {
             ASSERT(element, 'Unable to set value to webelement ' + elementLabel + ' as the element is not enabled');
         }
 
+    },
+
+    selectOptionDD: async function (ddElement, index = null, attribute = null, value = null) {
+        try {
+            await ddElement.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
+
+            if (index)
+                await ddElement.selectByIndex(index);
+            else
+                ddElement.selectByAttribute(attribute, value)
+
+        } catch (error) {
+            allureReporter.addStep("selectOptionDD -- error.message: " + error.message, await getScreenshot(), 'failed');
+        }
+
+    },
+
+
+    isChecked: async function (element, elementLabel) {
+        try {
+            await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
+            if (await element.isSelected())
+                allureReporter.addStep(elementLabel + "-- is checked", 'passed');
+            else {
+                allureReporter.addStep(elementLabel + "-- is not checked", 'failed');
+            }
+        } catch (error) {
+            allureReporter.addStep("isChecked() -- error.message: " + error.message, await getScreenshot(), 'failed');
+        }
     },
 
     expectToBeEnabled: async function (element, elementLabel) {
@@ -266,22 +297,31 @@ module.exports = {
         }
     },
 
-    expectToHaveTitle: async function (title) {
+    expectToContainText: async function (title, text) {
         try {
-            await expect(browser).toHaveTitle(title);
-            allureReporter.addStep('Validated that ' + title + ' is successfully displayed', await getScreenshot(), 'passed');
-        } catch (Error) {
-            allureReporter.addStep('Expected page ' + title + ' is not displayed', await getScreenshot(), 'failed');
+            chaiExpect(title).to.contains(text);
+            allureReporter.addStep('Text displayed: ' + title, await getScreenshot(), 'passed');
+
+        } catch (error) {
+            allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
         }
     },
 
-    expectToHaveUrlContaining: async function (contains) {
+    expectToHaveTitle: async function (title) {
         try {
-            await expect(browser).toHaveUrlContaining(contains);
-            allureReporter.addStep('Validated that URL contains ' + contains + ' is successfully displayed', await getScreenshot(), 'passed');
+            await expect(browser).toHaveTitle(title);
+            allureReporter.addStep('Page title displayed: ' + title, await getScreenshot(), 'passed');
         } catch (error) {
-            allureReporter.addStep('Expected URL contains ' + contains + ' is not displayed', await getScreenshot(), 'failed');
+            allureReporter.addStep('Expected text: ' + title + ', Displayed text: ' + await browser.getTitle(), await getScreenshot(), 'failed');
+        }
+    },
 
+    expectToHaveUrlContaining: async function (str) {
+        try {
+            await expect(browser).toHaveUrlContaining(str);
+            allureReporter.addStep('URL contains: ' + str, await getScreenshot(), 'passed');
+        } catch (error) {
+            allureReporter.addStep('error.message ' + error.message, await getScreenshot(), 'failed');
         }
     },
 
@@ -292,15 +332,15 @@ module.exports = {
             const value = element.getAttribute(attribute);
             return value;
         } catch (Error) {
-
+            allureReporter.addStep('getAttributeValue error.message: ' + error.message, 'failed');
         }
     },
 
     getTextOfElement: async function (element) {
         try {
             return await element.getText();
-        } catch (Error) {
-
+        } catch (error) {
+            allureReporter.addStep('error: ' + error.message, 'failed');
         }
     },
 
@@ -403,8 +443,8 @@ module.exports = {
                 allureReporter.addStep(elementLabel + ' Element is displayed', await getScreenshot(), 'passed');
             else
                 allureReporter.addStep(elementLabel + ' Element is displayed', 'passed');
-        } catch (Error) {
-            allureReporter.addStep(elementLabel + ' Element is not enabled after ' + WAIT_UNTIL_TIMEOUT, await getScreenshot(), 'failed');
+        } catch (error) {
+            allureReporter.addStep("Error.message: " + error.message + '| elm not enabled after ' + WAIT_UNTIL_TIMEOUT, await getScreenshot(), 'failed');
         }
         return element;
     },
