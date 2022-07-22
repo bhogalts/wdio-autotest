@@ -1,5 +1,4 @@
 import { When } from "@cucumber/cucumber";
-import { waitAndClick } from "../helpers/customcommands";
 import CommMgmtPage from "../pageobjects/CommunityMgmt.page";
 
 When(/^New button clicked to create new community and community information page$/, async function () {
@@ -10,8 +9,7 @@ When(/^a Builder HDS Name from the dropdown, (.+), (.+) added to the respective 
   await CommMgmtPage.CreateCommunity(communityName, communityId)
 });
 
-When(/^Community lifestyle options: Add cuttoff info, display order '1' and select 'Appliances'$/, async function () {
-  console.log('cuttoff desc ------------')
+When(/^Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'$/, async function () {
   await CommMgmtPage.openCuttoffInfoPage()
   await CommMgmtPage.cuttoffInfo()
 });
@@ -25,4 +23,29 @@ When(/^'Lifestyle' community service option set to 'Required' in service offerin
   await CommMgmtPage.lifestyleCommService();
 });
 
- 
+When(/^Flooring products with the given attributes are added as standards$/, async function (productTable) {
+  await CommMgmtPage.standardSetup(productTable);
+});
+
+When(/^EdgeType_Tab is clicked and 1-4inch Round edge_type option is selected$/, async function () {
+  await CommMgmtPage.selectEdgeType()
+})
+
+When(/^A pad product with the given attributes is added as a standard$/, async function (productTable) {
+  await CommMgmtPage.padProductSetup(productTable);
+});
+
+When(/^New floor plan for the community is created and Save with the given attributes$/, async function (productTable) {
+  await CommMgmtPage.floorPlanSetup(productTable);
+});
+
+When(/^Rooms button is clicked and given attributes are added to the floor plan$/, async function (productTable) {
+  await CommMgmtPage.roomsPlanSetup(productTable);
+});
+
+When(/^optional rooms for Bathroom and livingroom is selected using checkboxes$/, async function () {
+  await CommMgmtPage.roomsOptionSetup();
+});
+
+
+

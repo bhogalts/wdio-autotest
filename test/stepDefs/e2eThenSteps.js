@@ -15,3 +15,15 @@ Then(/^Save button is clicked and verify new community_name in sub-heading$/, as
 Then(/^validate 'Use The Whole House Carpet Efficiency Mode' option selected at 'yes'$/, async function () {
   await CommunityMgmtPage.isWHCEfficiencySelect();
 });
+
+Then(/^Save the stadard Products to the community$/, async function () {
+  await CommunityMgmtPage.saveCommunitySandards()
+});
+
+Then(/^Community Flooring Group Setup Page under Communities is opened and saved$/, async function () {
+  await CommunityMgmtPage.clickFlooringGroupSetupLink();
+});
+
+Then(/^Rooms page is Saved$/, async function () {
+  await CommunityMgmtPage.saveRoomSandards();
+});
