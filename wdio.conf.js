@@ -35,9 +35,9 @@ exports.config = {
     exclude: [
         // 'path/to/excluded/files'
     ],
-    maxInstances: 2,
+    maxInstances: 3,
     capabilities: [{
-        maxInstances: 2,
+        maxInstances: 3,
         browserName: testBrowser,
         //    port: 5555,   // when selenium standalone service used
         acceptInsecureCerts: true,
@@ -46,7 +46,7 @@ exports.config = {
             // to run chrome headless the following flags are required
             // (see https://developers.google.com/web/updates/2017/04/headless-chrome)
             //args: ['--no-sandbox','--headless','--disable-dev-shm-usage','--window-size=1920,1080','--start-maximized', '--start-fullscreen'],
-            args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
+            args: '--headless', ['--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
             prefs: {
                 'directory_upgrade': true,
                 'prompt_for_download': false,
@@ -67,7 +67,7 @@ exports.config = {
     connectionRetryTimeout: 60000,
     connectionRetryCount: 3,
     //version: 'latest',  // browser version
-    services: [browserService],
+    services: [browserService, 'shared-store'],
     // services: ['selenium-standalone', {
     //     logPath: './test/SeleniumLogs',
     //     seleniumArgs: ['-port', '5555']
@@ -221,7 +221,7 @@ exports.config = {
      */
 
     // afterStep: async function (step, scenario, result) {
-    //     await browser.pause(5000)
+    //     await browser.pause(3000)
     // },
 
     // afterStep: function (test, scenario, { error, duration, passed }) {

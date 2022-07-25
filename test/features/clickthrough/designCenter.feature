@@ -96,7 +96,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Buyer_Name | Community_Name   |
 			| autotest   | Westford 3s PH 2 |
 
-	tested all pass- 29-06
+	## tested all pass- 29-06
 
 	@tc:2141 @clickthrough @bvt1 @designCenter
 	Scenario Outline: Verify_DC_Buyers_Info_Page_Additional_Buyer_info_Bttn
@@ -428,7 +428,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Flooring         | autotest   | Westford 3s PH 2 | Whole House Carpet |
 
 
-	Buyers - Open - Flooring - Open - Open (Room) - - search product (go button)
+	#Buyers - Open - Flooring - Open - Open (Room) - - search product (go button)
 	@tc:2161 @clickthrough @bvt1 @designCenter @tan1
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_RmEditor_QuickProdSearchBttn
 		# Given HDS Home page is displayed

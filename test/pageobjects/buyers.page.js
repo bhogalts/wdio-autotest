@@ -34,7 +34,7 @@ class BuyersPage extends BasePage {
     }
 
     async getServiceOffering(svcName) {
-        return $('//strong[text()="Design Center"]/../following-sibling::div//a[text()="' + svcName + '"]')
+        return await $('//strong[text()="Design Center"]/../following-sibling::div//a[text()="' + svcName + '"]')
     }
 }
 

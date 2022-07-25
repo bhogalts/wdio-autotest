@@ -1321,5 +1321,5 @@ Then(/^the history modal for the selected Product of the community product setup
 })
 
 Then(/^the Report Viewer is successfully generated$/, async function () {
-    buyersReportsPage.validateReportViewer();
+    await buyersReportsPage.validateReportViewer();
 })
