@@ -2889,7 +2889,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnCommmunitiesCMLink() {
-    await waitAndClick(await this.commmunitiesCM, " commmunities link in CM");
+    await waitAndClick(await this.commmunitiesCM, " commmunities link in CommMgmt");
   }
 
   async setValueToCommunitiesSearchBox(Community_Name) {

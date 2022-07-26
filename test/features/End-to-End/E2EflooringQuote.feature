@@ -49,9 +49,9 @@ Feature: Flooring End-to-end Test
 			| 1193          | testPlan1       | 2000          |
 		When Rooms button is clicked and given attributes are added to the floor plan
 			| Rooom_Name | Sqr_Footage |
-			| Bedroom    | 400         |
+			| Bedroom    | 500         |
 			| Kitchen    | 400         |
-			| MasterBR   | 400         |
+			| MasterBR   | 600         |
 			| Bathroom   | 200         |
 			| Livingroom | 800         |
 

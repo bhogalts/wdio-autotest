@@ -1,7 +1,7 @@
 const ASSERT = require('assert')
 const allureReporter = require('@wdio/allure-reporter').default
-const WAIT_FOR_TIMEOUT = 15000;
-const WAIT_UNTIL_TIMEOUT = 75000;
+const WAIT_FOR_TIMEOUT = 120000;
+const WAIT_UNTIL_TIMEOUT = 150000;
 const WAIT_UNTIL_FILE_DOWNLOAD = 300000;
 const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 3000000;
 const moment = require('moment');
@@ -55,10 +55,10 @@ module.exports = {
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
             await expect(element).toBeEnabled();
             await element.click();
-            allureReporter.addStep("Clicked on Webelement " + elementLabel, 'passed');
+            allureReporter.addStep("Clicked on webelement " + elementLabel, 'passed');
         } catch (error) {
             await browser.refresh();
-            allureReporter.addStep(elementLabel + ' Webelement is not Clickable after waiting for ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds', await getScreenshot(), 'failed');
+            allureReporter.addStep(elementLabel + ' webelement is not Clickable after waiting for ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds', await getScreenshot(), 'failed');
             ASSERT(element, 'WebElement ' + elementLabel + ' not clicked - error: ' + error.message)
             throw new ElementNotFoundError(elementLabel + ' Element is not clicked - error: ' + error.message)
         }
@@ -126,7 +126,6 @@ module.exports = {
     },
 
     sendKeyStroke: async function (value) {
-        console.log("keystroke -------------------- : " + value)
         await browser.keys(value);
     },
 

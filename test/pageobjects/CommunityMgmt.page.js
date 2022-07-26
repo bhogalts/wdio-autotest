@@ -285,7 +285,7 @@ class CommunityMgmt extends BasePage {
     }
 
     async cuttoffInfo() {
-        console.log('cuttinfo ---------------- commName: ' + this.commName)
+        //console.log('cuttinfo ---------------- commName: ' + this.commName)
         await sendKeys(await this.CutoffDesctxtBox, "Final");
         await sendKeys(await this.CutoffDispOrdertxtBox, "1");
 
@@ -346,7 +346,7 @@ class CommunityMgmt extends BasePage {
         //this.roomsBtn
         let rows = dt.hashes();
         await waitAndClick(await this.roomsBtn, "roomsBtn")
-        console.log(rows)
+        //console.log(rows)
 
         await sendKeys(await this.rooms2TxtBx, rows[0].Rooom_Name,)
         await sendKeys(await this.rooms3TxtBx, rows[1].Rooom_Name,)
@@ -371,7 +371,7 @@ class CommunityMgmt extends BasePage {
     async openCommunityEditPage() {
         let comm = await browser.sharedStore.get('CommunityName');
 
-        console.log("openCommunityEditPage -- com ------------- :  " + comm)
+        //console.log("openCommunityEditPage -- com ------------- :  " + comm)
         if (comm)
             await this.searchComm(comm)
         else {
@@ -382,7 +382,7 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.openCommBtn)
         await waitAndClick(await this.standardsSetupLink, "StandardsSetupLink")
         const text = await getTextOfElement(await this.commContenth2)
-        console.log(text + " openCommunityEditPage -- com ------------- :  " + comm)
+        // console.log(text + " openCommunityEditPage -- com ------------- :  " + comm)
         expectToContainText(text, comm)
 
     }
