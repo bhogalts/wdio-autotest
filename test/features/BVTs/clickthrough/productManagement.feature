@@ -55,7 +55,7 @@ Feature: BVT Click Through Functionality of HDS application
 		When the Import button in the Product list page is clicked
 		Then Subscriber Catalog Import page is loaded
 
-	@tc:PM_2108 @clickthrough @productManagement
+	@tc:PM_2108 @clickthrough1 @productManagement
 	#Product list - Open
 	#81
 	Scenario: Verify_Prod_Mgmt_Product_Editor_page
@@ -64,24 +64,24 @@ Feature: BVT Click Through Functionality of HDS application
 		When the Open button for the first product listed in the Product list page is clicked
 		Then Product Editor page is loaded
 
-	@tc:2109 @clickthrough @bvt @productManagement
+	@tc:2109 @clickthrough1 @bvt @productManagement
 	#Product list - Open - Open communities
 	#82
 	Scenario: Verify_Prod_Mgmt_Product_Editor_OpenComms
 		# Given HDS Home page is displayed
 		Given  Product List page link under Product Management Menu is clicked
 		And the Open button for the first product listed in the Product list page is clicked
-		When the 'Open Communities' link is clicked in the Product Editor page
+		When the 'Open Communities' link is clicked in the Details tab in Product Editor page
 		Then Communities page of the Community Management Menu is loaded
 
-	@tc:2110 @clickthrough @bvt @productManagement
+	@tc:2110 @clickthrough1 @bvt @productManagement
 	#Product list - Open - Any Open  Buyer Scenario
 	#83
 	Scenario: Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
 		# Given HDS Home page is displayed
 		Given  Product List page link under Product Management Menu is clicked
 		And the Open button for the first product listed in the Product list page is clicked
-		When the 'Any Open Buyer Scenarios' link is clicked in the Product Editor page
+		When the 'Any Open Buyer Scenarios' link is clicked in the Details tab in Product Editor page
 		Then the Buyers list page is loaded
 
 	@tc:21109 @clickthrough @productManagement

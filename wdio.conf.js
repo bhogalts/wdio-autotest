@@ -17,10 +17,10 @@ global.downloadDir = path.join(__dirname, './Reports/downloads')
 // console.log('SUITE_NAME is '+process.env.SUITE_NAME)
 // console.log('TEST_ENVIRONMENT is '+process.env.TEST_ENVIRONMENT)
 // console.log('ENVIRONMENT IS '+process.env['env'])
-let testBrowser = 'chrome';  //  firefox  | chrome
+
 var browserService = 'geckodriver';
 var baseUrlapi = 'https://api-uat.homedesignsystems.com/';
-
+let testBrowser = 'firefox';  //  firefox  | chrome
 if (testBrowser === 'firefox') {
     browserService = 'geckodriver'
 } else {
@@ -35,7 +35,7 @@ exports.config = {
     exclude: [
         // 'path/to/excluded/files'
     ],
-    maxInstances: 3,
+    maxInstances: 3,  // wdio will spawn 9 processes:  3 times (browser cababilities)
     capabilities: [{
         maxInstances: 3,
         browserName: testBrowser,
@@ -43,21 +43,22 @@ exports.config = {
         acceptInsecureCerts: true,
 
         'goog:chromeOptions': {
-            // to run chrome headless the following flags are required
-            // (see https://developers.google.com/web/updates/2017/04/headless-chrome)
             //args: ['--no-sandbox','--headless','--disable-dev-shm-usage','--window-size=1920,1080','--start-maximized', '--start-fullscreen'],
-            args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
             prefs: {
                 'directory_upgrade': true,
                 'prompt_for_download': false,
                 'download.default_directory': global.downloadDir
-            }
+            },
+            args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080', '--headless'],
         },
         "moz:firefoxOptions": {
-            //"binary": "C:\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
-            args: ['--no-sandbox', '--start-maximized'],
-
+            "binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+            args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080',],
+        },
+        "ms:edgeOptions": {
+            args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
         }
+
     }],
     logLevel: 'debug',
     outputDir: path.join(__dirname, './test/logs'),
@@ -67,11 +68,13 @@ exports.config = {
     connectionRetryTimeout: 60000,
     connectionRetryCount: 3,
     //version: 'latest',  // browser version
-    services: [browserService, 'shared-store'],
-    // services: ['selenium-standalone', {
-    //     logPath: './test/SeleniumLogs',
-    //     seleniumArgs: ['-port', '5555']
-    // }],
+    //services: [browserService, 'shared-store']
+    services: [browserService,
+        'shared-store',
+        ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
+
+    ],
+
     framework: 'cucumber',
     reporters: [
         ['junit', {
@@ -288,9 +291,10 @@ exports.config = {
     onComplete: function () {
         const generation = allure(['generate', 'allure-results', '--clean'])
         return new Promise((resolve, reject) => {
-            const generationTimeout = setTimeout(
-                () => reject(new Error('Could not generate Allure report')),
+            const generationTimeout = setTimeout(() =>
+                reject(new Error('Could not generate Allure report')),
                 5000)
+
             generation.on('exit', function (exitCode) {
                 clearTimeout(generationTimeout)
 

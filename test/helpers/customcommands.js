@@ -51,15 +51,15 @@ module.exports = {
     },
     waitAndClick: async function (element, elementLabel = '') {
         try {
-            await element.scrollIntoView();
+            //await element.scrollIntoView();
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
             await expect(element).toBeEnabled();
             await element.click();
             allureReporter.addStep("Clicked on webelement " + elementLabel, 'passed');
         } catch (error) {
             await browser.refresh();
-            allureReporter.addStep(elementLabel + ' webelement is not Clickable after waiting for ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds', await getScreenshot(), 'failed');
-            ASSERT(element, 'WebElement ' + elementLabel + ' not clicked - error: ' + error.message)
+            allureReporter.addStep(elementLabel + ' webelement is not Clickable after waiting for ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds , - error: ' + error.message, await getScreenshot(), 'failed');
+            ASSERT(element, 'WebElement ' + elementLabel + ' not clicked')
             throw new ElementNotFoundError(elementLabel + ' Element is not clicked - error: ' + error.message)
         }
     },
@@ -88,7 +88,7 @@ module.exports = {
 
     async javaScriptClick(element, elementLabel) {
         let selector = "document.querySelector(" + element + ").click()";
-        console.log(selector);
+        //console.log(selector);
         try {
             browser.executeScript(selector);
             allureReporter.addStep("Clicked on Webelement " + elementLabel, 'passed');
@@ -135,19 +135,38 @@ module.exports = {
     },
 
     acceptTheAlert: async function () {
-        if (await browser.isAlertOpen()) {
-            // console.log('alert accept ------------------ ')
+        // if (browser.isAlertOpen()) {
+        // console.log('alert accept ------------------ ')
+        try {
             await browser.acceptAlert()
-
+        } catch (err) {
+            allureReporter.addStep('Alert not accepted, - error: ' + err.name, await getScreenshot(), 'failed');
         }
     },
-
     dismissTheAlert: async function () {
-        if (await browser.isAlertOpen()) {
-            // console.log('alert dissmis ------------------ ')
+        try {
             await browser.dismissAlert()
+        } catch (err) {
+            allureReporter.addStep('Alert not dismissed, - error: ' + err.name, await getScreenshot(), 'failed');
         }
     },
+
+    isAlertPresent: async function () {
+        return async function () {
+            try {
+                await browser.getAlertText();
+                return true;
+            } catch (error) {
+                if (error.name === 'no such alert') {
+                    return false;
+                } else {
+                    throw error;
+                }
+            }
+        };
+    },
+
+
 
     assertTextPresentOnElement: async function (element, expectedText) {
         try {
@@ -450,13 +469,12 @@ module.exports = {
 
     waitUntilElementIsDisabled: async function (element) {
         try {
-            // console.log("IN WAIT UNTIL");
             await browser.waitUntil(async () => await element.isDisplayed() === false, {
                 timeout: WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE,
                 timeoutMsg: 'ELEMENT IS STILL ENABLED AFTER ' + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE
             });
-        } catch (Error) {
-            console.log('Element is still displayed after ' + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE);
+        } catch (err) {
+            allureReporter.addStep('Element is still displayed after ' + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE + "error.message: " + err.message, await getScreenshot(), 'failed');
         }
 
     },
@@ -498,7 +516,7 @@ module.exports = {
         try {
             return await browser.getWindowHandles();
         } catch (err) {
-            console.log("getWindowHandles()--- " + err);
+            //console.log("getWindowHandles()--- " + err);
             return await browser.getWindowHandle();
         }
     },

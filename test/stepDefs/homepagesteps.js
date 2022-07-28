@@ -554,13 +554,13 @@ When(/^the New button in the Product list page is clicked$/, async function () {
 Then(/^Product Editor page is loaded$/, async function () {
     await expectToHaveTitle('HDS (QA) - Product Editor - HDS');
 })
-When(/^the 'Open Communities' link is clicked in the Product Editor page$/, async function () {
+When(/^the 'Open Communities' link is clicked in the Details tab in Product Editor page$/, async function () {
     await HomePage.clickingOnOpenCommunitiesInProductInfo();
 })
 Then(/^Communities page of the Community Management Menu is loaded$/, async function () {
     await expectToHaveTitle('HDS (QA) - Communities List - HDS');
 })
-When(/^the 'Any Open Buyer Scenarios' link is clicked in the Product Editor page$/, async function () {
+When(/^the 'Any Open Buyer Scenarios' link is clicked in the Details tab in Product Editor page$/, async function () {
     await HomePage.clickingOnAnyOpenBuyerScenariosInDetailsTab();
 })
 Then(/^the Buyers list page is loaded$/, async function () {
@@ -620,7 +620,7 @@ Then(/^Write TOUR  on Color Name textbox and Searched$/, async function () {
 Then(/^verify the search filter products according to the given keyword for Color Name$/, async function () {
     await HomePage.validateSearchFilterProductsIsDisplayedForCN();
 })
-When(/^Product Types  page link under Product Management Menu is clicked$/, async function () {
+When(/^Product Types page link under Product Management Menu is clicked$/, async function () {
     await HomePage.clickingOnproductTypes();
 })
 When(/^Product Reports page link under Product Management Menu is clicked$/, async function () {
@@ -638,13 +638,13 @@ Then(/^Product Types  page is loaded$/, async function () {
 Then(/^Product Reports page is loaded$/, async function () {
     await expectToHaveTitle('Product Reports - HDS')
 })
-When(/^the Open button for the first product type In the product types list page is clicked$/, async function () {
+When(/^the Open button for the first product type in the product types list page is clicked$/, async function () {
     await HomePage.clickingOnOpenButtonInProductTypes();
 })
 Then(/^Product Types Editor page is loaded$/, async function () {
     await expectToHaveTitle('Product Type Editor - HDS')
 })
-When(/^the product view button is clicked$/, async function () {
+When(/^the product View History button is clicked$/, async function () {
     await HomePage.clickingOnViewButtonInProductTypes();
 })
 When(/^flooring labor history pop over to the right$/, async function () {

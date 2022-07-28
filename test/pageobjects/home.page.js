@@ -546,9 +546,9 @@ class HomePage extends BasePage {
   get detailsDataTable() {
     return $("//*[@id='TempID_1']");
   }
-  get detailsTabInProductInfo() {
-    return $("//a[text()='Details']");
-  }
+  // get detailsTabInProductInfo() {
+  //   return $("//a[text()='Details']");
+  // }
   get openCommunitiesInDetailsTab() {
     return $("//a[text()='Open Communities']");
   }
@@ -639,7 +639,7 @@ class HomePage extends BasePage {
     return $("//a[text()=' Update']");
   }
   get verifyViewHistoryButton() {
-    return $('//a[@class="popover fade right in"]');
+    return $("//h3");
   }
   get verifyImportExportModal() {
     return $("//h4[contains(text(),'Import Install Methods')]");
@@ -1080,7 +1080,7 @@ class HomePage extends BasePage {
   get lsoEXportTable() {
     return $('//td[@style="vertical-align:top;"]');
   }
-  get closeBtn() {
+  get closeXBtn() {
     return $("//span[text()='×']");
   }
   get historyBtn() {
@@ -1111,6 +1111,10 @@ class HomePage extends BasePage {
   get closeCommonModalBtn() {
     return $("//a[normalize-space()='Close']");
   }
+  get closeBtn() {
+    return $("//button[normalize-space()='Close']");
+  }
+
 
   get closeEditModalBtn() {
     return $("//div[@id='editEdgeModal']//a[normalize-space()='Close']")
@@ -1480,7 +1484,6 @@ class HomePage extends BasePage {
         await waitAndClick(await this.closeEditTakeoffExtraRuleModalBtn, "EditTakeoffExtraRule Close button");
         break;
 
-
       case 'BuyersUpdateCosts':
         await scrollIntoViewfn(await this.closeBuyersUpdateCostsModalBtn);
         await waitAndClick(await this.closeBuyersUpdateCostsModalBtn, "BuyersUpdateCosts Close button");
@@ -1495,6 +1498,10 @@ class HomePage extends BasePage {
         await waitAndClick(await this.closeCommonModalBtn, "ScenarioName Modal Close button");
         break;
 
+      case 'ImportInstall':
+        await scrollIntoViewfn(await this.closeBtn);
+        await waitAndClick(await this.closeBtn, "ImportInstall Methods button");
+        break;
 
       default:
         console.log("no case matched-default case--modal--------------- " + modal);
@@ -1502,7 +1509,7 @@ class HomePage extends BasePage {
     }
   }
   async CloseModalWindow(modal) {
-    console.log("modalType--------------- " + modal);
+    //console.log("modalType--------------- " + modal);
     switch (modal) {
       case "CW_Copy":
         await scrollIntoViewfn(await this.closeModalCommonBtn)
@@ -2150,26 +2157,18 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenCommunitiesInProductInfo() {
-    await waitAndClick(await this.detailsTabInProductInfo, "  details tab in product info");
-    await waitAndClick(
-      await this.openCommunitiesInDetailsTab,
-      " open communities in details tab"
-    );
+    await waitAndClick(await this.productDetailsTab, "  Details tab in product info");
+    await waitAndClick(await this.openCommunitiesInDetailsTab, " Open Communities in details tab");
   }
 
   async clickingOnAnyOpenBuyerScenariosInDetailsTab() {
-    await waitAndClick(await this.detailsTabInProductInfo, "details tab in product info");
-    await waitAndClick(
-      await this.anyOpenBuyerScenariosInDetailsTab,
-      " any open scenarios in details tab"
-    );
+    await waitAndClick(await this.productDetailsTab, "details tab in product info");
+    await waitAndClick(await this.anyOpenBuyerScenariosInDetailsTab, " any open scenarios in details tab");
   }
 
   async clickingOnOpenBuyerActiveScenariosInDetailsTab() {
-    await waitAndClick(await this.detailsTabInProductInfo, "details tab in product info");
-    await waitAndClick(
-      await this.openBuyerActiveScenariosInDetailsTab,
-      "open buyer active scenarios in details tab"
+    await waitAndClick(await this.productDetailsTab, "details tab in product info");
+    await waitAndClick(await this.openBuyerActiveScenariosInDetailsTab, "open buyer active scenarios in details tab"
     );
   }
 
@@ -2286,7 +2285,7 @@ class HomePage extends BasePage {
   }
 
   async validateSearchFilterProductsIsDisplayedForPC() {
-    (await this.hardwood).scrollIntoView();
+    await (await this.hardwood).scrollIntoView();
     await expectToBeDisplayed(await this.hardwood, "hardwood");
   }
 
@@ -2330,7 +2329,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnViewButtonInProductTypes() {
-    await waitAndClick(await this.openViewButton, "open view button");
+    await waitAndClick(await this.openViewButton, "View History button");
   }
 
   async clickingOnNewButtonInProductTypes() {
@@ -2383,10 +2382,7 @@ class HomePage extends BasePage {
   }
 
   async validateFlooringLaborRateHistoryDisplayed() {
-    await expectToBeDisplayed(
-      await this.verifyViewHistoryButton,
-      "Flooring Labor Rate History pop"
-    );
+    await expectToBeDisplayed(await this.verifyViewHistoryButton, "Flooring Labor Rate History");
   }
 
   async validateImportExportModalDisplayed() {
@@ -2405,7 +2401,7 @@ class HomePage extends BasePage {
   }
 
   async validateConfirmationDialogIsDisplayed() {
-    await acceptAlert();
+    await acceptTheAlert();
     allureReporter.addStep("alert/confirmation dialog is displayed");
   }
 
@@ -3135,11 +3131,12 @@ class HomePage extends BasePage {
 
   async clickingOnAddNewRoom() {
     let rows = await this.roomsTr.length;
-    console.log("==========rows>>>>" + rows);
+    /// rows returns undefined when tests are run collectively
+    console.log("Rows ---------------- : " + rows);
     await waitAndClick(await this.addNewRoomBtn, "add New Room Button");
     await pauseBrowser(500);
     if (await this.roomsTr.length == rows + 1) {
-      console.log("==========rows+1>>>>", rows + 1);
+      console.log("Rows +1 ---------------- : ", rows + 1);
       return true;
     }
   }
@@ -3243,7 +3240,7 @@ class HomePage extends BasePage {
 
   async clickingOnCopyBtnAreaInCWStructre() {
     await waitAndClick(await this.copyCWArea, "Copy CW area in CW structure");
-    await waitAndClick(await this.closeBtn, " close btn");
+    await waitAndClick(await this.closeXBtn, " close btn");
   }
 
   async validateCopyAreaModalIsDisplayed() {

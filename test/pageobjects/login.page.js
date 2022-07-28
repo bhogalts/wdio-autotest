@@ -1,4 +1,4 @@
-import { waitUntilElementExist, pauseBrowser, selectByTxt, sendKeys, switchToNewWindow, switchWindowOnTitle, waitAndClick, waitForDisplay } from "../helpers/customcommands";
+import { waitUntilElementExist, selectByTxt, sendKeys, waitAndClick, expectToHaveTitle } from "../helpers/customcommands";
 import BasePage from "./base.page";
 let CREDENTIALS_FILE_NAME = 'credentials';
 
@@ -17,9 +17,9 @@ class LoginPage extends BasePage {
             const passwrd = await this.getTestData()[userType]['password'];
             const subscriber = await this.getTestData()[userType]['subscriber']
 
-            await sendKeys(await this.hdsUserNametxt, uname, 'UserName txt');
-            await sendKeys(await this.hdsPasswordtxt, passwrd, 'Password TXT');
-            await waitAndClick(await this.ssoBtnSubmit, "submit button");
+            await sendKeys(await this.hdsUserNametxt, uname, 'Username');
+            await sendKeys(await this.hdsPasswordtxt, passwrd, 'Password');
+            await waitAndClick(await this.ssoBtnSubmit, "Submit button");
             await selectByTxt(await this.subsciberDD, subscriber, "subscriber Dropdown");
         }
     }
@@ -30,7 +30,8 @@ class LoginPage extends BasePage {
 
     async open() {
         const signoutLink = await waitUntilElementExist(await this.signoutLink);
-        console.log('signed-in-------------------' + signoutLink)
+        console.count('ScrNo') 
+       // console.log('signed-in-------------------' + signoutLink)
         if (!(signoutLink)) {
             return await super.open();
         }

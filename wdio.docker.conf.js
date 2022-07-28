@@ -52,7 +52,7 @@ exports.config = {
     //waitforTimeout: 300000,
     connectionRetryTimeout: 120000,
     connectionRetryCount: 3,
-    services: [browserService],
+    services: [browserService, 'shared-store'],
     framework: 'cucumber',
     reporters: [
         ['junit', {
