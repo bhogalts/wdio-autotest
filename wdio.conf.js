@@ -52,7 +52,8 @@ exports.config = {
             args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080', '--headless'],
         },
         "moz:firefoxOptions": {
-            "binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+            // "C:\Program Files\Mozilla Firefox\firefox.exe"
+            "binary": "C:\Program Files\Mozilla Firefox\firefox.exe",
             args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080',],
         },
         "ms:edgeOptions": {
