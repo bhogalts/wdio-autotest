@@ -55,7 +55,7 @@ Feature: BVT Click Through Functionality of HDS application
 		When the Import button in the Product list page is clicked
 		Then Subscriber Catalog Import page is loaded
 
-	@tc:PM_2108 @clickthrough1 @productManagement
+	@tc:PM_2108 @clickthrough @productManagement
 	#Product list - Open
 	#81
 	Scenario: Verify_Prod_Mgmt_Product_Editor_page
@@ -64,7 +64,7 @@ Feature: BVT Click Through Functionality of HDS application
 		When the Open button for the first product listed in the Product list page is clicked
 		Then Product Editor page is loaded
 
-	@tc:2109 @clickthrough1 @bvt @productManagement
+	@tc:2109 @clickthrough @bvt @productManagement
 	#Product list - Open - Open communities
 	#82
 	Scenario: Verify_Prod_Mgmt_Product_Editor_OpenComms
@@ -74,7 +74,7 @@ Feature: BVT Click Through Functionality of HDS application
 		When the 'Open Communities' link is clicked in the Details tab in Product Editor page
 		Then Communities page of the Community Management Menu is loaded
 
-	@tc:2110 @clickthrough1 @bvt @productManagement
+	@tc:2110 @clickthrough @bvt @productManagement
 	#Product list - Open - Any Open  Buyer Scenario
 	#83
 	Scenario: Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
@@ -84,14 +84,14 @@ Feature: BVT Click Through Functionality of HDS application
 		When the 'Any Open Buyer Scenarios' link is clicked in the Details tab in Product Editor page
 		Then the Buyers list page is loaded
 
-	@tc:21109 @clickthrough @productManagement
-	#Product list - Open - Any Open  Buyer Scenario
-	#83
-	Scenario: Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
-		# Given HDS Home page is displayed
-		Given  Product List page link under Product Management Menu is clicked
-		When the Open button for the first product listed in the Product list page is clicked
-		Then Check the data on product editor page under Summary Table
+	# @tc:21109 @clickthrough @productManagement
+	# #Product list - Open - Any Open  Buyer Scenario
+	# #83
+	# Scenario: Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario_Summary_table
+	# 	# Given HDS Home page is displayed
+	# 	Given  Product List page link under Product Management Menu is clicked
+	# 	When the Open button for the first product listed in the Product list page is clicked
+	# 	Then Check the data on product editor page under Summary Table
 
 	@tc:21110 @clickthrough @bvt @productManagement
 	#Product list - Open - Any Open  Buyer Scenario
@@ -164,8 +164,9 @@ Feature: BVT Click Through Functionality of HDS application
 	# 	   And verify the search filter products according to the given keyword
 	# 	   And click on Export Button to export the product to the spreadsheet
 
-	#05EE
-	@tc:2113 @clickthrough @productManagement @tan1
+	### tested all pass above Tan
+	# 	#05EE
+	@tc:2113 @clickthrough @productManagement
 	Scenario: Verify_Global_HDS_Catalog_Search_for_Style_Number
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -174,7 +175,7 @@ Feature: BVT Click Through Functionality of HDS application
 		And verify the search filter products according to the given keyword for Style Number
 
 	#F70ACCE
-	@tc:2114 @clickthrough @bvt @productManagement @tan1
+	@tc:2114 @clickthrough @bvt @productManagement
 	Scenario: Verify_Global_HDS_Catalog_Search_for_Style_Type
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -189,7 +190,7 @@ Feature: BVT Click Through Functionality of HDS application
 	# 	And  Write THRESHOLD  on Sales Description textbox and Searched
 
 	# 	#THRESHOLD
-	@tc:2115 @clickthrough @productManagement @tan1
+	@tc:2115 @clickthrough @productManagement
 	Scenario: Verify_Global_HDS_Catalog_Search_for_Style_Name
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -197,7 +198,7 @@ Feature: BVT Click Through Functionality of HDS application
 		And  Write ante on Style Name textbox and Searched
 		And verify the search filter products according to the given keyword for Style Name
 
-	@tc:2116 @clickthrough @bvt @productManagement @tan1
+	@tc:2116 @clickthrough @bvt @productManagement
 	Scenario: Verify_Global_HDS_Catalog_Search_for_Vendor
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -205,7 +206,7 @@ Feature: BVT Click Through Functionality of HDS application
 		And  Write ARIZONA TILE LLC 11067 on Vendor textbox and Searched
 		And verify the search filter products according to the given keyword for vendor
 
-	@tc:2117 @clickthrough @bvt @productManagement @tan1
+	@tc:2117 @clickthrough @bvt @productManagement
 	Scenario: Verify_Global_HDS_Catalog_Search_for_ILG_Number
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -214,7 +215,7 @@ Feature: BVT Click Through Functionality of HDS application
 		And verify the search filter products according to the given keyword for ILG Number
 
 
-	@tc:2118 @clickthrough @productManagement @tan1
+	@tc:2118 @clickthrough @productManagement
 	Scenario: Verify_Global_HDS_Catalog_Search_for_Product_Category
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -222,7 +223,7 @@ Feature: BVT Click Through Functionality of HDS application
 		And  Write hardwood on Product Category textbox and Searched
 		And verify the search filter products according to the given keyword for Product Category
 
-	@tc:2119 @clickthrough @bvt @productManagement @tan1
+	@tc:2119 @clickthrough @bvt @productManagement
 	Scenario: Verify_Global_HDS_Catalog_Search_for_Color_Name
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -253,43 +254,43 @@ Feature: BVT Click Through Functionality of HDS application
 	@tc:2120 @clickthrough @productManagement
 	Scenario: Verify_Prod_Mgmt_Product_Types_List_page
 		# Given HDS Home page is displayed
-		When  Product Types  page link under Product Management Menu is clicked
+		When  Product Types page link under Product Management Menu is clicked
 		Then  Product Types  page is loaded
 
 	#Product Type - Open
 	#89
-	@tc:2121 @clickthrough @productManagement
+	@tc:2121 @clickthrough1 @productManagement
 	Scenario: Verify_Prod_Mgmt_Product_Types_Editor_page
 		# Given HDS Home page is displayed
-		Given Product Types  page link under Product Management Menu is clicked
-		When the Open button for the first product type In the product types list page is clicked
+		Given Product Types page link under Product Management Menu is clicked
+		When the Open button for the first product type in the product types list page is clicked
 		Then  Product Types Editor page is loaded
 
-	@tc:21210 @clickthrough @bvt @productManagement
+	@tc:21210 @clickthrough1 @bvt @productManagement
 	Scenario: Verify_Prod_Mgmt_Product_Types_Editor_page
 		# Given HDS Home page is displayed
-		Given Product Types  page link under Product Management Menu is clicked
-		And the Open button for the first product type In the product types list page is clicked
+		Given Product Types page link under Product Management Menu is clicked
+		And the Open button for the first product type in the product types list page is clicked
 		And  Product Types Editor page is loaded
-		When the product view button is clicked
+		When the product View History button is clicked
 		Then flooring labor history pop over to the right
 
 
-	# #Install Methods - Open
-	# #93
+	#Install Methods - Open
+	#93
 
-	# #Install Methods - New
-	# #94
+	#Install Methods - New
+	#94
 
-	# #Install Methods - Open -  View history
-	# #96
+	#Install Methods - Open -  View history
+	#96
 
-	#Product Type - New
+	##Product Type - New
 	#90
 	@tc:2122 @clickthrough  @productManagement
 	Scenario: Verify_Prod_Mgmt_Product_Types_List_page_New
 		# Given HDS Home page is displayed
-		Given Product Types  page link under Product Management Menu is clicked
+		Given Product Types page link under Product Management Menu is clicked
 		When the New button in the Product Type list page is clicked
 		Then  Product Types Editor page is loaded
 
@@ -320,12 +321,13 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Install Methods - New
 	#94
-	@tc:21250 @clickthrough @bvt @productManagement
+	@tc:21250 @clickthrough1 @bvt @productManagement
 	Scenario: Verify_Prod_Mgmt_Install_Methods_page_Import_Export_XLS
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When Import or Export XLS button is clicked in the Product Install Methods list page
 		Then Import Install Methods modal displayed
+		Then Close "ImportInstall" Modal
 
 	#Install Methods - New
 	#94
@@ -395,3 +397,4 @@ Feature: BVT Click Through Functionality of HDS application
 		Examples:
 			| ServiceOffering |
 			| Flooring        |
+# ### All scenerios pass -- Tanvir

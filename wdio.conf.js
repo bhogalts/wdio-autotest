@@ -36,6 +36,7 @@ exports.config = {
         // 'path/to/excluded/files'
     ],
     maxInstances: 3,  // wdio will spawn 9 processes:  3 times (browser cababilities)
+
     capabilities: [{
         maxInstances: 3,
         browserName: testBrowser,
@@ -49,15 +50,41 @@ exports.config = {
                 'prompt_for_download': false,
                 'download.default_directory': global.downloadDir
             },
-            args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080', '--headless'],
+            //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
+
+            args: [
+                '--disable-infobars',
+                '--window-size=1280,800',
+                '--headless',
+                '--no-sandbox',
+                '--disable-gpu',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage',
+            ],
         },
         "moz:firefoxOptions": {
-            // "C:\Program Files\Mozilla Firefox\firefox.exe"
-            "binary": "C:\Program Files\Mozilla Firefox\firefox.exe",
-            args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080',],
+            "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
+            //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+            args: [
+                '--disable-infobars',
+                '--window-size=1280,800',
+                '--headless',
+                '--no-sandbox',
+                '--disable-gpu',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage',
+            ],
         },
         "ms:edgeOptions": {
-            args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
+            args: [
+                '--disable-infobars',
+                '--window-size=1280,800',
+                '--headless',
+                '--no-sandbox',
+                '--disable-gpu',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage',
+            ],
         }
 
     }],
@@ -69,8 +96,8 @@ exports.config = {
     connectionRetryTimeout: 60000,
     connectionRetryCount: 3,
     //version: 'latest',  // browser version
-    //services: [browserService, 'shared-store']
-    services: [browserService,
+    //services:u [browserService, 'shared-store']
+    services: [
         'shared-store',
         ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
 
@@ -289,7 +316,9 @@ exports.config = {
      */
     // onComplete: function(exitCode, config, capabilities, results) {
     // },
-    onComplete: function () {
+    onComplete: async function () {
+        await browser.quit();
+
         const generation = allure(['generate', 'allure-results', '--clean'])
         return new Promise((resolve, reject) => {
             const generationTimeout = setTimeout(() =>
