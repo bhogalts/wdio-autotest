@@ -16,7 +16,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	#Area Types-New
-	@tc:SA_3001 @clickthrough @bvt1 @siteAdmin
+	@tc:SA_3001 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Site_Admin_Area_Types_New
 		#Given HDS Home page is displayed
 		Given Area Types link under Site Administration Menu is clicked
@@ -35,7 +35,7 @@ Feature: BVT Click Through Functionality of HDS application
 		And Close "EditArea" Modal
 
 	#Area Types-Disable
-	@tc:SA_3003 @clickthrough @bvt1 @siteAdmin
+	@tc:SA_3003 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Site_Admin_Area_Types_disable
 		# HDS Home page is displayed
 		Given Area Types link under Site Administration Menu is clicked
@@ -73,7 +73,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Then the Report Viewer is successfully generated
 
 	#Assign Take Offs-Edit
-	@tc:SA_2065 @clickthrough @bvt1 @siteAdmin
+	@tc:SA_2065 @clickthrough @bvt @siteAdmin
 	Scenario: Verify_Site_Admin_Assign_Take_Off_page_edit_bttn
 		#Given HDS Home page is displayed
 		Given Assign Take Offs page link under Site Administration Menu is clicked
@@ -132,7 +132,7 @@ Feature: BVT Click Through Functionality of HDS application
 	# 	When the Copy button is clicked for a randomly selected Pattern in the site-level Patterns list page
 	# 	Then the Copy Pattern Modal is displayed in the site-level patterns list page
 
-	@tc:SA_2073 @clickthrough @bvt1 @siteAdmin
+	@tc:SA_2073 @clickthrough @bvt @siteAdmin
 	Scenario Outline: Verify_Site_Admin_Patterns_Modals_hide_image
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
@@ -149,7 +149,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Edit    | Edit_Pattern    |
 			| Disable | Disable_Pattern |
 
-	@tc:2074 @clickthrough @siteAdmin @bvt1
+	@tc:2074 @clickthrough @siteAdmin @bvt
 	Scenario: Verify_Site_Admin_Patterns_Edit_uploadNew Image
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked

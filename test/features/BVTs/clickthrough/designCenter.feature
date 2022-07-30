@@ -7,13 +7,13 @@ Feature: BVT Click Through Functionality of HDS application
 		Given I am logged in to HDS as a Admin
 
 	# #=====================DESIGN CENTER=======================================
-	@tc:2131 @clickthrough @bvt1 @designCenter
+	@tc:2131 @clickthrough @bvt @designCenter
 	Scenario: Verify_DC_Communities_page
 		# Given HDS Home page is displayed
 		When  Communities page link under Design Center Menu is clicked
 		Then  Communities page of the Design Center Menu is loaded
 
-	@tc:2132 @clickthrough @bvt1 @designCenter
+	@tc:2132 @clickthrough @bvt @designCenter
 	#Communities - Open
 	Scenario: Verify_DC_Communities_page_Open
 		# Given HDS Home page is displayed
@@ -21,14 +21,14 @@ Feature: BVT Click Through Functionality of HDS application
 		When the open button is clicked for the first Community in the Design Center Communities list page
 		Then the design center community home page is loaded
 
-	@tc:2133 @clickthrough @bvt1 @designCenter
+	@tc:2133 @clickthrough @bvt @designCenter
 	#Commission Forms  18
 	Scenario: Verify_DC_CommissionForm page
 		Given HDS Home page is displayed
 		When  Commission Forms page link under Design Center Menu is clicked
 		Then  the design center Commission Form page is loaded
 
-	@tc:2134 @clickthrough @bvt1 @designCenter
+	@tc:2134 @clickthrough @bvt @designCenter
 	#Communities - Open - Home Sites
 	Scenario: Verify_DC_Communities_page_Open_Homesites_list_page
 		# Given HDS Home page is displayed
@@ -39,7 +39,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	#Communities - Open - Home Sites - New
-	@tc:2135 @clickthrough @bvt1 @designCenter
+	@tc:2135 @clickthrough @bvt @designCenter
 	Scenario: Verify_DC_Communities_page_Open_Homesites_New_bttn
 		# Given HDS Home page is displayed
 		Given Communities page link under Design Center Menu is clicked
@@ -49,7 +49,7 @@ Feature: BVT Click Through Functionality of HDS application
 		Then the Homesite editor or information page for the design center community homesite is loaded
 		Then ignore Homesite unsaved alert message and go back
 
-	@tc:2136 @clickthrough @bvt1 @designCenter
+	@tc:2136 @clickthrough @bvt @designCenter
 	#Communities - Open - Home Sites - Open
 	Scenario: Verify_DC_Communities_page_Open_Homesites_editor_page
 		# Given HDS Home page is displayed
@@ -59,7 +59,7 @@ Feature: BVT Click Through Functionality of HDS application
 		When the Edit button is clikced for a randomly selected homesite in the design center Community Homesite list page
 		Then the Homesite editor or information page for the design center community homesite is loaded
 
-	@tc:2137 @clickthrough @bvt1 @designCenter
+	@tc:2137 @clickthrough @bvt @designCenter
 	Scenario: Verify_DC_Buyers_page
 		# Given HDS Home page is displayed
 		When  Buyers page link under Design Center Menu is clicked
@@ -68,14 +68,14 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Buyers -  New
 	#190
-	@tc:2138 @clickthrough @bvt1 @designCenter
+	@tc:2138 @clickthrough @bvt @designCenter
 	Scenario: Verify_DC_Buyers_page_New_bttn
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When the New button is clicked in the Buyers List Page
 		Then  The buyers info page loaded
 
-	@tc:2139 @clickthrough @bvt1 @designCenter
+	@tc:2139 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Info_Page
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -85,7 +85,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Buyer_Name | Community_Name   |
 			| autotest   | Westford 3s PH 2 |
 
-	@tc:2140 @clickthrough @bvt1
+	@tc:2140 @clickthrough @bvt
 	Scenario Outline: Verify_DC_Buyers_Info_Page_EstMoPmt_bttn
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -98,7 +98,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	## tested all pass- 29-06
 
-	@tc:2141 @clickthrough @bvt1 @designCenter
+	@tc:2141 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Info_Page_Additional_Buyer_info_Bttn
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -112,7 +112,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Buyers - Open - Update Costs
 	#206
-	@tc:2142 @clickthrough @bvt1 @designCenter
+	@tc:2142 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_UPdateCost
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -128,7 +128,7 @@ Feature: BVT Click Through Functionality of HDS application
 	#Buyers - Open - View Quote (flooring)
 	#Buyers - Open - View Quote (CW)
 	#Buyers - Open - View Quote (LSO)
-	@tc:2143 @clickthrough @bvt1 @designCenter
+	@tc:2143 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_BuyerInfo_viewQuote_btn
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -141,7 +141,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Counter & Wall    | autotest   | Westford 3s PH 2 |
 			| Lifestyle Options | autotest   | Westford 3s PH 2 |
 
-	@tc:2144 @clickthrough @bvt1 @designCenter
+	@tc:2144 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_viewQoute_flooring_Tracer_Diagram_link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -156,7 +156,7 @@ Feature: BVT Click Through Functionality of HDS application
 	#Buyers - Open - (Current Quote) - [Flooring] 200
 	#Buyers - Open - (Current Quote) - CW  137
 	#Buyers - Open - (Current Quote) - LSO  170
-	@tc:2145 @clickthrough @bvt1 @designCenter
+	@tc:2145 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_BuyerInfo_current Quotes
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -172,7 +172,7 @@ Feature: BVT Click Through Functionality of HDS application
 	# #Buyers - Open - Flooring -
 	# #  Buyers - Open - CW
 	# #  Buyers - Open - Lifestyle Options
-	@tc:2146 @clickthrough @bvt1 @designCenter
+	@tc:2146 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_SvcOfferingPg
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -187,7 +187,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Buyers - Open - Flooring - New
 	#207
-	@tc:2147 @clickthrough @bvt1 @designCenter
+	@tc:2147 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_New
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -199,7 +199,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Service_Offering | Buyer_Name | Community_Name   |
 			| Flooring         | autotest   | Westford 3s PH 2 |
 
-	@tc:2148 @clickthrough @bvt1 @designCenter
+	@tc:2148 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_selection_link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -217,7 +217,7 @@ Feature: BVT Click Through Functionality of HDS application
 	#215
 	#  Buyers - Open - CW - Open -  Print prelim Quote
 	#  Buyers - Open - LifestyleOptions -  Print prelim Quote
-	@tc:2149 @clickthrough @bvt1 @designCenter
+	@tc:2149 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_SvcOfferingPg_PrintPrelim
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -235,7 +235,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Buyers - Open - Flooring - Open - Print
 	#209
-	@tc:2150 @clickthrough @bvt1  @wip @designCenter
+	@tc:2150 @clickthrough @bvt  @wip @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_CW_CalcBrdReport
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -251,7 +251,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	# #Buyers - Open - Flooring - Open - Print - calc. brkdn rprt
 	#212
-	@tc:2151 @clickthrough @bvt1  @wip @q @designCenter
+	@tc:2151 @clickthrough @bvt  @wip @q @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_CalcBrkdReport_link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -268,7 +268,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Buyers - Open - Flooring - Open - Print - room by room selctor report
 	#210
-	# @tc:2152 @clickthrough @bvt1 @q
+	# @tc:2152 @clickthrough @bvt @q
 
 	# Scenario Outline: Verify_DC_Buyers_Open_CW_Open_Print_room by room Slctr report
 	# 	# Given HDS Home page is displayed
@@ -283,7 +283,7 @@ Feature: BVT Click Through Functionality of HDS application
 	# 	| Service_Offering | Buyer_Name | Community_Name   |
 	# 	| Counter          | autotest   | Westford 3s PH 2 |
 
-	@tc:2153 @clickthrough @bvt1 @designCenter
+	@tc:2153 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_TracerDiagram_link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -300,7 +300,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	#Buyers - Open - Flooring - Open - Open (Room)
-	@tc:2154 @clickthrough @bvt1 @designCenter
+	@tc:2154 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_RmEditor
 		Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -319,7 +319,7 @@ Feature: BVT Click Through Functionality of HDS application
 	#Buyers - Open - Flooring - Open - Open (Room) - Room Standards
 	#Buyers - Open - Flooring - Open - Open (Room) - Adjustments
 	#Buyers - Open - Flooring - Open - Open (Room) - Flooring Extras
-	@tc:2155 @clickthrough @bvt1 @designCenter
+	@tc:2155 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_RmEditor_Tabs
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -338,7 +338,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Adjustments               | Flooring         | autotest   | Westford 3s PH 2 | diningroom |
 			| Flooring Extras           | Flooring         | autotest   | Westford 3s PH 2 | diningroom |
 
-	@tc:2156 @clickthrough @bvt1 @designCenter
+	@tc:2156 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_RmEditor_Add_New_Additional_items_button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -356,7 +356,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Additional Items | Flooring         | autotest   | Westford 3s PH 2 | Whole House Carpet |
 
 
-	@tc:2157 @clickthrough @bvt1 @designCenter
+	@tc:2157 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_RmEditor_Add_New_Additional_items_Cancel_button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -374,7 +374,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Additional Items | Flooring         | autotest   | Westford 3s PH 2 | Whole House Carpet |
 
 
-	@tc:2158 @clickthrough @bvt1 @designCenter
+	@tc:2158 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_RmEditor_Add_Adjustments_button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -393,7 +393,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 
-	@tc:2159 @clickthrough @bvt1 @designCenter
+	@tc:2159 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_RmEditor_Add New Adjustment_Cancel button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -412,7 +412,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Adjustments | Flooring         | autotest   | Westford 3s PH 2 | Whole House Carpet |
 
 	#Buyers - Open - Flooring - Open - Open (Room) - - Select From Prod List (prod search)
-	@tc:2160 @clickthrough @bvt1 @designCenter
+	@tc:2160 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_RmEditor_selectFromProdlist
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -429,7 +429,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	###Buyers - Open - Flooring - Open - Open (Room) - - search product (go button)
-	@tc:2161 @clickthrough @bvt1 @designCenter @tan1
+	@tc:2161 @clickthrough @bvt @designCenter @tan1
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_RmEditor_QuickProdSearchBttn
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -447,7 +447,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	# Buyers - Open - Flooring - Open - Open (Room) - - search product (go button) - select product
-	@tc:2162 @clickthrough @bvt1 @designCenter
+	@tc:2162 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_Flooring_Open_RmEditor_QuickPrdSearch_addProd
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -465,7 +465,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	# # Buyers - Open - CW - Open
 	# # Buyers - Open - Flooring - Open
-	@tc:2163 @clickthrough @bvt1 @designCenter
+	@tc:2163 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_SvcOffring_Open_a_Scenario
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -481,7 +481,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	#  #143
-	@tc:2164 @clickthrough @bvt1 @designCenter
+	@tc:2164 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_CW_overviewPage_Copy_modal
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -502,7 +502,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	# #  Buyers - Open - CW- New
 	# #Note: has an order 0 Afterscenario step associated in 'BVT_tests'
-	@tc:2165 @clickthrough @bvt1 @designCenter
+	@tc:2165 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_CW_NewScenario
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -518,7 +518,7 @@ Feature: BVT Click Through Functionality of HDS application
 	# # Buyers - Open - CW- view latest quote
 	# # Buyers - Open - Lifestyle Options - View latest quote
 	# # Buyers - Open - Flooring - View Latest Quote
-	@tc:2166 @clickthrough @bvt11 @designCenter
+	@tc:2166 @clickthrough @bvt1 @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_ServiceOffer_ViewLatestQuote
 		#Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -535,7 +535,7 @@ Feature: BVT Click Through Functionality of HDS application
 	# #Buyers - Open - View Quote History (flooring)
 	# #Buyers - Open - View Quote History (cw)
 	# #Buyers - Open - View Quote History (lifestyle options)
-	@tc:2167 @clickthrough @bvt1 @designCenter
+	@tc:2167 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_ServiceOffer_ViewQuoteHistory
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -552,7 +552,7 @@ Feature: BVT Click Through Functionality of HDS application
 	#Buyers - Open - View Quote History -view Link (flooring)
 	#Buyers - Open - View Quote History -view Link (cw)
 	#Buyers - Open - View Quote History -view Link (lifestyle options)
-	@tc:2168 @clickthrough @bvt1 @designCenter @pro
+	@tc:2168 @clickthrough @bvt @designCenter @pro
 	Scenario Outline: Verify_DC_Buyers_Open_SvcOff_ViewQtHistory_View_Link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -568,7 +568,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	#  Buyers - Open - Reports
-	@tc:2169 @clickthrough @bvt1 @designCenter
+	@tc:2169 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_reports_Page
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -583,7 +583,7 @@ Feature: BVT Click Through Functionality of HDS application
 	#  #Buyers - Open - Reports - Options Details (Preliminary)
 	#  #Buyers - Open - Reports - Flooring Selector (Preliminary)
 	#  #Buyers - Open - Reports - Design Summary Buyer (Preliminary)6
-	@tc:2170 @clickthrough @bvt1 @designCenter
+	@tc:2170 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_reports_report_links
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -622,7 +622,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	#Buyers - Open - CW - Open -  Scenario details page (open area)
-	@tc:2171 @clickthrough @bvt1 @designCenter
+	@tc:2171 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_CW_scneario_details_page
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -637,7 +637,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 	#Buyers - Open - CW - Open -  Scenario details page (open area) - Change Pattern
 	#243
-	@tc:2172 @clickthrough @bvt1 @designCenter
+	@tc:2172 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_CW_details_page_pattern_bttn
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -652,7 +652,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Change Grout
-	@tc:2173 @clickthrough @bvt1 @designCenter
+	@tc:2173 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_CW_details_page_Change_Grout_bttn
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -666,7 +666,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Opt. Design Feat. -
-	@tc:2174 @clickthrough @bvt1 @designCenter
+	@tc:2174 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_CW_details_page_Opt_Design_Feature_bttn
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -680,7 +680,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Speciality Items
-	@tc:2175 @clickthrough @bvt1 @designCenter
+	@tc:2175 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_CW_details_page_Specialty_Items_bttn
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -694,7 +694,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Extras
-	@tc:2176 @clickthrough @bvt1 @designCenter
+	@tc:2176 @clickthrough @bvt @designCenter
 	Scenario Outline: Verify_DC_Buyers_Open_CW_details_page_Extras_bttn
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -709,7 +709,7 @@ Feature: BVT Click Through Functionality of HDS application
 
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Adjustments
-	@tc:2177 @clickthrough @bvt1
+	@tc:2177 @clickthrough @bvt
 	Scenario: Verify_DC_Buyers_Open_CW_details_page_Adjustments_bttn
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -723,7 +723,7 @@ Feature: BVT Click Through Functionality of HDS application
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 	#Buyers - Open - CW - Open -  Scenario details page (open area) - Design Feat. Search
-	@tc:2178 @clickthrough @bvt1
+	@tc:2178 @clickthrough @bvt
 	Scenario Outline: Verify_DC_Buyers_Open_CW_details_page_design_Feature_Search_bttn
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>

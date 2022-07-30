@@ -7,7 +7,7 @@ import HomePage from '../pageobjects/home.page'
 import quotePage from '../pageobjects/quote.page'
 
 Then(/^The appropriate settings pertaining to the (.+) should be validated$/, async function (subscriber) {
-    console.log("subscriber is" + subscriber)
+    //console.log("subscriber is" + subscriber)
     await HomePage.navigateToProductListPage()
     await HomePage.validateProductDetails(subscriber)
 });
@@ -71,7 +71,7 @@ Then(/^Edge Types Edit Modal displayed$/, async function () {
 })
 
 Then(/^Close (.+) Modal$/, async function (modal) {
-    console.log('modal ----------- ' + modal)
+   // console.log('modal ----------- ' + modal)
     await HomePage.CloseTheModal(modal);
 })
 
@@ -80,7 +80,7 @@ Then(/^Close (.+) modal pop-up$/, async function (modal) {
 })
 
 Then(/^Close (.+) window$/, async function (page) {
-    console.log('modal ----------- ' + page)
+   // console.log('modal ----------- ' + page)
     await HomePage.closeTheWindow(page);
 })
 
