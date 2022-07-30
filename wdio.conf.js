@@ -35,7 +35,7 @@ exports.config = {
     exclude: [
         // 'path/to/excluded/files'
     ],
-    maxInstances: 3,  // wdio will spawn 9 processes:  3 times (browser cababilities)
+    maxInstances: 6,  // wdio will spawn 9 processes:  3 times (browser cababilities)
 
     capabilities: [{
         maxInstances: 3,
@@ -141,7 +141,7 @@ exports.config = {
         // <string> (expression) only execute the features or scenarios with tags matching the expression
         tagExpression: '',
         // <number> timeout for step definitions
-        timeout: 120000,
+        timeout: 60000,
         // <boolean> Enable this config to treat undefined definitions as warnings.
         ignoreUndefinedDefinitions: false
     },
