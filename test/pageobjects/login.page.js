@@ -1,4 +1,4 @@
-import { waitUntilElementExist, selectByTxt, sendKeys, waitAndClick, expectToHaveTitle } from "../helpers/customcommands";
+import { waitUntilElementExist, selectByTxt, sendKeys, waitAndClick, expectToHaveTitle, waitForDisappear, sendKeyStroke } from "../helpers/customcommands";
 import BasePage from "./base.page";
 let CREDENTIALS_FILE_NAME = 'credentials';
 
@@ -9,7 +9,7 @@ class LoginPage extends BasePage {
     get ssoBtnSubmit() { return $('#_ctl0_full__ctl0_cmdSignin') }
     get subsciberDD() { return $('#ddlSubscriber') }
     get signoutLink() { return $('//a[text()="Sign Out"]') }
-
+    get LoadingGif() { return $("//h3[contains(text(),'Loading')]") }
     async loginHDS(userType) {
         const elmExists = await waitUntilElementExist(await this.signoutLink);
         if (!(elmExists)) {
@@ -29,9 +29,12 @@ class LoginPage extends BasePage {
     }
 
     async open() {
+        console.count('ScrNo')
+
+        await sendKeyStroke("Escape");
+        await waitForDisappear(await this.LoadingGif)
         const signoutLink = await waitUntilElementExist(await this.signoutLink);
-        console.count('ScrNo') 
-       // console.log('signed-in-------------------' + signoutLink)
+        // console.log('signed-in-------------------' + signoutLink)
         if (!(signoutLink)) {
             return await super.open();
         }
