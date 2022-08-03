@@ -34,7 +34,8 @@ import {
   getTheWindowHandles,
   validatePageTitle,
   sendKeyStroke,
-  dismissTheAlert
+  dismissTheAlert,
+  isAlertPresent
 
 } from "../helpers/customcommands";
 import { default as BasePage } from "./base.page";
@@ -1493,6 +1494,16 @@ class HomePage extends BasePage {
         await scrollIntoViewfn(await this.closeProModalBtn);
         await waitAndClick(await this.closeProModalBtn, "ProductSearch Modal Close button");
         break;
+      case 'GroutSelection':
+        await scrollIntoViewfn(await this.closeProModalBtn);
+        await waitAndClick(await this.closeProModalBtn, "GroutSelection Modal Close button");
+        break;
+
+      case 'PatternSelection':
+        await scrollIntoViewfn(await this.closeProModalBtn);
+        await waitAndClick(await this.closeProModalBtn, "PatternSelection Modal Close button");
+        break;
+
       case 'ScenarioName':
         await scrollIntoViewfn(await this.closeCommonModalBtn);
         await waitAndClick(await this.closeCommonModalBtn, "ScenarioName Modal Close button");
@@ -1695,8 +1706,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDisableBtnInPatterns() {
-    //await pauseBrowser(8000)
-    await waitAndClick(await this.disableButton2, "Disable button in  pattern");
+      await waitAndClick(await this.disableButton2, "Disable button in  pattern");
   }
 
   async clckingOnCopyButtonInPatterns() {
@@ -1709,7 +1719,7 @@ class HomePage extends BasePage {
 
   async clickingOnHideLinkInPatternModal(pattern) {
 
-    console.log("pattern ------------------- " + pattern);
+    //console.log("pattern ------------------- " + pattern);
     if (pattern == "Edit_Pattern") {
       await waitAndClick(await this.hideShowEditPattern, " hide link Edit pattern");
       await expectNotToBeDisplayed(await this.hideEditImagediv, "edit image div");
@@ -1738,7 +1748,7 @@ class HomePage extends BasePage {
 
   async clickingOnButtonsInPatterns(button) {
 
-    console.log("button ----------------------- " + button)
+   // console.log("button ----------------------- " + button)
     if (button == "Copy") {
       await waitAndClick(await this.copyButton2, "Copy button in selected pattern");
     } else if (button == "Edit") {
@@ -1750,7 +1760,7 @@ class HomePage extends BasePage {
 
   async closeModal(modalBtn) {
 
-    console.log('modal button -------------' + modalBtn)
+   // console.log('modal button -------------' + modalBtn)
     if (modalBtn == "Copy") {
 
       await scrollIntoViewfn(await this.cancelCopyModalBtn);
@@ -1904,7 +1914,7 @@ class HomePage extends BasePage {
 
   async clicikingERPModalSearchButton() {
     //await waitUntilElementIsDisabled(await this.erpModalSearchbttn);
-    //console.log('blah');
+ 
     await pauseBrowser(500);
     await waitAndClick(await this.erpModalSearchbttn, "Erp Search button");
     await expectToBeDisplayed(await this.erpModalSearchtable, "Erp Search result");
@@ -2608,8 +2618,8 @@ class HomePage extends BasePage {
           await browser.switchToWindow(handles[1]);
 
           pauseBrowser(4000)  // pause is required - verified
-          if (await browser.isAlertOpen()) {
-            console.log('in alert territory .......')
+          if (await isAlertPresent()) {
+           // console.log('in alert territory .......')
             await browser.acceptTheAlert();
 
             await browser.closeWindow();
@@ -2795,7 +2805,7 @@ class HomePage extends BasePage {
 
   async validateQuoteHistoryDialogBox(Service_Offering) {
 
-    console.log('service--------------- ' + Service_Offering)
+    //console.log('service--------------- ' + Service_Offering)
 
     if (Service_Offering == "Flooring") {
       await expectToBeDisplayed(await this.flooringQuoteHistory, "flooring Quote History");
@@ -2825,6 +2835,8 @@ class HomePage extends BasePage {
 
   async validateChangeLayoutModalIsDisplayed() {
     await expectToBeDisplayed(await this.changeLayoutModal, "change layout modal");
+
+    //await pauseBrowser(32222)
   }
 
   async clickingOnSelectGroutBtn() {
@@ -3086,7 +3098,8 @@ class HomePage extends BasePage {
     expectToHaveUrlContaining(
       "/dm__upload_floorplan_image.aspx"
     );
-    browser.quit();
+    //await browser.quit();
+    await switchToPreviousWindow();
   }
 
   async clickingOnUpdateDiagramLink() {
@@ -3132,7 +3145,7 @@ class HomePage extends BasePage {
   async clickingOnAddNewRoom() {
     let rows = await this.roomsTr.length;
     /// rows returns undefined when tests are run collectively
-    console.log("Rows ---------------- : " + rows);
+    //console.log("Rows ---------------- : " + rows);
     await waitAndClick(await this.addNewRoomBtn, "add New Room Button");
     await pauseBrowser(500);
     if (await this.roomsTr.length == rows + 1) {

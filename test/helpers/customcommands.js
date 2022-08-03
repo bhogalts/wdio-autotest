@@ -1,8 +1,8 @@
 const ASSERT = require('assert')
 const allureReporter = require('@wdio/allure-reporter').default
-const WAIT_FOR_TIMEOUT = 120000;
-const WAIT_UNTIL_TIMEOUT = 150000;
-const WAIT_UNTIL_FILE_DOWNLOAD = 300000;
+const WAIT_FOR_TIMEOUT = 60000;
+const WAIT_UNTIL_TIMEOUT = 75000;
+const WAIT_UNTIL_FILE_DOWNLOAD = 150000;
 const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 3000000;
 const moment = require('moment');
 const fs = require('fs');
@@ -384,8 +384,8 @@ module.exports = {
         try {
             await element.waitForDisplayed({ reverse: true },)
             //allureReporter.addStep(elementLabel +' is Displayed', 'passed');
-        } catch (Error) {
-            allureReporter.addStep(elementLabel + ' is NOT displayed', await getScreenshot(), 'failed');
+        } catch (err) {
+            allureReporter.addStep("Error: " + err.name, await getScreenshot(), 'failed');
         }
 
     },
@@ -517,7 +517,8 @@ module.exports = {
             return await browser.getWindowHandles();
         } catch (err) {
             //console.log("getWindowHandles()--- " + err);
-            return await browser.getWindowHandle();
+            // retrun current handle
+            return await browser.getWindowHandle();  
         }
     },
 
@@ -527,7 +528,7 @@ module.exports = {
             await browser.switchToWindow(await browser.getWindowHandles()[1])
             allureReporter.addStep("switched to next window", await getScreenshot(), 'passed')
         } catch (error) {
-            allureReporter.addStep("switch to next window", await getScreenshot(), 'failed')
+            allureReporter.addStep("switchToNextWindowArray - error: " + error.name, 'failed')
         }
     },
     async switchToPreviousWindow() {
@@ -536,7 +537,7 @@ module.exports = {
             await browser.switchToWindow(await browser.getWindowHandles()[0])
             allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
         } catch (error) {
-            allureReporter.addStep("switch to previous window", await getScreenshot(), 'failed')
+            allureReporter.addStep("switchToPreviousWindow - error: " + error.name, 'failed')
         }
 
     }

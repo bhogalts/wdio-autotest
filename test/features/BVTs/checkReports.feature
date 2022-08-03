@@ -1,13 +1,13 @@
 @test123
-Feature: BVT Check Reports Tier1 Feature
+Feature: HDS Reports 
 
-	Feature Description "This feature validate the Business Critical Functionality of the HDS Application"
+	Feature Description "This feature validates the Business Functionality the Reports in HDS"
 
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
 	@bvt @tier1 @100
-	Scenario Outline: Check Quote Reports generated Off of Active designs/Option Selections
+	Scenario Outline: CR01_Check Quote Reports generated for Active designs/Option Selections
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User navigates to the buyer's scenario options selector Page for <Service_offering> Service Offering
@@ -21,7 +21,7 @@ Feature: BVT Check Reports Tier1 Feature
 			| Counter & Wall    | autotest   | Westford 3s PH 2 |
 
 	@bvt @tier1 @101
-	Scenario Outline: Check CalcBreakDown report off of Active Design
+	Scenario Outline: CR02_Check CalcBreakDown report for Active Design
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User navigates to the buyer's scenario options selector Page for <Service_offering> Service Offering
@@ -34,7 +34,7 @@ Feature: BVT Check Reports Tier1 Feature
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 	@bvt @tier1 @102
-	Scenario Outline: Check Preliminary Design Summary Reports
+	Scenario Outline: CR03_Check Preliminary Design Summary Reports
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page
@@ -50,7 +50,7 @@ Feature: BVT Check Reports Tier1 Feature
 			| Counter & Wall    | autotest   | Westford 3s PH 2 |
 
 	@bvt @tier1 @103
-	Scenario Outline: Check Flooring Quote Calculator breakdown Reports
+	Scenario Outline: CR04_Check Flooring Quote Calculator breakdown Reports
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page
@@ -61,7 +61,7 @@ Feature: BVT Check Reports Tier1 Feature
 			| Flooring         | autotest   | Westford 3s PH 2 |
 
 	@bvt @tier1 @104
-	Scenario Outline: Check Job Report - Material and Labor Breakdown
+	Scenario Outline: CR05_Check Job Report - Material and Labor Breakdown
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page
@@ -74,7 +74,7 @@ Feature: BVT Check Reports Tier1 Feature
 			| All Service Offerings | autotest   | Westford 3s PH 2 |
 
 	@bvt @tier1 @105
-	Scenario Outline: Check Quote Report - Design Summary Participant
+	Scenario Outline: CR06_Check Quote Report - Design Summary Participant
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page
@@ -86,7 +86,7 @@ Feature: BVT Check Reports Tier1 Feature
 			| All Service Offerings | autotest   | Westford 3s PH 2 |
 
 	@bvt @tier1 @106
-	Scenario Outline: Check Design Summary Buyer - Quote Report
+	Scenario Outline: CR07_Check Design Summary Buyer - Quote Report
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page

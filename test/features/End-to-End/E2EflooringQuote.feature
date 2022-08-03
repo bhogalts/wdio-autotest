@@ -24,12 +24,10 @@ Feature: Flooring End-to-end Test
 	@E2E @tc:E2E0
 	Scenario Outline: ADD_STANDARD_PRODUCTS_Community_Management>Standard_Setups>Add_Product_Button
 		Given Communities page is opened and Standard Setups menu link is clicked
-
 		When Flooring products with the given attributes are added as standards
 			| ProdCategory          | NSISellPrice | SellPrice |
 			| Carpet                | 6.01         | 6.12      |
 			| Tile Square/Geometric | 2.01         | 2.12      |
-
 		When A pad product with the given attributes is added as a standard
 			| ProdCategory | BackOut_Price |
 			| Pad          | 1.02          |
@@ -42,7 +40,6 @@ Feature: Flooring End-to-end Test
 
 	Scenario Outline: Create_a_New_floor_plan_for_the_community_and_add_rooms_it
 		# Given Communities page is opened and Standard Setups menu link is clicked
-
 		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
 		When New floor plan for the community is created and Save with the given attributes
 			| Floor_Plan_No | Floor_Plan_Name | Floor_Plan_SF |
@@ -54,9 +51,51 @@ Feature: Flooring End-to-end Test
 			| MasterBR   | 600         |
 			| Bathroom   | 200         |
 			| Livingroom | 800         |
-
 		When optional rooms for Bathroom and livingroom is selected using checkboxes
 		Then Rooms page is Saved
 		Examples:
 			| dummy_Community_Id |
-			| 3622         |
+			| 3622               |
+
+	@E2E @tc:E2E04
+	Scenario Outline: Create_flooring_takeOffs
+		#Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
+		When the rooms for floor plan are set with given Flooring take-off amounts
+			| Rooms      | Prod_Category         | Stnd_Width | takeOff_Amount |
+			| WHC        | Carpet                | 12'        | 84             |
+			| Bathroom   | Carpet                |            | 17             |
+			| Bedroom    | Carpet                |            | 34             |
+			| Kitchen    | Carpet                |            | 34             |
+			| MasterBR   | Carpet                |            | 34             |
+			| Livingroom | Tile Square/Geometric |            | 67             |
+
+		# And for ‘Please Select A Standard Product’ error in respective rooms the search (Q) button is clicked and respective product is Applied -- added
+
+		# And Product Control for floor plan number 1234 is saved by Area for the TakeOff
+
+		# And the new room for floor plan number 1234 is set with Alternate Room Configurations
+
+		# And Alternate Room Configurations clicked and configure the Non Standard Room
+
+		# And the Configured Room from bedroom to GuestRoom named AltRoomTest
+
+		# And verified the Configured Room on the Alternate Room Configurations page
+
+		# And Counter and Wall Strucutre rooms for floor plan number 1234 are added with the following specifications Second
+
+		# 	| Room_Name | Room_Type | Area_Name | Area_Type | Stnd_Pattern | Alt_Area_type |
+
+		# 	| bathroom |  | AlternateBathArea |  |  |  |
+
+		# 	| bathroom |  | bathroomArea |  |  | Alternate |
+
+		# 	| bedroom |  | bedroom1Area |  |  | Optional |
+
+		# 	| kitchen |  | kitchenArea |  |  |  |
+
+		# 	| kitchen |  | AlternateKtArea |  |  | Alternate |
+
+		# And the Alternate Room has been configured
+
+
+

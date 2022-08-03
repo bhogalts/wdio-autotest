@@ -35,59 +35,7 @@ exports.config = {
     exclude: [
         // 'path/to/excluded/files'
     ],
-    maxInstances: 8,  // wdio will spawn 9 processes:  3 times (browser cababilities)
-
-    capabilities: [{
-        maxInstances: 3,
-        browserName: testBrowser,
-        //    port: 5555,   // when selenium standalone service used
-        acceptInsecureCerts: true,
-
-        'goog:chromeOptions': {
-            //args: ['--no-sandbox','--headless','--disable-dev-shm-usage','--window-size=1920,1080','--start-maximized', '--start-fullscreen'],
-            prefs: {
-                'directory_upgrade': true,
-                'prompt_for_download': false,
-                'download.default_directory': global.downloadDir
-            },
-            //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
-
-            args: [
-                '--disable-infobars',
-                '--window-size=1280,800',
-                '--headless',
-                '--no-sandbox',
-                '--disable-gpu',
-                '--disable-setuid-sandbox',
-                '--disable-dev-shm-usage',
-            ],
-        },
-        "moz:firefoxOptions": {
-            "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
-            //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
-            args: [
-                '--disable-infobars',
-                '--window-size=1280,800',
-                '--headless',
-                '--no-sandbox',
-                '--disable-gpu',
-                '--disable-setuid-sandbox',
-                '--disable-dev-shm-usage',
-            ],
-        },
-        "ms:edgeOptions": {
-            args: [
-                '--disable-infobars',
-                '--window-size=1280,800',
-                '--headless',
-                '--no-sandbox',
-                '--disable-gpu',
-                '--disable-setuid-sandbox',
-                '--disable-dev-shm-usage',
-            ],
-        }
-
-    }],
+    maxInstances: 10,  // wdio will spawn 9 processes:  3 times (browser cababilities)
     logLevel: 'debug',
     outputDir: path.join(__dirname, './test/logs'),
     bail: 0,
@@ -100,7 +48,68 @@ exports.config = {
     services: [
         'shared-store',
         ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
+    ],
+    capabilities: [
+        // {
+        //     browserName: 'chrome',
+        //     maxInstances: 2,
+        //     //    port: 5555,   // when selenium standalone service used
+        //     acceptInsecureCerts: true,
+        //     'goog:chromeOptions': {
+        //         prefs: {
+        //             'directory_upgrade': true,
+        //             'prompt_for_download': false,
+        //             'download.default_directory': global.downloadDir
+        //         },
+        //         //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
 
+        //         args: [
+        //             '--disable-infobars',
+        //             '--window-size=1280,800',
+        //             '--headless',
+        //             '--no-sandbox',
+        //             '--disable-gpu',
+        //             '--disable-setuid-sandbox',
+        //             '--disable-dev-shm-usage',
+        //         ],
+        //     }
+        // },
+        //    ],capabilities: [
+        {
+            browserName: 'firefox',
+            maxInstances: 8,
+            acceptInsecureCerts: true,
+            "moz:firefoxOptions": {
+                "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
+                //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+                args: [
+                    '--disable-infobars',
+                    '--window-size=1280,800',
+                   '--headless',
+                    '--no-sandbox',
+                    '--disable-gpu',
+                    '--disable-setuid-sandbox',
+                    '--disable-dev-shm-usage',
+                ],
+            }
+        },
+        //],capabilities: [
+        // {
+        //     browserName: 'MicrosoftEdge',
+        //     maxInstances: 2,
+        //     acceptInsecureCerts: true,
+        //     "ms:edgeOptions": {
+        //         args: [
+        //             '--disable-infobars',
+        //             '--window-size=1280,800',
+        //             '--headless',
+        //             '--no-sandbox',
+        //             '--disable-gpu',
+        //             '--disable-setuid-sandbox',
+        //             '--disable-dev-shm-usage',
+        //         ],
+        //     }
+        // }
     ],
 
     framework: 'cucumber',
@@ -250,6 +259,8 @@ exports.config = {
      * @param {string}             result.error    error stack if scenario failed
      * @param {number}             result.duration duration of scenario in milliseconds
      */
+
+    // ###############################                                      ##################################################
 
     // afterStep: async function (step, scenario, result) {
     //     await browser.pause(3000)

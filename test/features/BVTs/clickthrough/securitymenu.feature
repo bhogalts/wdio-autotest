@@ -1,20 +1,20 @@
 # ##SECURITY MENU======================================================
 @test
-Feature: BVT Click Through Functionality of HDS application
- 
-    Feature Description "This feature validate the Business Critical Functionality of the HDS Application"
+Feature: HDS Security Menu
+
+    Feature Description "This feature validates the Business Functionality of HDS Security Menu"
  
     Background: Pre Login as HDS Admin
         Given I am logged in to HDS as a Admin
  
  
     @tc:SM_2052 @clickthrough  @security
-    Scenario: Verify HDS Home Page
+    Scenario: SM01_Verify HDS Home Page
         Then HDS Home page is displayed
  
  
     @tc:SM_2053 @clickthrough @security
-    Scenario: Verify_Security_Manage_Users_page
+    Scenario: SM02_Verify_Security_Manage_Users_page
         Given HDS Home page is displayed
         When Manage User link under Security Menu is clicked
         Then Manage Users page is loaded
@@ -22,14 +22,14 @@ Feature: BVT Click Through Functionality of HDS application
  
     # # Manage Users - New
     @tc:SM_2054 @clickthrough @bvt @security
-    Scenario: Verify_Security_User_Editor_Page_for_New_User
+    Scenario: SM03_Verify_Security_User_Editor_Page_for_New_User
         Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
         When the New button is clicked in the Manage Users list page
         Then  the User editor page is loaded
  
     @tc:SM_2062 @clickthrough @bvt @security
-    Scenario: Verify_Security_User_Editor_Page_for_New_User_Link_to_ERP_Designer_Search_Modal
+    Scenario: SM04_Verify_Security_User_Editor_Page_for_New_User_Link_to_ERP_Designer_Search_Modal
         #Given HDS Home page is displayed
         When  Manage User link under Security Menu is clicked
         When the New button is clicked in the Manage Users list page
@@ -39,14 +39,14 @@ Feature: BVT Click Through Functionality of HDS application
         Then Modal is closed by clicking Close link 
  
     @tc:SM_2055 @clickthrough  @test @security
-    Scenario: Verify_Security_Users_New_ERP_Linked_button_and_Modal_Closed
+    Scenario: SM05_Verify_Security_Users_New_ERP_Linked_button_and_Modal_Closed
         Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
         When the New ERP Linked button is clicked in the Manage Users list page
         Then The ERP Designer Search modal is displayed and Closed
  
     @tc:SM_2060 @clickthrough @bvt @test @security
-    Scenario: Verify_Security_Users_New_ERP_Linked_button_and_Modal_skipped
+    Scenario: SM06_Verify_Security_Users_New_ERP_Linked_button_and_Modal_skipped
         Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
         When the New ERP Linked button is clicked in the Manage Users list page
@@ -56,14 +56,14 @@ Feature: BVT Click Through Functionality of HDS application
     # # Manage Users - Open
  
     @tc:SM_2056 @clickthrough @security
-    Scenario: Verify_Security_User_Editor_Page_for_existing_User
+    Scenario: SM07_Verify_Security_User_Editor_Page_for_existing_User
         Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
         When the Open button is clicked for the first user listed in the Manage users list page
         Then  the User editor page is loaded
  
     @tc:SM_2057 @clickthrough @bvt @test @security @i
-    Scenario: Verify_Security_Users_New_ERP_Linked_bttn
+    Scenario: SM08_Verify_Security_Users_New_ERP_Linked_bttn
         Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
         When the New ERP Linked button is clicked in the Manage Users list page
@@ -71,14 +71,14 @@ Feature: BVT Click Through Functionality of HDS application
         Then lists of Erp Designer found with search critera
  
     @tc:SM_2058 @clickthrough @test @security @i
-    Scenario: Verify_Security_Users_New_ERP_Linked_bttn
+    Scenario: SM09_Verify_Security_Users_New_ERP_Linked_bttn
         Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
         When the Next Page button is clicked in the Manage Users list page
         Then lists of Erp Designer for Next Page displayed
  
     @tc:SM_2059 @clickthrough @bvt @security1
-    Scenario: Verify_Security_User_Editor_Page_for_existing_User
+    Scenario: SM10_Verify_Security_User_Editor_Page_for_existing_User
         Given HDS Home page is displayed
         And Manage User link under Security Menu is clicked
         And the Open button is clicked for the first user listed in the Manage users list page
@@ -86,7 +86,7 @@ Feature: BVT Click Through Functionality of HDS application
         Then the back button clicked
         
  @tc:SM_2061 @clickthrough @bvt @test @security
-    Scenario: Verify_Security_Users_click_Next_Page_and_Prev_Page_Buttons
+    Scenario: SM11_Verify_Security_Users_click_Next_Page_and_Prev_Page_Buttons
         Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
         When Next Page button is clicked the page count increases

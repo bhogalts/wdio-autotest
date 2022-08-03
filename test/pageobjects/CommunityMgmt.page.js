@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert } from "../helpers/customcommands";
 import BasePage from "./base.page";
 const { config } = require('../../wdio.conf');
 
@@ -85,7 +85,9 @@ class CommunityMgmt extends BasePage {
         return $("//a[@id='tabcommunitysetup']");
     }
     //span[normalize-space()='Appliances']/preceding::input[@type="checkbox"]
-
+    get LoadingGif() {
+        return $("//h3[contains(text(),'Loading')]");
+    }
     get greenDismissX() {
         return $("//button[@data-notify='dismiss']");
     }
@@ -176,6 +178,13 @@ class CommunityMgmt extends BasePage {
     get flooringGroupSetupLink() {
         return $("//a[normalize-space()='Flooring Group Setup']")
     }
+    get flooringBtn() {
+        return $("//a[@id='_ctl0_body_lvData_ctrl0_btnFlooring']")
+    }
+    get FlooringTakeOffLnk() {
+        return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff']")
+    }
+
     get floorPlansLink() {
         return $("//a[normalize-space()='Floor Plans']")
     }
@@ -221,6 +230,37 @@ class CommunityMgmt extends BasePage {
 
     get roomsOp6ChkBx() {
         return $("//input[@id='_ctl0_body_grdData__ctl6_chkOptional']")
+    }
+
+    get tilesProductsChkBx() {
+        return $("(//input[@type='checkbox'])[7]")
+    }
+
+    get carpetProductsChkBx() {
+        return $("(//input[@type='checkbox'])[6]")
+    }
+    
+    get allroomsChkBx() {
+        return $("//input[@title='All Rooms']")
+    }
+
+    get applyProductsBtn() {
+        return $("//button[normalize-space()='Apply']")
+    }
+
+    get closeProductsModalBtn() {
+        return $("//button[@data-bind='click: $root.closeApplyDialog'][normalize-space()='Close']")
+    }
+
+    get applyProductstoRoomsBtn() {
+        return $("//button[normalize-space()='Apply Products to Rooms']")
+    }
+
+    get applyWHCtoRoomsBtn() {
+        return $("//a[contains(@data-bind, 'WHC')]")
+    }
+    get carpetProductsWHCChkBx() {
+        return $("(//input[@type='checkbox'])[5]")
     }
 
     get() {
@@ -453,6 +493,34 @@ class CommunityMgmt extends BasePage {
 
         await waitAndClick(await this.flooringGroupSetupLink, "flooringGroupSetupLink")
         expectToContainText((await getTextOfElement(await this.commContenth2)), "Group Setup")
+
+    }
+
+    async takeOffsSetup(dt) {
+
+        let rows = dt.hashes();
+       // await this.addProductSearch(rows[0].ProdCategory)
+        await waitAndClick(await this.flooringBtn, "flooring button");
+        await waitAndClick(await this.FlooringTakeOffLnk, "flooring takeoffs link");
+        await waitForDisappear(await this.LoadingGif)
+
+        await waitAndClick(await this.applyProductstoRoomsBtn, "applyProductstoRoomsBtn")
+        await waitAndClick(await this.carpetProductsChkBx)
+        await waitAndClick(await this.tilesProductsChkBx, "tilesProductsChkBx")
+
+        await waitAndClick(await this.allroomsChkBx, "allroomsChkBx")
+        //Aplly and Close click
+        await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
+        await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
+
+        await waitAndClick(await this.applyWHCtoRoomsBtn, "applyWHCtoRoomsBtn")
+        await waitAndClick(await this.carpetProductsWHCChkBx, "carpetProductsWHCChkBx")
+        //Aplly and Close click
+        await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
+        await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
+
+        await acceptTheAlert()
+        await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
 
     }
 

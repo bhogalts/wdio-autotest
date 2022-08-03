@@ -46,6 +46,9 @@ When(/^Rooms button is clicked and given attributes are added to the floor plan$
 When(/^optional rooms for Bathroom and livingroom is selected using checkboxes$/, async function () {
   await CommMgmtPage.roomsOptionSetup();
 });
+When(/^the rooms for floor plan are set with given Flooring take-off amounts$/, async function (productTable) {
+  await CommMgmtPage.takeOffsSetup(productTable);
+});
 
 
 
