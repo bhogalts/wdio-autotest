@@ -7,22 +7,24 @@ Feature: Flooring End-to-end Test
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@E2E @tc:E2E01
-	Scenario Outline: CREATE_NEW_COMMUNITY_Community_setup_page
+	@E2E @E2E01
+	Scenario Outline: EE01_CREATE_NEW_COMMUNITY_Community_setup_page
 		Given Open Community_Home_Page by clicking Communities link under Cummunity Management menu
 		When New button clicked to create new community and community information page
 		When a Builder HDS Name from the dropdown, <community_name>, <community_id> added to the respective input boxes
 		Then verify 'Community Status' checkbox to 'Include in Open Communities' is Checked
+		Then Community Ready for Buyers Status - Set to Ready
+		Then CW Suppression flag - Set to Inactive if it is not set already
 		Then validate 'Use The Whole House Carpet Efficiency Mode' option selected at 'yes'
 		When Service Offerings page is opened, set 'Counter & Wall' and 'Lifestyle' community services to 'Required'
 		Then Save button is clicked and verify new community_name in sub-heading
-		When Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'
+		Then Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'
 		Examples:
 			| community_name | community_id | builder_name   |
 			| AutoTest       | Com          | Tan_builders01 |
 
-	@E2E @tc:E2E0
-	Scenario Outline: ADD_STANDARD_PRODUCTS_Community_Management>Standard_Setups>Add_Product_Button
+	@E2E @E2E02
+	Scenario Outline: EE02_ADD_STANDARD_PRODUCTS_Community_Management>Standard_Setups>Add_Product_Button
 		Given Communities page is opened and Standard Setups menu link is clicked
 		When Flooring products with the given attributes are added as standards
 			| ProdCategory          | NSISellPrice | SellPrice |
@@ -35,10 +37,10 @@ Feature: Flooring End-to-end Test
 		Then Save the stadard Products to the community
 		When Community Flooring Group Setup Page under Communities is opened and saved
 
-	@E2E @tc:E2E03
+	@E2E @E2E03
 	#CREATE FLOOR PLAN and CREATE ROOMS : Community Management > Floor Plans
 
-	Scenario Outline: Create_a_New_floor_plan_for_the_community_and_add_rooms_it
+	Scenario Outline: EE03_Create_a_New_floor_plan_for_the_community_and_add_rooms_it
 		# Given Communities page is opened and Standard Setups menu link is clicked
 		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
 		When New floor plan for the community is created and Save with the given attributes
@@ -55,23 +57,21 @@ Feature: Flooring End-to-end Test
 		Then Rooms page is Saved
 		Examples:
 			| dummy_Community_Id |
-			| 3622               |
+			| 3618               |
 
-	@E2E @tc:E2E04
-	Scenario Outline: Create_flooring_takeOffs
-		#Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
-		When the rooms for floor plan are set with given Flooring take-off amounts
+	@E2E @E2E04
+	Scenario Outline: EE04_Create_flooring_takeOffs
+		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
+		Then Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms
 			| Rooms      | Prod_Category         | Stnd_Width | takeOff_Amount |
-			| WHC        | Carpet                | 12'        | 84             |
-			| Bathroom   | Carpet                |            | 17             |
-			| Bedroom    | Carpet                |            | 34             |
-			| Kitchen    | Carpet                |            | 34             |
-			| MasterBR   | Carpet                |            | 34             |
-			| Livingroom | Tile Square/Geometric |            | 67             |
+			| WHC        | Carpet                | 12'        | 160            |
+			| Bathroom   | Carpet                | -          | 100            |
+			| Bedroom    | Carpet                | -          | 120            |
+			| Kitchen    | Carpet                | -          | 130            |
+			| MasterBR   | Carpet                | -          | 130            |
+			| Livingroom | Tile Square/Geometric | -          | 150            |
 
-		# And for ‘Please Select A Standard Product’ error in respective rooms the search (Q) button is clicked and respective product is Applied -- added
-
-		# And Product Control for floor plan number 1234 is saved by Area for the TakeOff
+		Then Product Control by Area for floor plan is saved for the TakeOffs
 
 		# And the new room for floor plan number 1234 is set with Alternate Room Configurations
 
@@ -96,6 +96,8 @@ Feature: Flooring End-to-end Test
 		# 	| kitchen |  | AlternateKtArea |  |  | Alternate |
 
 		# And the Alternate Room has been configured
-
+		Examples:
+			| dummy_Community_Id |
+			| 3643               |
 
 

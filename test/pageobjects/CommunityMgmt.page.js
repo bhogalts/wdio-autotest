@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed } from "../helpers/customcommands";
 import BasePage from "./base.page";
 const { config } = require('../../wdio.conf');
 
@@ -58,6 +58,16 @@ class CommunityMgmt extends BasePage {
 
     get WHCEfficiencyRdBtn() {
         return $("//input[@id='_ctl0_body_WHCEfficiencyRadioButton1']");  // WHCEfficiencyRadioButton yes option
+    }
+
+    get commReadyRdBtn() {
+        return $("//input[@id='_ctl0_body_ReadyforBuyersRadioButton1']");
+    }
+    get CWSuppressionDeactivateBtn() {
+        return $("//button[@id='_ctl0_body_btnCWSuppressionDeactivate']");
+    }
+    get CWSuppressionActivateBtn() {
+        return $("//button[@id='_ctl0_body_btnCWSuppressionActivate']");
     }
 
     get AddNewCutoffBtn() {
@@ -181,9 +191,13 @@ class CommunityMgmt extends BasePage {
     get flooringBtn() {
         return $("//a[@id='_ctl0_body_lvData_ctrl0_btnFlooring']")
     }
-    get FlooringTakeOffLnk() {
+    get flooringTakeOffLnk() {
         return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff']")
     }
+    get flooringControlLnk() {
+        return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringControl']")
+    }
+
 
     get floorPlansLink() {
         return $("//a[normalize-space()='Floor Plans']")
@@ -239,7 +253,7 @@ class CommunityMgmt extends BasePage {
     get carpetProductsChkBx() {
         return $("(//input[@type='checkbox'])[6]")
     }
-    
+
     get allroomsChkBx() {
         return $("//input[@title='All Rooms']")
     }
@@ -261,6 +275,29 @@ class CommunityMgmt extends BasePage {
     }
     get carpetProductsWHCChkBx() {
         return $("(//input[@type='checkbox'])[5]")
+    }
+
+    /////////////
+
+    get WHCtakeOfftxtBx() {
+        return $("//input[@id='WH_Cpt12']")
+    }
+
+    get sectakeOfftxtBx() {
+        return $("//input[@id='_ctl0_body_List__ctl0_Cpt12']")
+    }
+
+    get thrtakeOfftxtBx() {
+        return $("//input[@id='_ctl0_body_List__ctl1_Cpt12']")
+    }
+    get fvtakeOfftxtBx() {
+        return $("//input[@id='_ctl0_body_List__ctl3_Cpt12']")
+    }
+    get sxtakeOfftxtBx() {
+        return $("//input[@id='_ctl0_body_List__ctl4_Cpt12']")
+    }
+    get frtakeOfftxtBx() {
+        return $("//input[@id='_ctl0_body_List__ctl2_Cpt12']")
     }
 
     get() {
@@ -380,8 +417,6 @@ class CommunityMgmt extends BasePage {
 
     }
 
-
-
     async roomsPlanSetup(dt) {
         //this.roomsBtn
         let rows = dt.hashes();
@@ -499,9 +534,9 @@ class CommunityMgmt extends BasePage {
     async takeOffsSetup(dt) {
 
         let rows = dt.hashes();
-       // await this.addProductSearch(rows[0].ProdCategory)
+        // await this.addProductSearch(rows[0].ProdCategory)
         await waitAndClick(await this.flooringBtn, "flooring button");
-        await waitAndClick(await this.FlooringTakeOffLnk, "flooring takeoffs link");
+        await waitAndClick(await this.flooringTakeOffLnk, "flooring takeoffs link");
         await waitForDisappear(await this.LoadingGif)
 
         await waitAndClick(await this.applyProductstoRoomsBtn, "applyProductstoRoomsBtn")
@@ -513,16 +548,51 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
         await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
 
+        await pauseBrowser(500)
         await waitAndClick(await this.applyWHCtoRoomsBtn, "applyWHCtoRoomsBtn")
-        await waitAndClick(await this.carpetProductsWHCChkBx, "carpetProductsWHCChkBx")
+
+        await waitAndClick(await this.carpetProductsWHCChkBx, "carpetProductsWHC CheckBox")
+
         //Aplly and Close click
         await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
-        await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
 
         await acceptTheAlert()
+
         await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
+        await this.seTtakeOffs(rows)
+
+        await waitAndClick(await this.aSaveBtn)
+     
+    }
+
+    async seTtakeOffs(rows) {
+
+        await sendKeys(await this.WHCtakeOfftxtBx, rows[0].takeOff_Amount, rows[0].Rooms + " takeoff")
+        await sendKeys(await this.sectakeOfftxtBx, rows[1].takeOff_Amount, rows[1].Rooms + " takeoff")
+        await sendKeys(await this.thrtakeOfftxtBx, rows[2].takeOff_Amount, rows[2].Rooms + " takeoff")
+        await sendKeys(await this.frtakeOfftxtBx, rows[3].takeOff_Amount, rows[3].Rooms + " takeoff")
+        await sendKeys(await this.fvtakeOfftxtBx, rows[4].takeOff_Amount, rows[4].Rooms + " takeoff")
+        await sendKeys(await this.sxtakeOfftxtBx, rows[5].takeOff_Amount, rows[5].Rooms + " takeoff")
 
     }
+    async communityReady() {
+        await waitAndClick(await this.commReadyRdBtn, "CommunityReady Radio Btn");
+    }
+    async CWSuppressionDeactivate() {
+        await waitAndClick(await this.CWSuppressionDeactivateBtn, "CWSuppressionDeactivateBtn");
+        await expectToBeDisplayed(await this.CWSuppressionActivateBtn, "CWSuppressionActivate Button")
+    }
+
+    async productControl() {
+       // await scrollIntoViewfn(await this.floorPlansLink)
+        await waitAndClick(await this.floorPlansLink, "FloorPlansMenuLink");
+        await waitAndClick(await this.flooringBtn, "Flooring button");
+        await waitAndClick(await this.flooringControlLnk, "flooringControl Link")
+        await waitAndClick(await this.aSaveBtn, "Save button")
+        await expectToContainText(await getTextOfElement(await this.commContenth2), "Floor Plans")
+    }
+
+
 
 }
 

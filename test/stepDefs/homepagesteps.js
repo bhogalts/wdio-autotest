@@ -71,16 +71,15 @@ Then(/^Edge Types Edit Modal displayed$/, async function () {
 })
 
 Then(/^Close (.+) Modal$/, async function (modal) {
-   // console.log('modal ----------- ' + modal)
     await HomePage.CloseTheModal(modal);
 })
 
 Then(/^Close (.+) modal pop-up$/, async function (modal) {
-       await HomePage.CloseModalWindow(modal);
+    await HomePage.CloseModalWindow(modal);
 })
 
 Then(/^Close (.+) window$/, async function (page) {
-   // console.log('modal ----------- ' + page)
+    // console.log('modal ----------- ' + page)
     await HomePage.closeTheWindow(page);
 })
 
@@ -744,7 +743,7 @@ Then(/^the Homesite editor or information page for the design center community h
 Then(/^ignore Homesite unsaved alert message and go back$/, async function () {
     await HomePage.valiadateUnsavedChangesIsDisplayed();
     await HomePage.goBackToPreviousage()
-    
+
 })
 When(/^the Edit button is clikced for a randomly selected homesite in the design center Community Homesite list page$/, async function () {
     await HomePage.clickingOnEditButtonInHomesites();
@@ -902,7 +901,7 @@ Then(/^The active (.+) design scenario page is opened$/, async function (Service
     if (Service_Offering == 'Flooring') {
         await expectToHaveTitle('HDS (QA) - Flooring Selector - HDS')
     } else if (Service_Offering == 'Counter & Wall') {
-        await  pauseBrowser(500)
+        await pauseBrowser(500)
         await expectToHaveTitle('Counter & Wall Scenario Editor - HDS')
     }
 })
@@ -933,7 +932,7 @@ When(/^the 'View Quote History' button is clicked in the buyer info page for (.+
 Then(/^the Quote History modal for (.+) service offering is displayed in the Buyer info page$/, async function (Service_Offering) {
     await HomePage.validateQuoteHistoryDialogBox(Service_Offering);
 })
-When(/^the 'View' link is clicked in Quote History modal for the first quote listed in the  Buyer info page$/, async function () {
+When(/^the 'View' link is clicked in Quote History modal for the first quote listed in the Buyer information page$/, async function () {
     await HomePage.clickingOnQuoteHistoryDialogBox();
 })
 Then(/^the Buyer's report page loads successfully$/, async function () {
@@ -962,14 +961,14 @@ When(/^the link for one of the areas listed in the CW Scenario overview page is 
 Then(/^the CW design scenario details page is loaded$/, async function () {
     expectToHaveTitle('Counter & Wall: Design Scenario Detail Editor - HDS')
 })
-When(/^the Change Pattern button is clicked in the CW design scenario details page$/, async function () {
+When(/^the Change layout button is clicked in the CW design scenario details page$/, async function () {
     await HomePage.clickingOnChangeLayoutBtn();
 })
-Then(/^the Pattern selection modal is displayed in the CW scenario details page$/, async function () {
+Then(/^the layout selection modal is displayed in the CW scenario details page$/, async function () {
     await HomePage.validateChangeLayoutModalIsDisplayed();
 })
 
-When(/^the select Grout buttn is clicked in the CW design scenario details page$/, async function () {
+When(/^the Select Grout button is clicked in the CW design scenario details page$/, async function () {
     await HomePage.clickingOnSelectGroutBtn();
 })
 Then(/^the Grout selection modal is displayed in the CW scenario details page$/, async function () {
@@ -987,7 +986,7 @@ When(/^the Speciality Items buttn is clicked in the CW design scenario details p
 Then(/^the Speciality Items selection modal is displayed in the CW scenario details page$/, async function () {
     await HomePage.validateSpecialityItemsModalIsDisplayed();
 })
-When(/^the Extras buttn is clicked in the CW design scenario details page$/, async function () {
+When(/^the Extras button is clicked in the CW design scenario details page$/, async function () {
     await HomePage.clickingOnExtrasBtn();
 })
 Then(/^the Optional Extras selection modal is displayed in the CW scenario details page$/, async function () {

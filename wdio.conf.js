@@ -35,7 +35,7 @@ exports.config = {
     exclude: [
         // 'path/to/excluded/files'
     ],
-    maxInstances: 10,  // wdio will spawn 9 processes:  3 times (browser cababilities)
+    maxInstances: 3,  // wdio will spawn 9 processes:  3 times (browser cababilities)
     logLevel: 'debug',
     outputDir: path.join(__dirname, './test/logs'),
     bail: 0,
@@ -65,7 +65,7 @@ exports.config = {
 
         //         args: [
         //             '--disable-infobars',
-        //             '--window-size=1280,800',
+        //             '--window-size=1920,1080',
         //             '--headless',
         //             '--no-sandbox',
         //             '--disable-gpu',
@@ -74,18 +74,19 @@ exports.config = {
         //         ],
         //     }
         // },
-        //    ],capabilities: [
+        // //    ],capabilities: [
         {
             browserName: 'firefox',
-            maxInstances: 8,
+            maxInstances: 6,
             acceptInsecureCerts: true,
             "moz:firefoxOptions": {
                 "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
-                //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+               //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
                 args: [
+                    '--start-maximized',
                     '--disable-infobars',
-                    '--window-size=1280,800',
-                   '--headless',
+                    '--window-size=1920,1080',
+                    '--headless',
                     '--no-sandbox',
                     '--disable-gpu',
                     '--disable-setuid-sandbox',
@@ -93,7 +94,7 @@ exports.config = {
                 ],
             }
         },
-        //],capabilities: [
+        // //],capabilities: [
         // {
         //     browserName: 'MicrosoftEdge',
         //     maxInstances: 2,
@@ -101,7 +102,7 @@ exports.config = {
         //     "ms:edgeOptions": {
         //         args: [
         //             '--disable-infobars',
-        //             '--window-size=1280,800',
+        //             '--window-size=1920,1080',
         //             '--headless',
         //             '--no-sandbox',
         //             '--disable-gpu',
@@ -150,7 +151,7 @@ exports.config = {
         // <string> (expression) only execute the features or scenarios with tags matching the expression
         tagExpression: '',
         // <number> timeout for step definitions
-        timeout: 60000,
+        timeout: 90000,
         // <boolean> Enable this config to treat undefined definitions as warnings.
         ignoreUndefinedDefinitions: false
     },

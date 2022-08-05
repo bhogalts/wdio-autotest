@@ -318,7 +318,9 @@ class HomePage extends BasePage {
   get closeProModalBtn() {
     return $("(//*[@class='btn btn-default pull-left'])[1]");
   }
-
+  get closeLayoutModalBtn() {
+    return $("(//button[normalize-space()='Close'])[2]");
+  }
 
   get floorImage() {
     return $("//img[@class='output-image']");
@@ -366,7 +368,7 @@ class HomePage extends BasePage {
     return $("//a[text()='Buyer Types']");
   }
   get openButton() {
-    return $("//tbody/tr[4]/td/a");
+    return $("(//button[@title='Open'][normalize-space()='Open'])[1]");
   }
   get openButtonBCW() {
     return $("//a[@class='btn btn-info btn-xs']");
@@ -455,7 +457,7 @@ class HomePage extends BasePage {
     return $("//a[text()='Flooring Groups']");
   }
   get viewButton() {
-    return $("//a[text()=' View']");
+    return $("(//a[@title='Click to view this quote'][normalize-space()='View'])[1]");
   }
   get diagramColors() {
     return $("//a[text()='Diagram Colors']");
@@ -1109,12 +1111,28 @@ class HomePage extends BasePage {
   get closeNewModalBtn() {
     return $("//div[@id='newEdgeModal']//a[normalize-space()='Close']");
   }
-  get closeCommonModalBtn() {
-    return $("//a[normalize-space()='Close']");
-  }
   get closeBtn() {
     return $("//button[normalize-space()='Close']");
   }
+
+  get aCloseBtn() {
+    return $("//a[@type='button']");
+  }
+  get cCloseBtn() {
+    return $("//button[@class='btn btn-default']");
+  }
+
+  get extrasModalCloseBtn() {
+    return $("//div[@id='modalOptionalExtras']//a[normalize-space()='Close']");
+  }
+  get adjModalCloseBtn() {
+    return $("//a[@class='btn btn-default pull-left cw_modal_adjustment_close']");
+  }
+  get prodSearchModalCloseBtn() {
+    return $("(//a[@class='btn btn-default pull-left'][normalize-space()='Close'])[1]");
+  }
+
+
 
 
   get closeEditModalBtn() {
@@ -1174,19 +1192,15 @@ class HomePage extends BasePage {
     );
   }
 
-  get closeModalCommonBtn() {
+  get closeCommonModalBtn() {
     return $("//a[normalize-space()='Close']");
   }
-
   get closeCopyPattrenModalBtn() {
     return $("//*[@id='copyPatternModal']/div/div/div[3]/a[1]");
   }
   get closeEditTakeoffExtraRuleModalBtn() {
     return $("//button[@data-bind='click: $root.closeRulesDialog']");
   }
-
-  // "//div[@class='modal-dialog modal-lg']//a[@class='btn'][normalize-space()='Cancel']"
-
   get expandAllPattrenAvailBtn() {
     return $("//a[@id='expandAll']");
   }
@@ -1405,6 +1419,27 @@ class HomePage extends BasePage {
     modal = modal.replace(/^"(.+(?="$))"$/, '$1');  // leading and ending double qoutes removed
     //console.log('modal qoutes removed ----------- ' + modal)
     switch (modal) {
+
+      case 'ProductSearch':
+        await scrollIntoViewfn(await this.prodSearchModalCloseBtn);
+        await waitAndClick(await this.prodSearchModalCloseBtn, "ProductSearch modal Close button");
+        break;
+
+      case 'Adjustments':
+        await scrollIntoViewfn(await this.adjModalCloseBtn);
+        await waitAndClick(await this.adjModalCloseBtn, "Adjustments modal Close button");
+        break;
+
+      case 'CWExtras':
+        await scrollIntoViewfn(await this.extrasModalCloseBtn);
+        await waitAndClick(await this.extrasModalCloseBtn, "CWExtras modal Close button");
+        break;
+
+      case 'SpecialityItems':
+        await scrollIntoViewfn(await this.aCloseBtn);
+        await waitAndClick(await this.aCloseBtn, "SpecialityItems modal Close button");
+        break;
+
       case 'NewEdgeType':
         await scrollIntoViewfn(await this.closeNewModalBtn);
         await waitAndClick(await this.closeNewModalBtn, "NewEdgeType Close Button");
@@ -1494,14 +1529,15 @@ class HomePage extends BasePage {
         await scrollIntoViewfn(await this.closeProModalBtn);
         await waitAndClick(await this.closeProModalBtn, "ProductSearch Modal Close button");
         break;
-      case 'GroutSelection':
-        await scrollIntoViewfn(await this.closeProModalBtn);
-        await waitAndClick(await this.closeProModalBtn, "GroutSelection Modal Close button");
+
+      case 'SelectGrout':
+        await scrollIntoViewfn(await this.cCloseBtn);
+        await waitAndClick(await this.cCloseBtn, "SelectGrout Modal Close button");
         break;
 
-      case 'PatternSelection':
-        await scrollIntoViewfn(await this.closeProModalBtn);
-        await waitAndClick(await this.closeProModalBtn, "PatternSelection Modal Close button");
+      case 'ChangeLayout':
+        await scrollIntoViewfn(await this.closeLayoutModalBtn);
+        await waitAndClick(await this.closeLayoutModalBtn, "Change Layout Modal Close button");
         break;
 
       case 'ScenarioName':
@@ -1514,6 +1550,7 @@ class HomePage extends BasePage {
         await waitAndClick(await this.closeBtn, "ImportInstall Methods button");
         break;
 
+
       default:
         console.log("no case matched-default case--modal--------------- " + modal);
         break;
@@ -1523,8 +1560,8 @@ class HomePage extends BasePage {
     //console.log("modalType--------------- " + modal);
     switch (modal) {
       case "CW_Copy":
-        await scrollIntoViewfn(await this.closeModalCommonBtn)
-        await waitAndClick(await this.closeModalCommonBtn, modal + "Close Button");
+        await scrollIntoViewfn(await this.closeCommonModalBtn)
+        await waitAndClick(await this.closeCommonModalBtn, modal + "Close Button");
         break;
 
       default:
@@ -1706,7 +1743,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDisableBtnInPatterns() {
-      await waitAndClick(await this.disableButton2, "Disable button in  pattern");
+    await waitAndClick(await this.disableButton2, "Disable button in  pattern");
   }
 
   async clckingOnCopyButtonInPatterns() {
@@ -1748,7 +1785,7 @@ class HomePage extends BasePage {
 
   async clickingOnButtonsInPatterns(button) {
 
-   // console.log("button ----------------------- " + button)
+    // console.log("button ----------------------- " + button)
     if (button == "Copy") {
       await waitAndClick(await this.copyButton2, "Copy button in selected pattern");
     } else if (button == "Edit") {
@@ -1760,7 +1797,7 @@ class HomePage extends BasePage {
 
   async closeModal(modalBtn) {
 
-   // console.log('modal button -------------' + modalBtn)
+    // console.log('modal button -------------' + modalBtn)
     if (modalBtn == "Copy") {
 
       await scrollIntoViewfn(await this.cancelCopyModalBtn);
@@ -1914,7 +1951,7 @@ class HomePage extends BasePage {
 
   async clicikingERPModalSearchButton() {
     //await waitUntilElementIsDisabled(await this.erpModalSearchbttn);
- 
+
     await pauseBrowser(500);
     await waitAndClick(await this.erpModalSearchbttn, "Erp Search button");
     await expectToBeDisplayed(await this.erpModalSearchtable, "Erp Search result");
@@ -2619,7 +2656,7 @@ class HomePage extends BasePage {
 
           pauseBrowser(4000)  // pause is required - verified
           if (await isAlertPresent()) {
-           // console.log('in alert territory .......')
+            // console.log('in alert territory .......')
             await browser.acceptTheAlert();
 
             await browser.closeWindow();

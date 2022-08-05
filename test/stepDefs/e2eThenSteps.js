@@ -8,8 +8,11 @@ Then(/^verify 'Community Status' checkbox to 'Include in Open Communities' is Ch
 Then(/^Save button is clicked and verify new community_name in sub-heading$/, async function () {
   console.log('Save button---------------------')
   await CommunityMgmtPage.saveCommunity();
-  //  await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=3562")
+});
 
+Then(/^Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'$/, async function () {
+  await CommunityMgmtPage.openCuttoffInfoPage()
+  await CommunityMgmtPage.cuttoffInfo()
 });
 
 Then(/^validate 'Use The Whole House Carpet Efficiency Mode' option selected at 'yes'$/, async function () {
@@ -26,4 +29,18 @@ Then(/^Community Flooring Group Setup Page under Communities is opened and saved
 
 Then(/^Rooms page is Saved$/, async function () {
   await CommunityMgmtPage.saveRoomSandards();
+});
+
+Then(/^Community Ready for Buyers Status - Set to Ready$/, async function () {
+  await CommunityMgmtPage.communityReady();
+});
+Then(/^CW Suppression flag - Set to Inactive if it is not set already$/, async function () {
+  await CommunityMgmtPage.CWSuppressionDeactivate();
+});
+
+Then(/^Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms$/, async function (productTable) {
+  await CommunityMgmtPage.takeOffsSetup(productTable);
+});
+Then(/^Product Control by Area for floor plan is saved for the TakeOffs$/, async function () {
+  await CommunityMgmtPage.productControl();
 });

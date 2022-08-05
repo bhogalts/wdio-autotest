@@ -1,9 +1,9 @@
 const ASSERT = require('assert')
 const allureReporter = require('@wdio/allure-reporter').default
-const WAIT_FOR_TIMEOUT = 60000;
-const WAIT_UNTIL_TIMEOUT = 75000;
-const WAIT_UNTIL_FILE_DOWNLOAD = 150000;
-const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 3000000;
+const WAIT_FOR_TIMEOUT = 45000;
+const WAIT_UNTIL_TIMEOUT = 60000;
+const WAIT_UNTIL_FILE_DOWNLOAD = 750000;
+const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 75000;
 const moment = require('moment');
 const fs = require('fs');
 const chaiExpect = require('chai').use(require('chai-as-promised')).expect;
@@ -57,19 +57,41 @@ module.exports = {
             await element.click();
             allureReporter.addStep("Clicked on webelement " + elementLabel, 'passed');
         } catch (error) {
-            await browser.refresh();
+
+            try {
+                await browser.keys("Escape");
+                await browser.refresh();
+                
+                //await waitForDisappear(await this.LoadingGif)
+                await browser.acceptAlert();
+            }
+            catch (err) {
+                allureReporter.addStep("waitAndClick Catch - no alert error.name: " + err.name, 'failed');
+            }
+
             allureReporter.addStep(elementLabel + ' webelement is not Clickable after waiting for ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds , - error: ' + error.message, await getScreenshot(), 'failed');
-            ASSERT(element, 'WebElement ' + elementLabel + ' not clicked')
+            //ASSERT(element, 'WebElement ' + elementLabel + ' not clicked')
             throw new ElementNotFoundError(elementLabel + ' Element is not clicked - error: ' + error.message)
         }
     },
 
     movetTowebelm: async function (elm) {
-        await elm.moveTo();
+
+        try {
+            await elm.moveTo();
+        }
+        catch (error) {
+            allureReporter.addStep("movetTowebelm- error.name: " + error.name, 'failed');
+        }
     },
 
     scrollIntoViewfn: async function (elm) {
-        await elm.scrollIntoView();
+        try {
+            await elm.scrollIntoView();
+        }
+        catch (error) {
+            allureReporter.addStep("scrollIntoView- error.name: " + error.name, 'failed');
+        }
     },
 
     async doubleClickOnElement(element, elementLabel) {
@@ -81,7 +103,7 @@ module.exports = {
             allureReporter.addStep("Clicked on Webelement " + elementLabel, 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' Webelement is not Clickable after waiting for ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds', await getScreenshot(), 'failed');
-            ASSERT(eleStatus, 'WebElement ' + elementLabel + ' is not clickable');
+            // ASSERT(eleStatus, 'WebElement ' + elementLabel + ' is not clickable');
             throw new ElementNotFoundError(elementLabel + ' Element is not clickable')
         }
     },
@@ -100,15 +122,17 @@ module.exports = {
 
     sendKeys: async (element, value, elementLabel = '') => {
         let eleStatus = false;
+
         try {
             await element.waitForExist({ timeout: WAIT_FOR_TIMEOUT });
+
             eleStatus = await expect(element).toBeEnabled()
             await element.setValue(value);
             allureReporter.addStep("Set value for " + elementLabel + " as " + value, 'passed');
-        } catch (Error) {
-            allureReporter.addStep('unable to set value to' + elementLabel, await getScreenshot(), 'failed');
-            ASSERT(eleStatus, 'Unable to set value to webelement ' + elementLabel + ' as the element is not enabled');
-            throw new ElementNotFoundError(elementLabel + ' Element not found ')
+        } catch (error) {
+            allureReporter.addStep('unable to set value to' + elementLabel + " error.name: " + error.name, 'failed');
+            // ASSERT(eleStatus, 'Unable to set value to webelement ' + elementLabel + ' as the element is not enabled');
+            throw new ElementNotFoundError(elementLabel + ' not found error-msg: ' + error.message)
         }
 
     },
@@ -358,7 +382,7 @@ module.exports = {
         try {
             return await element.getText();
         } catch (error) {
-            allureReporter.addStep('error: ' + error.message, 'failed');
+            allureReporter.addStep('getTextOfElement () - error: ' + error.message, 'failed');
         }
     },
 
@@ -429,17 +453,7 @@ module.exports = {
 
         }
         return element;
-    },
-
-    async isElmDispalyed(elm) {
-        try {
-            return await elm.isDisplayed();
-        }
-        catch (err) {
-            return false;
-        }
-
-    },
+    },   
     async isElmDisplayed(elm) {
         try {
             return await elm.isDisplayed();
@@ -518,7 +532,7 @@ module.exports = {
         } catch (err) {
             //console.log("getWindowHandles()--- " + err);
             // retrun current handle
-            return await browser.getWindowHandle();  
+            return await browser.getWindowHandle();
         }
     },
 

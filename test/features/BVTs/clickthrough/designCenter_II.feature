@@ -7,7 +7,7 @@ Feature: HDS Design_Center_II
 		Given I am logged in to HDS as a Admin
 
 	# ##=====================DESIGN CENTER=======================================
-		### some tests fails - Tan
+	### some tests fails - Tan
 
 	# #  Buyers - Open - CW- New
 	# #Note: has an order 0 Afterscenario step associated in 'BVT_tests'
@@ -27,7 +27,7 @@ Feature: HDS Design_Center_II
 	# # Buyers - Open - CW- view latest quote
 	# # Buyers - Open - Lifestyle Options - View latest quote
 	# # Buyers - Open - Flooring - View Latest Quote
-	@tc:2166 @clickthrough @bvt1 @designCenter
+	@tc:2166 @clickthrough @designCenter
 	Scenario Outline: DC02_Verify_DC_Buyers_Open_ServiceOffer_ViewLatestQuote
 		#Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -37,7 +37,7 @@ Feature: HDS Design_Center_II
 		Then The Buyers Report page is loaded for <Service_Offering>
 		Examples:
 			| Service_Offering | Buyer_Name | Community_Name   |
-			# | Flooring          | autotest   | Westford 3s PH 2 |
+			| Flooring         | autotest   | Westford 3s PH 2 |
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 	# | Lifestyle Options | autotest   | Westford 3s PH 2 |
 
@@ -61,13 +61,13 @@ Feature: HDS Design_Center_II
 	#Buyers - Open - View Quote History -view Link (flooring)
 	#Buyers - Open - View Quote History -view Link (cw)
 	#Buyers - Open - View Quote History -view Link (lifestyle options)
-	@tc:2168 @clickthrough @bvt @designCenter @pro
+	@tc:2168 @clickthrough @bvt @designCenter
 	Scenario Outline: DC04_Verify_DC_Buyers_Open_SvcOff_ViewQtHistory_View_Link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
 		And the 'View Quote History' button is clicked in the buyer info page for <Service_Offering> service offering
-		And the 'View' link is clicked in Quote History modal for the first quote listed in the  Buyer info page
+		And the 'View' link is clicked in Quote History modal for the first quote listed in the Buyer information page
 		Then The Buyers Report page is loaded for <Service_Offering>
 		Examples:
 			| Service_Offering  | Buyer_Name | Community_Name   |
@@ -75,6 +75,7 @@ Feature: HDS Design_Center_II
 			| Counter & Wall    | autotest   | Westford 3s PH 2 |
 			| Lifestyle Options | autotest   | Westford 3s PH 2 |
 
+	#### all above pass tanvir
 
 	#  Buyers - Open - Reports
 	@tc:2169 @clickthrough @bvt @designCenter
@@ -137,8 +138,8 @@ Feature: HDS Design_Center_II
 		And the link for one of the areas listed in the CW Scenario overview page is clicked
 		Then the CW design scenario details page is loaded
 		Examples:
-			| Service_Offering | Buyer_Name | Community_Name   |
-			| Counter & Wall   | autotest   | Westford 3s PH 2 |
+			| Service_Offering | Buyer_Name | Community_Name |
+	# 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 
 	#Buyers - Open - CW - Open -  Scenario details page (open area) - Change Pattern
@@ -150,9 +151,9 @@ Feature: HDS Design_Center_II
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
 		And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
 		And the link for one of the areas listed in the CW Scenario overview page is clicked
-		And the Change Pattern button is clicked in the CW design scenario details page
-		Then the Pattern selection modal is displayed in the CW scenario details page
-		Then Close "PatternSelection" Modal
+		And the Change layout button is clicked in the CW design scenario details page
+		Then the layout selection modal is displayed in the CW scenario details page
+		Then Close "ChangeLayout" Modal
 		Examples:
 			| Service_Offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
@@ -166,15 +167,15 @@ Feature: HDS Design_Center_II
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
 		And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
 		And the link for one of the areas listed in the CW Scenario overview page is clicked
-		And the select Grout buttn is clicked in the CW design scenario details page
+		And the Select Grout button is clicked in the CW design scenario details page
 		Then the Grout selection modal is displayed in the CW scenario details page
-		#Then Close "GroutSelection" Modal
+		Then Close "SelectGrout" Modal
 		Examples:
 			| Service_Offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Opt. Design Feat. -
-	@tc:2174 @clickthrough @bvt1 @designCenter
+	@tc:2174 @clickthrough @designCenter
 	Scenario Outline: DC11_Verify_DC_Buyers_Open_CW_details_page_Opt_Design_Feature_bttn
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -188,7 +189,7 @@ Feature: HDS Design_Center_II
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Speciality Items
-	@tc:2175 @clickthrough @bvt1 @designCenter
+	@tc:2175 @clickthrough @bvt @designCenter
 	Scenario Outline: DC12_Verify_DC_Buyers_Open_CW_details_page_Specialty_Items_bttn
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -197,6 +198,8 @@ Feature: HDS Design_Center_II
 		And the link for one of the areas listed in the CW Scenario overview page is clicked
 		And the Speciality Items buttn is clicked in the CW design scenario details page
 		Then the Speciality Items selection modal is displayed in the CW scenario details page
+		Then Close "SpecialityItems" Modal
+
 		Examples:
 			| Service_Offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
@@ -209,8 +212,9 @@ Feature: HDS Design_Center_II
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
 		And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
 		And the link for one of the areas listed in the CW Scenario overview page is clicked
-		And the Extras buttn is clicked in the CW design scenario details page
+		And the Extras button is clicked in the CW design scenario details page
 		Then the Optional Extras selection modal is displayed in the CW scenario details page
+		Then Close "CWExtras" Modal
 		Examples:
 			| Service_Offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
@@ -226,6 +230,7 @@ Feature: HDS Design_Center_II
 		And the link for one of the areas listed in the CW Scenario overview page is clicked
 		And the Adjustments buttn is clicked in the CW design scenario details page
 		Then the Adjustments modal is displayed in the CW scenario details page
+		Then Close "Adjustments" Modal
 		Examples:
 			| Service_Offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
@@ -240,6 +245,7 @@ Feature: HDS Design_Center_II
 		And the link for one of the areas listed in the CW Scenario overview page is clicked
 		And the Search button for any one of the required design features is clicked in the CW design scenario details page
 		Then the Product Search modal is displayed in the CW scenario details page
+		Then Close "ProductSearch" Modal
 		Examples:
 			| Service_Offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |

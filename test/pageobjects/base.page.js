@@ -13,14 +13,13 @@ export default class BasePage {
     * Opens a sub page of the page
     * @param path path of the sub page (e.g. /path/to/page.html)
     */
-    async open () {
+    async open() {
         return await browser.url('/')
     }
 
-    testDataJson(fileName){
-        let data = fs.readFileSync('test/data/'+fileName+'.json');
-        let dataStream = JSON.parse(data);
-        return dataStream;
+    testDataJson(fileName) {
+        let data = fs.readFileSync('test/data/' + fileName + '.json');
+        return JSON.parse(data);
     }
 
 }

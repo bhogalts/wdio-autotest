@@ -1,4 +1,4 @@
-import { waitUntilElementExist, selectByTxt, sendKeys, waitAndClick, expectToHaveTitle, waitForDisappear, sendKeyStroke } from "../helpers/customcommands";
+import { waitUntilElementExist, selectByTxt, sendKeys, waitAndClick, expectToHaveTitle, waitForDisappear, sendKeyStroke, isElmDisplayed, acceptTheAlert } from "../helpers/customcommands";
 import BasePage from "./base.page";
 let CREDENTIALS_FILE_NAME = 'credentials';
 
@@ -10,6 +10,10 @@ class LoginPage extends BasePage {
     get subsciberDD() { return $('#ddlSubscriber') }
     get signoutLink() { return $('//a[text()="Sign Out"]') }
     get LoadingGif() { return $("//h3[contains(text(),'Loading')]") }
+    get redUnsaveddv() { return $("//strong[normalize-space()='YOU HAVE UNSAVED CHANGES!']") }
+    get homeLnk() { return $("//a[normalize-space()='Home']") }
+
+    //strong[normalize-space()='YOU HAVE UNSAVED CHANGES!']
     async loginHDS(userType) {
         const elmExists = await waitUntilElementExist(await this.signoutLink);
         if (!(elmExists)) {
@@ -25,14 +29,11 @@ class LoginPage extends BasePage {
     }
 
     async selectSubscriber() {
-        selectByTxt(await this.subsciberDD, await this.getTestData()["Admin"]['subscriber']);
+        await selectByTxt(await this.subsciberDD, await this.getTestData()["Admin"]['subscriber']);
     }
 
     async open() {
         console.count('ScrNo')
-
-        await sendKeyStroke("Escape");
-        await waitForDisappear(await this.LoadingGif)
         const signoutLink = await waitUntilElementExist(await this.signoutLink);
         // console.log('signed-in-------------------' + signoutLink)
         if (!(signoutLink)) {

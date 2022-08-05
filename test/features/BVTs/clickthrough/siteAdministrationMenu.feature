@@ -133,7 +133,7 @@ Feature: HDS Site Administration
 	# 	Then the Copy Pattern Modal is displayed in the site-level patterns list page
 
 	@tc:SA_2073 @clickthrough @bvt @siteAdmin
-	Scenario Outline: S15_Verify_Site_Admin_Patterns_Modals_hide_image
+	Scenario Outline: SA15_Verify_Site_Admin_Patterns_Modals_hide_image
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		And Area Type Selected
