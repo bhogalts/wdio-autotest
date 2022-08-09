@@ -370,7 +370,7 @@ class HomePage extends BasePage {
   get openButton() {
     return $("(//button[@title='Open'][normalize-space()='Open'])[1]");
   }
-  
+
   get openButtonBCW() {
     return $("//a[@class='btn btn-info btn-xs']");
   }
@@ -2646,33 +2646,41 @@ class HomePage extends BasePage {
   }
 
   async validatePageTitle(key) {
-    //  console.log("case key-------------------- " + key)
+    //  console.log("case key-------------------- " + key 1111111111)
     switch (key) {
       case "Floor Plan Diagram Tracer":
-        // try {
 
-        const handles = await browser.getWindowHandles();
-        if (handles.length > 1) {
-          //console.log("win handles -------------------- " + handles.length)
-          await browser.switchToWindow(handles[1]);
+        try {
+          const handles = await browser.getWindowHandles();
+          //console.log("winHandles -------------------- " + handles.length);
 
-          pauseBrowser(4000)  // pause is required - verified
-          if (await isAlertPresent()) {
-            // console.log('in alert territory .......')
-            await browser.acceptTheAlert();
+          if (handles.length > 1) {
+            await browser.switchToWindow(handles[1]);
+            await pauseBrowser(3000)  // pause is required - verified
+            if (await isAlertPresent()) {
+            //  console.log('in alert territory .......')
+             // await pauseBrowser(3000)  // pause is required - verified
 
-            await browser.closeWindow();
-            allureReporter.addStep("Floor Plan Diagram Image Not Loaded, Alert text: " + ", " + browser.getAlertText() + " ," + "failed");
+              await browser.acceptTheAlert();
+              await browser.closeWindow();
+              allureReporter.addStep("Floor Plan Diagram Image Not Loaded, Alert text: " + ", " + await browser.getAlertText() + " ," + "failed");
+            }
+            else {
+              await waitForDisplay(await this.floorImage, "floor image")
+              await closePageWindow()
+              // await switchToPreviousWindow();
+              allureReporter.addStep("Floor Plan Diagram Image Loaded", "passed");
+            }
+            await browser.switchToWindow(handles[0]);
+
           }
           else {
-            await waitForDisplay(await this.floorImage, "floor image")
-            await closePageWindow()
-            // await switchToPreviousWindow();
+            allureReporter.addStep("Floor Plan Diagram Image Not Loaded, error.message " + error.message, "failed");
           }
-          await browser.switchToWindow(handles[0]);
         }
-        else {
-          allureReporter.addStep("Floor Plan Diagram Image Not Loaded, Alert text: " + ", " + await browser.getAlertText() + " ," + "failed");
+        catch (error) {
+          allureReporter.addStep("Floor Plan Diagram Image Not Loaded, error.message " + error.message, "failed");
+
         }
 
         break;

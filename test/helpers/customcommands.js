@@ -27,10 +27,11 @@ async function getScreenshot() {
 }
 
 module.exports = {
+
     closePageWindow: async function (close = true) {
         const handles = await browser.getWindowHandles();
         try {
-            //console.log("handles count 00.................. " + handles.length)
+            console.log("closePageWindow handles.length .................. " + handles.length)
             if (handles.length > 1) {
                 await browser.switchToWindow(handles[1]);
                 allureReporter.addStep("switched to new window", await getScreenshot(), 'passed')
@@ -61,7 +62,7 @@ module.exports = {
             try {
                 await browser.keys("Escape");
                 await browser.refresh();
-                
+
                 //await waitForDisappear(await this.LoadingGif)
                 await browser.acceptAlert();
             }
@@ -176,21 +177,25 @@ module.exports = {
     },
 
     isAlertPresent: async function () {
-        return async function () {
-            try {
-                await browser.getAlertText();
-                return true;
-            } catch (error) {
-                if (error.name === 'no such alert') {
-                    return false;
-                } else {
-                    throw error;
-                }
+        try {
+
+            const txt = await browser.getAlertText();
+            console.log(txt);
+            if (txt) {
+                return txt;
             }
-        };
+            else {
+                return false
+            }
+
+        } catch (error) {
+            if (error.name === 'no such alert') {
+                return false;
+            } else {
+                allureReporter.addStep('Alert - error: ' + err.name, 'failed');
+            }
+        }
     },
-
-
 
     assertTextPresentOnElement: async function (element, expectedText) {
         try {
@@ -453,7 +458,7 @@ module.exports = {
 
         }
         return element;
-    },   
+    },
     async isElmDisplayed(elm) {
         try {
             return await elm.isDisplayed();

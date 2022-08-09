@@ -294,7 +294,7 @@ Feature: HDS Design_Center_I
 		And The active Flooring design scenario is opened
 		And the link for the first diagram listed is clicked in the Buyer's flooring selector page
 		Then A new window for displaying tracer diagram selected from Buyer's flooring selector page: <Page_Title> is loaded
-		And Close <Page_Title> window
+	#	And Close <Page_Title> window
 		Examples:
 			| Service_Offering | Buyer_Name | Community_Name   | Page_Title                |
 			| Flooring         | autotest   | Westford 3s PH 2 | Floor Plan Diagram Tracer |
