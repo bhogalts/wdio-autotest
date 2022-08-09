@@ -481,14 +481,14 @@ Feature: HDS Design_Center_I
 
 
 	#  #143
-	@tc:2164 @clickthrough @bvt @designCenter
+	@tc:2164 @clickthrough @bvt @DC43
 	Scenario Outline: DC43_Verify_DC_Buyers_Open_CW_overviewPage_Copy_modal
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
-		#And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
-		And The active <Service_Offering> design scenario is opened
+		And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
+		#And The active <Service_Offering> design scenario is opened
 		And the 'Copy' button is clicked in the CW scenario overview page
 		Then a modal for copying the design scenario is displayed in the CW scenario overview page
 		And Close <Modal_Name> pop-up window

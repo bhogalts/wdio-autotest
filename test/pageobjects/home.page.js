@@ -370,6 +370,7 @@ class HomePage extends BasePage {
   get openButton() {
     return $("(//button[@title='Open'][normalize-space()='Open'])[1]");
   }
+  
   get openButtonBCW() {
     return $("//a[@class='btn btn-info btn-xs']");
   }
@@ -1878,7 +1879,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInBuyerTypes() {
-    await waitAndClick(await this.openButton, "Open button");
+    await waitAndClick(await this.openButton3, "Open button");
   }
 
   async clickingOnCategoryServiceOffering() {
@@ -1890,7 +1891,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInCategoryServiceOffering() {
-    await waitAndClick(await this.openButton, "Open button");
+    await waitAndClick(await this.openButton3, "Open button");
   }
 
   async clickingOnDeleteBtnInAssignTakeOff() {
@@ -1940,11 +1941,12 @@ class HomePage extends BasePage {
   }
 
   async clicikingSubscriberSettingsERP() {
-    await waitAndClick(await this.erpSettingsPage, "subscriber settings");
+    await pauseBrowser(1000)
+    await waitAndClick(await this.erpSettingsPage, "ERPSettingsTab settings");
   }
 
   async clicikingERPNewButton() {
-    await waitAndClick(await this.erpEditNew, "subscriber settings");
+    await waitAndClick(await this.erpEditNew, "erpEditNew settings");
     //await pauseBrowser(1000);
     // switchToNewWindow();
   }
@@ -2044,7 +2046,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonFlooringGroups() {
-    await waitAndClick(await this.openButton, "Open button");
+    await waitAndClick(await this.openButton3, "Open button");
   }
 
   async clickingOnViewButtonFlooringGroups() {
@@ -2131,7 +2133,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInCommissionForms() {
-    await waitAndClick(await this.openButton, "Open button");
+    await waitAndClick(await this.openButton3, "Open button");
   }
 
   async clickingOnCatalogs() {
@@ -2171,7 +2173,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInProductList() {
-    await waitAndClick(await this.openButton, "Open button");
+    await waitAndClick(await this.openButton3, "Open button");
     await waitUntilElementIsDisabled(await this.LoadingGif);
   }
 
@@ -2372,7 +2374,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInProductTypes() {
-    await waitAndClick(await this.openButton, "open button");
+    await waitAndClick(await this.openButton3, "open button");
   }
 
   async clickingOnViewButtonInProductTypes() {
@@ -2400,7 +2402,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInInstallmethods() {
-    await waitAndClick(await this.openButton, "open button");
+    await waitAndClick(await this.openButton3, "open button");
   }
 
   async clickingOnNewButtonInInstallMethods() {
@@ -2497,7 +2499,7 @@ class HomePage extends BasePage {
   }
 
   async setValueToSerchBoxBuyers(Buyer_Name, Community_Name) {
-    await sendKeys(await this.serchBox, Buyer_Name, "serch Box Buyers");
+    await sendKeys(await this.serchBox, Buyer_Name, "search Box Buyers");
     await waitAndClick(await this.searchGo, "search Go");
     await waitAndClick(await this.openButton3, "open button");
   }

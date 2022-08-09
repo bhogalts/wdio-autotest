@@ -7,7 +7,7 @@ const {
   movetTowebelm,
   assertEquals,
   getTextOfElement,
-  isElmDispalyed,
+  isElmDisplayed,
   scrollIntoViewfn,
 } = require("../helpers/customcommands");
 const { default: BasePage } = require("./base.page");
@@ -140,7 +140,7 @@ class ManagerUserPage extends BasePage {
   async clickNextPageButton() {
     let i;
     for (i = 1; i <= 10; i++) {
-      while (await isElmDispalyed(await this.nextPageButton)) {
+      while (await isElmDisplayed(await this.nextPageButton)) {
         await waitAndClick(await this.nextPageButton, "Next Page");
         assertEquals(await getTextOfElement(await this.pageCountLabel), i + 1);
         break;
@@ -148,7 +148,7 @@ class ManagerUserPage extends BasePage {
     }
   }
   async clickPreviousPageButton() {
-    while (await isElmDispalyed(await this.prevPageButton)) {
+    while (await isElmDisplayed(await this.prevPageButton)) {
       let pageCount = await getTextOfElement(await this.pageCountLabel);
       await pauseBrowser(100);
       await waitAndClick(await this.prevPageButton, "Prev Page");

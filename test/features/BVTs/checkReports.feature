@@ -1,12 +1,12 @@
 @test123
-Feature: HDS Reports 
+Feature: HDS Reports
 
 	Feature Description "This feature validates the Business Functionality the Reports in HDS"
 
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@bvt @tier1 @100
+	@CR01 @tier1 @100
 	Scenario Outline: CR01_Check Quote Reports generated for Active designs/Option Selections
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
@@ -20,7 +20,7 @@ Feature: HDS Reports
 			| Lifestyle Options | autotest   | Westford 3s PH 2 |
 			| Counter & Wall    | autotest   | Westford 3s PH 2 |
 
-	@bvt @tier1 @101
+	@tier1 @101
 	Scenario Outline: CR02_Check CalcBreakDown report for Active Design
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
@@ -33,7 +33,7 @@ Feature: HDS Reports
 			| Flooring         | autotest   | Westford 3s PH 2 |
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
-	@bvt @tier1 @102
+	@tier1 @102
 	Scenario Outline: CR03_Check Preliminary Design Summary Reports
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
@@ -49,7 +49,7 @@ Feature: HDS Reports
 			| LifeStyle Options | autotest   | Westford 3s PH 2 |
 			| Counter & Wall    | autotest   | Westford 3s PH 2 |
 
-	@bvt @tier1 @103
+	@tier1 @103
 	Scenario Outline: CR04_Check Flooring Quote Calculator breakdown Reports
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
@@ -60,7 +60,7 @@ Feature: HDS Reports
 			| Service_offering | Buyer_Name | Community_Name   |
 			| Flooring         | autotest   | Westford 3s PH 2 |
 
-	@bvt @tier1 @104
+	@tier1 @104
 	Scenario Outline: CR05_Check Job Report - Material and Labor Breakdown
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
@@ -73,7 +73,7 @@ Feature: HDS Reports
 			| Service_offering      | Buyer_Name | Community_Name   |
 			| All Service Offerings | autotest   | Westford 3s PH 2 |
 
-	@bvt @tier1 @105
+	@tier1 @105
 	Scenario Outline: CR06_Check Quote Report - Design Summary Participant
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
@@ -85,7 +85,7 @@ Feature: HDS Reports
 			| Service_offering      | Buyer_Name | Community_Name   |
 			| All Service Offerings | autotest   | Westford 3s PH 2 |
 
-	@bvt @tier1 @106
+	@tier1 @106
 	Scenario Outline: CR07_Check Design Summary Buyer - Quote Report
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
