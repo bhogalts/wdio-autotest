@@ -31,7 +31,7 @@ Feature: HDS PRODUCT MANAGEMENT_I
 		When the Show Products button for the first catalog listed is clicked
 		Then Product List page is loaded
 
-	@tc:2106 @clickthrough @bvt @productManagement
+	@tc:2106 @clickthrough @productManagement
 	#Product Management - Catalogs - New
 	Scenario: PM04_Verify_Prod_Mgmt_Catalogs_page_New_catalog
 		# Given HDS Home page is displayed
@@ -75,7 +75,7 @@ Feature: HDS PRODUCT MANAGEMENT_I
 		When the 'Open Communities' link is clicked in the Details tab in Product Editor page
 		Then Communities page of the Community Management Menu is loaded
 
-	@tc:2110 @clickthrough @bvt @productManagement
+	@tc:2110 @clickthrough @productManagement
 	#Product list - Open - Any Open  Buyer Scenario
 	#83
 	Scenario: PM09_Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
@@ -207,7 +207,7 @@ Feature: HDS PRODUCT MANAGEMENT_I
 		And  Write ARIZONA TILE LLC 11067 on Vendor textbox and Searched
 		And verify the search filter products according to the given keyword for vendor
 
-	@tc:2117 @clickthrough @bvt @productManagement
+	@tc:2117 @clickthrough @productManagement
 	Scenario: PM24_Verify_Global_HDS_Catalog_Search_for_ILG_Number
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -322,7 +322,7 @@ Feature: HDS PRODUCT MANAGEMENT_I
 
 	#Install Methods - New
 	#94
-	@tc:21250 @clickthrough1 @bvt @productManagement
+	@tc:21250 @clickthrough1 @productManagement
 	Scenario: PM36_Verify_Prod_Mgmt_Install_Methods_page_Import_Export_XLS
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
@@ -369,7 +369,7 @@ Feature: HDS PRODUCT MANAGEMENT_I
 			| ServiceOffering |
 			| Flooring        |
 
-	@tc:2129 @clickthrough @bvt @productManagement
+	@tc:2129 @clickthrough @productManagement
 	Scenario Outline: PM41_Verify_Prod_Mgmt_Install_Methods_Group_pg_Edit_bttn
 		# Given HDS Home page is displayed
 		Given  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
@@ -389,7 +389,7 @@ Feature: HDS PRODUCT MANAGEMENT_I
 			| ServiceOffering |
 			| Counter & Wall  |
 
-	@tc:2131 @clickthrough @bvt @productManagement
+	@tc:2131 @clickthrough @productManagement
 	Scenario Outline: PM43_Verify_Prod_Mgmt_Install_Methods_Group_pg_delete_bttn_Flooring
 		# Given HDS Home page is displayed
 		Given  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked

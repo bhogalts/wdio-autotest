@@ -77,7 +77,7 @@ Feature: Community_Management_II
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans - Edit - Edit Diagram
-	@tc:2220 @clickthrough @bvt  @wip
+	@tc:2220 @clickthrough @wip
 	Scenario Outline: CM06_Verify_Comm_FloorPlan_Edit_Edit_TrcerDiag
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
@@ -91,7 +91,7 @@ Feature: Community_Management_II
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans - Edit - Create Diagram
-	@tc:2221 @clickthrough @bvt  @wip
+	@tc:2221 @clickthrough  @wip
 	Scenario Outline: CM06_Verify_Comm_FloorPlan_Edit_Create_TrcerDiag
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
@@ -172,7 +172,7 @@ Feature: Community_Management_II
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Edit Rule
-	@tc:2227 @clickthrough @bvt @communityManagement
+	@tc:2227 @clickthrough @communityManagement
 	Scenario Outline: CM11_Verify_Comm_FloorPlan_FlringTakeoffs_editRule
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -259,7 +259,7 @@ Feature: Community_Management_II
 
 	#CM - Open - Floor Plans  -  - CW Structure - Copy Area
 	#152
-	@tc:2234 @clickthrough @bvt   @wip
+	@tc:2234 @clickthrough   @wip
 	Scenario Outline: CM17_Verify_Comm_FloorPlan_CW Strucutre_Page_copyAreaModal
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
@@ -337,7 +337,7 @@ Feature: Community_Management_II
 
 	#CM - Open - Floor Plans  -  - CW Structure -Copy Structure/Detail
 	#163
-	@tc:2239 @clickthrough @bvt @communityManagement
+	@tc:2239 @clickthrough @communityManagement
 	Scenario: CM22_Verify_Comm_FloorPlan_CW Details_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked

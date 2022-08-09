@@ -93,7 +93,7 @@ Feature: HDS Design_Center_II
 	#  #Buyers - Open - Reports - Options Details (Preliminary)
 	#  #Buyers - Open - Reports - Flooring Selector (Preliminary)
 	#  #Buyers - Open - Reports - Design Summary Buyer (Preliminary)6
-	@tc:2170 @clickthrough @bvt @designCenter
+	@tc:2170 @clickthrough @designCenter
 	Scenario Outline: DC07_Verify_DC_Buyers_Open_reports_report_links
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -144,7 +144,7 @@ Feature: HDS Design_Center_II
 
 	#Buyers - Open - CW - Open -  Scenario details page (open area) - Change Pattern
 	#243
-	@tc:2172 @clickthrough @bvt @designCenter
+	@tc:2172 @clickthrough @designCenter
 	Scenario Outline: DC09_Verify_DC_Buyers_Open_CW_details_page_pattern_bttn
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -205,7 +205,7 @@ Feature: HDS Design_Center_II
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Extras
-	@tc:2176 @clickthrough @bvt @designCenter
+	@tc:2176 @clickthrough @designCenter
 	Scenario Outline: DC13_Verify_DC_Buyers_Open_CW_details_page_Extras_bttn
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>

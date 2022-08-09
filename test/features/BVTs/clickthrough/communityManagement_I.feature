@@ -177,7 +177,7 @@ Feature: Community_Management_I
 
 	#CM - Open - Standards Setup - Edit
 	#127
-	@tc:2194 @clickthrough @CM
+	@tc:2194 @clickthrough @CM14
 	Scenario Outline: CM14_Verify_Comm_Standard_Setup_page_edit_Prod
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -191,7 +191,7 @@ Feature: Community_Management_I
 
 	#CM - Open - Standards Setup - Add Product
 	#128
-	@tc:2195 @clickthrough @bvt @CM
+	@tc:2195 @clickthrough @CM
 	Scenario Outline: CM16_Verify_Comm_Standard_Setup_page_Add_Products
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -257,7 +257,7 @@ Feature: Community_Management_I
 
 	#CM - Open - LifeStyle Options  - Open
 	#169
-	@tc:2200 @clickthrough @bvt @CM2
+	@tc:2200 @clickthrough @CM2
 	Scenario Outline: CM21_Verify_Comm_LSO_list_Pg Open
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -284,7 +284,7 @@ Feature: Community_Management_I
 			| Westford 3s PH 2 |
 
 	# CM - Open - LifeStyle Options - all
-	@tc:2202 @clickthrough @bvt @CM2
+	@tc:2202 @clickthrough @CM2
 	Scenario Outline: CM23_Verify_Comm_LSO_all_options
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -352,7 +352,7 @@ Feature: Community_Management_I
 			| Westford 3s PH 2 |
 
 	#CM - Open - Homesites   - New
-	@tc:2207 @clickthrough @bvt @communityManagement
+	@tc:2207 @clickthrough @communityManagement
 	Scenario Outline: CM28_Verify_Comm_Homesite_Setup_Pg_New
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -427,7 +427,7 @@ Feature: Community_Management_I
 
 
 	#CM - Open - Flooring Extra rules - New - Change Plans and Take offs
-	@tc:2212 @clickthrough @bvt @communityManagement
+	@tc:2212 @clickthrough @communityManagement
 	Scenario: CM34_Verify_Comm_Flring_ExtrRls_New_ChangePlansAndTakeOffs
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked

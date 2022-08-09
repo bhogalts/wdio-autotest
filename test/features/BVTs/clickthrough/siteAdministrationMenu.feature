@@ -35,7 +35,7 @@ Feature: HDS Site Administration
 		And Close "EditArea" Modal
 
 	#Area Types-Disable
-	@tc:SA_3003 @clickthrough @bvt @siteAdmin
+	@tc:SA_3003 @clickthrough @siteAdmin
 	Scenario: SA04_Verify_Site_Admin_Area_Types_disable
 		# HDS Home page is displayed
 		Given Area Types link under Site Administration Menu is clicked
@@ -168,7 +168,7 @@ Feature: HDS Site Administration
 	# 	When the Disable button is clicked for a randomly selected Pattern in the site-level Patterns list page
 	# 	Then the Disable Pattern Modal is displayed in the site-level patterns list page
 
-	@tc:2075_3 @clickthrough @siteAdmin @bvt
+	@tc:2075_3 @clickthrough @siteAdmin 
 	Scenario: SA18_Verify_Site_Admin_Patterns_AddNewTakeOff_Button
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
@@ -241,7 +241,7 @@ Feature: HDS Site Administration
 		Then the Category Service Offering editor page is loaded
 
 
-	@tc:SA_2082 @clickthrough @bvt @test @security
+	@tc:SA_2082 @clickthrough @test @security
 	Scenario: SA26_Verify_Admin_Category_Service_Offering_Next_Prev_Pages
 		# Given HDS Home page is displayed
 		And Category Service Offering page link under Administration Menu is clicked
@@ -249,13 +249,13 @@ Feature: HDS Site Administration
 		Then Category Service Offering Prev Page button is clicked the page count descreases
 
 
-	@tc:101 @clickthrough @bvt @siteAdmin
+	@tc:101 @clickthrough @siteAdmin
 	Scenario: SA27_Verify_Site_Admin_Edge_Types_page
 		#Given HDS Home page is displayed
 		When Edge Types link under Site Administration Menu is clicked
 		Then Edge Types page is loaded
 
-	@tc:SA_102 @clickthrough @bvt @siteAdmin
+	@tc:SA_102 @clickthrough @siteAdmin
 	Scenario: SA28_Verify_Site_Admin_Edge_Types_page_New_Edge_Type_Modal
 		#Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked
