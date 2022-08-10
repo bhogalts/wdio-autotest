@@ -458,7 +458,8 @@ class HomePage extends BasePage {
     return $("//a[text()='Flooring Groups']");
   }
   get viewButton() {
-    return $("(//a[@title='Click to view this quote'][normalize-space()='View'])[1]");
+    //return $("(//a[@title='Click to view this quote'][normalize-space()='View'])[1]");
+    return $("(//a[normalize-space()='View'])[1]")
   }
   get diagramColors() {
     return $("//a[text()='Diagram Colors']");
@@ -2603,8 +2604,13 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInActiveService_OfferingDS() {
+    await waitAndClick(await this.openButton3, " open button");
+  }
+  
+  async clickOpenButtonCWService_OfferingDS() {
     await waitAndClick(await this.openButton, " open button");
   }
+  
 
   async clickOnOpenButtonInActiveFlooringService() {
     await waitAndClick(await this.openButton_DS, " open Design Scenerio button");
@@ -2658,8 +2664,8 @@ class HomePage extends BasePage {
             await browser.switchToWindow(handles[1]);
             await pauseBrowser(3000)  // pause is required - verified
             if (await isAlertPresent()) {
-            //  console.log('in alert territory .......')
-             // await pauseBrowser(3000)  // pause is required - verified
+              //  console.log('in alert territory .......')
+              // await pauseBrowser(3000)  // pause is required - verified
 
               await browser.acceptTheAlert();
               await browser.closeWindow();

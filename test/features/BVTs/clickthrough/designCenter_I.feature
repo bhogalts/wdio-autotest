@@ -174,7 +174,7 @@ Feature: HDS Design_Center_I
 	# #  Buyers - Open - CW
 	# #  Buyers - Open - Lifestyle Options
 	@tc:2146 @clickthrough @bvt @designCenter
-	Scenario Outline: DC16_Verify_DC_Buyers_Open_SvcOfferingPg
+	Scenario Outline: DC16_Verify_DC_Buyers_Open_ServiceOfferingPage
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -219,7 +219,7 @@ Feature: HDS Design_Center_I
 	#  Buyers - Open - CW - Open -  Print prelim Quote
 	#  Buyers - Open - LifestyleOptions -  Print prelim Quote
 	@tc:2149 @clickthrough @designCenter
-	Scenario Outline: DC19_Verify_DC_Buyers_Open_SvcOfferingPg_PrintPrelim
+	Scenario Outline: DC19_Verify_DC_Buyers_Open_ServiceOfferingPg_PrintPrelim
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -302,7 +302,7 @@ Feature: HDS Design_Center_I
 
 	#Buyers - Open - Flooring - Open - Open (Room)
 	@tc:2154 @clickthrough @bvt @designCenter
-	Scenario Outline: DC24_Verify_DC_Buyers_Open_Flooring_Open_RmEditor
+	Scenario Outline: DC24_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor
 		Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -321,7 +321,7 @@ Feature: HDS Design_Center_I
 	#Buyers - Open - Flooring - Open - Open (Room) - Adjustments
 	#Buyers - Open - Flooring - Open - Open (Room) - Flooring Extras
 	@tc:2155 @clickthrough @designCenter
-	Scenario Outline: DC25_Verify_DC_Buyers_Open_Flooring_Open_RmEditor_Tabs
+	Scenario Outline: DC25_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Tabs
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -340,7 +340,7 @@ Feature: HDS Design_Center_I
 			| Flooring Extras           | Flooring         | autotest   | Westford 3s PH 2 | diningroom |
 
 	@tc:2156 @clickthrough @bvt @designCenter
-	Scenario Outline: DC26_Verify_DC_Buyers_Open_Flooring_Open_RmEditor_Add_New_Additional_items_button
+	Scenario Outline: DC26_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add_New_Additional_items_button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -357,7 +357,7 @@ Feature: HDS Design_Center_I
 
 
 	@tc:2157 @clickthrough @bvt @designCenter
-	Scenario Outline: DC27_Verify_DC_Buyers_Open_Flooring_Open_RmEditor_Add_New_Additional_items_Cancel_button
+	Scenario Outline: DC27_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add_New_Additional_items_Cancel_button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -374,7 +374,7 @@ Feature: HDS Design_Center_I
 			| Additional Items | Flooring         | autotest   | Westford 3s PH 2 | Whole House Carpet |
 
 	@tc:2158 @clickthrough @bvt @designCenter
-	Scenario Outline: DC28_Verify_DC_Buyers_Open_Flooring_Open_RmEditor_Add_Adjustments_button
+	Scenario Outline: DC28_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add_Adjustments_button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -393,7 +393,7 @@ Feature: HDS Design_Center_I
 
 
 	@tc:2159 @clickthrough @designCenter
-	Scenario Outline: DC29_Verify_DC_Buyers_Open_Flooring_Open_RmEditor_Add New Adjustment_Cancel button
+	Scenario Outline: DC29_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add New Adjustment_Cancel button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -412,7 +412,7 @@ Feature: HDS Design_Center_I
 
 	#Buyers - Open - Flooring - Open - Open (Room) - - Select From Prod List (prod search)
 	@tc:2160 @clickthrough @designCenter
-	Scenario Outline: DC30_Verify_DC_Buyers_Open_Flooring_Open_RmEditor_selectFromProdlist
+	Scenario Outline: DC30_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_selectFromProdlist
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -430,7 +430,7 @@ Feature: HDS Design_Center_I
 
 	###Buyers - Open - Flooring - Open - Open (Room) - - search product (go button)
 	@tc:2161 @clickthrough @bvt @designCenter @tan1
-	Scenario Outline: DC40_Verify_DC_Buyers_Open_Flooring_Open_RmEditor_QuickProdSearchBttn
+	Scenario Outline: DC40_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_QuickProdSearchBttn
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -448,7 +448,7 @@ Feature: HDS Design_Center_I
 
 	# Buyers - Open - Flooring - Open - Open (Room) - - search product (go button) - select product
 	@tc:2162 @clickthrough @bvt @designCenter
-	Scenario Outline: DC41_Verify_DC_Buyers_Open_Flooring_Open_RmEditor_QuickPrdSearch_addProd
+	Scenario Outline: DC41_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_QuickPrdSearch_addProd
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -466,7 +466,7 @@ Feature: HDS Design_Center_I
 	# # Buyers - Open - CW - Open
 	# # Buyers - Open - Flooring - Open
 	@tc:2163 @clickthrough @bvt @designCenter
-	Scenario Outline: DC42_Verify_DC_SvcOffring_Open_a_Scenario
+	Scenario Outline: DC42_Verify_DC_Service_Offering_Open_a_design_Scenario
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -481,7 +481,7 @@ Feature: HDS Design_Center_I
 
 
 	#  #143
-	@tc:2164 @clickthrough @bvt @DC43
+	@tc:2164 @clickthrough @bvt 
 	Scenario Outline: DC43_Verify_DC_Buyers_Open_CW_overviewPage_Copy_modal
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked

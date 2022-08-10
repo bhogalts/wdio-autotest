@@ -814,10 +814,12 @@ Then(/^the flooring selector page is displayed$/, async function () {
     await HomePage.validateFlooringSelectorPage();
 })
 When(/^The active (.+) design scenario is opened if Svc Offering is Flooring or CW$/, async function (Service_Offering) {
-    if ((Service_Offering == 'Flooring') || (Service_Offering == 'Counter & Wall')) {
+    if ((Service_Offering == 'Flooring'))
         await HomePage.clickingOnOpenButtonInActiveService_OfferingDS();
-    }
+    if ((Service_Offering == 'Counter & Wall'))
+        await HomePage.clickOpenButtonCWService_OfferingDS();
 })
+
 
 When(/^The active (.+) design scenario is opened$/, async function (Service_Offering) {
     if ((Service_Offering == 'Flooring') || (Service_Offering == 'Counter & Wall')) {

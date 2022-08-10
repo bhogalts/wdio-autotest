@@ -6,8 +6,8 @@ class BuyersPage extends BasePage {
 
     get searchKeyWordTxt() { return $('#txtSearchPhrase') }
     get cmdSearchbtn() { return $('#cmdSearch') }
-    get openBuyer() { return $('//a[text()="Open"]') }
-    get openSearchedRecord() { return $('//a[text()="Open"]') }
+    get openBuyer() { return $('(//a[text()="Open"])[1]') }
+   // get openSearchedRecord() { return $('//a[text()="Open"]') }
     get buyersReportsPage() { return $('//a[text()="Reports"]') }
 
     async searchBuyer(buyerName) {
@@ -25,7 +25,7 @@ class BuyersPage extends BasePage {
     }
 
     async openSVCRecord() {
-        await waitAndClick(await this.openSearchedRecord, "Open Searched Record")
+        await waitAndClick(await this.openBuyer, "Open Searched Record")
 
     }
 
