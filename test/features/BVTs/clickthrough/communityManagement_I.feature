@@ -185,6 +185,7 @@ Feature: Community_Management_I
 		And User clicks on Standards Setup link under Community Management
 		And User clicks on Edit button for one of the standard products listed in the Community standard setup page
 		Then the product search modal is displayed in the community standard setup page
+		Then Close "SearchProducts" Modal
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
@@ -427,7 +428,7 @@ Feature: Community_Management_I
 
 
 	#CM - Open - Flooring Extra rules - New - Change Plans and Take offs
-	@tc:2212 @clickthrough @communityManagement
+	@tc:2212 @clickthrough @communityManagement @CM34
 	Scenario: CM34_Verify_Comm_Flring_ExtrRls_New_ChangePlansAndTakeOffs
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -436,6 +437,7 @@ Feature: Community_Management_I
 		And the New button is clicked in the Flooring Extra Rules list page
 		And the 'Change Plans and Takeoffs' button is clicked in the Flooring Extra Rules Editor Page
 		Then the Change Plans and Takeoffs dialog is displayed in the Flooring Extra Rules Editor Page
+		Then Close "ChangePlansTakeoffs" Modal
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |

@@ -1193,7 +1193,10 @@ class HomePage extends BasePage {
       "//div[@data-bind='foreach: patternarray']//a[normalize-space()='Close']"
     );
   }
-
+//  
+get closePlansTakeOffsModalBtn() {
+  return $("//button[@id='btnCloseAreaButton']");
+}
   get closeCommonModalBtn() {
     return $("//a[normalize-space()='Close']");
   }
@@ -1421,10 +1424,19 @@ class HomePage extends BasePage {
     modal = modal.replace(/^"(.+(?="$))"$/, '$1');  // leading and ending double qoutes removed
     //console.log('modal qoutes removed ----------- ' + modal)
     switch (modal) {
-
+      
+      case 'ChangePlansTakeoffs':
+        await scrollIntoViewfn(await this.closePlansTakeOffsModalBtn);
+        await waitAndClick(await this.closePlansTakeOffsModalBtn, "ChangePlansTakeoffs modal Close button");
+        break;
       case 'ProductSearch':
         await scrollIntoViewfn(await this.prodSearchModalCloseBtn);
         await waitAndClick(await this.prodSearchModalCloseBtn, "ProductSearch modal Close button");
+        break;
+
+      case 'SearchProducts':
+        await scrollIntoViewfn(await this.closeCommonModalBtn);
+        await waitAndClick(await this.closeCommonModalBtn, "SearchProducts modal Close button");
         break;
 
       case 'Adjustments':
