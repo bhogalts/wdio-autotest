@@ -1,4 +1,4 @@
-import { markTestPassed, markTestFailed, expectToNotToHaveText, getTextOfElement, getTheWindowHandles, pauseBrowser, selectByTxt, switchToNewWindow, waitAndClick, waitForFileToDownload, waitUntilElementIsDisplayed, isElmDispalyed } from "../helpers/customcommands";
+import { markTestPassed, markTestFailed, expectToNotToHaveText, getTextOfElement, getTheWindowHandles, pauseBrowser, selectByTxt, switchToNewWindow, waitAndClick, waitForFileToDownload, waitUntilElementIsDisplayed, isElmDisplayed } from "../helpers/customcommands";
 import FindFiles from 'file-regex'
 import quotePage from "./quote.page";
 const { default: BasePage } = require("./base.page");
@@ -45,7 +45,7 @@ class ReportsPage extends BasePage {
 
         //console.log('browser.getTitle()------------- '+ browser.getTitle())
         if (reportPageHeadingText == undefined) {
-            await isElmDispalyed(await this.EmbedPlayer);
+            await isElmDisplayed(await this.EmbedPlayer);
             await markTestPassed("Missing Quantities report")
         } else if (reportPageHeadingText != undefined && reportPageHeadingText.indexOf('504') == -1) {
             await markTestFailed("Missing Quantities report")
