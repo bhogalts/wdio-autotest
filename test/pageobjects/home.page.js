@@ -1980,7 +1980,7 @@ class HomePage extends BasePage {
   }
 
   async clickOnFlrgInstallWasteFactor() {
-    (await this.flrgInstallWasteFactor).scrollIntoView();
+    await (await this.flrgInstallWasteFactor).scrollIntoView();
     await waitAndClick(await this.flrgInstallWasteFactor, "subscriber settings page tab");
     await pauseBrowser(1000);
   }
@@ -1988,11 +1988,11 @@ class HomePage extends BasePage {
   async clickOnFlrgInstallWasteFactor2(Service_Offering) {
     //await this.flrgInstallWasteFactor).scrollIntoView();
     if (Service_Offering == "Counter & Wall") {
-      (await this.cwInstallWasteFactor).scrollIntoView();
+      await (await this.cwInstallWasteFactor).scrollIntoView();
       await waitAndClick(await this.cwInstallWasteFactor, "subscriber settings page tab");
       //await pauseBrowser(1000);
     } else if (Service_Offering == "Flooring") {
-      (await this.flrgInstallWasteFactor).scrollIntoView();
+      await (await this.flrgInstallWasteFactor).scrollIntoView();
       await waitAndClick(await this.flrgInstallWasteFactor, "subscriber settings page tab");
       //await pauseBrowser(1000);
     }
@@ -2262,7 +2262,7 @@ class HomePage extends BasePage {
 
   async validateSearchFilterProductsIsDisplayedForST() {
     await pauseBrowser(1000);
-    (await this.commercialLevelCutLoop).scrollIntoView();
+    await (await this.commercialLevelCutLoop).scrollIntoView();
     await expectToBeDisplayed(
       await this.commercialLevelCutLoop,
       "commercial level cut loop"
@@ -2522,12 +2522,12 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAddAdditionalBuyerButton() {
-    (await this.addAdditionalBuyerButton).scrollIntoView();
+    await (await this.addAdditionalBuyerButton).scrollIntoView();
     await waitAndClick(await this.addAdditionalBuyerButton, "additional buyer button");
   }
 
   async clickingOnUpdateCostsButton() {
-    (await this.updateCostsButton).scrollIntoView();
+    await (await this.updateCostsButton).scrollIntoView();
     await waitAndClick(await this.updateCostsButton, "update costs button");
   }
 
@@ -2537,19 +2537,19 @@ class HomePage extends BasePage {
 
   async clickingOnService_Offering(Service_Offering) {
     if (Service_Offering == "Flooring") {
-      (await this.viewQuoteButtonFlooring).scrollIntoView();
+      await (await this.viewQuoteButtonFlooring).scrollIntoView();
       await waitAndClick(
         await this.viewQuoteButtonFlooring,
         " view quote button for flooring"
       );
     } else if (Service_Offering == "Counter & Wall") {
-      (await this.viewQuoteButtonCW).scrollIntoView();
+      await (await this.viewQuoteButtonCW).scrollIntoView();
       await waitAndClick(
         await this.viewQuoteButtonCW,
         " view quote button for counter and wall"
       );
     } else if (Service_Offering == "Lifestyle Options") {
-      (await this.viewQuoteButtonLo).scrollIntoView();
+      await (await this.viewQuoteButtonLo).scrollIntoView();
       await waitAndClick(
         await this.viewQuoteButtonLo,
         " view quote button for Lifestyle options"
@@ -2566,26 +2566,26 @@ class HomePage extends BasePage {
 
   async clickingOnCurrentQuoteLinkfor(Service_Offering) {
     if (Service_Offering == "Flooring") {
-      (await this.flooringQuoteLink).scrollIntoView();
+      await (await this.flooringQuoteLink).scrollIntoView();
       await waitAndClick(await this.flooringQuoteLink, "flooring quote link");
     } else if (Service_Offering == "Counter & Wall") {
-      (await this.CWQuoteLink).scrollIntoView();
+      await (await this.CWQuoteLink).scrollIntoView();
       await waitAndClick(await this.CWQuoteLink, "CW quote link");
     } else if (Service_Offering == "Lifestyle Options") {
-      (await this.LOQuotedLink).scrollIntoView();
+      await (await this.LOQuotedLink).scrollIntoView();
       await waitAndClick(await this.LOQuotedLink, "LO quote link");
     }
   }
 
   async clickingOnScenarioList(Service_Offering) {
     if (Service_Offering == "Flooring") {
-      (await this.scenarioListFl).scrollIntoView();
+      await (await this.scenarioListFl).scrollIntoView();
       await waitAndClick(await this.scenarioListFl, " scenario list  flooring");
     } else if (Service_Offering == "Counter & Wall") {
-      (await this.scenarioListCW).scrollIntoView();
+      await (await this.scenarioListCW).scrollIntoView();
       await waitAndClick(await this.scenarioListCW, " scenario list counter & wall");
     } else if (Service_Offering == "Lifestyle Options") {
-      (await this.scenarioListLo).scrollIntoView();
+      await (await this.scenarioListLo).scrollIntoView();
       await waitAndClick(await this.scenarioListLo, " scenario list   lifestyle options");
     }
   }
@@ -2606,11 +2606,11 @@ class HomePage extends BasePage {
   async clickingOnOpenButtonInActiveService_OfferingDS() {
     await waitAndClick(await this.openButton3, " open button");
   }
-  
+
   async clickOpenButtonCWService_OfferingDS() {
     await waitAndClick(await this.openButton, " open button");
   }
-  
+
 
   async clickOnOpenButtonInActiveFlooringService() {
     await waitAndClick(await this.openButton_DS, " open Design Scenerio button");
@@ -3027,12 +3027,12 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenBtnInLSOCutOffPage() {
-    (await this.LSOOpenBtn).scrollIntoView();
+    await (await this.LSOOpenBtn).scrollIntoView();
     await waitAndClick(await this.LSOOpenBtn, " open button  in LSO CutOff page");
   }
 
   async clickingOnProductSetupLinkCM() {
-    (await this.productSetup).scrollIntoView();
+    await (await this.productSetup).scrollIntoView();
     await waitAndClick(await this.productSetup, " product setup link");
   }
 
@@ -3042,7 +3042,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnStandardSetupLinkCM() {
-    (await this.standardSetUp).scrollIntoView();
+    await (await this.standardSetUp).scrollIntoView();
     await waitAndClick(await this.standardSetUp, " standard SetUp");
     await pauseBrowser(500);
   }
@@ -3064,17 +3064,17 @@ class HomePage extends BasePage {
   }
 
   async clickingOnFloorPlansCM() {
-    (await this.floorPlansCM).scrollIntoView();
+    await (await this.floorPlansCM).scrollIntoView();
     await waitAndClick(await this.floorPlansCM, " floor plans  CM");
   }
 
   async clickingOnFlooringGroupLinkCM() {
-    (await this.flooringGroupLinkCM).scrollIntoView();
+    await (await this.flooringGroupLinkCM).scrollIntoView();
     await waitAndClick(await this.flooringGroupLinkCM, " flooring group link CM");
   }
 
   async clickingOnLifestyleOptionsLinkCM() {
-    (await this.lifestyleOptionsCM).scrollIntoView();
+    await (await this.lifestyleOptionsCM).scrollIntoView();
     await waitAndClick(await this.lifestyleOptionsCM, "lifestyle options link CM");
   }
 
@@ -3087,12 +3087,12 @@ class HomePage extends BasePage {
   }
 
   async clickingOnLSOOptions(link) {
-    (await this.getLSOOptions(link)).scrollIntoView();
+    await (await this.getLSOOptions(link)).scrollIntoView();
     await waitAndClick(await this.getLSOOptions(link), link);
   }
 
   async clickingOnHomesiteSetupLinkCM() {
-    (await this.homesiteSetup).scrollIntoView();
+    await (await this.homesiteSetup).scrollIntoView();
     await waitAndClick(await this.homesiteSetup, "homesite setup link");
   }
 
