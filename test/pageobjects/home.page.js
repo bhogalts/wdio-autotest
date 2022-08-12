@@ -250,7 +250,11 @@ class HomePage extends BasePage {
     return $("//h4[text()='Edit Take Off']");
   }
   get LoadingGif() {
-    return $("//h3[contains(text(),'Loading')]");
+    return $("//h3[contains(text(),'Loading')]");   /// //h3[normalize-space()='Loading']
+  }
+
+  get loadingPopup() {
+    return $("//h3[normalize-space()='Loading']");   /// 
   }
   get redLoading() {
     return $("#loading");
@@ -1932,7 +1936,7 @@ class HomePage extends BasePage {
   }
 
   async validateNewWindowForEditingCWPatternTracerIsOpened() {
-    
+
     await switchToNextWindowArray();
     await expectToHaveUrlContaining("/dm__cw_tracer");
     await switchToPreviousWindow();
@@ -2337,19 +2341,14 @@ class HomePage extends BasePage {
   }
 
   async setValueToProductCategoryTextBox() {
-    await sendKeys(
-      await this.productCategory,
-      await this.getData()["productcategory"],
-      " product Category"
-    );
-    await waitAndClick(await this.globalSearchButton, "global search");
-    await waitUntilElementIsDisabled(await this.LoadingGif);
-    //await pauseBrowser(20000);
+    await sendKeys(await this.productCategory, (await this.getData())["productcategory"], " product Category");
+    await waitAndClick(await this.globalSearchButton, "global search button");
+    await waitForDisappear(await this.LoadingGif);
   }
 
   async validateSearchFilterProductsIsDisplayedForPC() {
-    await (await this.hardwood).scrollIntoView();
-    await expectToBeDisplayed(await this.hardwood, "hardwood");
+    await scrollIntoViewfn(await this.hardwood);
+    await expectToBeDisplayed(await this.hardwood, "hardwood product search");
   }
 
   async setValueToColorNameTextBox() {

@@ -159,7 +159,7 @@ Feature: HDS Site Administration_I
 		Then file upload field is displayed in the Pattern editor modal
 		And Close "EditPattern" Modal
 
-	this scenerio covered in @tc:SA_2073
+	###this scenerio covered in @tc:SA_2073
 	@tc:2075_2  @clickthrough @bvt @siteAdmin
 	Scenario: SA17_Verify_Site_Admin_Patterns_Disable_bttn
 		# Given HDS Home page is displayed

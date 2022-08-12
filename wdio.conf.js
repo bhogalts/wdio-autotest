@@ -80,8 +80,13 @@ exports.config = {
             maxInstances: 6,
             acceptInsecureCerts: true,
             "moz:firefoxOptions": {
+                prefs: {
+                    'directory_upgrade': true,
+                    'prompt_for_download': false,
+                    'download.default_directory': global.downloadDir
+                },
                 "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
-               //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+                //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
                 args: [
                     '--start-maximized',
                     '--disable-infobars',
@@ -100,6 +105,11 @@ exports.config = {
         //     maxInstances: 2,
         //     acceptInsecureCerts: true,
         //     "ms:edgeOptions": {
+        //      prefs: {
+        //     'directory_upgrade': true,
+        //     'prompt_for_download': false,
+        //     'download.default_directory': global.downloadDir
+        //      },
         //         args: [
         //             '--disable-infobars',
         //             '--window-size=1920,1080',
@@ -179,6 +189,13 @@ exports.config = {
         //       });
         //     }
         //   });      
+
+        // make sure download directory exists
+        if (!fs.existsSync(downloadDir)) {
+            // if it doesn't exist, create it
+            fs.mkdirSync(downloadDir);
+        }
+
         folderPaths.forEach(path => {
             fsextra.emptyDirSync(path);
         })
