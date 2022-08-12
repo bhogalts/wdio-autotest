@@ -1,0 +1,155 @@
+@test
+Feature: HDS Product Management_I
+
+	Feature Description "This feature validates the Business Functionality of the HDS Product Management"
+# ### All scenerios pass -- Tanvir
+	Background: Pre Login as HDS Admin
+		Given I am logged in to HDS as a Admin
+
+	# ##PRODUCT MANAGEMENT========================================================
+	
+	@tc:2103 @clickthrough @productManagement
+	#Product Management - Catalogs
+	Scenario: PM01_Verify_Prod_Mgmt_Catalogs_page
+		# Given HDS Home page is displayed
+		When  Catalogs page link under Product Management Menu is clicked
+		Then  Catalogs page is loaded
+
+	@tc:2104 @clickthrough @bvt @productManagement
+	#Product Management - Catalogs - Edit
+	Scenario: PM02_Verify_Prod_Mgmt_Catalogs_page_Edit_catalog
+		# Given HDS Home page is displayed
+		Given Catalogs page link under Product Management Menu is clicked
+		When the Edit button for the first catalog listed is clicked
+		Then  Excluded Offering text element is displayed
+
+	@tc:2105 @clickthrough @bvt06 @productManagement
+	#Product Management - Catalogs - Show Products
+	Scenario: PM03_Verify_Prod_Mgmt_Catalogs_page_showProducts
+		# Given HDS Home page is displayed
+		Given Catalogs page link under Product Management Menu is clicked
+		When the Show Products button for the first catalog listed is clicked
+		Then Product List page is loaded
+
+	@tc:2106 @clickthrough @productManagement
+	#Product Management - Catalogs - New
+	Scenario: PM04_Verify_Prod_Mgmt_Catalogs_page_New_catalog
+		# Given HDS Home page is displayed
+		Given Catalogs page link under Product Management Menu is clicked
+		When new button is clicked in the Catalog list page
+		Then  the catalog drop down field is displayed
+
+	@tc:2107 @clickthrough @productManagement
+	# Product Management Product list
+	Scenario: PM05_Verify_Prod_Mgmt_Product_List_page
+		# Given HDS Home page is displayed
+		When  Product List page link under Product Management Menu is clicked
+		Then  Product List page is loaded
+
+
+	#Product list - Import
+	#137
+	@tc:2107a @clickthrough @bvt06 @productManagement
+	Scenario: PM06_Verify_Prod_Mgmt_Product_List_Import
+		# Given HDS Home page is displayed
+		Given  Product List page link under Product Management Menu is clicked
+		When the Import button in the Product list page is clicked
+		Then Subscriber Catalog Import page is loaded
+
+	@tc:PM_2108 @clickthrough @productManagement
+	#Product list - Open
+	#81
+	Scenario: PM07_Verify_Prod_Mgmt_Product_Editor_page
+		# Given HDS Home page is displayed
+		Given Product List page link under Product Management Menu is clicked
+		When the Open button for the first product listed in the Product list page is clicked
+		Then Product Editor page is loaded
+
+	@tc:2109 @clickthrough @bvt @productManagement
+	#Product list - Open - Open communities
+	#82
+	Scenario: PM08_Verify_Prod_Mgmt_Product_Editor_OpenComms
+		# Given HDS Home page is displayed
+		Given  Product List page link under Product Management Menu is clicked
+		And the Open button for the first product listed in the Product list page is clicked
+		When the 'Open Communities' link is clicked in the Details tab in Product Editor page
+		Then Communities page of the Community Management Menu is loaded
+
+	@tc:2110 @clickthrough @productManagement
+	#Product list - Open - Any Open  Buyer Scenario
+	#83
+	Scenario: PM09_Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
+		# Given HDS Home page is displayed
+		Given  Product List page link under Product Management Menu is clicked
+		And the Open button for the first product listed in the Product list page is clicked
+		When the 'Any Open Buyer Scenarios' link is clicked in the Details tab in Product Editor page
+		Then the Buyers list page is loaded
+
+	# @tc:21109 @clickthrough @productManagement
+	# #Product list - Open - Any Open  Buyer Scenario
+	# #83
+	# Scenario: PM10_Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario_Summary_table
+	# 	# Given HDS Home page is displayed
+	# 	Given  Product List page link under Product Management Menu is clicked
+	# 	When the Open button for the first product listed in the Product list page is clicked
+	# 	Then Check the data on product editor page under Summary Table
+
+	@tc:21110 @clickthrough @bvt11 @productManagement
+	#Product list - Open - Any Open  Buyer Scenario
+	#83
+	Scenario: PM11_Verify_Prod_Mgmt_Product_Editor_CostTab
+		# Given HDS Home page is displayed
+		Given  Product List page link under Product Management Menu is clicked
+		And the Open button for the first product listed in the Product list page is clicked
+		When clicking on the Cost Tab
+		Then Check the data on product editor page under Details Table
+
+	@tc:21111 @clickthrough @bvt @productManagement
+	#Product list - Open - Any Open  Buyer Scenario
+	#83
+	Scenario: PM12_Verify_Prod_Mgmt_Product_Editor_SummaryTab
+		# Given HDS Home page is displayed
+		Given  Product List page link under Product Management Menu is clicked
+		And the Open button for the first product listed in the Product list page is clicked
+		When clicking on the Summary Tab
+		Then Check the data on product editor page under Details Table
+
+	@tc:21112 @clickthrough @productManagement
+	#Product list - Open - Any Open  Buyer Scenario
+	#83
+	Scenario: PM13_Verify_Prod_Mgmt_Product_Editor_DetailsTab
+		# Given HDS Home page is displayed
+		Given  Product List page link under Product Management Menu is clicked
+		And the Open button for the first product listed in the Product list page is clicked
+		When clicking on the Details Tab
+		Then Check the data on product editor page under Details Table
+
+	@tc:21111 @clickthrough @productManagement
+	#Product list - Open - Any Open  Buyer Scenario
+	#83
+	Scenario: PM14_Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
+		# Given HDS Home page is displayed
+		Given  Product List page link under Product Management Menu is clicked
+		When the Open button for the first product listed in the Product list page is clicked
+		Then Check the data on product editor page under Summary Table
+
+	@tc:2111 @clickthrough @bvt @productManagement
+	#Product list - Open - Open Buyer Active Scenario
+	#85
+	Scenario: PM15_Verify_Prod_Mgmt_Product_Editor_OpenBuyerActiveScenarios
+		# Given HDS Home page is displayed
+		Given  Product List page link under Product Management Menu is clicked
+		And the Open button for the first product listed in the Product list page is clicked
+		When the 'Open Buyer Active Scenarios' link is clicked in the Product Editor page#
+		Then the Buyers list page is loaded
+
+	@tc:PM_2100 @clickthrough @productManagement
+	Scenario: PM16_Verify_Prod_Mgmt_Product_Editor_New_Button_click
+		# Given HDS Home page is displayed
+		Given  Product List page link under Product Management Menu is clicked
+		When the New button in the Product list page is clicked
+		Then the product information page is loaded
+
+
+
+# # ### All scenerios pass -- Tanvir
