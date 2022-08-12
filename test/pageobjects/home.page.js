@@ -1193,10 +1193,10 @@ class HomePage extends BasePage {
       "//div[@data-bind='foreach: patternarray']//a[normalize-space()='Close']"
     );
   }
-//  
-get closePlansTakeOffsModalBtn() {
-  return $("//button[@id='btnCloseAreaButton']");
-}
+  //  
+  get closePlansTakeOffsModalBtn() {
+    return $("//button[@id='btnCloseAreaButton']");
+  }
   get closeCommonModalBtn() {
     return $("//a[normalize-space()='Close']");
   }
@@ -1424,7 +1424,7 @@ get closePlansTakeOffsModalBtn() {
     modal = modal.replace(/^"(.+(?="$))"$/, '$1');  // leading and ending double qoutes removed
     //console.log('modal qoutes removed ----------- ' + modal)
     switch (modal) {
-      
+
       case 'ChangePlansTakeoffs':
         await scrollIntoViewfn(await this.closePlansTakeOffsModalBtn);
         await waitAndClick(await this.closePlansTakeOffsModalBtn, "ChangePlansTakeoffs modal Close button");
@@ -1932,9 +1932,10 @@ get closePlansTakeOffsModalBtn() {
   }
 
   async validateNewWindowForEditingCWPatternTracerIsOpened() {
-    switchToNextWindowArray();
-    expectToHaveUrlContaining("/dm__cw_tracer");
-    switchToPreviousWindow();
+    
+    await switchToNextWindowArray();
+    await expectToHaveUrlContaining("/dm__cw_tracer");
+    await switchToPreviousWindow();
   }
 
   async clicikingSubscriberSettings() {
@@ -1954,7 +1955,7 @@ get closePlansTakeOffsModalBtn() {
   }
 
   async clicikingSubscriberSettingsERP() {
-    await pauseBrowser(1000)
+    await pauseBrowser(1500) /// required - tan
     await waitAndClick(await this.erpSettingsPage, "ERPSettingsTab settings");
   }
 

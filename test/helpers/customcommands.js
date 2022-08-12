@@ -544,18 +544,25 @@ module.exports = {
     async switchToNextWindowArray() {
         try {
             await browser.pause(500)
-            await browser.switchToWindow(await browser.getWindowHandles()[1])
+            const handles = await browser.getWindowHandles();
+
+            await browser.switchToWindow(handles[1])
             allureReporter.addStep("switched to next window", await getScreenshot(), 'passed')
         } catch (error) {
+
+            console.log("switchToNextWindowArray::: " + error)
             allureReporter.addStep("switchToNextWindowArray - error: " + error.name, 'failed')
+
+
         }
     },
     async switchToPreviousWindow() {
         try {
             await browser.pause(500)
-            await browser.switchToWindow(await browser.getWindowHandles()[0])
+            await browser.switchToWindow((await browser.getWindowHandles())[0])
             allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
         } catch (error) {
+            console.log("switchToNextWindowArray::: " + error)
             allureReporter.addStep("switchToPreviousWindow - error: " + error.name, 'failed')
         }
 
