@@ -390,8 +390,6 @@ Feature: HDS Design_Center_I
 			| Tab         | Service_Offering | Buyer_Name | Community_Name   | RoomName           |
 			| Adjustments | Flooring         | autotest   | Westford 3s PH 2 | Whole House Carpet |
 
-
-
 	@tc:2159 @clickthrough @designCenter
 	Scenario Outline: DC29_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add New Adjustment_Cancel button
 		# Given HDS Home page is displayed
@@ -462,40 +460,6 @@ Feature: HDS Design_Center_I
 		Examples:
 			| Service_Offering | Buyer_Name | Community_Name   | RoomName           |
 			| Flooring         | autotest   | Westford 3s PH 2 | Whole House Carpet |
-
-	# # Buyers - Open - CW - Open
-	# # Buyers - Open - Flooring - Open
-	@tc:2163 @clickthrough @bvt @designCenter
-	Scenario Outline: DC42_Verify_DC_Service_Offering_Open_a_design_Scenario
-		# Given HDS Home page is displayed
-		Given Buyers page link under Design Center Menu is clicked
-		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
-		And the link for the <Service_Offering> scenario list or Options selector page is clicked
-		When The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
-		Then The active <Service_Offering> design scenario page is opened
-
-		Examples:
-			| Service_Offering | Buyer_Name | Community_Name   |
-			| Flooring         | autotest   | Westford 3s PH 2 |
-			| Counter & Wall   | autotest   | Westford 3s PH 2 |
-
-
-	#  #143
-	@tc:2164 @clickthrough @bvt 
-	Scenario Outline: DC43_Verify_DC_Buyers_Open_CW_overviewPage_Copy_modal
-		# Given HDS Home page is displayed
-		Given Buyers page link under Design Center Menu is clicked
-		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
-		And the link for the <Service_Offering> scenario list or Options selector page is clicked
-		And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
-		#And The active <Service_Offering> design scenario is opened
-		And the 'Copy' button is clicked in the CW scenario overview page
-		Then a modal for copying the design scenario is displayed in the CW scenario overview page
-		And Close <Modal_Name> pop-up window
-
-		Examples:
-			| Service_Offering | Buyer_Name | Community_Name   | Modal_Name |
-			| Counter & Wall   | autotest   | Westford 3s PH 2 | CW_Copy    |
 
 # #AllAbovepass
 # #----------------- continued to DC_II

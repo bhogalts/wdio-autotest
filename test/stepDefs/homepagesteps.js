@@ -822,9 +822,12 @@ When(/^The active (.+) design scenario is opened if Svc Offering is Flooring or 
 
 
 When(/^The active (.+) design scenario is opened$/, async function (Service_Offering) {
-    if ((Service_Offering == 'Flooring') || (Service_Offering == 'Counter & Wall')) {
+    if ((Service_Offering == 'Flooring')) {
         await HomePage.clickOnOpenButtonInActiveFlooringService();
     }
+    if (Service_Offering == 'Counter & Wall')
+        await HomePage.clickOpenButtonCWService_OfferingDS();
+
 })
 
 When(/^user clicks on the Selections link under the Flooring link in the Design Center Menu$/, async function () {

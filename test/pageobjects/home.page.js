@@ -884,7 +884,7 @@ class HomePage extends BasePage {
     return $("//button[@id='buttonOptionalTakeoffs']");
   }
   get optionalDesignFeaturesModal() {
-    return $("//h4[text()='Optional Design Features']");
+    return $("//h4[text()='Features']");
   }
   get specialityItemsBtn() {
     return $("//button[@id='buttonAdditionalItems']");
@@ -1197,13 +1197,17 @@ class HomePage extends BasePage {
       "//div[@data-bind='foreach: patternarray']//a[normalize-space()='Close']"
     );
   }
-  //  
+
+  get closefeaturesModalBtn() {
+    return $("//div[@id='modalOptionalTakeoffs']//a[@data-dismiss='modal'][normalize-space()='Close']");
+  }
+
+
+  //  /html/body/form/div[3]/div/div[2]/div[4]/div/div/div[3]/a
   get closePlansTakeOffsModalBtn() {
     return $("//button[@id='btnCloseAreaButton']");
   }
-  get closeCommonModalBtn() {
-    return $("//a[normalize-space()='Close']");
-  }
+
   get closeCopyPattrenModalBtn() {
     return $("//*[@id='copyPatternModal']/div/div/div[3]/a[1]");
   }
@@ -1429,10 +1433,16 @@ class HomePage extends BasePage {
     //console.log('modal qoutes removed ----------- ' + modal)
     switch (modal) {
 
+      case 'DesignsFeatures':
+        await scrollIntoViewfn(await this.closefeaturesModalBtn);
+        await waitAndClick(await this.closefeaturesModalBtn, "OptionalDesignsFeatures modal Close button");
+        break;
+
       case 'ChangePlansTakeoffs':
         await scrollIntoViewfn(await this.closePlansTakeOffsModalBtn);
         await waitAndClick(await this.closePlansTakeOffsModalBtn, "ChangePlansTakeoffs modal Close button");
         break;
+
       case 'ProductSearch':
         await scrollIntoViewfn(await this.prodSearchModalCloseBtn);
         await waitAndClick(await this.prodSearchModalCloseBtn, "ProductSearch modal Close button");
@@ -1753,7 +1763,7 @@ class HomePage extends BasePage {
 
   async selectingAreaTypeInPatterns() {
     // const areaType = await this.getData()["areaType"]
-    await selectByTxt(await this.areaTypeDD, await this.getData()["areaType"], "areaTypeDD");
+    await selectByTxt(await this.areaTypeDD, (await this.getData())["areaType"], "areaTypeDD");
   }
 
   async clckingOnEditBtnInSelectedPattern() {
@@ -2246,7 +2256,7 @@ class HomePage extends BasePage {
   async setValueToStyleNumberTextBox() {
     await sendKeys(
       await this.styleNumberTextBox,
-      await this.getData()["stylenumber"],
+      (await this.getData())["stylenumber"],
       "style Number TextBox"
     );
     await waitAndClick(await this.globalSearchButton, "global search");
@@ -2257,7 +2267,7 @@ class HomePage extends BasePage {
   async validateSearchFilterProductsIsDisplayedForSN() {
     // (await this.styleNumberColumnInTable).scrollIntoView();
 
-    await assertTextPresentOnElement(await this.styleNumberColumnInTable, await this.getData()["stylenumber"])
+    await assertTextPresentOnElement(await this.styleNumberColumnInTable, (await this.getData())["stylenumber"])
     /*
      let text = (await this.styleNumberColumnInTable).getText();
      console.log('text ---------  ' + text)
@@ -2271,7 +2281,7 @@ class HomePage extends BasePage {
   }
 
   async setValueToStyleTypeTextBox() {
-    await sendKeys(await this.styleTypeTextBox, await this.getData()["styletype"], "style type");
+    await sendKeys(await this.styleTypeTextBox, (await this.getData())["styletype"], "style type");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
     // await pauseBrowser(1000);
@@ -2287,29 +2297,18 @@ class HomePage extends BasePage {
   }
 
   async setValueToStyleNameTextBox() {
-    await sendKeys(await this.styleNameTextBox, await this.getData()["stylename"], "style name");
+    await sendKeys(await this.styleNameTextBox, (await this.getData())["stylename"], "style name");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
     //await pauseBrowser(2500);
   }
 
   async validateSearchFilterProductsIsDisplayedForStyleName() {
-    // (await this.styleNameCoumnInTable).scrollIntoView();
-
-    await assertTextPresentOnElement(await this.styleNameCoumnInTable, await this.getData()["stylename"])
-
-
-    // let text = (await this.styleNameCoumnInTable).getText();
-    // let isDisplayed = text.includes(await this.getData()["stylename"]);
-    // allureReporter.addStep(
-    //   "search filter products according to the given keyword isDisplayed>>>>" +
-    //   isDisplayed
-    // );
-    // return isDisplayed;
+    await assertTextPresentOnElement(await this.styleNameCoumnInTable, (await this.getData())["stylename"])
   }
 
   async setValueToVendorTextBox() {
-    await sendKeys(await this.vendorTextBox, await this.getData()["vendor"], "vendor");
+    await sendKeys(await this.vendorTextBox, (await this.getData())["vendor"], "vendor");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
     //await pauseBrowser(2500);
@@ -2321,7 +2320,7 @@ class HomePage extends BasePage {
   }
 
   async setValueToILGNumberTextBox() {
-    await sendKeys(await this.ILGNumber, await this.getData()["ilgnumber"], "ILG Number");
+    await sendKeys(await this.ILGNumber, (await this.getData())["ilgnumber"], "ILG Number");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
     //await pauseBrowser(1000);
@@ -2329,7 +2328,7 @@ class HomePage extends BasePage {
 
   async validateILGNumberColumnInTable() {
     // (await this.ILGNumberColumnInTable).scrollIntoView();
-    await assertTextPresentOnElement(await this.ILGNumberColumnInTable, await this.getData()["ilgnumber"])
+    await assertTextPresentOnElement(await this.ILGNumberColumnInTable, (await this.getData())["ilgnumber"])
 
     // let text = (await this.ILGNumberColumnInTable).getText();
     // let isDisplayed = text.includes(await this.getData()["ilgnumber"]);
@@ -2352,7 +2351,7 @@ class HomePage extends BasePage {
   }
 
   async setValueToColorNameTextBox() {
-    await sendKeys(await this.colorNameTextBox, await this.getData()["colorname"], "colorName");
+    await sendKeys(await this.colorNameTextBox, (await this.getData())["colorname"], "colorName");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitUntilElementIsDisabled(await this.LoadingGif);
     //await pauseBrowser(1500);
@@ -2361,15 +2360,9 @@ class HomePage extends BasePage {
   async validateSearchFilterProductsIsDisplayedForCN() {
     // (await this.colorColumnInTable).scrollIntoView();
 
-    await assertTextPresentOnElement(await this.colorColumnInTable, await this.getData()["colorname"])
+    await assertTextPresentOnElement(await this.colorColumnInTable, (await this.getData())["colorname"])
 
-    // let text = (await this.colorColumnInTable).getText();
-    // let isDisplayed = text.includes(await this.getData()["colorname"]);
-    // allureReporter.addStep(
-    //   "search filter products according to the given keyword isDisplayed>>>>" +
-    //   isDisplayed
-    // );
-    // return isDisplayed;
+
   }
 
   async clickingOnproductTypes() {
@@ -2913,17 +2906,13 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOptionalDesignFeatureBtn() {
-    await waitAndClick(
-      await this.optionalDesignFeatureBtn,
-      "optional design feature  button"
-    );
+
+    await waitForDisappear(this.LoadingGif)
+    await waitAndClick(await this.optionalDesignFeatureBtn, "optional design feature  button");
   }
 
   async validateOptionalDesignFeaturesModal() {
-    await expectToBeDisplayed(
-      await this.optionalDesignFeaturesModal,
-      "optional design feature modal"
-    );
+    await expectToBeDisplayed(await this.optionalDesignFeaturesModal, "optional design feature modal");
   }
 
   async clickingOnSpecialityItemsBtn() {
@@ -3159,10 +3148,8 @@ class HomePage extends BasePage {
   }
 
   async validateNewWindowForUploadingTracerDiagramIsDisplayed() {
-    switchToNextWindowArray();
-    expectToHaveUrlContaining(
-      "/dm__upload_floorplan_image.aspx"
-    );
+    await switchToNextWindowArray();
+    await expectToHaveUrlContaining("/dm__upload_floorplan_image.aspx");
     //await browser.quit();
     await switchToPreviousWindow();
   }
