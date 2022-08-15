@@ -208,7 +208,7 @@ Feature: HDS Design_Center_II
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Opt. Design Feat. -
-	@tc:2174 @clickthrough12 @designCenter
+	@tc:2174 @clickthrough @designCenter
 	Scenario Outline: DC12_Verify_DC_Buyers_Open_CW_details_page_Opt_Design_Feature_bttn
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>

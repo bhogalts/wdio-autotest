@@ -77,7 +77,7 @@ Feature: HDS Product Management_II
 		And verify the search filter products according to the given keyword for ILG Number
 
 
-	@tc:2118 @clickthroughpm @productManagement
+	@tc:2118 @clickthrough @productManagement
 	Scenario: PM09_Verify_Global_HDS_Catalog_Search_for_Product_Category
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -113,7 +113,7 @@ Feature: HDS Product Management_II
 
 	#Product Type
 	#88
-	@tc:2120 @clickthroughpm @productManagement
+	@tc:2120 @clickthrough @productManagement
 	Scenario: PM13_Verify_Prod_Mgmt_Product_Types_List_page
 		# Given HDS Home page is displayed
 		When  Product Types page link under Product Management Menu is clicked
@@ -121,7 +121,7 @@ Feature: HDS Product Management_II
 
 	#Product Type - Open
 	#89
-	@tc:2121 @clickthroughpm @productManagement
+	@tc:2121 @clickthrough @productManagement
 	Scenario: PM14_Verify_Prod_Mgmt_Product_Types_Editor_page
 		# Given HDS Home page is displayed
 		Given Product Types page link under Product Management Menu is clicked

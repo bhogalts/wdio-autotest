@@ -1362,7 +1362,7 @@ class HomePage extends BasePage {
 
   async clcikingOnAreaTypesInSiteAdmin() {
     await waitAndClick(await this.areaTypes, "Area Types");
-    await waitUntilElementIsDisabled(await this.LoadingGif);
+    await waitForDisappear(await this.LoadingGif);
   }
 
   async clcikingOnEdgeTypesInSiteAdmin() {
@@ -1710,7 +1710,7 @@ class HomePage extends BasePage {
 
   async clickingOnAssignTakeOffs() {
     await waitAndClick(await this.assignTakeOffs, "Assign Take Offs");
-    await waitUntilElementIsDisabled(await this.LoadingGif);
+    await waitForDisappear(await this.LoadingGif);
     // await pauseBrowser(1000);
   }
 
@@ -1744,7 +1744,7 @@ class HomePage extends BasePage {
 
   async clickingOnPatterns() {
     await waitAndClick(await this.patterns, "Patterns");
-    await waitUntilElementIsDisabled(await this.LoadingGif);
+    await waitForDisappear(await this.LoadingGif);
 
     //await pauseBrowser(500);
   }
@@ -2043,7 +2043,7 @@ class HomePage extends BasePage {
 
   async clickingOnPatternAvailability() {
     await waitAndClick(await this.patternAvailability, "pattern availability");
-    await waitUntilElementIsDisabled(await this.LoadingGif);
+    await waitForDisappear(await this.LoadingGif);
   }
 
   async clickPattrenAvailabilityExpandAllBtn() {
@@ -2092,10 +2092,10 @@ class HomePage extends BasePage {
   async clickingOnDesignExtras(ServiceOffering) {
     if (ServiceOffering == "Counter & Wall") {
       await waitAndClick(await this.DECounterWall, "DE CounterWall");
-      await waitUntilElementIsDisabled(await this.LoadingGif);
+      await waitForDisappear(await this.LoadingGif);
     } else if (ServiceOffering == "Flooring") {
       await waitAndClick(await this.DEFlooring, "  DE Flooring");
-      await waitUntilElementIsDisabled(await this.LoadingGif);
+      await waitForDisappear(await this.LoadingGif);
     }
   }
 
@@ -2202,7 +2202,7 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInProductList() {
     await waitAndClick(await this.openButton3, "Open button");
-    await waitUntilElementIsDisabled(await this.LoadingGif);
+    await waitForDisappear(await this.LoadingGif);
   }
 
   async validateDataOnSummaryTable() {
@@ -2218,6 +2218,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDetailsTab() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.productDetailsTab, "Details Tab");
   }
 
@@ -2260,7 +2261,7 @@ class HomePage extends BasePage {
       "style Number TextBox"
     );
     await waitAndClick(await this.globalSearchButton, "global search");
-    await waitUntilElementIsDisabled(await this.LoadingGif);
+    await waitForDisappear(await this.LoadingGif);
     //await pauseBrowser(1500);
   }
 
@@ -2283,7 +2284,7 @@ class HomePage extends BasePage {
   async setValueToStyleTypeTextBox() {
     await sendKeys(await this.styleTypeTextBox, (await this.getData())["styletype"], "style type");
     await waitAndClick(await this.globalSearchButton, "global search");
-    await waitUntilElementIsDisabled(await this.LoadingGif);
+    await waitForDisappear(await this.LoadingGif);
     // await pauseBrowser(1000);
   }
 
@@ -2299,7 +2300,7 @@ class HomePage extends BasePage {
   async setValueToStyleNameTextBox() {
     await sendKeys(await this.styleNameTextBox, (await this.getData())["stylename"], "style name");
     await waitAndClick(await this.globalSearchButton, "global search");
-    await waitUntilElementIsDisabled(await this.LoadingGif);
+    await waitForDisappear(await this.LoadingGif);
     //await pauseBrowser(2500);
   }
 
@@ -2310,7 +2311,7 @@ class HomePage extends BasePage {
   async setValueToVendorTextBox() {
     await sendKeys(await this.vendorTextBox, (await this.getData())["vendor"], "vendor");
     await waitAndClick(await this.globalSearchButton, "global search");
-    await waitUntilElementIsDisabled(await this.LoadingGif);
+    await waitForDisappear(await this.LoadingGif);
     //await pauseBrowser(2500);
   }
 
@@ -2322,7 +2323,7 @@ class HomePage extends BasePage {
   async setValueToILGNumberTextBox() {
     await sendKeys(await this.ILGNumber, (await this.getData())["ilgnumber"], "ILG Number");
     await waitAndClick(await this.globalSearchButton, "global search");
-    await waitUntilElementIsDisabled(await this.LoadingGif);
+    await waitForDisappear(await this.LoadingGif);
     //await pauseBrowser(1000);
   }
 
@@ -2353,7 +2354,7 @@ class HomePage extends BasePage {
   async setValueToColorNameTextBox() {
     await sendKeys(await this.colorNameTextBox, (await this.getData())["colorname"], "colorName");
     await waitAndClick(await this.globalSearchButton, "global search");
-    await waitUntilElementIsDisabled(await this.LoadingGif);
+    await waitForDisappear(await this.LoadingGif);
     //await pauseBrowser(1500);
   }
 

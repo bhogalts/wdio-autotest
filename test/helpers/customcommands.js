@@ -62,6 +62,7 @@ module.exports = {
                 await browser.keys("Escape");
                 await browser.refresh();
                 await browser.acceptAlert();
+               // $("//h3[contains(text(),'Loading')]").waitForDisappear()
             }
             catch (err) {
                 allureReporter.addStep("waitAndClick Catch - error.name: " + err.name, 'failed');
@@ -401,12 +402,11 @@ module.exports = {
 
     waitForDisappear: async function (element, elementLabel = '') {
         try {
-            await element.waitForDisplayed({ reverse: true },)
+            await element.waitForDisplayed({ reverse: true })
             //allureReporter.addStep(elementLabel +' is Displayed', 'passed');
         } catch (err) {
             allureReporter.addStep("Error: " + err.name, await getScreenshot(), 'failed');
         }
-
     },
 
     waitUntilElementExist: async function (element, elementLabel) {
@@ -427,7 +427,8 @@ module.exports = {
 
     waitUntilElementIsClickable: async function (element, elementLabel) {
         try {
-            await browser.waitUntil(async () => await element.waitForClickable(), WAIT_UNTIL_TIMEOUT, '**=ELEMENT IS NOT CLICKABLE AFTER WAITING FOR=** ' + WAIT_UNTIL_TIMEOUT);
+            await browser.waitUntil(async () => await element.waitForClickable(), WAIT_UNTIL_TIMEOUT,
+                '**=ELEMENT IS NOT CLICKABLE AFTER WAITING FOR=** ' + WAIT_UNTIL_TIMEOUT);
             allureReporter.addStep('clicked on element ' + elementLabel, 'passed');
         } catch (Error) {
             allureReporter.addStep('Element is not clickable', await getScreenshot(), 'failed');

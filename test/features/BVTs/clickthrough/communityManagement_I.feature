@@ -87,7 +87,7 @@ Feature: Community_Management_I
 
 	#Builders - New (Community Management)
 	#104
-	@tc:306 @clickthrough @CM 
+	@tc:306 @clickthrough @CM
 	Scenario: CM07_Verify_Comm_Builders_New_
 		#Given HDS Home page is displayed
 		Given the Builders Link is clicked under community management
@@ -223,7 +223,7 @@ Feature: Community_Management_I
 	#CM - Open - Floor Plans
 	@tc:2197 @clickthrough  @CM
 	Scenario Outline: CM18_Verify_Comm_FloorPlan_Pg
-		#Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan Link under Community Management
@@ -467,4 +467,3 @@ Feature: Community_Management_I
 			| Community_Name   |
 			| Westford 3s PH 2 |
 ########## CONTINUED TO communityManagement_II.feature
-	
