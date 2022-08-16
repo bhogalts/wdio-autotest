@@ -62,7 +62,7 @@ module.exports = {
                 await browser.keys("Escape");
                 await browser.refresh();
                 await browser.acceptAlert();
-               // $("//h3[contains(text(),'Loading')]").waitForDisappear()
+                // $("//h3[contains(text(),'Loading')]").waitForDisappear()
             }
             catch (err) {
                 allureReporter.addStep("waitAndClick Catch - error.name: " + err.name, 'failed');
@@ -350,7 +350,7 @@ module.exports = {
             await expect(browser).toHaveTitle(title);
             allureReporter.addStep('Page title displayed: ' + title, await getScreenshot(), 'passed');
         } catch (error) {
-            allureReporter.addStep('Expected text: ' + title + ', Displayed text: ' + await browser.getTitle(), await getScreenshot(), 'failed');
+            allureReporter.addStep('Expected text: ' + title + ' | Displayed text: ' + await browser.getTitle() + " | error: " + error.name, await getScreenshot(), 'failed');
         }
     },
 

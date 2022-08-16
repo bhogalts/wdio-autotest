@@ -476,7 +476,7 @@ When(/^Set Cut Off Dates page link under Accounting Menu is clicked$/, async fun
     await HomePage.clickingOnSetCutoffDate();
 })
 Then(/^Set Cut Off Dates page is loaded$/, async function () {
-    await expectToHaveTitle('	Set Completion Cut-off Date - HDS');
+    await expectToHaveTitle('Set Completion Cut-off Date - HDS');
 })
 When(/^Commission Forms page link under Accounting Menu is clicked$/, async function () {
     await HomePage.clickingOnCommissionForms();

@@ -12,9 +12,9 @@ const response = pactum.response;
 
 
 const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results']
+
 global.downloadDir = path.join(__dirname, './Reports/downloads')
 
-global.screenshots = path.join(__dirname, './Reports/screenshots')
 // console.log('TEST_BROWSER is '+process.env.TEST_BROWSER)
 // console.log('SUITE_NAME is '+process.env.SUITE_NAME)
 // console.log('TEST_ENVIRONMENT is '+process.env.TEST_ENVIRONMENT)
@@ -52,20 +52,45 @@ exports.config = {
         ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
     ],
     capabilities: [
+        {
+            browserName: 'chrome',
+            maxInstances: 2,
+            //    port: 5555,   // when selenium standalone service used
+            acceptInsecureCerts: true,
+            'goog:chromeOptions': {
+                prefs: {
+                    'directory_upgrade': true,
+                    'prompt_for_download': false,
+                    'download.default_directory': global.downloadDir
+                },
+                //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
+
+                args: [
+                    '--disable-infobars',
+                    '--window-size=1920,1080',
+                    '--headless',
+                    '--no-sandbox',
+                    '--disable-gpu',
+                    '--disable-setuid-sandbox',
+                    '--disable-dev-shm-usage',
+                ],
+            }
+        },
+        // //    ],capabilities: [
         // {
-        //     browserName: 'chrome',
-        //     maxInstances: 2,
-        //     //    port: 5555,   // when selenium standalone service used
+        //     browserName: 'firefox',
+        //     maxInstances: 6,
         //     acceptInsecureCerts: true,
-        //     'goog:chromeOptions': {
+        //     "moz:firefoxOptions": {
         //         prefs: {
         //             'directory_upgrade': true,
         //             'prompt_for_download': false,
         //             'download.default_directory': global.downloadDir
         //         },
-        //         //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
-
+        //         "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
+        //         //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
         //         args: [
+        //             '--start-maximized',
         //             '--disable-infobars',
         //             '--window-size=1920,1080',
         //             '--headless',
@@ -76,46 +101,21 @@ exports.config = {
         //         ],
         //     }
         // },
-        // //    ],capabilities: [
-        {
-            browserName: 'firefox',
-            maxInstances: 6,
-            acceptInsecureCerts: true,
-            "moz:firefoxOptions": {
-                prefs: {
-                    'directory_upgrade': true,
-                    'prompt_for_download': false,
-                    'download.default_directory': global.downloadDir
-                },
-                "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
-                //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
-                args: [
-                    '--start-maximized',
-                    '--disable-infobars',
-                    '--window-size=1920,1080',
-                     '--headless',
-                    '--no-sandbox',
-                    '--disable-gpu',
-                    '--disable-setuid-sandbox',
-                    '--disable-dev-shm-usage',
-                ],
-            }
-        },
         // //],capabilities: [
         // {
         //     browserName: 'MicrosoftEdge',
         //     maxInstances: 2,
         //     acceptInsecureCerts: true,
         //     "ms:edgeOptions": {
-        // prefs: {
-        //     'directory_upgrade': true,
-        //     'prompt_for_download': false,
-        //     'download.default_directory': global.downloadDir
-        // },
+        //         prefs: {
+        //             'directory_upgrade': true,
+        //             'prompt_for_download': false,
+        //             'download.default_directory': global.downloadDir
+        //         },
         //         args: [
         //             '--disable-infobars',
         //             '--window-size=1920,1080',
-        //             '--headless',
+        //             //'--headless',
         //             '--no-sandbox',
         //             '--disable-gpu',
         //             '--disable-setuid-sandbox',
@@ -197,14 +197,13 @@ exports.config = {
             // if it doesn't exist, create it
             fs.mkdirSync(downloadDir);
         }
-        // make sure screenshots directory exists
-        if (!fs.existsSync(screenshots)) {
-            // if it doesn't exist, create it
-            fs.mkdirSync(screenshots);
-        }
 
-        folderPaths.forEach(path => {
-            fsextra.emptyDirSync(path);
+        /// const folderPaths = ['./Reports', './Reports/downloads', './Reports/screenshots', './allure-report', './allure-results']
+
+        folderPaths.forEach(async path => {
+            fsextra.emptyDir(path)
+                .then()
+                .catch(e => console.log(e))
         })
     },
     /**
