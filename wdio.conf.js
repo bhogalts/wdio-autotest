@@ -52,45 +52,20 @@ exports.config = {
         ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
     ],
     capabilities: [
-        {
-            browserName: 'chrome',
-            maxInstances: 2,
-            //    port: 5555,   // when selenium standalone service used
-            acceptInsecureCerts: true,
-            'goog:chromeOptions': {
-                prefs: {
-                    'directory_upgrade': true,
-                    'prompt_for_download': false,
-                    'download.default_directory': global.downloadDir
-                },
-                //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
-
-                args: [
-                    '--disable-infobars',
-                    '--window-size=1920,1080',
-                    '--headless',
-                    '--no-sandbox',
-                    '--disable-gpu',
-                    '--disable-setuid-sandbox',
-                    '--disable-dev-shm-usage',
-                ],
-            }
-        },
-        // //    ],capabilities: [
-        // {
-        //     browserName: 'firefox',
+                // {
+        //     browserName: 'chrome',
         //     maxInstances: 6,
+        //     //    port: 5555,   // when selenium standalone service used
         //     acceptInsecureCerts: true,
-        //     "moz:firefoxOptions": {
+        //     'goog:chromeOptions': {
         //         prefs: {
         //             'directory_upgrade': true,
         //             'prompt_for_download': false,
         //             'download.default_directory': global.downloadDir
         //         },
-        //         "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
-        //         //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+        //         //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
+
         //         args: [
-        //             '--start-maximized',
         //             '--disable-infobars',
         //             '--window-size=1920,1080',
         //             '--headless',
@@ -101,10 +76,35 @@ exports.config = {
         //         ],
         //     }
         // },
+        // //    ],capabilities: [
+        {
+            browserName: 'firefox',
+            maxInstances: 6,
+            acceptInsecureCerts: true,
+            "moz:firefoxOptions": {
+                prefs: {
+                    'directory_upgrade': true,
+                    'prompt_for_download': false,
+                    'download.default_directory': global.downloadDir
+                },
+                "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
+                //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+                args: [
+                    '--start-maximized',
+                    '--disable-infobars',
+                    '--window-size=1920,1080',
+                    '--headless',
+                    '--no-sandbox',
+                    '--disable-gpu',
+                    '--disable-setuid-sandbox',
+                    '--disable-dev-shm-usage',
+                ],
+            }
+        },
         // //],capabilities: [
         // {
         //     browserName: 'MicrosoftEdge',
-        //     maxInstances: 2,
+        //     maxInstances: 6,
         //     acceptInsecureCerts: true,
         //     "ms:edgeOptions": {
         //         prefs: {
@@ -198,12 +198,10 @@ exports.config = {
             fs.mkdirSync(downloadDir);
         }
 
-        /// const folderPaths = ['./Reports', './Reports/downloads', './Reports/screenshots', './allure-report', './allure-results']
-
-        folderPaths.forEach(async path => {
-            fsextra.emptyDir(path)
-                .then()
-                .catch(e => console.log(e))
+        folderPaths.forEach(path => {
+            fsextra.emptyDir(path, err => {
+                //console.log(err)
+            })
         })
     },
     /**
