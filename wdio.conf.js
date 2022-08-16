@@ -13,6 +13,8 @@ const response = pactum.response;
 
 const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results']
 global.downloadDir = path.join(__dirname, './Reports/downloads')
+
+global.screenshots = path.join(__dirname, './Reports/screenshots')
 // console.log('TEST_BROWSER is '+process.env.TEST_BROWSER)
 // console.log('SUITE_NAME is '+process.env.SUITE_NAME)
 // console.log('TEST_ENVIRONMENT is '+process.env.TEST_ENVIRONMENT)
@@ -91,7 +93,7 @@ exports.config = {
                     '--start-maximized',
                     '--disable-infobars',
                     '--window-size=1920,1080',
-                    '--headless',
+                     '--headless',
                     '--no-sandbox',
                     '--disable-gpu',
                     '--disable-setuid-sandbox',
@@ -105,11 +107,11 @@ exports.config = {
         //     maxInstances: 2,
         //     acceptInsecureCerts: true,
         //     "ms:edgeOptions": {
-        //      prefs: {
+        // prefs: {
         //     'directory_upgrade': true,
         //     'prompt_for_download': false,
         //     'download.default_directory': global.downloadDir
-        //      },
+        // },
         //         args: [
         //             '--disable-infobars',
         //             '--window-size=1920,1080',
@@ -194,6 +196,11 @@ exports.config = {
         if (!fs.existsSync(downloadDir)) {
             // if it doesn't exist, create it
             fs.mkdirSync(downloadDir);
+        }
+        // make sure screenshots directory exists
+        if (!fs.existsSync(screenshots)) {
+            // if it doesn't exist, create it
+            fs.mkdirSync(screenshots);
         }
 
         folderPaths.forEach(path => {
@@ -351,8 +358,7 @@ exports.config = {
         const generation = allure(['generate', 'allure-results', '--clean'])
         return new Promise((resolve, reject) => {
             const generationTimeout = setTimeout(() =>
-                reject(new Error('Could not generate Allure report')),
-                5000)
+                reject(new Error('Could not generate Allure report')), 5000)
 
             generation.on('exit', function (exitCode) {
                 clearTimeout(generationTimeout)
