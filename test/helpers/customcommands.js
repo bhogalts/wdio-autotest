@@ -1,9 +1,9 @@
 const ASSERT = require('assert')
 const allureReporter = require('@wdio/allure-reporter').default
-const WAIT_FOR_TIMEOUT = 30000;
-const WAIT_UNTIL_TIMEOUT = 30000;
-const WAIT_UNTIL_FILE_DOWNLOAD = 300000;
-const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 30000;
+const WAIT_FOR_TIMEOUT = 45000;
+const WAIT_UNTIL_TIMEOUT = 45000;
+const WAIT_UNTIL_FILE_DOWNLOAD = 450000;
+const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 45000;
 const moment = require('moment');
 const fs = require('fs');
 const chaiExpect = require('chai').use(require('chai-as-promised')).expect;
@@ -29,8 +29,9 @@ async function getScreenshot() {
 module.exports = {
 
     closePageWindow: async function (close = true) {
-        const handles = await browser.getWindowHandles();
+
         try {
+            const handles = await browser.getWindowHandles();
             if (handles.length > 1) {
                 await browser.switchToWindow(handles[1]);
                 allureReporter.addStep("switched to new window", await getScreenshot(), 'passed')
@@ -46,7 +47,7 @@ module.exports = {
 
         } catch (error) {
             await browser.switchToWindow(handles[0]);
-            allureReporter.addStep("switched window - error", await getScreenshot(), 'failed')
+            allureReporter.addStep("switched window - error: " + error.message, 'failed')
         }
     },
     waitAndClick: async function (element, elementLabel = '') {
@@ -267,7 +268,7 @@ module.exports = {
     expectToBePresent: async function (element, elementLabel) {
         try {
             await expect(element).toBePresent();
-            allureReporter.addStep(elementLabel + ' is Present', 'passed');
+            allureReporter.addStep(elementLabel + ' is displayed', 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is not Present', await getScreenshot(), 'failed');
             throw new ElementNotFoundError(elementLabel + ' Element Is Not Present ');
@@ -534,7 +535,6 @@ module.exports = {
         try {
             await browser.pause(500)
             const handles = await browser.getWindowHandles();
-
             await browser.switchToWindow(handles[1])
             allureReporter.addStep("switched to next window", await getScreenshot(), 'passed')
         } catch (error) {
@@ -552,7 +552,24 @@ module.exports = {
             allureReporter.addStep("switchToPreviousWindow - error: " + error.name, 'failed')
         }
 
-    }
+    },
 
+    async switchCloseWindow(urlText) {
+        try {
+            const handles = await browser.getWindowHandles();
+            //console.log('handles.count ------------ ' + handles.length);
+            await browser.switchToWindow(handles[1]); // new tab
+          
+            await expect(browser).toHaveUrlContaining(urlText);
+            allureReporter.addStep('URL contains: ' + urlText, await getScreenshot(), 'passed');
+           
+            await browser.closeWindow();
+            await browser.switchToWindow(handles[0]);
+        } catch (error) {
+            console.log("switchToNextWindowArray::: " + error)
+
+
+        }
+    }
 
 }

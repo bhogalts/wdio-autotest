@@ -35,7 +35,8 @@ import {
   validatePageTitle,
   sendKeyStroke,
   dismissTheAlert,
-  isAlertPresent
+  isAlertPresent,
+  switchCloseWindow
 
 } from "../helpers/customcommands";
 import { default as BasePage } from "./base.page";
@@ -2141,10 +2142,9 @@ class HomePage extends BasePage {
 
   async clickOnViewButton() {
     await waitAndClick(await this.gladesViewbtn, "Glades view button");
-    const handles = await browser.getWindowHandles();
-    // console.log('handles.count ------------ '+ handles.length)
-    await browser.switchToWindow(handles[1]); // new tab
-    await expectToHaveUrlContaining("BuyerReportPopup");
+
+    // await closePageWindow();
+    await switchCloseWindow("BuyerReportPopup");
   }
 
   async validateCompleteQuoteIsDisplayed() {

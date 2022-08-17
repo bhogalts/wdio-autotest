@@ -6,7 +6,7 @@ Feature: HDS Site Administration_II
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	# ##SITE ADMINISTRATION MENU======================================================
+	##SITE ADMINISTRATION MENU======================================================
 
 	@tc:2079 @clickthrough @siteAdmin
 	Scenario: SA01_Verify_Admin_Category_service_Offering_listPage
@@ -58,7 +58,7 @@ Feature: HDS Site Administration_II
 
 	@tc:SA_103 @clickthrough @bvt @siteAdmin
 	Scenario: SA07_Verify_Site_Admin_Edge_Types_page_close_Edit_Modal
-		#Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked
 		And Edge Types page is loaded
 		When the Edge type Edit button is clicked
@@ -85,7 +85,7 @@ Feature: HDS Site Administration_II
 
 	@tc:SA_106 @clickthrough @siteAdmin
 	Scenario: SA10_Verify_Site_Admin_Edge_Types_Disable_Edge
-		#Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked
 		And Edge Types page is loaded
 		When the Edge type Disable button is clicked
