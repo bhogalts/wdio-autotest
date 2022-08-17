@@ -47,6 +47,6 @@ Feature: HDS Accounting
 	#Commission Forms - Open 18
 	Scenario: Ac06_Verify_Accounting_CommissionForms_Open (editor)
 		# Given HDS Home page is displayed
-		And  Commission Forms page link under Accounting Menu is clicked
+		When  Commission Forms page link under Accounting Menu is clicked
 		When the Open button for the first Commission form  listed in the commission forms list page is clicked
 		Then  the Commission Form detail page under Accounting menu is loaded

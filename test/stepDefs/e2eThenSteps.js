@@ -6,7 +6,6 @@ Then(/^verify 'Community Status' checkbox to 'Include in Open Communities' is Ch
 });
 
 Then(/^Save button is clicked and verify new community_name in sub-heading$/, async function () {
-  console.log('Save button---------------------')
   await CommunityMgmtPage.saveCommunity();
 });
 
