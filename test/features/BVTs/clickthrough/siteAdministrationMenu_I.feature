@@ -167,6 +167,7 @@ Feature: HDS Site Administration_I
 		And Area Type Selected
 		When the Disable button is clicked for a randomly selected Pattern in the site-level Patterns list page
 		Then the Disable Pattern Modal is displayed in the site-level patterns list page
+		Then Close "DisablePattern" modal pop-up
 
 	@tc:2075_3 @clickthrough @bvt @siteAdmin
 	Scenario: SA18_Verify_Site_Admin_Patterns_AddNewTakeOff_Button

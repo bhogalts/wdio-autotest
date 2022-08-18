@@ -764,6 +764,7 @@ class HomePage extends BasePage {
   get cancelButton2() {
     return $("//a[text()='Cancel']");
   }
+  
   get copyButton2() {
     return $("//button[text()=' Copy']");
   }
@@ -1587,11 +1588,17 @@ class HomePage extends BasePage {
     }
   }
   async CloseModalWindow(modal) {
-    //console.log("modalType--------------- " + modal);
+    modal = modal.replace(/^"(.+(?="$))"$/, '$1');  // leading and ending double qoutes removed
+    //console.log('modal qoutes removed ----------- ' + modal)
     switch (modal) {
-      case "CW_Copy":
+      case 'CW_Copy':
         await scrollIntoViewfn(await this.closeCommonModalBtn)
         await waitAndClick(await this.closeCommonModalBtn, modal + "Copy CW Close Button");
+        break;
+
+      case 'DisablePattern':
+        await scrollIntoViewfn(await this.cancelModalBtn);
+        await waitAndClick(await this.cancelModalBtn, "DisablePattern modal cancel button");
         break;
 
       default:
@@ -1775,7 +1782,7 @@ class HomePage extends BasePage {
 
   async clickingOnDisableBtnInPatterns() {
     await waitForDisappear(await this.LoadingGif);
-    await waitAndClick(await this.disableButton2, "Disable button in  pattern");
+    await waitAndClick(await this.disableButton2, "Disable button in Patterns");
   }
 
   async clckingOnCopyButtonInPatterns() {
