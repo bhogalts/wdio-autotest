@@ -1203,7 +1203,9 @@ class HomePage extends BasePage {
     return $("//div[@id='modalOptionalTakeoffs']//a[@data-dismiss='modal'][normalize-space()='Close']");
   }
 
-
+  get closeCommonModalBtn() {
+    return $("//a[normalize-space()='Close']");
+  }
   //  /html/body/form/div[3]/div/div[2]/div[4]/div/div/div[3]/a
   get closePlansTakeOffsModalBtn() {
     return $("//button[@id='btnCloseAreaButton']");
@@ -1262,7 +1264,6 @@ class HomePage extends BasePage {
   getLSOOptions(link) {
     return $('//a[@href="/dm__option_' + link + '.aspx"]');
   }
-
 
   async navigateToProductListPage() {
     await waitAndClick(await this.productList, "Product List");
@@ -1970,7 +1971,7 @@ class HomePage extends BasePage {
   }
 
   async clicikingSubscriberSettingsERP() {
-    await pauseBrowser(1500) /// required - tan
+    await pauseBrowser(2000) /// required - tan
     await waitAndClick(await this.erpSettingsPage, "ERPSettingsTab settings");
   }
 

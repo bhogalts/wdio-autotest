@@ -177,7 +177,7 @@ Feature: Community_Management_I
 
 	#CM - Open - Standards Setup - Edit
 	#127
-	@tc:2194 @clickthrough @CM14
+	@tc:2194 @clickthrough
 	Scenario Outline: CM14_Verify_Comm_Standard_Setup_page_edit_Prod
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -192,7 +192,7 @@ Feature: Community_Management_I
 
 	#CM - Open - Standards Setup - Add Product
 	#128
-	@tc:2195 @clickthrough @CM
+	@tc:2195 @clickthrough
 	Scenario Outline: CM16_Verify_Comm_Standard_Setup_page_Add_Products
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
