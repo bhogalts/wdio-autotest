@@ -2,7 +2,7 @@
 Feature: HDS Site Administration_I
 
 	Feature Description "This Feature validates the critical functionalities in HDS Site Administration Menu"
- # ## ALL tests passed - Tanvir
+	# ## ALL tests passed - Tanvir
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
@@ -74,7 +74,7 @@ Feature: HDS Site Administration_I
 
 	#Assign Take Offs-Edit
 	@tc:SA_2065 @clickthrough @bvt @siteAdmin
-	Scenario: SA08_Verify_Site_Admin_Assign_Take_Off_page_edit_bttn
+	Scenario: SA08_Verify_Site_Admin_Assign_Take_Off_page_edit_button
 		#Given HDS Home page is displayed
 		Given Assign Take Offs page link under Site Administration Menu is clicked
 		When the Edit button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page
@@ -84,7 +84,7 @@ Feature: HDS Site Administration_I
 
 	#Assign Take Offs-Disable
 	@tc:SA_2067 @clickthrough @siteAdmin
-	Scenario: SA09_Verify_Site_Admin_Assign_Take_Off_page_disable_bttn
+	Scenario: SA09_Verify_Site_Admin_Assign_Take_Off_page_disable_button
 		# Given HDS Home page is displayed
 		Given  Assign Take Offs page link under Site Administration Menu is clicked
 		When the Disable button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page
@@ -93,7 +93,7 @@ Feature: HDS Site Administration_I
 
 	#Assign Take Offs-Add Take Off
 	@tc:SA_2068 @clickthrough @bvt @siteAdmin
-	Scenario: SA10_Verify_Site_Admin_Assign_Take_Off_page_add_TakeOff_bttn
+	Scenario: SA10_Verify_Site_Admin_Assign_Take_Off_page_add_TakeOff_button
 		# Given HDS Home page is displayed
 		Given  Assign Take Offs page link under Site Administration Menu is clicked
 		When the Add take off button is clicked for a randomly selected Area Type in the site-level Assign Take Offs list page
@@ -107,7 +107,7 @@ Feature: HDS Site Administration_I
 		Then  Patterns page is loaded
 
 	@tc:SA_2070 @clickthrough @siteAdmin
-	Scenario: SA12_Verify_Site_Admin_Patterns_New_Pattern_bttn
+	Scenario: SA12_Verify_Site_Admin_Patterns_New_Pattern_button
 		#Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		When the New Pattern button is clicked in the site-level Patterns list page
@@ -115,7 +115,7 @@ Feature: HDS Site Administration_I
 		And Close "NewPattern" Modal
 
 	@tc:SA_2071 @clickthrough @bvt @siteAdmin
-	Scenario: SA13_Verify_Site_Admin_Patterns_Edit_bttn
+	Scenario: SA13_Verify_Site_Admin_Patterns_Edit_button
 		#Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		And Area Type Selected
@@ -125,7 +125,7 @@ Feature: HDS Site Administration_I
 
 	# this scenerio covered in @tc:SA_2073
 	# @tc:2072 @clickthrough @bvt @siteAdmin
-	# Scenario: SA14_Verify_Site_Admin_Patterns_Copy_bttn
+	# Scenario: SA14_Verify_Site_Admin_Patterns_Copy_button
 	# 	# Given HDS Home page is displayed
 	# 	Given Patterns link under Site Administration Menu is clicked
 	# 	And Area Type Selected
@@ -161,14 +161,14 @@ Feature: HDS Site Administration_I
 
 	###this scenerio covered in @tc:SA_2073
 	@tc:2075_2  @clickthrough @bvt @siteAdmin
-	Scenario: SA17_Verify_Site_Admin_Patterns_Disable_bttn
+	Scenario: SA17_Verify_Site_Admin_Patterns_Disable_button
 		# Given HDS Home page is displayed
-			And Patterns link under Site Administration Menu is clicked
-			And Area Type Selected
+		Given Patterns link under Site Administration Menu is clicked
+		And Area Type Selected
 		When the Disable button is clicked for a randomly selected Pattern in the site-level Patterns list page
 		Then the Disable Pattern Modal is displayed in the site-level patterns list page
 
-	@tc:2075_3 @clickthrough @bvt @siteAdmin 
+	@tc:2075_3 @clickthrough @bvt @siteAdmin
 	Scenario: SA18_Verify_Site_Admin_Patterns_AddNewTakeOff_Button
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
@@ -178,7 +178,7 @@ Feature: HDS Site Administration_I
 		And Close "AddNewTakeOff" Modal
 
 	@tc:2075_4 @clickthrough @siteAdmin
-	Scenario: SA19_Verify_Site_Admin_Patterns_Tracer_bttn
+	Scenario: SA19_Verify_Site_Admin_Patterns_Tracer_button
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		And Area Type Selected
@@ -200,7 +200,7 @@ Feature: HDS Site Administration_I
 	#Buyer Types - New
 	#46
 	@tc:2077 @clickthrough @siteAdmin
-	Scenario: SA22_Verify_Buyer_Types_page_New_bttn
+	Scenario: SA22_Verify_Buyer_Types_page_New_button
 		# Given HDS Home page is displayed
 		And Buyer Types Page link under Site Administration Menu is clicked
 		When the New button is clicked in the Buyer Type list page

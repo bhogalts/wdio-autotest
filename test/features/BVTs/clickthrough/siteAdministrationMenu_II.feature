@@ -17,7 +17,7 @@ Feature: HDS Site Administration_II
 	#Category service Offerings - New
 	#50
 	@tc:2080 @clickthrough @siteAdmin
-	Scenario: SA02_Verify_Admin_Category_service_Offering_New_bttn
+	Scenario: SA02_Verify_Admin_Category_service_Offering_New_button
 		# Given HDS Home page is displayed
 		And Category Service Offering page link under Administration Menu is clicked
 		When the New button is clicked in the Category Service Offering list page

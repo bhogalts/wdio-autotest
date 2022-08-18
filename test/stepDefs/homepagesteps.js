@@ -198,7 +198,7 @@ When(/^the Add take off button is clicked for a randomly selected Area Type in t
 Then(/^the Modal for adding a take off is displayed in the site-level Assign Take Offs list page$/, async function () {
     await HomePage.validateAddTakeOffPopUpIsDisplayed();
 })
-When(/^Patterns link under Site Administration Menu is clicked$/, async function () {
+Given(/^Patterns link under Site Administration Menu is clicked$/, async function () {
     await HomePage.clickingOnPatterns();
 })
 Then(/^Patterns page is loaded$/, async function () {

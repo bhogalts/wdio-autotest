@@ -1591,7 +1591,7 @@ class HomePage extends BasePage {
     switch (modal) {
       case "CW_Copy":
         await scrollIntoViewfn(await this.closeCommonModalBtn)
-        await waitAndClick(await this.closeCommonModalBtn, modal + "Close Button");
+        await waitAndClick(await this.closeCommonModalBtn, modal + "Copy CW Close Button");
         break;
 
       default:
@@ -1764,6 +1764,7 @@ class HomePage extends BasePage {
   }
 
   async selectingAreaTypeInPatterns() {
+    await waitForDisappear(await this.LoadingGif);
     // const areaType = await this.getData()["areaType"]
     await selectByTxt(await this.areaTypeDD, (await this.getData())["areaType"], "areaTypeDD");
   }
