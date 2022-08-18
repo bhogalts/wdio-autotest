@@ -1287,7 +1287,7 @@ class HomePage extends BasePage {
       await expectToBePresent(await this.makeUnsitedbtn, "make unsuite button");
       await expectToBeDisabled(await this.floorGroupDD1, "Floor Group Drop Down");
       await pauseBrowser(500);
-      const gvalOld = getTextOfElement(
+      const gvalOld = await getTextOfElement(
         await this.getFloorGroupVal(await this.floorGroupDD1.getValue())
       );
       allureReporter.addStep("Floor group value is " + gvalOld, "passed");
@@ -1295,7 +1295,7 @@ class HomePage extends BasePage {
       await this.setMiscMaterialTxt("10", "Misc Material");
       await pauseBrowser(2000);
 
-      const gvalNew = getTextOfElement(
+      const gvalNew = await getTextOfElement(
         await this.getFloorGroupVal(await this.floorGroupDD1.getValue())
       );
       allureReporter.addStep(
@@ -1309,14 +1309,14 @@ class HomePage extends BasePage {
     } else {
       await expectToBeDisabled(await this.floorGroupDD1); // this should be enabled
       await pauseBrowser(500);
-      const groupval = getTextOfElement(
+      const groupval = await getTextOfElement(
         await this.getFloorGroupVal(await this.floorGroupDD1.getValue())
       );
       allureReporter.addStep("Floor group value is " + groupval, "passed");
 
       await this.setMiscMaterialTxt("10", "Misc Material");
 
-      const groupval1 = getTextOfElement(
+      const groupval1 = await getTextOfElement(
         await this.getFloorGroupVal(await this.floorGroupDD1.getValue())
       );
       allureReporter.addStep(
@@ -1745,10 +1745,8 @@ class HomePage extends BasePage {
   }
 
   async clickingOnPatterns() {
-    await waitAndClick(await this.patterns, "Patterns");
     await waitForDisappear(await this.LoadingGif);
-
-    //await pauseBrowser(500);
+    await waitAndClick(await this.patterns, "Patterns");
   }
 
   async clickingOnNewPatternButtonInPatterns() {
@@ -1767,6 +1765,8 @@ class HomePage extends BasePage {
     await waitForDisappear(await this.LoadingGif);
     // const areaType = await this.getData()["areaType"]
     await selectByTxt(await this.areaTypeDD, (await this.getData())["areaType"], "areaTypeDD");
+    await waitForDisappear(await this.LoadingGif);
+
   }
 
   async clckingOnEditBtnInSelectedPattern() {
@@ -1774,6 +1774,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDisableBtnInPatterns() {
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.disableButton2, "Disable button in  pattern");
   }
 
@@ -1871,7 +1872,7 @@ class HomePage extends BasePage {
     for (i = 1; i <= 10; i++) {
       while (await isElmDisplayed(await this.nextPageButton)) {
         await waitAndClick(await this.nextPageButton, "Next Page");
-        assertEquals(getTextOfElement(await this.pageCountLabel), i + 1);
+        assertEquals(await getTextOfElement(await this.pageCountLabel), i + 1);
         break;
       }
     }
@@ -1879,10 +1880,10 @@ class HomePage extends BasePage {
 
   async clickPreviousPageButton() {
     while (await isElmDisplayed(await this.prevPageButton)) {
-      let pageCount = getTextOfElement(await this.pageCountLabel);
+      let pageCount = await getTextOfElement(await this.pageCountLabel);
       await pauseBrowser(100);
       await waitAndClick(await this.prevPageButton, "Prev Page");
-      assertEquals(getTextOfElement(await this.pageCountLabel), pageCount - 1);
+      assertEquals(await getTextOfElement(await this.pageCountLabel), pageCount - 1);
     }
   }
 
@@ -1941,6 +1942,7 @@ class HomePage extends BasePage {
   }
 
   async validateDisablePatternModalIsDisplayed() {
+    await waitForDisappear(await this.LoadingGif);
     await expectToBeDisplayed(await this.disablePatternModal, "Disable pattern modal");
   }
 
@@ -2810,7 +2812,7 @@ class HomePage extends BasePage {
     );
     await waitAndClick(await this.applyBtn, "apply button");
     await pauseBrowser(1000);
-    assertEquals(text, (await this.selectedProductLabel).getText());
+    assertEquals(text, await (await this.selectedProductLabel).getText());
   }
 
   async validateSelectedProductInTheFlooringRoomEditorPage() {

@@ -66,7 +66,7 @@ module.exports = {
                 // $("//h3[contains(text(),'Loading')]").waitForDisappear()
             }
             catch (err) {
-                allureReporter.addStep("waitAndClick Catch - error.name: " + err.name, 'failed');
+                allureReporter.addStep("waitAndClick Catch - error.messag - error.name: " + err.message + '|' + err.name, 'failed');
             }
 
             allureReporter.addStep(elementLabel + ' webelement is not Clickable after waiting for ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds , - error: ' + error.message, await getScreenshot(), 'failed');
@@ -403,7 +403,7 @@ module.exports = {
 
     waitForDisappear: async function (element, elementLabel = '') {
         try {
-            await element.waitForDisplayed({ reverse: true })
+            await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE, reverse: true })
             //allureReporter.addStep(elementLabel +' is Displayed', 'passed');
         } catch (err) {
             allureReporter.addStep("Error: " + err.name, await getScreenshot(), 'failed');
@@ -559,10 +559,10 @@ module.exports = {
             const handles = await browser.getWindowHandles();
             //console.log('handles.count ------------ ' + handles.length);
             await browser.switchToWindow(handles[1]); // new tab
-          
+
             await expect(browser).toHaveUrlContaining(urlText);
             allureReporter.addStep('URL contains: ' + urlText, await getScreenshot(), 'passed');
-           
+
             await browser.closeWindow();
             await browser.switchToWindow(handles[0]);
         } catch (error) {

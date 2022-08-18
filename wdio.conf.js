@@ -52,7 +52,7 @@ exports.config = {
         ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
     ],
     capabilities: [
-                // {
+        // {
         //     browserName: 'chrome',
         //     maxInstances: 6,
         //     //    port: 5555,   // when selenium standalone service used
@@ -350,7 +350,7 @@ exports.config = {
     // onComplete: function(exitCode, config, capabilities, results) {
     // },
     onComplete: async function () {
-        await browser.quit();
+        //await browser.quit();
 
         const generation = allure(['generate', 'allure-results', '--clean'])
         return new Promise((resolve, reject) => {

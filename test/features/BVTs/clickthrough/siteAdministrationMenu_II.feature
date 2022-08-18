@@ -33,7 +33,7 @@ Feature: HDS Site Administration_II
 		Then the Category Service Offering editor page is loaded
 
 
-	@tc:SA_2082 @clickthrough @test @security
+	@tc:SA_2082 @clickthrough @security
 	Scenario: SA04_Verify_Admin_Category_Service_Offering_Next_Prev_Pages
 		# Given HDS Home page is displayed
 		And Category Service Offering page link under Administration Menu is clicked
