@@ -350,7 +350,7 @@ exports.config = {
     // onComplete: function(exitCode, config, capabilities, results) {
     // },
     onComplete: async function () {
-        //await browser.quit();
+        await browser.quit();
 
         const generation = allure(['generate', 'allure-results', '--clean'])
         return new Promise((resolve, reject) => {
