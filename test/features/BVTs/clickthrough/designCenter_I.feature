@@ -269,7 +269,7 @@ Feature: HDS Design_Center_I
 
 	#Buyers - Open - Flooring - Open - Print - room by room selctor report
 	#210
-	# @tc:2152 @clickthrough @bvt @q
+	# @tc:2152 @clickthrough @bvt @designCenter
 
 	# Scenario Outline: DC22_Verify_DC_Buyers_Open_CW_Open_Print_room by room Slctr report
 	# 	# Given HDS Home page is displayed

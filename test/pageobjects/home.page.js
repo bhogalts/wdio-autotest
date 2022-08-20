@@ -187,6 +187,10 @@ class HomePage extends BasePage {
   get editLogoModaldiv() {
     return $("//div[@data-bind='foreach: logoarray']");
   }
+
+  get searchLoadingdiv() {
+    return $('//div[@data-bind="visible: IsProcessing()"]');
+  }
   get editAssignedBuildersModaldiv() {
     return $("//div[@id='editBuildersModal']//div[@class='modal-content']");
   }
@@ -1122,7 +1126,9 @@ class HomePage extends BasePage {
   get closeBtn() {
     return $("//button[normalize-space()='Close']");
   }
-
+  get closeSecBtn() {
+    return $("(//button[normalize-space()='Close'])[2]");
+  }
   get aCloseBtn() {
     return $("//a[@type='button']");
   }
@@ -1133,7 +1139,7 @@ class HomePage extends BasePage {
   get allowCloseBtn() {
     return $("//button[@data-bind='click: $root.closeDialog']");
   }
- 
+
 
   get extrasModalCloseBtn() {
     return $("//div[@id='modalOptionalExtras']//a[normalize-space()='Close']");
@@ -1441,6 +1447,16 @@ class HomePage extends BasePage {
     //console.log('modal qoutes removed ----------- ' + modal)
     switch (modal) {
 
+      case 'CopyingArea':
+        await scrollIntoViewfn(await this.closeSecBtn);
+        await waitAndClick(await this.closeSecBtn, "RoomCopy modal Close button");
+        break;
+
+      case 'ImportWindowTreatementTemplate':
+        await scrollIntoViewfn(await this.closeBtn);
+        await waitAndClick(await this.closeBtn, "ImportWindowTreatementTemplate modal Close button");
+        break;
+
       case 'DesignsFeatures':
         await scrollIntoViewfn(await this.closefeaturesModalBtn);
         await waitAndClick(await this.closefeaturesModalBtn, "OptionalDesignsFeatures modal Close button");
@@ -1511,7 +1527,7 @@ class HomePage extends BasePage {
         await waitAndClick(await this.closeEditBuildersBtn, "closeEditBuilders Button");
         break;
 
-        case 'NewArea':
+      case 'NewArea':
         await scrollIntoViewfn(await this.closeNewAreaModalLink);
         await waitAndClick(await this.closeNewAreaModalLink, "NewAreaTypeModal Link");
         break;
@@ -2231,10 +2247,12 @@ class HomePage extends BasePage {
   }
 
   async clickingOnCostTab() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.costTab, "Cost Tab");
   }
 
   async clickingOnSummaryTab() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.summaryTab, "Summary Tab");
   }
 
@@ -2261,11 +2279,13 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAnyOpenBuyerScenariosInDetailsTab() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.productDetailsTab, "details tab in product info");
     await waitAndClick(await this.anyOpenBuyerScenariosInDetailsTab, "any open scenarios in details tab");
   }
 
   async clickingOnOpenBuyerActiveScenariosInDetailsTab() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.productDetailsTab, "details tab in product info");
     await waitAndClick(await this.openBuyerActiveScenariosInDetailsTab, "open buyer active scenarios in details tab"
     );
@@ -2283,34 +2303,22 @@ class HomePage extends BasePage {
     );
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitForDisappear(await this.LoadingGif);
-    //await pauseBrowser(1500);
   }
 
   async validateSearchFilterProductsIsDisplayedForSN() {
-    // (await this.styleNumberColumnInTable).scrollIntoView();
-
     await assertTextPresentOnElement(await this.styleNumberColumnInTable, (await this.getData())["stylenumber"])
-    /*
-     let text = (await this.styleNumberColumnInTable).getText();
-     console.log('text ---------  ' + text)
-     let isDisplayed = text.includes(await this.getData()["stylenumber"]);
-      allureReporter.addStep(
-        "search filter products according to the given keyword isDisplayed" +
-        isDisplayed
-      );
-      return isDisplayed;
-      */
   }
 
   async setValueToStyleTypeTextBox() {
     await sendKeys(await this.styleTypeTextBox, (await this.getData())["styletype"], "style type");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitForDisappear(await this.LoadingGif);
-    // await pauseBrowser(1000);
   }
 
   async validateSearchFilterProductsIsDisplayedForST() {
     await pauseBrowser(1000);
+    await waitForDisappear(await this.LoadingGif)
+
     await (await this.commercialLevelCutLoop).scrollIntoView();
     await expectToBeDisplayed(
       await this.commercialLevelCutLoop,
@@ -2337,7 +2345,7 @@ class HomePage extends BasePage {
   }
 
   async validateSearchFilterProductsIsDisplayedForVendor() {
-    //await this.arizonaTileLLC).scrollIntoView();
+    await waitForDisappear(await this.LoadingGif)
     await expectToBeDisplayed(await this.arizonaTileLLC, "ARIZONA TILE LLC (11067)");
   }
 
@@ -2349,16 +2357,9 @@ class HomePage extends BasePage {
   }
 
   async validateILGNumberColumnInTable() {
-    // (await this.ILGNumberColumnInTable).scrollIntoView();
+    await waitForDisappear(await this.LoadingGif)
     await assertTextPresentOnElement(await this.ILGNumberColumnInTable, (await this.getData())["ilgnumber"])
 
-    // let text = (await this.ILGNumberColumnInTable).getText();
-    // let isDisplayed = text.includes(await this.getData()["ilgnumber"]);
-    // allureReporter.addStep(
-    //   "search filter products according to the given keyword isDisplayed>>>>" +
-    //   isDisplayed
-    // );
-    // return isDisplayed;
   }
 
   async setValueToProductCategoryTextBox() {
@@ -2383,11 +2384,10 @@ class HomePage extends BasePage {
     // (await this.colorColumnInTable).scrollIntoView();
 
     await assertTextPresentOnElement(await this.colorColumnInTable, (await this.getData())["colorname"])
-
-
   }
 
   async clickingOnproductTypes() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.productTypes, "product Types");
   }
 
@@ -2402,10 +2402,12 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInProductTypes() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.openButton3, "open button");
   }
 
   async clickingOnViewButtonInProductTypes() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.openViewButton, "View History button");
   }
 
@@ -3241,7 +3243,7 @@ class HomePage extends BasePage {
   async clickingOnTakeOffOptionInTheFlooringDD() {
     await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.flooringDDCM, "flooring dropdown Options");
-   // await pauseBrowser(2000);
+    // await pauseBrowser(2000);
     await waitAndClick(await this.takeOffOption, "take off option");
     //await pauseBrowser(500);
     await waitForDisappear(await this.LoadingGif);
@@ -3326,8 +3328,12 @@ class HomePage extends BasePage {
   }
 
   async clickingOnCopyBtnAreaInCWStructre() {
+
+    await waitForDisappear(await this.searchLoadingdiv);
+    // await pauseBrowser(500);
+    await waitForDisappear(await this.searchLoadingdiv);
     await waitAndClick(await this.copyCWArea, "Copy CW area in CW structure");
-    await waitAndClick(await this.closeXBtn, "close button");
+    // await waitAndClick(await this.closeXBtn, "close button");
   }
 
   async validateCopyAreaModalIsDisplayed() {

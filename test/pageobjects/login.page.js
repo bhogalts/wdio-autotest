@@ -33,12 +33,10 @@ class LoginPage extends BasePage {
     }
 
     async open() {
-        console.count('ScrNo')
+        console.count('Snr');
         const signoutLink = await waitUntilElementExist(await this.signoutLink);
-        // console.log('signed-in-------------------' + signoutLink)
-        if (!(signoutLink)) {
+        if (!(signoutLink))
             return await super.open();
-        }
     }
 
     getTestData() {

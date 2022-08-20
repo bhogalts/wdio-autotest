@@ -27,7 +27,7 @@ Feature: HDS Design_Center_II
 
 
 	#  #143
-	@tc:2164 @clickthrough @bvt
+	@tc:2164 @clickthrough @bvt @designCenter
 	Scenario Outline: DC02_Verify_DC_Buyers_Open_CW_overviewPage_Copy_modal
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -256,7 +256,7 @@ Feature: HDS Design_Center_II
 
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Adjustments
-	@tc:2177 @clickthrough @bvt
+	@tc:2177 @clickthrough @bvt @designCenter
 	Scenario: DC15_Verify_DC_Buyers_Open_CW_details_page_Adjustments_button
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -271,7 +271,7 @@ Feature: HDS Design_Center_II
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 	#Buyers - Open - CW - Open -  Scenario details page (open area) - Design Feat. Search
-	@tc:2178 @clickthrough @bvt
+	@tc:2178 @clickthrough @bvt @designCenter
 	Scenario Outline: DC16_Verify_DC_Buyers_Open_CW_details_page_design_Feature_Search_button
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>

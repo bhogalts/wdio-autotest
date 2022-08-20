@@ -1,5 +1,5 @@
 import { Given, When, Then } from "@cucumber/cucumber";
-import { pauseBrowser, switchToPreviousWindow, expectToHaveTitle, closeTheWindow } from "../helpers/customcommands";
+import { pauseBrowser, switchToPreviousWindow, expectToHaveTitle} from "../helpers/customcommands";
 import buyersPage from "../pageobjects/buyers.page";
 import buyersReportsPage from "../pageobjects/buyers.reports.page";
 import homePage from "../pageobjects/home.page";
@@ -528,15 +528,14 @@ When(/^the Open button for the first product listed in the Product list page is 
 })
 When(/^clicking on the Cost Tab$/, async function () {
     await HomePage.clickingOnCostTab();
-    await pauseBrowser(500);
+
 })
 When(/^clicking on the Summary Tab$/, async function () {
     await HomePage.clickingOnSummaryTab();
-    await pauseBrowser(500);
+
 })
 When(/^clicking on the Details Tab$/, async function () {
     await HomePage.clickingOnDetailsTab();
-    await pauseBrowser(500);
 })
 When(/^Check the data on product editor page under Summary Table$/, async function () {
     await HomePage.validateDataOnSummaryTable();

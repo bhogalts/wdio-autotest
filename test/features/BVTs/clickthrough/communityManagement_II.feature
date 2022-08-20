@@ -35,8 +35,8 @@ Feature: Community_Management_II
 
 	#CM - Open - Floor Plans - Edit - Upload New
 	#151
-	@tc:2217 @clickthrough @bvt
-	Scenario Outline: CM03_Verify_Comm_FloorPlan_Edit_uploadNewTrcerDiag
+	@tc:2217 @clickthrough @bvt @communityManagement
+	Scenario Outline: CM03_Verify_Comm_FloorPlan_Edit_uploadNewTrcerDiagram
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -50,8 +50,8 @@ Feature: Community_Management_II
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans - Edit - Upload New
-	@tc:2218 @clickthrough 
-	Scenario Outline: CM04_Verify_Comm_FloorPlan_Edit_Update Image link
+	@tc:2218 @clickthrough @communityManagement
+	Scenario Outline: CM04_Verify_Comm_FloorPlan_Edit_Update_Image_link
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -65,7 +65,7 @@ Feature: Community_Management_II
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans - Edit - Import Diagram
-	@tc:2219 @clickthrough @bvt 
+	@tc:2219 @clickthrough @bvt @communityManagement
 	Scenario Outline: CM05_Verify_Comm_FloorPlan_Edit_ImportTrcerDiag
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
@@ -80,7 +80,7 @@ Feature: Community_Management_II
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans - Edit - Edit Diagram
-	@tc:2220 @clickthrough 
+	@tc:2220 @clickthrough @communityManagement
 	Scenario Outline: CM06_Verify_Comm_FloorPlan_Edit_Edit_TrcerDiag
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
@@ -94,7 +94,7 @@ Feature: Community_Management_II
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans - Edit - Create Diagram
-	@tc:2221 @clickthrough @bvt
+	@tc:2221 @clickthrough @bvt @communityManagement
 	Scenario Outline: CM07_Verify_Comm_FloorPlan_Edit_Create_TrcerDiag
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
@@ -161,8 +161,8 @@ Feature: Community_Management_II
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Allowance Comparison
-	@tc:2226 @clickthrough @bvt
-	Scenario Outline: CM12_Verify_Comm_FloorPlan_FlringTakeoffs_AllwnceComparison
+	@tc:2226 @clickthrough @bvt @communityManagement
+	Scenario Outline: CM12_Verify_Comm_FloorPlan_FlooringTakeoffs_AllwnceComparison
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -176,7 +176,7 @@ Feature: Community_Management_II
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Edit Rule
-	@tc:2227 @clickthrough
+	@tc:2227 @clickthrough @communityManagement
 	Scenario Outline: CM13_Verify_Comm_FloorPlan_FlringTakeoffs_editRule
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -207,7 +207,7 @@ Feature: Community_Management_II
 	#CM - Open - Floor Plans  -  - Flooring Take off - Alternate room configuration page
 	#19
 	@tc:2229 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM15_Verify_Comm_FloorPlan_FlringTakeoffs_Alternate room Configuration page
+	Scenario Outline: CM15_Verify_Comm_FloorPlan_FlringTakeoffs_Alternate _room_Configuration_page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -221,7 +221,7 @@ Feature: Community_Management_II
 
 	#CM - Open - Floor Plans  -  - Flooring Control
 	#159
-	@tc:2230 @clickthrough @communityManagement1
+	@tc:2230 @clickthrough @communityManagement
 	Scenario Outline: CM16_Verify_Comm_FloorPlan_Flooring_Control
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -235,21 +235,22 @@ Feature: Community_Management_II
 
 	#CM - Open - Floor Plans  -  - Window Treatmnt - import temlate
 	#165
-	@tc:2232 @clickthrough @communityManagement17
-	Scenario Outline: CM17_Verify_Comm_FloorPlan_Window_Trtmnt_ImportTmplt
+	@tc:2232 @clickthrough @communityManagement
+	Scenario Outline: CM17_Verify_Comm_FloorPlan_Window_Treattment_ImportTemplate
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan Link under Community Management
 		And the Import Template option in the Window Treatments drop down of the first floor plan listed is clicked
 		Then the Import Window Treatement Template modal is displayed in the Community floorplan list page
+		Then Close "ImportWindowTreatementTemplate" Modal
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans - CW Structure
 	#161
-	@tc:2233 @clickthrough @communityManagement1
+	@tc:2233 @clickthrough @communityManagement
 	Scenario Outline: CM18_Verify_Comm_FloorPlan_CW_Strucutre_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -263,10 +264,10 @@ Feature: Community_Management_II
 
 	#CM - Open - Floor Plans  -  - CW Structure - Copy Area
 	#152
-	@tc:2234 @clickthrough @communityManagement17
+	@tc:2234 @clickthrough @communityManagement
 	Scenario Outline: CM19_Verify_Comm_FloorPlan_CW_Strucutre_Page_copyAreaModal
-		Given HDS Home page is displayed
-		And Communities page link under Community Management Menu is clicked
+		# Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan Link under Community Management
 		#	And User navigates to the Community CW structure page for floor plan named testPlan2
@@ -274,13 +275,14 @@ Feature: Community_Management_II
 		And all the rooms are expanded in the community CW structure page
 		And the copy button for the first area displayed is clicked in the community CW structure page
 		Then the modal for copying area is displayed in the community CW structure page
+		Then Close "CopyingArea" Modal
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
 	# #CM - Open - Floor Plans  -  - CW Structure - copy structure/detail
 	# #171
-	# @tc:2235 @clickthrough
+	# @tc:2235 @clickthrough @communityManagement
 	# Scenario Outline: CM20_Verify_Comm_FloorPlan_CW_Strucutre_Page_copy Structure/detail bttn
 	# 	Given HDS Home page is displayed
 	# 	And Communities page link under Community Management Menu is clicked
@@ -342,7 +344,7 @@ Feature: Community_Management_II
 	#CM - Open - Floor Plans  -  - CW Structure -Copy Structure/Detail
 	#163
 	@tc:2239 @clickthrough @communityManagement
-	Scenario: CM24_Verify_Comm_FloorPlan_CW Details_Page
+	Scenario: CM24_Verify_Comm_FloorPlan_CW_Details_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -356,7 +358,7 @@ Feature: Community_Management_II
 	#CM - Open - Floor Plans  -  - CW Details - Expand All Rooms
 	#164
 	@tc:2240 @clickthrough @communityManagement
-	Scenario Outline: CM25_Verify_Comm_FloorPlan_CW Details_Page ExpandAll
+	Scenario Outline: CM25_Verify_Comm_FloorPlan_CW_Details_Page_ExpandAll
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -371,7 +373,7 @@ Feature: Community_Management_II
 	#CM - Open - Floor Plans  -  - CW Details - Collapse All Rooms
 	#136
 	@tc:2241 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM26_Verify_Comm_FloorPlan_CW Details_Page Collapse All
+	Scenario Outline: CM26_Verify_Comm_FloorPlan_CW_Details_Page_Collapse_All
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>

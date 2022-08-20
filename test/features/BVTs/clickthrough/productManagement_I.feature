@@ -15,7 +15,7 @@ Feature: HDS Product Management_I
 		When  Catalogs page link under Product Management Menu is clicked
 		Then  Catalogs page is loaded
 
-	@tc:2104 @clickthrough @bvt @productManagement
+	@tc:2104 @clickthrough @productManagement @bvt
 	#Product Management - Catalogs - Edit
 	Scenario: PM02_Verify_Prod_Mgmt_Catalogs_page_Edit_catalog
 		# Given HDS Home page is displayed
@@ -23,7 +23,7 @@ Feature: HDS Product Management_I
 		When the Edit button for the first catalog listed is clicked
 		Then  Excluded Offering text element is displayed
 
-	@tc:2105 @clickthrough @bvt06 @productManagement
+	@tc:2105 @clickthrough @productManagement
 	#Product Management - Catalogs - Show Products
 	Scenario: PM03_Verify_Prod_Mgmt_Catalogs_page_showProducts
 		# Given HDS Home page is displayed
@@ -31,7 +31,7 @@ Feature: HDS Product Management_I
 		When the Show Products button for the first catalog listed is clicked
 		Then Product List page is loaded
 
-	@tc:2106 @clickthrough @productManagement
+	@tc:2106 @clickthrough @productManagement @bvt
 	#Product Management - Catalogs - New
 	Scenario: PM04_Verify_Prod_Mgmt_Catalogs_page_New_catalog
 		# Given HDS Home page is displayed
@@ -49,7 +49,7 @@ Feature: HDS Product Management_I
 
 	#Product list - Import
 	#137
-	@tc:2107a @clickthrough @bvt06 @productManagement
+	@tc:2107a @clickthrough @bvt @productManagement
 	Scenario: PM06_Verify_Prod_Mgmt_Product_List_Import
 		# Given HDS Home page is displayed
 		Given  Product List page link under Product Management Menu is clicked
@@ -94,7 +94,7 @@ Feature: HDS Product Management_I
 	# 	When the Open button for the first product listed in the Product list page is clicked
 	# 	Then Check the data on product editor page under Summary Table
 
-	@tc:21110 @clickthrough @bvt11 @productManagement
+	@tc:21110 @clickthrough @productManagement11
 	#Product list - Open - Any Open  Buyer Scenario
 	#83
 	Scenario: PM11_Verify_Prod_Mgmt_Product_Editor_CostTab
@@ -104,7 +104,7 @@ Feature: HDS Product Management_I
 		When clicking on the Cost Tab
 		Then Check the data on product editor page under Details Table
 
-	@tc:21111 @clickthrough @bvt @productManagement
+	@tc:21111 @clickthrough @bvt @productManagement11
 	#Product list - Open - Any Open  Buyer Scenario
 	#83
 	Scenario: PM12_Verify_Prod_Mgmt_Product_Editor_SummaryTab

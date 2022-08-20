@@ -52,6 +52,7 @@ module.exports = {
     waitAndClick: async function (element, elementLabel = '') {
         try {
             //await element.scrollIntoView();
+
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
             await expect(element).toBeEnabled();
             await element.click();
@@ -62,7 +63,7 @@ module.exports = {
                 await browser.keys("Escape");
                 await browser.refresh();
                 await browser.acceptAlert();
-                // $("//h3[contains(text(),'Loading')]").waitForDisappear()
+
             }
             catch (err) {
                 allureReporter.addStep("waitAndClick Catch - error.messag - error.name: " + err.message + '|' + err.name, 'failed');
@@ -406,7 +407,7 @@ module.exports = {
     waitUntilElementExist: async function (element, elementLabel) {
         try {
             if (await element.waitForExist()) {
-                allureReporter.addStep(elementLabel + ' element exists', await getScreenshot(), 'passed');
+                allureReporter.addStep(elementLabel + ' webelement exists', await getScreenshot(), 'passed');
                 return true;
             } else {
                 allureReporter.addStep('Element is not existed', await getScreenshot(), 'failed');
