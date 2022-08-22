@@ -1,4 +1,4 @@
-const { waitAndClick, sendKeys } = require("../helpers/customcommands");
+const { waitAndClick, sendKeys, waitForDisappear } = require("../helpers/customcommands");
 const { default: BasePage } = require("./base.page");
 
 
@@ -7,9 +7,11 @@ class BuyersPage extends BasePage {
     get searchKeyWordTxt() { return $('#txtSearchPhrase') }
     get cmdSearchbtn() { return $('#cmdSearch') }
     get openBuyer() { return $('(//a[text()="Open"])[1]') }
-   // get openSearchedRecord() { return $('//a[text()="Open"]') }
+    get openScnList() { return $("(//button[@title='Open'][normalize-space()='Open'])[1]") }
     get buyersReportsPage() { return $('//a[text()="Reports"]') }
-
+    get LoadingGif() {
+        return $("//h3[contains(text(),'Loading')]");   /// //h3[normalize-space()='Loading']
+      }
     async searchBuyer(buyerName) {
         await sendKeys(await this.searchKeyWordTxt, buyerName);
         await waitAndClick(await this.cmdSearchbtn, 'search buyer');
@@ -25,8 +27,13 @@ class BuyersPage extends BasePage {
     }
 
     async openSVCRecord() {
+        await waitForDisappear(await this.LoadingGif);
         await waitAndClick(await this.openBuyer, "Open Searched Record")
+    }
 
+    async openSVCRecordCW() {
+        await waitForDisappear(await this.LoadingGif);
+        await waitAndClick(await this.openScnList, "Open Scenario List Record")
     }
 
     async navigateToBuyersReportsPage() {

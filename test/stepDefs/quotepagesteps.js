@@ -5,29 +5,29 @@ const Flooring_Design_FileName = 'CalculatorBreakdown(Flooring Design_321668).xl
 const WallTile_FileName = 'CalculatorBreakdownWall(Wall Tile Design_93178).xlsx';
 
 
-When(/^The create quote button is clicked in the Buyer Report page$/, function () {
-    quotePage.createQuote();
+When(/^The create quote button is clicked in the Buyer Report page$/, async function () {
+    await quotePage.createQuote();
 })
 
-Then(/^A quote should be successfully created for (.+)$/, function (svcOffering) {
-    quotePage.validateQuoteIsCreated(svcOffering);
+Then(/^A quote should be successfully created for (.+)$/, async function (svcOffering) {
+    await quotePage.validateQuoteIsCreated(svcOffering);
 })
 
-When(/^User Clicks on the Calculator Breakdown Report Link for (.+)$/, function (svcOffering) {
+When(/^User Clicks on the Calculator Breakdown Report Link for (.+)$/, async function (svcOffering) {
     if (svcOffering == 'Flooring') {
-        quotePage.downloadReport();
+        await quotePage.downloadReport();
     } else {
-        quotePage.downloadReportWallTile();
+        await quotePage.downloadReportWallTile();
     }
 })
 
-Then(/^A Calculator breakdown report for the (.+) design scenario is successfully generated$/, function (svcOffering) {
+Then(/^A Calculator breakdown report for the (.+) design scenario is successfully generated$/, async function (svcOffering) {
     if (svcOffering == 'Flooring') {
-        console.log("IN FILE DOWNLOAD")
-        quotePage.validateDownloadedFilesFor('Flooring Design');
+        // console.log("FILE DOWNLOAD---------")
+        await quotePage.validateDownloadedFilesFor('Flooring Design');
         // waitForFileToDownload(Flooring_Design_FileName);
     } else {
-        quotePage.validateDownloadedFilesFor('Wall Tile Design');
+        await quotePage.validateDownloadedFilesFor('Wall Tile Design');
         //  waitForFileToDownload(WallTile_FileName);
     }
 })

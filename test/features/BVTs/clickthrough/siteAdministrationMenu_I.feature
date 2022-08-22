@@ -24,7 +24,6 @@ Feature: HDS Site Administration_I
 		Then the modal for creating new Area type is displayed in the site-level Area Type page
 		And Close "NewArea" Modal
 
-
 	#Area Types-Edit
 	@tc:SA_3002 @clickthrough @siteAdmin
 	Scenario: SA03_Verify_Site_Admin_Area_Types_Edit

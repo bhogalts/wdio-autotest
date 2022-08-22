@@ -16,8 +16,11 @@ Given(/^User navigates to the buyer's scenario options selector Page for (.+) Se
 
 Given(/^User navigates to the Buyer report page for (.+)$/, async function (svcOffering) {
     await buyersPage.navigateToServiceOffering(svcOffering);
-    if ((svcOffering == 'Flooring') || (svcOffering == 'Counter & Wall')) {
+    if ((svcOffering == 'Flooring') ){
         await buyersPage.openSVCRecord();
+    }
+    if ((svcOffering == 'Counter & Wall')) {
+        await buyersPage.openSVCRecordCW();
     }
 })
 

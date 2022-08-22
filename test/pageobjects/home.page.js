@@ -1679,7 +1679,7 @@ class HomePage extends BasePage {
   }
 
   async validateAddDefaultAreaPopUpIsDisplayed() {
-    await expectToBeDisplayed(await this.addDefaultArea, "Add Default Area Modal");
+    await expectToBeDisplayed(await this.addDefaultArea, "Add Default Area");
   }
 
   async validateNewLogoModalIsDisplayed() {

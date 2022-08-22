@@ -46,9 +46,9 @@ class ReportsPage extends BasePage {
         //console.log('browser.getTitle()------------- '+ browser.getTitle())
         if (reportPageHeadingText == undefined) {
             await isElmDisplayed(await this.EmbedPlayer);
-            await markTestPassed("Missing Quantities report")
+            await markTestPassed("report")
         } else if (reportPageHeadingText != undefined && reportPageHeadingText.indexOf('504') == -1) {
-            await markTestFailed("Missing Quantities report")
+            await markTestFailed("report")
         }
 
     }

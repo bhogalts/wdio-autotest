@@ -1,6 +1,8 @@
+import { waitForDebugger } from 'inspector';
+
 const fs = require('fs')
 const allureReporter = require('@wdio/allure-reporter').default
-const { waitAndClick, waitUntilElementIsDisplayed, assertTextPresentOnElement, pauseBrowser } = require("../helpers/customcommands");
+const { waitAndClick, waitUntilElementIsDisplayed, assertTextPresentOnElement, pauseBrowser, waitForDisappear } = require("../helpers/customcommands");
 const { default: BasePage } = require("./base.page");
 
 class QuotePage extends BasePage {
@@ -9,13 +11,26 @@ class QuotePage extends BasePage {
     get quoteCreatedMsg() { return $('#umsg') }
     get downloadBreakdownReport() { return $('#_ctl0_body_hypDLExcel') }
     get downloadBreakdownReportWallTile() { return $('#_ctl0_body_btnCalculatorBreakdownReport') }
+    get LoadingGif() {
+        return $("//h3[contains(text(),'Loading')]");
+    }
+    get CreateQouteGif() {
+        return $("//h3[normalize-space()='Creating Quote']");
+    }
+    get DiagramsGif() {
+        return $("//h3[normalize-space()='Processing Diagrams']");
+    }
+
 
     async createQuote() {
+        await waitForDisappear(await this.LoadingGif)
         await waitAndClick(await this.createQuoteBtn, "Create Quote");
         await waitAndClick(await this.acceptCreateQuote, "Yes Create Quote")
     }
 
     async validateQuoteIsCreated(svcOffering) {
+        await waitForDisappear(await this.CreateQouteGif)
+        await waitForDisappear(await this.DiagramsGif)
         await waitUntilElementIsDisplayed(await this.quoteCreatedMsg, "Quote has been successfully created for " + svcOffering)
     }
 
@@ -28,7 +43,7 @@ class QuotePage extends BasePage {
     }
 
     async validateDownloadedFilesFor(expectedFileName) {
-       await pauseBrowser(10000)
+        await pauseBrowser(10000)
         fs.readdirSync('./Reports/downloads/').forEach(file => {
             if (file.includes(expectedFileName)) {
                 allureReporter.addStep('Validated that the Quote Reports ' + file + ' is downloaded succesfully', 'passed')
