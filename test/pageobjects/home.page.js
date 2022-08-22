@@ -2589,7 +2589,15 @@ class HomePage extends BasePage {
   async clickingOnFirstTracerDiagram() {
     await waitAndClick(await this.firstTracerDiagram, "first tracer diagram");
     //switchToNewWindow("/dc__floorplan_viewer.aspx?subscriberID=75&quoteid=502463&roomGraphID=152429");
-    await closePageWindow("Floor Plan Diagram Tracer")  //switch to new window with page title
+   // await this.closeTracerDiagrm();
+  }
+
+
+
+  async closeTracerDiagrm() {
+    await pauseBrowser(5000);
+    //await expectToHaveTitle('Floor Plan Diagram Tracer');
+    await closePageWindow("Floor Plan Diagram Tracer"); //switch to new window with page title
     await pauseBrowser(500);
   }
 

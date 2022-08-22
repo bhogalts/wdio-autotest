@@ -788,8 +788,8 @@ When(/^the link for the first tracer diagram listed is clicked in the Buyer Repo
     await HomePage.clickingOnFirstTracerDiagram();
 })
 Then(/^A new window for displaying tracer diagram selected from Buyer Report page is loaded$/, async function () {
-    await expectToHaveTitle('Floor Plan Diagram Tracer');
-    switchToPreviousWindow();
+    await HomePage.closeTracerDiagrm()
+         //switchToPreviousWindow();
 })
 When(/^the Current Quote link for (.+) service offering is clicked in the buyer info page$/, async function (Service_Offering) {
     await HomePage.clickingOnCurrentQuoteLinkfor(Service_Offering);

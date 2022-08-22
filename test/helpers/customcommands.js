@@ -28,13 +28,19 @@ async function getScreenshot() {
 
 module.exports = {
 
-    closePageWindow: async function (close = true) {
+    closePageWindow: async function (title = "", isClose = true) {
         try {
             const handles = await browser.getWindowHandles();
+          //  console.log('handles-------------' + handles.length)
             if (handles.length > 1) {
+
                 await browser.switchToWindow(handles[1]);
-                allureReporter.addStep("switched to new window", await getScreenshot(), 'passed')
-                if (close) {
+                //allureReporter.addStep("switched to new window", await getScreenshot(), 'passed')
+
+                await expect(browser).toHaveTitle(title);
+                allureReporter.addStep('Page title displayed: ' + title, await getScreenshot(), 'passed');
+
+                if (isClose) {
                     await browser.closeWindow();
                     await browser.switchToWindow(handles[0]);
                     allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed')
