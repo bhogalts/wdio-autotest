@@ -52,48 +52,23 @@ exports.config = {
         ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
     ],
     capabilities: [
-        // {
-        //     browserName: 'chrome',
-        //     maxInstances: 6,
-        //     //    port: 5555,   // when selenium standalone service used
-        //     acceptInsecureCerts: true,
-        //     'goog:chromeOptions': {
-        //         prefs: {
-        //             'directory_upgrade': true,
-        //             'prompt_for_download': false,
-        //             'download.default_directory': global.downloadDir
-        //         },
-        //         //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
-
-        //         args: [
-        //             '--disable-infobars',
-        //             '--window-size=1920,1080',
-        //             '--headless',
-        //             '--no-sandbox',
-        //             '--disable-gpu',
-        //             '--disable-setuid-sandbox',
-        //             '--disable-dev-shm-usage',
-        //         ],
-        //     }
-        // },
-        // //    ],capabilities: [
         {
-            browserName: 'firefox',
+            browserName: 'chrome',
             maxInstances: 6,
+            //    port: 5555,   // when selenium standalone service used
             acceptInsecureCerts: true,
-            "moz:firefoxOptions": {
+            'goog:chromeOptions': {
                 prefs: {
                     'directory_upgrade': true,
                     'prompt_for_download': false,
                     'download.default_directory': global.downloadDir
                 },
-                "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
-                //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+                //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
+
                 args: [
-                    '--start-maximized',
                     '--disable-infobars',
                     '--window-size=1920,1080',
-                    '--headless',
+                    //'--headless',
                     '--no-sandbox',
                     '--disable-gpu',
                     '--disable-setuid-sandbox',
@@ -101,6 +76,31 @@ exports.config = {
                 ],
             }
         },
+        // //    ],capabilities: [
+        // {
+        //     browserName: 'firefox',
+        //     maxInstances: 6,
+        //     acceptInsecureCerts: true,
+        //     "moz:firefoxOptions": {
+        //         prefs: {
+        //             'directory_upgrade': true,
+        //             'prompt_for_download': false,
+        //             'download.default_directory': global.downloadDir
+        //         },
+        //         "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
+        //         //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+        //         args: [
+        //             '--start-maximized',
+        //             '--disable-infobars',
+        //             '--window-size=1920,1080',
+        //             //'--headless',
+        //             '--no-sandbox',
+        //             '--disable-gpu',
+        //             '--disable-setuid-sandbox',
+        //             '--disable-dev-shm-usage',
+        //         ],
+        //     }
+        // },
         // //],capabilities: [
         // {
         //     browserName: 'MicrosoftEdge',
@@ -285,7 +285,7 @@ exports.config = {
     // ###############################                                      ##################################################
 
     // afterStep: async function (step, scenario, result) {
-    //     await browser.pause(3000)
+    //     await browser.pause(5000)
     // },
 
     // afterStep: function (test, scenario, { error, duration, passed }) {

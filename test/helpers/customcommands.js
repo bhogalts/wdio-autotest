@@ -31,30 +31,54 @@ module.exports = {
     closePageWindow: async function (title = "", isClose = true) {
         const handles = await browser.getWindowHandles();
         try {
-            console.log('handles-------------' + handles.length)
+            console.log('winhandles-------------' + handles.length)
             if (handles.length > 1) {
                 await browser.switchToWindow(handles[1]);
-                //allureReporter.addStep("switched to new window", await getScreenshot(), 'passed')
-                console.log('handles to 11-------------')
-                chaiExpect(await browser.getTitle()).to.include(title);
+
+                chaiExpect(browser.getTitle()).to.include(title);
                 allureReporter.addStep('Page title displayed: ' + title, await getScreenshot(), 'passed');
 
                 if (isClose) {
                     await browser.closeWindow();
-                    console.log('isClose to 11------------- closeWindow()' + isClose)
+                    console.log('closeWindow ------------- :' + isClose)
                     await browser.switchToWindow(handles[0]);
                     allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed')
                 }
 
-            } else {
+            } else
                 allureReporter.addStep("new window is closed", await getScreenshot(), 'passed')
-            }
 
         } catch (error) {
             await browser.switchToWindow(handles[0]);
             allureReporter.addStep("switched window - error: " + error.message, 'failed')
         }
     },
+    closePageWindowUrl: async function (title = "", isClose = true) {
+        const handles = await browser.getWindowHandles();
+        try {
+            console.log('handles-------------' + handles.length)
+            if (handles.length > 1) {
+                await browser.switchToWindow(handles[1]);
+
+                chaiExpect(browser.getUrl()).to.include(title);
+                allureReporter.addStep('Page url displayed: ' + title, await getScreenshot(), 'passed');
+
+                if (isClose) {
+                    await browser.closeWindow();
+                    console.log('closeWindow ------------- :' + isClose)
+                    await browser.switchToWindow(handles[0]);
+                    allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed')
+                }
+            } else
+                allureReporter.addStep("new window is closed", await getScreenshot(), 'passed')
+
+
+        } catch (error) {
+            await browser.switchToWindow(handles[0]);
+            allureReporter.addStep("switched window - error: " + error.message, 'failed')
+        }
+    },
+
     waitAndClick: async function (element, elementLabel = '') {
         try {
             //await element.scrollIntoView();

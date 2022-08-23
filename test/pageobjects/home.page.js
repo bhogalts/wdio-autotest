@@ -36,7 +36,8 @@ import {
   sendKeyStroke,
   dismissTheAlert,
   isAlertPresent,
-  switchCloseWindow
+  switchCloseWindow,
+  closePageWindowUrl
 
 } from "../helpers/customcommands";
 import { default as BasePage } from "./base.page";
@@ -2544,16 +2545,12 @@ class HomePage extends BasePage {
     await (await this.monthlyPaymentButton).scrollIntoView();
     await waitAndClick(await this.monthlyPaymentButton, "monthly payment button");
 
-    await closePageWindow(false);
     //  await switchToNewWindow("/dc__loan_values.aspx");
 
   }
 
   async validateMonthlyPaymentWindowIsDisplayed() {
-   // await expectToBeDisplayed(await this.monthlyPaymentWindow, "monthly payment window");
-    //await browser.closeWindow();
-    //await browser.switchToNewWindow("HDS (QA) - Buyer Information - HDS");
-    await closePageWindow("monthly payment window", true);
+     await closePageWindowUrl("dc__loan_values");
   }
 
   async clickingOnAddAdditionalBuyerButton() {
