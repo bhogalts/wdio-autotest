@@ -9,15 +9,15 @@ Feature: HDS Site Administration_I
 	# ##SITE ADMINISTRATION MENU======================================================
 
 	@tc:SA_3000 @clickthrough @siteAdmin
-	Scenario: SA01_Verify_Site_Admin_Area_Types_page
+	Scenario: SA_I_01_Verify_Site_Admin_Area_Types_page
 		Given HDS Home page is displayed
-		When  Area Types link under Site Administration Menu is clicked
-		Then  Area Typespage is loaded
+		When Area Types link under Site Administration Menu is clicked
+		Then Area Typespage is loaded
 
 
 	#Area Types-New
 	@tc:SA_3001 @clickthrough @bvt @siteAdmin
-	Scenario: SA02_Verify_Site_Admin_Area_Types_New
+	Scenario: SA_I_02_Verify_Site_Admin_Area_Types_New
 		#Given HDS Home page is displayed
 		Given Area Types link under Site Administration Menu is clicked
 		When the New button is clicked in the site-level Area Type page
@@ -26,16 +26,16 @@ Feature: HDS Site Administration_I
 
 	#Area Types-Edit
 	@tc:SA_3002 @clickthrough @siteAdmin
-	Scenario: SA03_Verify_Site_Admin_Area_Types_Edit
+	Scenario: SA_I_03_Verify_Site_Admin_Area_Types_Edit
 		#Given HDS Home page is displayed
 		Given Area Types link under Site Administration Menu is clicked
 		When the Edit button is clicked for a randomly selected AreaType in the site-level Area Type page
 		Then the Area Type editor Modal is displayed in the site-level Area Type page
 		And Close "EditArea" Modal
 
-	#Area Types-Disable
+	#Area Types-DiSA_I_ble
 	@tc:SA_3003 @clickthrough @siteAdmin
-	Scenario: SA04_Verify_Site_Admin_Area_Types_disable
+	Scenario: SA_I_04_Verify_Site_Admin_Area_Types_diSA_I_ble
 		# HDS Home page is displayed
 		Given Area Types link under Site Administration Menu is clicked
 		When the Disable button is clicked for a randomly selected AreaType in the site-level Area Type page
@@ -44,69 +44,68 @@ Feature: HDS Site Administration_I
 
 	# #Area Types-Delete
 	# @tc:2062 @wip @clickthrough @bvt
-	# Scenario: SA04d_Verify_Site_Admin_Area_Types_delete
+	# Scenario: SA_I_04d_Verify_Site_Admin_Area_Types_delete
 	# 	Given HDS Home page is displayed
 	# 		And Area Types link under Site Administration Menu is clicked
 	# 	When the Delete button is clicked for a randomly selected AreaType in the site-level Area Type page
 	# 	Then the modal for deleting an Area type is displayed in the site-level Area Type page
 
 	@tc:SA_3004 @clickthrough @siteAdmin
-	Scenario: SA05_Verify_Site_Admin_Assign_Take_Off_page
+	Scenario: SA_I_05_Verify_Site_Admin_Assign_Take_Off_page
 		Given HDS Home page is displayed
-		When  Assign Take Offs page link under Site Administration Menu is clicked
-		Then  Assign Take Offs page is loaded
+		When Assign Take Offs page link under Site Administration Menu is clicked
+		Then Assign Take Offs page is loaded
 
 
 	#Assign Take Off--Missing Quantities Report
 	@tc:SA_2064 @clickthrough @siteAdmin
-	Scenario: SA06_Verify_Site_Admin_Assign_Take_Off_Missing_Qty's_Rprt_link
+	Scenario: SA_I_06_Verify_Site_Admin_Assign_Take_Off_Missing_Qty's_Rprt_link
 		#Given HDS Home page is displayed
 		When the Missing Quantities Report link in the Site Admin menu is clicked
 		Then the Report Viewer page loaded
 
 	@tc:SA_2083 @clickthrough @siteAdmin
-	Scenario: SA07_Verify_Site_Admin_Assign_Take_Off_Missing_Qty's_Rprt_link
+	Scenario: SA_I_07_Verify_Site_Admin_Assign_Take_Off_Missing_Qty's_Rprt_link
 		#Given HDS Home page is displayed
 		Given the Missing Quantities Report link in the Site Admin menu is clicked
 		When the Report Viewer page loaded
 		Then the Report Viewer is successfully generated
 
 	#Assign Take Offs-Edit
-	@tc:SA_2065 @clickthrough @bvt @siteAdmin
-	Scenario: SA08_Verify_Site_Admin_Assign_Take_Off_page_edit_button
+	@tc:SA_2065 @clickthrough @bvt @siteAdmin11
+	Scenario: SA_I_08_Verify_Site_Admin_Assign_Take_Off_page_edit_button
 		#Given HDS Home page is displayed
 		Given Assign Take Offs page link under Site Administration Menu is clicked
 		When the Edit button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page
 		Then the take Off editor Modal is displayed in the site-level Assign Take Offs list page
 		And Close "EditAssignTakeOff" Modal
 
-
 	#Assign Take Offs-Disable
-	@tc:SA_2067 @clickthrough @siteAdmin
-	Scenario: SA09_Verify_Site_Admin_Assign_Take_Off_page_disable_button
+	@tc:SA_2067 @clickthrough @siteAdmin11
+	Scenario: SA_I_09_Verify_Site_Admin_Assign_Take_Off_page_disable_button
 		# Given HDS Home page is displayed
-		Given  Assign Take Offs page link under Site Administration Menu is clicked
+		Given Assign Take Offs page link under Site Administration Menu is clicked
 		When the Disable button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page
 		Then the Modal for disabling a take off is displayed in the site-level Assign Take Offs list page
 		And Close "DisableAssignTakeOff" Modal
 
 	#Assign Take Offs-Add Take Off
 	@tc:SA_2068 @clickthrough @bvt @siteAdmin
-	Scenario: SA10_Verify_Site_Admin_Assign_Take_Off_page_add_TakeOff_button
+	Scenario: SA_I_10_Verify_Site_Admin_Assign_Take_Off_page_add_TakeOff_button
 		# Given HDS Home page is displayed
-		Given  Assign Take Offs page link under Site Administration Menu is clicked
+		Given Assign Take Offs page link under Site Administration Menu is clicked
 		When the Add take off button is clicked for a randomly selected Area Type in the site-level Assign Take Offs list page
 		Then the Modal for adding a take off is displayed in the site-level Assign Take Offs list page
 		And Close "AddTakeOff" Modal
 
 	@tc:SA_2069 @clickthrough @siteAdmin
-	Scenario: SA11_Verify_Site_Admin_Patterns_page
+	Scenario: SA_I_11_Verify_Site_Admin_Patterns_page
 		Given HDS Home page is displayed
-		When  Patterns link under Site Administration Menu is clicked
-		Then  Patterns page is loaded
+		When Patterns link under Site Administration Menu is clicked
+		Then Patterns page is loaded
 
 	@tc:SA_2070 @clickthrough @siteAdmin
-	Scenario: SA12_Verify_Site_Admin_Patterns_New_Pattern_button
+	Scenario: SA_I_12_Verify_Site_Admin_Patterns_New_Pattern_button
 		#Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		When the New Pattern button is clicked in the site-level Patterns list page
@@ -114,7 +113,7 @@ Feature: HDS Site Administration_I
 		And Close "NewPattern" Modal
 
 	@tc:SA_2071 @clickthrough @bvt @siteAdmin
-	Scenario: SA13_Verify_Site_Admin_Patterns_Edit_button
+	Scenario: SA_I_13_Verify_Site_Admin_Patterns_Edit_button
 		#Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		And Area Type Selected
@@ -124,7 +123,7 @@ Feature: HDS Site Administration_I
 
 	# this scenerio covered in @tc:SA_2073
 	# @tc:2072 @clickthrough @bvt @siteAdmin
-	# Scenario: SA14_Verify_Site_Admin_Patterns_Copy_button
+	# Scenario: SA_I_14_Verify_Site_Admin_Patterns_Copy_button
 	# 	# Given HDS Home page is displayed
 	# 	Given Patterns link under Site Administration Menu is clicked
 	# 	And Area Type Selected
@@ -132,7 +131,7 @@ Feature: HDS Site Administration_I
 	# 	Then the Copy Pattern Modal is displayed in the site-level patterns list page
 
 	@tc:SA_2073 @clickthrough @bvt @siteAdmin
-	Scenario Outline: SA15_Verify_Site_Admin_Patterns_Modals_hide_image
+	Scenario Outline: SA_I_15_Verify_Site_Admin_Patterns_Modals_hide_image
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		And Area Type Selected
@@ -149,7 +148,7 @@ Feature: HDS Site Administration_I
 			| Disable | Disable_Pattern |
 
 	@tc:2074 @clickthrough @siteAdmin @bvt
-	Scenario: SA16_Verify_Site_Admin_Patterns_Edit_uploadNew Image
+	Scenario: SA_I_16_Verify_Site_Admin_Patterns_Edit_uploadNew Image
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		And Area Type Selected
@@ -160,7 +159,7 @@ Feature: HDS Site Administration_I
 
 	###this scenerio covered in @tc:SA_2073
 	@tc:2075_2  @clickthrough @bvt @siteAdmin
-	Scenario: SA17_Verify_Site_Admin_Patterns_Disable_button
+	Scenario: SA_I_17_Verify_Site_Admin_Patterns_Disable_button
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		And Area Type Selected
@@ -169,7 +168,7 @@ Feature: HDS Site Administration_I
 		Then Close "DisablePattern" modal pop-up
 
 	@tc:2075_3 @clickthrough @bvt @siteAdmin
-	Scenario: SA18_Verify_Site_Admin_Patterns_AddNewTakeOff_Button
+	Scenario: SA_I_18_Verify_Site_Admin_Patterns_AddNewTakeOff_Button
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		And Area Type Selected
@@ -178,7 +177,7 @@ Feature: HDS Site Administration_I
 		And Close "AddNewTakeOff" Modal
 
 	@tc:2075_4 @clickthrough @siteAdmin
-	Scenario: SA19_Verify_Site_Admin_Patterns_Tracer_button
+	Scenario: SA_I_19_Verify_Site_Admin_Patterns_Tracer_button
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		And Area Type Selected
@@ -186,21 +185,21 @@ Feature: HDS Site Administration_I
 		Then A new window for editing CW Pattern tracer is opened from the Site-Admin Patterns page
 
 	@tc:2075 @clickthrough @siteAdmin
-	Scenario: SA20_Verify_Tagging_Prod_Categories_page
+	Scenario: SA_I_20_Verify_Tagging_Prod_Categories_page
 		# Given HDS Home page is displayed
-		When  Tagging Product Categories page link under Site Administration Menu is clicked
-		Then  Tagging Product Categories page is loaded
+		When Tagging Product Categories page link under Site Administration Menu is clicked
+		Then Tagging Product Categories page is loaded
 
 	@tc:2076 @clickthrough @siteAdmin
-	Scenario: SA21_Verify_Buyer_Types_page
+	Scenario: SA_I_21_Verify_Buyer_Types_page
 		Given HDS Home page is displayed
-		When  Buyer Types Page link under Site Administration Menu is clicked
-		Then  Buyer Types Page is loaded
+		When Buyer Types Page link under Site Administration Menu is clicked
+		Then Buyer Types Page is loaded
 
 	#Buyer Types - New
 	#46
 	@tc:2077 @clickthrough @siteAdmin
-	Scenario: SA22_Verify_Buyer_Types_page_New_button
+	Scenario: SA_I_22_Verify_Buyer_Types_page_New_button
 		# Given HDS Home page is displayed
 		And Buyer Types Page link under Site Administration Menu is clicked
 		When the New button is clicked in the Buyer Type list page
@@ -210,7 +209,7 @@ Feature: HDS Site Administration_I
 	#Buyer Types - Edit
 	#47
 	@tc:2078 @clickthrough @bvt @siteAdmin
-	Scenario: SA23_Verify_Buyer_Types_page_Open
+	Scenario: SA_I_23_Verify_Buyer_Types_page_Open
 		Given HDS Home page is displayed
 		And Buyer Types Page link under Site Administration Menu is clicked
 		When the Open button is clicked for a randomly selected Buyer type in the Buyer Types list page

@@ -9,15 +9,15 @@ Feature: Community_Management_I
 
 	#Communities list
 	#105
-	@tc:300 @clickthrough @CM
-	Scenario: CM01_Verify_Comm_Communities_List page
+	@tc:300 @clickthrough @CommManagement @CM
+	Scenario: CM_I_01_Verify_Comm_Communities_List page
 		Given HDS Home page is displayed
 		When  Communities page link under Community Management Menu is clicked
 		Then  Communities page of the Community Management Menu is loaded
-	#  CM - Open
+	
 	#111
-	@tc:301 @clickthrough @CM
-	Scenario Outline: CM02_Verify_Comm_HomePage
+	@tc:301 @clickthrough @CommManagement @CM
+	Scenario Outline: CM_I_02_Verify_Comm_HomePage
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -32,8 +32,8 @@ Feature: Community_Management_I
 	# #CM - Open  - Calculation Setup (tab)
 	# #CM - Open  - Contact Setup (tab)
 	# #CM - Open  - Service Offerings (tab)
-	@tc:302 @clickthrough @CM
-	Scenario Outline: CM03_Verify_Comm_HomePage_Tabs
+	@tc:302 @clickthrough @CommManagement @CM
+	Scenario Outline: CM_I_03_Verify_Comm_HomePage_Tabs
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -49,8 +49,8 @@ Feature: Community_Management_I
 			| Service Offerings | Westford 3s PH 2 | Service Offerings:           |
 
 	#CM - Open - Community Setup - Add Contact - Add New Contact
-	@tc:303 @clickthrough @bvt @CM
-	Scenario Outline: CM04_Verify_Comm_HomePage_ContactSetup_Add_New_Contact
+	@tc:303 @clickthrough @CommManagement @bvt @CM
+	Scenario Outline: CM_I_04_Verify_Comm_HomePage_ContactSetup_Add_New_Contact
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -63,8 +63,8 @@ Feature: Community_Management_I
 
 	#Builders (Community Management)
 	#101
-	@tc:304 @clickthrough  @CM
-	Scenario: CM05_Verify_Comm_Builders
+	@tc:304 @clickthrough @CommManagement  @CM
+	Scenario: CM_I_05_Verify_Comm_Builders
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When the Builders Link is clicked under community management
@@ -72,8 +72,8 @@ Feature: Community_Management_I
 
 	# #Builders - Open (Community Management)
 	# #102
-	@tc:305 @clickthrough @CM
-	Scenario: CM06_Verify_Comm_Builders_Open
+	@tc:305 @clickthrough @CommManagement @CM
+	Scenario: CM_I_06_Verify_Comm_Builders_Open
 		#Given HDS Home page is displayed
 		Given the Builders Link is clicked under community management
 		When the Open button is clicked for the first builder listed in the Community Builders list page
@@ -82,8 +82,8 @@ Feature: Community_Management_I
 
 	#Builders - New (Community Management)
 	#104
-	@tc:306 @clickthrough @CM
-	Scenario: CM07_Verify_Comm_Builders_New
+	@tc:306 @clickthrough @CommManagement @CM
+	Scenario: CM_I_07_Verify_Comm_Builders_New
 		#Given HDS Home page is displayed
 		Given the Builders Link is clicked under community management
 		When the New button is clicked in the Community builders list page
@@ -91,8 +91,8 @@ Feature: Community_Management_I
 
 	#CM - Open - Community Setup - Add New cutoff
 	#119
-	@tc:307 @clickthrough @bvt @CM
-	Scenario Outline: CM08_Verify_Comm_HomePage_Add_New_Cutoff
+	@tc:307 @clickthrough @CommManagement @bvt @CM
+	Scenario Outline: CM_I_08_Verify_Comm_HomePage_Add_New_Cutoff
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -104,8 +104,8 @@ Feature: Community_Management_I
 
 	#CM - Open - Community Setup -Open LSO cutff
 	#12
-	@tc:308 @clickthrough @CM
-	Scenario: CM09_Verify_Comm_HomePage_Open_LSO_Cutoff
+	@tc:308 @clickthrough @CommManagement @CM
+	Scenario: CM_I_09_Verify_Comm_HomePage_Open_LSO_Cutoff
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -117,8 +117,8 @@ Feature: Community_Management_I
 
 	#CM - Open - Prod Setup
 	#121
-	@tc:309 @clickthrough @bvt @CM
-	Scenario: CM10_Verify_Comm_ProdSetupPage
+	@tc:309 @clickthrough @CommManagement @bvt @CM
+	Scenario: CM_I_10_Verify_Comm_ProdSetupPage
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -130,8 +130,8 @@ Feature: Community_Management_I
 
 	#CM - Open - Prod Setup	- Open
 	#121
-	@tc:310 @clickthrough @CM
-	Scenario: CM11_Verify_Comm_ProdSetupPage_Open
+	@tc:310 @clickthrough @CommManagement @CM
+	Scenario: CM_I_11_Verify_Comm_ProdSetupPage_Open
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -144,8 +144,8 @@ Feature: Community_Management_I
 
 	#CM - Open - Prod Setup	- Open
 	#121
-	@tc:311 @clickthrough @bvt @CM
-	Scenario Outline: CM12_Verify_Comm_ProdSetupPage_Open_ViewHistory
+	@tc:311 @clickthrough @CommManagement @bvt @CM
+	Scenario Outline: CM_I_12_Verify_Comm_ProdSetupPage_Open_ViewHistory
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -159,8 +159,8 @@ Feature: Community_Management_I
 
 	#CM - Open - Standards Setup
 	#126
-	@tc:2193 @clickthrough @CM
-	Scenario Outline: CM13_Verify_Comm_Standard_Setup_page
+	@tc:2193 @clickthrough @CommManagement @CM
+	Scenario Outline: CM_I_13_Verify_Comm_Standard_Setup_page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -173,7 +173,7 @@ Feature: Community_Management_I
 	#CM - Open - Standards Setup - Edit
 	#127
 	@tc:2194 @clickthrough
-	Scenario Outline: CM14_Verify_Comm_Standard_Setup_page_edit_Prod
+	Scenario Outline: CM_I_14_Verify_Comm_Standard_Setup_page_edit_Prod
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -187,8 +187,8 @@ Feature: Community_Management_I
 
 	#CM - Open - Standards Setup - Add Product
 	#128
-	@tc:2195 @clickthrough
-	Scenario Outline: CM16_Verify_Comm_Standard_Setup_page_Add_Products
+	@tc:2195 @clickthrough @CommManagement @CommManagement17
+	Scenario Outline: CM_I_16_Verify_Comm_Standard_Setup_page_Add_Products
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -201,9 +201,9 @@ Feature: Community_Management_I
 
 	#CM - Open - Standards Setup - Flring Stndard prods (tab)
 	#130
-	@tc:2196 @clickthrough @bvt @CM
-	Scenario Outline: CM17_Verify_Comm_Standard_Setup_page_Flooring_Tab
-		#Given HDS Home page is displayed
+	@tc:2196 @clickthrough @CommManagement @bvt @CommManagement17
+	Scenario Outline: CM_I_17_Verify_Comm_Standard_Setup_page_Flooring_Tab
+		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Standards Setup link under Community Management
@@ -216,8 +216,8 @@ Feature: Community_Management_I
 			| edge_tab     | edge_types        | Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans
-	@tc:2197 @clickthrough  @CM
-	Scenario Outline: CM18_Verify_Comm_FloorPlan_Page
+	@tc:2197 @clickthrough @CommManagement  @CM
+	Scenario Outline: CM_I_18_Verify_Comm_FloorPlan_Page
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -228,8 +228,8 @@ Feature: Community_Management_I
 			| Westford 3s PH 2 |
 
 	#CM - Open - Flooring Group Setup
-	@tc:2198 @clickthrough  @CM
-	Scenario Outline: CM19_Verify_Comm_FlrngGrpSetUp_Page
+	@tc:2198 @clickthrough @CommManagement  @CM
+	Scenario Outline: CM_I_19_Verify_Comm_FlrngGrpSetUp_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -240,8 +240,8 @@ Feature: Community_Management_I
 			| Westford 3s PH 2 |
 
 	#CM - Open - LifeStyle Option
-	@tc:2199 @clickthrough @CM2
-	Scenario Outline: CM20_Verify_Comm_LSO_list_Page
+	@tc:2199 @clickthrough @CommManagement @CM2
+	Scenario Outline: CM_I_20_Verify_Comm_LSO_list_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -253,8 +253,8 @@ Feature: Community_Management_I
 
 	#CM - Open - LifeStyle Options  - Open
 	#169
-	@tc:2200 @clickthrough @bvt
-	Scenario Outline: CM21_Verify_Comm_LSO_list_Page_Open
+	@tc:2200 @clickthrough @CommManagement @bvt
+	Scenario Outline: CM_I_21_Verify_Comm_LSO_list_Page_Open
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -267,8 +267,8 @@ Feature: Community_Management_I
 
 	#CM - Open - LifeStyle Options  - New
 	#167
-	@tc:2201 @clickthrough @CM2
-	Scenario Outline: CM22_Verify_Comm_LSO_list_Page_New
+	@tc:2201 @clickthrough @CommManagement @CM2
+	Scenario Outline: CM_I_22_Verify_Comm_LSO_list_Page_New
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -279,9 +279,9 @@ Feature: Community_Management_I
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-	# CM - Open - LifeStyle Options - all
-	@tc:2202 @clickthrough @CM2
-	Scenario Outline: CM23_Verify_Comm_LSO_all_options
+	# LifeStyle Options - all
+	@tc:2202 @clickthrough @CommManagement @CM2
+	Scenario Outline: CM_I_23_Verify_Comm_LSO_all_options
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -296,8 +296,8 @@ Feature: Community_Management_I
 
 	#  CM - Open - LifeStyle Options Export  - View Options
 	#173
-	@tc:2203 @clickthrough @communityManagement
-	Scenario Outline: CM24_Verify_Comm_LSO_Option_Export_ViewOption_button
+	@tc:2203 @clickthrough @CommManagement @communityManagement
+	Scenario Outline: CM_I_24_Verify_Comm_LSO_Option_Export_ViewOption_button
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -310,8 +310,8 @@ Feature: Community_Management_I
 
 	#CM - Open - LifeStyle Options   -  Plan Export - View Options
 	#177
-	@tc:2204 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM25_Verify_Comm_LSO_Plan_Export_ViewOption_button
+	@tc:2204 @clickthrough @CommManagement @bvt @communityManagement
+	Scenario Outline: CM_I_25_Verify_Comm_LSO_Plan_Export_ViewOption_button
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -323,8 +323,8 @@ Feature: Community_Management_I
 			| Westford 3s PH 2 | plan_export |
 
 	#CM - Open - Homesites
-	@tc:2205 @clickthrough @communityManagement
-	Scenario Outline: CM26_Verify_Comm_Homesite_Setup_Page
+	@tc:2205 @clickthrough @CommManagement @communityManagement
+	Scenario Outline: CM_I_26_Verify_Comm_Homesite_Setup_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -335,8 +335,8 @@ Feature: Community_Management_I
 			| Westford 3s PH 2 |
 
 	#CM - Open - Homesites   - Open
-	@tc:2206 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM27_Verify_Comm_Homesite_Setup_Page_Edit
+	@tc:2206 @clickthrough @CommManagement @bvt @communityManagement
+	Scenario Outline: CM_I_27_Verify_Comm_Homesite_Setup_Page_Edit
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -348,8 +348,8 @@ Feature: Community_Management_I
 			| Westford 3s PH 2 |
 
 	#CM - Open - Homesites   - New
-	@tc:2207 @clickthrough @communityManagement
-	Scenario Outline: CM28_Verify_Comm_Homesite_Setup_Page_New
+	@tc:2207 @clickthrough @CommManagement @communityManagement
+	Scenario Outline: CM_I_28_Verify_Comm_Homesite_Setup_Page_New
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -361,8 +361,8 @@ Feature: Community_Management_I
 			| Westford 3s PH 2 |
 
 	#CM - Open - Copy Utilities
-	@tc:2208 @clickthrough @communityManagement
-	Scenario Outline: CM29_Verify_Comm_Copy_Utilities_Page
+	@tc:2208 @clickthrough @CommManagement @communityManagement
+	Scenario Outline: CM_I_29_Verify_Comm_Copy_Utilities_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -373,8 +373,8 @@ Feature: Community_Management_I
 			| Westford 3s PH 2 |
 
 	#CM - Open - Flooring Extra rules
-	@tc:2209 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM30_Verify_Comm_Flring_Extra_Rules_Page
+	@tc:2209 @clickthrough @CommManagement @bvt @communityManagement
+	Scenario Outline: CM_I_30_Verify_Comm_Flring_Extra_Rules_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -385,8 +385,8 @@ Feature: Community_Management_I
 			| Westford 3s PH 2 |
 
 	#CM - Open - Flooring Extra rules - New
-	@tc:2210 @clickthrough  @communityManagement
-	Scenario Outline: CM31_Verify_Comm_Flring_ExtraRules_New_Page
+	@tc:2210 @clickthrough @CommManagement  @communityManagement
+	Scenario Outline: CM_I_31_Verify_Comm_Flring_ExtraRules_New_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -398,8 +398,8 @@ Feature: Community_Management_I
 			| Westford 3s PH 2 |
 
 	#CM - Open - Flooring Extra rules - Edit
-	@tc:2211 @clickthrough  @communityManagement
-	Scenario Outline: CM32_Verify_Comm_Flring_ExtraRules_Open
+	@tc:2211 @clickthrough @CommManagement  @communityManagement
+	Scenario Outline: CM_I_32_Verify_Comm_Flring_ExtraRules_Open
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -412,7 +412,7 @@ Feature: Community_Management_I
 
 	# #CM - Open - Flooring Extra rules - New - Select a Product
 	# @tc:2211 @clickthrough
-	# Scenario: CM33_Verify_Comm_Flring_ExtraRules_New_SelctProduct
+	# Scenario: CM_I_33_Verify_Comm_Flring_ExtraRules_New_SelctProduct
 	# 	Given HDS Home page is displayed
 	# 		And Communities list page is opened
 	# 		And User opens community named Bella Fiore-25522250000
@@ -423,8 +423,8 @@ Feature: Community_Management_I
 
 
 	#CM - Open - Flooring Extra rules - New - Change Plans and Take offs
-	@tc:2212 @clickthrough @communityManagement @CM34
-	Scenario: CM34_Verify_Comm_Flring_ExtraRules_New_ChangePlansAndTakeOffs
+	@tc:2212 @clickthrough @CommManagement @communityManagement @CM34
+	Scenario: CM_I_34_Verify_Comm_Flring_ExtraRules_New_ChangePlansAndTakeOffs
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -439,7 +439,7 @@ Feature: Community_Management_I
 
 	# # CM - Open - Flooring Extra rules - Edit - Change
 	# @tc:2213 @clickthrough
-	# Scenario: CM35_Verify_Comm_Flring_ExtraRules_Open_ChangeBttn
+	# Scenario: CM_I_35_Verify_Comm_Flring_ExtraRules_Open_ChangeBttn
 	# 	Given HDS Home page is displayed
 	# 		And Communities list page is opened
 	# 		And User opens community named Bella Fiore-25522250000
@@ -449,8 +449,8 @@ Feature: Community_Management_I
 	# 	Then the flooring Extra Selector dialog is displayed in the Flooring Extra Rules Editor Page
 
 	#CM - Open - Flooring Extra rules - Edit - Change Plans and Take offs
-	@tc:2214 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM36_Verify_Comm_Flring_ExtraRules_Open_ChangePlansAndTakeOffs
+	@tc:2214 @clickthrough @CommManagement @bvt @communityManagement
+	Scenario Outline: CM_I_36_Verify_Comm_Flring_ExtraRules_Open_ChangePlansAndTakeOffs
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>

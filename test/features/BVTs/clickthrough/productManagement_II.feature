@@ -7,18 +7,16 @@ Feature: HDS Product Management_II
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-
-
 	#### Catalog Search
 
 	@tc:2112 @clickthrough @productManagement
 	# 86 Global HDS Catalog Search - HDS
-	Scenario: PM01_Verify_Global_HDS_Catalog_Search
+	Scenario: PM_II_01_Verify_Global_HDS_Catalog_Search
 		# Given HDS Home page is displayed
 		When  Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then  Global HDS Catalog Search List page is loaded
 
-	# Scenario: PM02_Verify_Global_HDS_Catalog_Search_for_SAPNumber
+	# Scenario: PM_II_02_Verify_Global_HDS_Catalog_Search_for_SAPNumber
 	# 	# Given HDS Home page is displayed
 	# 	When  Global HDS Catalog Search List page link under Product Management Menu is clicked
 	# 	Then Global HDS Catalog Search List page is loaded
@@ -29,7 +27,7 @@ Feature: HDS Product Management_II
 	### tested all pass above Tan
 	# 	#05EE
 	@tc:2113 @clickthrough @productManagement
-	Scenario: PM03_Verify_Global_HDS_Catalog_Search_for_Style_Number
+	Scenario: PM_II_03_Verify_Global_HDS_Catalog_Search_for_Style_Number
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
@@ -38,14 +36,14 @@ Feature: HDS Product Management_II
 
 	#F70ACCE
 	@tc:2114 @clickthrough @bvt @productManagement
-	Scenario: PM04_Verify_Global_HDS_Catalog_Search_for_Style_Type
+	Scenario: PM_II_04_Verify_Global_HDS_Catalog_Search_for_Style_Type
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
 		And  Write COMMERCIAL LEVEL CUT LOOP on Style Type textbox and Searched
 		And verify the search filter products according to the given keyword for Style Type
 
-	# Scenario: PM05_Verify_Global_HDS_Catalog_Search_for_Sales_Description
+	# Scenario: PM_II_05_Verify_Global_HDS_Catalog_Search_for_Sales_Description
 	# 	# Given HDS Home page is displayed
 	# 	When Global HDS Catalog Search List page link under Product Management Menu is clicked
 	# 	Then Global HDS Catalog Search List page is loaded
@@ -53,7 +51,7 @@ Feature: HDS Product Management_II
 
 	# 	#THRESHOLD
 	@tc:2115 @clickthrough @productManagement
-	Scenario: PM06_Verify_Global_HDS_Catalog_Search_for_Style_Name
+	Scenario: PM_II_06_Verify_Global_HDS_Catalog_Search_for_Style_Name
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
@@ -61,7 +59,7 @@ Feature: HDS Product Management_II
 		And verify the search filter products according to the given keyword for Style Name
 
 	@tc:2116 @clickthrough @bvt @productManagement
-	Scenario: PM07_Verify_Global_HDS_Catalog_Search_for_Vendor
+	Scenario: PM_II_07_Verify_Global_HDS_Catalog_Search_for_Vendor
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
@@ -69,7 +67,7 @@ Feature: HDS Product Management_II
 		And verify the search filter products according to the given keyword for vendor
 
 	@tc:2117 @clickthrough @productManagement
-	Scenario: PM08_Verify_Global_HDS_Catalog_Search_for_ILG_Number
+	Scenario: PM_II_08_Verify_Global_HDS_Catalog_Search_for_ILG_Number
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
@@ -78,7 +76,7 @@ Feature: HDS Product Management_II
 
 
 	@tc:2118 @clickthrough @productManagement
-	Scenario: PM09_Verify_Global_HDS_Catalog_Search_for_Product_Category
+	Scenario: PM_II_09_Verify_Global_HDS_Catalog_Search_for_Product_Category
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
@@ -86,7 +84,7 @@ Feature: HDS Product Management_II
 		And verify the search filter products according to the given keyword for Product Category
 
 	@tc:2119 @clickthrough @bvt @productManagement
-	Scenario: PM10_Verify_Global_HDS_Catalog_Search_for_Color_Name
+	Scenario: PM_II_10_Verify_Global_HDS_Catalog_Search_for_Color_Name
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
@@ -96,7 +94,7 @@ Feature: HDS Product Management_II
 	#Product Report
 	#88
 	@tc:21200 @clickthrough  @productManagement
-	Scenario: PM11_Verify_Prod_Mgmt_Product_Types_List_page
+	Scenario: PM_II_11_Verify_Prod_Mgmt_Product_Types_List_page
 		# Given HDS Home page is displayed
 		When  Product Reports page link under Product Management Menu is clicked
 		Then  Product Reports page is loaded
@@ -104,7 +102,7 @@ Feature: HDS Product Management_II
 	#Product Report
 	#88
 	@tc:21201 @clickthrough @bvt @productManagement
-	Scenario: PM12_Verify_Prod_Mgmt_Product_Types_List_page
+	Scenario: PM_II_12_Verify_Prod_Mgmt_Product_Types_List_page
 		# Given HDS Home page is displayed
 		Given Product Reports page link under Product Management Menu is clicked
 		And Product Reports page is loaded
@@ -114,7 +112,7 @@ Feature: HDS Product Management_II
 	#Product Type
 	#88
 	@tc:2120 @clickthrough @productManagement
-	Scenario: PM13_Verify_Prod_Mgmt_Product_Types_List_page
+	Scenario: PM_II_13_Verify_Prod_Mgmt_Product_Types_List_page
 		# Given HDS Home page is displayed
 		When  Product Types page link under Product Management Menu is clicked
 		Then  Product Types  page is loaded
@@ -122,14 +120,14 @@ Feature: HDS Product Management_II
 	#Product Type - Open
 	#89
 	@tc:2121 @clickthrough @productManagement
-	Scenario: PM14_Verify_Prod_Mgmt_Product_Types_Editor_page
+	Scenario: PM_II_14_Verify_Prod_Mgmt_Product_Types_Editor_page
 		# Given HDS Home page is displayed
 		Given Product Types page link under Product Management Menu is clicked
 		When the Open button for the first product type in the product types list page is clicked
 		Then  Product Types Editor page is loaded
 
 	@tc:21210 @clickthrough @bvt @productManagement
-	Scenario: PM15_Verify_Prod_Mgmt_Product_Types_Editor_page
+	Scenario: PM_II_15_Verify_Prod_Mgmt_Product_Types_Editor_page
 		# Given HDS Home page is displayed
 		Given Product Types page link under Product Management Menu is clicked
 		And the Open button for the first product type in the product types list page is clicked
@@ -150,14 +148,14 @@ Feature: HDS Product Management_II
 	##Product Type - New
 	#90
 	@tc:2122 @clickthrough  @productManagement
-	Scenario: PM16_Verify_Prod_Mgmt_Product_Types_List_page_New
+	Scenario: PM_II_16_Verify_Prod_Mgmt_Product_Types_List_page_New
 		# Given HDS Home page is displayed
 		Given Product Types page link under Product Management Menu is clicked
 		When the New button in the Product Type list page is clicked
 		Then  Product Types Editor page is loaded
 
 	@tc:2123 @clickthrough  @productManagement
-	Scenario: PM17_Verify_Prod_Mgmt_Install_Methods_page
+	Scenario: PM_II_17_Verify_Prod_Mgmt_Install_Methods_page
 		# Given HDS Home page is displayed
 		When  Install Methods page link under Product Management Menu is clicked
 		Then  Install Methods list page is loaded
@@ -166,7 +164,7 @@ Feature: HDS Product Management_II
 	@tc:2124 @clickthrough @bvt @productManagement
 	#Install Methods - Open
 	#93
-	Scenario: PM18_Verify_Prod_Mgmt_Install_Methods_Editor_Page
+	Scenario: PM_II_18_Verify_Prod_Mgmt_Install_Methods_Editor_Page
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When the Open button for the first Install method is clicked in the Install methods page
@@ -175,7 +173,7 @@ Feature: HDS Product Management_II
 	#Install Methods - New
 	#94
 	@tc:2125 @clickthrough  @productManagement
-	Scenario: PM19_Verify_Prod_Mgmt_Install_Methods_page_New
+	Scenario: PM_II_19_Verify_Prod_Mgmt_Install_Methods_page_New
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When the New button is clicked in the Install Methods list page
@@ -184,7 +182,7 @@ Feature: HDS Product Management_II
 	#Install Methods - New
 	#94
 	@tc:21250 @clickthrough1 @productManagement
-	Scenario: PM20_Verify_Prod_Mgmt_Install_Methods_page_Import_Export_XLS
+	Scenario: PM_II_20_Verify_Prod_Mgmt_Install_Methods_page_Import_Export_XLS
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When Import or Export XLS button is clicked in the Product Install Methods list page
@@ -194,7 +192,7 @@ Feature: HDS Product Management_II
 	#Install Methods - New
 	#94
 	@tc:21251 @clickthrough @bvt @productManagement
-	Scenario: PM21_Verify_Prod_Mgmt_Install_Methods_page_Export_To_XLS
+	Scenario: PM_II_21_Verify_Prod_Mgmt_Install_Methods_page_Export_To_XLS
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When Export XLS button is clicked in the Product Install Methods list page
@@ -203,7 +201,7 @@ Feature: HDS Product Management_II
 	#Install Methods - Open -  View history
 	#96
 	@tc:2126 @clickthrough @productManagement
-	Scenario: PM22_Verify_Prod_Mgmt_Install_Methods_Editor_ViewHistory
+	Scenario: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Editor_ViewHistory
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		And the Open button for the first Install method is clicked in the Install methods page
@@ -211,7 +209,7 @@ Feature: HDS Product Management_II
 		Then the Install Method History page is loaded
 
 	@tc:2127 @clickthrough @bvt @productManagement
-	Scenario Outline: PM21_Verify_Prod_Mgmt_Install_Methods_Group_pages
+	Scenario Outline: PM_II_21_Verify_Prod_Mgmt_Install_Methods_Group_pages
 		# Given HDS Home page is displayed
 		When  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		Then  the <ServiceOffering> Install Methods Group page is loaded
@@ -221,7 +219,7 @@ Feature: HDS Product Management_II
 			| Flooring        |
 
 	@tc:2128 @clickthrough @bvt @productManagement
-	Scenario Outline: PM22_Verify_Prod_Mgmt_Install_Methods_Group_pg_Edit_bttn_FL
+	Scenario Outline: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Group_pg_Edit_bttn_FL
 		# Given HDS Home page is displayed
 		Given  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		When the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring
@@ -231,7 +229,7 @@ Feature: HDS Product Management_II
 			| Flooring        |
 
 	@tc:2129 @clickthrough @productManagement
-	Scenario Outline: PM22_Verify_Prod_Mgmt_Install_Methods_Group_pg_Edit_bttn
+	Scenario Outline: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Group_pg_Edit_bttn
 		# Given HDS Home page is displayed
 		Given  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		When the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for CW
@@ -241,7 +239,7 @@ Feature: HDS Product Management_II
 			| Counter & Wall  |
 
 	@tc:2130 @clickthrough @productManagement
-	Scenario Outline: PM23_Verify_Prod_Mgmt_Install_Methods_Group_pg_delete_bttn_CW
+	Scenario Outline: PM_II_23_Verify_Prod_Mgmt_Install_Methods_Group_pg_delete_bttn_CW
 		# Given HDS Home page is displayed
 		Given  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		When the Delete button is clicked for a randomly selected Install Method Group in the Install Method group page for CW
@@ -251,7 +249,7 @@ Feature: HDS Product Management_II
 			| Counter & Wall  |
 
 	@tc:2131 @clickthrough @productManagement
-	Scenario Outline: PM24_Verify_Prod_Mgmt_Install_Methods_Group_pg_delete_bttn_Flooring
+	Scenario Outline: PM_II_24_Verify_Prod_Mgmt_Install_Methods_Group_pg_delete_bttn_Flooring
 		# Given HDS Home page is displayed
 		Given  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		When the Delete button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring

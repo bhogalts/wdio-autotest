@@ -6,19 +6,20 @@ Feature: HDS Administration Menu
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-## ## All test passed Tanvir
+	## ##All test passed Tanvir
 
 	# ##ADMINISTRATION MENU======================================================
+
 	@tc:200 @clickthrough @admin
 	Scenario: AM01_Verify_Admin_Subscriber_Settings_page
 		# Given HDS Home page is displayed
-		Given  Subscriber Settings page link under Administration Menu is clicked
-		Then  Subscriber Settings page is loaded
+		Given Subscriber Settings page link under Administration Menu is clicked
+		Then Subscriber Settings page is loaded
 
 	@tc:201 @clickthrough @bvt @admin
 	# #Subscriber Settings - Company setup - Flooring DD (max IM wast factore)
 	# #Subscriber Settings - Company setup - CW DD (max IM wast factore)
-	Scenario Outline: AM02_Verify_Admin_Subscriber_Settings_page_MaxIM waste factor drop down bttn
+	Scenario Outline: AM02_Verify_Admin_Subscriber_Settings_page_MaxIM_waste_factor_dropdown_button
 		# Given HDS Home page is displayed
 		Given Subscriber Settings page link under Administration Menu is clicked
 		And the Global Settings Tab is clicked
@@ -52,12 +53,11 @@ Feature: HDS Administration Menu
 		Then ERP Modal is closed
 
 	@tc:204 @clickthrough @bvt @admin
-	Scenario Outline: AM05_Verify_Admin_Subscriber_Settings_page_tabs
+	Scenario Outline: AM05_Verify_Admin_Subscriber_Settings_for_different_tabs
 		#Given HDS Home page is displayed
 		Given Subscriber Settings page link under Administration Menu is clicked
 		When the <SubscriberSettingsPageTab> tab is clicked in the Subscriber Settings page
 		Then the panel for <SubscriberSettingsPageTab> tab is displayed in the Subscriber Settings page
-
 		Examples:
 			| SubscriberSettingsPageTab |
 			| Company Setup             |
@@ -65,17 +65,19 @@ Feature: HDS Administration Menu
 			| Report Setup              |
 			| Features                  |
 			| ERP                       |
-	@tc:205 @clickthrough @admin
-	Scenario Outline: AM05_Verify_Admin_Subscriber_Settings_page_tabs
-		# Given HDS Home page is displayed
-		Given Subscriber Settings page link under Administration Menu is clicked
-		When the Global Settings Tab is clicked
 
-	@tc:206 @clickthrough  @admin
+	# ### duplicate of AM_05 and AM21
+	# @tc:205 @clickthrough @admin
+	# Scenario Outline: AM05_Verify_Admin_Subscriber_Settings_page_tabs
+	# 	# Given HDS Home page is displayed
+	# 	Given Subscriber Settings page link under Administration Menu is clicked
+	# 	When the Global Settings Tab is clicked
+
+	@tc:206 @clickthrough @admin
 	Scenario: AM06_Verify_Pattern_Availability_page
 		# Given HDS Home page is displayed
-		Given  Pattern Availability page link under Administration Menu is clicked
-		Then  Pattern Availability page is loaded
+		Given Pattern Availability page link under Administration Menu is clicked
+		Then Pattern Availability page is loaded
 
 	## issue :  (Page.captureScreenshot): Unable to capture screenshot at last step
 	@tc:AM_210 @clickthrough @admin
@@ -86,16 +88,15 @@ Feature: HDS Administration Menu
 		Then Expand All button is clicked pattren images appear for every block
 		Then Collapse All button is clicked pattren images disappear for every block
 
-	# All below pass -------------------
 	@tc:207 @clickthrough @admin
 	Scenario: AM08_Verify_Admin_Flooring_Groups_listpage
 		# Given HDS Home page is displayed
-		Given  Flooring Groups page link under Administration Menu is clicked
-		Then  Flooring Groups page is loaded
+		Given Flooring Groups page link under Administration Menu is clicked
+		Then Flooring Groups page is loaded
 
 	#Flooring Groups - New
 	@tc:208 @clickthrough @bvt @admin
-	Scenario: AM09_Verify_Admin_Flooring_Groups_New_Bttn
+	Scenario: AM09_Verify_Admin_Flooring_Groups_New_Button
 		# Given HDS Home page is displayed
 		Given Flooring Groups page link under Administration Menu is clicked
 		When the New button is clicked in the in the Flooring Groups list page under Administration Menu
@@ -103,7 +104,7 @@ Feature: HDS Administration Menu
 
 	#Flooring Groups - Open
 	@tc:209 @clickthrough @admin
-	Scenario: AM10_Verify_Admin_Flooring_Groups_pg_Open
+	Scenario: AM10_Verify_Admin_Flooring_Groups_page_Open
 		# Given HDS Home page is displayed
 		Given Flooring Groups page link under Administration Menu is clicked
 		When the Open button is clicked for a randomly selected group in the flooring group list page
@@ -121,20 +122,20 @@ Feature: HDS Administration Menu
 	@tc:2011 @clickthrough  @admin
 	Scenario: AM12_Verify_Diagram_Colors_page
 		# Given HDS Home page is displayed
-		Given  Diagram Colors page link under Administration Menu is clicked
-		Then  Diagram Colors page is loaded
+		Given Diagram Colors page link under Administration Menu is clicked
+		Then Diagram Colors page is loaded
 
 	@tc:2012 @clickthrough @admin
 	Scenario: AM13_Verify_Admin_About_page
 		# Given HDS Home page is displayed
-		Given  About page link under Administration Menu is clicked
-		Then  About page is loaded
+		Given About page link under Administration Menu is clicked
+		Then About page is loaded
 
 	@tc:2013 @clickthrough   @admin
 	Scenario Outline: AM14_Verify_Admin_Design_Extras
 		# Given HDS Home page is displayed
-		Given  Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
-		Then  Design Extras page is loaded
+		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
+		Then Design Extras page is loaded
 		Examples:
 			| ServiceOffering |
 			| Flooring        |
@@ -145,7 +146,7 @@ Feature: HDS Administration Menu
 	# 66
 	Scenario Outline: AM15_Verify_Admin_Design_Extras_Open
 		# Given HDS Home page is displayed
-		Given  Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
+		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		When the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page
 		Then the design extra editor panel is displayed in the subscriber design extra page
 		Examples:
@@ -157,7 +158,7 @@ Feature: HDS Administration Menu
 	@tc:2015 @clickthrough  @admin
 	Scenario Outline: AM16_Verify_Admin_Design_Extras_New
 		# Given HDS Home page is displayed
-		Given  Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
+		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		When the New button is clicked in the subscriber Design Extra list page
 		Then the design extra editor panel is displayed in the subscriber design extra page
 		Examples:
@@ -178,9 +179,9 @@ Feature: HDS Administration Menu
 	#Design Extras - Open - Cancel
 	#69
 	@tc:2016 @clickthrough @bvt @admin
-	Scenario: AM18_Verify_Admin_Design_Extras_Open_Cancel_bttn
+	Scenario: AM18_Verify_Admin_Design_Extras_Open_Cancel_Button
 		# Given HDS Home page is displayed
-		Given  Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
+		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		And the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page
 		When the Cancel button is clicked in the design Extra page
 		Then the design extra editor panel is no longer displayed in the subscriber design extra page
@@ -191,17 +192,17 @@ Feature: HDS Administration Menu
 	@tc:2017 @clickthrough @admin
 	Scenario: AM19_Verify_Admin_Tagging_Install_Methods_page
 		# Given HDS Home page is displayed
-		Given  Tagging Install Methods page link under Administration Menu is clicked
-		Then  Tagging Install Methods page is loaded
+		Given Tagging Install Methods page link under Administration Menu is clicked
+		Then Tagging Install Methods page is loaded
 
 	@tc:2018 @clickthrough @admin
 	Scenario: AM20_Verify_Admin_Audit_Report_page
 		# Given HDS Home page is displayed
-		Given  Audit Report page link under Administration Menu is clicked
-		Then  Admin Audit Report page is loaded
+		Given Audit Report page link under Administration Menu is clicked
+		Then Admin Audit Report page is loaded
 
 	@tc:2019 @clickthrough @bvt @admin
-	Scenario Outline: AM21_Verify_Admin_Subscriber_Settings_page_tabs
+	Scenario Outline: AM21_Verify_Admin_Subscriber_Settings_page_GlobalSettings_tab
 		# Given HDS Home page is displayed
 		Given Subscriber Settings page link under Administration Menu is clicked
 		And the <SubscriberSettingsPageTab> tab is clicked in the Subscriber Settings page
@@ -210,5 +211,5 @@ Feature: HDS Administration Menu
 			| SubscriberSettingsPageTab |
 			| Global Settings           |
 
-## ALL PASSED Tanvir 011 ---------------------
+# ###ALL PASSED Tanvir
 

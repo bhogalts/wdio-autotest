@@ -1754,6 +1754,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnEditButtonInAssignTakeOffs() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.editButton, "Edit button");
   }
 
@@ -1762,6 +1763,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDisableButtonAssignTakeOffs() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.disableButton, "Disable button");
   }
 
@@ -1770,6 +1772,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAddTakeOffButtonInareaType() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.addTakeOffButton, "Add take off button");
   }
 
@@ -2248,11 +2251,14 @@ class HomePage extends BasePage {
 
   async clickingOnCostTab() {
     await waitForDisappear(await this.LoadingGif)
+    await pauseBrowser(500);
     await waitAndClick(await this.costTab, "Cost Tab");
   }
 
   async clickingOnSummaryTab() {
+
     await waitForDisappear(await this.LoadingGif)
+    await pauseBrowser(500);
     await waitAndClick(await this.summaryTab, "Summary Tab");
   }
 
@@ -2544,10 +2550,10 @@ class HomePage extends BasePage {
   }
 
   async validateMonthlyPaymentWindowIsDisplayed() {
-    await expectToBeDisplayed(await this.monthlyPaymentWindow, "monthly payment window");
+   // await expectToBeDisplayed(await this.monthlyPaymentWindow, "monthly payment window");
     //await browser.closeWindow();
     //await browser.switchToNewWindow("HDS (QA) - Buyer Information - HDS");
-    await closePageWindow();
+    await closePageWindow("monthly payment window", true);
   }
 
   async clickingOnAddAdditionalBuyerButton() {
@@ -2589,7 +2595,7 @@ class HomePage extends BasePage {
   async clickingOnFirstTracerDiagram() {
     await waitAndClick(await this.firstTracerDiagram, "first tracer diagram");
     //switchToNewWindow("/dc__floorplan_viewer.aspx?subscriberID=75&quoteid=502463&roomGraphID=152429");
-   // await this.closeTracerDiagrm();
+    // await this.closeTracerDiagrm();
   }
 
 
@@ -2980,6 +2986,7 @@ class HomePage extends BasePage {
   }
 
   async validateSearchProductsModalIsDisplayed() {
+    await waitForDisappear(await this.LoadingGif);
     await expectToBeDisplayed(await this.searchProductsModal, "search products modal");
   }
 
@@ -2990,6 +2997,7 @@ class HomePage extends BasePage {
   async setValueToCommunitiesSearchBox(Community_Name) {
     await sendKeys(await this.serchBox, Community_Name, Community_Name);
     await waitAndClick(await this.searchGo, "search go");
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.openButton2, "open button");
   }
 
@@ -3076,6 +3084,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnStandardSetupLinkCM() {
+    await waitForDisappear(await this.LoadingGif);
     await (await this.standardSetUp).scrollIntoView();
     await waitAndClick(await this.standardSetUp, "standard SetUp");
     await pauseBrowser(500);
@@ -3086,6 +3095,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAddProductBtnInStandardProducts() {
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.addProductBtn, "add product button in  Community Standards setup");
   }
 
@@ -3304,6 +3314,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnControlOptionInFlooringDD() {
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.flooringDDCM, "flooring dropdown Options");
     await pauseBrowser(2000);
     await waitAndClick(await this.controlOption, "control option in flooring dropdown");
