@@ -35,12 +35,12 @@ module.exports = {
             if (handles.length > 1) {
                 await browser.switchToWindow(handles[1]);
 
-                chaiExpect(browser.getTitle()).to.include(title);
+                chaiExpect(await browser.getTitle()).to.include(title);
                 allureReporter.addStep('Page title displayed: ' + title, await getScreenshot(), 'passed');
 
                 if (isClose) {
                     await browser.closeWindow();
-                    console.log('closeWindow ------------- :' + isClose)
+                    console.log('closePageWindow ------------- ' + isClose)
                     await browser.switchToWindow(handles[0]);
                     allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed')
                 }
@@ -56,16 +56,17 @@ module.exports = {
     closePageWindowUrl: async function (title = "", isClose = true) {
         const handles = await browser.getWindowHandles();
         try {
-            console.log('handles-------------' + handles.length)
+            // console.log('handles-------------' + handles.length)
             if (handles.length > 1) {
                 await browser.switchToWindow(handles[1]);
 
-                chaiExpect(browser.getUrl()).to.include(title);
-                allureReporter.addStep('Page url displayed: ' + title, await getScreenshot(), 'passed');
+                const url = await browser.getUrl()
+                chaiExpect(url).to.include(title);
+                allureReporter.addStep('Page url displayed: ' + url, await getScreenshot(), 'passed');
 
                 if (isClose) {
                     await browser.closeWindow();
-                    console.log('closeWindow ------------- :' + isClose)
+                    console.log('closePageWindowUrl ------------- ' + isClose)
                     await browser.switchToWindow(handles[0]);
                     allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed')
                 }

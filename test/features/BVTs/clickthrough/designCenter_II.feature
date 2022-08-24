@@ -12,7 +12,7 @@ Feature: HDS Design_Center_II
 	# # Buyers - Open - CW - Open
 	# # Buyers - Open - Flooring - Open
 	@tc:2163 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_II_01_Verify_DC_Service_Offering_Open_a_design_Scenario
+	Scenario Outline: DC_II_01_Verify_DC_ServiceOffering_Open_a_Design_Scenario
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -97,7 +97,7 @@ Feature: HDS Design_Center_II
 	#Buyers - Open - View Quote History -view Link (cw)
 	#Buyers - Open - View Quote History -view Link (lifestyle options)
 	@tc:2168 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_II_06_Verify_DC_Buyers_Open_SvcOff_ViewQtHistory_View_Link
+	Scenario Outline: DC_II_06_Verify_DC_Buyers_Open_ServiceOffering_ViewQtHistory_View_Link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -127,7 +127,7 @@ Feature: HDS Design_Center_II
 	#  #Buyers - Open - Reports - Flooring Selector (Preliminary)
 	#  #Buyers - Open - Reports - Design Summary Buyer (Preliminary)6
 	@tc:2170 @clickthrough @designCenter
-	Scenario Outline: DC_II_08_Verify_DC_Buyers_Open_reports_report_links
+	Scenario Outline: DC_II_08_Verify_DC_Buyers_Open_Report_links
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -178,7 +178,7 @@ Feature: HDS Design_Center_II
 	#Buyers - Open - CW - Open -  Scenario details page (open area) - Change Pattern
 	#243
 	@tc:2172 @clickthrough @designCenter
-	Scenario Outline: DC_II_10_Verify_DC_Buyers_Open_CW_details_page_pattern_button
+	Scenario Outline: DC_II_10_Verify_DC_Buyers_Open_CW_Details_Page_Pattern_Button
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
@@ -194,7 +194,7 @@ Feature: HDS Design_Center_II
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Change Grout
 	@tc:2173 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_II_11_Verify_DC_Buyers_Open_CW_details_page_Change_Grout_button
+	Scenario Outline: DC_II_11_Verify_DC_Buyers_Open_CW_Details_Page_Change_Grout_Button
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
@@ -209,7 +209,7 @@ Feature: HDS Design_Center_II
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Opt. Design Feat. -
 	@tc:2174 @clickthrough @designCenter
-	Scenario Outline: DC_II_12_Verify_DC_Buyers_Open_CW_details_page_Opt_Design_Feature_button
+	Scenario Outline: DC_II_12_Verify_DC_Buyers_Open_CW_Details_Page_Optional_Design_Feature_Button
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
@@ -225,7 +225,7 @@ Feature: HDS Design_Center_II
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Speciality Items
 	@tc:2175 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_II_13_Verify_DC_Buyers_Open_CW_details_page_Specialty_Items_button
+	Scenario Outline: DC_II_13_Verify_DC_Buyers_Open_CW_Details_Page_Specialty_Items_Button
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
@@ -241,7 +241,7 @@ Feature: HDS Design_Center_II
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Extras
 	@tc:2176 @clickthrough @designCenter
-	Scenario Outline: DC_II_14_Verify_DC_Buyers_Open_CW_details_page_Extras_button
+	Scenario Outline: DC_II_14_Verify_DC_Buyers_Open_CW_Details_Page_Extras_Button
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
@@ -257,7 +257,7 @@ Feature: HDS Design_Center_II
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Adjustments
 	@tc:2177 @clickthrough @bvt @designCenter
-	Scenario: DC_II_15_Verify_DC_Buyers_Open_CW_details_page_Adjustments_button
+	Scenario: DC_II_15_Verify_DC_Buyers_Open_CW_Details_Page_Adjustments_Button
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
@@ -272,7 +272,7 @@ Feature: HDS Design_Center_II
 
 	#Buyers - Open - CW - Open -  Scenario details page (open area) - Design Feat. Search
 	@tc:2178 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_II_16_Verify_DC_Buyers_Open_CW_details_page_design_Feature_Search_button
+	Scenario Outline: DC_II_16_Verify_DC_Buyers_Open_CW_Details_Page_Design_Feature_Search_Button
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
