@@ -229,7 +229,7 @@ Feature: Community_Management_I
 
 	#CM - Open - Flooring Group Setup
 	@tc:2198 @clickthrough @CommManagement  @CM
-	Scenario Outline: CM_I_19_Verify_Comm_FlrngGrpSetUp_Page
+	Scenario Outline: CM_I_19_Verify_Comm_FlooringGrpSetUp_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>

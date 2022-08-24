@@ -82,7 +82,6 @@ module.exports = {
 
     waitAndClick: async function (element, elementLabel = '') {
         try {
-            //await element.scrollIntoView();
 
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
             await expect(element).toBeEnabled();
@@ -574,8 +573,8 @@ module.exports = {
             await browser.switchToWindow((await browser.getWindowHandles())[0])
             allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
         } catch (error) {
-            console.log("switchToNextWindowArray::: " + error.message)
-            allureReporter.addStep("switchToPreviousWindow - error", 'failed')
+            console.log("switchToNextWindowArray:: " + error.message)
+            allureReporter.addStep("switchToPreviousWindow - error: " + error.message, 'failed')
         }
 
     },
@@ -592,8 +591,7 @@ module.exports = {
             await browser.closeWindow();
             await browser.switchToWindow(handles[0]);
         } catch (error) {
-            console.log("switchToNextWindowArray::: " + error)
-
+            console.log("switchToNextWindowArray:: " + error.message)
 
         }
     }

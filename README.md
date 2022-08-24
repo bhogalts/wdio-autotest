@@ -5,13 +5,20 @@ WebdriverIO framework with JavaScript (async) to create automation tests for HDS
 Installation Process
 
 Prerequisites :
-1) node.js installed in your machine - LTS version.
+1) node.js installed in your machine - LTS version. NodeJs 16. 
 2) set node home path(e.g C:\Program Files\nodejs\) to PATH variable for Environment variables 
-3) IDE like visual studio code in downloaded
+3) IDE like MS visual studio code in downloaded
+4) JAVA 8 - JAVA_HOME path required to set in Environment Variables
 
+Installed with node: 
+Windows powershell
+C/C++ build tools
+Python 3.10
+visualstudio2019 build tools
+JAVA_HOME path required to set in Environment Variables for allure reports and Selenium Standalone service
 
 # Build and Test
-TODO: How to checkout , build and run tests in the project.
+TODO: How to checkout, build and run tests in the project.
 
 Build the project
 1) Clone the project from gitlab master branch to local.
@@ -35,9 +42,6 @@ npm test -- --feature='featureFileName
 All the test / framework configurations are provided in wdio.conf.js file within the framework . Any test/framework related configuration change have to be done here . Below are some sample configuraitons .
 
 1) To run tests on different browsers , we need to update below setting in wdio.conf.js file.
-var browserService   = 'geckodriver'; // to executing tests on firefox browser.
-var browserService   = 'chrome';      // to run tests on chrome browser
-
 2) Run tests on headless chrome , below setting needs to be updated on goog:chromeOptions 
 
  'goog:chromeOptions': {
@@ -50,8 +54,7 @@ var browserService   = 'chrome';      // to run tests on chrome browser
             'prompt_for_download': false,
             'download.default_directory': global.downloadDir
             }
-           
-            },
+           },
         acceptInsecureCerts: true
 
 If you want to run it on browser simply comment out args line above in wdio.conf.js file.

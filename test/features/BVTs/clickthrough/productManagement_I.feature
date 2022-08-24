@@ -104,7 +104,7 @@ Feature: HDS Product Management_I
 		When clicking on the Cost Tab
 		Then Check the data on product editor page under Details Table
 
-	@tc:21111 @clickthrough @bvt @productManagement12
+	@tc:21111 @clickthrough @bvt @productManagement
 	#Product list - Open - Any Open  Buyer Scenario
 	#83
 	Scenario: PM_I_12_Verify_Prod_Mgmt_Product_Editor_SummaryTab
