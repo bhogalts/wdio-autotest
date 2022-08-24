@@ -68,7 +68,7 @@ exports.config = {
                 args: [
                     '--disable-infobars',
                     '--window-size=1920,1080',
-                    //'--headless',
+                    '--headless',
                     '--no-sandbox',
                     '--disable-gpu',
                     '--disable-setuid-sandbox',
