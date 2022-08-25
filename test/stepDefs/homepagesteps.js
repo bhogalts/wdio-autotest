@@ -1,5 +1,5 @@
 import { Given, When, Then } from "@cucumber/cucumber";
-import { pauseBrowser, switchToPreviousWindow, expectToHaveTitle} from "../helpers/customcommands";
+import { pauseBrowser, switchToPreviousWindow, expectToHaveTitle } from "../helpers/customcommands";
 import buyersPage from "../pageobjects/buyers.page";
 import buyersReportsPage from "../pageobjects/buyers.reports.page";
 import homePage from "../pageobjects/home.page";
@@ -14,7 +14,7 @@ Then(/^The appropriate settings pertaining to the (.+) should be validated$/, as
 
 Given(/^HDS Home page is displayed$/, async function () {
     await homePage.open('/')
-    await expectToHaveTitle('- HDS');
+    await HomePage.expectPageTitle('- HDS');
 })
 
 When(/^Manage User link under Security Menu is clicked$/, async function () {
@@ -22,14 +22,14 @@ When(/^Manage User link under Security Menu is clicked$/, async function () {
 })
 
 Then(/^Manage Users page is loaded$/, async function () {
-    await expectToHaveTitle('Manage Users - HDS')
+    await HomePage.expectPageTitle('Manage Users - HDS')
 })
 When(/^Area Types link under Site Administration Menu is clicked$/, async function () {
     await HomePage.clcikingOnAreaTypesInSiteAdmin();
 })
 When(/^Edge Types link under Site Administration Menu is clicked$/, async function () {
     await HomePage.clcikingOnEdgeTypesInSiteAdmin();
-    //await expectToHaveTitle('Edge Types');
+    //await HomePage.expectPageTitle('Edge Types');
 })
 When(/^Logo Management link under Site Administration Menu is clicked$/, async function () {
     await HomePage.clcikingOnLogoManagementInSiteAdmin();
@@ -38,11 +38,11 @@ When(/^Logo Management link under Site Administration Menu is clicked and loaded
     await HomePage.clcikingOnLogoManagementInSiteAdmin();
 })
 When(/^Option Filter Rules page is loaded$/, async function () {
-    await expectToHaveTitle('Option Filter Rules - HDS');
+    await HomePage.expectPageTitle('Option Filter Rules - HDS');
 })
 When(/^Option Filter Rules link under Site Administration Menu is clicked$/, async function () {
     await HomePage.clcikingOnOptionFilterRulesInSiteAdmin();
-    await expectToHaveTitle('Option Filter Rules - HDS');
+    await HomePage.expectPageTitle('Option Filter Rules - HDS');
 })
 When(/^the New Edge type button is clicked$/, async function () {
     await HomePage.clcikingOnNewEdgeTypesButton();
@@ -71,7 +71,7 @@ Then(/^Edge Types Edit Modal displayed$/, async function () {
 })
 
 Then(/^Close (.+) Modal$/, async function (modal) {
-    await HomePage.CloseTheModal(modal);
+    await HomePage.CloseTheModal(modal);    
 })
 
 Then(/^Close (.+) modal pop-up$/, async function (modal) {
@@ -100,13 +100,13 @@ Then(/^Close the Alert with No button$/, async function () {
 });
 
 Then(/^Area Typespage is loaded$/, async function () {
-    await expectToHaveTitle('Area Types - HDS');
+    await HomePage.expectPageTitle('Area Types - HDS');
 })
 Then(/^Logo Management page is loaded$/, async function () {
-    await expectToHaveTitle('Logo Management - HDS')
+    await HomePage.expectPageTitle('Logo Management - HDS')
 })
 Then(/^Edge Types page is loaded$/, async function () {
-    await expectToHaveTitle('Edge Types - HDS');
+    await HomePage.expectPageTitle('Edge Types - HDS');
 })
 When(/^the New button is clicked in the site-level Area Type page$/, async function () {
     await HomePage.clickingONNewButtonInAreaType();
@@ -165,13 +165,13 @@ When(/^Assign Take Offs page link under Site Administration Menu is clicked$/, a
     await HomePage.clickingOnAssignTakeOffs();
 })
 Then(/^Assign Take Offs page is loaded$/, async function () {
-    await expectToHaveTitle('Assign Take Offs - HDS');
+    await HomePage.expectPageTitle('Assign Take Offs - HDS');
 })
 When(/^the Missing Quantities Report link in the Site Admin menu is clicked$/, async function () {
     await HomePage.clickingOnMissingQuantitiesReport();
 })
 Then(/^the Report Viewer page loaded$/, async function () {
-    await expectToHaveTitle('Report Viewer - HDS');
+    await HomePage.expectPageTitle('Report Viewer - HDS');
 })
 When(/^the Edit button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page$/, async function () {
     await HomePage.clickingOnEditButtonInAssignTakeOffs();
@@ -202,7 +202,7 @@ Given(/^Patterns link under Site Administration Menu is clicked$/, async functio
     await HomePage.clickingOnPatterns();
 })
 Then(/^Patterns page is loaded$/, async function () {
-    await expectToHaveTitle('Patterns - HDS');
+    await HomePage.expectPageTitle('Patterns - HDS');
 })
 When(/^the New Pattern button is clicked in the site-level Patterns list page$/, async function () {
     await HomePage.clickingOnNewPatternButtonInPatterns();
@@ -238,7 +238,6 @@ When(/^the hide link is clicked in the modal displayed in the site-level (.+) pa
 Then(/^the pattern image in (.+) modal is not displayed$/, async function (pattern) {
     await HomePage.validatePatternImgIsNotDisplayed();
 })
-
 
 When(/^the show link is clicked in the modal displayed in the site-level (.+) page$/, async function (pattern) {
     await HomePage.clickingOnShowLinkInPatternModal(pattern);
@@ -287,19 +286,19 @@ Then(/^Category Service Offering Prev Page button is clicked the page count desc
 
 
 Then(/^Tagging Product Categories page is loaded$/, async function () {
-    await expectToHaveTitle('Tagging Product Categories - HDS');
+    await HomePage.expectPageTitle('Tagging Product Categories - HDS');
 })
 When(/^Buyer Types Page link under Site Administration Menu is clicked$/, async function () {
     await HomePage.clickingOnBuyerTypes();
 })
 Then(/^Buyer Types Page is loaded$/, async function () {
-    await expectToHaveTitle('Buy Type List - HDS');
+    await HomePage.expectPageTitle('Buy Type List - HDS');
 })
 When(/^the New button is clicked in the Buyer Type list page$/, async function () {
     await HomePage.clickingOnNewButtonInBuyerTypes();
 })
 Then(/^the Buyer type editor page under Site Admin menu is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Buyer Types Editor - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Buyer Types Editor - HDS');
 })
 When(/^the Open button is clicked for a randomly selected Buyer type in the Buyer Types list page$/, async function () {
     await HomePage.clickingOnOpenButtonInBuyerTypes();
@@ -308,13 +307,13 @@ When(/^Category Service Offering page link under Administration Menu is clicked$
     await HomePage.clickingOnCategoryServiceOffering();
 })
 Then(/^Category Service Offering page is loaded$/, async function () {
-    await expectToHaveTitle('Category Service Offering - HDS');
+    await HomePage.expectPageTitle('Category Service Offering - HDS');
 })
 When(/^the New button is clicked in the Category Service Offering list page$/, async function () {
     await HomePage.clickingOnCategoryServiceOffering();
 })
 Then(/^the Category Service Offering editor page is loaded$/, async function () {
-    await expectToHaveTitle('Category Service Offering Editor - HDS')
+    await HomePage.expectPageTitle('Category Service Offering Editor - HDS')
 })
 When(/^the Open button is clicked for a randomly selected Category in the Category Service Offering list page$/, async function () {
     await HomePage.clickingOnOpenButtonInCategoryServiceOffering();
@@ -323,7 +322,7 @@ Given(/^Subscriber Settings page link under Administration Menu is clicked$/, as
     await HomePage.clicikingSubscriberSettings();
 })
 Then(/^Subscriber Settings page is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Subscriber Settings - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Subscriber Settings - HDS');
 })
 //When(/^drop down install for (.+) clicked$/, async function(Service_Offering){
 //await HomePage.clickingOnSubscriberSettingsPageTab2(Service_Offering);
@@ -372,7 +371,7 @@ When(/^Pattern Availability page link under Administration Menu is clicked$/, as
     await HomePage.clickingOnPatternAvailability();
 })
 Then(/^Pattern Availability page is loaded$/, async function () {
-    await expectToHaveTitle('Pattern Availability - HDS');
+    await HomePage.expectPageTitle('Pattern Availability - HDS');
 })
 
 Then(/^Expand All button is clicked pattren images appear for every block$/, async function () {
@@ -386,13 +385,13 @@ When(/^Flooring Groups page link under Administration Menu is clicked$/, async f
     await HomePage.clickingOnFlooringGroups();
 })
 Then(/^Flooring Groups page is loaded$/, async function () {
-    await expectToHaveTitle('Flooring Groups - HDS');
+    await HomePage.expectPageTitle('Flooring Groups - HDS');
 })
 When(/^the New button is clicked in the in the Flooring Groups list page under Administration Menu$/, async function () {
     await HomePage.clckingOnNewButtonInFlooringGroups();
 })
 Then(/^the Flooring Groups editor page is loaded$/, async function () {
-    await expectToHaveTitle('Flooring Group Editor - HDS');
+    await HomePage.expectPageTitle('Flooring Group Editor - HDS');
 })
 When(/^the Open button is clicked for a randomly selected group in the flooring group list page$/, async function () {
     await HomePage.clickingOnOpenButtonFlooringGroups();
@@ -401,26 +400,26 @@ When(/^the 'view' button is clicked in the Flooring Group Editor page under Admi
     await HomePage.clickingOnViewButtonFlooringGroups();
 })
 Then(/^the view history page for the flooring group is loaded$/, async function () {
-    await expectToHaveTitle('Flooring Group History - HDS');
+    await HomePage.expectPageTitle('Flooring Group History - HDS');
 })
 When(/^Diagram Colors page link under Administration Menu is clicked$/, async function () {
     await HomePage.clickingOnDiagramColors();
 })
 Then(/^Diagram Colors page is loaded$/, async function () {
-    await expectToHaveTitle('Diagram Color Preferences - HDS');
+    await HomePage.expectPageTitle('Diagram Color Preferences - HDS');
 })
 
 When(/^About page link under Administration Menu is clicked$/, async function () {
     await HomePage.clickingOnAboutLink();
 })
 Then(/^About page is loaded$/, async function () {
-    await expectToHaveTitle('About - HDS');
+    await HomePage.expectPageTitle('About - HDS');
 })
 When(/^Design Extras page link under Administration Menu is clicked for (.+) service offering$/, async function (ServiceOffering) {
     await HomePage.clickingOnDesignExtras(ServiceOffering);
 })
 Then(/^Design Extras page is loaded$/, async function () {
-    await expectToHaveTitle(' HDS (QA) - Design Extras - HDS');
+    await HomePage.expectPageTitle(' HDS (QA) - Design Extras - HDS');
 })
 When(/^the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page$/, async function () {
     await HomePage.clickingOnOpenButtonInCounterWallDesignExtras();
@@ -447,13 +446,13 @@ When(/^Tagging Install Methods page link under Administration Menu is clicked$/,
     await HomePage.clickingOnTaggingInstallMethods();
 })
 Then(/^Tagging Install Methods page is loaded$/, async function () {
-    await expectToHaveTitle('Tagging Install Methods - HDS');
+    await HomePage.expectPageTitle('Tagging Install Methods - HDS');
 })
 When(/^Audit Report page link under Administration Menu is clicked$/, async function () {
     await HomePage.clickingOnAuditReports();
 })
 Then(/^Admin Audit Report page is loaded$/, async function () {
-    await expectToHaveTitle('Audit Reports - HDS');
+    await HomePage.expectPageTitle('Audit Reports - HDS');
 })
 When(/^Complete Quote or Buyers page link under Accounting Menu is clicked$/, async function () {
     await HomePage.clickingOnCompleteQuotesBuyers();
@@ -470,31 +469,31 @@ Then(/^click first View button in glades list$/, async function () {
 })
 
 Then(/^Complete Quote or Buyers page is loaded$/, async function () {
-    await expectToHaveTitle('Complete Quotes or Buyers - HDS');
+    await HomePage.expectPageTitle('Complete Quotes or Buyers - HDS');
 })
 When(/^Set Cut Off Dates page link under Accounting Menu is clicked$/, async function () {
     await HomePage.clickingOnSetCutoffDate();
 })
 Then(/^Set Cut Off Dates page is loaded$/, async function () {
-    await expectToHaveTitle('Set Completion Cut-off Date - HDS');
+    await HomePage.expectPageTitle('Set Completion Cut-off Date - HDS');
 })
 When(/^Commission Forms page link under Accounting Menu is clicked$/, async function () {
     await HomePage.clickingOnCommissionForms();
 })
 Then(/^the Commission Forms list page under Accounting menu is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Commission Forms - HDS')
+    await HomePage.expectPageTitle('HDS (QA) - Commission Forms - HDS')
 })
 When(/^the Open button for the first Commission form  listed in the commission forms list page is clicked$/, async function () {
     await HomePage.clickingOnOpenButtonInCommissionForms();
 })
 Then(/^the Commission Form detail page under Accounting menu is loaded$/, async function () {
-    await expectToHaveTitle('Commission Form - HDS');
+    await HomePage.expectPageTitle('Commission Form - HDS');
 })
 When(/^Catalogs page link under Product Management Menu is clicked$/, async function () {
     await HomePage.clickingOnCatalogs();
 })
 Then(/^Catalogs page is loaded$/, async function () {
-    await expectToHaveTitle('Catalog List - HDS')
+    await HomePage.expectPageTitle('Catalog List - HDS')
 })
 When(/^the Edit button for the first catalog listed is clicked$/, async function () {
     await HomePage.clickingOnEditButtonInCatalogList();
@@ -506,7 +505,7 @@ When(/^the Show Products button for the first catalog listed is clicked$/, async
     await HomePage.clickingOnShowProducts();
 })
 Then(/^Product List page is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Product List - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Product List - HDS');
 })
 When(/^new button is clicked in the Catalog list page$/, async function () {
     await HomePage.clickingOnNewButtonInCatalogList();
@@ -550,22 +549,22 @@ When(/^the New button in the Product list page is clicked$/, async function () {
     await HomePage.clickingOnNewButtonInProductList();
 })
 Then(/^Product Editor page is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Product Editor - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Product Editor - HDS');
 })
 When(/^the 'Open Communities' link is clicked in the Details tab in Product Editor page$/, async function () {
     await HomePage.clickingOnOpenCommunitiesInProductInfo();
 })
 Then(/^Communities page of the Community Management Menu is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Communities List - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Communities List - HDS');
 })
 When(/^the 'Any Open Buyer Scenarios' link is clicked in the Details tab in Product Editor page$/, async function () {
     await HomePage.clickingOnAnyOpenBuyerScenariosInDetailsTab();
 })
 Then(/^the Buyers list page is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Buyers - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Buyers - HDS');
 })
 Then(/^the product information page is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Product Editor - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Product Editor - HDS');
 })
 When(/^the 'Open Buyer Active Scenarios' link is clicked in the Product Editor page#$/, async function () {
     await HomePage.clickingOnOpenBuyerActiveScenariosInDetailsTab();
@@ -574,7 +573,7 @@ When(/^Global HDS Catalog Search List page link under Product Management Menu is
     await HomePage.clickingOnGlobalHDSCatalogSearch();
 })
 Then(/^Global HDS Catalog Search List page is loaded$/, async function () {
-    await expectToHaveTitle('Global HDS Catalog Search - HDS');
+    await HomePage.expectPageTitle('Global HDS Catalog Search - HDS');
 })
 Then(/^verify the search filter products according to the given keyword for Style Number$/, async function () {
     await HomePage.validateSearchFilterProductsIsDisplayedForSN();
@@ -631,16 +630,16 @@ When(/^an excel product report downloaded$/, async function () {
     buyersReportsPage.validateFlooringQuoteBreakDownReportIsDownloaded();
 })
 Then(/^Product Types  page is loaded$/, async function () {
-    await expectToHaveTitle('Product Types - HDS')
+    await HomePage.expectPageTitle('Product Types - HDS')
 })
 Then(/^Product Reports page is loaded$/, async function () {
-    await expectToHaveTitle('Product Reports - HDS')
+    await HomePage.expectPageTitle('Product Reports - HDS')
 })
 When(/^the Open button for the first product type in the product types list page is clicked$/, async function () {
     await HomePage.clickingOnOpenButtonInProductTypes();
 })
 Then(/^Product Types Editor page is loaded$/, async function () {
-    await expectToHaveTitle('Product Type Editor - HDS')
+    await HomePage.expectPageTitle('Product Type Editor - HDS')
 })
 When(/^the product View History button is clicked$/, async function () {
     await HomePage.clickingOnViewButtonInProductTypes();
@@ -664,13 +663,13 @@ When(/^Import Install Methods modal displayed$/, async function () {
     await HomePage.validateImportExportModalDisplayed();
 })
 Then(/^Install Methods list page is loaded$/, async function () {
-    await expectToHaveTitle('Install Methods - HDS');
+    await HomePage.expectPageTitle('Install Methods - HDS');
 })
 When(/^the Open button for the first Install method is clicked in the Install methods page$/, async function () {
     await HomePage.clickingOnOpenButtonInInstallmethods();
 })
 Then(/^the install Methods Editor page is loaded$/, async function () {
-    await expectToHaveTitle('Install Method Editor - HDS');
+    await HomePage.expectPageTitle('Install Method Editor - HDS');
 })
 When(/^the New button is clicked in the Install Methods list page$/, async function () {
     await HomePage.clickingOnNewButtonInInstallMethods();
@@ -679,16 +678,16 @@ When(/^the View button is clicked in the Install Method Editor page$/, async fun
     await HomePage.clickingOnViewButtonInInstallmethodsEDitorPage();
 })
 Then(/^the Install Method History page is loaded$/, async function () {
-    await expectToHaveTitle('Install Method History List - HDS')
+    await HomePage.expectPageTitle('Install Method History List - HDS')
 })
 When(/^the (.+) Install Methods Group link under Product Management Menu is clicked$/, async function (ServiceOffering) {
     await HomePage.clickOnServiceOfferingInInstallMethods(ServiceOffering);
 })
 Then(/^the (.+) Install Methods Group page is loaded$/, async function (ServiceOffering) {
     if (ServiceOffering == 'Flooring') {
-        await expectToHaveTitle('Flooring Install Method Groups - HDS')
+        await HomePage.expectPageTitle('Flooring Install Method Groups - HDS')
     } else if (ServiceOffering == 'Counter & Wall') {
-        await expectToHaveTitle('Counter & Wall Install Method Groups - HDS')
+        await HomePage.expectPageTitle('Counter & Wall Install Method Groups - HDS')
     }
 })
 When(/^the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring$/, async function () {
@@ -713,31 +712,31 @@ When(/^Communities page link under Design Center Menu is clicked$/, async functi
     await HomePage.clickingOnDCCommunities();
 })
 Then(/^Communities page of the Design Center Menu is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Communities - HDS')
+    await HomePage.expectPageTitle('HDS (QA) - Communities - HDS')
 })
 When(/^the open button is clicked for the first Community in the Design Center Communities list page$/, async function () {
     await HomePage.clickingOnOpenButtonInDCCommunities();
 })
 Then(/^the design center community home page is loaded$/, async function () {
-    await expectToHaveTitle('Community Details - HDS');
+    await HomePage.expectPageTitle('Community Details - HDS');
 })
 When(/^Commission Forms page link under Design Center Menu is clicked$/, async function () {
     await HomePage.clickingOnCommissionFormDC();
 })
 Then(/^the design center Commission Form page is loaded$/, async function () {
-    await expectToHaveTitle('Commission Form - HDS')
+    await HomePage.expectPageTitle('Commission Form - HDS')
 })
 When(/^the Homesite setup link is clikced in the design center community home page$/, async function () {
     await HomePage.clickingOnHomesiteSetupDC();
 })
 Then(/^the Homesite list page for the  design center community is loaded$/, async function () {
-    await expectToHaveTitle("Homesite Setup - HDS")
+    await HomePage.expectPageTitle("Homesite Setup - HDS")
 })
 When(/^the New button is clikced in the design center Community Homesite list page$/, async function () {
     await HomePage.clickingOnNewButtonInHomesites();
 })
 Then(/^the Homesite editor or information page for the design center community homesite is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Homesite Information - HDS')
+    await HomePage.expectPageTitle('HDS (QA) - Homesite Information - HDS')
 })
 Then(/^ignore Homesite unsaved alert message and go back$/, async function () {
     await HomePage.valiadateUnsavedChangesIsDisplayed();
@@ -754,7 +753,7 @@ When(/^the New button is clicked in the Buyers List Page$/, async function () {
     await HomePage.clickingOnNewButtonInBuyerListPage();
 })
 Then(/^The buyers info page loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Buyer Information - HDS')
+    await HomePage.expectPageTitle('HDS (QA) - Buyer Information - HDS')
 })
 When(/^A buyer with the following attributes is opened: (.+) and (.+)$/, async function (Community_Name, Buyer_Name) {
     await HomePage.setValueToSerchBoxBuyers(Buyer_Name, Community_Name);
@@ -769,7 +768,7 @@ When(/^the Add Additional Buyer button is clicked in the Buyer info Page$/, asyn
     await HomePage.clickingOnAddAdditionalBuyerButton();
 })
 Then(/^the Additional Buyer Info page is loaded$/, async function () {
-    await expectToHaveTitle('Additional Buyer Information - HDS')
+    await HomePage.expectPageTitle('Additional Buyer Information - HDS')
 })
 When(/^the Update Costs button under Counter and Wall Serivce offering is clicked in the Buyer's info page$/, async function () {
     await HomePage.clickingOnUpdateCostsButton();
@@ -782,14 +781,14 @@ When(/^the view Quote Button is clicked for (.+) service offering in the buyer i
 })
 Then(/^The Buyers Report page is loaded for (.+)$/, async function (Service_Offering) {
     await pauseBrowser(500);
-    await expectToHaveTitle('Buyer Report - HDS');
+    await HomePage.expectPageTitle('Buyer Report - HDS');
 })
 When(/^the link for the first tracer diagram listed is clicked in the Buyer Report page$/, async function () {
     await HomePage.clickingOnFirstTracerDiagram();
 })
 Then(/^A new window for displaying tracer diagram selected from Buyer Report page is loaded$/, async function () {
     await HomePage.closeTracerDiagrm()
-         //switchToPreviousWindow();
+    //switchToPreviousWindow();
 })
 When(/^the Current Quote link for (.+) service offering is clicked in the buyer info page$/, async function (Service_Offering) {
     await HomePage.clickingOnCurrentQuoteLinkfor(Service_Offering);
@@ -799,11 +798,11 @@ When(/^the link for the (.+) scenario list or Options selector page is clicked$/
 })
 Then(/^the (.+) scenario list or Options selector page loaded$/, async function (Service_Offering) {
     if (Service_Offering == 'Flooring') {
-        await expectToHaveTitle('Flooring Scenario List - HDS');
+        await HomePage.expectPageTitle('Flooring Scenario List - HDS');
     } else if (Service_Offering == 'Counter & Wall') {
-        await expectToHaveTitle('Counter & Wall Scenario List - HDS');
+        await HomePage.expectPageTitle('Counter & Wall Scenario List - HDS');
     } else if (Service_Offering == 'Lifestyle Options') {
-        await expectToHaveTitle('Options List - HDS');
+        await HomePage.expectPageTitle('Options List - HDS');
     }
 })
 When(/^the 'New' button is clicked in the Flooring scenario list page$/, async function () {
@@ -836,7 +835,7 @@ When(/^User Navigates to The Buyer's Report page in Design Center$/, async funct
     await buyersPage.navigateToBuyersReportsPage();
 })
 Then(/^the flooring selector page is displayed in the design center$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Flooring Selector - HDS')
+    await HomePage.expectPageTitle('HDS (QA) - Flooring Selector - HDS')
 })
 When(/^the Print preliminary Quote button in the design scenario or option selector page is clicked for (.+)$/, async function (Service_Offering) {
     await HomePage.clickingOnPrintPriliminaryQuoteBtn(Service_Offering);
@@ -856,7 +855,7 @@ When(/^the link for the room named (.+) is clicked in the Flooring Selector page
     await HomePage.clickingOnRoomLink(RoomName);
 })
 Then(/^the flooring room editor page is displayed$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Room Editor - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Room Editor - HDS');
 })
 When(/^flooring Room Editor page for the room named (.+) is opened$/, async function (RoomName) {
     await HomePage.clickingOnRoomLink(RoomName);
@@ -903,10 +902,10 @@ When(/^the 'Go' button for quick product search is clicked in the flooring room 
 })
 Then(/^The active (.+) design scenario page is opened$/, async function (Service_Offering) {
     if (Service_Offering == 'Flooring') {
-        await expectToHaveTitle('HDS (QA) - Flooring Selector - HDS')
+        await HomePage.expectPageTitle('HDS (QA) - Flooring Selector - HDS')
     } else if (Service_Offering == 'Counter & Wall') {
         await pauseBrowser(500)
-        await expectToHaveTitle('Counter & Wall Scenario Editor - HDS')
+        await HomePage.expectPageTitle('Counter & Wall Scenario Editor - HDS')
     }
 })
 When(/^A product is randmoly selected for upgrade in the the flooring room editor product search modal$/, async function () {
@@ -940,7 +939,7 @@ When(/^the 'View' link is clicked in Quote History modal for the first quote lis
     await HomePage.clickingOnQuoteHistoryDialogBox();
 })
 Then(/^the Buyer's report page loads successfully$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Report List - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Report List - HDS');
 })
 When(/^User Navigates to The Buyer's Report page in DC$/, async function () {
     buyersPage.navigateToBuyersReportsPage();
@@ -1015,7 +1014,7 @@ When(/^User opens community named (.+)$/, async function (Community_Name) {
     await HomePage.setValueToCommunitiesSearchBox(Community_Name);
 })
 Then(/^Community info page is loaded$/, async function () {
-    await expectToHaveTitle('Community Editor - HDS');
+    await HomePage.expectPageTitle('Community Editor - HDS');
 })
 When(/^the tab (.+) is clicked in the Community Home page$/, async function (CommunityTab) {
     await HomePage.clickingOnCommunityTab(CommunityTab);
@@ -1034,13 +1033,13 @@ When(/^the Builders Link is clicked under community management$/, async function
     await HomePage.clickingOnBuildersCM();
 })
 Then(/^The builders list page for the community is loaded$/, async function () {
-    await expectToHaveTitle('Builder List - HDS');
+    await HomePage.expectPageTitle('Builder List - HDS');
 })
 When(/^the Open button is clicked for the first builder listed in the Community Builders list page$/, async function () {
     await HomePage.clickingOnFirstBuildersCM();
 })
 Then(/^the community Builder Editor page is opened$/, async function () {
-    await expectToHaveTitle("Builder Editor - HDS");
+    await HomePage.expectPageTitle("Builder Editor - HDS");
 })
 When(/^the New button is clicked in the Community builders list page$/, async function () {
     await HomePage.clickingOnnewBtnInCM();
@@ -1058,13 +1057,13 @@ When(/^User clicks on Product Setup Link under Community Management$/, async fun
     await HomePage.clickingOnProductSetupLinkCM();
 })
 Then(/^the Community Product setup page is loaded$/, async function () {
-    await expectToHaveTitle('Product List - HDS');
+    await HomePage.expectPageTitle('Product List - HDS');
 })
 When(/^the Open button is clicked for a randomly selected product in the community product setup list page$/, async function () {
     await HomePage.clickingOnOpenBtnInCommunityProductSetupListPage();
 })
 Then(/^the Product Editor page for the community product setup is loaded$/, async function () {
-    await expectToHaveTitle('Available Product Editor - HDS')
+    await HomePage.expectPageTitle('Available Product Editor - HDS')
 })
 When(/^the View button in the community product setup product editor page is clicked$/, async function () {
 
@@ -1076,7 +1075,7 @@ When(/^User clicks on Standards Setup link under Community Management$/, async f
     await HomePage.clickingOnStandardSetupLinkCM();
 })
 Then(/^the Community Standards setup page is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Standards Setup - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Standards Setup - HDS');
 })
 When(/^User clicks on Edit button for one of the standard products listed in the Community standard setup page$/, async function () {
     await HomePage.clickingOnEditBtnInStandardProducts();
@@ -1097,25 +1096,26 @@ When(/^User clicks on Floor Plan Link under Community Management$/, async functi
     await HomePage.clickingOnFloorPlansCM();
 })
 Then(/^the Community Floor Plan list page is loaded$/, async function () {
-    await expectToHaveTitle('Floor Plans - HDS');
+  //  await HomePage.expectPageTitle('Floor Plans - HDS');
+  await HomePage.expectPageTitle('Floor Plans - HDS')
 })
 When(/^User clicks on Flooring Group Link under Community Management$/, async function () {
     await HomePage.clickingOnFlooringGroupLinkCM();
 })
 Then(/^the Community Flooring Group list page is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Flooring Group Setup - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Flooring Group Setup - HDS');
 })
 When(/^User clicks on Lifestyle Options Link under CM$/, async function () {
     await HomePage.clickingOnLifestyleOptionsLinkCM();
 })
 Then(/^the Community Lifestyle Options list page is displayed$/, async function () {
-    await expectToHaveTitle('Lifestyle Options - HDS');
+    await HomePage.expectPageTitle('Lifestyle Options - HDS');
 })
 When(/^the Open button is clicked for a randomly selected LSO in the community LSO page$/, async function () {
     await HomePage.clickingOnOpenBtnInLSOCommunityPage();
 })
 Then(/^the Community LSO editor page is loaded$/, async function () {
-    await expectToHaveTitle('Lifestyle Option Editor - HDS');
+    await HomePage.expectPageTitle('Lifestyle Option Editor - HDS');
 })
 When(/^the New button is clicked in the community LSO page$/, async function () {
     await HomePage.clickingOnNewBtnInCommunityLSOPage();
@@ -1124,20 +1124,22 @@ When(/^User clicks on Lifestyle Options (.+) under Community Management$/, async
     await HomePage.clickingOnLSOOptions(link);
 })
 Then(/^the Community Lifestyle Options (.+) is loaded$/, async function (linkpage) {
-    await expectToHaveTitle(linkpage);
+    await HomePage.expectPageTitle(linkpage);
 })
 When(/^User clicks on Homesite Link under Community Management$/, async function () {
     await HomePage.clickingOnHomesiteSetupLinkCM();
 })
 Then(/^the Community Homesite Setup page is loaded$/, async function () {
-    await expectToHaveTitle('Homesite Setup - HDS');
+    await HomePage.expectPageTitle('Homesite Setup - HDS');
 })
 When(/^the Edit button for the first homesite listed in the commmunity Homesite setup page is clicked$/, async function () {
     await HomePage.clickingOnEditButtonInHomesiteSetupPageCM();
 })
 Then(/^the Community Homesite Editor page is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Homesite Information - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Homesite Information - HDS');
+    await HomePage.unsavedAlert();
 })
+
 When(/^the New button is clicked in the commmunity Homesite setup page$/, async function () {
     await HomePage.clickingOnNewBtnInHomesiteSetupCM();
 })
@@ -1145,7 +1147,7 @@ When(/^User clicks on Copy Utilities Link under Community Management$/, async fu
     await HomePage.clickingOnCopyUtilityCM();
 })
 Then(/^the Community Copy Utilities page is loaded$/, async function () {
-    await expectToHaveTitle('Data Management Community Copy - HDS');
+    await HomePage.expectPageTitle('Data Management Community Copy - HDS');
 })
 When(/^User clicks on Flooring Extra rules Link under Community Management$/, async function () {
     await HomePage.clickingOnFlooringExtraRules();
@@ -1157,7 +1159,7 @@ When(/^the New button is clicked in the Flooring Extra Rules list page$/, async 
     await HomePage.clickingOnNewBtnInFlooringExtraRules();
 })
 Then(/^the Flooring Extra Rules Editor page is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Flooring Extra Rules Editor - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Flooring Extra Rules Editor - HDS');
 })
 When(/^the first flooring extra rule is opened from the Flooring Extra Rules list page$/, async function () {
     await HomePage.clickingOnOpenBtnFlooringExtraRules();
@@ -1172,7 +1174,7 @@ When(/^the 'New' button is clicked in the Floor Plan List page$/, async function
     await HomePage.clickingOnNewBtnInFloorPlans();
 })
 Then(/^the Community Floor Plan Editor page is loaded$/, async function () {
-    await expectToHaveTitle('Floor Plan Editor - HDS');
+    await HomePage.expectPageTitle('Floor Plan Editor - HDS');
 })
 When(/^the 'Edit' button is clicked for the first plan listed in the Floor Plan List page$/, async function () {
     await HomePage.clickingOnEditBtnInFloorPlans();
@@ -1205,13 +1207,13 @@ When(/^the Copy button is clicked in the Community Floor Plan list page$/, async
     await HomePage.clickingOnCopyBtnInFloorPlanListPage();
 })
 Then(/^the Floor Plan Copy page for the community is loaded$/, async function () {
-    await expectToHaveTitle('Floor Plan Copy - HDS');
+    await HomePage.expectPageTitle('Floor Plan Copy - HDS');
 })
 When(/^the 'Rooms' button is clicked for the first plan listed in the Floor Plan List page$/, async function () {
     await HomePage.clickingOnRoomsLink();
 })
 Then(/^the room editor page for the Community floor plan is loaded$/, async function () {
-    await expectToHaveTitle('Counter & Wall Room Editor - HDS');
+    await HomePage.expectPageTitle('Counter & Wall Room Editor - HDS');
 })
 When(/^the Add New Room button is clicked in the Room editor page for the community floor plan$/, async function () {
     await HomePage.clickingOnAddNewRoom();
@@ -1223,7 +1225,7 @@ When(/^the takeoff option in the Flooring drop down of the first floor plan list
     await HomePage.clickingOnTakeOffOptionInTheFlooringDD();
 })
 Then(/^the takeoff page for the community floor plan is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Community Floor Plan Take-offs - HDS')
+    await HomePage.expectPageTitle('HDS (QA) - Community Floor Plan Take-offs - HDS')
 })
 When(/^the 'Allowance Comparison' button is clicked in the commpunity floorplan Takeoffs page$/, async function () {
     await HomePage.clickingOnAllowanceComaparisonBtn();
@@ -1247,13 +1249,13 @@ When(/^the 'Alternate Room Configuration' button is clicked in the Community flo
     await HomePage.clickingOnAlterntRmconfigBtn();
 })
 Then(/^The Alternate Room Configuration page of the community floor plan is loaded$/, async function () {
-    await expectToHaveTitle('Alternate Room Configurations - HDS');
+    await HomePage.expectPageTitle('Alternate Room Configurations - HDS');
 })
 When(/^the Control option in the Flooring drop down of the first floor plan listed is clicked$/, async function () {
     await HomePage.clickingOnControlOptionInFlooringDD();
 })
 Then(/^Product control By Area page of the selected Community floor plan is loaded$/, async function () {
-    await expectToHaveTitle('HDS (QA) - Product Control by Area - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Product Control by Area - HDS');
 })
 When(/^the Import Template option in the Window Treatments drop down of the first floor plan listed is clicked$/, async function () {
     await HomePage.clickingOnImportTemplateOption();
@@ -1265,9 +1267,10 @@ When(/^the 'Structure' option in the Counter and Wall drop down of the first flo
     await HomePage.clickingOnStructureOptionCWDD();
 })
 Then(/^the community Counter and Wall structure page for the floor plan is loaded$/, async function () {
-    await expectToHaveTitle('Floorplan Structure Editor - HDS');
+    await HomePage.expectPageTitle('Floorplan Structure Editor - HDS')
 })
-Given(/^all the rooms are expanded in the community CW structure page$/, async function () {
+
+Given(/^clicked ExpandAllRooms button in the community CW structure page$/, async function () {
     await HomePage.clickingOnExpandAllRoomsBtn();
 })
 When(/^the copy button for the first area displayed is clicked in the community CW structure page$/, async function () {
@@ -1295,7 +1298,7 @@ When(/^the 'Details' option in the Counter and Wall drop down of the first floor
     await HomePage.clickingOnDetailsOptionCWDropdown();
 })
 Then(/^the community Counter and Wall details page for the floor plan is loaded$/, async function () {
-    await expectToHaveTitle('Room Detail Editor - HDS');
+    await HomePage.expectPageTitle('Room Detail Editor - HDS');
 })
 When(/^the Expand All Rooms button is clicked in the CW community details page$/, async function () {
     await HomePage.clickingOnExpandAllRoomsBtn();

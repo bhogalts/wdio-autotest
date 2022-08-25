@@ -426,7 +426,7 @@ Feature: HDS Design_Center_I
 
 
 	###Buyers - Open - Flooring - Open - Open (Room) - - search product (go button)
-	@tc:2161 @clickthrough @bvt @designCenter @tan1
+	@tc:2161 @clickthrough @bvt @designCenter
 	Scenario Outline: DC_I_31_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_QuickProdSearch_Button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked

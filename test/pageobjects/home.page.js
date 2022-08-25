@@ -192,6 +192,11 @@ class HomePage extends BasePage {
   get searchLoadingdiv() {
     return $('//div[@data-bind="visible: IsProcessing()"]');
   }
+
+  get loadingTakeOffs() {
+    return $("(//span[contains(text(),'Loading Take offs...')])[1]");
+  }
+
   get editAssignedBuildersModaldiv() {
     return $("//div[@id='editBuildersModal']//div[@class='modal-content']");
   }
@@ -1451,6 +1456,7 @@ class HomePage extends BasePage {
       case 'CopyingArea':
         await scrollIntoViewfn(await this.closeSecBtn);
         await waitAndClick(await this.closeSecBtn, "RoomCopy modal Close button");
+        await this.unsavedAlert();
         break;
 
       case 'ImportWindowTreatementTemplate':
@@ -2550,7 +2556,7 @@ class HomePage extends BasePage {
   }
 
   async validateMonthlyPaymentWindowIsDisplayed() {
-     await closePageWindowUrl("dc__loan_values");
+    await closePageWindowUrl("dc__loan_values");
   }
 
   async clickingOnAddAdditionalBuyerButton() {
@@ -2988,6 +2994,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnCommmunitiesCMLink() {
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.commmunitiesCM, "commmunities link in CommMgmt");
   }
 
@@ -3139,6 +3146,16 @@ class HomePage extends BasePage {
 
   async clickingOnEditButtonInHomesiteSetupPageCM() {
     await waitAndClick(await this.editButton2, "edit button in homesite setup page");
+  }
+
+  async expectPageTitle(title) {
+    await waitForDisappear(await this.LoadingGif);
+    await expectToHaveTitle(title);
+  }
+
+  async unsavedAlert() {
+    await this.open();
+    await acceptTheAlert();
   }
 
   async clickingOnNewBtnInHomesiteSetupCM() {
@@ -3313,16 +3330,16 @@ class HomePage extends BasePage {
   async clickingOnControlOptionInFlooringDD() {
     await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.flooringDDCM, "flooring dropdown Options");
-    await pauseBrowser(2000);
+    await pauseBrowser(200);
     await waitAndClick(await this.controlOption, "control option in flooring dropdown");
-    await pauseBrowser(500);
+    //await pauseBrowser(500);
   }
 
   async clickingOnImportTemplateOption() {
     await waitAndClick(await this.windowTreatementsDD, "window Treatements dropdown");
-    await pauseBrowser(2000);
+    await pauseBrowser(200);
     await waitAndClick(await this.importTemplateOption, "import template option");
-    await pauseBrowser(500);
+    //await pauseBrowser(500);
   }
 
   async validateImportWindowTreatementTemplateModalIsDisplayed() {
@@ -3333,23 +3350,27 @@ class HomePage extends BasePage {
   }
 
   async clickingOnStructureOptionCWDD() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.CWDD, "CW dropdown");
-    await pauseBrowser(2000);
-    await waitAndClick(await this.structureOption, "structure option in CWDD");
     await pauseBrowser(500);
+    await waitAndClick(await this.structureOption, "structure option in CWDD");
+    //await pauseBrowser(500);
   }
 
   async clickingOnExpandAllRoomsBtn() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.expandAllRooms, "expand All Rooms button");
   }
 
   async clickingOnCopyBtnAreaInCWStructre() {
+    await waitForDisappear(await this.LoadingGif)
+    await pauseBrowser(15000);  /// reqd 
+    await waitForDisappear(await this.searchLoadingdiv);
+    await pauseBrowser(500);
+    await waitForDisappear(await this.loadingTakeOffs);
 
-    await waitForDisappear(await this.searchLoadingdiv);
-    // await pauseBrowser(500);
-    await waitForDisappear(await this.searchLoadingdiv);
     await waitAndClick(await this.copyCWArea, "Copy CW area in CW structure");
-    // await waitAndClick(await this.closeXBtn, "close button");
+
   }
 
   async validateCopyAreaModalIsDisplayed() {
@@ -3377,13 +3398,13 @@ class HomePage extends BasePage {
 
   async validateAddNewRoomModalIsDisplayed() {
     await expectToBeDisplayed(await this.addNewRoomModal, "Add New Room Modal");
+    await sendKeyStroke("Escape");
   }
 
   async clickingOnDetailsOptionCWDropdown() {
     await waitAndClick(await this.CWDD, "CW dropdown");
-    await pauseBrowser(2000);
+    await pauseBrowser(500);
     await waitAndClick(await this.detailsOption, "details option in CW dropdown");
-    await pauseBrowser(3000);
   }
 
   async validateAllRoomsexpandedInCWDetails() {

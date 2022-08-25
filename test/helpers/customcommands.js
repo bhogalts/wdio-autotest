@@ -81,8 +81,8 @@ module.exports = {
     },
 
     waitAndClick: async function (element, elementLabel = '') {
-        try {
 
+        try {
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
             await expect(element).toBeEnabled();
             await element.click();
@@ -185,7 +185,7 @@ module.exports = {
         try {
             await browser.acceptAlert()
         } catch (err) {
-            allureReporter.addStep('Alert not accepted, - error: ' + err.name, await getScreenshot(), 'failed');
+            allureReporter.addStep('Alert not accepted, - error: ' + err.name, await getScreenshot());
         }
     },
     dismissTheAlert: async function () {
@@ -198,17 +198,12 @@ module.exports = {
 
     isAlertPresent: async function () {
         try {
-
-            const txt = await browser.getAlertText();
-            if (txt)
-                return txt;
-            else
-                return false
+            return (await browser.getAlertText() ? true : false);
         } catch (error) {
             if (error.name === 'no such alert') {
                 return false;
             } else {
-                allureReporter.addStep('Alert - error: ' + err.name, 'failed');
+                allureReporter.addStep('Alert - error: ' + err.name);
             }
         }
     },
