@@ -87,7 +87,7 @@ Feature: HDS Design_Center_I
 			| autotest   | Westford 3s PH 2 |
 
 	@tc:2140 @clickthrough @designCenter
-	Scenario Outline: DC_I_10_Verify_DC_Buyers_Info_Page_EstMoPmt_bttn
+	Scenario Outline: DC_I_10_Verify_DC_Buyers_Info_Page_Estimate_Monthly_Payment_button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -114,7 +114,7 @@ Feature: HDS Design_Center_I
 	#Buyers - Open - Update Costs
 	#206
 	@tc:2142 @clickthrough @designCenter
-	Scenario Outline: DC_I_12_Verify_DC_Buyers_UPdateCost
+	Scenario Outline: DC_I_12_Verify_DC_Buyers_UpdateCost
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
@@ -432,8 +432,8 @@ Feature: HDS Design_Center_I
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
-		#And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
-		And The active <Service_Offering> design scenario is opened
+		And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
+		#And The active <Service_Offering> design scenario is opened
 		And flooring Room Editor page for the room named <RoomName> is opened
 		And the 'Go' button for quick product search is clicked in the flooring room editor page
 		Then the Product search modal in the flooring room editor page is displayed

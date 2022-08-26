@@ -432,15 +432,15 @@ module.exports = {
     waitUntilElementExist: async function (element, elementLabel) {
         try {
             if (await element.waitForExist()) {
-                allureReporter.addStep(elementLabel + ' webelement exists', await getScreenshot(), 'passed');
+                allureReporter.addStep(elementLabel + 'element exists', 'passed');
                 return true;
             } else {
-                allureReporter.addStep('Element is not existed', await getScreenshot(), 'failed');
-                return true;
+                allureReporter.addStep(elementLabel + 'element not existing', 'failed');
+                return false;
             }
 
-        } catch (Error) {
-            allureReporter.addStep('Element is not existed', await getScreenshot(), 'failed');
+        } catch (error) {
+            allureReporter.addStep('Element does not exist - error: ' + error.message, await getScreenshot(), 'failed');
             return false
         }
     },
@@ -470,9 +470,12 @@ module.exports = {
         }
         return element;
     },
-    async isElmDisplayed(elm) {
+    async isElmDisplayed(elm, elementLabel = '') {
         try {
-            return await elm.isDisplayed();
+            if (await elm.isDisplayed()) {
+                allureReporter.addStep(elementLabel + ' Element is displayed', await getScreenshot(), 'passed');
+                return true;
+            }
         }
         catch (err) {
             return false;
@@ -589,6 +592,11 @@ module.exports = {
             console.log("switchToNextWindowArray:: " + error.message)
 
         }
-    }
+    },
 
+    async quitBrowser(label) {
+        //console.log("closing browser - " + label)
+        await browser.closeWindow();
+        console.log("-------------------browser closed-----------------")
+    }
 }

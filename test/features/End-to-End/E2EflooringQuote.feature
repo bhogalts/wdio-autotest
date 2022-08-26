@@ -28,12 +28,12 @@ Feature: Flooring End-to-end Test
 		Given Communities page is opened and Standard Setups menu link is clicked
 		When Flooring products with the given attributes are added as standards
 			| ProdCategory          | NSISellPrice | SellPrice |
-			| Carpet                | 6.01         | 6.12      |
-			| Tile Square/Geometric | 2.01         | 2.12      |
+			| Carpet                | 6.05         | 6.25      |
+			| Tile Square/Geometric | 2.10         | 2.20      |
 		When A pad product with the given attributes is added as a standard
 			| ProdCategory | BackOut_Price |
-			| Pad          | 1.02          |
-		When EdgeType_Tab is clicked and 1-4inch Round edge_type option is selected
+			| Pad          | 1.50          |
+		#When EdgeType_Tab is clicked and 1-4inch Round edge_type option is selected
 		Then Save the stadard Products to the community
 		When Community Flooring Group Setup Page under Communities is opened and saved
 
@@ -64,12 +64,12 @@ Feature: Flooring End-to-end Test
 		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
 		Then Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms
 			| Rooms      | Prod_Category         | Stnd_Width | takeOff_Amount |
-			| WHC        | Carpet                | 12'        | 160            |
+			| WHC        | Carpet                | 12'        | 130            |
 			| Bathroom   | Carpet                | -          | 100            |
-			| Bedroom    | Carpet                | -          | 120            |
-			| Kitchen    | Carpet                | -          | 130            |
-			| MasterBR   | Carpet                | -          | 130            |
-			| Livingroom | Tile Square/Geometric | -          | 150            |
+			| Bedroom    | Carpet                | -          | 100            |
+			| Kitchen    | Carpet                | -          | 110            |
+			| MasterBR   | Carpet                | -          | 110            |
+			| Livingroom | Tile Square/Geometric | -          | 120            |
 
 		Then Product Control by Area for floor plan is saved for the TakeOffs
 
