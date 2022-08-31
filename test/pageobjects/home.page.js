@@ -1157,9 +1157,6 @@ class HomePage extends BasePage {
     return $("(//a[@class='btn btn-default pull-left'][normalize-space()='Close'])[1]");
   }
 
-
-
-
   get closeEditModalBtn() {
     return $("//div[@id='editEdgeModal']//a[normalize-space()='Close']")
   }
@@ -2842,20 +2839,17 @@ class HomePage extends BasePage {
   }
 
   async clickingOnProductInProductSearchModal() {
-    let text = (await this.productInProductSearchModal).getText();
-    await waitAndClick(
-      await this.productInProductSearchModal,
-      "product in product search modal"
-    );
+    let text = await (await this.productInProductSearchModal).getText();
+    await waitAndClick(await this.productInProductSearchModal, "product in product search modal");
     await waitAndClick(await this.applyBtn, "apply button");
     await pauseBrowser(1000);
     assertEquals(text, await (await this.selectedProductLabel).getText());
   }
 
-  async validateSelectedProductInTheFlooringRoomEditorPage() {
-    let text = (await this.selectedProductLabel).getText();
-    expect(text).to.beEqual(productName);
-  }
+  // async validateSelectedProductInTheFlooringRoomEditorPage() {
+  //   let text = await (await this.selectedProductLabel).getText();
+  //   expect(text).to.beEqual(productName);
+  // }
 
   async clckingOnCopyBtnInCWScenarioPage() {
     await waitAndClick(await this.copyButton, "copy button in CW scenario");
@@ -2930,15 +2924,14 @@ class HomePage extends BasePage {
   }
 
   async clickingOnChangeLayoutBtn() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.changeLayoutBtn, "change layout button");
   }
 
   async validateChangeLayoutModalIsDisplayed() {
+    await waitForDisappear(await this.LoadingGif)
     await expectToBeDisplayed(await this.changeLayoutModal, "change layout modal");
-
-    //await pauseBrowser(32222)
   }
-
   async clickingOnSelectGroutBtn() {
     await waitAndClick(await this.selectGroutBtn, "select grout button");
   }
@@ -2949,7 +2942,7 @@ class HomePage extends BasePage {
 
   async clickingOnOptionalDesignFeatureBtn() {
 
-    await waitForDisappear(this.LoadingGif)
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.optionalDesignFeatureBtn, "optional design feature  button");
   }
 

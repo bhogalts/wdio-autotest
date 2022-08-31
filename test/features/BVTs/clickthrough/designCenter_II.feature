@@ -24,10 +24,8 @@ Feature: HDS Design_Center_II
 			| Service_Offering | Buyer_Name | Community_Name   |
 			| Flooring         | autotest   | Westford 3s PH 2 |
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
-
-
 	#  #143
-	@tc:2164 @clickthrough @bvt @designCenter
+	@tc:2164 @clickthrough @bvt @designCenter22
 	Scenario Outline: DC_II_02_Verify_DC_Buyers_Open_CW_overviewPage_Copy_modal
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked

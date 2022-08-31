@@ -1,4 +1,4 @@
-import { waitUntilElementExist, selectByTxt, sendKeys, waitAndClick, expectToHaveTitle, waitForDisappear, sendKeyStroke, isElmDisplayed, acceptTheAlert, pauseBrowser, quitBrowser } from "../helpers/customcommands";
+import { selectByTxt, sendKeys, waitAndClick, waitForDisappear, isElmDisplayed, quitBrowser } from "../helpers/customcommands";
 import BasePage from "./base.page";
 let CREDENTIALS_FILE_NAME = 'credentials';
 
@@ -17,8 +17,8 @@ class LoginPage extends BasePage {
 
 
     async loginHDS(userType) {
-        const elmExists = await isElmDisplayed(await this.signoutLink, "signOutLink");
-        if (!(elmExists)) {
+        //const elmExists = await isElmDisplayed(await this.signoutLink, "signOutLink");
+        //if (!(elmExists)) {
             const uname = await this.getTestData()[userType]['username'];
             const passwrd = await this.getTestData()[userType]['password'];
             const subscriber = await this.getTestData()[userType]['subscriber']
@@ -31,9 +31,9 @@ class LoginPage extends BasePage {
             if (await isElmDisplayed(await this.loginFailedDiv))
                 await quitBrowser("loginFailed");
             else {
-                await selectByTxt(await this.subsciberDD, subscriber, "subscriber Dropdown");
+                await selectByTxt(await this.subsciberDD, subscriber, "Select a subscriber");
             }
-        }
+        //}
     }
 
     async selectSubscriber() {
@@ -41,12 +41,17 @@ class LoginPage extends BasePage {
     }
 
     async open() {
-        console.count('Snr');
-        const signoutLink = await isElmDisplayed(await this.signoutLink, "signOutLink");
-        if (!(signoutLink))
+        //console.count('Snr');
+        await waitForDisappear(await this.LoadingGif)
+       // if (!(signoutLink)) {
             return await super.open();
+       // }
     }
 
+    async isLoggedIn() {
+        console.count('Snr');
+        return await isElmDisplayed(await this.signoutLink, "User logged-in, signOutLink");
+    }
     getTestData() {
         return this.testDataJson(CREDENTIALS_FILE_NAME);
     }

@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed } from "../helpers/customcommands";
 import BasePage from "./base.page";
 const { config } = require('../../wdio.conf');
 
@@ -40,6 +40,9 @@ class CommunityMgmt extends BasePage {
     get commStatusChkbox() {
         return $("//input[@name='_ctl0:body:chkIncludeInOpenList']");
     }
+    get commCitytxbox() {
+        return $("#txtCommunityCity");
+    }
 
     get commSaveBtn() {
         return $("//button[@title='Save']");
@@ -50,6 +53,10 @@ class CommunityMgmt extends BasePage {
 
     get aSaveBtn() {
         return $("(//*[normalize-space()='Save'])[1]");
+    }
+
+    get cmdSaveBtn() {
+        return $("#cmdSave");
     }
 
     get commContenth2() {
@@ -63,13 +70,15 @@ class CommunityMgmt extends BasePage {
     get commReadyRdBtn() {
         return $("//input[@id='_ctl0_body_ReadyforBuyersRadioButton1']");
     }
+    get CWSuppressionDiv() {
+        return $("#_ctl0_body_divWarningCommunityCWSuppression");
+    }
     get CWSuppressionDeactivateBtn() {
         return $("//button[@id='_ctl0_body_btnCWSuppressionDeactivate']");
     }
     get CWSuppressionActivateBtn() {
         return $("//button[@id='_ctl0_body_btnCWSuppressionActivate']");
     }
-
     get AddNewCutoffBtn() {
         return $("(//a[normalize-space()='Add New Cutoff'])[1]");
     }
@@ -198,7 +207,6 @@ class CommunityMgmt extends BasePage {
         return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringControl']")
     }
 
-
     get floorPlansLink() {
         return $("//a[normalize-space()='Floor Plans']")
     }
@@ -300,6 +308,83 @@ class CommunityMgmt extends BasePage {
         return $("//input[@id='_ctl0_body_List__ctl2_Cpt12']")
     }
 
+    get altRoomConfigBtn() {
+        return $("#_ctl0_body_cmdDefSecAssoc")
+    }
+    get altRoomConfigtxtbx() {
+        return $("#_ctl0_body_txtName");
+    }
+    get altRoomPageTitle() {
+        return $("#_ctl0_body_lblHeading");
+    }
+
+
+    ///////
+    get altRoomtxtbx5() {
+        return $("#_ctl0_body_List__ctl5_txtRoom");
+    }
+
+    get altRoomtxtbx6() {
+        return $("#_ctl0_body_List__ctl6_txtRoom");
+    }
+
+    get altRoomtxtbx7() {
+        return $("#_ctl0_body_List__ctl7_txtRoom");
+    }
+
+    get altRoomDD5() {
+        return $("#_ctl0_body_List__ctl5_ddlTakeoffType");
+    }
+    get altRoormProductBtn5() {
+        return $("#editButtonID--5");
+    }
+
+    get altRoomDD6() {
+        return $("#_ctl0_body_List__ctl6_ddlTakeoffType");
+    }
+    get altRoormProductBtn6() {
+        return $("#editButtonID--6");
+    }
+    get altRoomDD7() {
+        return $("#_ctl0_body_List__ctl7_ddlTakeoffType");
+    }
+    get altRoormProductBtn7() {
+        return $("#editButtonID--7");
+    }
+
+    get altRoormSFtb5() {
+        return $("#_ctl0_body_List__ctl5_NetSF");
+    }
+
+    get altRoormSFtb6() {
+        return $("#_ctl0_body_List__ctl6_NetSF");
+    }
+    get altRoormSFtb7() {
+        return $("#_ctl0_body_List__ctl7_NetSF");
+    }
+    get altRoormCpttx5() {
+        return $("#_ctl0_body_List__ctl5_Cpt12");
+    }
+    get altRoormCpttx6() {
+        return $("#_ctl0_body_List__ctl6_Cpt12");
+    }
+    get altRoormCpttx7() {
+        return $("#_ctl0_body_List__ctl7_Cpt12");
+    }
+    get altRoomAssnLeftDD() {
+        return $("#_ctl0_body_usercontrols_sectionAssociation_0_leftList_ddlSelector_0");
+    }
+    get altRoomAssnRightDD() {
+        return $("#_ctl0_body_usercontrols_sectionAssociation_0_rightList_ddlSelector_0");
+    }
+    get altRoormPnlDiv() {
+        return $("#_ctl0_body_pnlConfigurationList");
+    }
+    get altRoormPnltext() {
+        return $("#_ctl0_body_configurationList_usercontrols_associationGroup_0_btnGroupName");
+    }
+
+    ///////////////////////////
     get() {
         return this.commName;
     }
@@ -314,12 +399,15 @@ class CommunityMgmt extends BasePage {
 
     async CreateCommunity(commName, CommId) {
         //console.log(commName + '|' + CommId)
-        const randText = Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, 5);
+        const randText = Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, 4);
         this.commName = commName + ' ' + randText;
         await browser.sharedStore.set('CommunityName', this.commName)  // share-store service - added community name
+
         await selectOptionDD(await this.builderNameDD, 1);  /// first option in the dd selected
-        await sendKeys(await this.commNameTxtbox, this.commName);
-        await sendKeys(await this.commIdTxtbox, CommId + randText);
+        await sendKeys(await this.commNameTxtbox, this.commName, "commmunityname");
+        await sendKeys(await this.commIdTxtbox, CommId + randText, "commId");
+        await sendKeys(await this.commCitytxbox, "Holly Springs", "commCity")
+
     }
     async isCommStatusChecked() {
         await isChecked(await this.commStatusChkbox, "Community status");
@@ -356,7 +444,7 @@ class CommunityMgmt extends BasePage {
 
     async openCuttoffInfoPage() {
         await this.searchComm(await this.commName);
-        await waitAndClick(await this.openCommBtn)
+        await waitAndClick(await this.openCommBtn, "openCommBtn")
         await waitAndClick(await this.AddNewCutoffBtn, "AddNewCutoff Button");
         await expectToContainText((await getTextOfElement(await this.commContenth2)), "Lifestyle Options Cutoff Date Information");
     }
@@ -394,13 +482,14 @@ class CommunityMgmt extends BasePage {
     async openFloorPlans(commID) {
         let comm = await browser.sharedStore.get('CommunityName');
 
+        //console.log("in openFloorPlans --------------------")
         if (comm) {
             await this.searchComm(comm)
-            await waitAndClick(await this.openCommBtn)
+            await waitAndClick(await this.openCommBtn, "openCommuniy button")
         }
         else {
             await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
-            comm = await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2));
+            await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2));
         }
 
         await waitAndClick(await this.floorPlansLink, "FloorPlansMenuLink");
@@ -413,7 +502,7 @@ class CommunityMgmt extends BasePage {
         await sendKeys(await this.floorPlanNoTxtBx, rows[0].Floor_Plan_No)
         await sendKeys(await this.floorPlanNameTxtBx, rows[0].Floor_Plan_Name)
         await sendKeys(await this.floorPlanSqrFootTxtBx, rows[0].Floor_Plan_SF)
-        await waitAndClick(await this.aSaveBtn, "SaveButton")
+        await waitAndClick(await this.aSaveBtn, "Save button")
 
     }
 
@@ -436,6 +525,9 @@ class CommunityMgmt extends BasePage {
         await sendKeys(await this.roomsSF6TxtBx, rows[4].Sqr_Footage)
 
     }
+    async setCWSpecifications(dt) {
+        let rows = dt.hashes();
+    }
 
     async roomsOptionSetup() {
         await pauseBrowser(500)
@@ -445,7 +537,6 @@ class CommunityMgmt extends BasePage {
 
     async openCommunityEditPage() {
         let comm = await browser.sharedStore.get('CommunityName');
-
         //console.log("openCommunityEditPage -- com ------------- :  " + comm)
         if (comm)
             await this.searchComm(comm)
@@ -454,12 +545,11 @@ class CommunityMgmt extends BasePage {
             comm = await browser.sharedStore.set('CommunityName', "AutoTest");
         }
 
-        await waitAndClick(await this.openCommBtn)
-        await waitAndClick(await this.standardsSetupLink, "StandardsSetupLink")
+        await waitAndClick(await this.openCommBtn, "openCommunity button")
+        await waitAndClick(await this.standardsSetupLink, "StandardsSetup link")
         const text = await getTextOfElement(await this.commContenth2)
-        // console.log(text + " openCommunityEditPage -- com ------------- :  " + comm)
-        expectToContainText(text, comm)
 
+        await expectToContainText(text, comm)
     }
 
     async standardSetup(prodtable) {
@@ -534,10 +624,7 @@ class CommunityMgmt extends BasePage {
     async takeOffsSetup(dt) {
 
         let rows = dt.hashes();
-        // await this.addProductSearch(rows[0].ProdCategory)
-        await waitAndClick(await this.flooringBtn, "flooring button");
-        await waitAndClick(await this.flooringTakeOffLnk, "flooring takeoffs link");
-        await waitForDisappear(await this.LoadingGif)
+        await this.openfloorTakOff()
 
         await waitAndClick(await this.applyProductstoRoomsBtn, "applyProductstoRoomsBtn")
         await waitAndClick(await this.carpetProductsChkBx)
@@ -559,13 +646,14 @@ class CommunityMgmt extends BasePage {
         await acceptTheAlert()
 
         await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
-        await this.seTtakeOffs(rows)
+        await this.setTakeOffs(rows)
 
-        await waitAndClick(await this.aSaveBtn)
-     
+        // await waitForDisappear(await this.LoadingGif);
+        // await waitAndClick(await this.aSaveBtn, "Save button")
+
     }
 
-    async seTtakeOffs(rows) {
+    async setTakeOffs(rows) {
 
         await sendKeys(await this.WHCtakeOfftxtBx, rows[0].takeOff_Amount, rows[0].Rooms + " takeoff")
         await sendKeys(await this.sectakeOfftxtBx, rows[1].takeOff_Amount, rows[1].Rooms + " takeoff")
@@ -579,20 +667,105 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.commReadyRdBtn, "CommunityReady Radio Btn");
     }
     async CWSuppressionDeactivate() {
-        await waitAndClick(await this.CWSuppressionDeactivateBtn, "CWSuppressionDeactivateBtn");
-        await expectToBeDisplayed(await this.CWSuppressionActivateBtn, "CWSuppressionActivate Button")
+
+        if (await isElmDisplayed(await this.CWSuppressionDiv)) {
+
+            await waitAndClick(await this.CWSuppressionDeactivateBtn, "CWSuppressionDeactivateBtn");
+            await expectToBeDisplayed(await this.CWSuppressionActivateBtn, "CWSuppressionActivate Button")
+        } else {
+            // console.log("CW_Suppression alert not displayed -------------")
+        }
     }
 
     async productControl() {
-       // await scrollIntoViewfn(await this.floorPlansLink)
+        // await scrollIntoViewfn(await this.floorPlansLink)
         await waitAndClick(await this.floorPlansLink, "FloorPlansMenuLink");
         await waitAndClick(await this.flooringBtn, "Flooring button");
         await waitAndClick(await this.flooringControlLnk, "flooringControl Link")
+
         await waitAndClick(await this.aSaveBtn, "Save button")
         await expectToContainText(await getTextOfElement(await this.commContenth2), "Floor Plans")
     }
 
+    async AltRoomConfigPage() {
+        await this.openfloorTakOff();
+        await waitAndClick(await this.altRoomConfigBtn, "Alternate Room Configuration button");
+        await expectToHaveTitle(await this.altRoomPageTitle, "Alternate Room Configurations")
+    }
 
+    async addAltRooms() {
+        // await this.openfloorTakOff();
+
+        //// guestroom
+        await pauseBrowser(1000)
+        await sendKeys(await this.altRoomtxtbx5, "Guestroom", "alt Guestroom");
+        await selectByTxt(await this.altRoomDD5, "Alt");
+        await waitAndClick(await this.altRoormProductBtn5, "altRoormProduct buttom");
+        await waitAndClick(await this.carpetProductsChkBx, "carpetProducts CheckBox")
+        //await waitAndClick(await this.tilesProductsChkBx, "tilesProductsChkBx")
+        await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
+        await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
+
+        await sendKeys(this.altRoormSFtb5, "500", "SF value")
+        await sendKeys(this.altRoormCpttx5, "500", "Carpet value")
+
+        await pauseBrowser(444)
+
+        /// laundry
+        await sendKeys(await this.altRoomtxtbx6, "laundry", "alt laundary");
+        await selectByTxt(await this.altRoomDD6, "Alt");
+        await waitAndClick(await this.altRoormProductBtn6, "altRoormProduct buttom");
+        await waitAndClick(await this.carpetProductsChkBx, "carpetProducts CheckBox")
+        //await waitAndClick(await this.tilesProductsChkBx, "tilesProductsChkBx")
+        await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
+        await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
+
+        await sendKeys(this.altRoormSFtb6, "300", "SF value")
+        await sendKeys(this.altRoormCpttx6, "300", "Carpet value")
+        await pauseBrowser(444)
+        ///// hall
+        await sendKeys(await this.altRoomtxtbx7, "hall", "alt hall");
+        await selectByTxt(await this.altRoomDD7, "Alt");
+        await waitAndClick(await this.altRoormProductBtn7, "altRoormProduct buttom");
+        await waitAndClick(await this.carpetProductsChkBx, "carpetProducts CheckBox")
+        //await waitAndClick(await this.tilesProductsChkBx, "tilesProductsChkBx")
+        await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
+        await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
+
+        await sendKeys(this.altRoormSFtb7, "500", "SF value")
+        await sendKeys(this.altRoormCpttx7, "500", "Carpet value")
+
+        // Save the data
+        await waitForDisappear(await this.LoadingGif);
+        await waitAndClick(await this.aSaveBtn, "Save Button")
+    }
+    async openfloorTakOff() {
+        await waitAndClick(await this.flooringBtn, "flooring button");
+        await waitAndClick(await this.flooringTakeOffLnk, "flooring takeoffs link");
+        await waitForDisappear(await this.LoadingGif);
+    }
+
+    async AltRoomConfig(altRoomTest) {
+        altRoomTest = altRoomTest.trim().replace(/^"(.+(?="$))"$/, '$1');
+
+        sendKeys(await this.altRoomConfigtxtbx, altRoomTest, "AltRoomConfig")
+
+        selectByTxt(await this.altRoomAssnLeftDD, "Bedroom", 'Bedroom')
+        selectByTxt(await this.altRoomAssnRightDD, "Guestroom", 'Guestroom')
+
+        await waitAndClick(await this.cmdSaveBtn, "Save button")
+    }
+
+
+    async altRoomConfigSaved(altRoomTest) {
+        altRoomTest = altRoomTest.trim().replace(/^"(.+(?="$))"$/, '$1');
+        await expectToBeDisplayed(await this.altRoormPnlDiv, "Configurations List div");
+
+
+        const txt = await getTextOfElement(await this.altRoormPnltext)
+        await expectToContainText(txt, altRoomTest)
+
+    }
 
 }
 

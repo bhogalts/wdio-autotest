@@ -43,3 +43,11 @@ Then(/^Apply the Products for rooms in the floor plan and Save Flooring take-off
 Then(/^Product Control by Area for floor plan is saved for the TakeOffs$/, async function () {
   await CommunityMgmtPage.productControl();
 });
+
+Then(/^verified the Configured Room (.+) on the Alternate Room Configurations page$/, async function (altRoomTest) {
+  await CommunityMgmtPage.altRoomConfigSaved(altRoomTest)
+});
+
+Then(/^the Alternate Room has been configured$/, async function () {
+
+});

@@ -21,7 +21,7 @@ Feature: Flooring End-to-end Test
 		Then Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'
 		Examples:
 			| community_name | community_id | builder_name   |
-			| AutoTest       | Com          | Tan_builders01 |
+			| AutoTest       | cm_          | Tan_builders01 |
 
 	@E2E @E2E02
 	Scenario Outline: EE02_ADD_STANDARD_PRODUCTS_Community_Management>Standard_Setups>Add_Product_Button
@@ -45,7 +45,7 @@ Feature: Flooring End-to-end Test
 		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
 		When New floor plan for the community is created and Save with the given attributes
 			| Floor_Plan_No | Floor_Plan_Name | Floor_Plan_SF |
-			| 1193          | testPlan1       | 2000          |
+			| 1111          | FLPlan_11       | 2400          |
 		When Rooms button is clicked and given attributes are added to the floor plan
 			| Rooom_Name | Sqr_Footage |
 			| Bedroom    | 500         |
@@ -57,7 +57,7 @@ Feature: Flooring End-to-end Test
 		Then Rooms page is Saved
 		Examples:
 			| dummy_Community_Id |
-			| 3618               |
+			| 3801               |
 
 	@E2E @E2E04
 	Scenario Outline: EE04_Create_flooring_takeOffs
@@ -70,34 +70,37 @@ Feature: Flooring End-to-end Test
 			| Kitchen    | Carpet                | -          | 110            |
 			| MasterBR   | Carpet                | -          | 110            |
 			| Livingroom | Tile Square/Geometric | -          | 120            |
-
+		When Alternate rooms are added to the floor plans
 		Then Product Control by Area for floor plan is saved for the TakeOffs
-
-		# And the new room for floor plan number 1234 is set with Alternate Room Configurations
-
-		# And Alternate Room Configurations clicked and configure the Non Standard Room
-
-		# And the Configured Room from bedroom to GuestRoom named AltRoomTest
-
-		# And verified the Configured Room on the Alternate Room Configurations page
-
-		# And Counter and Wall Strucutre rooms for floor plan number 1234 are added with the following specifications Second
-
-		# 	| Room_Name | Room_Type | Area_Name | Area_Type | Stnd_Pattern | Alt_Area_type |
-
-		# 	| bathroom |  | AlternateBathArea |  |  |  |
-
-		# 	| bathroom |  | bathroomArea |  |  | Alternate |
-
-		# 	| bedroom |  | bedroom1Area |  |  | Optional |
-
-		# 	| kitchen |  | kitchenArea |  |  |  |
-
-		# 	| kitchen |  | AlternateKtArea |  |  | Alternate |
-
-		# And the Alternate Room has been configured
 		Examples:
 			| dummy_Community_Id |
-			| 3643               |
+			| 3803               |
+
+	@E2E @E2E05
+	Scenario Outline: EE05_Floor_Plan_with_Alternate_Room_Configurations
+		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
+		#When Alternate rooms are added to the floor plans
+		When Alternate Room Configurations clicked and configure the Non Standard Room
+		When the Configured Room from bedroom to GuestRoom named "AltRoomTest"
+		Then verified the Configured Room "AltRoomTest" on the Alternate Room Configurations page
+		Examples:
+			| dummy_Community_Id |
+			| 3800               |
+
+	@E2E @E2E06
+	Scenario Outline: EE06_Floor_Plan_with_CW_Structure_Specifications
+		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
+		When And Counter and Wall Strucutre rooms for floor plan number 1234 are added with the following specifications Second
+			| Room_Name  | Room_Type | Area_Name      | Area_Type | Standard_Pattern | Alt_Area_type |
+			| WHC        | -         | WHC_Area       | -         | -                | -             |
+			| Bathroom   | -         | BathroomArea   | -         | -                | Alternate     |
+			| Bedroom    | -         | BedroomArea    | -         | -                | Optional      |
+			| Kitchen    | -         | kitchenArea    | -         | -                | -             |
+			| MasterBR   | -         | MasterBRArea   | -         | -                | Alternate     |
+			| Livingroom | -         | LivingRommArea | -         | -                | Alternate     |
+		Then the Alternate Room has been configured
+		Examples:
+			| dummy_Community_Id |
+			| 3800               |
 
 

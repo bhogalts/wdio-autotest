@@ -9,7 +9,6 @@ When(/^a Builder HDS Name from the dropdown, (.+), (.+) added to the respective 
   await CommunityMgmtPage.CreateCommunity(communityName, communityId)
 });
 
-
 When(/^Service Offerings page is opened, set 'Counter & Wall' and 'Lifestyle' community services to 'Required'$/, async function () {
   await CommunityMgmtPage.CWCommService();
   await CommunityMgmtPage.lifestyleCommService();
@@ -43,6 +42,21 @@ When(/^optional rooms for Bathroom and livingroom is selected using checkboxes$/
   await CommunityMgmtPage.roomsOptionSetup();
 });
 
+When(/^Alternate Room Configurations clicked and configure the Non Standard Room$/, async function () {
+ await CommunityMgmtPage.AltRoomConfigPage();
+});
+
+When(/^the Configured Room from bedroom to GuestRoom named (.+)$/, async function (AltRoomTest) {
+  await CommunityMgmtPage.AltRoomConfig(AltRoomTest);
+
+});
+
+When(/^And Counter and Wall Strucutre rooms for floor plan number 1234 are added with the following specifications Second$/, async function (dt) {
+  await CommunityMgmtPage.setCWSpecifications(dt);
+});
 
 
+When(/^Alternate rooms are added to the floor plans$/, async function () {
+  await CommunityMgmtPage.addAltRooms();
+});
 

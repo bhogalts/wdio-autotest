@@ -124,11 +124,11 @@ Feature: HDS Design_Center_I
 		Examples:
 			| Buyer_Name | Community_Name   |
 			| autotest   | Westford 3s PH 2 |
- 
+
 	#Buyers - Open - View Quote (flooring)
 	#Buyers - Open - View Quote (CW)
 	#Buyers - Open - View Quote (LSO)
-	@tc:2143 @clickthrough @designCenter
+	@tc:2143 @clickthrough @designCenter13
 	Scenario Outline: DC_I_13_Verify_DC_BuyerInfo_viewQuote_button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -235,7 +235,7 @@ Feature: HDS Design_Center_I
 
 	#Buyers - Open - Flooring - Open - Print
 	#209
-	@tc:2150 @clickthrough @bvt  @wip @designCenter
+	@tc:2150 @clickthrough @bvt @designCenter
 	Scenario Outline: DC_I_20_Verify_DC_Buyers_Open_Flooring_Open_CW_CalcBreakdownReport
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -251,7 +251,7 @@ Feature: HDS Design_Center_I
 
 	# #Buyers - Open - Flooring - Open - Print - calc. brkdn rprt
 	#212
-	@tc:2151 @clickthrough @bvt  @wip @q @designCenter
+	@tc:2151 @clickthrough @bvt @designCenter
 	Scenario Outline: DC_I_21_Verify_DC_Buyers_Open_Flooring_Open_CalcBreakddownReport_link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -293,7 +293,7 @@ Feature: HDS Design_Center_I
 		And The active Flooring design scenario is opened
 		And the link for the first diagram listed is clicked in the Buyer's flooring selector page
 		Then A new window for displaying tracer diagram selected from Buyer's flooring selector page: <Page_Title> is loaded
-	#	And Close <Page_Title> window
+		#	And Close <Page_Title> window
 		Examples:
 			| Service_Offering | Buyer_Name | Community_Name   | Page_Title                |
 			| Flooring         | autotest   | Westford 3s PH 2 | Floor Plan Diagram Tracer |
@@ -319,14 +319,14 @@ Feature: HDS Design_Center_I
 	#Buyers - Open - Flooring - Open - Open (Room) - Room Standards
 	#Buyers - Open - Flooring - Open - Open (Room) - Adjustments
 	#Buyers - Open - Flooring - Open - Open (Room) - Flooring Extras
-	@tc:2155 @clickthrough @designCenter
+	@tc:2155 @clickthrough @designCenter @wip
 	Scenario Outline: DC_I_25_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Tabs
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
-		#And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
-		And The active <Service_Offering> design scenario is opened
+		And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
+		#And The active <Service_Offering> design scenario is opened
 		And flooring Room Editor page for the room named <RoomName> is opened
 		And the <Tab> tab is clicked in the flooring room editor page
 		Then the panel for the <Tab> is displayed in the flooring room editor page
