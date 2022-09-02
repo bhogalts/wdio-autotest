@@ -726,13 +726,13 @@ When(/^Commission Forms page link under Design Center Menu is clicked$/, async f
 Then(/^the design center Commission Form page is loaded$/, async function () {
     await HomePage.expectPageTitle('Commission Form - HDS')
 })
-When(/^the Homesite setup link is clikced in the design center community home page$/, async function () {
+When(/^the Homesite setup link is clicked in the design center community home page$/, async function () {
     await HomePage.clickingOnHomesiteSetupDC();
 })
 Then(/^the Homesite list page for the  design center community is loaded$/, async function () {
     await HomePage.expectPageTitle("Homesite Setup - HDS")
 })
-When(/^the New button is clikced in the design center Community Homesite list page$/, async function () {
+When(/^the New button is clicked in the design center Community Homesite list page$/, async function () {
     await HomePage.clickingOnNewButtonInHomesites();
 })
 Then(/^the Homesite editor or information page for the design center community homesite is loaded$/, async function () {
@@ -741,9 +741,8 @@ Then(/^the Homesite editor or information page for the design center community h
 Then(/^ignore Homesite unsaved alert message and go back$/, async function () {
     await HomePage.valiadateUnsavedChangesIsDisplayed();
     await HomePage.goBackToPreviousage()
-
 })
-When(/^the Edit button is clikced for a randomly selected homesite in the design center Community Homesite list page$/, async function () {
+When(/^the Edit button is clicked for a randomly selected homesite in the design center Community Homesite list page$/, async function () {
     await HomePage.clickingOnEditButtonInHomesites();
 })
 When(/^Buyers page link under Design Center Menu is clicked$/, async function () {
@@ -1179,7 +1178,7 @@ Then(/^the Community Floor Plan Editor page is loaded$/, async function () {
 When(/^the 'Edit' button is clicked for the first plan listed in the Floor Plan List page$/, async function () {
     await HomePage.clickingOnEditBtnInFloorPlans();
 })
-When(/^the 'Upload New' link is clikced in the Community Floor Plan Editor page$/, async function () {
+When(/^the 'Upload New' link is clicked in the Community Floor Plan Editor page$/, async function () {
     await HomePage.clickingOnUploadNewLink();
 })
 Then(/^A new window for uploading new tracer diagram to the community floor plan editor page is displayed$/, async function () {
@@ -1188,7 +1187,7 @@ Then(/^A new window for uploading new tracer diagram to the community floor plan
 When(/^the 'Update Image' link is clicked for the first diagram listed in the Community Floor Plan Editor page$/, async function () {
     await HomePage.clickingOnUpdateDiagramLink();
 })
-When(/^the 'Import Diagrams' link is clikced in the Community Floor Plan Editor page$/, async function () {
+When(/^the 'Import Diagrams' link is clicked in the Community Floor Plan Editor page$/, async function () {
     await HomePage.clickingOnImportDiagrams();
 })
 Then(/^A new window for importing tracer diagrams to the community floor plan editor page is displayed$/, async function () {

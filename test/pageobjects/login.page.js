@@ -19,20 +19,20 @@ class LoginPage extends BasePage {
     async loginHDS(userType) {
         //const elmExists = await isElmDisplayed(await this.signoutLink, "signOutLink");
         //if (!(elmExists)) {
-            const uname = await this.getTestData()[userType]['username'];
-            const passwrd = await this.getTestData()[userType]['password'];
-            const subscriber = await this.getTestData()[userType]['subscriber']
+        const uname = await this.getTestData()[userType]['username'];
+        const passwrd = await this.getTestData()[userType]['password'];
+        const subscriber = await this.getTestData()[userType]['subscriber']
 
-            await sendKeys(await this.hdsUserNametxt, uname, 'Username');
-            await sendKeys(await this.hdsPasswordtxt, passwrd, 'Password');
-            await waitAndClick(await this.ssoBtnSubmit, "Submit button");
+        await sendKeys(await this.hdsUserNametxt, uname, 'Username');
+        await sendKeys(await this.hdsPasswordtxt, passwrd, 'Password');
+        await waitAndClick(await this.ssoBtnSubmit, "Submit button");
 
 
-            if (await isElmDisplayed(await this.loginFailedDiv))
-                await quitBrowser("loginFailed");
-            else {
-                await selectByTxt(await this.subsciberDD, subscriber, "Select a subscriber");
-            }
+        if (await isElmDisplayed(await this.loginFailedDiv))
+            await quitBrowser("loginFailed");
+        else {
+            await selectByTxt(await this.subsciberDD, subscriber, "Select a subscriber");
+        }
         //}
     }
 
@@ -41,15 +41,12 @@ class LoginPage extends BasePage {
     }
 
     async open() {
-        //console.count('Snr');
-        await waitForDisappear(await this.LoadingGif)
-       // if (!(signoutLink)) {
-            return await super.open();
-       // }
+        return await super.open();
     }
 
     async isLoggedIn() {
         console.count('Snr');
+        await waitForDisappear(await this.LoadingGif)
         return await isElmDisplayed(await this.signoutLink, "User logged-in, signOutLink");
     }
     getTestData() {

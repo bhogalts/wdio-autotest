@@ -90,7 +90,7 @@ Feature: Flooring End-to-end Test
 	@E2E @E2E06
 	Scenario Outline: EE06_Floor_Plan_with_CW_Structure_Specifications
 		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
-		When And Counter and Wall Strucutre rooms for floor plan number 1234 are added with the following specifications Second
+		When Strucutre in Counter and Wall for floor plan is added with the given specifications
 			| Room_Name  | Room_Type | Area_Name      | Area_Type | Standard_Pattern | Alt_Area_type |
 			| WHC        | -         | WHC_Area       | -         | -                | -             |
 			| Bathroom   | -         | BathroomArea   | -         | -                | Alternate     |

@@ -35,29 +35,29 @@ Feature: HDS Design_Center_I
 		# Given HDS Home page is displayed
 		Given Communities page link under Design Center Menu is clicked
 		And the open button is clicked for the first Community in the Design Center Communities list page
-		When the Homesite setup link is clikced in the design center community home page
+		When the Homesite setup link is clicked in the design center community home page
 		Then the Homesite list page for the  design center community is loaded
 
 
 	#Communities - Open - Home Sites - New
 	@tc:2135 @clickthrough @bvt @designCenter
-	Scenario: DC_I_05_Verify_DC_Communities_page_Open_Homesites_New_bttn
+	Scenario: DC_I_05_Verify_DC_Communities_page_Open_Homesites_New_Button
 		# Given HDS Home page is displayed
 		Given Communities page link under Design Center Menu is clicked
 		And the open button is clicked for the first Community in the Design Center Communities list page
-		And the Homesite setup link is clikced in the design center community home page
-		When the New button is clikced in the design center Community Homesite list page
+		And the Homesite setup link is clicked in the design center community home page
+		When the New button is clicked in the design center Community Homesite list page
 		Then the Homesite editor or information page for the design center community homesite is loaded
 		Then ignore Homesite unsaved alert message and go back
 
-	@tc:2136 @clickthrough @designCenter
+	@tc:2136 @clickthrough @designCenter06
 	#Communities - Open - Home Sites - Open
 	Scenario: DC_I_06_Verify_DC_Communities_page_Open_Homesites_editor_page
 		# Given HDS Home page is displayed
 		Given Communities page link under Design Center Menu is clicked
 		And the open button is clicked for the first Community in the Design Center Communities list page
-		And the Homesite setup link is clikced in the design center community home page
-		When the Edit button is clikced for a randomly selected homesite in the design center Community Homesite list page
+		And the Homesite setup link is clicked in the design center community home page
+		When the Edit button is clicked for a randomly selected homesite in the design center Community Homesite list page
 		Then the Homesite editor or information page for the design center community homesite is loaded
 
 	@tc:2137 @clickthrough @bvt @designCenter
@@ -70,7 +70,7 @@ Feature: HDS Design_Center_I
 	#Buyers -  New
 	#190
 	@tc:2138 @clickthrough @designCenter
-	Scenario: DC_I_08_Verify_DC_Buyers_page_New_bttn
+	Scenario: DC_I_08_Verify_DC_Buyers_page_New_Button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When the New button is clicked in the Buyers List Page
@@ -100,7 +100,7 @@ Feature: HDS Design_Center_I
 	## tested all pass- 29-06
 
 	@tc:2141 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_I_11_Verify_DC_Buyers_Info_Page_Additional_Buyer_info_Bttn
+	Scenario Outline: DC_I_11_Verify_DC_Buyers_Info_Page_Additional_Buyer_info_Button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When A buyer with the following attributes is opened: <Community_Name> and <Buyer_Name>

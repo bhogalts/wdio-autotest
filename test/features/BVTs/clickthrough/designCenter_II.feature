@@ -6,8 +6,8 @@ Feature: HDS Design_Center_II
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	# ##=====================DESIGN CENTER=======================================
-	### some tests fails - Tan
+	##=====================DESIGN CENTER=======================================
+	### All tests Pass
 
 	# # Buyers - Open - CW - Open
 	# # Buyers - Open - Flooring - Open

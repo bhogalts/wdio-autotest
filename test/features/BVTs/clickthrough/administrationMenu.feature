@@ -6,8 +6,7 @@ Feature: HDS Administration Menu
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	## ##All test passed Tanvir
-
+	## ##All test passed 
 	# ##ADMINISTRATION MENU======================================================
 
 	@tc:200 @clickthrough @admin
@@ -16,7 +15,7 @@ Feature: HDS Administration Menu
 		Given Subscriber Settings page link under Administration Menu is clicked
 		Then Subscriber Settings page is loaded
 
-	@tc:201 @clickthrough @bvt @admin
+	@tc:201 @clickthrough @admin
 	# #Subscriber Settings - Company setup - Flooring DD (max IM wast factore)
 	# #Subscriber Settings - Company setup - CW DD (max IM wast factore)
 	Scenario Outline: AM02_Verify_Admin_Subscriber_Settings_page_MaxIM_waste_factor_dropdown_button
@@ -131,7 +130,7 @@ Feature: HDS Administration Menu
 		Given About page link under Administration Menu is clicked
 		Then About page is loaded
 
-	@tc:2013 @clickthrough   @admin
+	@tc:2013 @clickthrough @admin
 	Scenario Outline: AM14_Verify_Admin_Design_Extras
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
@@ -155,7 +154,7 @@ Feature: HDS Administration Menu
 
 	#Design Extras - New
 	#68
-	@tc:2015 @clickthrough  @admin
+	@tc:2015 @clickthrough @admin
 	Scenario Outline: AM16_Verify_Admin_Design_Extras_New
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering

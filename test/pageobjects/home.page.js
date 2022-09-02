@@ -261,7 +261,10 @@ class HomePage extends BasePage {
     return $("//h4[text()='Edit Take Off']");
   }
   get LoadingGif() {
-    return $("//h3[contains(text(),'Loading')]");   /// //h3[normalize-space()='Loading']
+    return $("div[class='modal-header'] h3");   //// //h3[normalize-space()='Loading']    //// //h3[contains(text(),'Loading')]
+  }
+  get fieldLoading() {
+    return $("(//span[contains(@data-bind,'visible: ProductFlooringTypeListLoading()')])[3]")
   }
 
   get loadingPopup() {
@@ -570,14 +573,19 @@ class HomePage extends BasePage {
   //   return $("//a[text()='Details']");
   // }
   get openCommunitiesInDetailsTab() {
-    return $("//a[text()='Open Communities']");
+    //return $("//a[text()='Open Communities']");
+    return $("//div[@id='TempID_3']//a[@title='Open Communities'][normalize-space()='Open Communities']");
   }
   get anyOpenBuyerScenariosInDetailsTab() {
-    return $("//a[text()='Any Open Buyer Scenarios']");
+    return $("//div[@id='TempID_3']//a[@title='Any Open Buyer Scenarios'][normalize-space()='Any Open Buyer Scenarios']")
+    //return $("//a[text()='Any Open Buyer Scenarios']");
   }
   get openBuyerActiveScenariosInDetailsTab() {
-    return $("//a[text()='Open Buyer Active Scenarios']");
+    //return $("//a[text()='Open Buyer Active Scenarios']");
+    return $("//div[@id='TempID_3']//a[@title='Open Buyer Active Scenarios'][normalize-space()='Open Buyer Active Scenarios']");
   }
+
+
   get globalHDSCatalogSearch() {
     return $("//a[text()='Global HDS Catalog Search']");
   }
@@ -2070,9 +2078,8 @@ class HomePage extends BasePage {
     }
   }
 
-  async validatePanelForSubscriberSettingsPageTabIsDisplayed(
-    SubscriberSettingsPageTab
-  ) {
+  async validatePanelForSubscriberSettingsPageTabIsDisplayed(SubscriberSettingsPageTab) {
+    await waitForDisappear(await this.LoadingGif);
     if (SubscriberSettingsPageTab == "Company Setup") {
       await expectToBeDisplayed(await this.companySetupPage, "company setup page");
     } else if (SubscriberSettingsPageTab == "Global Settings") {
@@ -2087,6 +2094,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnPatternAvailability() {
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.patternAvailability, "pattern availability");
     await waitForDisappear(await this.LoadingGif);
   }
@@ -2104,13 +2112,11 @@ class HomePage extends BasePage {
       "collapseAllPattrenAvailBtn "
     );
     //await pauseBrowser(2000)
-    await expectNotToBeDisplayed(
-      await this.expandAllPattrenImages,
-      "Pattren block collapsed"
-    );
+    await expectNotToBeDisplayed(await this.expandAllPattrenImages, "Pattren block collapsed");
   }
 
   async clickingOnFlooringGroups() {
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.flooringGroups, "flooring groups");
   }
 
@@ -2119,6 +2125,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonFlooringGroups() {
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.openButton3, "Open button");
   }
 
@@ -2127,7 +2134,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDiagramColors() {
-    await waitAndClick(await this.diagramColors, "diagram Colors");
+    await waitAndClick(await this.diagramColors, "Diagram Colors");
   }
 
   async clickingOnAboutLink() {
@@ -2135,6 +2142,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDesignExtras(ServiceOffering) {
+    await waitForDisappear(await this.LoadingGif);
     if (ServiceOffering == "Counter & Wall") {
       await waitAndClick(await this.DECounterWall, "DE CounterWall");
       await waitForDisappear(await this.LoadingGif);
@@ -2145,19 +2153,23 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInCounterWallDesignExtras() {
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.openButton2, "Open button");
   }
 
   async valiadteDesignExtrasEditorPanelIsDisplayed() {
-    await expectToBeDisplayed(await this.DEeditorPanel, "design extras Editor  Panel");
+    await waitForDisappear(await this.LoadingGif);
+    await expectToBeDisplayed(await this.DEeditorPanel, "Design Extras Editor Panel");
   }
 
   async valiadteInstallWasteFactorTablePanelIsDisplayed() {
+    await waitForDisappear(await this.LoadingGif);
     await expectToBeDisabled(await this.validateFWasteFactorTable);
   }
 
   async clickingOnNewButtonInDECounterWall() {
-    await waitAndClick(await this.NewDesignExtra, "New button   in DE CounterWall");
+    await waitForDisappear(await this.LoadingGif);
+    await waitAndClick(await this.NewDesignExtra, "New button in DE CounterWall");
   }
 
   async clickingOnCancelButton() {
@@ -2165,7 +2177,8 @@ class HomePage extends BasePage {
   }
 
   async valiadteDesignExtrasEditorPanelIsNOTDisplayed() {
-    await expectNotToBeDisplayed(await this.DEeditorPanel2, "design extras Editor  Panel");
+    await waitForDisappear(await this.LoadingGif);
+    await expectNotToBeDisplayed(await this.DEeditorPanel2, "design extras Editor Panel");
   }
 
   async clickingOnTaggingInstallMethods() {
@@ -2221,7 +2234,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnShowProducts() {
-    await waitAndClick(await this.showProducts, "show  Products");
+    await waitAndClick(await this.showProducts, "Show  Products");
   }
 
   async clickingOnNewButtonInCatalogList() {
@@ -2233,7 +2246,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnProductsList() {
-    await waitAndClick(await this.productsList, "products List");
+    await waitAndClick(await this.productsList, "Products List");
   }
 
   async clickingOnImportButtonInProductList() {
@@ -2284,19 +2297,25 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenCommunitiesInProductInfo() {
+    await waitForDisappear(await this.LoadingGif)
+
     await waitAndClick(await this.productDetailsTab, "Details tab in product info");
+    await waitForDisappear(await this.fieldLoading)
     await waitAndClick(await this.openCommunitiesInDetailsTab, "Open Communities in details tab");
   }
 
   async clickingOnAnyOpenBuyerScenariosInDetailsTab() {
     await waitForDisappear(await this.LoadingGif)
+
     await waitAndClick(await this.productDetailsTab, "details tab in product info");
+    await waitForDisappear(await this.fieldLoading)
     await waitAndClick(await this.anyOpenBuyerScenariosInDetailsTab, "any open scenarios in details tab");
   }
 
   async clickingOnOpenBuyerActiveScenariosInDetailsTab() {
     await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.productDetailsTab, "details tab in product info");
+    await waitForDisappear(await this.fieldLoading)
     await waitAndClick(await this.openBuyerActiveScenariosInDetailsTab, "open buyer active scenarios in details tab"
     );
   }
@@ -2306,11 +2325,7 @@ class HomePage extends BasePage {
   }
 
   async setValueToStyleNumberTextBox() {
-    await sendKeys(
-      await this.styleNumberTextBox,
-      (await this.getData())["stylenumber"],
-      "style Number TextBox"
-    );
+    await sendKeys(await this.styleNumberTextBox, (await this.getData())["stylenumber"], "style Number TextBox");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitForDisappear(await this.LoadingGif);
   }
@@ -2340,7 +2355,6 @@ class HomePage extends BasePage {
     await sendKeys(await this.styleNameTextBox, (await this.getData())["stylename"], "style name");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitForDisappear(await this.LoadingGif);
-    //await pauseBrowser(2500);
   }
 
   async validateSearchFilterProductsIsDisplayedForStyleName() {
@@ -2350,8 +2364,7 @@ class HomePage extends BasePage {
   async setValueToVendorTextBox() {
     await sendKeys(await this.vendorTextBox, (await this.getData())["vendor"], "vendor");
     await waitAndClick(await this.globalSearchButton, "global search");
-    await waitForDisappear(await this.LoadingGif);
-    //await pauseBrowser(2500);
+
   }
 
   async validateSearchFilterProductsIsDisplayedForVendor() {
@@ -2504,6 +2517,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInDCCommunities() {
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.openButton2, "open button");
   }
 
@@ -2512,6 +2526,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnHomesiteSetupDC() {
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.homesiteSetupDC, "homesite Setup DC");
   }
 
@@ -2525,6 +2540,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnEditButtonInHomesites() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.editButton2, "edit button");
   }
 

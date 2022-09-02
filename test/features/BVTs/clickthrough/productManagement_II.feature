@@ -219,7 +219,7 @@ Feature: HDS Product Management_II
 			| Flooring        |
 
 	@tc:2128 @clickthrough @bvt @productManagement
-	Scenario Outline: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Group_pg_Edit_bttn_FL
+	Scenario Outline: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Group_Page_Edit_Button_Flooring
 		# Given HDS Home page is displayed
 		Given  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		When the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring
@@ -229,7 +229,7 @@ Feature: HDS Product Management_II
 			| Flooring        |
 
 	@tc:2129 @clickthrough @productManagement
-	Scenario Outline: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Group_pg_Edit_bttn
+	Scenario Outline: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Group_Page_Edit_Button
 		# Given HDS Home page is displayed
 		Given  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		When the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for CW
@@ -239,7 +239,7 @@ Feature: HDS Product Management_II
 			| Counter & Wall  |
 
 	@tc:2130 @clickthrough @productManagement
-	Scenario Outline: PM_II_23_Verify_Prod_Mgmt_Install_Methods_Group_pg_delete_bttn_CW
+	Scenario Outline: PM_II_23_Verify_Prod_Mgmt_Install_Methods_Group_Page_Delete_Button_CW
 		# Given HDS Home page is displayed
 		Given  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		When the Delete button is clicked for a randomly selected Install Method Group in the Install Method group page for CW
@@ -249,7 +249,7 @@ Feature: HDS Product Management_II
 			| Counter & Wall  |
 
 	@tc:2131 @clickthrough @productManagement
-	Scenario Outline: PM_II_24_Verify_Prod_Mgmt_Install_Methods_Group_pg_delete_bttn_Flooring
+	Scenario Outline: PM_II_24_Verify_Prod_Mgmt_Install_Methods_Group_Page_delete_Button_Flooring
 		# Given HDS Home page is displayed
 		Given  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		When the Delete button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring

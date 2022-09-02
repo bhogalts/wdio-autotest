@@ -51,8 +51,8 @@ When(/^the Configured Room from bedroom to GuestRoom named (.+)$/, async functio
 
 });
 
-When(/^And Counter and Wall Strucutre rooms for floor plan number 1234 are added with the following specifications Second$/, async function (dt) {
-  await CommunityMgmtPage.setCWSpecifications(dt);
+When(/^Strucutre in Counter and Wall for floor plan is added with the given specifications$/, async function (dt) {
+  // await CommunityMgmtPage.setStructureSpecificationsCW(dt);
 });
 
 

@@ -384,6 +384,15 @@ class CommunityMgmt extends BasePage {
         return $("#_ctl0_body_configurationList_usercontrols_associationGroup_0_btnGroupName");
     }
 
+    get CWDD() {
+        return $("//button[text()='Counter & Wall ']");
+    }
+
+    get structureOption() {
+        return $("//a[text()='Structure']");
+    }
+
+
     ///////////////////////////
     get() {
         return this.commName;
@@ -392,6 +401,7 @@ class CommunityMgmt extends BasePage {
         return this.commName = commName;
     }
 
+    
     async clickNewBtn() {
         await waitAndClick(await this.NewCommBtn, 'New Button')
         await expectToHaveTitle('Community Editor - HDS')
@@ -756,16 +766,33 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.cmdSaveBtn, "Save button")
     }
 
-
     async altRoomConfigSaved(altRoomTest) {
         altRoomTest = altRoomTest.trim().replace(/^"(.+(?="$))"$/, '$1');
         await expectToBeDisplayed(await this.altRoormPnlDiv, "Configurations List div");
-
 
         const txt = await getTextOfElement(await this.altRoormPnltext)
         await expectToContainText(txt, altRoomTest)
 
     }
+
+    async setStructureSpecificationsCW(){
+        await this.clickingOnStructureOptionCWDD();
+        await this.clickingOnExpandAllRoomsBtn();
+    }
+
+    async clickingOnStructureOptionCWDD() {
+        await waitForDisappear(await this.LoadingGif)
+        await waitAndClick(await this.CWDD, "CW dropdown");
+        await pauseBrowser(500);
+        await waitAndClick(await this.structureOption, "Structure option in CWDD");
+     }
+
+    async clickingOnExpandAllRoomsBtn() {
+        await waitForDisappear(await this.LoadingGif)
+        await waitAndClick(await this.expandAllRooms, "expand All Rooms button");
+        await expectToBeDisplayed(await this.roomExpandIcon, "All room Expand Icons");
+      }
+
 
 }
 
