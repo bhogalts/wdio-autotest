@@ -103,7 +103,27 @@ module.exports = {
             throw new ElementNotFoundError(elementLabel + ' element is not clicked - error: ' + error.message)
         }
     },
+    waitExtraAndClick: async function (element, elementLabel = '', wait = (2 * WAIT_FOR_TIMEOUT)) {
 
+        try {
+            await element.waitForClickable({ timeout: wait });
+            await expect(element).toBeEnabled();
+            await element.click();
+            allureReporter.addStep("Webelement clicked: " + elementLabel, 'passed');
+        } catch (error) {
+            try {
+                await browser.keys("Escape");
+                await browser.refresh();
+                await browser.acceptAlert();
+
+            }
+            catch (err) {
+                allureReporter.addStep("waitAndClick Catch - error.name: " + err.name, 'failed');
+            }
+            allureReporter.addStep(elementLabel + ' webelement is not clickable after waiting for ' + wait / 1000 + ' seconds , waitMoreAndClick - error: ' + error.message, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError(elementLabel + ' element is not clicked - error: ' + error.message)
+        }
+    },
     movetTowebelm: async function (elm) {
 
         try {
@@ -455,12 +475,16 @@ module.exports = {
         }
     },
 
-    waitUntilElementIsEnabled: async function (element, elementLabel) {
+    waitUntilElementIsEnabled: async function (element, elementLabel, wait = (2 * WAIT_UNTIL_TIMEOUT)) {
         try {
-            await browser.waitUntil(async () => await element.isEnabled(), {
-                timeout: WAIT_UNTIL_TIMEOUT,
-                timeoutMsg: "Element" + elementLabel + " is not enabled even after " + WAIT_UNTIL_TIMEOUT
-            })
+             await browser.waitUntil(
+                async () => {
+                     (await element.isEnabled())
+                },
+                {
+                    timeout: wait,
+                    timeoutMsg: "Element" + elementLabel + " is not enabled even after " + wait
+                })
         } catch (error) {
             allureReporter.addStep('waitUntilElementIsEnabled - error: ' + error.message, await getScreenshot());
         }

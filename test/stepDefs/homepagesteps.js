@@ -71,7 +71,8 @@ Then(/^Edge Types Edit Modal displayed$/, async function () {
 })
 
 Then(/^Close (.+) Modal$/, async function (modal) {
-    await HomePage.CloseTheModal(modal);    
+    await HomePage.CloseTheModal(modal);
+
 })
 
 Then(/^Close (.+) modal pop-up$/, async function (modal) {
@@ -169,9 +170,12 @@ Then(/^Assign Take Offs page is loaded$/, async function () {
 })
 When(/^the Missing Quantities Report link in the Site Admin menu is clicked$/, async function () {
     await HomePage.clickingOnMissingQuantitiesReport();
+
 })
 Then(/^the Report Viewer page loaded$/, async function () {
+    await HomePage.checkReportEmbedPlayerLoaded()
     await HomePage.expectPageTitle('Report Viewer - HDS');
+    // await pauseBrowser(2000);
 })
 When(/^the Edit button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page$/, async function () {
     await HomePage.clickingOnEditButtonInAssignTakeOffs();
@@ -1095,8 +1099,8 @@ When(/^User clicks on Floor Plan Link under Community Management$/, async functi
     await HomePage.clickingOnFloorPlansCM();
 })
 Then(/^the Community Floor Plan list page is loaded$/, async function () {
-  //  await HomePage.expectPageTitle('Floor Plans - HDS');
-  await HomePage.expectPageTitle('Floor Plans - HDS')
+    //  await HomePage.expectPageTitle('Floor Plans - HDS');
+    await HomePage.expectPageTitle('Floor Plans - HDS')
 })
 When(/^User clicks on Flooring Group Link under Community Management$/, async function () {
     await HomePage.clickingOnFlooringGroupLinkCM();
@@ -1269,9 +1273,10 @@ Then(/^the community Counter and Wall structure page for the floor plan is loade
     await HomePage.expectPageTitle('Floorplan Structure Editor - HDS')
 })
 
-Given(/^clicked ExpandAllRooms button in the community CW structure page$/, async function () {
+Given(/^clicked Expand All Rooms button in the community CW structure page$/, async function () {
     await HomePage.clickingOnExpandAllRoomsBtn();
 })
+
 When(/^the copy button for the first area displayed is clicked in the community CW structure page$/, async function () {
     await HomePage.clickingOnCopyBtnAreaInCWStructre();
 })

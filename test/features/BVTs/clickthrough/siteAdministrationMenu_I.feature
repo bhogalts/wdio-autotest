@@ -2,7 +2,7 @@
 Feature: HDS Site Administration_I
 
 	Feature Description "This Feature validates the critical functionalities in HDS Site Administration Menu"
-	# ## ALL tests passed - Tanvir
+	# ## ALL tests passed
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
@@ -35,7 +35,7 @@ Feature: HDS Site Administration_I
 
 	#Area Types-DiSA_I_ble
 	@tc:SA_3003 @clickthrough @siteAdmin
-	Scenario: SA_I_04_Verify_Site_Admin_Area_Types_diSA_I_ble
+	Scenario: SA_I_04_Verify_Site_Admin_Area_Types_disable
 		# HDS Home page is displayed
 		Given Area Types link under Site Administration Menu is clicked
 		When the Disable button is clicked for a randomly selected AreaType in the site-level Area Type page
@@ -51,29 +51,29 @@ Feature: HDS Site Administration_I
 	# 	Then the modal for deleting an Area type is displayed in the site-level Area Type page
 
 	@tc:SA_3004 @clickthrough @siteAdmin
-	Scenario: SA_I_05_Verify_Site_Admin_Assign_Take_Off_page
+	Scenario: SA_I_05_Verify_Site_Admin_Assign_TakeOff_page
 		Given HDS Home page is displayed
 		When Assign Take Offs page link under Site Administration Menu is clicked
 		Then Assign Take Offs page is loaded
 
 
 	#Assign Take Off--Missing Quantities Report
-	@tc:SA_2064 @clickthrough @siteAdmin
-	Scenario: SA_I_06_Verify_Site_Admin_Assign_Take_Off_Missing_Qty's_Rprt_link
+	@tc:SA_2064 @clickthrough @siteAdmin07
+	Scenario: SA_I_06_Verify_Site_Admin_Assign_TakeOff_Missing_Quantities_Report_link
 		#Given HDS Home page is displayed
 		When the Missing Quantities Report link in the Site Admin menu is clicked
 		Then the Report Viewer page loaded
 
-	@tc:SA_2083 @clickthrough @siteAdmin
-	Scenario: SA_I_07_Verify_Site_Admin_Assign_Take_Off_Missing_Qty's_Rprt_link
-		#Given HDS Home page is displayed
+	@tc:SA_2083 @clickthrough @siteAdmin07
+	Scenario: SA_I_07_Verify_Site_Admin_Assign_TakeOff_Missing_Quantities_Report_Generated
+		Given HDS Home page is displayed
 		Given the Missing Quantities Report link in the Site Admin menu is clicked
 		When the Report Viewer page loaded
 		Then the Report Viewer is successfully generated
 
 	#Assign Take Offs-Edit
-	@tc:SA_2065 @clickthrough @bvt @siteAdmin11
-	Scenario: SA_I_08_Verify_Site_Admin_Assign_Take_Off_page_edit_button
+	@tc:SA_2065 @clickthrough @bvt @siteAdmin07
+	Scenario: SA_I_08_Verify_Site_Admin_Assign_TakeOff_page_edit_button
 		#Given HDS Home page is displayed
 		Given Assign Take Offs page link under Site Administration Menu is clicked
 		When the Edit button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page
@@ -81,8 +81,8 @@ Feature: HDS Site Administration_I
 		And Close "EditAssignTakeOff" Modal
 
 	#Assign Take Offs-Disable
-	@tc:SA_2067 @clickthrough @siteAdmin11
-	Scenario: SA_I_09_Verify_Site_Admin_Assign_Take_Off_page_disable_button
+	@tc:SA_2067 @clickthrough @siteAdmin
+	Scenario: SA_I_09_Verify_Site_Admin_Assign_TakeOff_page_disable_button
 		# Given HDS Home page is displayed
 		Given Assign Take Offs page link under Site Administration Menu is clicked
 		When the Disable button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page
@@ -91,7 +91,7 @@ Feature: HDS Site Administration_I
 
 	#Assign Take Offs-Add Take Off
 	@tc:SA_2068 @clickthrough @bvt @siteAdmin
-	Scenario: SA_I_10_Verify_Site_Admin_Assign_Take_Off_page_add_TakeOff_button
+	Scenario: SA_I_10_Verify_Site_Admin_Assign_TakeOff_page_add_TakeOff_button
 		# Given HDS Home page is displayed
 		Given Assign Take Offs page link under Site Administration Menu is clicked
 		When the Add take off button is clicked for a randomly selected Area Type in the site-level Assign Take Offs list page

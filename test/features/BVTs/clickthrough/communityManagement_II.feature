@@ -3,7 +3,7 @@ Feature: Community_Management_II
 
 	Feature Description "This Feature validates the critical functionalities in Community Management section. continued from  CM_II_"
 	# ##=============================COMMUNITY MANAGEMENT=========================
-	
+
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
@@ -72,7 +72,7 @@ Feature: Community_Management_II
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan Link under Community Management
 		And the 'Edit' button is clicked for the first plan listed in the Floor Plan List page
-		And the 'Import Diagrams' link is clikced in the Community Floor Plan Editor page
+		And the 'Import Diagrams' link is clicked in the Community Floor Plan Editor page
 		Then A new window for importing tracer diagrams to the community floor plan editor page is displayed
 		Then Close 'tracerDiagram' window
 		Examples:
@@ -121,7 +121,7 @@ Feature: Community_Management_II
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  - Rooms
-	@tc:2223 @clickthrough @communityManagement 
+	@tc:2223 @clickthrough @communityManagement
 	Scenario Outline: CM_II_09_Verify_Community_FloorPlan_Rooms
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -204,7 +204,7 @@ Feature: Community_Management_II
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-	#CM - Open - Floor Plans  -  - Flooring Take off - Alternate room configuration page
+	# CM - Open - Floor Plans  -  - Flooring Take off - Alternate room configuration page
 	#19
 	@tc:2229 @clickthrough @bvt @communityManagement
 	Scenario Outline: CM_II_15_Verify_Community_FloorPlan_FlooringTakeOffs_Alternate_Room_Configuration_page
@@ -264,7 +264,7 @@ Feature: Community_Management_II
 
 	#CM - Open - Floor Plans  -  - CW Structure - Copy Area
 	#152
-	@tc:2234 @clickthrough @communityManagement19
+	@tc:2234 @clickthrough @communityManagement
 	Scenario Outline: CM_II_19_Verify_Community_FloorPlan_CW_Strucutre_Page_CopyAreaModal
 		# Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -272,13 +272,14 @@ Feature: Community_Management_II
 		And User clicks on Floor Plan Link under Community Management
 		#	And User navigates to the Community CW structure page for floor plan named testPlan2
 		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
-		And clicked ExpandAllRooms button in the community CW structure page
+		And clicked Expand All Rooms button in the community CW structure page
 		And the copy button for the first area displayed is clicked in the community CW structure page
 		Then the modal for copying area is displayed in the community CW structure page
 		Then Close "CopyingArea" Modal
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
+
 
 	# #CM - Open - Floor Plans  -  - CW Structure - copy structure/detail
 	# #171
@@ -295,8 +296,8 @@ Feature: Community_Management_II
 	# 		| Community_Name   |
 	# 		| Westford 3s PH 2 |
 
-	#CM - Open - Floor Plans  -  - CW Structure - Expand All Rooms
-	#149
+	# #CM - Open - Floor Plans  -  - CW Structure - Expand All Rooms
+	# #149
 	@tc:2236 @clickthrough @bvt @communityManagement
 	Scenario Outline: CM_II_21_Verify_Community_FloorPlan_CW_Strucutre_Page_ExpandAllRooms
 		#Given HDS Home page is displayed
@@ -304,14 +305,14 @@ Feature: Community_Management_II
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan Link under Community Management
 		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
-		And clicked ExpandAllRooms button in the community CW structure page
+		And clicked Expand All Rooms button in the community CW structure page
 		Then all the rooms in the CW community strucutre page are expanded
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-	#CM - Open - Floor Plans  -  - CW Structure - Collapse All Rooms
-	#129
+	# #CM - Open - Floor Plans  -  - CW Structure - Collapse All Rooms
+	# #129
 	@tc:2237 @clickthrough @communityManagement
 	Scenario Outline: CM_II_22_Verify_Community_FloorPlan_CW_Strucutre_Page_CollapseAllRooms
 		#Given HDS Home page is displayed
@@ -319,7 +320,7 @@ Feature: Community_Management_II
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan Link under Community Management
 		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
-		And clicked ExpandAllRooms button in the community CW structure page
+		And clicked Expand All Rooms button in the community CW structure page
 		And the Collapse All button is clicked in the CW community strucutre page
 		Then all the rooms in the CW community strucutre page are collapsed
 		Examples:

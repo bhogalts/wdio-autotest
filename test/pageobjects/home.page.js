@@ -1,4 +1,4 @@
-import { expect } from "pactum";
+// import { expect } from "pactum";
 import {
   isElmDisplayed,
   waitForDisappear,
@@ -11,39 +11,34 @@ import {
   expectToHaveUrlContaining,
   expectToBeDisplayed,
   expectNotToBeDisplayed,
-  switchToNewWindow,
   expectToBePresent,
   expectToHaveTitle,
-  getAttributeValue,
   getTextOfElement,
   pauseBrowser,
-  reloadPage,
   sendKeys,
   sendTab,
   waitAndClick,
   waitForDisplay,
-  waitUntilElementIsClickable,
   waitUntilElementIsDisabled,
   waitUntilElementIsDisplayed,
   waitUntilElementIsEnabled,
-  acceptAlert,
   selectByTxt,
   scrollIntoViewfn,
   assertTextPresentOnElement,
   acceptTheAlert,
-  getTheWindowHandles,
-  validatePageTitle,
   sendKeyStroke,
-  dismissTheAlert,
   isAlertPresent,
   switchCloseWindow,
-  closePageWindowUrl
-
+  closePageWindowUrl,
+  waitExtraAndClick
 } from "../helpers/customcommands";
+
 import { default as BasePage } from "./base.page";
 const allureReporter = require("@wdio/allure-reporter").default;
 const assert = require("assert");
 const CATALOG_DATA_FILE_NAME = "catalog";
+const EXTRA_WAIT_FOR_TIMEOUT = 120000;
+
 
 class HomePage extends BasePage {
   get productList() {
@@ -684,7 +679,7 @@ class HomePage extends BasePage {
   get homesiteSetupDC() {
     return $("//a[text()='Homesite Setup']");
   }
-  get unsavedChanges() {
+  get unsavedChangesDiv() {
     return $("//strong[text()='YOU HAVE UNSAVED CHANGES!']");
   }
   get buyersDC() {
@@ -1171,7 +1166,6 @@ class HomePage extends BasePage {
   get closeEditSubsModalBtn() {
     return $("//div[@id='editSubscribersModal']//a[normalize-space()='Close']");
   }
-  ///
   get closeNewLogoBtn() {
     return $("//div[@id='newLogoModal']//a[normalize-space()='Close']");
   }
@@ -1183,7 +1177,6 @@ class HomePage extends BasePage {
   get closeEditBuildersBtn() {
     return $("//div[@id='editBuildersModal']//a[normalize-space()='Close']");
   }
-  ///
   get disableEdgeTypeBtn() {
     return $("(//a[@title='Disable'][normalize-space()='Disable'])[1]");
   }
@@ -1229,7 +1222,6 @@ class HomePage extends BasePage {
   get closeCommonModalBtn() {
     return $("//a[normalize-space()='Close']");
   }
-  //  /html/body/form/div[3]/div/div[2]/div[4]/div/div/div[3]/a
   get closePlansTakeOffsModalBtn() {
     return $("//button[@id='btnCloseAreaButton']");
   }
@@ -1288,6 +1280,15 @@ class HomePage extends BasePage {
     return $('//a[@href="/dm__option_' + link + '.aspx"]');
   }
 
+  embedPlayerLocator() {
+    return $("embed[type='application/pdf']");
+  }
+
+
+
+
+  //////////////////////////
+
   async navigateToProductListPage() {
     await waitAndClick(await this.productList, "Product List");
     await waitAndClick(await this.openProduct, "Product");
@@ -1300,6 +1301,12 @@ class HomePage extends BasePage {
   async getManageUsers() {
     await waitAndClick(await this.managerUsers, "Manage Users Link");
   }
+
+
+
+
+
+  ///////////////////////////////////
 
   async validateProductDetails(subsciber) {
     await waitAndClick(await this.detailsTab, "Details");
@@ -2536,7 +2543,7 @@ class HomePage extends BasePage {
 
   async valiadateUnsavedChangesIsDisplayed() {
     await waitForDisappear(await this.LoadingGif)
-    await expectToBeDisplayed(await this.unsavedChanges, "unsaved changes");
+    await expectToBeDisplayed(await this.unsavedChangesDiv, "unsaved changes message");
   }
 
   async clickingOnEditButtonInHomesites() {
@@ -3157,6 +3164,11 @@ class HomePage extends BasePage {
     await waitAndClick(await this.editButton2, "edit button in homesite setup page");
   }
 
+  async checkReportEmbedPlayerLoaded() {
+    
+    console.log("checkReportEmbedPlayerLoaded ------------" + await waitUntilElementIsEnabled(await this.embedPlayerLocator, "embedPlayer", EXTRA_WAIT_FOR_TIMEOUT))
+  }
+
   async expectPageTitle(title) {
     await waitForDisappear(await this.LoadingGif);
     await expectToHaveTitle(title);
@@ -3373,12 +3385,12 @@ class HomePage extends BasePage {
 
   async clickingOnCopyBtnAreaInCWStructre() {
     await waitForDisappear(await this.LoadingGif)
-    await pauseBrowser(15000);  /// reqd 
+    await pauseBrowser(30000);  /// reqd 
     await waitForDisappear(await this.searchLoadingdiv);
     await pauseBrowser(500);
     await waitForDisappear(await this.loadingTakeOffs);
 
-    await waitAndClick(await this.copyCWArea, "Copy CW area in CW structure");
+    await waitExtraAndClick(await this.copyCWArea, "Copy CW area in CW structure", EXTRA_WAIT_FOR_TIMEOUT);
 
   }
 
@@ -3387,7 +3399,10 @@ class HomePage extends BasePage {
   }
 
   async validateAllTheRoomsAreExpanded() {
+    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await this.searchLoadingdiv);
     await expectToBeDisplayed(await this.roomExpandIcon, "All room Expand Icons");
+    await this.unsavedAlert();
   }
 
   async clickingOnCollapseRoomBtn() {
@@ -3396,13 +3411,11 @@ class HomePage extends BasePage {
 
   async validateAllTheRoomsAreCollapsed() {
     await expectToBeDisplayed(await this.roomCollapseIcon, "All Rooms collapse Icons");
+    await this.unsavedAlert();
   }
 
   async clickingOnAddNewRoomBtnCWStrucutrePage() {
-    await waitAndClick(
-      await this.addNewRoomBtnCW,
-      "add New Room button in CW   Strucutre page"
-    );
+    await waitAndClick(await this.addNewRoomBtnCW, "add New Room button in CW Strucutre page");
   }
 
   async validateAddNewRoomModalIsDisplayed() {
@@ -3411,6 +3424,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDetailsOptionCWDropdown() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.CWDD, "CW dropdown");
     await pauseBrowser(500);
     await waitAndClick(await this.detailsOption, "details option in CW dropdown");
