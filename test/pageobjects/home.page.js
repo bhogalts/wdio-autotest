@@ -255,12 +255,16 @@ class HomePage extends BasePage {
   get editTakeOff() {
     return $("//h4[text()='Edit Take Off']");
   }
+  get greyFadeinDiv() {
+    return $("div[role='dialog']");  /// grey div
+  }
   get LoadingGif() {
     return $("div[class='modal-header'] h3");   //// //h3[normalize-space()='Loading']    //// //h3[contains(text(),'Loading')]
   }
   get fieldLoading() {
     return $("(//span[contains(@data-bind,'visible: ProductFlooringTypeListLoading()')])[3]")
   }
+
 
   get loadingPopup() {
     return $("//h3[normalize-space()='Loading']");   /// 
@@ -686,8 +690,13 @@ class HomePage extends BasePage {
     return $('//a[@href="/dc__buyer_list.aspx"]');
   }
   get serchBox() {
-    return $("//input[@id='txtSearchPhrase']");
+    return $("#txtSearchPhrase");
   }
+  get buyerStatusDD() {
+    return $("#_ctl0_body_cboJobStatus");
+  }
+
+
   get startDateBox() {
     return $("//input[@name='_ctl0:body:txtStartDate']");
   }
@@ -1242,6 +1251,17 @@ class HomePage extends BasePage {
     return $("//a[@id='collapseAll']");
   }
 
+  get embedPlayerLocator() {
+    return $("embed[type='application/pdf']");
+  }
+  get PDFiFrame() {
+    return $('#iframeViewPDF')
+  }
+  get PDFiFrameHeading() {
+    return $('//h1')
+  }
+
+  //////////////////////////  
   getReportType(Report_Type) {
     return $("//a[@id='_ctl0__ctl0_body_body_" + Report_Type + "']");
   }
@@ -1280,9 +1300,7 @@ class HomePage extends BasePage {
     return $('//a[@href="/dm__option_' + link + '.aspx"]');
   }
 
-  embedPlayerLocator() {
-    return $("embed[type='application/pdf']");
-  }
+
 
 
 
@@ -1659,7 +1677,7 @@ class HomePage extends BasePage {
   }
 
   async clickDisableEdgeTypesButton() {
-    await waitAndClick(await this.disableEdgeTypeBtn, "disable EdgeType button");
+    await waitExtraAndClick(await this.disableEdgeTypeBtn, "disable EdgeType button");
   }
 
   async validateConfirmAlert() {
@@ -1769,7 +1787,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnMissingQuantitiesReport() {
-    await waitAndClick(await this.missingQuantitiesReport, "Missing Quantities Report");
+    await waitExtraAndClick(await this.missingQuantitiesReport, "Missing Quantities Report", 120000);
   }
 
   async clickingOnEditButtonInAssignTakeOffs() {
@@ -2525,6 +2543,7 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInDCCommunities() {
     await waitForDisappear(await this.LoadingGif);
+    //this.searchCommunity("Westford 3s PH 2")
     await waitAndClick(await this.openButton2, "open button");
   }
 
@@ -2562,8 +2581,20 @@ class HomePage extends BasePage {
   }
 
   async setValueToSerchBoxBuyers(Buyer_Name, Community_Name) {
-    await sendKeys(await this.serchBox, Buyer_Name, "search Box Buyers");
-    await waitAndClick(await this.searchGo, "search Go");
+    await this.searchCommunity(Community_Name);
+    await waitAndClick(await this.openButton3, "open button");
+  }
+
+  async searchCommunity(Community_Name = "Westford 3s") {
+    await sendKeys(await this.serchBox, Community_Name, "search Box Buyers");
+    await waitAndClick(await this.searchGo, "Search Go");
+  }
+
+  async setStatusValueToBuyers(Community_Name, buyer_status) {
+    await selectByTxt(await this.buyerStatusDD, buyer_status, "Status dropdown");
+    await sendKeys(await this.serchBox, Community_Name, "search Box Buyers");
+
+    await waitAndClick(await this.searchGo, "Search Go");
     await waitAndClick(await this.openButton3, "open button");
   }
 
@@ -3162,11 +3193,6 @@ class HomePage extends BasePage {
 
   async clickingOnEditButtonInHomesiteSetupPageCM() {
     await waitAndClick(await this.editButton2, "edit button in homesite setup page");
-  }
-
-  async checkReportEmbedPlayerLoaded() {
-    
-    console.log("checkReportEmbedPlayerLoaded ------------" + await waitUntilElementIsEnabled(await this.embedPlayerLocator, "embedPlayer", EXTRA_WAIT_FOR_TIMEOUT))
   }
 
   async expectPageTitle(title) {

@@ -50,21 +50,21 @@ Feature: HDS Site Administration_I
 	# 	When the Delete button is clicked for a randomly selected AreaType in the site-level Area Type page
 	# 	Then the modal for deleting an Area type is displayed in the site-level Area Type page
 
-	@tc:SA_3004 @clickthrough @siteAdmin
+	@tc:SA_3004 @clickthrough @siteAdmin 
 	Scenario: SA_I_05_Verify_Site_Admin_Assign_TakeOff_page
 		Given HDS Home page is displayed
 		When Assign Take Offs page link under Site Administration Menu is clicked
 		Then Assign Take Offs page is loaded
 
+	## skipped - repeat of SA_I_07 
+	#Assign Take Off--Missing Quantities Report  
+	# @tc:SA_2064 @clickthrough @siteAdmin
+	# 	Scenario: SA_I_06_Verify_Site_Admin_Assign_TakeOff_Missing_Quantities_Report_link
+	# 	#Given HDS Home page is displayed
+	# 	When the Missing Quantities Report link in the Site Admin menu is clicked
+	# 	Then the Report Viewer page loaded
 
-	#Assign Take Off--Missing Quantities Report
-	@tc:SA_2064 @clickthrough @siteAdmin07
-	Scenario: SA_I_06_Verify_Site_Admin_Assign_TakeOff_Missing_Quantities_Report_link
-		#Given HDS Home page is displayed
-		When the Missing Quantities Report link in the Site Admin menu is clicked
-		Then the Report Viewer page loaded
-
-	@tc:SA_2083 @clickthrough @siteAdmin07
+	@tc:SA_2083 @clickthrough @siteAdmin
 	Scenario: SA_I_07_Verify_Site_Admin_Assign_TakeOff_Missing_Quantities_Report_Generated
 		Given HDS Home page is displayed
 		Given the Missing Quantities Report link in the Site Admin menu is clicked
@@ -72,7 +72,7 @@ Feature: HDS Site Administration_I
 		Then the Report Viewer is successfully generated
 
 	#Assign Take Offs-Edit
-	@tc:SA_2065 @clickthrough @bvt @siteAdmin07
+	@tc:SA_2065 @clickthrough @bvt @siteAdmin
 	Scenario: SA_I_08_Verify_Site_Admin_Assign_TakeOff_page_edit_button
 		#Given HDS Home page is displayed
 		Given Assign Take Offs page link under Site Administration Menu is clicked

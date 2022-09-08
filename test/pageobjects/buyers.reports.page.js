@@ -1,7 +1,8 @@
-import { markTestPassed, markTestFailed, expectToNotToHaveText, getTextOfElement, getTheWindowHandles, pauseBrowser, selectByTxt, switchToNewWindow, waitAndClick, waitForFileToDownload, waitUntilElementIsDisplayed, isElmDisplayed } from "../helpers/customcommands";
+import { getTextOfElement, selectByTxt, waitAndClick, isElmDisplayed, markTestFailed, markTestPassed, pauseBrowser } from "../helpers/customcommands";
 import FindFiles from 'file-regex'
 import quotePage from "./quote.page";
 const { default: BasePage } = require("./base.page");
+
 const DirName = './Reports/downloads'
 const FLOORING_QUOTE_FILE_NAME = 'CalculatorBreakdown(Job_163401).xlsx'
 
@@ -39,16 +40,22 @@ class ReportsPage extends BasePage {
     }
 
     async validateReportViewer() {
-        // waitUntilElementIsDisplayed(this.pdfCreated,"Missing Quantities report container")
-        await browser.switchToFrame(await this.PDFiFrame);
-        let reportPageHeadingText = await getTextOfElement(await this.PDFiFrameHeading);
 
-        //console.log('browser.getTitle()------------- '+ browser.getTitle())
-        if (reportPageHeadingText == undefined) {
-            await isElmDisplayed(await this.EmbedPlayer);
-            await markTestPassed("report")
-        } else if (reportPageHeadingText != undefined && reportPageHeadingText.indexOf('504') == -1) {
-            await markTestFailed("report")
+        try {
+            // waitUntilElementIsDisplayed(this.pdfCreated,"Missing Quantities report container")
+            await browser.switchToFrame(await this.PDFiFrame);
+            let reportPageHeadingText = await getTextOfElement(await this.PDFiFrameHeading);
+
+            // console.log('browser.getTitle()------------- '+ browser.getTitle())
+            if (reportPageHeadingText == undefined) {
+                await markTestPassed("report")
+
+            } else if (reportPageHeadingText != undefined && reportPageHeadingText.indexOf('504') != -1) {
+                await markTestFailed("report")
+            }
+        }
+        catch (error) {
+            await markTestFailed("report not displayed - validateReportViewer error:  " + error.message)
         }
 
     }

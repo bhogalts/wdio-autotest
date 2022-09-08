@@ -65,7 +65,7 @@ Feature: HDS Site Administration_II
 		Then Edge Types Edit Modal displayed
 		And Close "EditEdgeType" Modal
 
-	@tc:SA_104 @clickthrough @bvt @siteAdmin
+	@tc:SA_104 @clickthrough @bvt @siteAdmin10
 	Scenario: SA_II_08_Verify_Site_Admin_Edge_Types_page_Close_Subscribers_Modal
 		#Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked
@@ -74,7 +74,7 @@ Feature: HDS Site Administration_II
 		Then Edge Type Subscribers Modal displayed
 		And Close "SubsEdgeType" Modal
 
-	@tc:SA_105 @clickthrough @siteAdmin
+	@tc:SA_105 @clickthrough @siteAdmin10
 	Scenario: SA_II_09_Verify_Site_Admin_Edge_Types_page
 		#Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked
@@ -83,7 +83,7 @@ Feature: HDS Site Administration_II
 		Then Edit Subscribers List modal should only filter the Subscriber Name
 		And Close "SubsEdgeType" Modal
 
-	@tc:SA_106 @clickthrough @siteAdmin
+	@tc:SA_106 @clickthrough @siteAdmin10
 	Scenario: SA_II_10_Verify_Site_Admin_Edge_Types_Disable_Edge
 		Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked
@@ -92,13 +92,13 @@ Feature: HDS Site Administration_II
 		Then Edge Types Disable Alert displayed
 		And Close the Alert with No button
 
-	@tc:SA_107 @clickthrough @siteAdmin1
+	@tc:SA_107 @clickthrough @siteAdmin
 	Scenario: SA_II_11_Verify_Site_Admin_Logo_Management_page
 		Given HDS Home page is displayed
 		When Logo Management link under Site Administration Menu is clicked
 		Then Logo Management page is loaded
 
-	@tc:SA_108 @clickthrough @bvt @siteAdmin1
+	@tc:SA_108 @clickthrough @bvt @siteAdmin
 	Scenario: SA_II_12_Verify_Site_Admin_Logo_Management_page_New_Logo
 		#Given HDS Home page is displayed
 		Given Logo Management link under Site Administration Menu is clicked
@@ -106,7 +106,7 @@ Feature: HDS Site Administration_II
 		Then the modal for creating new Logo is displayed in the Logo Management page
 		And Close "NewLogoMngt" Modal
 
-	@tc:SA_109 @clickthrough @bvt @siteAdmin1
+	@tc:SA_109 @clickthrough @bvt @siteAdmin
 	Scenario: SA_II_13_Verify_Site_Admin_Logo_Management_page_Edit_logo
 		#Given HDS Home page is displayed
 		Given Logo Management link under Site Administration Menu is clicked and loaded
@@ -114,14 +114,14 @@ Feature: HDS Site Administration_II
 		Then the modal for Edit Logo is displayed in the Logo Management page
 		And Close "EditLogoMngt" Modal
 
-	@tc:SA_110 @clickthrough @siteAdmin1
+	@tc:SA_110 @clickthrough @siteAdmin
 	Scenario: SA_II_14_Verify_Site_Admin_Logo_Management_page_Edit_Assigned_Builders
 		Given Logo Management link under Site Administration Menu is clicked and loaded
 		When the Edit Builders button is clicked in the site-level Logo Management page
 		Then the modal for Edit Assigned Builders is displayed in the Logo Management page
 		And Close "EditBuilders" Modal
 
-	@tc:SA_111 @clickthrough @siteAdmin1
+	@tc:SA_111 @clickthrough @siteAdmin
 	Scenario: SA_II_15_Verify_Site_Admin_Logo_Management_page_Edit_Assigned_Builders_Search
 		#Given HDS Home page is displayed
 		Given Logo Management link under Site Administration Menu is clicked and loaded
@@ -131,7 +131,7 @@ Feature: HDS Site Administration_II
 		Then only displayed the searched subscriber
 		And Close "EditBuilders" Modal
 
-	@tc:SA_113 @clickthrough @siteAdmin1
+	@tc:SA_113 @clickthrough @siteAdmin
 	Scenario: SA_II_16_Verify_Site_Admin_Logo_Management_page_Delete_logo
 		#Given HDS Home page is displayed
 		Given Logo Management link under Site Administration Menu is clicked and loaded
@@ -139,7 +139,7 @@ Feature: HDS Site Administration_II
 		Then logo Delete confimation Alert displayed
 		And Close the Alert with No button
 
-	@tc:SA_112 @clickthrough @bvt @siteAdmin1
+	@tc:SA_112 @clickthrough @bvt @siteAdmin
 	Scenario: SA_II__II_17_Verify_Site_Admin_Option_Filter_Rules_page_Loading
 		Given HDS Home page is displayed
 		When Option Filter Rules link under Site Administration Menu is clicked

@@ -1,8 +1,8 @@
 const ASSERT = require('assert')
 const allureReporter = require('@wdio/allure-reporter').default
-const WAIT_FOR_TIMEOUT = 30000;
-const WAIT_UNTIL_TIMEOUT = 30000;
-const WAIT_UNTIL_FILE_DOWNLOAD = 30000;
+const WAIT_FOR_TIMEOUT = 45000;
+const WAIT_UNTIL_TIMEOUT = 45000;
+const WAIT_UNTIL_FILE_DOWNLOAD = 45000;
 const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 45000;
 const moment = require('moment');
 const fs = require('fs');
@@ -243,10 +243,10 @@ module.exports = {
             await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
             await expect(element).toBeEnabled();
             await element.selectByVisibleText(visibleTxt);
-            allureReporter.addStep('Selected the value ' + visibleTxt + ' from the list' + elementLabel, await getScreenshot(), 'passed');
+            allureReporter.addStep('Selected the value: ' + visibleTxt + ' from: ' + elementLabel, await getScreenshot(), 'passed');
 
         } catch (error) {
-            allureReporter.addStep('selectByTxt dropdown - error.message ' + elementLabel + " " + error.name, await getScreenshot(), 'failed');
+            allureReporter.addStep('selectByTxt dropdown - error.message ' + elementLabel  + "-" + error.message, await getScreenshot(), 'failed');
             //ASSERT(element, 'Unable to set value to webelement ' + elementLabel + ' as the element is not enabled');
         }
 
@@ -498,7 +498,7 @@ module.exports = {
             }
         }
         catch (err) {
-            allureReporter.addStep('waitUntilElementIsEnabled - error: ' + error.message, await getScreenshot());
+            allureReporter.addStep('isElmDisplayed - error: ' + error.message, await getScreenshot());
             return false;
         }
 

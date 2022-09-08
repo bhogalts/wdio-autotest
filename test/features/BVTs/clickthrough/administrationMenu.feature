@@ -94,7 +94,7 @@ Feature: HDS Administration Menu
 		Then Flooring Groups page is loaded
 
 	#Flooring Groups - New
-	@tc:208 @clickthrough @bvt @admin
+	@tc:208 @clickthrough @bvt @admin10
 	Scenario: AM09_Verify_Admin_Flooring_Groups_New_Button
 		# Given HDS Home page is displayed
 		Given Flooring Groups page link under Administration Menu is clicked
@@ -102,7 +102,7 @@ Feature: HDS Administration Menu
 		Then the Flooring Groups editor page is loaded
 
 	#Flooring Groups - Open
-	@tc:209 @clickthrough @admin
+	@tc:209 @clickthrough @admin10
 	Scenario: AM10_Verify_Admin_Flooring_Groups_page_Open
 		# Given HDS Home page is displayed
 		Given Flooring Groups page link under Administration Menu is clicked
@@ -118,7 +118,7 @@ Feature: HDS Administration Menu
 		When the 'view' button is clicked in the Flooring Group Editor page under Administration menu
 		Then the view history page for the flooring group is loaded
 
-	@tc:2011 @clickthrough  @admin
+	@tc:2011 @clickthrough @admin
 	Scenario: AM12_Verify_Diagram_Colors_page
 		# Given HDS Home page is displayed
 		Given Diagram Colors page link under Administration Menu is clicked
