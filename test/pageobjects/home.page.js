@@ -264,8 +264,6 @@ class HomePage extends BasePage {
   get fieldLoading() {
     return $("(//span[contains(@data-bind,'visible: ProductFlooringTypeListLoading()')])[3]")
   }
-
-
   get loadingPopup() {
     return $("//h3[normalize-space()='Loading']");   /// 
   }
@@ -2585,17 +2583,22 @@ class HomePage extends BasePage {
     await waitAndClick(await this.openButton3, "open button");
   }
 
-  async searchCommunity(Community_Name = "Westford 3s") {
+  async searchCommunity(Community_Name = "Westford 3s PH") {
     await sendKeys(await this.serchBox, Community_Name, "search Box Buyers");
     await waitAndClick(await this.searchGo, "Search Go");
   }
 
-  async setStatusValueToBuyers(Community_Name, buyer_status) {
-    await selectByTxt(await this.buyerStatusDD, buyer_status, "Status dropdown");
-    await sendKeys(await this.serchBox, Community_Name, "search Box Buyers");
+  async setStatusValueToBuyers(communityName, buyerStatus) {
+    await this.searchPendingCommunity(buyerStatus, communityName);
+    await waitAndClick(await this.openButton3, "open button");
+  }
+
+  async searchPendingCommunity(buyerStatus, communityName) {
+    await selectByTxt(await this.buyerStatusDD, buyerStatus, "Status dropdown");
+    await pauseBrowser(250); // 
+    await sendKeys(await this.serchBox, communityName, "search Box Buyers");
 
     await waitAndClick(await this.searchGo, "Search Go");
-    await waitAndClick(await this.openButton3, "open button");
   }
 
   async clickingOnMonthlyPaymentButton() {

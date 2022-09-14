@@ -43,20 +43,22 @@ When(/^optional rooms for Bathroom and livingroom is selected using checkboxes$/
 });
 
 When(/^Alternate Room Configurations clicked and configure the Non Standard Room$/, async function () {
- await CommunityMgmtPage.AltRoomConfigPage();
+  await CommunityMgmtPage.AltRoomConfigPage();
 });
 
-When(/^the Configured Room from bedroom to GuestRoom named (.+)$/, async function (AltRoomTest) {
-  await CommunityMgmtPage.AltRoomConfig(AltRoomTest);
+When(/^the Configured Room from bedroom to GuestRoom named (.+)$/, async function (altRoomTest) {
+  await CommunityMgmtPage.AltRoomConfig(altRoomTest);
 
 });
 
 When(/^Strucutre in Counter and Wall for floor plan is added with the given specifications$/, async function (dt) {
-  // await CommunityMgmtPage.setStructureSpecificationsCW(dt);
+  await CommunityMgmtPage.setStructureSpecificationsCW(dt);
 });
-
 
 When(/^Alternate rooms are added to the floor plans$/, async function () {
   await CommunityMgmtPage.addAltRooms();
 });
 
+When(/^the given Allowances for floor plan are added for each Area in the CW details page$/, async function (dt) {
+  await CommunityMgmtPage.addAllowancestoFloorPlan(dt);
+});

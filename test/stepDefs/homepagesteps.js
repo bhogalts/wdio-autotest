@@ -170,12 +170,9 @@ Then(/^Assign Take Offs page is loaded$/, async function () {
 })
 When(/^the Missing Quantities Report link in the Site Admin menu is clicked$/, async function () {
     await HomePage.clickingOnMissingQuantitiesReport();
-
 })
 Then(/^the Report Viewer page loaded$/, async function () {
-    await HomePage.checkReportEmbedPlayerLoaded()
     await HomePage.expectPageTitle('Report Viewer - HDS');
-    // await pauseBrowser(2000);
 })
 When(/^the Edit button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page$/, async function () {
     await HomePage.clickingOnEditButtonInAssignTakeOffs();
@@ -761,6 +758,9 @@ Then(/^The buyers info page loaded$/, async function () {
 When(/^A buyer with the following attributes is opened: (.+) and (.+)$/, async function (Community_Name, Buyer_Name) {
     await HomePage.setValueToSerchBoxBuyers(Buyer_Name, Community_Name);
 })
+When(/^a buyer with the given attributes is opened, Name: (.+) and Status: (.+)$/, async function (Community_Name, Buyer_Status) {
+    await HomePage.setStatusValueToBuyers(Community_Name, Buyer_Status);
+})
 When(/^the Estimate Monthly Payment button is clicked in the Buyer's Info page$/, async function () {
     await HomePage.clickingOnMonthlyPaymentButton();
 })
@@ -958,14 +958,14 @@ Then(/^the (.+) page of the selected (.+) of the Buyer is loaded$/, async functi
     } else if (Report_Type == 'hypCWCalculatorBreakdownReport') {
         quotePage.validateDownloadedFilesFor(Expected_Page);
     } else {
-        await expectToHaveTitle(Expected_Page);
+        await HomePage.expectPageTitle(Expected_Page);
     }
 })
 When(/^the link for one of the areas listed in the CW Scenario overview page is clicked$/, async function () {
     await HomePage.clickingOnStandardAreaCW();
 })
 Then(/^the CW design scenario details page is loaded$/, async function () {
-    expectToHaveTitle('Counter & Wall: Design Scenario Detail Editor - HDS')
+    await HomePage.expectPageTitle('Counter & Wall: Design Scenario Detail Editor - HDS')
 })
 When(/^the Change layout button is clicked in the CW design scenario details page$/, async function () {
     await HomePage.clickingOnChangeLayoutBtn();
@@ -1156,7 +1156,7 @@ When(/^User clicks on Flooring Extra rules Link under Community Management$/, as
     await HomePage.clickingOnFlooringExtraRules();
 })
 Then(/^the Community Flooring Extra rules page is loaded$/, async function () {
-    expectToHaveTitle('Flooring Extra Rules - HDS')
+    await HomePage.expectPageTitle('Flooring Extra Rules - HDS')
 })
 When(/^the New button is clicked in the Flooring Extra Rules list page$/, async function () {
     await HomePage.clickingOnNewBtnInFlooringExtraRules();

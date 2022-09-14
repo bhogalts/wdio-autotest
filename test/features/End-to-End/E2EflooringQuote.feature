@@ -57,7 +57,7 @@ Feature: Flooring End-to-end Test
 		Then Rooms page is Saved
 		Examples:
 			| dummy_Community_Id |
-			| 3801               |
+			| 3836               |
 
 	@E2E @E2E04
 	Scenario Outline: EE04_Create_flooring_takeOffs
@@ -74,7 +74,7 @@ Feature: Flooring End-to-end Test
 		Then Product Control by Area for floor plan is saved for the TakeOffs
 		Examples:
 			| dummy_Community_Id |
-			| 3803               |
+			| 3836               |
 
 	@E2E @E2E05
 	Scenario Outline: EE05_Floor_Plan_with_Alternate_Room_Configurations
@@ -85,22 +85,40 @@ Feature: Flooring End-to-end Test
 		Then verified the Configured Room "AltRoomTest" on the Alternate Room Configurations page
 		Examples:
 			| dummy_Community_Id |
-			| 3800               |
+			| 3836               |
 
 	@E2E @E2E06
 	Scenario Outline: EE06_Floor_Plan_with_CW_Structure_Specifications
 		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
 		When Strucutre in Counter and Wall for floor plan is added with the given specifications
-			| Room_Name  | Room_Type | Area_Name      | Area_Type | Standard_Pattern | Alt_Area_type |
-			| WHC        | -         | WHC_Area       | -         | -                | -             |
-			| Bathroom   | -         | BathroomArea   | -         | -                | Alternate     |
-			| Bedroom    | -         | BedroomArea    | -         | -                | Optional      |
-			| Kitchen    | -         | kitchenArea    | -         | -                | -             |
-			| MasterBR   | -         | MasterBRArea   | -         | -                | Alternate     |
-			| Livingroom | -         | LivingRommArea | -         | -                | Alternate     |
-		Then the Alternate Room has been configured
+			| Room_Name  | Room_Type | Area_Name       | Area_Type | Standard_Pattern | Alt_Area_type |
+			| WHC        | -         | WHC_Area        | -         | -                | -             |
+			| Bathroom   | -         | Bathroom_Area   | -         | -                | Alternate     |
+			| Bedroom    | -         | Bedroom_Area    | -         | -                | Optional      |
+			| Kitchen    | -         | kitchen_Area    | -         | -                | -             |
+			| MasterBR   | -         | MasterBR_Area   | -         | -                | Alternate     |
+			| Livingroom | -         | LivingRomm_Area | -         | -                | Alternate     |
+		Then the specifications are saved, the Alternate Room has been configured
 		Examples:
 			| dummy_Community_Id |
-			| 3800               |
+			| 3835               |
 
-
+	@E2E @E2E07
+	#Note: null value for a parameter means default selections are kept
+	Scenario Outline: EE07_Add_Allowances_and_Take_Off_Amounts_For_The_Floor_Plan
+		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
+		When the given Allowances for floor plan are added for each Area in the CW details page
+			| Room_Name | Area_Name     | Allowance_Base | Allowance_Extra |
+			| Kitchen   | Kitchen_Area  | 15             | 2               |
+			| Bathroom  | Bathroom_Area | 10             | 1               |
+			| Bedroom   | Bedroom_Area  | 20             | 3               |
+		Then Product Control by Area for floor plan is saved for the TakeOffs
+		Examples:
+			| dummy_Community_Id |
+			| 3835               |
+		#CREATE HOMESITE
+		# Given A new homesite is created with the following attributes
+		# 	| attributes | value |
+		# 	| Lot_Number | tst123 |
+		# 	| Flr_Plan_Name | testPlan1 |
+		# 	| Home_Address |  |

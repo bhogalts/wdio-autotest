@@ -42,17 +42,26 @@ class ReportsPage extends BasePage {
     async validateReportViewer() {
 
         try {
+            let reportPageHeadingText;
             // waitUntilElementIsDisplayed(this.pdfCreated,"Missing Quantities report container")
             await browser.switchToFrame(await this.PDFiFrame);
-            let reportPageHeadingText = await getTextOfElement(await this.PDFiFrameHeading);
+            const handles = await browser.getWindowHandles();
+            console.log("winHandles -------------------- " + handles.length);
+            if (await isElmDisplayed((await this.PDFiFrameHeading))) {
 
-            // console.log('browser.getTitle()------------- '+ browser.getTitle())
+                reportPageHeadingText = await getTextOfElement(await this.PDFiFrameHeading);
+            }
+
             if (reportPageHeadingText == undefined) {
                 await markTestPassed("report")
 
             } else if (reportPageHeadingText != undefined && reportPageHeadingText.indexOf('504') != -1) {
+              //  console.log("winHandles -------------------- 222222222" + handles.length);
                 await markTestFailed("report")
+
             }
+           // console.log("winHandles -------------------- " + handles.length);
+            await browser.switchToWindow((await browser.getWindowHandles())[0])
         }
         catch (error) {
             await markTestFailed("report not displayed - validateReportViewer error:  " + error.message)

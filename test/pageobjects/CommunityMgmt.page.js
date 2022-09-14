@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr } from "../helpers/customcommands";
 import BasePage from "./base.page";
 const { config } = require('../../wdio.conf');
 
@@ -107,11 +107,14 @@ class CommunityMgmt extends BasePage {
     get LoadingGif() {
         return $("//h3[contains(text(),'Loading')]");
     }
+    get ProcessingLoader() {
+        return $("(//td//div[@data-bind='visible: IsExpanded()']//div[1])[1]");
+    }
     get greenDismissX() {
         return $("//button[@data-notify='dismiss']");
     }
 
-    get greeSuccessAlert() {
+    get greeSuccessMsgAlert() {
         return $("//span[@data-notify='message']");
     }
     get commServiceOfferTab() {
@@ -391,6 +394,125 @@ class CommunityMgmt extends BasePage {
     get structureOption() {
         return $("//a[text()='Structure']");
     }
+    get structureBtn() {
+        return $("//button[normalize-space()='Structure']");
+    }
+
+    get expandAllRooms() {
+        return $("//span[@id='showHideRooms']");
+    }
+
+    get AddCounterWallArea2Btn() {
+        return $("(//a[@class='btn btn-success btn-xs'])[2]");  /// AddCounterandWallArea Btn
+    }
+
+    get roomName1Txtbx() {
+        return $("(//input[@placeholder='Name'])[1]");
+    }
+    get roomName2Txtbx() {
+        return $("(//input[@placeholder='Name'])[2]");
+    }
+    get roomName3Txtbx() {
+        return $("(//input[@placeholder='Name'])[3]");
+    }
+    get roomName4Txtbx() {
+        return $("(//input[@placeholder='Name'])[4]");
+    }
+    get roomName5Txtbx() {
+        return $("(//input[@placeholder='Name'])[5]");
+    }
+    get roomName6Txtbx() {
+        return $("(//input[@placeholder='Name'])[6]");
+    }
+
+    get CWAreaType1Dd() {
+        return $("(//select[@id='dplcwareatype'])[1]");
+    }
+    get CWAreaType2Dd() {
+        return $("(//select[@id='dplcwareatype'])[2]");
+    }
+    get CWAreaType3Dd() {
+        return $("(//select[@id='dplcwareatype'])[3]");
+    }
+    get CWAreaType4Dd() {
+        return $("(//select[@id='dplcwareatype'])[4]");
+    }
+    get CWAreaType5Dd() {
+        return $("(//select[@id='dplcwareatype'])[5]");
+    }
+    get CWAreaType6Dd() {
+        return $("(//select[@id='dplcwareatype'])[6]");
+    }
+    get CWAreaType7Dd() {
+        return $("(//select[@id='dplcwareatype'])[7]");
+    }
+    get CWAreaType7Dd() {
+        return $("(//select[@id='dplcwareatype'])[8]");
+    }
+
+    get roomNameDesc1Txtbx() {
+        return $("(//input[@placeholder='Description'])[1]");
+    }
+    get roomNameDesc2Txtbx() {
+        return $("(//input[@placeholder='Description'])[2]");
+    }
+    get roomNameDesc3Txtbx() {
+        return $("(//input[@placeholder='Description'])[3]");
+    }
+    get roomNameDesc4Txtbx() {
+        return $("(//input[@placeholder='Description'])[4]");
+    }
+    get roomNameDesc5Txtbx() {
+        return $("(//input[@placeholder='Description'])[5]");
+    }
+    get roomNameDesc6Txtbx() {
+        return $("(//input[@placeholder='Description'])[6]");
+    }
+
+    get altAreaType1Dd() {
+        return $("(//select[@id='dplalternateareatypes'])[1]")
+    }
+
+    get altAreaType2Dd() {
+        return $("(//select[@id='dplalternateareatypes'])[2]")
+    }
+
+    get altAreaType3Dd() {
+        return $("(//select[@id='dplalternateareatypes'])[3]")
+    }
+
+    get altAreaType4Dd() {
+        return $("(//select[@id='dplalternateareatypes'])[4]")
+    }
+
+    get altAreaType5Dd() {
+        return $("(//select[@id='dplalternateareatypes'])[5]")
+    }
+
+    get altAreaType6Dd() {
+        return $("(//select[@id='dplalternateareatypes'])[6]")
+    }
+
+    get CWDetailsDd() {
+        return $("(//a[normalize-space()='Details'])[1]")
+    }
+    get whc_allownceBaseTxtbx() {
+        return $("(//input[@type='text'])[2]");
+    }
+    get bathroom_allownceBaseTxtbx() {
+        return $("(//input[@type='text'])[5]");
+    }
+    get bathroom_allownceExtraTxtbx() {
+        return $("(//input[@type='text'])[6]");
+    }
+    get bedroom_allownceBaseTxtbx() {
+        return $("(//input[@type='text'])[34]");
+    }
+    get bedroom_allownceExtraTxtbx() {
+        return $("(//input[@type='text'])[35]");
+    }
+
+
 
 
     ///////////////////////////
@@ -401,7 +523,7 @@ class CommunityMgmt extends BasePage {
         return this.commName = commName;
     }
 
-    
+
     async clickNewBtn() {
         await waitAndClick(await this.NewCommBtn, 'New Button')
         await expectToHaveTitle('Community Editor - HDS')
@@ -431,17 +553,26 @@ class CommunityMgmt extends BasePage {
         await pauseBrowser(1000);
         await waitAndClick(await this.commSaveBtn, "Save button");
         await pauseBrowser(4000); // reqd to get screenshot of the green alert div
-        await waitUntilElementIsDisplayed(await this.greeSuccessAlert, "GreenSuccessAlert Message")
-
+        await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessAlert Message")
         await sendKeyStroke("Escape")
 
     }
+
+    async saveData() {
+        // await pauseBrowser(1000);
+        await waitAndClick(await this.cmdSaveBtn, "Save button");
+        await pauseBrowser(3000); // reqd to get screenshot of the green alert div
+        await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessAlert Message")
+        await sendKeyStroke("Escape")
+
+    }
+
 
     async saveCommunitySandards() {
         await pauseBrowser(1000);
         await waitAndClick(await this.aSaveBtn, "Save button");
         await pauseBrowser(4000); // reqd to get screenshot of the green alert div
-        await waitUntilElementIsDisplayed(await this.greeSuccessAlert, "GreenSuccessAlert Message")
+        await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessAlert Message")
 
         await pauseBrowser(1000);
         await sendKeyStroke("Escape")
@@ -490,20 +621,25 @@ class CommunityMgmt extends BasePage {
     }
 
     async openFloorPlans(commID) {
-        let comm = await browser.sharedStore.get('CommunityName');
 
-        //console.log("in openFloorPlans --------------------")
-        if (comm) {
-            await this.searchComm(comm)
-            await waitAndClick(await this.openCommBtn, "openCommuniy button")
-        }
-        else {
-            await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
-            await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2));
-        }
+        //if (!(await urlContainStr('dm__floorplan_list'))) {
 
-        await waitAndClick(await this.floorPlansLink, "FloorPlansMenuLink");
-        expectToContainText(await getTextOfElement(await this.commContenth2), 'Floor Plans')
+            let comm = await browser.sharedStore.get('CommunityName');
+
+            // console.log("in openFloorPlans -------------------- comm: " + comm)
+
+            if (comm) {
+                await this.searchComm(comm)
+                await waitAndClick(await this.openCommBtn, "openCommuniy button")
+            }
+            else {
+                await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
+                await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2));
+            }
+            await waitAndClick(await this.floorPlansLink, "FloorPlansMenuLink");
+            expectToContainText(await getTextOfElement(await this.commContenth2), 'Floor Plans')
+        //}
+
     }
 
     async floorPlanSetup(dt) {
@@ -517,10 +653,8 @@ class CommunityMgmt extends BasePage {
     }
 
     async roomsPlanSetup(dt) {
-        //this.roomsBtn
         let rows = dt.hashes();
         await waitAndClick(await this.roomsBtn, "roomsBtn")
-        //console.log(rows)
 
         await sendKeys(await this.rooms2TxtBx, rows[0].Rooom_Name,)
         await sendKeys(await this.rooms3TxtBx, rows[1].Rooom_Name,)
@@ -574,13 +708,7 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.prodColorRadBtn, "CarpetColorRadioBtn")
         await sendKeys(await this.NSISellPricetxtBox, rows[0].NSISellPrice, "NSISellPriceTxtBox")
         await sendKeys(await this.sellPricetxtBox, rows[0].SellPrice, "sellPriceTxtBox")
-        // //square tile 
-        // await waitAndClick(await this.addProductBtn, "addProductBtn")
-        // await pauseBrowser(1000)
-
-        // await selectByTxt(await this.flooringCarpetCatDD, rows[1].ProdCategory);
-        // await waitAndClick(await this.modalSearchBtn, "modalSearchBtn")
-
+        
         await this.addProductSearch(rows[1].ProdCategory);
 
         await waitAndClick(await this.floorProductRdBtn, "TileSquareProductRadioBtn")
@@ -719,7 +847,7 @@ class CommunityMgmt extends BasePage {
         await sendKeys(this.altRoormSFtb5, "500", "SF value")
         await sendKeys(this.altRoormCpttx5, "500", "Carpet value")
 
-        await pauseBrowser(444)
+        await pauseBrowser(250)
 
         /// laundry
         await sendKeys(await this.altRoomtxtbx6, "laundry", "alt laundary");
@@ -732,7 +860,7 @@ class CommunityMgmt extends BasePage {
 
         await sendKeys(this.altRoormSFtb6, "300", "SF value")
         await sendKeys(this.altRoormCpttx6, "300", "Carpet value")
-        await pauseBrowser(444)
+        await pauseBrowser(250)
         ///// hall
         await sendKeys(await this.altRoomtxtbx7, "hall", "alt hall");
         await selectByTxt(await this.altRoomDD7, "Alt");
@@ -775,24 +903,94 @@ class CommunityMgmt extends BasePage {
 
     }
 
-    async setStructureSpecificationsCW(){
+    async setStructureSpecificationsCW(dt) {
+        let rows = dt.hashes();
+
         await this.clickingOnStructureOptionCWDD();
         await this.clickingOnExpandAllRoomsBtn();
+        await this.CWFloorPlanSpecifications(rows);
+
+    }
+
+    async CWFloorPlanSpecifications(rows) {
+        await waitForDisappear(await this.LoadingGif)
+        //await waitForDisappear(await this.ProcessingLoader)
+        await pauseBrowser(500)
+        await waitAndClick(await this.AddCounterWallArea2Btn, "AddCounterWallArea button")
+        await sendKeys(await this.roomName1Txtbx, rows[0].Area_Name)
+        await selectByTxt(await this.CWAreaType1Dd, "Custom Area")
+        await sendKeys(await this.roomNameDesc1Txtbx, rows[0].Area_Name + ' AutoTest desc')
+
+        await waitAndClick(await this.AddCounterWallArea2Btn, "AddCounterWallArea button")
+        await sendKeys(await this.roomName2Txtbx, rows[1].Area_Name)
+        await selectByTxt(await this.CWAreaType2Dd, "Wainscot's & Accent Walls")
+        await sendKeys(await this.roomNameDesc2Txtbx, rows[1].Area_Name + ' AutoTest desc')
+
+        await waitAndClick(await this.AddCounterWallArea2Btn, "AddCounterWallArea button")
+        await sendKeys(await this.roomName3Txtbx, rows[2].Area_Name)
+        await selectByTxt(await this.CWAreaType3Dd, "Toll Kitchen Counters w/ Splash")
+        await sendKeys(await this.roomNameDesc3Txtbx, rows[2].Area_Name + ' AutoTest desc')
+
+        await waitAndClick(await this.AddCounterWallArea2Btn, "AddCounterWallArea button")
+        await sendKeys(await this.roomName4Txtbx, rows[3].Area_Name)
+        await selectByTxt(await this.CWAreaType4Dd, "Toll Tub Surrounds")
+        await sendKeys(await this.roomNameDesc4Txtbx, rows[3].Area_Name + ' AutoTest desc')
+
+        await waitAndClick(await this.AddCounterWallArea2Btn, "AddCounterWallArea button")
+        await sendKeys(await this.roomName5Txtbx, rows[4].Area_Name)
+        await selectByTxt(await this.CWAreaType5Dd, "Splashes - Other (Butler, Desk, Wet Bar)")
+        await sendKeys(await this.roomNameDesc5Txtbx, rows[4].Area_Name + ' AutoTest desc')
+
+    }
+
+    async altRoomSpecsSaved() {
+        await this.saveData();
     }
 
     async clickingOnStructureOptionCWDD() {
         await waitForDisappear(await this.LoadingGif)
         await waitAndClick(await this.CWDD, "CW dropdown");
         await pauseBrowser(500);
-        await waitAndClick(await this.structureOption, "Structure option in CWDD");
-     }
+        await waitAndClick(await this.structureOption, "Structure option in CW dropdown");
+    }
 
     async clickingOnExpandAllRoomsBtn() {
-        await waitForDisappear(await this.LoadingGif)
-        await waitAndClick(await this.expandAllRooms, "expand All Rooms button");
-        await expectToBeDisplayed(await this.roomExpandIcon, "All room Expand Icons");
-      }
 
+        await pauseBrowser(500)
+        await waitForDisappear(await this.LoadingGif)
+
+        await waitAndClick(await this.expandAllRooms, "Expand All Rooms button");
+        // await expectToBeDisplayed(await this.roomExpandIcon, "All room Expand Icons");
+    }
+
+    async addAllowancestoFloorPlan(dt) {
+
+        if (await urlContainStr("FloorPlanStructure")) {
+            await waitAndClick(await this.structureBtn, "structureBtn")
+            await waitAndClick(await this.CWDetailsDd, "CW Details option")
+        } else {
+            await waitAndClick(await this.CWDD, "CW dropdown");
+            await waitAndClick(await this.CWDetailsDd, "CW Details option")
+        }
+
+        await waitForDisappear(await this.LoadingGif)
+        await waitAndClick(await this.expandAllRooms, "Expand All Rooms button");
+
+
+        let rows = dt.hashes();
+
+        await sendKeys(await this.whc_allownceBaseTxtbx, rows[0].Allowance_Base, 'whc_Allowance_Base')
+        await sendKeys(await this.whc_allownceBaseTxtbx, rows[0].Allowance_Extra, 'WHC_Allowance_Extra')
+
+        await sendKeys(await this.bathroom_allownceBaseTxtbx, rows[1].Allowance_Base, "bathroom_allownceBase")
+        await sendKeys(await this.bathroom_allownceExtraTxtbx, rows[1].Allowance_Extra, "bathroom_allownceBase")
+
+        await sendKeys(await this.bedroom_allownceBaseTxtbx, rows[2].Allowance_Base, "bedroom_allownceBase")
+        await sendKeys(await this.bedroom_allownceExtraTxtbx, rows[2].Allowance_Extra, "bedroom_allownceExtra")
+
+        await this.saveData();
+
+    }
 
 }
 

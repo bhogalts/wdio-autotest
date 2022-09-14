@@ -48,6 +48,7 @@ Then(/^verified the Configured Room (.+) on the Alternate Room Configurations pa
   await CommunityMgmtPage.altRoomConfigSaved(altRoomTest)
 });
 
-Then(/^the Alternate Room has been configured$/, async function () {
-
+Then(/^the specifications are saved, the Alternate Room has been configured$/, async function () {
+  await CommunityMgmtPage.altRoomSpecsSaved()
+  
 });
