@@ -1559,7 +1559,7 @@ class HomePage extends BasePage {
 
       case 'EditBuilders':
         await scrollIntoViewfn(await this.closeEditBuildersBtn);
-        await waitAndClick(await this.closeEditBuildersBtn, "closeEditBuilders Button");
+        await waitExtraAndClick(await this.closeEditBuildersBtn, "closeEditBuilders Button");
         break;
 
       case 'NewArea':
@@ -1699,7 +1699,7 @@ class HomePage extends BasePage {
   }
 
   async clickingONEditBuildersButtonInLogoManagement() {
-    await waitAndClick(
+    await waitExtraAndClick(
       await this.editBuildersButton,
       "Edit Builders Button in Logo Management"
     );
@@ -1726,29 +1726,20 @@ class HomePage extends BasePage {
   }
 
   async validateOnlySearchedSubscriberDisplayed() {
-    await waitUntilElementIsDisabled(
-      await this.searchedSubscriber,
-      "only searched subscribers"
-    );
+    await isElmDisplayed(await this.searchedSubscriber, "searched subscribers");
   }
 
   async validateEditBuildersModalIsDisplayed() {
-    await expectToBeDisplayed(
-      await this.editAssignedBuildersModaldiv,
-      "editAssignedBuildersModal"
-    );
+    await expectToBeDisplayed(await this.editAssignedBuildersModaldiv, "Edit Assigned Builders Modal");
   }
 
   async searchforSubscriberNameonEditBuilderModal() {
     await sendKeys(await this.SubscribersBuilderSearchBox, "Taylor Morrison Bay Area");
-    await waitAndClick(
-      await this.SubscribersBuilderGoButton,
-      "click on Subscriber Search Button"
-    );
+    await waitAndClick(await this.SubscribersBuilderGoButton, "click on Subscriber Search Button");
   }
 
   async validateAddDefaultAreaPopUpIsDisplayed() {
-    await expectToBeDisplayed(await this.addNewLogo, "Add New Logo Modal displayed");
+    await expectToBeDisplayed(await this.addNewLogo, "Add New Logo Modal");
   }
 
   async clckingOnEditButtonINAreaType() {
@@ -1764,7 +1755,7 @@ class HomePage extends BasePage {
   }
 
   async validateDisableDefaultAreaPopUpIsDisplayed() {
-    await expectToBeDisplayed(await this.disableDefaultArea, "Disable Default Area pop up");
+    await expectToBeDisplayed(await this.disableDefaultArea, "Disable Default Area pop-up");
   }
 
   async clickingOnDeleteButtonAreaTypes() {
@@ -1775,7 +1766,7 @@ class HomePage extends BasePage {
   }
 
   async validateDeleteDefaultArea() {
-    await expectToBeDisplayed(await this.deleteDefaultArea, "Delete Default Area pop up");
+    await expectToBeDisplayed(await this.deleteDefaultArea, "Delete Default Area pop-up");
   }
 
   async clickingOnAssignTakeOffs() {
@@ -1841,7 +1832,7 @@ class HomePage extends BasePage {
   }
 
   async clckingOnEditBtnInSelectedPattern() {
-    await waitAndClick(await this.editBtn3, "Edit button  in selected pattern");
+    await waitAndClick(await this.editBtn3, "Edit button in selected pattern");
   }
 
   async clickingOnDisableBtnInPatterns() {
@@ -1899,19 +1890,12 @@ class HomePage extends BasePage {
   }
 
   async closeModal(modalBtn) {
-
     // console.log('modal button -------------' + modalBtn)
     if (modalBtn == "Copy") {
-
       await scrollIntoViewfn(await this.cancelCopyModalBtn);
       await waitAndClick(await this.cancelCopyModalBtn, "cancel Copy Modal");
       await expectNotToBeDisplayed(await this.copyPatternModal, "Copy pattern modal");
-      /*
-      case 'Copy':
-              await scrollIntoViewfn(await this.closeCopyPattrenModalBtn);
-              await waitAndClick(await this.closeCopyPattrenModalBtn, "CopyPattern Button");
-              break;
-      */
+    
     } else if (modalBtn == "Edit") {
       await scrollIntoViewfn(await this.closeEditPatModalBtn);
       await waitAndClick(await this.closeEditPatModalBtn, "Edit pattern modal");
@@ -1969,7 +1953,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnTaggingProductCategories() {
-    await waitAndClick(await this.taggingProductCategories, "tagging  Product categories");
+    await waitAndClick(await this.taggingProductCategories, "tagging Product categories");
   }
 
   async clickingOnBuyerTypes() {
@@ -1989,7 +1973,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnNewButtonInCategoryServiceOffering() {
-    await waitAndClick(await this.newButton2, "New button in category service  offering");
+    await waitAndClick(await this.newButton2, "New button in category service offering");
   }
 
   async clickingOnOpenButtonInCategoryServiceOffering() {
@@ -2569,7 +2553,6 @@ class HomePage extends BasePage {
   }
 
   async clickingOnBuyersDC() {
-
     await (await this.buyersDC).scrollIntoView();
     await waitAndClick(await this.buyersDC, "buyers DC");
   }

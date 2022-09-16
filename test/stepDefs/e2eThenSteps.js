@@ -33,6 +33,7 @@ Then(/^Rooms page is Saved$/, async function () {
 Then(/^Community Ready for Buyers Status - Set to Ready$/, async function () {
   await CommunityMgmtPage.communityReady();
 });
+
 Then(/^CW Suppression flag - Set to Inactive if it is not set already$/, async function () {
   await CommunityMgmtPage.CWSuppressionDeactivate();
 });
@@ -40,6 +41,7 @@ Then(/^CW Suppression flag - Set to Inactive if it is not set already$/, async f
 Then(/^Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms$/, async function (productTable) {
   await CommunityMgmtPage.takeOffsSetup(productTable);
 });
+
 Then(/^Product Control by Area for floor plan is saved for the TakeOffs$/, async function () {
   await CommunityMgmtPage.productControl();
 });
@@ -50,5 +52,13 @@ Then(/^verified the Configured Room (.+) on the Alternate Room Configurations pa
 
 Then(/^the specifications are saved, the Alternate Room has been configured$/, async function () {
   await CommunityMgmtPage.altRoomSpecsSaved()
-  
 });
+
+Then(/^a new homesite is created with the given attributes$/, async function (dt) {
+  await CommunityMgmtPage.createHomesite(dt)
+});
+
+Then(/^a new Buyer is created with corresponding attributes$/, async function (dt) {
+  await CommunityMgmtPage.createNewBuyer(dt)
+});
+

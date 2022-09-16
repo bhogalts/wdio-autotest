@@ -1,12 +1,10 @@
 @test
-Feature: HDS Site Administration_II
+Feature: HDS Site Administration Menu_II
 
 	Feature Description "This Feature validates the critical functionalities in HDS Site Administration"
-	# ## ALL tests passed - Tanvir
+	# ## ALL tests passed - 
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
-
-	##SITE ADMINISTRATION MENU======================================================
 
 	@tc:2079 @clickthrough @siteAdmin
 	Scenario: SA_II_01_Verify_Admin_Category_service_Offering_listPage
@@ -140,7 +138,7 @@ Feature: HDS Site Administration_II
 		And Close the Alert with No button
 
 	@tc:SA_112 @clickthrough @bvt @siteAdmin
-	Scenario: SA_II__II_17_Verify_Site_Admin_Option_Filter_Rules_page_Loading
+	Scenario: SA_II_17_Verify_Site_Admin_Option_Filter_Rules_page_Loading
 		Given HDS Home page is displayed
 		When Option Filter Rules link under Site Administration Menu is clicked
 		Then Option Filter Rules page is loaded

@@ -31,7 +31,7 @@ module.exports = {
     closePageWindow: async function (title = "", isClose = true) {
         const handles = await browser.getWindowHandles();
         try {
-           // console.log('winhandles-------------' + handles.length)
+            // console.log('winhandles-------------' + handles.length)
             if (handles.length > 1) {
                 await browser.switchToWindow(handles[1]);
 
@@ -40,7 +40,7 @@ module.exports = {
 
                 if (isClose) {
                     await browser.closeWindow();
-                   // console.log('closePageWindow ------------- ' + isClose)
+                    // console.log('closePageWindow ------------- ' + isClose)
                     await browser.switchToWindow(handles[0]);
                     allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed')
                 }
@@ -106,8 +106,7 @@ module.exports = {
             catch (err) {
                 allureReporter.addStep("waitAndClick Catch - error.mgs: " + err.message, 'failed');
             }
-
-            allureReporter.addStep(elementLabel + ' webelement is not Clickable after waiting for ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds , - error: ' + error.message, await getScreenshot(), 'failed');
+            allureReporter.addStep(elementLabel + ' webelement is not Clickable after ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds , - error: ' + error.message, await getScreenshot(), 'failed');
             throw new ElementNotFoundError(elementLabel + ' element is not clicked - error: ' + error.message)
         }
     },
@@ -255,7 +254,21 @@ module.exports = {
 
         } catch (error) {
             allureReporter.addStep('selectByTxt dropdown - error.message ' + elementLabel + "-" + error.message, await getScreenshot(), 'failed');
-            //ASSERT(element, 'Unable to set value to webelement ' + elementLabel + ' as the element is not enabled');
+            ASSERT(element, 'Unable to set value to webelement ' + elementLabel + ' as the element is not enabled');
+        }
+    },
+
+    selectBytheIndex: async function (element, index, elementLabel = "") {
+        try {
+            await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
+            await expect(element).toBeEnabled();
+            await element.selectByIndex(index);
+            allureReporter.addStep('Selected the value: ' + await element.getValue() + "  from " + elementLabel, await getScreenshot(), 'passed');
+
+        } catch (error) {
+            allureReporter.addStep('selectByIndex dropdown - error.message -' + error.message, await getScreenshot(), 'failed');
+            ASSERT(element, 'Unable to set value to webelement ' + elementLabel + ' as the element is not enabled');
+
         }
 
     },
@@ -524,16 +537,18 @@ module.exports = {
                 allureReporter.addStep(elementLabel + ' element is displayed', 'passed');
         } catch (error) {
             allureReporter.addStep("waitUntilElementIsDisplayed - Error.message: " + error.message + '| elm not enabled after ' + WAIT_UNTIL_TIMEOUT, await getScreenshot(), 'failed');
+            ASSERT(elementLabel, 'the element is not enabled');
         }
-        return element;
+        // return element;
     },
 
     waitUntilElementIsDisabled: async function (element) {
         try {
             await browser.waitUntil(async () => await element.isDisplayed() === false, {
                 timeout: WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE,
-                timeoutMsg: 'ELEMENT IS STILL ENABLED AFTER ' + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE
+                timeoutMsg: 'ELEMENT NOT DISAPPEARED AFTER ' + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE
             });
+
         } catch (err) {
             allureReporter.addStep('Element is still displayed after ' + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE + "error.message: " + err.message, await getScreenshot(), 'failed');
         }

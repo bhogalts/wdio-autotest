@@ -7,8 +7,8 @@ Feature: Flooring End-to-end Test
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@E2E @E2E01
-	Scenario Outline: EE01_CREATE_NEW_COMMUNITY_Community_setup_page
+	@E2E @EE01
+	Scenario Outline: EE01_Create_New_Community_Community_Setup_Page
 		Given Open Community_Home_Page by clicking Communities link under Cummunity Management menu
 		When New button clicked to create new community and community information page
 		When a Builder HDS Name from the dropdown, <community_name>, <community_id> added to the respective input boxes
@@ -23,8 +23,8 @@ Feature: Flooring End-to-end Test
 			| community_name | community_id | builder_name   |
 			| AutoTest       | cm_          | Tan_builders01 |
 
-	@E2E @E2E02
-	Scenario Outline: EE02_ADD_STANDARD_PRODUCTS_Community_Management>Standard_Setups>Add_Product_Button
+	@E2E @EE02
+	Scenario Outline: EE02_Add_Flooring_Standard_Products_To_Community
 		Given Communities page is opened and Standard Setups menu link is clicked
 		When Flooring products with the given attributes are added as standards
 			| ProdCategory          | NSISellPrice | SellPrice |
@@ -37,10 +37,10 @@ Feature: Flooring End-to-end Test
 		Then Save the stadard Products to the community
 		When Community Flooring Group Setup Page under Communities is opened and saved
 
-	@E2E @E2E03
+	@E2E @EE03
 	#CREATE FLOOR PLAN and CREATE ROOMS : Community Management > Floor Plans
 
-	Scenario Outline: EE03_Create_a_New_floor_plan_for_the_community_and_add_rooms_it
+	Scenario Outline: EE03_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms
 		# Given Communities page is opened and Standard Setups menu link is clicked
 		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
 		When New floor plan for the community is created and Save with the given attributes
@@ -59,8 +59,8 @@ Feature: Flooring End-to-end Test
 			| dummy_Community_Id |
 			| 3836               |
 
-	@E2E @E2E04
-	Scenario Outline: EE04_Create_flooring_takeOffs
+	@E2E @EE04
+	Scenario Outline: EE04_Create_Flooring_TakeOffs_Add_Alternate_rooms
 		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
 		Then Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms
 			| Rooms      | Prod_Category         | Stnd_Width | takeOff_Amount |
@@ -74,10 +74,10 @@ Feature: Flooring End-to-end Test
 		Then Product Control by Area for floor plan is saved for the TakeOffs
 		Examples:
 			| dummy_Community_Id |
-			| 3836               |
+			| 3842               |
 
-	@E2E @E2E05
-	Scenario Outline: EE05_Floor_Plan_with_Alternate_Room_Configurations
+	@E2E @EE05
+	Scenario Outline: EE05_Floor_Plan_With_Alternate_Room_Configurations
 		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
 		#When Alternate rooms are added to the floor plans
 		When Alternate Room Configurations clicked and configure the Non Standard Room
@@ -85,10 +85,10 @@ Feature: Flooring End-to-end Test
 		Then verified the Configured Room "AltRoomTest" on the Alternate Room Configurations page
 		Examples:
 			| dummy_Community_Id |
-			| 3836               |
+			| 3842               |
 
-	@E2E @E2E06
-	Scenario Outline: EE06_Floor_Plan_with_CW_Structure_Specifications
+	@E2E @EE06
+	Scenario Outline: EE06_Floor_Plan_With_CW_Structure_Specifications
 		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
 		When Strucutre in Counter and Wall for floor plan is added with the given specifications
 			| Room_Name  | Room_Type | Area_Name       | Area_Type | Standard_Pattern | Alt_Area_type |
@@ -101,9 +101,9 @@ Feature: Flooring End-to-end Test
 		Then the specifications are saved, the Alternate Room has been configured
 		Examples:
 			| dummy_Community_Id |
-			| 3835               |
+			| 3842               |
 
-	@E2E @E2E07
+	@E2E @EE07
 	#Note: null value for a parameter means default selections are kept
 	Scenario Outline: EE07_Add_Allowances_and_Take_Off_Amounts_For_The_Floor_Plan
 		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
@@ -115,10 +115,32 @@ Feature: Flooring End-to-end Test
 		Then Product Control by Area for floor plan is saved for the TakeOffs
 		Examples:
 			| dummy_Community_Id |
-			| 3835               |
-		#CREATE HOMESITE
-		# Given A new homesite is created with the following attributes
-		# 	| attributes | value |
-		# 	| Lot_Number | tst123 |
-		# 	| Flr_Plan_Name | testPlan1 |
-		# 	| Home_Address |  |
+			| 3842               |
+
+	@E2E @EE08
+	Scenario Outline: EE08_Create_Homesite_For_The_Community
+		Given Floor Plans page in Communities menu under Cummunity Management menu is opened <dummy_Community_Id>
+		When Homesite Setup link is clicked in the design center community menu
+		# When the New button is clicked in the design center Community Homesite list page
+		#Then the Homesite editor or information page for the design center community homesite is loaded
+		Then a new homesite is created with the given attributes
+			| Homesite_Address | Address2    | City          | Lot_No | Lot_No_Suffix |
+			| Site 123         | Addlane 123 | HOlly Springs | LOT123 | SFX           |
+		# | attributes    | value     |
+		# | Lot_Number    | HS123     |
+		# | Flr_Plan_Name | FLPlan_11 |
+		# | Home_Address  |           |
+		Examples:
+			| dummy_Community_Id |
+			| 3842               |
+
+	#CREATE BUYER
+	@E2E @EE09
+	Scenario Outline: Create_New_Buyer
+		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
+		Then a new Buyer is created with corresponding attributes
+			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName  | BaseHomePrice | BuyerType  | CompleteByDate |
+			| AutoTest   | Maxcomm   | --           | --             | testPlan1 | 400000        | Home Buyer | 10/11/2019     |
+		Examples:
+			| dummy_Community_Id |
+			| 3842               |

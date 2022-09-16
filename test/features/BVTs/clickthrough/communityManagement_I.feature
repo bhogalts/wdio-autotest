@@ -3,8 +3,6 @@ Feature: Community_Management_I
 
 	Feature Description "This Feature validates the critical functionalities in Community Management section. The feature is devided in two files, continued in CM_II"
 
-	# ##=============================COMMUNITY MANAGEMENT=========================
-
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 

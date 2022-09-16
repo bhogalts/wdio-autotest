@@ -45,7 +45,7 @@ class LoginPage extends BasePage {
     }
 
     async isLoggedIn() {
-        console.count('Snr');
+        console.count('Scenario');
         await waitForDisappear(await this.LoadingGif)
         return await isElmDisplayed(await this.signoutLink, "User logged-in, signOutLink");
     }

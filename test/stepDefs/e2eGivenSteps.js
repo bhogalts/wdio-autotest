@@ -18,3 +18,10 @@ Given(/^Floor Plans page in Communities menu under Cummunity Management menu is 
 Given(/^Floor plan editor page is opened when Floor plans link under Community Mgmt clicked$/, async function () {
 
 });
+
+Given(/^Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked$/, async function () {
+  await homePage.clickingOnBuyersDC();
+  await homePage.clickingOnNewButtonInBuyerListPage();
+  await homePage.expectPageTitle('HDS (QA) - Buyer Information - HDS')
+  
+});

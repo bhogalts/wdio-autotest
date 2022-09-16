@@ -9,6 +9,10 @@ Given(/^I am on Buyer list page$/, async function () {
 Given(/^A buyer with the following attributes is opened (.+) , (.+)$/, async function (communityName, buyerName) {
     await buyersPage.searchBuyer(buyerName);
 })
+// Given(/^a buyer with the given attributes is opened Buyer_Status: (.+) and Community_Name: (.+)$/, async function (buyerStatus , communityName) {
+//     //await buyersPage.searchBuyer(communityName, buyerName);
+//     await homePage.searchPendingCommunity(buyerStatus, communityName);
+// })
 
 Given(/^User navigates to the buyer's scenario options selector Page for (.+) Service Offering$/, async function (buyerName) {
     await buyersPage.openActiveBuyer();
@@ -16,7 +20,7 @@ Given(/^User navigates to the buyer's scenario options selector Page for (.+) Se
 
 Given(/^User navigates to the Buyer report page for (.+)$/, async function (svcOffering) {
     await buyersPage.navigateToServiceOffering(svcOffering);
-    if ((svcOffering == 'Flooring') ){
+    if ((svcOffering == 'Flooring')) {
         await buyersPage.openSVCRecord();
     }
     if ((svcOffering == 'Counter & Wall')) {

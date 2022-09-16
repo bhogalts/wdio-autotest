@@ -2,8 +2,7 @@ import { Given, When, Then } from "@cucumber/cucumber";
 import { pauseBrowser, switchToPreviousWindow, expectToHaveTitle } from "../helpers/customcommands";
 import buyersPage from "../pageobjects/buyers.page";
 import buyersReportsPage from "../pageobjects/buyers.reports.page";
-import homePage from "../pageobjects/home.page";
-import HomePage from '../pageobjects/home.page'
+import HomePage from "../pageobjects/home.page";
 import quotePage from '../pageobjects/quote.page'
 
 Then(/^The appropriate settings pertaining to the (.+) should be validated$/, async function (subscriber) {
@@ -13,7 +12,7 @@ Then(/^The appropriate settings pertaining to the (.+) should be validated$/, as
 });
 
 Given(/^HDS Home page is displayed$/, async function () {
-    await homePage.open('/')
+    await HomePage.open('/')
     await HomePage.expectPageTitle('- HDS');
 })
 
@@ -138,7 +137,7 @@ Then(/^the modal for Edit Logo is displayed in the Logo Management page$/, async
 Then(/^the modal for Edit Assigned Builders is displayed in the Logo Management page$/, async function () {
     await HomePage.validateEditBuildersModalIsDisplayed();
 })
-Then(/^searching for Taylor Morrison NC Raleigh Subscriber Name on the search Box$/, async function () {
+When(/^searching for Taylor Morrison NC Raleigh Subscriber Name on the search Box$/, async function () {
     await HomePage.searchforSubscriberNameonEditBuilderModal();
 })
 Then(/^only displayed the searched subscriber$/, async function () {

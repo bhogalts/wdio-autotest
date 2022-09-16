@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex } from "../helpers/customcommands";
 import BasePage from "./base.page";
 const { config } = require('../../wdio.conf');
 
@@ -512,10 +512,84 @@ class CommunityMgmt extends BasePage {
         return $("(//input[@type='text'])[35]");
     }
 
+    //// homesite locators
+
+    get homesiteUnitTxtbx() {
+        return $("#unlinked-unit");
+    }
+    get homesiteAddTxtbx() {
+        return $("#requiredAddress");
+    }
+    get homesiteAdd2Txtbx() {
+        return $("#unlinked-address2");
+    }
+
+    get homesiteCityTxtbx() {
+        return $("#unlinked-city");
+    }
+    get homesiteLotNoTxtbx() {
+        return $("#requiredNumber1");
+    }
+    get homesiteLotSuffixTxtbx() {
+        return $("#unlinked-suffix");
+    }
+    ////////////
+
+    get buyerFirstNameTxtbx() {
+        return $("#_ctl0_body_txtBuyerFirstName");
+    }
+
+    get buyerLastNameTxtbx() {
+        return $("#_ctl0_body_txtBuyerLastName");
+    }
+    get buyerAddressTxtbx() {
+        return $("#_ctl0_body_txtBuyerAddress");
+    }
+
+    get buyerAddCityTxtbx() {
+        return $("#_ctl0_body_txtBuyerCity");
+    }
+    get buyerAddStateTxtbx() {
+        return $("#_ctl0_body_txtBuyerState");
+    }
+    get buyerAddZipTxtbx() {
+        return $("#_ctl0_body_txtBuyerZip");
+    }
+
+    get buyerCommunityDd() {
+        return $("#_ctl0_body_cboCommunity");   /// "Westford 3s PH 2"  "Katherine Hill"
+    }
+
+    get buyerCommDesignerDd() {
+        return $("#_ctl0_body_cboDesigner");   /// "Westford 3s PH 2"  "Katherine Hill"
+    }
+
+    get buyerLotNumberDd() {
+        return $("#_ctl0_body_cboLotNumber");   // 2nd
+    }
+
+    get buyerTypesDd() {
+        return $("#_ctl0_body_cboBuyerTypes"); // 3rd
+    }
+
+    get buyerWorkPhoneTxtbx() {
+        return $("#_ctl0_body_txtBuyerWorkPhone"); /// 2342342342
+    }
+
+    get buyerDesignCompleteByDateTxtBx() {
+        return $("#_ctl0_body_txtFinalizeBy");  //  12-13-2022
+    }
+
+    get buyerBaseHomePriceTxtBx() {
+        return $("#_ctl0_body_txtBaseHomePrice");
+    }
+
 
 
 
     ///////////////////////////
+
+
     get() {
         return this.commName;
     }
@@ -553,7 +627,7 @@ class CommunityMgmt extends BasePage {
         await pauseBrowser(1000);
         await waitAndClick(await this.commSaveBtn, "Save button");
         await pauseBrowser(4000); // reqd to get screenshot of the green alert div
-        await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessAlert Message")
+        await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessAlert")
         await sendKeyStroke("Escape")
 
     }
@@ -561,8 +635,9 @@ class CommunityMgmt extends BasePage {
     async saveData() {
         // await pauseBrowser(1000);
         await waitAndClick(await this.cmdSaveBtn, "Save button");
-        await pauseBrowser(3000); // reqd to get screenshot of the green alert div
-        await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessAlert Message")
+        await pauseBrowser(2000); // reqd to get screenshot of the green alert div
+        await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessAlert")
+
         await sendKeyStroke("Escape")
 
     }
@@ -571,8 +646,8 @@ class CommunityMgmt extends BasePage {
     async saveCommunitySandards() {
         await pauseBrowser(1000);
         await waitAndClick(await this.aSaveBtn, "Save button");
-        await pauseBrowser(4000); // reqd to get screenshot of the green alert div
-        await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessAlert Message")
+        await pauseBrowser(2000); // reqd to get screenshot of the green alert div
+        await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessAlert")
 
         await pauseBrowser(1000);
         await sendKeyStroke("Escape")
@@ -624,20 +699,20 @@ class CommunityMgmt extends BasePage {
 
         //if (!(await urlContainStr('dm__floorplan_list'))) {
 
-            let comm = await browser.sharedStore.get('CommunityName');
+        let comm = await browser.sharedStore.get('CommunityName');
 
-            // console.log("in openFloorPlans -------------------- comm: " + comm)
+        //console.log("openFloorPlans() -------------------- comm: " + comm)
 
-            if (comm) {
-                await this.searchComm(comm)
-                await waitAndClick(await this.openCommBtn, "openCommuniy button")
-            }
-            else {
-                await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
-                await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2));
-            }
-            await waitAndClick(await this.floorPlansLink, "FloorPlansMenuLink");
-            expectToContainText(await getTextOfElement(await this.commContenth2), 'Floor Plans')
+        if (comm) {
+            await this.searchComm(comm)
+            await waitAndClick(await this.openCommBtn, "openCommuniy button")
+        }
+        else {
+            await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
+            await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2));
+        }
+        await waitAndClick(await this.floorPlansLink, "FloorPlansMenuLink");
+        expectToContainText(await getTextOfElement(await this.commContenth2), 'Floor Plans')
         //}
 
     }
@@ -656,11 +731,11 @@ class CommunityMgmt extends BasePage {
         let rows = dt.hashes();
         await waitAndClick(await this.roomsBtn, "roomsBtn")
 
-        await sendKeys(await this.rooms2TxtBx, rows[0].Rooom_Name,)
-        await sendKeys(await this.rooms3TxtBx, rows[1].Rooom_Name,)
-        await sendKeys(await this.rooms4TxtBx, rows[2].Rooom_Name,)
-        await sendKeys(await this.rooms5TxtBx, rows[3].Rooom_Name,)
-        await sendKeys(await this.rooms6TxtBx, rows[4].Rooom_Name,)
+        await sendKeys(await this.rooms2TxtBx, rows[0].Rooom_Name, rows[0].Rooom_Name)
+        await sendKeys(await this.rooms3TxtBx, rows[1].Rooom_Name, rows[1].Rooom_Name)
+        await sendKeys(await this.rooms4TxtBx, rows[2].Rooom_Name, rows[2].Rooom_Name)
+        await sendKeys(await this.rooms5TxtBx, rows[3].Rooom_Name, rows[3].Rooom_Name)
+        await sendKeys(await this.rooms6TxtBx, rows[4].Rooom_Name, rows[4].Rooom_Name)
 
         await sendKeys(await this.roomsSF2TxtBx, rows[0].Sqr_Footage)
         await sendKeys(await this.roomsSF3TxtBx, rows[1].Sqr_Footage)
@@ -708,7 +783,7 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.prodColorRadBtn, "CarpetColorRadioBtn")
         await sendKeys(await this.NSISellPricetxtBox, rows[0].NSISellPrice, "NSISellPriceTxtBox")
         await sendKeys(await this.sellPricetxtBox, rows[0].SellPrice, "sellPriceTxtBox")
-        
+
         await this.addProductSearch(rows[1].ProdCategory);
 
         await waitAndClick(await this.floorProductRdBtn, "TileSquareProductRadioBtn")
@@ -753,10 +828,8 @@ class CommunityMgmt extends BasePage {
     }
 
     async clickFlooringGroupSetupLink() {
-
         await waitAndClick(await this.flooringGroupSetupLink, "flooringGroupSetupLink")
         expectToContainText((await getTextOfElement(await this.commContenth2)), "Group Setup")
-
     }
 
     async takeOffsSetup(dt) {
@@ -989,9 +1062,35 @@ class CommunityMgmt extends BasePage {
         await sendKeys(await this.bedroom_allownceExtraTxtbx, rows[2].Allowance_Extra, "bedroom_allownceExtra")
 
         await this.saveData();
-
     }
 
+    async createHomesite(dt) {
+
+        let rows = dt.hashes();
+
+        await sendKeys(await this.homesiteAddTxtbx, rows[0].Homesite_Address, 'Homesite_Address')
+        await sendKeys(await this.homesiteAdd2Txtbx, rows[0].Address2, 'Homesite_Address2')
+        await sendKeys(await this.homesiteLotNoTxtbx, rows[0].Lot_No, 'Lot_Number')
+        await sendKeys(await this.homesiteLotSuffixTxtbx, rows[0].Lot_No_Suffix, 'Lot_No_Suffix')
+        await this.saveData();
+    }
+
+    async createNewBuyer(dt) {
+        let rows = dt.hashes();
+
+        await sendKeys(await this.buyerFirstNameTxtbx, rows[0].First_Name, "Community_FirsttName")
+        await sendKeys(await this.buyerLastNameTxtbx, rows[0].Last_Name, "Community_LastName")
+        await selectByTxt(await this.buyerCommunityDd, "Westford 3s PH 2", "Buyer Community")
+        await selectByTxt(await this.buyerCommDesignerDd, "Katherine Hill", "Buyer Community Designer")
+        await selectBytheIndex(await this.buyerLotNumberDd, 1, "Homesite Number") // 2nd
+
+        await selectByTxt(await this.buyerTypesDd, rows[0].BuyerType, "BuyerType")
+        await sendKeys(await this.buyerWorkPhoneTxtbx, "1231231234");
+
+        await sendKeys(await this.buyerBaseHomePriceTxtBx, rows[0].BaseHomePrice, "BaseHomePrice")
+        await sendKeys(await this.buyerDesignCompleteByDateTxtBx, rows[0].CompleteByDate, "DesignCompleteByDate")
+       // await this.saveData();
+    }
 }
 
 export default new CommunityMgmt();

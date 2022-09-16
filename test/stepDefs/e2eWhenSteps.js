@@ -1,5 +1,6 @@
 import { When } from "@cucumber/cucumber";
 import CommunityMgmtPage from "../pageobjects/CommunityMgmt.page";
+import HomePage from "../pageobjects/home.page";
 
 When(/^New button clicked to create new community and community information page$/, async function () {
   await CommunityMgmtPage.clickNewBtn();
@@ -48,7 +49,6 @@ When(/^Alternate Room Configurations clicked and configure the Non Standard Room
 
 When(/^the Configured Room from bedroom to GuestRoom named (.+)$/, async function (altRoomTest) {
   await CommunityMgmtPage.AltRoomConfig(altRoomTest);
-
 });
 
 When(/^Strucutre in Counter and Wall for floor plan is added with the given specifications$/, async function (dt) {
@@ -62,3 +62,8 @@ When(/^Alternate rooms are added to the floor plans$/, async function () {
 When(/^the given Allowances for floor plan are added for each Area in the CW details page$/, async function (dt) {
   await CommunityMgmtPage.addAllowancestoFloorPlan(dt);
 });
+
+When(/^Homesite Setup link is clicked in the design center community menu$/, async function () {
+  await HomePage.clickingOnHomesiteSetupDC();
+  await HomePage.clickingOnNewButtonInHomesites();
+})
