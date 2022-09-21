@@ -39,7 +39,7 @@ Feature: HDS Reports
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page
 		And User navigates to the report configuration page for Preliminary Design summary report
-		And User selects <Service_offering> in the Service offering Drop down of the Configuration page for Preliminary Design summary report
+		And User selects <Service_offering> in the Service offering dropdown of the Configuration page for Preliminary Design summary report
 		When User clicks recalculate button to generate a report
 		Then A Preliminary design summary report is successfully generated for <Service_offering>
 
@@ -66,7 +66,7 @@ Feature: HDS Reports
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page
 		And User navigates to the report configuration page for the Job detail report
-		And User selects <Service_offering> in the Service offering Drop down of the Configuration page for the Job detail report
+		And User selects <Service_offering> in the Service offering dropdown of the Configuration page for the Job detail report
 		When  User clicks recalculate button to generate a pdf report
 		Then A material and Labor breakdown report Cost Breakdown report is successfully generated for <Service_offering>
 		Examples:
@@ -91,7 +91,7 @@ Feature: HDS Reports
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page
 		And User navigates to the report configuration page for Design Summary Buyer - Quote Report
-		And User selects <Service_offering> in the Service offering Drop down of the Configuration page for Design Summary Buyer - Quote Report
+		And User selects <Service_offering> in the Service offering dropdown of the Configuration page for Design Summary Buyer - Quote Report
 		When User clicks recalculate button to generate a report
 		Then A Design Summary Buyer Quote Report for <Service_offering> is successfully generated
 		Examples:

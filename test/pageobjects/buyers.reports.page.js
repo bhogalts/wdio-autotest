@@ -10,7 +10,7 @@ class ReportsPage extends BasePage {
 
     get PreliminaryDesignSummaryBuyer() { return $('#_ctl0__ctl0_body_body_hypDesignBuyerSummary') }
     get ddlServiceOffering() { return $('#ddlServiceOffering') }
-    get recalcualteReportValue() { return $('//a[text()=" Recalculate"]') }
+    get recalculateReportValue() { return $('//a[text()=" Recalculate"]') }
     get recalculatePDF() { return $('#_ctl0_body_cmdRecalculatePDF') }
     get pdfCreated() { return $('.view-embedded-pdf') }
     get flooringQuoteCalculator() { return $('#_ctl0__ctl0_body_body_hypCalculatorBreakdown') }
@@ -31,12 +31,12 @@ class ReportsPage extends BasePage {
         await selectByTxt(await this.ddlServiceOffering, svcOffering, svcOffering);
     }
 
-    async calcualteAndViewReport() {
-        await waitAndClick(await this.recalcualteReportValue, "Recalcualte");
+    async calculateAndViewReport() {
+        await waitAndClick(await this.recalculateReportValue, "Recalculate");
     }
 
     async calculateAndViewPDFReport() {
-        await waitAndClick(await this.recalculatePDF, "Recalcualte PDF Report")
+        await waitAndClick(await this.recalculatePDF, "Recalculate PDF Report")
     }
 
     async validateReportViewer() {

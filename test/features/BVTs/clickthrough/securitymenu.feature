@@ -1,4 +1,3 @@
-# ##SECURITY MENU======================================================
 @test
 Feature: HDS Security Menu
 
@@ -6,12 +5,10 @@ Feature: HDS Security Menu
  
     Background: Pre Login as HDS Admin
         Given I am logged in to HDS as a Admin
- 
- 
+  
     @tc:SM_2052 @clickthrough  @security
     Scenario: SM01_Verify HDS Home Page
-        Then HDS Home page is displayed
- 
+        Then HDS Home page is displayed 
  
     @tc:SM_2053 @clickthrough @security
     Scenario: SM02_Verify_Security_Manage_Users_page
@@ -68,7 +65,7 @@ Feature: HDS Security Menu
         And  Manage User link under Security Menu is clicked
         When the New ERP Linked button is clicked in the Manage Users list page
         #When The ERP Designer Search modal is displayed and search button is clicked
-        Then lists of Erp Designer found with search critera
+        Then lists of Erp Designer found with search criteria
  
     @tc:SM_2058 @clickthrough @security
     Scenario: SM09_Verify_Security_Users_New_ERP_Linked_button
@@ -90,7 +87,7 @@ Feature: HDS Security Menu
         Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
         When Next Page button is clicked the page count increases
-        Then Prev Page button is clicked the page count descreases
+        Then Prev Page button is clicked the page count decreases
         
         
  

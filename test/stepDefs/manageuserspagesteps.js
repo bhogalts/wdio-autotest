@@ -39,7 +39,7 @@ When(/^The ERP Designer Search modal is displayed and search button is clicked$/
 }
 );
 
-Then(/^lists of Erp Designer found with search critera$/, async function () {
+Then(/^lists of Erp Designer found with search criteria$/, async function () {
   await manageusersPage.clickSrcButtonAndDisplay();
   await manageusersPage.validateERPSearchPageIsloaded();
 });
@@ -69,7 +69,7 @@ When(/^Next Page button is clicked the page count increases$/, async function ()
   await manageusersPage.clickNextPageButton()
 });
 
-Then(/^Prev Page button is clicked the page count descreases$/, async function () {
+Then(/^Prev Page button is clicked the page count decreases$/, async function () {
   await manageusersPage.clickPreviousPageButton()
 });
 

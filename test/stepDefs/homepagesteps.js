@@ -210,7 +210,7 @@ When(/^the New Pattern button is clicked in the site-level Patterns list page$/,
 Then(/^the New Pattern Modal is displayed in the site-level patterns list page$/, async function () {
     await HomePage.validateAddPatternPopUpIsDisplayed();
 })
-Given(/^Area Type Selected$/, async function () {
+Given(/^Area Type is selected$/, async function () {
     await HomePage.selectingAreaTypeInPatterns();
 })
 When(/^the Edit button is clicked for a randomly selected Pattern in the site-level Pattern page$/, async function () {
@@ -221,7 +221,7 @@ When(/^the Disable button is clicked for a randomly selected Pattern in the site
 })
 
 Then(/^the pattern editor Modal is displayed in the site-level patterns list page$/, async function () {
-    await HomePage.valiadteEditPatternModalIsDisplayed();
+    await HomePage.validateEditPatternModalIsDisplayed();
 })
 When(/^the Copy button is clicked for a randomly selected Pattern in the site-level Patterns list page$/, async function () {
     await HomePage.clckingOnCopyButtonInPatterns();
@@ -229,7 +229,7 @@ When(/^the Copy button is clicked for a randomly selected Pattern in the site-le
 Then(/^the Copy Pattern Modal is displayed in the site-level patterns list page$/, async function () {
     await HomePage.validateCopyPatternModalIsDisplayed();
 })
-Given(/^the (.+) is clicked for a randomly selected Pattern in the  Patterns list page$/, async function (button) {
+Given(/^the (.+) is clicked for a randomly selected Pattern in the Patterns list page$/, async function (button) {
     await HomePage.clickingOnButtonsInPatterns(button);
 })
 When(/^the hide link is clicked in the modal displayed in the site-level (.+) page$/, async function (pattern) {
@@ -280,7 +280,7 @@ When(/^Category Service Offering Next Page button is clicked the page count incr
     await HomePage.clickNextPageButton()
 });
 
-Then(/^Category Service Offering Prev Page button is clicked the page count descreases$/, async function () {
+Then(/^Category Service Offering Prev Page button is clicked the page count decreases$/, async function () {
     await HomePage.clickPreviousPageButton()
 });
 
@@ -419,7 +419,7 @@ When(/^Design Extras page link under Administration Menu is clicked for (.+) ser
     await HomePage.clickingOnDesignExtras(ServiceOffering);
 })
 Then(/^Design Extras page is loaded$/, async function () {
-    await HomePage.expectPageTitle(' HDS (QA) - Design Extras - HDS');
+    await HomePage.expectPageTitle('HDS (QA) - Design Extras - HDS');
 })
 When(/^the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page$/, async function () {
     await HomePage.clickingOnOpenButtonInCounterWallDesignExtras();

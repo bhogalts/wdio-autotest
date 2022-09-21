@@ -1815,7 +1815,7 @@ class HomePage extends BasePage {
     await waitAndClick(await this.newPattern, "New pattern button");
   }
 
-  async valiadteEditPatternModalIsDisplayed() {
+  async validateEditPatternModalIsDisplayed() {
     await expectToBeDisplayed(await this.editpatternModal, "Edit pattern modal");
   }
 
@@ -1893,9 +1893,9 @@ class HomePage extends BasePage {
     // console.log('modal button -------------' + modalBtn)
     if (modalBtn == "Copy") {
       await scrollIntoViewfn(await this.cancelCopyModalBtn);
-      await waitAndClick(await this.cancelCopyModalBtn, "cancel Copy Modal");
+      await waitAndClick(await this.cancelCopyModalBtn, "Cancel Copy Modal");
       await expectNotToBeDisplayed(await this.copyPatternModal, "Copy pattern modal");
-    
+
     } else if (modalBtn == "Edit") {
       await scrollIntoViewfn(await this.closeEditPatModalBtn);
       await waitAndClick(await this.closeEditPatModalBtn, "Edit pattern modal");
@@ -2145,17 +2145,21 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAboutLink() {
-    await waitAndClick(await this.aboutLink, "about");
+    await waitAndClick(await this.aboutLink, "About link");
   }
 
   async clickingOnDesignExtras(ServiceOffering) {
+
     await waitForDisappear(await this.LoadingGif);
+
     if (ServiceOffering == "Counter & Wall") {
-      await waitAndClick(await this.DECounterWall, "DE CounterWall");
-      await waitForDisappear(await this.LoadingGif);
+
+      await waitAndClick(await this.DECounterWall, "DesignExtras Counter_Wall");
+
     } else if (ServiceOffering == "Flooring") {
-      await waitAndClick(await this.DEFlooring, "DE Flooring");
-      await waitForDisappear(await this.LoadingGif);
+
+      await waitAndClick(await this.DEFlooring, "DesignExtras Flooring");
+
     }
   }
 
@@ -3182,6 +3186,7 @@ class HomePage extends BasePage {
   }
 
   async expectPageTitle(title) {
+
     await waitForDisappear(await this.LoadingGif);
     await expectToHaveTitle(title);
   }

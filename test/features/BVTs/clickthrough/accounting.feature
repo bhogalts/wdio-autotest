@@ -2,19 +2,19 @@
 Feature: HDS Accounting
 
 	Feature Description "This feature validates the Business Functionality of the HDS Accounting"
-	# ##ACCOUNTING======================================================
+
 	### All tests pass
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
 	@tc:100 @clickthrough @accounting
-	Scenario: Ac01_Verify_Accounting_Complete_Qoute_Buyers_page
+	Scenario: Ac01_Verify_Accounting_Complete_Quote_Buyers_page
 		# Given HDS Home page is displayed
 		When  Complete Quote or Buyers page link under Accounting Menu is clicked
 		Then  Complete Quote or Buyers page is loaded
 
 	# @tc:101 @clickthrough @bvt @accounting
-	# Scenario: Ac02_Verify_Accounting_Complete_Qoute_Buyers_page
+	# Scenario: Ac02_Verify_Accounting_Complete_Quote_Buyers_page
 	# 	Given HDS Home page is displayed
 	# 	And  Complete Quote or Buyers page link under Accounting Menu is clicked
 	# 	And  Complete Quote or Buyers page is loaded
@@ -22,7 +22,7 @@ Feature: HDS Accounting
 	# 	Then a complete quote for the buyers displayed
 
 	@tc:101 @clickthrough @bvt @accounting
-	Scenario: Ac03_Verify_Accounting_Complete_Qoute_Buyers_page_view_glades
+	Scenario: Ac03_Verify_Accounting_Complete_Quote_Buyers_page_view_glades
 		# Given HDS Home page is displayed
 		Given Complete Quote or Buyers page link under Accounting Menu is clicked
 		And Complete Quote or Buyers page is loaded
@@ -45,8 +45,8 @@ Feature: HDS Accounting
 
 	@tc:104 @clickthrough @bvt @accounting
 	#Commission Forms - Open 18
-	Scenario: Ac06_Verify_Accounting_CommissionForms_Open (editor)
-		# Given HDS Home page is displayed
+	Scenario: Ac06_Verify_Accounting_CommissionForms_Open_(editor)
+		# Given HDS Home page is displayedd
 		When  Commission Forms page link under Accounting Menu is clicked
 		When the Open button for the first Commission form  listed in the commission forms list page is clicked
 		Then  the Commission Form detail page under Accounting menu is loaded

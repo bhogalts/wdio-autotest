@@ -239,6 +239,8 @@ module.exports = {
         try {
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
             await expect(element).toHaveTextContaining(expectedText)
+            //chaiExpect(await browser.getUrl()).to.include(str)
+
             allureReporter.addStep('Verified that ' + expectedText + ' successfully ', await getScreenshot(), 'passed');
         } catch (Error) {
             allureReporter.addStep(expectedText + ' not present ', await getScreenshot(), 'failed');
@@ -408,16 +410,20 @@ module.exports = {
 
     expectToHaveTitle: async function (title) {
         try {
-            await expect(browser).toHaveTitle(title);
+
+            chaiExpect(await browser.getTitle()).to.include(title)
+
             allureReporter.addStep('Page title displayed: ' + title, await getScreenshot(), 'passed');
+
         } catch (error) {
-            allureReporter.addStep('Expected text: ' + title + ' | Displayed text: ' + await browser.getTitle() + " | error: " + error.name, await getScreenshot(), 'failed');
+            allureReporter.addStep('Expected text: ' + title + ' | Displayed text: ' + await browser.getTitle() + " | error: " + error.message, await getScreenshot(), 'failed');
         }
     },
 
     expectToHaveUrlContaining: async function (str) {
         try {
-            await expect(browser).toHaveUrlContaining(str);
+            // await expect(browser).toHaveUrlContaining(str);
+            chaiExpect(await browser.getUrl()).to.include(str)
             allureReporter.addStep('URL contains: ' + str, 'passed');
         } catch (error) {
             allureReporter.addStep('error.message ' + error.message, 'failed');
@@ -610,11 +616,14 @@ module.exports = {
     async switchToPreviousWindow() {
         try {
             await browser.pause(500)
+            //if ((await browser.getWindowHandles())[1]) {
             await browser.closeWindow();
+
             await browser.switchToWindow((await browser.getWindowHandles())[0])
             allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
+            // }
         } catch (error) {
-            console.log("switchToNextWindowArray:: " + error.message)
+            console.log("switchToPreviousWindow:: " + error.message)
             allureReporter.addStep("switchToPreviousWindow - error: " + error.message, 'failed')
         }
 
@@ -626,7 +635,9 @@ module.exports = {
             //console.log('handles.count ------------ ' + handles.length);
             await browser.switchToWindow(handles[1]); // new tab
 
-            await expect(browser).toHaveUrlContaining(urlText);
+            //await expect(browser).toHaveUrlContaining(urlText);
+            chaiExpect(await browser.getUrl()).to.include(urlText)
+
             allureReporter.addStep('URL contains: ' + urlText, await getScreenshot(), 'passed');
 
             await browser.closeWindow();

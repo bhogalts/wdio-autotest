@@ -36,7 +36,7 @@ Feature: HDS Site Administration Menu_II
 		# Given HDS Home page is displayed
 		And Category Service Offering page link under Administration Menu is clicked
 		When Category Service Offering Next Page button is clicked the page count increases
-		Then Category Service Offering Prev Page button is clicked the page count descreases
+		Then Category Service Offering Prev Page button is clicked the page count decreases
 
 
 	@tc:101 @clickthrough @siteAdmin

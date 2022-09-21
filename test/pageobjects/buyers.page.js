@@ -13,7 +13,7 @@ class BuyersPage extends BasePage {
         return $("//h3[contains(text(),'Loading')]");   /// //h3[normalize-space()='Loading']
       }
     async searchBuyer(buyerName) {
-        await sendKeys(await this.searchKeyWordTxt, buyerName);
+        await sendKeys(await this.searchKeyWordTxt, buyerName, 'buyerName');
         await waitAndClick(await this.cmdSearchbtn, 'search buyer');
 
     }

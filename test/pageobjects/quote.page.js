@@ -14,7 +14,7 @@ class QuotePage extends BasePage {
     get LoadingGif() {
         return $("//h3[contains(text(),'Loading')]");
     }
-    get CreateQouteGif() {
+    get CreateQuoteGif() {
         return $("//h3[normalize-space()='Creating Quote']");
     }
     get DiagramsGif() {
@@ -29,7 +29,7 @@ class QuotePage extends BasePage {
     }
 
     async validateQuoteIsCreated(svcOffering) {
-        await waitForDisappear(await this.CreateQouteGif)
+        await waitForDisappear(await this.CreateQuoteGif)
         await waitForDisappear(await this.DiagramsGif)
         await waitUntilElementIsDisplayed(await this.quoteCreatedMsg, "Quote has been successfully created for " + svcOffering)
     }
@@ -44,9 +44,9 @@ class QuotePage extends BasePage {
 
     async validateDownloadedFilesFor(expectedFileName) {
         await pauseBrowser(10000)
-        fs.readdirSync('./Reports/downloads/').forEach(file => {
+        fs.readdirSync('./Reports/downloads/').forEach( file => {
             if (file.includes(expectedFileName)) {
-                allureReporter.addStep('Validated that the Quote Reports ' + file + ' is downloaded succesfully', 'passed')
+                allureReporter.addStep('Validated that the Quote Reports ' + file + ' is downloaded successfully', 'passed')
             } else {
                 pauseBrowser(10000)
             }

@@ -1,6 +1,5 @@
-# ## End to End Tests
 @test
-Feature: Flooring End-to-end Test
+Feature: Flooring End-to-end Test 01
 
 	Feature Description "End-to-end Community Set-up to Generating Flooring Quote"
 
@@ -34,7 +33,7 @@ Feature: Flooring End-to-end Test
 			| ProdCategory | BackOut_Price |
 			| Pad          | 1.50          |
 		#When EdgeType_Tab is clicked and 1-4inch Round edge_type option is selected
-		Then Save the stadard Products to the community
+		Then Save the standard Products to the community
 		When Community Flooring Group Setup Page under Communities is opened and saved
 
 	@E2E @EE03
@@ -140,7 +139,23 @@ Feature: Flooring End-to-end Test
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with corresponding attributes
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName  | BaseHomePrice | BuyerType  | CompleteByDate |
-			| AutoTest   | Maxcomm   | --           | --             | testPlan1 | 400000        | Home Buyer | 10/11/2019     |
+			| AutoTest   | comm      | --           | --             | AT_plan89 | 400000        | Home Buyer | 10/11/2023     |
 		Examples:
 			| dummy_Community_Id |
 			| 3842               |
+	# @E2E @EE10
+	# Scenario Outline: Create_Flooring_Design_Scenario_and_Quote
+	# 	And A new flooring design scenario is created with the following attributes
+	# 		| attributes           | value               |
+	# 		| Buyer_Name           | AutoTstReactivateQt |
+	# 		| Design_scenario_Name | testAutoDS          |
+	# 		| Set_as_Active        | true                |
+	# 	ADD: Select the optional and the alternate rooms
+	# 	And Color and grout, if Tile rooms present, are added to all rooms per following
+	# 		| Prod_Category_of_Rooms | color | grout |
+	# 		| WHC                    |       |       |
+	# 		| Tile Square/Geometric  |       |       |
+	# 	#if no value passed to color and grout-->they are picked randomly
+	# 	And the Add New Item button is clicked in the Additional Items tab of the flooring room editor page bvt
+	# 	Then the Additional Items Editor field is displayed in the flooring room editor page
+	# 	And Additional items have been added to the room editor page

@@ -18,8 +18,8 @@ Then(/^validate 'Use The Whole House Carpet Efficiency Mode' option selected at 
   await CommunityMgmtPage.isWHCEfficiencySelect();
 });
 
-Then(/^Save the stadard Products to the community$/, async function () {
-  await CommunityMgmtPage.saveCommunitySandards()
+Then(/^Save the standard Products to the community$/, async function () {
+  await CommunityMgmtPage.saveCommunityStandards()
 });
 
 Then(/^Community Flooring Group Setup Page under Communities is opened and saved$/, async function () {
@@ -27,7 +27,7 @@ Then(/^Community Flooring Group Setup Page under Communities is opened and saved
 });
 
 Then(/^Rooms page is Saved$/, async function () {
-  await CommunityMgmtPage.saveRoomSandards();
+  await CommunityMgmtPage.saveRoomStandards();
 });
 
 Then(/^Community Ready for Buyers Status - Set to Ready$/, async function () {

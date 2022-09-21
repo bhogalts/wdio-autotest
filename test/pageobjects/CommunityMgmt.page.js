@@ -117,6 +117,7 @@ class CommunityMgmt extends BasePage {
     get greeSuccessMsgAlert() {
         return $("//span[@data-notify='message']");
     }
+
     get commServiceOfferTab() {
         return $("//a[@id='tabserviceofferings']");
     }
@@ -571,6 +572,9 @@ class CommunityMgmt extends BasePage {
     get buyerTypesDd() {
         return $("#_ctl0_body_cboBuyerTypes"); // 3rd
     }
+    get buyerFlrPlanTxtBx() {
+        return $("#_ctl0_body_cboPlanName"); // 3rd
+    }
 
     get buyerWorkPhoneTxtbx() {
         return $("#_ctl0_body_txtBuyerWorkPhone"); /// 2342342342
@@ -605,7 +609,7 @@ class CommunityMgmt extends BasePage {
 
     async CreateCommunity(commName, CommId) {
         //console.log(commName + '|' + CommId)
-        const randText = Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, 4);
+        const randText = this.randText();
         this.commName = commName + ' ' + randText;
         await browser.sharedStore.set('CommunityName', this.commName)  // share-store service - added community name
 
@@ -615,6 +619,11 @@ class CommunityMgmt extends BasePage {
         await sendKeys(await this.commCitytxbox, "Holly Springs", "commCity")
 
     }
+
+    randText() {
+        return Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, 4);
+    }
+
     async isCommStatusChecked() {
         await isChecked(await this.commStatusChkbox, "Community status");
     }
@@ -643,7 +652,7 @@ class CommunityMgmt extends BasePage {
     }
 
 
-    async saveCommunitySandards() {
+    async saveCommunityStandards() {
         await pauseBrowser(1000);
         await waitAndClick(await this.aSaveBtn, "Save button");
         await pauseBrowser(2000); // reqd to get screenshot of the green alert div
@@ -654,7 +663,7 @@ class CommunityMgmt extends BasePage {
 
     }
 
-    async saveRoomSandards() {
+    async saveRoomStandards() {
         await waitAndClick(await this.aSaveBtn, "Save button");
     }
 
@@ -1077,19 +1086,26 @@ class CommunityMgmt extends BasePage {
 
     async createNewBuyer(dt) {
         let rows = dt.hashes();
+        const randTxt = this.randText();
 
         await sendKeys(await this.buyerFirstNameTxtbx, rows[0].First_Name, "Community_FirsttName")
-        await sendKeys(await this.buyerLastNameTxtbx, rows[0].Last_Name, "Community_LastName")
+        await sendKeys(await this.buyerLastNameTxtbx, rows[0].Last_Name + '_' + randTxt, "Community_LastName")
         await selectByTxt(await this.buyerCommunityDd, "Westford 3s PH 2", "Buyer Community")
         await selectByTxt(await this.buyerCommDesignerDd, "Katherine Hill", "Buyer Community Designer")
         await selectBytheIndex(await this.buyerLotNumberDd, 1, "Homesite Number") // 2nd
 
         await selectByTxt(await this.buyerTypesDd, rows[0].BuyerType, "BuyerType")
+        
+        if(isElmDisplayed(await this.buyerFlrPlanTxtBx))
+        await selectBytheIndex(await this.buyerFlrPlanTxtBx, 1, "FloorPlan")
+
         await sendKeys(await this.buyerWorkPhoneTxtbx, "1231231234");
 
         await sendKeys(await this.buyerBaseHomePriceTxtBx, rows[0].BaseHomePrice, "BaseHomePrice")
         await sendKeys(await this.buyerDesignCompleteByDateTxtBx, rows[0].CompleteByDate, "DesignCompleteByDate")
-       // await this.saveData();
+        await this.saveData();
+
+        //await pauseBrowser(19999)
     }
 }
 

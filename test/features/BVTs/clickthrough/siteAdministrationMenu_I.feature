@@ -6,8 +6,6 @@ Feature: HDS Site Administration_I
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	# ##SITE ADMINISTRATION MENU======================================================
-
 	@tc:SA_3000 @clickthrough @siteAdmin
 	Scenario: SA_I_01_Verify_Site_Admin_Area_Types_page
 		Given HDS Home page is displayed
@@ -50,14 +48,14 @@ Feature: HDS Site Administration_I
 	# 	When the Delete button is clicked for a randomly selected AreaType in the site-level Area Type page
 	# 	Then the modal for deleting an Area type is displayed in the site-level Area Type page
 
-	@tc:SA_3004 @clickthrough @siteAdmin 
+	@tc:SA_3004 @clickthrough @siteAdmin
 	Scenario: SA_I_05_Verify_Site_Admin_Assign_TakeOff_page
 		Given HDS Home page is displayed
 		When Assign Take Offs page link under Site Administration Menu is clicked
 		Then Assign Take Offs page is loaded
 
-	## skipped - repeat of SA_I_07 
-	#Assign Take Off--Missing Quantities Report  
+	## skipped - repeat of SA_I_07
+	#Assign Take Off--Missing Quantities Report
 	# @tc:SA_2064 @clickthrough @siteAdmin
 	# 	Scenario: SA_I_06_Verify_Site_Admin_Assign_TakeOff_Missing_Quantities_Report_link
 	# 	#Given HDS Home page is displayed
@@ -116,7 +114,7 @@ Feature: HDS Site Administration_I
 	Scenario: SA_I_13_Verify_Site_Admin_Patterns_Edit_button
 		#Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
-		And Area Type Selected
+		And Area Type is selected
 		When the Edit button is clicked for a randomly selected Pattern in the site-level Pattern page
 		Then the pattern editor Modal is displayed in the site-level patterns list page
 		And Close "EditPattern" Modal
@@ -131,11 +129,11 @@ Feature: HDS Site Administration_I
 	# 	Then the Copy Pattern Modal is displayed in the site-level patterns list page
 
 	@tc:SA_2073 @clickthrough @bvt @siteAdmin
-	Scenario Outline: SA_I_15_Verify_Site_Admin_Patterns_Modals_hide_image
+	Scenario Outline: SA_I_15_Verify_Site_Admin_Patterns_Modals(3)_Hide_Image
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
-		And Area Type Selected
-		And the <button> is clicked for a randomly selected Pattern in the  Patterns list page
+		And Area Type is selected
+		And the <button> is clicked for a randomly selected Pattern in the Patterns list page
 		When the hide link is clicked in the modal displayed in the site-level <pattern> page
 		Then the pattern image in <pattern> modal is not displayed
 		When the show link is clicked in the modal displayed in the site-level <pattern> page
@@ -151,7 +149,7 @@ Feature: HDS Site Administration_I
 	Scenario: SA_I_16_Verify_Site_Admin_Patterns_Edit_uploadNew Image
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
-		And Area Type Selected
+		And Area Type is selected
 		And the Edit button is clicked for a randomly selected Pattern in the site-level Pattern page
 		When the image is clicked in the Pattern Editor modal
 		Then file upload field is displayed in the Pattern editor modal
@@ -162,7 +160,7 @@ Feature: HDS Site Administration_I
 	Scenario: SA_I_17_Verify_Site_Admin_Patterns_Disable_button
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
-		And Area Type Selected
+		And Area Type is selected
 		When the Disable button is clicked for a randomly selected Pattern in the site-level Patterns list page
 		Then the Disable Pattern Modal is displayed in the site-level patterns list page
 		Then Close "DisablePattern" modal pop-up
@@ -171,7 +169,7 @@ Feature: HDS Site Administration_I
 	Scenario: SA_I_18_Verify_Site_Admin_Patterns_AddNewTakeOff_Button
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
-		And Area Type Selected
+		And Area Type is selected
 		When the Add New TakeOff button is clicked for a randomly selected Pattern in the site-level Patterns list page
 		Then the Add New TakeOff Modal is displayed in the site-level patterns list page
 		And Close "AddNewTakeOff" Modal
@@ -180,7 +178,7 @@ Feature: HDS Site Administration_I
 	Scenario: SA_I_19_Verify_Site_Admin_Patterns_Tracer_button
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
-		And Area Type Selected
+		And Area Type is selected
 		When the 'Tracer' button is clicked for a randomly selected Pattern in the site-level Patterns list page
 		Then A new window for editing CW Pattern tracer is opened from the Site-Admin Patterns page
 
@@ -196,15 +194,14 @@ Feature: HDS Site Administration_I
 		When Buyer Types Page link under Site Administration Menu is clicked
 		Then Buyer Types Page is loaded
 
-	#Buyer Types - New
-	#46
-	@tc:2077 @clickthrough @siteAdmin
-	Scenario: SA_I_22_Verify_Buyer_Types_page_New_button
-		# Given HDS Home page is displayed
-		And Buyer Types Page link under Site Administration Menu is clicked
-		When the New button is clicked in the Buyer Type list page
-		Then the Buyer type editor page under Site Admin menu is loaded
-
+	# #Buyer Types - New -- NEW BUTTON REMOVED - 20-Sep-2022
+	# #46
+	# @tc:2077 @clickthrough @siteAdmin
+	# Scenario: SA_I_22_Verify_Buyer_Types_page_New_button
+	# 	# Given HDS Home page is displayed
+	# 	And Buyer Types Page link under Site Administration Menu is clicked
+	# 	When the New button is clicked in the Buyer Type list page
+	# 	Then the Buyer type editor page under Site Admin menu is loaded
 
 	#Buyer Types - Edit
 	#47

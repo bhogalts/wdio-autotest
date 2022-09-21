@@ -1,7 +1,7 @@
 @test
 Feature: HDS Product Management_II
 
-	Feature Description "This feature validates the Business Functionality of the HDS Product Management, continued..I"
+	Feature Description "This feature validates the Business Functionality of the HDS Product Management, continued from..I"
 
 # ### All scenerios pass -- Tanvir
 	Background: Pre Login as HDS Admin
@@ -26,7 +26,7 @@ Feature: HDS Product Management_II
 
 	### tested all pass above Tan
 	# 	#05EE
-	@tc:2113 @clickthrough @productManagement
+	@tc:2113 @clickthrough @productManagement04
 	Scenario: PM_II_03_Verify_Global_HDS_Catalog_Search_for_Style_Number
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -35,7 +35,7 @@ Feature: HDS Product Management_II
 		And verify the search filter products according to the given keyword for Style Number
 
 	#F70ACCE
-	@tc:2114 @clickthrough @bvt @productManagement
+	@tc:2114 @clickthrough @bvt @productManagement04
 	Scenario: PM_II_04_Verify_Global_HDS_Catalog_Search_for_Style_Type
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -257,4 +257,3 @@ Feature: HDS Product Management_II
 		Examples:
 			| ServiceOffering |
 			| Flooring        |
-# ### All scenerios pass -- Tanvir
