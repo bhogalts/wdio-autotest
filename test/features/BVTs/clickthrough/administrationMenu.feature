@@ -6,9 +6,6 @@ Feature: HDS Administration Menu
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	## ##All test passed 
-	# ##ADMINISTRATION MENU======================================================
-
 	@tc:200 @clickthrough @admin
 	Scenario: AM01_Verify_Admin_Subscriber_Settings_page
 		# Given HDS Home page is displayed
@@ -52,7 +49,7 @@ Feature: HDS Administration Menu
 		Then ERP Modal is closed
 
 	@tc:204 @clickthrough @bvt @admin
-	Scenario Outline: AM05_Verify_Admin_Subscriber_Settings_for_different_tabs
+	Scenario Outline: AM05_Verify_Admin_Subscriber_Settings_For_Available_Tabs(5)
 		#Given HDS Home page is displayed
 		Given Subscriber Settings page link under Administration Menu is clicked
 		When the <SubscriberSettingsPageTab> tab is clicked in the Subscriber Settings page
@@ -88,13 +85,13 @@ Feature: HDS Administration Menu
 		Then Collapse All button is clicked pattren images disappear for every block
 
 	@tc:207 @clickthrough @admin
-	Scenario: AM08_Verify_Admin_Flooring_Groups_listpage
+	Scenario: AM08_Verify_Admin_Flooring_Groups_List_Page
 		# Given HDS Home page is displayed
 		Given Flooring Groups page link under Administration Menu is clicked
 		Then Flooring Groups page is loaded
 
 	#Flooring Groups - New
-	@tc:208 @clickthrough @bvt @admin10
+	@tc:208 @clickthrough @bvt @admin
 	Scenario: AM09_Verify_Admin_Flooring_Groups_New_Button
 		# Given HDS Home page is displayed
 		Given Flooring Groups page link under Administration Menu is clicked
@@ -102,8 +99,8 @@ Feature: HDS Administration Menu
 		Then the Flooring Groups editor page is loaded
 
 	#Flooring Groups - Open
-	@tc:209 @clickthrough @admin10
-	Scenario: AM10_Verify_Admin_Flooring_Groups_page_Open
+	@tc:209 @clickthrough @admin
+	Scenario: AM10_Verify_Admin_Flooring_Groups_Page_Open
 		# Given HDS Home page is displayed
 		Given Flooring Groups page link under Administration Menu is clicked
 		When the Open button is clicked for a randomly selected group in the flooring group list page
@@ -111,7 +108,7 @@ Feature: HDS Administration Menu
 
 	@tc:2010 @clickthrough @bvt @admin
 	#Flooring Groups - Open - View History
-	Scenario: AM11_Verify_Admin_Flooring_Groups_Open_View_history
+	Scenario: AM11_Verify_Admin_Flooring_Groups_Open_View_History
 		# Given HDS Home page is displayed
 		Given Flooring Groups page link under Administration Menu is clicked
 		And the Open button is clicked for a randomly selected group in the flooring group list page
@@ -119,19 +116,19 @@ Feature: HDS Administration Menu
 		Then the view history page for the flooring group is loaded
 
 	@tc:2011 @clickthrough @admin
-	Scenario: AM12_Verify_Diagram_Colors_page
+	Scenario: AM12_Verify_Diagram_Colors_Page
 		# Given HDS Home page is displayed
 		Given Diagram Colors page link under Administration Menu is clicked
 		Then Diagram Colors page is loaded
 
 	@tc:2012 @clickthrough @admin
-	Scenario: AM13_Verify_Admin_About_page
+	Scenario: AM13_Verify_Admin_About_Page
 		# Given HDS Home page is displayed
 		Given About page link under Administration Menu is clicked
 		Then About page is loaded
 
 	@tc:2013 @clickthrough @admin
-	Scenario Outline: AM14_Verify_Admin_Design_Extras
+	Scenario Outline: AM14_Verify_Admin_Design_Extras_Pages_Links(2)
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		Then Design Extras page is loaded
@@ -163,7 +160,6 @@ Feature: HDS Administration Menu
 		Examples:
 			| ServiceOffering |
 			| Counter & Wall  |
-
 
 	#Design Extras - Open - Product Search
 	#67
@@ -210,5 +206,4 @@ Feature: HDS Administration Menu
 			| SubscriberSettingsPageTab |
 			| Global Settings           |
 
-# ###ALL PASSED Tanvir
 
