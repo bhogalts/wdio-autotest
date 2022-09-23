@@ -151,10 +151,9 @@ module.exports = {
     },
 
     async doubleClickOnElement(element, elementLabel) {
-        let eleStatus = false;
         try {
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
-            eleStatus = await expect(element).toBeClickable();
+            await expect(element).toBeClickable();
             await element.doubleClick();
             allureReporter.addStep("Double-clicked on Webelement: " + elementLabel, 'passed');
         } catch (Error) {
@@ -189,23 +188,40 @@ module.exports = {
     },
 
     clearTextBox: async function (element) {
-        await element.waitForExist();
-        await element.doubleClick();
-        await browser.keys("Delete")
+        try {
+            await element.waitForExist();
+            await browser.elementClear(element);
+        } catch (error) {
+            throw new ElementNotFoundError(element + ' not found error msg: ' + error.message)
+        }
     },
 
     sendTab: async function (element) {
-        await element.waitForExist()
-        await browser.keys('Tab')
+
+        try {
+            await element.waitForExist()
+            await browser.keys('Tab');
+        } catch (error) {
+            throw new ElementNotFoundError(element + ' not found error msg: ' + error.message)
+        }
+
     },
 
     sendKeyStroke: async function (value) {
-        await browser.keys(value);
+        try {
+            await browser.keys(value);
+        } catch (error) {
+            throw new ElementNotFoundError('error msg: ' + error.message)
+        }
     },
 
     switchToNewWindow: async function (windowName) {
-        await browser.switchWindow(windowName);
-        allureReporter.addStep("switched to window" + windowName, await getScreenshot(), 'passed')
+        try {
+            await browser.switchWindow(windowName);
+            allureReporter.addStep("switched to window" + windowName, await getScreenshot(), 'passed')
+        } catch (error) {
+            throw new ElementNotFoundError(windowName + ' not found error msg: ' + error.message)
+        }
     },
 
     acceptTheAlert: async function () {
@@ -230,7 +246,7 @@ module.exports = {
             if (error.name === 'no such alert') {
                 return false;
             } else {
-                allureReporter.addStep('Alert - error: ' + err.name);
+                allureReporter.addStep('Alert - error: ' + err.message);
             }
         }
     },
@@ -289,7 +305,6 @@ module.exports = {
         }
 
     },
-
 
     isChecked: async function (element, elementLabel) {
         try {
@@ -359,6 +374,7 @@ module.exports = {
 
     markTestPassed: async function (elementLabel) {
         try {
+            chaiExpect(true).to.be.true;
             allureReporter.addStep(elementLabel + ' is displayed', await getScreenshot(), 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is not displayed', await getScreenshot(), 'failed');
@@ -367,6 +383,7 @@ module.exports = {
 
     markTestFailed: async function (elementLabel) {
         try {
+            chaiExpect(false).to.be.true;
             allureReporter.addStep(elementLabel + ' not displayed', await getScreenshot(), 'failed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is not displayed', await getScreenshot(), 'failed');
@@ -384,24 +401,25 @@ module.exports = {
     },
 
     expectToNotToHaveText: async function (title) {
-
+        console.log("expectToNotToHaveText ---------- title: " + title);
         try {
             if (title == undefined) {
-                allureReporter.addStep('Validated that ' + title + ' is successfully displayed', await getScreenshot(), 'passed');
+                chaiExpect(title).to.be.undefined;
+                allureReporter.addStep('Validated successfully', await getScreenshot(), 'passed');
             }
-            else {
+            else if ((title.indexOf('504') == -1)) {
                 chaiExpect(title).to.not.contains('504');
                 allureReporter.addStep('Validated that ' + title + ' is successfully displayed', await getScreenshot(), 'passed');
             }
 
-        } catch (Error) {
-            allureReporter.addStep('Expected page ' + title + ' is not displayed', await getScreenshot(), 'failed');
+        } catch (error) {
+            allureReporter.addStep('Expected page ' + title + ' is not displayed error: ' + error.message, await getScreenshot(), 'failed');
         }
     },
 
     expectToContainText: async function (title, text) {
         try {
-            chaiExpect(title).to.contains(text);
+            chaiExpect(title).to.include(text);
             allureReporter.addStep('Text displayed: ' + title, await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
@@ -412,7 +430,6 @@ module.exports = {
         try {
 
             chaiExpect(await browser.getTitle()).to.include(title)
-
             allureReporter.addStep('Page title displayed: ' + title, await getScreenshot(), 'passed');
 
         } catch (error) {

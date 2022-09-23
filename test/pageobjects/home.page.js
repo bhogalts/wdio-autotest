@@ -30,7 +30,8 @@ import {
   isAlertPresent,
   switchCloseWindow,
   closePageWindowUrl,
-  waitExtraAndClick
+  waitExtraAndClick,
+  expectToContainText
 } from "../helpers/customcommands";
 
 import { default as BasePage } from "./base.page";
@@ -1770,6 +1771,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAssignTakeOffs() {
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.assignTakeOffs, "Assign Take Offs");
     await waitForDisappear(await this.LoadingGif);
     // await pauseBrowser(1000);
@@ -1794,6 +1796,7 @@ class HomePage extends BasePage {
   }
 
   async validateDisableTakeOffPopUpIsDisplayed() {
+    await waitForDisappear(await this.LoadingGif);
     await expectToBeDisplayed(await this.disableTakeOff, "Disable take off pop up");
   }
 
@@ -1965,6 +1968,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInBuyerTypes() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.openButton3, "Open button");
   }
 
@@ -1977,6 +1981,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInCategoryServiceOffering() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.openButton3, "Open button");
   }
 
@@ -2229,6 +2234,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInCommissionForms() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.openButton3, "Open button");
   }
 
@@ -2269,6 +2275,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInProductList() {
+    await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.openButton3, "Open button");
     await waitForDisappear(await this.LoadingGif);
   }
@@ -2466,6 +2473,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInInstallmethods() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.openButton3, "open button");
   }
 
@@ -2567,6 +2575,7 @@ class HomePage extends BasePage {
 
   async setValueToSerchBoxBuyers(Buyer_Name, Community_Name) {
     await this.searchCommunity(Community_Name);
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.openButton3, "open button");
   }
 
@@ -2691,10 +2700,12 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInActiveService_OfferingDS() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.openButton3, "open button");
   }
 
   async clickOpenButtonCWService_OfferingDS() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.openButton, "open button");
   }
 
@@ -2884,10 +2895,14 @@ class HomePage extends BasePage {
 
   async clickingOnProductInProductSearchModal() {
     let text = await (await this.productInProductSearchModal).getText();
+
     await waitAndClick(await this.productInProductSearchModal, "product in product search modal");
     await waitAndClick(await this.applyBtn, "apply button");
     await pauseBrowser(1000);
-    assertEquals(text, await (await this.selectedProductLabel).getText());
+    
+    await expectToContainText(text, await (await this.selectedProductLabel).getText());
+  
+  //  assertEquals(text, await (await this.selectedProductLabel).getText());
   }
 
   // async validateSelectedProductInTheFlooringRoomEditorPage() {
@@ -3094,6 +3109,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnFirstBuildersCM() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.openButton2, "open button");
   }
 
@@ -3120,6 +3136,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenBtnInCommunityProductSetupListPage() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.openButton2, "open button in Community product setup list page");
     await pauseBrowser(500);
   }
@@ -3164,6 +3181,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenBtnInLSOCommunityPage() {
+    await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await this.openButton2, "open button in LSO Community page");
   }
 
@@ -3186,7 +3204,6 @@ class HomePage extends BasePage {
   }
 
   async expectPageTitle(title) {
-
     await waitForDisappear(await this.LoadingGif);
     await expectToHaveTitle(title);
   }

@@ -910,7 +910,7 @@ Then(/^The active (.+) design scenario page is opened$/, async function (Service
         await HomePage.expectPageTitle('Counter & Wall Scenario Editor - HDS')
     }
 })
-When(/^A product is randmoly selected for upgrade in the the flooring room editor product search modal$/, async function () {
+When(/^A product is randomly selected for upgrade in the the flooring room editor product search modal$/, async function () {
     await HomePage.clickingOnProductInProductSearchModal();
 })
 // Then(/^the product for the room is changed to the selected product in the flooring room editor page$/, async function() { 

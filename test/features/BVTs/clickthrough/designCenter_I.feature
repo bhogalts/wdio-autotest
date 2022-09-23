@@ -454,7 +454,7 @@ Feature: HDS Design_Center_I
 		And The active <Service_Offering> design scenario is opened
 		And flooring Room Editor page for the room named <RoomName> is opened
 		And the 'Go' button for quick product search is clicked in the flooring room editor page
-		And A product is randmoly selected for upgrade in the the flooring room editor product search modal
+		And A product is randomly selected for upgrade in the the flooring room editor product search modal
 		#  Then the product for the room is changed to the selected product in the flooring room editor page
 		Examples:
 			| Service_Offering | Buyer_Status | Community_Name   | RoomName           |
