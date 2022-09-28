@@ -3045,7 +3045,7 @@ class HomePage extends BasePage {
     await expectToBeDisplayed(await this.searchProductsModal, "search products modal");
   }
 
-  async clickingOnCommmunitiesCMLink() {
+  async clickingOnCommunitiesCMLink() {
     await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.commmunitiesCM, "commmunities link in CommMgmt");
   }

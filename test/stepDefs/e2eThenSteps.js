@@ -22,11 +22,11 @@ Then(/^Save the standard Products to the community$/, async function () {
   await CommunityMgmtPage.saveCommunityStandards()
 });
 
-Then(/^Community Flooring Group Setup Page under Communities is opened and saved$/, async function () {
+Then(/^Community Flooring Group Setup Page under Communities is opened and Saved$/, async function () {
   await CommunityMgmtPage.clickFlooringGroupSetupLink();
 });
 
-Then(/^Rooms page is Saved$/, async function () {
+Then(/^The Flooring Rooms page is Saved$/, async function () {
   await CommunityMgmtPage.saveRoomStandards();
 });
 

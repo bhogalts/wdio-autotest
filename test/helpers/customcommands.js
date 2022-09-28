@@ -131,13 +131,13 @@ module.exports = {
             throw new ElementNotFoundError(elementLabel + ' element is not clicked - error: ' + error.message)
         }
     },
-    movetTowebelm: async function (elm) {
 
+    moveToElm: async function (elm) {
         try {
             await elm.moveTo();
         }
         catch (error) {
-            allureReporter.addStep("movetTowebelm - error.message: " + error.message, 'failed');
+            allureReporter.addStep("moveToElm - error.message: " + error.message, 'failed');
         }
     },
 
@@ -372,14 +372,16 @@ module.exports = {
         }
     },
 
-    markTestPassed: async function (elementLabel) {
+    markTestPassed: async function (elementLabel = '') {
         try {
             chaiExpect(true).to.be.true;
-            allureReporter.addStep(elementLabel + ' is displayed', await getScreenshot(), 'passed');
+            allureReporter.addStep(elementLabel + ' displayed', await getScreenshot(), 'passed');
         } catch (Error) {
-            allureReporter.addStep(elementLabel + ' is not displayed', await getScreenshot(), 'failed');
+            allureReporter.addStep(elementLabel + ' not displayed', await getScreenshot(), 'failed');
         }
     },
+
+
 
     markTestFailed: async function (elementLabel) {
         try {
@@ -429,7 +431,7 @@ module.exports = {
     expectToHaveTitle: async function (title) {
         try {
 
-            chaiExpect(await browser.getTitle()).to.include(title)
+            await chaiExpect(await browser.getTitle()).to.include(title)
             allureReporter.addStep('Page title displayed: ' + title, await getScreenshot(), 'passed');
 
         } catch (error) {

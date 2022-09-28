@@ -1,9 +1,10 @@
 import { Given } from "@cucumber/cucumber";
+import { pauseBrowser } from "../helpers/customcommands";
 import CommunityMgmtPage from "../pageobjects/CommunityMgmt.page";
 import homePage from "../pageobjects/home.page";
 
-Given(/^Open Community_Home_Page by clicking Communities link under Cummunity Management menu$/, async function () {
-  await homePage.clickingOnCommmunitiesCMLink()
+Given(/^Open Community_Home_Page by clicking Communities link under Community Management menu$/, async function () {
+  await homePage.clickingOnCommunitiesCMLink()
   await homePage.expectPageTitle('HDS (QA) - Communities List - HDS')
 });
 
@@ -11,7 +12,7 @@ Given(/^Communities page is opened and Standard Setups menu link is clicked$/, a
   await CommunityMgmtPage.openCommunityEditPage();
 });
 
-Given(/^Floor Plans page in Communities menu under Cummunity Management menu is opened (.+)$/, async function (community_Id) {
+Given(/^Floor Plans page in Communities menu under Community Management menu is opened (.+)$/, async function (community_Id) {
   await CommunityMgmtPage.openFloorPlans(community_Id)
 });
 
@@ -23,5 +24,9 @@ Given(/^Buyers Page link under Design Center Menu is clicked and new Buyer butto
   await homePage.clickingOnBuyersDC();
   await homePage.clickingOnNewButtonInBuyerListPage();
   await homePage.expectPageTitle('HDS (QA) - Buyer Information - HDS')
-  
+
 });
+
+Given(/^Buyers Page link under Design Center Menu is clicked and (.+) and Open a Buyer$/, async function (buyerCommunity) {
+  //await homePage.searchBuyer(buyerCommunity);
+})

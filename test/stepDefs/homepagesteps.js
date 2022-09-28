@@ -1010,7 +1010,7 @@ Then(/^the Product Search modal is displayed in the CW scenario details page$/, 
     await HomePage.validateSearchProductsModalIsDisplayed();
 })
 When(/^Communities page link under Community Management Menu is clicked$/, async function () {
-    await HomePage.clickingOnCommmunitiesCMLink();
+    await HomePage.clickingOnCommunitiesCMLink();
 })
 When(/^User opens community named (.+)$/, async function (Community_Name) {
     await HomePage.setValueToCommunitiesSearchBox(Community_Name);
