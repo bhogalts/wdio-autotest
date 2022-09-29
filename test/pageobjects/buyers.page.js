@@ -1,4 +1,4 @@
-const { waitAndClick, sendKeys, waitForDisappear } = require("../helpers/customcommands");
+const { waitAndClick, sendKeys, waitForDisappear, selectByTxt, pauseBrowser } = require("../helpers/customcommands");
 const { default: BasePage } = require("./base.page");
 
 
@@ -9,10 +9,14 @@ class BuyersPage extends BasePage {
     get openBuyer() { return $('(//a[text()="Open"])[1]') }
     get openScnList() { return $("(//button[@title='Open'][normalize-space()='Open'])[1]") }
     get buyersReportsPage() { return $('//a[text()="Reports"]') }
-    get LoadingGif() {
-        return $("//h3[contains(text(),'Loading')]");   /// //h3[normalize-space()='Loading']
-      }
+    get LoadingGif() { return $("//h3[contains(text(),'Loading')]"); }
+    get buyerStatusDD() { return $("#_ctl0_body_cboJobStatus"); }
+
     async searchBuyer(buyerName) {
+
+        await selectByTxt(await this.buyerStatusDD, "Pending", "Status dropdown");
+        await pauseBrowser(250);
+
         await sendKeys(await this.searchKeyWordTxt, buyerName, 'buyerName');
         await waitAndClick(await this.cmdSearchbtn, 'search buyer');
 
