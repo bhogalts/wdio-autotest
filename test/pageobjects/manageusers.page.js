@@ -4,11 +4,12 @@ const {
   expectToBeDisplayed,
   expectToHaveUrlContaining,
   pauseBrowser,
-  movetTowebelm,
+ 
   assertEquals,
   getTextOfElement,
   isElmDisplayed,
   scrollIntoViewfn,
+  moveToElm,
 } = require("../helpers/customcommands");
 const { default: BasePage } = require("./base.page");
 const USER_EDITOR_PAGE_TITLE = "User Editor - HDS";
@@ -140,7 +141,7 @@ class ManagerUserPage extends BasePage {
   async clickNextPageButton() {
     let i;
     for (i = 1; i <= 10; i++) {
-      while (await isElmDisplayed(await this.nextPageButton)) {
+      while (await isElmDisplayed(await this.nextPageButton, "nextPage button")) {
         await waitAndClick(await this.nextPageButton, "Next Page");
         assertEquals(await getTextOfElement(await this.pageCountLabel), i + 1);
         break;
@@ -148,7 +149,7 @@ class ManagerUserPage extends BasePage {
     }
   }
   async clickPreviousPageButton() {
-    while (await isElmDisplayed(await this.prevPageButton)) {
+    while (await isElmDisplayed(await this.prevPageButton, "prevPage button")) {
       let pageCount = await getTextOfElement(await this.pageCountLabel);
       await pauseBrowser(100);
       await waitAndClick(await this.prevPageButton, "Prev Page");
@@ -168,7 +169,7 @@ class ManagerUserPage extends BasePage {
   }
 
   async validateBackButton() {
-   await movetTowebelm(await this.backButtonElm);
+   await moveToElm(await this.backButtonElm);
     //await pauseBrowser(5000)
 
     // console.log("IN movetTowebelm 11");

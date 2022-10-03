@@ -75,7 +75,7 @@ Feature: Flooring End-to-end Test 01
 			| dummy_Community_Id |
 			| 3874               |
 
-	@E2E @EE05
+	@E2E @EE05 @wip
 	Scenario Outline: EE05_Floor_Plan_With_Alternate_Room_Configurations
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		#When Alternate rooms are added to the floor plans
@@ -84,8 +84,8 @@ Feature: Flooring End-to-end Test 01
 		Then verified the Configured Room "AltRoomTest" on the Alternate Room Configurations page
 		Examples:
 			| dummy_Community_Id |
-			| 3874               |
-## CW not a part of this test- Tarina
+			| 3876               |
+	## CW not a part of this test- Tarina
 	# @E2E @EE06
 	# Scenario Outline: EE06_Floor_Plan_With_CW_Structure_Specifications
 	# 	Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
@@ -116,26 +116,20 @@ Feature: Flooring End-to-end Test 01
 	# 		| dummy_Community_Id |
 	# 		| 3874               |
 
-	@E2E @EE08
+	@E2E @EE08 
 	Scenario Outline: EE08_Create_Homesite_For_The_Community
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
-		# When the New button is clicked in the design center Community Homesite list page
-		#Then the Homesite editor or information page for the design center community homesite is loaded
 		Then a new homesite is created with the given attributes
 			| Homesite_Address | Address2    | City          | Lot_No | Lot_No_Suffix |
 			| Site 123         | Addlane 123 | HOlly Springs | LOT123 | SFX           |
-		# | attributes    | value     |
-		# | Lot_Number    | HS123     |
-		# | Flr_Plan_Name | FLPlan_11 |
-		# | Home_Address  |           |
 		Examples:
 			| dummy_Community_Id |
 			| 3874               |
 
 	#CREATE BUYER
 	@E2E @EE09
-	Scenario Outline: Create_New_Buyer
+	Scenario Outline: @EE09_Create_New_Buyer_In_The_Cummunity
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with corresponding attributes
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName  | BaseHomePrice | BuyerType  | CompleteByDate |
@@ -143,19 +137,20 @@ Feature: Flooring End-to-end Test 01
 		Examples:
 			| dummy_Community_Id |
 			| 3874               |
-	# @E2E @EE10
-	# Scenario Outline: Create_Flooring_Design_Scenario_and_Quote
-	# 	And A new flooring design scenario is created with the following attributes
-	# 		| attributes           | value               |
-	# 		| Buyer_Name           | AutoTstReactivateQt |
-	# 		| Design_scenario_Name | testAutoDS          |
-	# 		| Set_as_Active        | true                |
-	# 	ADD: Select the optional and the alternate rooms
-	# 	And Color and grout, if Tile rooms present, are added to all rooms per following
-	# 		| Prod_Category_of_Rooms | color | grout |
-	# 		| WHC                    |       |       |
-	# 		| Tile Square/Geometric  |       |       |
-	# 	#if no value passed to color and grout-->they are picked randomly
-	# 	And the Add New Item button is clicked in the Additional Items tab of the flooring room editor page bvt
-	# 	Then the Additional Items Editor field is displayed in the flooring room editor page
-	# 	And Additional items have been added to the room editor page
+
+	@E2E @EE10 @wip
+	Scenario Outline: Create_Flooring_Design_Scenario_and_Quote
+		And a new flooring design scenario is created with the following attributes
+			| attributes           | value               |
+			| Buyer_Name           | AutoTstReactivateQt |
+			| Design_scenario_Name | testAutoDS          |
+			| Set_as_Active        | true                |
+# ADD: Select the optional and the alternate rooms
+# And Color and grout, if Tile rooms present, are added to all rooms per following
+# 	| Prod_Category_of_Rooms | color | grout |
+# 	| WHC                    |       |       |
+# 	| Tile Square/Geometric  |       |       |
+# #if no value passed to color and grout-->they are picked randomly
+# And the Add New Item button is clicked in the Additional Items tab of the flooring room editor page bvt
+# Then the Additional Items Editor field is displayed in the flooring room editor page
+# And Additional items have been added to the room editor page

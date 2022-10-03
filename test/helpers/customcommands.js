@@ -181,7 +181,7 @@ module.exports = {
             await element.setValue(value);
             allureReporter.addStep("Set value for " + elementLabel + " as " + value, 'passed');
         } catch (error) {
-            allureReporter.addStep('unable to set value to' + elementLabel + " error.message: " + error.message, 'failed');
+            allureReporter.addStep('unable to set value to ' + elementLabel + " error.message: " + error.message, 'failed');
             throw new ElementNotFoundError(elementLabel + ' not found error-msg: ' + error.message)
         }
 
@@ -598,7 +598,7 @@ module.exports = {
             ASSERT.equal(actual, expected);
             allureReporter.addStep(actual + ' and ' + expected + ' are equal');
         } catch (error) {
-            allureReporter.addStep(actual + ' and ' + expected + ' are Not equal - error: ' + error.name);
+            allureReporter.addStep(actual + ' and ' + expected + ' are Not equal - error: ' + error.message);
         }
     },
 
