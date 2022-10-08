@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getTextSeletectedOption } from "../helpers/customcommands";
 import BasePage from "./base.page";
 const { config } = require('../../wdio.conf');
 
@@ -602,10 +602,12 @@ class CommunityMgmt extends BasePage {
     get buyerTypesDd() {
         return $("#_ctl0_body_cboBuyerTypes"); // 3rd
     }
-    get buyerFlrPlanTxtBx() {
+    get buyerFlrPlanDd() {
         return $("#_ctl0_body_cboPlanName"); // 3rd
     }
-
+    get buyerFlrPlanLbl() {
+        return $("#_ctl0_body_lblPlanName"); // 3rd
+    }
     get buyerWorkPhoneTxtbx() {
         return $("#_ctl0_body_txtBuyerWorkPhone"); /// 2342342342
     }
@@ -618,11 +620,58 @@ class CommunityMgmt extends BasePage {
         return $("#_ctl0_body_txtBaseHomePrice");
     }
 
+    //////////
+    get desgScnNameTxtbx() {
+        return $("#_ctl0_body_txtDesignScenarioName");
+    }
+    get desgScnNotesTxtarea() {
+        return $("#_ctl0_body_txtDesignScenarioNotes");
+    }
+    get activeScenarioChk() {
+        return $("#_ctl0_body_chkActiveScenario");
+    }
 
+    get desgScnNextFinishBtn() {
+        return $("#_ctl0_body_cmdNext");
+    }
+
+    get h4WizardStep2Title() {
+        return $("//h4[contains(text(),'Step 2 of 2 - Advanced Configuration')]");
+    }
+
+    get desgScnAltRoomsCheckbx() {
+        return $("#_ctl0_body_configurationList_usercontrols_associationGroup_0_cbSelect");
+    }
+
+    get desgScnOptRooms1Checkbx() {
+        return $("#_ctl0_body_cblOptionalRooms_0");
+    }
+    get desgScnOptRooms2Checkbx() {
+        return $("#_ctl0_body_cblOptionalRooms_1");
+    }
+    get h2DSTitle() {
+        return $("h2 span:nth-child(2)");
+    }
+    /////
+    get dsWHCLink() {
+        return $("//a[normalize-space()='Whole House Carpet']");
+    }
+    get dsRedColorLbl() {
+        return $("//span[normalize-space()='Color Required']");
+    }
+    get selectColorDd() {
+        return $("#_ctl0_body_cboColor");   // CORNMEAL
+    }
+
+    get selectedColorDd() {
+        $("select[id='_ctl0_body_cboColor'] option[selected='selected']")
+    }
+    get dsGuestroomLink() {
+        return $("(//a[normalize-space()='Guestroom'])[1]");
+    }
 
 
     ///////////////////////////
-
 
     get() {
         return this.commName;
@@ -1120,8 +1169,12 @@ class CommunityMgmt extends BasePage {
     async createHomesite(dt) {
 
         let rows = dt.hashes();
+        //  await pauseBrowser(1000)
+        await waitForDisappear(await this.LoadingGif)
 
-        await sendKeys(await this.homesiteAddTxtbx, rows[0].Homesite_Address, 'Homesite_Address')
+        const randNum = Math.floor(Math.random() * 1000);
+
+        await sendKeys(await this.homesiteAddTxtbx, rows[0].Homesite_Address + ' ' + randNum, 'Homesite_Address')
         await sendKeys(await this.homesiteAdd2Txtbx, rows[0].Address2, 'Homesite_Address2')
         await sendKeys(await this.homesiteLotNoTxtbx, rows[0].Lot_No, 'Lot_Number')
         await sendKeys(await this.homesiteLotSuffixTxtbx, rows[0].Lot_No_Suffix, 'Lot_No_Suffix')
@@ -1133,24 +1186,165 @@ class CommunityMgmt extends BasePage {
     async createNewBuyer(dt) {
         let rows = dt.hashes();
         const randTxt = this.randText();
+        try {
+            await sendKeys(await this.buyerFirstNameTxtbx, rows[0].First_Name, "Community_FirsttName")
+            await sendKeys(await this.buyerLastNameTxtbx, rows[0].Last_Name + '_' + randTxt, "Community_LastName")
+            await selectByTxt(await this.buyerCommunityDd, await browser.sharedStore.get('CommunityName'), "Buyer Community")
+            await selectByTxt(await this.buyerCommDesignerDd, "Katherine Hill", "Buyer Community Designer")
+            await selectBytheIndex(await this.buyerLotNumberDd, 1, "Homesite Number") // 2nd
 
-        await sendKeys(await this.buyerFirstNameTxtbx, rows[0].First_Name, "Community_FirsttName")
-        await sendKeys(await this.buyerLastNameTxtbx, rows[0].Last_Name + '_' + randTxt, "Community_LastName")
-        await selectByTxt(await this.buyerCommunityDd, await browser.sharedStore.get('CommunityName'), "Buyer Community")
-        await selectByTxt(await this.buyerCommDesignerDd, "Katherine Hill", "Buyer Community Designer")
-        await selectBytheIndex(await this.buyerLotNumberDd, 1, "Homesite Number") // 2nd
+            await selectByTxt(await this.buyerTypesDd, rows[0].BuyerType, "BuyerType")
+            await pauseBrowser(1000)
+            await sendKeys(await this.buyerWorkPhoneTxtbx, "1231231234");
+            const floorPlan = await isElmDisplayed(await this.buyerFlrPlanDd)
+            console.log("floorPlan ---------------- " + floorPlan)
+            if (floorPlan) {
+                await selectBytheIndex(await this.buyerFlrPlanDd, 1, "FloorPlan")
 
-        await selectByTxt(await this.buyerTypesDd, rows[0].BuyerType, "BuyerType")
-        await pauseBrowser(250)
-        if (isElmDisplayed(await this.buyerFlrPlanTxtBx))
-            await selectBytheIndex(await this.buyerFlrPlanTxtBx, 1, "FloorPlan")
+                await expectToContainText(await getTextOfElement(await this.buyerFlrPlanLbl), "Plan", "Floor Plan")
 
-        await sendKeys(await this.buyerWorkPhoneTxtbx, "1231231234");
+            }
+            await sendKeys(await this.buyerBaseHomePriceTxtBx, rows[0].BaseHomePrice, "BaseHomePrice")
+            await sendKeys(await this.buyerDesignCompleteByDateTxtBx, rows[0].CompleteByDate, "DesignCompleteByDate")
+            await waitAndClick(await this.cmdSaveBtn, "Save button - buyer");
+        } catch (err) {
+            console.error(err)
+        }
 
-        await sendKeys(await this.buyerBaseHomePriceTxtBx, rows[0].BaseHomePrice, "BaseHomePrice")
-        await sendKeys(await this.buyerDesignCompleteByDateTxtBx, rows[0].CompleteByDate, "DesignCompleteByDate")
-        await waitAndClick(await this.cmdSaveBtn, "Save button - buyer");
     }
+
+    async createFloorDesignScenario(dt) {
+
+        try {
+            let rows = dt.hashes();
+            const randTxt = this.randText();
+            await waitForDisappear(await this.LoadingGif);
+            const desgName = rows[0].Design_Scenario_Name + '_' + randTxt;
+
+            await sendKeys(await this.desgScnNameTxtbx, desgName, "DesignScenario Name")
+
+            if (rows[0].Set_Active_Scenerio)
+                await waitAndClick(await this.activeScenarioChk, "Use as Active Scenario Checkbox")
+
+            await sendKeys(await this.desgScnNotesTxtarea, rows[0].Design_Scenario_Comments + ' ' + randTxt, "designScenario Comments")
+
+            await waitAndClick(await this.desgScnNextFinishBtn, "designScenario Next Button")
+
+            if (await isElmDisplayed(await this.h4WizardStep2Title)) {
+
+                await waitAndClick(await this.desgScnAltRoomsCheckbx, "DesignScenario Alternate Rooms checkbox")
+                await waitAndClick(await this.desgScnOptRooms1Checkbx, "DesignScenario Optional Room 1 checkbox")
+                await waitAndClick(await this.desgScnOptRooms2Checkbx, "DesignScenario Optional Room 2 checkbox")
+
+                await waitAndClick(await this.desgScnNextFinishBtn, "design scenario Finish button")
+            }
+
+            await this.newDesignScenario(desgName);
+
+        } catch (err) {
+            console.error(err)
+        }
+        //        await pauseBrowser(11111);
+    }
+
+    async newDesignScenario(title) {
+
+        await expectToContainText(await getTextOfElement(await this.h2DSTitle), title)
+    }
+
+    async addDSColorGrout() {
+
+        try {
+
+            const dsTitle = await getTextOfElement(await this.h2DSTitle)
+
+            if (await isElmDisplayed(await this.dsRedColorLbl)) {
+                await waitAndClick(await this.dsWHCLink, "Whole House Carpet link");
+                await selectByTxt(await this.selectColorDd, "CORNMEAL", "WHC Color dropdown");
+                await waitAndClick(await this.cmdSaveAnc, 'Save button')
+
+                const selectedText = await getTextOfElement(await this.selectedColorDd)
+
+                this.newDesignScenario(dsTitle)
+
+            }
+            if (await isElmDisplayed(await this.dsRedColorLbl)) {
+                await waitAndClick(await this.dsGuestroomLink, "Guestroom link");
+                await selectByTxt(await this.selectColorDd, "CARIBBEAN BLUE", "Guestroom Color dropdown");
+
+                await waitAndClick(await this.cmdSaveAnc, 'Save button')
+
+                this.newDesignScenario(dsTitle)
+            }
+
+
+            // await this.openRoomEditorPage();
+            // await this.addAddlItems(dsTitle);
+            // await this.addAdjustments(dsTitle);
+
+        } catch (err) {
+            console.error(err)
+
+        }
+    }
+
+    async openRoomEditorPage() {
+        await waitAndClick(await $("(//a[normalize-space()='Whole House Carpet'])[1]"));
+        await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblHeading")), "Room Editor")
+    }
+    async openAddjustmentsTab() {
+        // await waitAndClick(await $("(//a[normalize-space()='Whole House Carpet'])[1]"));
+
+        await waitAndClick(await $("#imgTab__Adj"), 'Adjustments Tab');
+        await expectToBeDisplayed(await $("#_ctl0_body_lnkAddNewAdjustment"), "AddNewAdjustment button")
+
+    }
+
+    async addAddlItems(dsTitle = "") {
+
+        try {
+            await this.openRoomEditorPage();
+            await waitAndClick(await $("#imgTab__Add"), 'Additional Item Tab');
+            await waitAndClick(await $("#_ctl0_body_lnkAddNewAdditionalItem"), 'Add New Item button');
+
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__Summary"), "AdditionalItem_Summary text 1212", "AdditionalItem_Summary");
+
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__DetailDescription"), "AdditionalItem__DetailDescription 1234", "AdditionalItem_DetailDescription");
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__CushionOrSize"), "AdditionalItem__CushionOrSize 1244", "AdditionalItem_CushionOrSize");
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__InstallMethod"), "AdditionalItem__InstallMethod std", "AdditionalItem_InstallMethod");
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__ColorOrGrout"), "AdditionalItem__ColorOrGrout color", "AdditionalItem_ColorOrGrout");
+
+            await selectByTxt(await $("#_ctl0_body_cboProductCategory"), 'Tile', "Product Category dropdown")
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__Price"), "550", "AdditionalItem_Price");
+
+            /// save the page
+
+            await waitAndClick(await this.cmdSaveAnc);
+        } catch (err) {
+            console.error(err)
+        }
+
+    }
+
+    async addAdjustments(room = "") {
+        try {
+            await waitAndClick(await $("#imgTab__Adj"), 'Adjustments Tab'); // may not reqd
+            await waitAndClick(await $("#_ctl0_body_lnkAddNewAdjustment"), 'Add New Adjustment button');
+
+            await sendKeys(await $("#_ctl0_body_tbxAdjNote"), "AdjNote tests8678", "Adjustment Note");
+            await selectByTxt(await $("#_ctl0_body_ddlAdjReason"), 'Builder Discount', "Adjustment Reason option")
+            await sendKeys(await $("#_ctl0_body_tbxAdjAmount"), "-1500", "Adjustment Amount");
+
+            await waitAndClick(await this.cmdSaveAnc);
+
+        } catch (err) {
+            console.error(err)
+        }
+    }
+
+
+
+
 }
 
 export default new CommunityMgmt();

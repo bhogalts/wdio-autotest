@@ -1,4 +1,5 @@
 import { Given, When, Then } from "@cucumber/cucumber";
+import { pauseBrowser } from "../helpers/customcommands";
 import CommunityMgmtPage from "../pageobjects/CommunityMgmt.page";
 
 Then(/^verify 'Community Status' checkbox to 'Include in Open Communities' is Checked$/, async function () {
@@ -18,7 +19,7 @@ Then(/^validate 'Use The Whole House Carpet Efficiency Mode' option selected at 
   await CommunityMgmtPage.isWHCEfficiencySelect();
 });
 
-Then(/^Save the standard Products to the community$/, async function () {
+Then(/^Save the Standard Products to the community$/, async function () {
   await CommunityMgmtPage.saveCommunityStandards()
 });
 
@@ -61,4 +62,17 @@ Then(/^a new homesite is created with the given attributes$/, async function (dt
 Then(/^a new Buyer is created with corresponding attributes$/, async function (dt) {
   await CommunityMgmtPage.createNewBuyer(dt)
 });
+
+Then(/^the new Flooring Design Scenario is shown$/, async function () {
+  await CommunityMgmtPage.newDesignScenario()
+});
+
+Then(/^Additional items have been added to the room editor page$/, async function () {
+  await CommunityMgmtPage.addAddlItems()
+});
+
+Then(/^Adjustments are applied with reason to the room$/, async function () {
+  await CommunityMgmtPage.addAdjustments()
+});
+
 

@@ -17,7 +17,6 @@ When(/^Service Offerings page is opened, set 'Counter & Wall' and 'Lifestyle' co
 
 When(/^Contact Setup tab is opened, Designer and Project Manager are selected$/, async function () {
   await CommunityMgmtPage.contactSetup();
-  
 });
 
 When(/^'Lifestyle' community service option set to 'Required' in service offerings page$/, async function () {
@@ -73,6 +72,13 @@ When(/^Homesite Setup link is clicked in the design center community menu$/, asy
   await HomePage.clickingOnNewButtonInHomesites();
 })
 
-When(/^a new flooring design scenario is created with the following attributes$/, async function (dt) {
-  await HomePage.clickingOnBuyersDC();
+When(/^a new flooring design scenario is created with optional and alternate rooms with given attributes$/, async function (dt) {
+  await CommunityMgmtPage.createFloorDesignScenario(dt);
 })
+When(/^Color and grout, if Tile rooms present, are added to all rooms per following$/, async function (dt) {
+  await CommunityMgmtPage.addDSColorGrout(dt);
+})
+When(/^the Add New Adjustment button is clicked in the Adjustments tab of the flooring room editor page bvt$/, async function () {
+  await CommunityMgmtPage.openAddjustmentsTab();
+})
+

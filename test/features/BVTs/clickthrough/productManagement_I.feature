@@ -2,12 +2,10 @@
 Feature: HDS Product Management_I
 
 	Feature Description "This feature validates the Business Functionality of the HDS Product Management"
-# ### All scenerios pass -- Tanvir
+
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	# ##PRODUCT MANAGEMENT========================================================
-	
 	@tc:2103 @clickthrough @productManagement
 	#Product Management - Catalogs
 	Scenario: PM_I_01_Verify_Prod_Mgmt_Catalogs_page
@@ -150,6 +148,3 @@ Feature: HDS Product Management_I
 		When the New button in the Product list page is clicked
 		Then the product information page is loaded
 
-
-
-# # ### All scenerios pass -- Tanvir

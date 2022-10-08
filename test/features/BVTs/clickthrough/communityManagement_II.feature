@@ -2,7 +2,6 @@
 Feature: Community_Management_II
 
 	Feature Description "This Feature validates the critical functionalities in Community Management section. continued from  CM_II_"
-	# ##=============================COMMUNITY MANAGEMENT=========================
 
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
@@ -296,37 +295,6 @@ Feature: Community_Management_II
 	# 		| Community_Name   |
 	# 		| Westford 3s PH 2 |
 
-	# #CM - Open - Floor Plans  -  - CW Structure - Expand All Rooms
-	# #149
-	@tc:2236 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM_II_21_Verify_Community_FloorPlan_CW_Strucutre_Page_ExpandAllRooms
-		#Given HDS Home page is displayed
-		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
-		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
-		And clicked Expand All Rooms button in the community CW structure page
-		Then all the rooms in the CW community strucutre page are expanded
-		Examples:
-			| Community_Name   |
-			| Westford 3s PH 2 |
-
-	# #CM - Open - Floor Plans  -  - CW Structure - Collapse All Rooms
-	# #129
-	@tc:2237 @clickthrough @communityManagement
-	Scenario Outline: CM_II_22_Verify_Community_FloorPlan_CW_Strucutre_Page_CollapseAllRooms
-		#Given HDS Home page is displayed
-		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
-		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
-		And clicked Expand All Rooms button in the community CW structure page
-		And the Collapse All button is clicked in the CW community strucutre page
-		Then all the rooms in the CW community strucutre page are collapsed
-		Examples:
-			| Community_Name   |
-			| Westford 3s PH 2 |
-
 	#CM - Open - Floor Plans  -  - CW Structure - Add New Room
 	#162
 	@tc:2238 @clickthrough @bvt @communityManagement
@@ -387,3 +355,34 @@ Feature: Community_Management_II
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
+
+	# #CM - Open - Floor Plans  -  - CW Structure - Expand All Rooms
+	# #149
+	@tc:2236 @clickthrough @bvt @communityManagement
+	Scenario Outline: CM_II_21_Verify_Community_FloorPlan_CW_Strucutre_Page_ExpandAllRooms
+		#Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Floor Plan Link under Community Management
+		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+		And clicked Expand All Rooms button in the community CW structure page
+		Then all the rooms in the CW community strucutre page are expanded
+		Examples:
+			| Community_Name   |
+			| Westford 3s PH 2 |
+
+	# #CM - Open - Floor Plans  -  - CW Structure - Collapse All Rooms
+	# #129
+	@tc:2237 @clickthrough @communityManagement
+	Scenario Outline: CM_II_22_Verify_Community_FloorPlan_CW_Strucutre_Page_CollapseAllRooms
+		#Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Floor Plan Link under Community Management
+		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+		And clicked Expand All Rooms button in the community CW structure page
+		And the Collapse All button is clicked in the CW community strucutre page
+		Then all the rooms in the CW community strucutre page are collapsed
+		Examples:
+			| Community_Name   |
+			| Westford 3s PH 2 |

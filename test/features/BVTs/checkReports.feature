@@ -34,7 +34,7 @@ Feature: HDS Reports
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 	@reports @103 @bvt
-	Scenario Outline: CR03_Check Preliminary Design Summary Reports
+	Scenario Outline: CR03_Check_Preliminary_Design_Summary_Reports
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page

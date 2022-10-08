@@ -694,7 +694,18 @@ class HomePage extends BasePage {
   get buyerStatusDD() {
     return $("#_ctl0_body_cboJobStatus");
   }
+  ///////////////////
 
+  get flooringScenarioListLink() {
+    return $('#hypFloorinhScenarioList');
+  }
+  get DesignScNewbtn() {
+    return $('#_ctl0_body_hypNew');
+  }
+
+
+
+  ///////////////
 
   get startDateBox() {
     return $("//input[@name='_ctl0:body:txtStartDate']");
@@ -2569,6 +2580,17 @@ class HomePage extends BasePage {
     await waitAndClick(await this.buyersDC, "buyers DC");
   }
 
+  async clickDesignScNewbtn() {
+    await waitAndClick(await this.DesignScNewbtn, "New Design Scenario button");
+  }
+
+  async clickFlooringDesignScenario() {
+
+    //await (await this.flooringScenarioListLink).scrollIntoView();
+    await waitAndClick(await this.flooringScenarioListLink, "flooring DesignScenario Link")
+
+  }
+
   async clickingOnNewButtonInBuyerListPage() {
     await waitAndClick(await this.newButton2, "new button");
   }
@@ -2899,10 +2921,10 @@ class HomePage extends BasePage {
     await waitAndClick(await this.productInProductSearchModal, "product in product search modal");
     await waitAndClick(await this.applyBtn, "apply button");
     await pauseBrowser(1000);
-    
+
     await expectToContainText(text, await (await this.selectedProductLabel).getText());
-  
-  //  assertEquals(text, await (await this.selectedProductLabel).getText());
+
+    //  assertEquals(text, await (await this.selectedProductLabel).getText());
   }
 
   // async validateSelectedProductInTheFlooringRoomEditorPage() {

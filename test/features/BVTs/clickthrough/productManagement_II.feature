@@ -3,7 +3,7 @@ Feature: HDS Product Management_II
 
 	Feature Description "This feature validates the Business Functionality of the HDS Product Management, continued from..I"
 
-# ### All scenerios pass -- Tanvir
+	# ### All scenerios pass -- Tanvir
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
@@ -209,7 +209,7 @@ Feature: HDS Product Management_II
 		Then the Install Method History page is loaded
 
 	@tc:2127 @clickthrough @bvt @productManagement
-	Scenario Outline: PM_II_21_Verify_Prod_Mgmt_Install_Methods_Group_pages
+	Scenario Outline: PM_II_21_Verify_Prod_Mgmt_Install_Methods_Group_pages(2)
 		# Given HDS Home page is displayed
 		When  the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		Then  the <ServiceOffering> Install Methods Group page is loaded

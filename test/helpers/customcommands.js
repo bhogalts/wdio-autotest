@@ -176,9 +176,9 @@ module.exports = {
     sendKeys: async (element, value, elementLabel = '') => {
         // let eleStatus = false;
         try {
-            await element.waitForExist({ timeout: WAIT_FOR_TIMEOUT });
-            await expect(element).toBeEnabled()
+            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
             await element.setValue(value);
+            await expect(element).toBeEnabled()
             allureReporter.addStep("Set value for " + elementLabel + " as " + value, 'passed');
         } catch (error) {
             allureReporter.addStep('unable to set value to ' + elementLabel + " error.message: " + error.message, 'failed');
@@ -265,8 +265,9 @@ module.exports = {
 
     selectByTxt: async function (element, visibleTxt, elementLabel = "") {
         try {
-            await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
-            await expect(element).toBeEnabled();
+            // await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
+            // await expect(element).toBeEnabled();
+
             await element.selectByVisibleText(visibleTxt);
             allureReporter.addStep('Selected the value: ' + visibleTxt + ' from: ' + elementLabel, await getScreenshot(), 'passed');
 
@@ -278,15 +279,15 @@ module.exports = {
 
     selectBytheIndex: async function (element, index, elementLabel = "") {
         try {
-            await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
-            await expect(element).toBeEnabled();
+            //await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
+            //await expect(element).toBeEnabled();
             await element.selectByIndex(index);
+            //chaiExpect(element).to.exist;
             allureReporter.addStep('Selected the value: ' + await element.getValue() + "  from " + elementLabel, await getScreenshot(), 'passed');
 
         } catch (error) {
             allureReporter.addStep('selectByIndex dropdown - error.message -' + error.message, await getScreenshot(), 'failed');
             ASSERT(element, 'Unable to set value to webelement ' + elementLabel + ' as the element is not enabled');
-
         }
 
     },
@@ -431,7 +432,7 @@ module.exports = {
     expectToHaveTitle: async function (title) {
         try {
 
-            await chaiExpect(await browser.getTitle()).to.include(title)
+            chaiExpect(await browser.getTitle()).to.include(title)
             allureReporter.addStep('Page title displayed: ' + title, await getScreenshot(), 'passed');
 
         } catch (error) {
@@ -463,6 +464,17 @@ module.exports = {
     getTextOfElement: async function (element) {
         try {
             return await element.getText();
+        } catch (error) {
+            allureReporter.addStep('getTextOfElement () - error: ' + error.message, 'failed');
+        }
+    },
+
+    getTextSeletectedOption: async function (element, opt = 'checked') {
+        try {
+
+            console.log(`'option:${opt}'`)
+
+            return await element.getText(`'option:${opt}'`);
         } catch (error) {
             allureReporter.addStep('getTextOfElement () - error: ' + error.message, 'failed');
         }
