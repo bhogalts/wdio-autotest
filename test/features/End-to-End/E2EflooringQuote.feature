@@ -160,7 +160,7 @@ Feature: Flooring End-to-End Test
 	Scenario Outline: EE11_Apply_Adjustments_to_The_Rooms
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
 		Then Adjustments are applied with reason to the room
-	@wip1
+	@wip
 	Scenario Outline: EE12_Validate_View_Quote_Report_Entries_For_The_Design_Scenario
 		#Given Buyers Page link under Design Center Menu is clicked
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario
