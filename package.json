@@ -34,6 +34,7 @@
     "@babel/register": "^7.14.5",
     "@cucumber/cucumber": "^7.3.0",
     "@cucumber/gherkin": "^24.0.0",
+    "@types/react": "^18.0.17",
     "@wdio/allure-reporter": "^7.7.3",
     "@wdio/cli": "^7.7.4",
     "@wdio/cucumber-framework": "^7.7.3",
@@ -42,8 +43,6 @@
     "@wdio/selenium-standalone-service": "^7.20.3",
     "@wdio/shared-store-service": "^7.20.7",
     "@wdio/spec-reporter": "^7.7.3",
-    "@types/react": "^18.0.17",
-    "typescript": "^4.6.2",
     "allure-commandline": "^2.13.8",
     "chai": "^4.3.6",
     "chromedriver": "^103.0.0",
@@ -53,13 +52,14 @@
     "geckodriver": "^3.0.2",
     "moment": "^2.29.4",
     "pactum": "^3.0.17",
+    "pdf-parse": "^1.1.1",
+    "robotjs": "^0.6.0",
+    "typescript": "^4.6.2",
     "wdio-chromedriver-service": "^7.1.1",
     "wdio-cucumber-parallel-execution": "^3.6.15",
-    "wdio-geckodriver-service": "^2.1.1",
-    "gherkin": "^9.0.0",
-    "uuid": "^8.3.2"
+    "wdio-geckodriver-service": "^2.1.1"
   },
   "dependencies": {
-    "@babel/cli": "^7.14.5"    
+    "@babel/cli": "^7.14.5"
   }
 }

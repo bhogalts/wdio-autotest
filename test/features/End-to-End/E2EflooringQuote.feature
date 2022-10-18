@@ -162,7 +162,7 @@ Feature: Flooring End-to-End Test
 		Then Adjustments are applied with reason to the room
 	@wip1
 	Scenario Outline: EE12_Validate_View_Quote_Report_Entries_For_The_Design_Scenario
-		Given Buyers Page link under Design Center Menu is clicked
+		#Given Buyers Page link under Design Center Menu is clicked
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario
 		Then Check the attributes on the downloaded quote: Job ID, Total amount, Additional item attributes
 

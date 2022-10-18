@@ -6,7 +6,6 @@ Feature: HDS Design_Center_I
 	Background: Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	## All tests pass- tanvir
 	@tc:2131 @clickthrough @designCenter
 	Scenario: DC_I_01_Verify_DC_Communities_page
 		# Given HDS Home page is displayed
@@ -49,7 +48,7 @@ Feature: HDS Design_Center_I
 		Then the Homesite editor or information page for the design center community homesite is loaded
 		Then ignore Homesite unsaved alert message and go back
 
-	@tc:2136 @clickthrough @designCenter06
+	@tc:2136 @clickthrough @designCenter
 	#Communities - Open - Home Sites - Open
 	Scenario: DC_I_06_Verify_DC_Communities_page_Open_Homesites_editor_page
 		# Given HDS Home page is displayed
@@ -96,8 +95,7 @@ Feature: HDS Design_Center_I
 			| Buyer_Status | Community_Name   |
 			| Pending      | Westford 3s PH 2 |
 
-	## tested all pass- 29-06
-
+	
 	@tc:2141 @clickthrough @bvt @designCenter
 	Scenario Outline: DC_I_11_Verify_DC_Buyers_Info_Page_Additional_Buyer_info_Button
 		# Given HDS Home page is displayed
@@ -318,7 +316,7 @@ Feature: HDS Design_Center_I
 	#Buyers - Open - Flooring - Open - Open (Room) - Room Standards
 	#Buyers - Open - Flooring - Open - Open (Room) - Adjustments
 	#Buyers - Open - Flooring - Open - Open (Room) - Flooring Extras
-	@tc:2155 @clickthrough @designCenter 
+	@tc:2155 @clickthrough @designCenter
 	Scenario Outline: DC_I_25_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Tabs(5)
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -459,5 +457,5 @@ Feature: HDS Design_Center_I
 			| Service_Offering | Buyer_Status | Community_Name   | RoomName           |
 			| Flooring         | Pending      | Westford 3s PH 2 | Whole House Carpet |
 
-# #----------------- continued to DC_II
+# ##----------------- continued to DC_II
 

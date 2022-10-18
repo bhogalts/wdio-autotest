@@ -2579,13 +2579,13 @@ class HomePage extends BasePage {
 
   async clickingOnBuyersDC() {
     try {
-      const url = await getTheURL()
-      if ((url).indexOf("dc__flooring_selector.aspx") == -1) {
+      //const url = await getTheURL();
+      //if ((url).indexOf("dc__flooring_selector.aspx") == -1) {
         await (await this.buyersDC).scrollIntoView();
         await waitAndClick(await this.buyersDC, "buyers DC");
-      } else {
-        console.log("STEP SKIPPED-url------------- " + url)
-      }
+      // } else {
+      //   console.log("STEP SKIPPED-url------------- " + url)
+      // }
     } catch (err) {
       console.error(err);
     }
