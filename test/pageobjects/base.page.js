@@ -16,7 +16,13 @@ export default class BasePage {
     async open() {
         return await browser.url('/')
     }
-
+    async openURL(url) {
+        if (url)
+            return await browser.url(url);
+        else {
+            console.log('-noUrlProvided-');
+        }
+    }
     testDataJson(fileName) {
         let data = fs.readFileSync('test/data/' + fileName + '.json');
         return JSON.parse(data);

@@ -175,7 +175,7 @@ Feature: HDS Administration Menu
 	#69
 	@tc:2016 @clickthrough @bvt @admin
 	Scenario: AM18_Verify_Admin_Design_Extras_Open_Cancel_Button
-		# Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		And the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page
 		When the Cancel button is clicked in the design Extra page

@@ -1,4 +1,4 @@
-@test123
+@test
 Feature: HDS Reports
 
 	Feature Description "This feature validates the Business Functionality the Reports in HDS"
@@ -7,7 +7,7 @@ Feature: HDS Reports
 		Given I am logged in to HDS as a Admin
 
 	@reports @tier1 @101 @bvt
-	Scenario Outline: CR01_Check Quote Reports generated for Active designs/Option Selections
+	Scenario Outline:  CR01_Check_Quote_Reports_Generated_For_Active_Designs_Option_Selections(3)
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User navigates to the buyer's scenario options selector Page for <Service_offering> Service Offering
@@ -21,7 +21,7 @@ Feature: HDS Reports
 			| Counter & Wall    | autotest   | Westford 3s PH 2 |
 
 	@reports @102 @bvt
-	Scenario Outline: CR02_Check CalcBreakDown report for Active Design
+	Scenario Outline: CR02_Check_CalcBreakDown_Report_For_An_Active_Design_In_Service_Offerings(2)
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User navigates to the buyer's scenario options selector Page for <Service_offering> Service Offering
@@ -34,7 +34,7 @@ Feature: HDS Reports
 			| Counter & Wall   | autotest   | Westford 3s PH 2 |
 
 	@reports @103 @bvt
-	Scenario Outline: CR03_Check_Preliminary_Design_Summary_Reports
+	Scenario Outline: CR03_Check_Preliminary_Design_Summary_Reports_For_Service_Offerings(3)
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page
@@ -42,7 +42,6 @@ Feature: HDS Reports
 		And User selects <Service_offering> in the Service offering dropdown of the Configuration page for Preliminary Design summary report
 		When User clicks recalculate button to generate a report
 		Then A Preliminary design summary report is successfully generated for <Service_offering>
-
 		Examples:
 			| Service_offering  | Buyer_Name | Community_Name   |
 			| Flooring          | autotest   | Westford 3s PH 2 |
@@ -50,7 +49,7 @@ Feature: HDS Reports
 			| Counter & Wall    | autotest   | Westford 3s PH 2 |
 
 	@reports @104 @bvt
-	Scenario Outline: CR04_Check Flooring Quote Calculator breakdown Reports
+	Scenario Outline: CR04_Check_Flooring_Quote_Calculator_Breakdown_Reports
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page
@@ -61,7 +60,7 @@ Feature: HDS Reports
 			| Flooring         | autotest   | Westford 3s PH 2 |
 
 	@reports @105 @bvt
-	Scenario Outline: CR05_Check Job Report - Material and Labor Breakdown
+	Scenario Outline: CR05_Check_Job_Report_Material_and_Labor_Breakdown
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page
@@ -74,7 +73,7 @@ Feature: HDS Reports
 			| All Service Offerings | autotest   | Westford 3s PH 2 |
 
 	@reports @106 @bvt
-	Scenario Outline: CR06_Check Quote Report - Design Summary Participant
+	Scenario Outline: CR06_Check_Quote_Report_Design_Summary_Participant
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page
@@ -86,7 +85,7 @@ Feature: HDS Reports
 			| All Service Offerings | autotest   | Westford 3s PH 2 |
 
 	@reports @107 @bvt
-	Scenario Outline: CR07_Check Design Summary Buyer - Quote Report
+	Scenario Outline: CR07_Check_Design_Summary_Buyer_Quote_Report
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
 		And User Navigates to The Buyer's Report page

@@ -1,5 +1,5 @@
 import { Given } from "@cucumber/cucumber";
-import { pauseBrowser } from "../helpers/customcommands";
+import { pauseBrowser, quitBrowser } from "../helpers/customcommands";
 import CommunityMgmtPage from "../pageobjects/CommunityMgmt.page";
 import homePage from "../pageobjects/home.page";
 
@@ -24,7 +24,12 @@ Given(/^Buyers Page link under Design Center Menu is clicked and new Buyer butto
   await homePage.clickingOnBuyersDC();
   await homePage.clickingOnNewButtonInBuyerListPage();
   await homePage.expectPageTitle('HDS (QA) - Buyer Information - HDS')
+});
 
+Given(/^Buyers Page link under Design Center Menu is clicked$/, async function () {
+  await homePage.clickingOnBuyersDC();
+//  await homePage.openURL("dc__flooring_selector.aspx?FloDesSce__FlooringDesignScenarioID=379353&bResetColorScheme=1");
+  // await pauseBrowser(22222)
 });
 
 Given(/^Flooring Design Scenario page is open for the Buyer$/, async function () {

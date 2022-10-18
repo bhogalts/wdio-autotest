@@ -318,7 +318,7 @@ Feature: HDS Design_Center_I
 	#Buyers - Open - Flooring - Open - Open (Room) - Room Standards
 	#Buyers - Open - Flooring - Open - Open (Room) - Adjustments
 	#Buyers - Open - Flooring - Open - Open (Room) - Flooring Extras
-	@tc:2155 @clickthrough @designCenter @wip
+	@tc:2155 @clickthrough @designCenter 
 	Scenario Outline: DC_I_25_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Tabs(5)
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked

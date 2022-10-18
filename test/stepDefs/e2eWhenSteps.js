@@ -78,7 +78,14 @@ When(/^a new flooring design scenario is created with optional and alternate roo
 When(/^Color and grout, if Tile rooms present, are added to all rooms per following$/, async function (dt) {
   await CommunityMgmtPage.addDSColorGrout(dt);
 })
-When(/^the Add New Adjustment button is clicked in the Adjustments tab of the flooring room editor page bvt$/, async function () {
+When(/^the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page$/, async function () {
   await CommunityMgmtPage.openAddjustmentsTab();
 })
 
+When(/^Additional items have been added to the room editor page$/, async function () {
+  await CommunityMgmtPage.addAddlItems()
+});
+
+When(/^User clicks on the create quote button to download quote from the flooring selector page for the active design scenario$/, async function () {
+  await CommunityMgmtPage.viewQuoteReport()
+});

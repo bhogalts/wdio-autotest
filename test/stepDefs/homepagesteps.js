@@ -1,5 +1,5 @@
 import { Given, When, Then } from "@cucumber/cucumber";
-import { pauseBrowser, switchToPreviousWindow, expectToHaveTitle } from "../helpers/customcommands";
+import { pauseBrowser, expectToHaveTitle } from "../helpers/customcommands";
 import buyersPage from "../pageobjects/buyers.page";
 import buyersReportsPage from "../pageobjects/buyers.reports.page";
 import HomePage from "../pageobjects/home.page";
@@ -789,8 +789,7 @@ When(/^the link for the first tracer diagram listed is clicked in the Buyer Repo
     await HomePage.clickingOnFirstTracerDiagram();
 })
 Then(/^A new window for displaying tracer diagram selected from Buyer Report page is loaded$/, async function () {
-    await HomePage.closeTracerDiagrm()
-    //switchToPreviousWindow();
+    await HomePage.closeTracerDiagrm();    
 })
 When(/^the Current Quote link for (.+) service offering is clicked in the buyer info page$/, async function (Service_Offering) {
     await HomePage.clickingOnCurrentQuoteLinkfor(Service_Offering);

@@ -1,6 +1,7 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, scrollIntoViewfn, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getTextSeletectedOption } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed } from "../helpers/customcommands";
 import BasePage from "./base.page";
 const { config } = require('../../wdio.conf');
+const robot = require("robotjs");
 
 class CommunityMgmt extends BasePage {
 
@@ -679,6 +680,12 @@ class CommunityMgmt extends BasePage {
     set(commName) {
         return this.commName = commName;
     }
+    get() {
+        return this.commName;
+    }
+    set(iniWHCPrice) {
+        return this.iniWHCPrice = iniWHCPrice;
+    }
 
 
     async clickNewBtn() {
@@ -1187,21 +1194,29 @@ class CommunityMgmt extends BasePage {
         let rows = dt.hashes();
         const randTxt = this.randText();
         try {
-            await sendKeys(await this.buyerFirstNameTxtbx, rows[0].First_Name, "Community_FirsttName")
-            await sendKeys(await this.buyerLastNameTxtbx, rows[0].Last_Name + '_' + randTxt, "Community_LastName")
-            await selectByTxt(await this.buyerCommunityDd, await browser.sharedStore.get('CommunityName'), "Buyer Community")
+            await sendKeys(await this.buyerFirstNameTxtbx, rows[0].First_Name, "Buyer_FirsttName")
+            await sendKeys(await this.buyerLastNameTxtbx, rows[0].Last_Name + '_' + randTxt, "Buyer_LastName")
+            console.log("Check community ------ shared community name " + await browser.sharedStore.get('CommunityName'))
+
+            if (await browser.sharedStore.get('CommunityName'))
+                await selectByTxt(await this.buyerCommunityDd, await browser.sharedStore.get('CommunityName'), "Buyer Community")
+            else {
+                await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span))
+                await selectByTxt(await this.buyerCommunityDd, await browser.sharedStore.get('CommunityName'), "Buyer Community")
+            }
             await selectByTxt(await this.buyerCommDesignerDd, "Katherine Hill", "Buyer Community Designer")
             await selectBytheIndex(await this.buyerLotNumberDd, 1, "Homesite Number") // 2nd
 
             await selectByTxt(await this.buyerTypesDd, rows[0].BuyerType, "BuyerType")
             await pauseBrowser(1000)
             await sendKeys(await this.buyerWorkPhoneTxtbx, "1231231234");
-            const floorPlan = await isElmDisplayed(await this.buyerFlrPlanDd)
-            console.log("floorPlan ---------------- " + floorPlan)
+
+            const floorPlan = await isElmDisplayed(await this.buyerFlrPlanDd, "buyerFloorrPlan dropdown")
+            console.log("floorPlan ------- " + floorPlan)
             if (floorPlan) {
                 await selectBytheIndex(await this.buyerFlrPlanDd, 1, "FloorPlan")
 
-                await expectToContainText(await getTextOfElement(await this.buyerFlrPlanLbl), "Plan", "Floor Plan")
+                //await expectToContainText(await getTextOfElement(await this.buyerFlrPlanLbl), "Plan", "Floor Plan")
 
             }
             await sendKeys(await this.buyerBaseHomePriceTxtBx, rows[0].BaseHomePrice, "BaseHomePrice")
@@ -1263,7 +1278,7 @@ class CommunityMgmt extends BasePage {
                 await selectByTxt(await this.selectColorDd, "CORNMEAL", "WHC Color dropdown");
                 await waitAndClick(await this.cmdSaveAnc, 'Save button')
 
-                const selectedText = await getTextOfElement(await this.selectedColorDd)
+                const selectedText = await getValueOfElement(await this.selectColorDd)
 
                 this.newDesignScenario(dsTitle)
 
@@ -1277,11 +1292,6 @@ class CommunityMgmt extends BasePage {
                 this.newDesignScenario(dsTitle)
             }
 
-
-            // await this.openRoomEditorPage();
-            // await this.addAddlItems(dsTitle);
-            // await this.addAdjustments(dsTitle);
-
         } catch (err) {
             console.error(err)
 
@@ -1289,12 +1299,14 @@ class CommunityMgmt extends BasePage {
     }
 
     async openRoomEditorPage() {
+
         await waitAndClick(await $("(//a[normalize-space()='Whole House Carpet'])[1]"));
         await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblHeading")), "Room Editor")
     }
     async openAddjustmentsTab() {
-        // await waitAndClick(await $("(//a[normalize-space()='Whole House Carpet'])[1]"));
-
+        this.iniWHCPrice = (await getTextOfElement(await $("tbody tr:nth-child(2) td:nth-child(5)"))).replace('$', '').replace(',', '') /// $40,724
+        await browser.sharedStore.set('iniWHCPrice', this.iniWHCPrice)
+        await waitAndClick(await $("(//a[normalize-space()='Whole House Carpet'])[1]"));
         await waitAndClick(await $("#imgTab__Adj"), 'Adjustments Tab');
         await expectToBeDisplayed(await $("#_ctl0_body_lnkAddNewAdjustment"), "AddNewAdjustment button")
 
@@ -1303,47 +1315,162 @@ class CommunityMgmt extends BasePage {
     async addAddlItems(dsTitle = "") {
 
         try {
+            console.log("url--------- " + await getTheURL())
+
+            let iniWHCPrice = await getTextOfElement(await $("tbody tr:nth-child(2) td:nth-child(5)")) /// $40,724
+            let guestPrice = await getTextOfElement(await $("tr[class='productEven'] td:nth-child(5)")) /// 63,500
+
+            console.log("iniPrice --------guestPrice------------------- " + iniWHCPrice + " | " + guestPrice); /// $40,724
+
             await this.openRoomEditorPage();
+
             await waitAndClick(await $("#imgTab__Add"), 'Additional Item Tab');
             await waitAndClick(await $("#_ctl0_body_lnkAddNewAdditionalItem"), 'Add New Item button');
-
             await sendKeys(await $("#_ctl0_body_txtAdditionalItem__Summary"), "AdditionalItem_Summary text 1212", "AdditionalItem_Summary");
 
-            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__DetailDescription"), "AdditionalItem__DetailDescription 1234", "AdditionalItem_DetailDescription");
-            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__CushionOrSize"), "AdditionalItem__CushionOrSize 1244", "AdditionalItem_CushionOrSize");
-            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__InstallMethod"), "AdditionalItem__InstallMethod std", "AdditionalItem_InstallMethod");
-            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__ColorOrGrout"), "AdditionalItem__ColorOrGrout color", "AdditionalItem_ColorOrGrout");
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__DetailDescription"), "AdditionalItem Detail Description 1234", "AdditionalItem_DetailDescription");
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__CushionOrSize"), "AdditionalItem CushionOrSize 1244", "AdditionalItem_CushionOrSize");
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__InstallMethod"), "AdditionalItem InstallMethod std", "AdditionalItem_InstallMethod");
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__ColorOrGrout"), "AdditionalItem ColorOrGrout color", "AdditionalItem_ColorOrGrout");
 
             await selectByTxt(await $("#_ctl0_body_cboProductCategory"), 'Tile', "Product Category dropdown")
             await sendKeys(await $("#_ctl0_body_txtAdditionalItem__Price"), "550", "AdditionalItem_Price");
 
-            /// save the page
+            ///save the page
+            await waitAndClick(await this.cmdSaveAnc, "Save Button");
+            await pauseBrowser(1000);
+            await waitAndClick(await this.cmdSaveAnc, "Save Button");  // to go to design scenario page
 
-            await waitAndClick(await this.cmdSaveAnc);
+            //  await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblHeading")), "Room Editor")
+
+            iniWHCPrice = (await getTextOfElement($("tr[class='productOdd'] td:nth-child(5)"))).replace(/\D/g, '');
+            guestPrice = (await getTextOfElement($("tr[class='productEven'] td:nth-child(5)"))).replace(/\D/g, '')
+            let addItemPrice = (await getTextOfElement(await $("tbody tr:nth-child(7) td:nth-child(1)"))).replace(/\D/g, '')  //// 1,200
+            let addlItemSubTotalPrice = (await getTextOfElement(await $("tbody tr:nth-child(6) td:nth-child(5)"))).replace(/\D/g, '');
+            let totalPrice = (await getTextOfElement(await $("tr[class='totalRow'] td[class='total']"))).replace(/\D/g, '');
+
+            console.log("iniPrice--|--guestPrice-|--addItemPrice--totalPrice " + iniWHCPrice + " | " + guestPrice + " | " + addItemPrice + " | " + totalPrice);
+            //await pauseBrowser(333)
+            await assertEquals(parseInt(iniWHCPrice) + parseInt(guestPrice) + parseInt(addlItemSubTotalPrice), parseInt(totalPrice))
+
         } catch (err) {
             console.error(err)
         }
-
     }
 
     async addAdjustments(room = "") {
         try {
-            await waitAndClick(await $("#imgTab__Adj"), 'Adjustments Tab'); // may not reqd
+
+            let iniWHCPrice = await browser.sharedStore.get('iniWHCPrice') /// $40,724
+            //let guestPrice = await getTextOfElement(await $("tr[class='productEven'] td:nth-child(5)")) /// 63,500
+
+            console.log("iniPrice ------------------- " + iniWHCPrice); /// $40,724
+
+            //  await waitAndClick(await $("#imgTab__Adj"), 'Adjustments Tab'); // may not reqd
             await waitAndClick(await $("#_ctl0_body_lnkAddNewAdjustment"), 'Add New Adjustment button');
 
-            await sendKeys(await $("#_ctl0_body_tbxAdjNote"), "AdjNote tests8678", "Adjustment Note");
+            await sendKeys(await $("#_ctl0_body_tbxAdjDescription"), "adjustment description test 1212")
             await selectByTxt(await $("#_ctl0_body_ddlAdjReason"), 'Builder Discount', "Adjustment Reason option")
+
+            await sendKeys(await $("#_ctl0_body_tbxAdjNote"), "Adjustments Note tests8678", "Adjustment Note");
             await sendKeys(await $("#_ctl0_body_tbxAdjAmount"), "-1500", "Adjustment Amount");
 
-            await waitAndClick(await this.cmdSaveAnc);
+            await waitAndClick(await this.cmdSaveAnc, "Save Button");
+            await pauseBrowser(1000)
+            await waitAndClick(await this.cmdSaveAnc, "Save Button"); // to go back to design scenerio page
+            // await pauseBrowser(8888)
+            let adjWHCPrice = (await getTextOfElement(await $("tbody tr:nth-child(2) td:nth-child(5)"))).replace(/\D/g, '')
+
+            await assertEquals(parseInt(iniWHCPrice) - parseInt(1500), parseInt(adjWHCPrice))
 
         } catch (err) {
             console.error(err)
         }
     }
 
+    async validateAddlItemsBlock() {
+
+        await expectToBeDisplayed(await $("tbody tr:nth-child(6) td:nth-child(1)"), "Additional Item div")
+    }
+
+    async viewQuoteReport() {
+        try {
+            await waitAndClick(await $("#btnCreateQuote"), "CreateQuote button");
+
+            await waitAndClick(await $("#answerYes"), "Create Quote answer_Yes")
+            await expectToHaveTitle(" Buyer Report - HDS ")
+
+            //            await pauseBrowser(20000) // wait for report page to load
+            // https://qa.homedesignsystems.com/BuyerReport.aspx?&quoteID=601170&jobID=187596&created=true&offeringID=4
+
+            await waitForDisappear(await $("div[class='modal-header'] h3"), "modal-header")
+
+            const elmPresent = await isElmDisplayed(await $("#_ctl0_body_iframeViewPDF", " iframeViewPDF"))
+
+            if (elmPresent) {
+                await switchToIframe(await $("#_ctl0_body_iframeViewPDF"))
+
+                const pdfEmbed = await isElmDisplayed(await $("embed[type='application/pdf']"), "application pdf embeded")
+
+                console.log("-iframeViewPDFelm | pdfEmbed : " + elmPresent + " | " + pdfEmbed);
+
+                if (pdfEmbed) {
+                    await switchToParentNoClosing();
+
+                    await waitAndClick(await $(".Warning-Div"), "heading text for tabbing")   ///  #umsg iframe div
+                    for (let index = 0; index < 11; index++) {
+                        await sendKeyStroke('Tab');
+                        await pauseBrowser(800)
+                    }
+                    await sendKeyStroke('Enter');  // hit download button
+                    await pauseBrowser(2000) // required
+
+                    robot.typeString("C:\\ILG\\qa\\hds-wdio-tests\\projectDownloads\\floorQuote\\");  // 15 sec to type
+
+                    await pauseBrowser(2000)
+                    robot.keyTap('enter');
+                    await pauseBrowser(1000)
+
+                    robot.keyTap('S', 'alt');
+                    await pauseBrowser(5000)  /// to allow pdf to download
+                    await markTestPassed("quote download completed");
+
+                } else if (await waitUntilElementIsDisplayedTime(await $("body center h1"), 'h1', 30000)) {
+                    if (await getTextOfElement(await $("body center h1")) == "504 Gateway Time-out")
+                        await markTestFailed("floor quote error - 504 Gateway Time-out");
+                    else {
+                        await markTestFailed("-504-TimeoutNotFound-");
+                    }
+                } else {
+                    //  console.log('pdf embed or 504 error not found')
+                    markTestFailed("quote pdf embed or 504 error not found")
+                }
+            }
+
+            //const pdfEmbed = await isElmDisplayed(await $("embed[type='application/pdf']"), "application pdf embeded")
+            //const timeOut = await waitUntilElementIsDisplayedTime($("body center h1"), 'h1', 2000)
+            // if (pdfEmbed) {
+            //     console.log("iframe -page title 3333333------------ " + await getTheURL())
+            //     const shadowElem = await browser.executeScript('return document.querySelector("#viewer").shadowRoot.querySelector("#toolbar").shadowRoot.querySelector("#downloads").shadowRoot.querySelector("#download")', [])
+            //     console.log("shadowElem ---------- " + shadowElem)
+            //     await $(shadowElem).click();
+            // }
+
+        } catch (error) {
+            console.error(error)
+        }
+    }
+
+    async validateDownloadedQuoteValues() {
+        try {
+
+            
 
 
+        } catch (error) {
+            console.error(error)
+        }
+    }
 
 }
 

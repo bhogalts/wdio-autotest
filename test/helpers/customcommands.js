@@ -50,7 +50,7 @@ module.exports = {
 
         } catch (error) {
             await browser.switchToWindow(handles[0]);
-            allureReporter.addStep("switched window - error: " + error.message, 'failed')
+            allureReporter.addStep("switched window - error: " + error.message, "", 'failed')
         }
     },
     closePageWindowUrl: async function (title = "", isClose = true) {
@@ -76,16 +76,31 @@ module.exports = {
 
         } catch (error) {
             await browser.switchToWindow(handles[0]);
-            allureReporter.addStep("switched window - error: " + error.message, 'failed')
+            allureReporter.addStep("switched window - error: " + error.message, "", 'failed')
         }
     },
 
     async getTheURL() {
-        return await browser.getUrl();
+        try {
+            return await browser.getUrl();
+        } catch (err) {
+            console.errot(err)
+        }
     },
 
     async urlContainStr(str) {
         return ((await browser.getUrl()).indexOf(str) != -1);
+    },
+
+    async isElmExisting(element) {
+        try {
+            if (await element.isExisting()) {
+                return true;
+            } else
+                return false;
+        } catch (err) {
+            console.error(err);
+        }
     },
 
     waitAndClick: async function (element, elementLabel = '') {
@@ -94,7 +109,7 @@ module.exports = {
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
             await expect(element).toBeEnabled();
             await element.click();
-            allureReporter.addStep("Webelement clicked: " + elementLabel, 'passed');
+            allureReporter.addStep("Webelement clicked: " + elementLabel, "", 'passed');
         } catch (error) {
 
             try {
@@ -104,19 +119,20 @@ module.exports = {
 
             }
             catch (err) {
-                allureReporter.addStep("waitAndClick Catch - error.mgs: " + err.message, 'failed');
+                allureReporter.addStep("waitAndClick Catch - error.mgs: " + err.message, "", 'failed');
             }
             allureReporter.addStep(elementLabel + ' webelement is not Clickable after ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds , - error: ' + error.message, await getScreenshot(), 'failed');
             throw new ElementNotFoundError(elementLabel + ' element is not clicked - error: ' + error.message)
         }
     },
+
     waitExtraAndClick: async function (element, elementLabel = '', wait = (2 * WAIT_FOR_TIMEOUT)) {
 
         try {
             await element.waitForClickable({ timeout: wait });
             await expect(element).toBeEnabled();
             await element.click();
-            allureReporter.addStep("Webelement clicked: " + elementLabel, 'passed');
+            allureReporter.addStep("Webelement clicked: " + elementLabel, "", 'passed');
         } catch (error) {
             try {
                 await browser.keys("Escape");
@@ -125,7 +141,7 @@ module.exports = {
 
             }
             catch (err) {
-                allureReporter.addStep("waitAndClick Catch - error.message: " + err.message, 'failed');
+                allureReporter.addStep("waitAndClick Catch - error.message: " + err.message, "", 'failed');
             }
             allureReporter.addStep(elementLabel + ' webelement is not clickable after waiting for ' + wait / 1000 + ' seconds , waitMoreAndClick - error: ' + error.message, await getScreenshot(), 'failed');
             throw new ElementNotFoundError(elementLabel + ' element is not clicked - error: ' + error.message)
@@ -137,16 +153,18 @@ module.exports = {
             await elm.moveTo();
         }
         catch (error) {
-            allureReporter.addStep("moveToElm - error.message: " + error.message, 'failed');
+            allureReporter.addStep("moveToElm - error.message: " + error.message, "", 'failed');
         }
     },
+
+
 
     scrollIntoViewfn: async function (elm) {
         try {
             await elm.scrollIntoView();
         }
         catch (error) {
-            allureReporter.addStep("scrollIntoView - error.message: " + error.message, 'failed');
+            allureReporter.addStep("scrollIntoView - error.message: " + error.message, "", 'failed');
         }
     },
 
@@ -155,7 +173,7 @@ module.exports = {
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
             await expect(element).toBeClickable();
             await element.doubleClick();
-            allureReporter.addStep("Double-clicked on Webelement: " + elementLabel, 'passed');
+            allureReporter.addStep("Double-clicked on Webelement: " + elementLabel, "", 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' Webelement is not Clickable after waiting for ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds', await getScreenshot(), 'failed');
             throw new ElementNotFoundError(elementLabel + ' not clickable')
@@ -166,7 +184,7 @@ module.exports = {
         let selector = "document.querySelector(" + element + ").click()";
         try {
             browser.executeScript(selector);
-            allureReporter.addStep("Clicked on Webelement: " + elementLabel, 'passed');
+            allureReporter.addStep("Clicked on Webelement: " + elementLabel, "", 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' Webelement is not Clickable after waiting for ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds', await getScreenshot(), 'failed');
             throw new ElementNotFoundError(elementLabel + ' element is not clickable')
@@ -179,9 +197,9 @@ module.exports = {
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
             await element.setValue(value);
             await expect(element).toBeEnabled()
-            allureReporter.addStep("Set value for " + elementLabel + " as " + value, 'passed');
+            allureReporter.addStep("Set value for " + elementLabel + " as " + value, "", 'passed');
         } catch (error) {
-            allureReporter.addStep('unable to set value to ' + elementLabel + " error.message: " + error.message, 'failed');
+            allureReporter.addStep('unable to set value to ' + elementLabel + " error.message: " + error.message, "", 'failed');
             throw new ElementNotFoundError(elementLabel + ' not found error-msg: ' + error.message)
         }
 
@@ -228,7 +246,7 @@ module.exports = {
         try {
             await browser.acceptAlert()
         } catch (err) {
-            allureReporter.addStep('Alert not accepted, - error: ' + err.name, await getScreenshot());
+            allureReporter.addStep('Alert not accepted, - error: ' + err.name, await getScreenshot(), 'failed');
         }
     },
     dismissTheAlert: async function () {
@@ -311,9 +329,9 @@ module.exports = {
         try {
             await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
             if (await element.isSelected())
-                allureReporter.addStep(elementLabel + "-- is checked", 'passed');
+                allureReporter.addStep(elementLabel + "-- is checked", "", 'passed');
             else {
-                allureReporter.addStep(elementLabel + "-- is not checked", 'failed');
+                allureReporter.addStep(elementLabel + "-- is not checked", "", 'failed');
             }
         } catch (error) {
             allureReporter.addStep("isChecked() -- error.message: " + error.message, await getScreenshot(), 'failed');
@@ -324,7 +342,7 @@ module.exports = {
         let status = false;
         try {
             status = await expect(element).toBeEnabled();
-            allureReporter.addStep(elementLabel + ' is enabled', 'passed');
+            allureReporter.addStep(elementLabel + ' is enabled', "", 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is not enabled', await getScreenshot(), 'failed');
             throw new ElementNotFoundError(elementLabel + ' element is not enabled');
@@ -336,7 +354,7 @@ module.exports = {
         let status = false;
         try {
             status = await expect(element).toBeClickable();
-            allureReporter.addStep(elementLabel + ' is clickable', 'passed');
+            allureReporter.addStep(elementLabel + ' is clickable', "", 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is not clickable', await getScreenshot(), 'failed');
             throw new ElementNotFoundError(elementLabel + ' element is not clickable');
@@ -347,7 +365,7 @@ module.exports = {
     expectToBePresent: async function (element, elementLabel) {
         try {
             await expect(element).toBePresent();
-            allureReporter.addStep(elementLabel + ' is displayed', 'passed');
+            allureReporter.addStep(elementLabel + ' is displayed', "", 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is not Present', await getScreenshot(), 'failed');
             throw new ElementNotFoundError(elementLabel + ' Element Is Not Present ');
@@ -357,7 +375,7 @@ module.exports = {
     expectToBeDisabled: async function (element, elementLabel) {
         try {
             await expect(element).toBeDisabled();
-            allureReporter.addStep(elementLabel + ' is disabled', 'passed');
+            allureReporter.addStep(elementLabel + ' is disabled', "", 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is not disabled', await getScreenshot(), 'failed');
         }
@@ -429,6 +447,15 @@ module.exports = {
         }
     },
 
+    getTheTitle: async function () {
+        try {
+            await browser.getTitle()
+
+        } catch (err) {
+            console.error(err)
+        }
+    },
+
     expectToHaveTitle: async function (title) {
         try {
 
@@ -444,9 +471,9 @@ module.exports = {
         try {
             // await expect(browser).toHaveUrlContaining(str);
             chaiExpect(await browser.getUrl()).to.include(str)
-            allureReporter.addStep('URL contains: ' + str, 'passed');
+            allureReporter.addStep('URL contains: ' + str, "", 'passed');
         } catch (error) {
-            allureReporter.addStep('error.message ' + error.message, 'failed');
+            allureReporter.addStep('error.message ' + error.message, "", 'failed');
         }
     },
 
@@ -457,15 +484,30 @@ module.exports = {
             const value = element.getAttribute(attribute);
             return value;
         } catch (error) {
-            allureReporter.addStep('getAttributeValue error.message: ' + error.message, 'failed');
+            allureReporter.addStep('getAttributeValue error.message: ' + error.message, "", 'failed');
+        }
+    },
+    getValueOfElement: async function (element) {
+        try {
+            if (await element.isExisting())
+                return await element.getValue();
+            else
+                return "-valueNotFound-"
+        } catch (error) {
+            console.error(error)
+            //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
         }
     },
 
     getTextOfElement: async function (element) {
         try {
-            return await element.getText();
+            if (await element.isExisting())
+                return await element.getText();
+            else
+                return "-textNotFound-"
         } catch (error) {
-            allureReporter.addStep('getTextOfElement () - error: ' + error.message, 'failed');
+            console.error(error)
+            //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
         }
     },
 
@@ -476,7 +518,7 @@ module.exports = {
 
             return await element.getText(`'option:${opt}'`);
         } catch (error) {
-            allureReporter.addStep('getTextOfElement () - error: ' + error.message, 'failed');
+            allureReporter.addStep('getTextOfElement () - error: ' + error.message, "", 'failed');
         }
     },
 
@@ -491,7 +533,7 @@ module.exports = {
     waitForDisplay: async function (element, elementLabel = "") {
         try {
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
-            allureReporter.addStep(elementLabel + ' is displayed', 'passed');
+            allureReporter.addStep(elementLabel + ' is displayed', "", 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is NOT displayed', await getScreenshot(), 'failed');
         }
@@ -501,7 +543,7 @@ module.exports = {
     waitForDisappear: async function (element, elementLabel = '') {
         try {
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE, reverse: true })
-            //allureReporter.addStep(elementLabel +' is Displayed', 'passed');
+            //allureReporter.addStep(elementLabel +' is Displayed',"", 'passed');
         } catch (err) {
             allureReporter.addStep("Error: " + err.name, await getScreenshot(), 'failed');
         }
@@ -510,7 +552,7 @@ module.exports = {
     waitUntilElementExist: async function (element, elementLabel) {
         try {
             if (await element.waitForExist()) {
-                allureReporter.addStep(elementLabel + 'element exists', 'passed');
+                allureReporter.addStep(elementLabel + 'element exists', "", 'passed');
                 return true;
             } else {
                 allureReporter.addStep(elementLabel + 'element not existing', 'failed');
@@ -527,7 +569,7 @@ module.exports = {
         try {
             await browser.waitUntil(async () => await element.waitForClickable(), WAIT_UNTIL_TIMEOUT,
                 '**=ELEMENT IS NOT CLICKABLE AFTER WAITING FOR=** ' + WAIT_UNTIL_TIMEOUT);
-            allureReporter.addStep('clicked on element ' + elementLabel, 'passed');
+            allureReporter.addStep('clicked on element ' + elementLabel, "", 'passed');
         } catch (error) {
             allureReporter.addStep('Element is not clickable - error: ' + error.name, await getScreenshot(), 'failed');
         }
@@ -554,13 +596,36 @@ module.exports = {
                 allureReporter.addStep(elementLabel + ' element is displayed', await getScreenshot(), 'passed');
                 return true;
             }
+            else
+                return false
         }
-        catch (err) {
-            allureReporter.addStep('isElmDisplayed - error: ' + error.message, await getScreenshot());
+        catch (error) {
+            allureReporter.addStep('isElmDisplayed - error: ' + error.message, await getScreenshot(), 'failed');
             return false;
         }
 
     },
+
+    waitUntilElementIsDisplayedTime: async function (element, elementLabel = '', WAIT_TIMEOUT = WAIT_UNTIL_TIMEOUT, takeScreenshot = true) {
+        try {
+            await browser.waitUntil(async () => await element.isDisplayed(), {
+                timeout: WAIT_TIMEOUT,
+                timeoutMsg: "Element" + elementLabel + " is not enabled even after " + WAIT_TIMEOUT
+            })
+            if (takeScreenshot)
+                allureReporter.addStep(elementLabel + ' element is displayed', await getScreenshot(), 'passed');
+            else
+                allureReporter.addStep(elementLabel + ' element is displayed', "", 'passed');
+
+            return true
+
+        } catch (error) {
+            allureReporter.addStep("waitUntilElementIsDisplayedTime - Error.message: " + error.message + '| elm not enabled after ' + WAIT_TIMEOUT, await getScreenshot(), 'failed');
+            ASSERT(elementLabel, 'the element is not enabled');
+        }
+        // return element;
+    },
+
 
     waitUntilElementIsDisplayed: async function (element, elementLabel = '', takeScreenshot = true) {
         try {
@@ -571,7 +636,7 @@ module.exports = {
             if (takeScreenshot)
                 allureReporter.addStep(elementLabel + ' element is displayed', await getScreenshot(), 'passed');
             else
-                allureReporter.addStep(elementLabel + ' element is displayed', 'passed');
+                allureReporter.addStep(elementLabel + ' element is displayed', "", 'passed');
         } catch (error) {
             allureReporter.addStep("waitUntilElementIsDisplayed - Error.message: " + error.message + '| elm not enabled after ' + WAIT_UNTIL_TIMEOUT, await getScreenshot(), 'failed');
             ASSERT(elementLabel, 'the element is not enabled');
@@ -608,9 +673,9 @@ module.exports = {
     assertEquals: async function (actual, expected) {
         try {
             ASSERT.equal(actual, expected);
-            allureReporter.addStep(actual + ' and ' + expected + ' are equal');
+            allureReporter.addStep(actual + ' and ' + expected + ' are equal', await getScreenshot, 'passed');
         } catch (error) {
-            allureReporter.addStep(actual + ' and ' + expected + ' are Not equal - error: ' + error.message);
+            allureReporter.addStep(actual + ' and ' + expected + ' are Not equal - error: ' + error.message, "failed");
         }
     },
 
@@ -618,7 +683,7 @@ module.exports = {
         await pauseBrowser(1000)
         fs.readdirSync('./Reports/downloads/').forEach(file => {
             if (file.includes(expectedFileName)) {
-                allureReporter.addStep('Validated that the Quote Reports ' + file + ' is downloaded succesfully', 'passed')
+                allureReporter.addStep('Validated that the Quote Reports ' + file + ' is downloaded succesfully', "", 'passed')
             } else {
                 pauseBrowser(10000)
             }
@@ -641,10 +706,10 @@ module.exports = {
             allureReporter.addStep("switched to next window", await getScreenshot(), 'passed')
         } catch (error) {
             console.log("switchToNextWindowArray::: " + error.message)
-            allureReporter.addStep("switchToNextWindowArray - error: ", 'failed')
+            allureReporter.addStep("switchToNextWindowArray - error: ", "", 'failed')
         }
     },
-    async switchToPreviousWindow() {
+    async switchToParentWindow() {
         try {
             await browser.pause(500)
             //if ((await browser.getWindowHandles())[1]) {
@@ -654,12 +719,59 @@ module.exports = {
             allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
             // }
         } catch (error) {
-            console.log("switchToPreviousWindow:: " + error.message)
-            allureReporter.addStep("switchToPreviousWindow - error: " + error.message, 'failed')
+            console.log("switchToParentWindow:: " + error.message)
+            allureReporter.addStep("switchToParentWindow - error: " + error.message, "", 'failed')
+        }
+
+    },
+    async switchToParentWindow() {
+        try {
+            await browser.pause(500)
+            //if ((await browser.getWindowHandles())[1]) {
+            await browser.closeWindow();
+
+            await browser.switchToWindow((await browser.getWindowHandles())[0])
+            allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
+            // }
+        } catch (error) {
+            console.log("switchToParentWindow:: " + error.message)
+            allureReporter.addStep("switchToParentWindow - error: " + error.message, "", 'failed')
         }
 
     },
 
+
+    async switchToParentWindow() {
+        try {
+            await browser.pause(500)
+            //if ((await browser.getWindowHandles())[1]) {
+            await browser.closeWindow();
+
+            await browser.switchToWindow((await browser.getWindowHandles())[0])
+            allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
+            // }
+        } catch (error) {
+            console.error(error)
+            allureReporter.addStep("switchToParentWindow - error: " + error.message, "", 'failed')
+        }
+
+    },
+    async switchToParentNoClosing() {
+        try {
+            await browser.switchToWindow((await browser.getWindowHandles())[0])
+
+        } catch (error) {
+            console.error(error)
+        }
+
+    },
+    async switchToIframe(id) {
+        try {
+            await browser.switchToFrame(id)
+        } catch (err) {
+            console.error(err)
+        }
+    },
     async switchCloseWindow(urlText) {
         try {
             const handles = await browser.getWindowHandles();
@@ -681,6 +793,6 @@ module.exports = {
 
     async quitBrowser(label = "") {
         await browser.closeWindow();
-        console.log(label + "-------------------- browser closed -------------------")
+        console.log(label + "-browser closed-")
     }
 }

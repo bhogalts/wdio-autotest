@@ -3,7 +3,7 @@ import {
   isElmDisplayed,
   waitForDisappear,
   clearTextBox,
-  switchToPreviousWindow,
+  switchToParentWindow,
   closePageWindow,
   expectToBeDisabled,
   assertEquals,
@@ -31,7 +31,8 @@ import {
   switchCloseWindow,
   closePageWindowUrl,
   waitExtraAndClick,
-  expectToContainText
+  expectToContainText,
+  getTheURL
 } from "../helpers/customcommands";
 
 import { default as BasePage } from "./base.page";
@@ -824,6 +825,7 @@ class HomePage extends BasePage {
   get addNewAdjustmentBtn() {
     return $("//a[text()=' Add New Adjustment']");
   }
+
   get adjustmentEditorField() {
     return $("//h4[text()='Adjustment Editor:']/following-sibling::table");
   }
@@ -2025,7 +2027,7 @@ class HomePage extends BasePage {
 
     await switchToNextWindowArray();
     await expectToHaveUrlContaining("/dm__cw_tracer");
-    await switchToPreviousWindow();
+    await switchToParentWindow();
   }
 
   async clicikingSubscriberSettings() {
@@ -2576,8 +2578,17 @@ class HomePage extends BasePage {
   }
 
   async clickingOnBuyersDC() {
-    await (await this.buyersDC).scrollIntoView();
-    await waitAndClick(await this.buyersDC, "buyers DC");
+    try {
+      const url = await getTheURL()
+      if ((url).indexOf("dc__flooring_selector.aspx") == -1) {
+        await (await this.buyersDC).scrollIntoView();
+        await waitAndClick(await this.buyersDC, "buyers DC");
+      } else {
+        console.log("STEP SKIPPED-url------------- " + url)
+      }
+    } catch (err) {
+      console.error(err);
+    }
   }
 
   async clickDesignScNewbtn() {
@@ -2585,10 +2596,8 @@ class HomePage extends BasePage {
   }
 
   async clickFlooringDesignScenario() {
-
     //await (await this.flooringScenarioListLink).scrollIntoView();
     await waitAndClick(await this.flooringScenarioListLink, "flooring DesignScenario Link")
-
   }
 
   async clickingOnNewButtonInBuyerListPage() {
@@ -2795,7 +2804,6 @@ class HomePage extends BasePage {
             else {
               await waitForDisplay(await this.floorImage, "floor image")
               await closePageWindow()
-              // await switchToPreviousWindow();
               allureReporter.addStep("Floor Plan Diagram Image Loaded", "passed");
             }
             await browser.switchToWindow(handles[0]);
@@ -3285,7 +3293,7 @@ class HomePage extends BasePage {
     await switchToNextWindowArray();
     await expectToHaveUrlContaining("/dm__upload_floorplan_image.aspx");
     //await browser.quit();
-    await switchToPreviousWindow();
+    await switchToParentWindow();
   }
 
   async clickingOnUpdateDiagramLink() {
@@ -3299,7 +3307,7 @@ class HomePage extends BasePage {
   async validateNewWindowForImportingTracerDiagrams() {
     await switchToNextWindowArray();
     await expectToHaveUrlContaining("/dm__import_floorplan_diagrams");
-    await switchToPreviousWindow();
+    await switchToParentWindow();
   }
 
   async clickingOnEditLinkFloorPlanListpage() {
@@ -3311,7 +3319,7 @@ class HomePage extends BasePage {
     await expectToHaveUrlContaining(
       "/dm__floorplan_tracer.aspx"
     );
-    await switchToPreviousWindow();
+    await switchToParentWindow();
   }
 
   async clickingOnCreateDiagramLink() {

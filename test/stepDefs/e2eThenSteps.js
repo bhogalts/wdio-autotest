@@ -67,12 +67,14 @@ Then(/^the new Flooring Design Scenario is shown$/, async function () {
   await CommunityMgmtPage.newDesignScenario()
 });
 
-Then(/^Additional items have been added to the room editor page$/, async function () {
-  await CommunityMgmtPage.addAddlItems()
-});
-
 Then(/^Adjustments are applied with reason to the room$/, async function () {
   await CommunityMgmtPage.addAdjustments()
 });
 
+Then(/^Additional Items on the Design Scenario page is confirmed$/, async function () {
+  await CommunityMgmtPage.validateAddlItemsBlock()
+});
 
+Then(/^Check the attributes on the downloaded quote: Job ID, Total amount, Additional item attributes$/, async function () {
+  await CommunityMgmtPage.validateDownloadedQuoteValues()
+});
