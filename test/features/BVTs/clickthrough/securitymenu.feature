@@ -1,5 +1,5 @@
 @test
-Feature: HDS Security Menu
+Feature: HDS Security Menu Test-Suite
 
     Feature Description "This feature validates the Business Functionality of HDS Security Menu"
 

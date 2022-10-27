@@ -1,8 +1,8 @@
 @test
-Feature: Flooring End-to-End Test
-	Feature Description "End-to-End Community Set-up to Generating Flooring Quote"
+Feature: End-to-End Flooring Test-Suite
+	Feature Description "End-to-End Community Set-up To Generate Flooring Quote"
 
-	Background: Pre Login as HDS Admin
+	Background: Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
 	@E2E @EE01
@@ -122,8 +122,8 @@ Feature: Flooring End-to-End Test
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes
-			| Homesite_Address | Address2    | City          | Lot_No | Lot_No_Suffix |
-			| site_add         | Addlane 123 | HOlly Springs | LOT123 | sfx           |
+			| Homesite_Address | Address2              | City          | Lot_No | Lot_No_Suffix |
+			| site_add         | Sector_321, add2 line | HOlly Springs | LOT123 | sfx           |
 		Examples:
 			| dummy_Community_Id |
 			| 3912               |
@@ -149,20 +149,20 @@ Feature: Flooring End-to-End Test
 			| dummy_Community_Id |
 			| 3854               |
 
-	@eebvt @wip
+	@E2E @EE10 @bvt @wip
 	Scenario Outline: EE10_Add_Additional_Items_And_Adjustments_To_The_Room_Editor_Page
 		# #if no value passed to color and grout-->they are picked randomly
 		# Given the Add New Item button is clicked in the Additional Items tab of the flooring room editor page
 		#Then the Additional Items Editor field is displayed in the flooring room editor page
 		When Additional items have been added to the room editor page
 		Then Additional Items on the Design Scenario page is confirmed
-	@eebvt @wip
+	@E2E @EE11 @bvt @wip
 	Scenario Outline: EE11_Apply_Adjustments_to_The_Rooms
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
 		Then Adjustments are applied with reason to the room
-	@wip
+	@E2E @EE12 @wip
 	Scenario Outline: EE12_Validate_View_Quote_Report_Entries_For_The_Design_Scenario
 		#Given Buyers Page link under Design Center Menu is clicked
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario
-		Then Check the attributes on the downloaded quote: Job ID, Total amount, Additional item attributes
+		Then Check the attributes on the downloaded quote: QuoteID, TotalAmount, Additional item attributes
 

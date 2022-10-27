@@ -1,5 +1,5 @@
 @test
-Feature: HDS Site Administration Menu_II
+Feature: HDS Site Administration Menu_II Test-Suite
 
 	Feature Description "This Feature validates the critical functionalities in HDS Site Administration"
 	# ## ALL tests passed - 

@@ -405,9 +405,9 @@ module.exports = {
     markTestFailed: async function (elementLabel) {
         try {
             chaiExpect(false).to.be.true;
-            allureReporter.addStep(elementLabel + ' not displayed', await getScreenshot(), 'failed');
+            allureReporter.addStep(elementLabel, await getScreenshot(), 'failed');
         } catch (Error) {
-            allureReporter.addStep(elementLabel + ' is not displayed', await getScreenshot(), 'failed');
+            allureReporter.addStep("error: " + Error.message, await getScreenshot(), 'failed');
         }
     },
 
@@ -441,9 +441,28 @@ module.exports = {
     expectToContainText: async function (title, text) {
         try {
             chaiExpect(title).to.include(text);
-            allureReporter.addStep('Text displayed: ' + title, await getScreenshot(), 'passed');
+            allureReporter.addStep(title + " is displayed", await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
+        }
+    },
+
+    /// expectToContainText with no screenshot or text
+    expectToContainTextFF: async function (title, text) {
+        try {
+            chaiExpect(title).to.include(text);
+            allureReporter.addStep(text + " is dispalyed", "", 'passed');
+        } catch (error) {
+            allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
+        }
+    },
+
+    expectPromiseToContainText: async function (title, text) {
+        try {
+            chaiExpect(title).to.eventually.contain(text);
+            allureReporter.addStep('Text displayed: ' + text, 'passed');
+        } catch (error) {
+            allureReporter.addStep('text not faund, error.message: ' + error.message, 'failed');
         }
     },
 
@@ -458,8 +477,8 @@ module.exports = {
 
     expectToHaveTitle: async function (title) {
         try {
-
             chaiExpect(await browser.getTitle()).to.include(title)
+
             allureReporter.addStep('Page title displayed: ' + title, await getScreenshot(), 'passed');
 
         } catch (error) {
@@ -492,7 +511,7 @@ module.exports = {
             if (await element.isExisting())
                 return await element.getValue();
             else
-                return "-valueNotFound-"
+                return "-elmNotExixting-";
         } catch (error) {
             console.error(error)
             //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
@@ -504,7 +523,7 @@ module.exports = {
             if (await element.isExisting())
                 return await element.getText();
             else
-                return "-textNotFound-"
+                return "-elmNotExixting-";
         } catch (error) {
             console.error(error)
             //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
@@ -673,7 +692,7 @@ module.exports = {
     assertEquals: async function (actual, expected) {
         try {
             ASSERT.equal(actual, expected);
-            allureReporter.addStep(actual + ' and ' + expected + ' are equal', await getScreenshot, 'passed');
+            allureReporter.addStep(actual + ' and ' + expected + ' are equal', await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep(actual + ' and ' + expected + ' are Not equal - error: ' + error.message, "failed");
         }

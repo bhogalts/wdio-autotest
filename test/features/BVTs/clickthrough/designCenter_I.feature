@@ -1,5 +1,5 @@
 @test
-Feature: HDS Design_Center_I
+Feature: HDS Design_Center_I Test-Suite
 
 	Feature Description "This Feature validates the critical functionalities in Design Center section"
 

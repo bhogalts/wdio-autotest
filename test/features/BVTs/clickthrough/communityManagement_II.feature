@@ -1,5 +1,5 @@
 @test
-Feature: Community_Management_II
+Feature: Community_Management_II Test-Suite
 
 	Feature Description "This Feature validates the critical functionalities in Community Management section. continued from  CM_II_"
 

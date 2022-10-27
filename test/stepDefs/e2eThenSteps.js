@@ -75,6 +75,6 @@ Then(/^Additional Items on the Design Scenario page is confirmed$/, async functi
   await CommunityMgmtPage.validateAddlItemsBlock()
 });
 
-Then(/^Check the attributes on the downloaded quote: Job ID, Total amount, Additional item attributes$/, async function () {
+Then(/^Check the attributes on the downloaded quote: QuoteID, TotalAmount, Additional item attributes$/, async function () {
   await CommunityMgmtPage.validateDownloadedQuoteValues()
 });

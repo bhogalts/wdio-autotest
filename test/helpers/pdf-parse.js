@@ -1,37 +1,42 @@
-import { readdirSync, readFileSync } from 'fs';
-import pdf from 'pdf-parse';
-//
+const fs = require('fs');
+const path = require('path');
+const pdf = require('pdf-parse');
 
+module.exports = {
 
+    async convertPDFtoText(jobID = 0) {
+        try {
+            jobID = await browser.sharedStore.get('quoteID')
+            console.log(qoteid);
 
-pdfFolder = path.join(__dirname, './projectDownloads/floorQuote/')
-readdirSync(pdfFolder).forEach(file => {
-    if ((path.basename).indexOf(JobID) > 0)
-        return path.basename()
-        else{
-            "-file name not found"
+            const pdfFolder = path.join(__dirname, '../../projectDownloads/floorQuote')   //Quote_601268 C:\ILG\qa\hds-wdio-tests\projectDownloads\floorQuote
+            await fs.readdirSync(pdfFolder).forEach(file => {
+                if (file.indexOf(jobID) > 0) {
+                    //return parsePDF(path.join(pdfFolder, file))
+                    let dataBuffer = fs.readFileSync(path.join(pdfFolder, file));
+                    return pdf(dataBuffer)
+                        .then(data => {
+                            const pdfText = (data.text);
+                            console.log(pdfText.indexOf("Byr"))
+                        });
+                }
+                else
+                    console.error("-JobID_Not_Matched-")
+            });
+            //let dataBuffer = readFileSync('C:/ILG/qa/hds-wdio-tests/projectDownloads/floorQuote/QuoteDesignSummaryBuyerByCategoryRollup(Quote_601268).pdf');
+            //console.log("file------------------- " + file)
+
+            async function parsePDF(file) {
+                let dataBuffer = fs.readFileSync(file);
+                return pdf(dataBuffer)
+                // .then(data => {
+                //     const pdfText = (data.text);
+                //     //expectToContainText(pdfText, )
+                //     console.log(pdfText.indexOf("Byr"))
+                // });
+            }
+        } catch (error) {
+            console.error(error)
         }
-
-});
-
-
-
-//path.join(__dirname, './projectDownloads/floorQuote/' + pdfName)
-//let dataBuffer = readFileSync('C:/ILG/qa/hds-wdio-tests/projectDownloads/floorQuote/QuoteDesignSummaryBuyerByCategoryRollup(Quote_601268).pdf');
-
-pdf(dataBuffer).then(function (data) {
-    // number of pages
-    console.log(data.numpages);
-    // number of rendered pages
-    console.log(data.numrender);
-    // PDF info
-    console.log(data.info);
-    // PDF metadata
-    console.log(data.metadata);
-    // PDF.js version
-    // check https://mozilla.github.io/pdf.js/getting_started/
-    console.log(data.version);
-    // PDF text
-    console.log(data.text);
-
-});
+    },
+}

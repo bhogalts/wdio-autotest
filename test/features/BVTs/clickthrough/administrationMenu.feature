@@ -1,5 +1,5 @@
 @test
-Feature: HDS Administration Menu
+Feature: HDS Administration Menu Test-Suite
 
 	Feature Description "This Feature validates the critical functionalities in HDS Administration Menu"
 

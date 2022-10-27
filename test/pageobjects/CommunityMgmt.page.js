@@ -1,7 +1,10 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, expectPromiseToContainText, scrollIntoViewfn, expectToContainTextFF, waitForDisplay } from "../helpers/customcommands";
 import BasePage from "./base.page";
 const { config } = require('../../wdio.conf');
 const robot = require("robotjs");
+const path = require('path')
+const fs = require('fs')
+const pdf = require('pdf-parse');
 
 class CommunityMgmt extends BasePage {
 
@@ -670,8 +673,9 @@ class CommunityMgmt extends BasePage {
     get dsGuestroomLink() {
         return $("(//a[normalize-space()='Guestroom'])[1]");
     }
-
-
+    get totalPriceLbl() {
+        return $("tr[class='totalRow'] td[class='total']")
+    }
     ///////////////////////////
 
     get() {
@@ -680,18 +684,69 @@ class CommunityMgmt extends BasePage {
     set(commName) {
         return this.commName = commName;
     }
+
     get() {
-        return this.commName;
+        return this.iniWHCPrice;
     }
     set(iniWHCPrice) {
         return this.iniWHCPrice = iniWHCPrice;
     }
 
+    get() {
+        return this.guestPrice;
+    }
+    set(guestPrice) {
+        return this.guestPrice = guestPrice;
+    }
 
+    get() {
+        return this.addItemPrice;
+    }
+    set(addItemPrice) {
+        return this.addItemPrice = addItemPrice;
+    }
+
+    get() {
+        return this.totalPrice;
+    }
+    set(totalPrice) {
+        return this.totalPrice = totalPrice;
+    }
+
+    get() {
+        return this.designName;
+    }
+    set(designName) {
+        return this.designName = designName;
+    }
+
+    get() {
+        return this.additionalItmDesc;
+    }
+    set(additionalItmDesc) {
+        return this.additionalItmDesc = additionalItmDesc;
+    }
+
+    get() {
+        return this.quoteID;
+    }
+    set(quoteID) {
+        return this.quoteID = quoteID;
+    }
+    get() {
+        return this.buyerName;
+    }
+    set(buyerName) {
+        return this.buyerName = buyerName;
+    }
+
+
+    /////////////////////
     async clickNewBtn() {
         await waitAndClick(await this.NewCommBtn, 'New Button')
         await expectToHaveTitle('Community Editor - HDS')
     }
+
 
     async CreateCommunity(commName, CommId) {
         //console.log(commName + '|' + CommId)
@@ -1179,9 +1234,9 @@ class CommunityMgmt extends BasePage {
         //  await pauseBrowser(1000)
         await waitForDisappear(await this.LoadingGif)
 
-        const randNum = Math.floor(Math.random() * 1000);
+        //const randNum = this.randomNum(1000); /// for three digit num
 
-        await sendKeys(await this.homesiteAddTxtbx, rows[0].Homesite_Address + ' ' + randNum, 'Homesite_Address')
+        await sendKeys(await this.homesiteAddTxtbx, rows[0].Homesite_Address + ' ' + this.randomNum(1000), 'Homesite_Address')
         await sendKeys(await this.homesiteAdd2Txtbx, rows[0].Address2, 'Homesite_Address2')
         await sendKeys(await this.homesiteLotNoTxtbx, rows[0].Lot_No, 'Lot_Number')
         await sendKeys(await this.homesiteLotSuffixTxtbx, rows[0].Lot_No_Suffix, 'Lot_No_Suffix')
@@ -1190,12 +1245,20 @@ class CommunityMgmt extends BasePage {
         //await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span))
     }
 
+    randomNum(num = 1000) {
+        return Math.floor(Math.random() * num);
+    }
+
     async createNewBuyer(dt) {
         let rows = dt.hashes();
-        const randTxt = this.randText();
+        // const randTxt = this.randText();
+
+        const lastname = rows[0].Last_Name + '_' + this.randText();
+
         try {
             await sendKeys(await this.buyerFirstNameTxtbx, rows[0].First_Name, "Buyer_FirsttName")
-            await sendKeys(await this.buyerLastNameTxtbx, rows[0].Last_Name + '_' + randTxt, "Buyer_LastName")
+            await sendKeys(await this.buyerLastNameTxtbx, lastname, "Buyer_LastName")
+
             console.log("Check community ------ shared community name " + await browser.sharedStore.get('CommunityName'))
 
             if (await browser.sharedStore.get('CommunityName'))
@@ -1209,18 +1272,19 @@ class CommunityMgmt extends BasePage {
 
             await selectByTxt(await this.buyerTypesDd, rows[0].BuyerType, "BuyerType")
             await pauseBrowser(1000)
-            await sendKeys(await this.buyerWorkPhoneTxtbx, "1231231234");
+            await sendKeys(await this.buyerWorkPhoneTxtbx, '321321' + this.randomNum(10000));
 
             const floorPlan = await isElmDisplayed(await this.buyerFlrPlanDd, "buyerFloorrPlan dropdown")
-            console.log("floorPlan ------- " + floorPlan)
+            //console.log("floorPlan ------- " + floorPlan)
             if (floorPlan) {
                 await selectBytheIndex(await this.buyerFlrPlanDd, 1, "FloorPlan")
-
                 //await expectToContainText(await getTextOfElement(await this.buyerFlrPlanLbl), "Plan", "Floor Plan")
-
             }
             await sendKeys(await this.buyerBaseHomePriceTxtBx, rows[0].BaseHomePrice, "BaseHomePrice")
             await sendKeys(await this.buyerDesignCompleteByDateTxtBx, rows[0].CompleteByDate, "DesignCompleteByDate")
+
+            await browser.sharedStore.set('buyerName', rows[0].First_Name + ' ' + lastname) //autoTest Byr_asdf
+
             await waitAndClick(await this.cmdSaveBtn, "Save button - buyer");
         } catch (err) {
             console.error(err)
@@ -1299,7 +1363,6 @@ class CommunityMgmt extends BasePage {
     }
 
     async openRoomEditorPage() {
-
         await waitAndClick(await $("(//a[normalize-space()='Whole House Carpet'])[1]"));
         await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblHeading")), "Room Editor")
     }
@@ -1326,11 +1389,11 @@ class CommunityMgmt extends BasePage {
 
             await waitAndClick(await $("#imgTab__Add"), 'Additional Item Tab');
             await waitAndClick(await $("#_ctl0_body_lnkAddNewAdditionalItem"), 'Add New Item button');
-            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__Summary"), "AdditionalItem_Summary text 1212", "AdditionalItem_Summary");
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__Summary"), "AdditionalItem_Summary text " + this.randText(), "AdditionalItem_Summary");
 
-            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__DetailDescription"), "AdditionalItem Detail Description 1234", "AdditionalItem_DetailDescription");
-            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__CushionOrSize"), "AdditionalItem CushionOrSize 1244", "AdditionalItem_CushionOrSize");
-            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__InstallMethod"), "AdditionalItem InstallMethod std", "AdditionalItem_InstallMethod");
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__DetailDescription"), "AdditionalItem Detail Description " + this.randText(), "AdditionalItem_DetailDescription");
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__CushionOrSize"), "AdditionalItem CushionOrSize " + this.randomNum(1000), "AdditionalItem_CushionOrSize");
+            await sendKeys(await $("#_ctl0_body_txtAdditionalItem__InstallMethod"), "AdditionalItem InstallMethod std " + this.randomNum(1000), "AdditionalItem_InstallMethod");
             await sendKeys(await $("#_ctl0_body_txtAdditionalItem__ColorOrGrout"), "AdditionalItem ColorOrGrout color", "AdditionalItem_ColorOrGrout");
 
             await selectByTxt(await $("#_ctl0_body_cboProductCategory"), 'Tile', "Product Category dropdown")
@@ -1343,15 +1406,26 @@ class CommunityMgmt extends BasePage {
 
             //  await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblHeading")), "Room Editor")
 
-            iniWHCPrice = (await getTextOfElement($("tr[class='productOdd'] td:nth-child(5)"))).replace(/\D/g, '');
-            guestPrice = (await getTextOfElement($("tr[class='productEven'] td:nth-child(5)"))).replace(/\D/g, '')
-            let addItemPrice = (await getTextOfElement(await $("tbody tr:nth-child(7) td:nth-child(1)"))).replace(/\D/g, '')  //// 1,200
-            let addlItemSubTotalPrice = (await getTextOfElement(await $("tbody tr:nth-child(6) td:nth-child(5)"))).replace(/\D/g, '');
-            let totalPrice = (await getTextOfElement(await $("tr[class='totalRow'] td[class='total']"))).replace(/\D/g, '');
+            this.iniWHCPrice = (await getTextOfElement($("tr[class='productOdd'] td:nth-child(5)"))).replace(/\D/g, '');
+            await browser.sharedStore.set('iniWHCPrice', this.iniWHCPrice)
+            this.guestPrice = (await getTextOfElement($("tr[class='productEven'] td:nth-child(5)"))).replace(/\D/g, '')
+            await browser.sharedStore.set('guestPrice', this.guestPrice)
+            this.addItemPrice = (await getTextOfElement(await $("tbody tr:nth-child(7) td:nth-child(1)"))).replace(/\D/g, '')  //// 1,200
+            await browser.sharedStore.set('addItemPrice', this.addItemPrice)
 
-            console.log("iniPrice--|--guestPrice-|--addItemPrice--totalPrice " + iniWHCPrice + " | " + guestPrice + " | " + addItemPrice + " | " + totalPrice);
+            this.addlItemSubTotalPrice = (await getTextOfElement(await $("tbody tr:nth-child(6) td:nth-child(5)"))).replace(/\D/g, '');
+            await browser.sharedStore.set('addlItemSubTotalPrice', this.addlItemSubTotalPrice)
+            this.totalPrice = (await getTextOfElement(await this.totalPriceLbl)).replace(/\D/g, '')
+
+            this.additionalItmDesc = await getTextOfElement(await $("//td[contains(text(),'AdditionalItem_Summary text ')]"));
+            if (await this.additionalItmDesc != '-elmNotExixting-') {
+                await browser.sharedStore.set('additionalItmDesc', await this.additionalItmDesc)
+                console.log('sharedStrored additionalItmDesc------------ ' + await browser.sharedStore.get('additionalItmDesc'))
+            }
+
+            console.log("sharedStrored iniWHCPrice-|-guestPrice-|-addItemPrice-|-totalPrice " + await browser.sharedStore.get('iniWHCPrice') + " | " + await browser.sharedStore.get('guestPrice') + " | " + await browser.sharedStore.get('addItemPrice') + " | " + await this.totalPrice);
             //await pauseBrowser(333)
-            await assertEquals(parseInt(iniWHCPrice) + parseInt(guestPrice) + parseInt(addlItemSubTotalPrice), parseInt(totalPrice))
+            await assertEquals(parseInt(this.iniWHCPrice) + parseInt(this.guestPrice) + parseInt(this.addItemPrice), parseInt(this.totalPrice))
 
         } catch (err) {
             console.error(err)
@@ -1362,9 +1436,11 @@ class CommunityMgmt extends BasePage {
         try {
 
             let iniWHCPrice = await browser.sharedStore.get('iniWHCPrice') /// $40,724
+
+            //console.log("addAdjustments iniWHCPrice ------------- " + iniWHCPrice);
             //let guestPrice = await getTextOfElement(await $("tr[class='productEven'] td:nth-child(5)")) /// 63,500
 
-            console.log("iniPrice ------------------- " + iniWHCPrice); /// $40,724
+            //console.log("iniPrice ------------------- " + iniWHCPrice); /// $40,724
 
             //  await waitAndClick(await $("#imgTab__Adj"), 'Adjustments Tab'); // may not reqd
             await waitAndClick(await $("#_ctl0_body_lnkAddNewAdjustment"), 'Add New Adjustment button');
@@ -1381,11 +1457,39 @@ class CommunityMgmt extends BasePage {
             // await pauseBrowser(8888)
             let adjWHCPrice = (await getTextOfElement(await $("tbody tr:nth-child(2) td:nth-child(5)"))).replace(/\D/g, '')
 
+            await scrollIntoViewfn(await $(".active"))
+
             await assertEquals(parseInt(iniWHCPrice) - parseInt(1500), parseInt(adjWHCPrice))
+            //await pauseBrowser(2000)
+            //await this.storeScnrPageValues()
 
         } catch (err) {
             console.error(err)
         }
+    }
+
+    async storeScnrPageValues() {
+
+        await waitForDisplay(await this.totalPriceLbl, "totalPriceLbl")
+
+        this.designName = await getTextOfElement(await $("span[id='_ctl0_body_lblHeadingDetail'] small"))  // h2 small heading  ///autotest DScnrio_szlh
+        //quoteID: // 601290  // pdf quote page
+        if (await this.designName != '-elmNotExixting-') {
+            await browser.sharedStore.set('designName', await this.designName)
+            console.log('designName------------------ : ' + await browser.sharedStore.get('designName'));
+        }
+        // console.log('url --------- ' + await getTheURL());
+        waitUntilElementIsDisplayed()
+        this.totalPrice = (await getTextOfElement(await this.totalPriceLbl)).substring(6) // $104,774
+        await browser.sharedStore.set('totalPrice', this.totalPrice)
+
+        //   await scrollIntoViewfn(await $("span[class='EditorLabel'] strong")); /// NOTE text in the middle of the page
+        this.additionalItmDesc = await getTextOfElement(await $("//td[contains(text(),'AdditionalItem_Summary text ')]"));
+        if (await this.additionalItmDesc != '-elmNotExixting-') {
+            await browser.sharedStore.set('additionalItmDesc', await this.additionalItmDesc)
+            console.log('sharedStrored additionalItmDesc------------ ' + await browser.sharedStore.get('additionalItmDesc'))
+        }
+
     }
 
     async validateAddlItemsBlock() {
@@ -1395,24 +1499,29 @@ class CommunityMgmt extends BasePage {
 
     async viewQuoteReport() {
         try {
+
+            await this.storeScnrPageValues(); /// temp not reqd in e2e run 
+
+            //await pauseBrowser(000)
+            await scrollIntoViewfn(await $("#btnCreateQuote"))
             await waitAndClick(await $("#btnCreateQuote"), "CreateQuote button");
 
-            await waitAndClick(await $("#answerYes"), "Create Quote answer_Yes")
-            await expectToHaveTitle(" Buyer Report - HDS ")
+            await waitAndClick(await $("#answerYes"), "Create Quote answerYes")
+            //await expectToHaveTitle(" Buyer Report - HDS ") // HDS (QA) - Flooring Selector - HDS
+            await expectToHaveTitle("Flooring Selector - HDS")
 
-            //            await pauseBrowser(20000) // wait for report page to load
             // https://qa.homedesignsystems.com/BuyerReport.aspx?&quoteID=601170&jobID=187596&created=true&offeringID=4
 
             await waitForDisappear(await $("div[class='modal-header'] h3"), "modal-header")
 
-            const elmPresent = await isElmDisplayed(await $("#_ctl0_body_iframeViewPDF", " iframeViewPDF"))
+            const iframePresent = await isElmDisplayed(await $("#_ctl0_body_iframeViewPDF"), "iframeViewPDF")
 
-            if (elmPresent) {
+            if (iframePresent) {
                 await switchToIframe(await $("#_ctl0_body_iframeViewPDF"))
 
                 const pdfEmbed = await isElmDisplayed(await $("embed[type='application/pdf']"), "application pdf embeded")
 
-                console.log("-iframeViewPDFelm | pdfEmbed : " + elmPresent + " | " + pdfEmbed);
+                console.log("iframeViewPDFelm | pdfEmbed : " + iframePresent + " | " + pdfEmbed);
 
                 if (pdfEmbed) {
                     await switchToParentNoClosing();
@@ -1420,7 +1529,7 @@ class CommunityMgmt extends BasePage {
                     await waitAndClick(await $(".Warning-Div"), "heading text for tabbing")   ///  #umsg iframe div
                     for (let index = 0; index < 11; index++) {
                         await sendKeyStroke('Tab');
-                        await pauseBrowser(800)
+                        await pauseBrowser(100)
                     }
                     await sendKeyStroke('Enter');  // hit download button
                     await pauseBrowser(2000) // required
@@ -1433,28 +1542,21 @@ class CommunityMgmt extends BasePage {
 
                     robot.keyTap('S', 'alt');
                     await pauseBrowser(5000)  /// to allow pdf to download
-                    await markTestPassed("quote download completed");
+                    await markTestPassed("flooring quote download completed");
 
-                } else if (await waitUntilElementIsDisplayedTime(await $("body center h1"), 'h1', 30000)) {
-                    if (await getTextOfElement(await $("body center h1")) == "504 Gateway Time-out")
-                        await markTestFailed("floor quote error - 504 Gateway Time-out");
-                    else {
-                        await markTestFailed("-504-TimeoutNotFound-");
-                    }
                 } else {
-                    //  console.log('pdf embed or 504 error not found')
-                    markTestFailed("quote pdf embed or 504 error not found")
+                    markTestFailed("-pdfEmbedNotFound-")
                 }
+            } else if (await waitUntilElementIsDisplayedTime(await $("body center h1"), 'h1', 30000)) {
+                if (await getTextOfElement(await $("body center h1")) == "504 Gateway Time-out")
+                    await markTestFailed("floorQuoteError - 504 Gateway Time-out");
+                else {
+                    await markTestFailed("-504-TimeoutNotFound-");
+                }
+            } else {
+                //  console.log('pdf embed or 504 error not found')
+                markTestFailed("PDF quote embed or 504 error not found")
             }
-
-            //const pdfEmbed = await isElmDisplayed(await $("embed[type='application/pdf']"), "application pdf embeded")
-            //const timeOut = await waitUntilElementIsDisplayedTime($("body center h1"), 'h1', 2000)
-            // if (pdfEmbed) {
-            //     console.log("iframe -page title 3333333------------ " + await getTheURL())
-            //     const shadowElem = await browser.executeScript('return document.querySelector("#viewer").shadowRoot.querySelector("#toolbar").shadowRoot.querySelector("#downloads").shadowRoot.querySelector("#download")', [])
-            //     console.log("shadowElem ---------- " + shadowElem)
-            //     await $(shadowElem).click();
-            // }
 
         } catch (error) {
             console.error(error)
@@ -1463,9 +1565,53 @@ class CommunityMgmt extends BasePage {
 
     async validateDownloadedQuoteValues() {
         try {
+            let pdfData = '';
 
-            
+            let str = await getTheURL()
+            //let url = "https://qa.homedesignsystems.com/BuyerReport.aspx?&quoteID=601293&jobID=187594&created=true&offeringID=4"
+            console.log("validateDownloadedQuoteValues() str ----------- " + str)
+            str = (str.substring(str.indexOf("quoteID=")))
+            this.quoteID = str.substring(str.indexOf("=") + 1, str.indexOf("&")) // quoteID convertPDFtoText(601284)
 
+            if (parseInt(await this.quoteID) > 0) {
+                await browser.sharedStore.set('quoteID', await this.quoteID)
+                console.log("quoteID --------- " + await browser.sharedStore.get('quoteID'));
+                pdfData = await this.convertPDFtoText(await this.quoteID);
+            }
+
+            /// JOB ID not shown on the quote
+            str = (str.substring(str.indexOf("jobID=")))
+            this.jobID = str.substring(str.indexOf("=") + 1, str.indexOf("&")) // jobid (byr id)
+
+        } catch (error) {
+            console.error(error)
+        }
+    }
+
+    async convertPDFtoText(quoteID = 0) {
+        try {
+            const pdfFolder = path.join(__dirname, '../../projectDownloads/floorQuote')   //Quote_601268 C:\ILG\qa\hds-wdio-tests\projectDownloads\floorQuote
+
+            fs.readdirSync(pdfFolder).forEach(file => {
+                if (file.indexOf(quoteID) > 0) {
+
+                    let dataBuffer = fs.readFileSync(path.join(pdfFolder, file));
+                    return pdf(dataBuffer)
+                        .then(async data => {
+                            const pdfText = data.text;
+                            await expectToContainText(pdfText, await browser.sharedStore.get('buyerName'));
+                            await expectToContainTextFF(pdfText, await browser.sharedStore.get('designName'))
+                            await expectToContainTextFF(pdfText, await browser.sharedStore.get('quoteID'))
+                            await expectToContainTextFF(pdfText, await browser.sharedStore.get('additionalItmDesc'))
+                            await expectToContainTextFF(pdfText, await browser.sharedStore.get('totalPrice'))
+
+                        });
+                }
+                else
+                    console.error("-QuoteID_Not_Matched-")
+            });
+
+            await pauseBrowser(2000) /// wait for promises to execute
 
         } catch (error) {
             console.error(error)

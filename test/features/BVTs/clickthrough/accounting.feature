@@ -1,5 +1,5 @@
 @test
-Feature: HDS Accounting
+Feature: HDS Accounting Test-Suite
 
 	Feature Description "This feature validates the Business Functionality of the HDS Accounting"
 

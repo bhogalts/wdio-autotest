@@ -57,7 +57,7 @@ class ReportsPage extends BasePage {
 
             } else if (reportPageHeadingText != undefined && reportPageHeadingText.indexOf('504') != -1) {
               //  console.log("winHandles -------------------- 222222222" + handles.length);
-                await markTestFailed("report")
+                await markTestFailed("report error")
 
             }
            // console.log("winHandles -------------------- " + handles.length);

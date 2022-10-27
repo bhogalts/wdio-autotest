@@ -1,5 +1,5 @@
 @test
-Feature: HDS Reports
+Feature: HDS Reports Test Suite
 
 	Feature Description "This feature validates the Business Functionality the Reports in HDS"
 
