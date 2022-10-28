@@ -1547,7 +1547,7 @@ class CommunityMgmt extends BasePage {
                 } else {
                     markTestFailed("-pdfEmbedNotFound-")
                 }
-            } else if (await waitUntilElementIsDisplayedTime(await $("body center h1"), 'h1', 30000)) {
+            } else if (await waitUntilElementIsDisplayedTime(await $("body center h1"), 'h1', 45000)) {
                 if (await getTextOfElement(await $("body center h1")) == "504 Gateway Time-out")
                     await markTestFailed("floorQuoteError - 504 Gateway Time-out");
                 else {
@@ -1555,7 +1555,7 @@ class CommunityMgmt extends BasePage {
                 }
             } else {
                 //  console.log('pdf embed or 504 error not found')
-                markTestFailed("PDF quote embed or 504 error not found")
+                markTestFailed("PDFquoteEmbed or 504-ErroNotFound")
             }
 
         } catch (error) {
@@ -1616,6 +1616,10 @@ class CommunityMgmt extends BasePage {
         } catch (error) {
             console.error(error)
         }
+    }
+
+    async copyCommunity() {
+        console.log('in copy comm');
     }
 
 }

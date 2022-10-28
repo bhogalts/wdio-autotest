@@ -629,7 +629,7 @@ module.exports = {
         try {
             await browser.waitUntil(async () => await element.isDisplayed(), {
                 timeout: WAIT_TIMEOUT,
-                timeoutMsg: "Element" + elementLabel + " is not enabled even after " + WAIT_TIMEOUT
+                timeoutMsg: "Element: " + elementLabel + " is not enabled even after " + WAIT_TIMEOUT
             })
             if (takeScreenshot)
                 allureReporter.addStep(elementLabel + ' element is displayed', await getScreenshot(), 'passed');
@@ -641,8 +641,9 @@ module.exports = {
         } catch (error) {
             allureReporter.addStep("waitUntilElementIsDisplayedTime - Error.message: " + error.message + '| elm not enabled after ' + WAIT_TIMEOUT, await getScreenshot(), 'failed');
             ASSERT(elementLabel, 'the element is not enabled');
+            return false;
         }
-        // return element;
+
     },
 
 
@@ -805,8 +806,8 @@ module.exports = {
             await browser.closeWindow();
             await browser.switchToWindow(handles[0]);
         } catch (error) {
-            console.log("switchToNextWindowArray:: " + error.message)
-
+            console.error("switchCloseWindow:: " + error.message)
+            await browser.switchToWindow(handles[0]);
         }
     },
 
