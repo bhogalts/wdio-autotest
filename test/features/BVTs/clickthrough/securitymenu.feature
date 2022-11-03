@@ -64,15 +64,15 @@ Feature: HDS Security Menu Test-Suite
         # Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
         When the New ERP Linked button is clicked in the Manage Users list page
-        #When The ERP Designer Search modal is displayed and search button is clicked
+        Then The ERP Designer Search modal is displayed and search button is clicked
         Then lists of Erp Designer found with search criteria
 
-    @tc:SM_2058 @clickthrough @security09
+    @tc:SM_2058 @clickthrough @security
     Scenario: SM09_Verify_Security_Users_New_ERP_Linked_button
         Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
         When the Next Page button is clicked in the Manage Users list page
-        # Then lists of Erp Designer for Next Page displayed
+    # Then lists of Erp Designer for Next Page displayed
 
     @tc:SM_2059 @clickthrough @bvt @security
     Scenario: SM10_Verify_Security_User_Editor_Page_for_existing_User

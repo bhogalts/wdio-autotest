@@ -4,7 +4,7 @@ const {
   expectToBeDisplayed,
   expectToHaveUrlContaining,
   pauseBrowser,
- 
+
   assertEquals,
   getTextOfElement,
   isElmDisplayed,
@@ -28,13 +28,14 @@ class ManagerUserPage extends BasePage {
     return $('//a[text()="Close"]');
   }
   get skipERPsrch() {
-    return $("a[class='btn btn-default']");
+    return $("a[class='btn btn-default']")   // skipp button
+    //return $("a[class='btn btn-default']");
   }
   get firstRecordinManageUsersPage() {
     return $('//table[@id="_ctl0_body_grdData"]//tr[3]//td[1]/a');
   }
   get searchButton() {
-    return $('//*[@id="searchERPDesigners"]');
+    return $('#searchERPDesigners'); // #searchERPDesigners
   }
   get ManageUsersPage() {
     return $('//table[@id="_ctl0_body_grdData"]//tr[3]//td[1]/a');
@@ -87,19 +88,20 @@ class ManagerUserPage extends BasePage {
 
   async validateERPsrcpopup() {
     //waitForDisplay(await this.erpDesignerSearchText,"ERP Search popup")
-    await expectToBeDisplayed(await this.erpDesignerSearchText, "ERP Search popup");
+    await expectToBeDisplayed(await this.erpDesignerSearchText, "ERP Designer Search");
     await waitAndClick(await this.closeERPsrch, "Close ERP popup");
   }
 
   async validateERPsrcpopupSkip() {
     //waitForDisplay(await this.erpDesignerSearchText,"ERP Search popup")
-    await expectToBeDisplayed(await this.erpDesignerSearchText, "ERP Search popup");
+    await expectToBeDisplayed(await this.erpDesignerSearchText, "ERP Designer Search");
     await waitAndClick(await this.skipERPsrch, "Skip ERP popup");
   }
 
   async listsOfERPsrci() {
-    //waitForDisplay(await this.erpDesignerSearchText,"ERP Search popup")
-    await expectToBeDisplayed(await this.ValidateERPList, "ERP Search Lists");
+    await expectToBeDisplayed(await this.erpDesignerSearchText, "ERP Designer Search");
+    await waitAndClick(await this.searchButton, "search Q button")
+    // await expectToBeDisplayed(await this.ValidateERPList, "ERP Search Lists");
     // await waitAndClick(await this.closeERPsrch, 'Close ERP popup');
   }
 
@@ -116,8 +118,8 @@ class ManagerUserPage extends BasePage {
     // waitForDisplay(await this.erpDesignerSearchText,"ERP Sear popup")
   }
   async validateERPSearchPageIsloaded() {
-    // console.log('IN PAGETITLE')
-    await expectToHaveTitle("ERP Sear");
+    await expectToBeDisplayed(await this.ValidateERPList, "ERP Search Lists");
+    await waitAndClick(await this.closeERPsrch, 'Close ERP popup');
   }
   async clickSearchButton2() {
     //await expectToBeDisplayed(await this.ERPSearchResult, "design extras Editor  Panel")
@@ -169,7 +171,7 @@ class ManagerUserPage extends BasePage {
   }
 
   async validateBackButton() {
-   await moveToElm(await this.backButtonElm);
+    await moveToElm(await this.backButtonElm);
     //await pauseBrowser(5000)
 
     // console.log("IN movetTowebelm 11");

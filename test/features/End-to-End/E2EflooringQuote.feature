@@ -149,14 +149,14 @@ Feature: End-to-End Flooring Test-Suite
 			| dummy_Community_Id |
 			| 3854               |
 
-	@E2E @EE10 @bvt @wip
+	@E2E @EE10  @wip
 	Scenario Outline: EE10_Add_Additional_Items_And_Adjustments_To_The_Room_Editor_Page
 		# #if no value passed to color and grout-->they are picked randomly
 		# Given the Add New Item button is clicked in the Additional Items tab of the flooring room editor page
 		#Then the Additional Items Editor field is displayed in the flooring room editor page
 		When Additional items have been added to the room editor page
 		Then Additional Items on the Design Scenario page is confirmed
-	@E2E @EE11 @bvt @wip
+	@E2E @EE11  @wip
 	Scenario Outline: EE11_Apply_Adjustments_to_The_Rooms
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
 		Then Adjustments are applied with reason to the room

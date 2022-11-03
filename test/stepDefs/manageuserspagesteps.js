@@ -35,12 +35,11 @@ Then(/^The ERP Designer Search modal is displayed and Skipped$/, async function 
 });
 
 When(/^The ERP Designer Search modal is displayed and search button is clicked$/, async function () {
-  // await manageusersPage.listsOfERPsrci();
-}
-);
+  await manageusersPage.listsOfERPsrci();
+});
 
 Then(/^lists of Erp Designer found with search criteria$/, async function () {
-  await manageusersPage.clickSrcButtonAndDisplay();
+  //await manageusersPage.clickSrcButtonAndDisplay();
   await manageusersPage.validateERPSearchPageIsloaded();
 });
 
