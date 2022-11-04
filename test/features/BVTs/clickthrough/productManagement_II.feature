@@ -37,7 +37,7 @@ Feature: HDS Product Management_II Test-Suite
 	#F70ACCE
 	@tc:2114 @clickthrough @bvt @productManagement04
 	Scenario: PM_II_04_Verify_Global_HDS_Catalog_Search_for_Style_Type
-		# Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
 		And  Write COMMERCIAL LEVEL CUT LOOP on Style Type textbox and Searched

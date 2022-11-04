@@ -1,4 +1,5 @@
 import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, expectPromiseToContainText, scrollIntoViewfn, expectToContainTextFF, waitForDisplay } from "../helpers/customcommands";
+import { default as commLocators } from "../locators/community.locators";
 import BasePage from "./base.page";
 const { config } = require('../../wdio.conf');
 const robot = require("robotjs");
@@ -739,6 +740,12 @@ class CommunityMgmt extends BasePage {
     set(buyerName) {
         return this.buyerName = buyerName;
     }
+    get() {
+        return this.copyCommunityName;
+    }
+    set(copyCommunityName) {
+        return this.copyCommunityName = copyCommunityName;
+    }
 
 
     /////////////////////
@@ -761,8 +768,8 @@ class CommunityMgmt extends BasePage {
 
     }
 
-    randText() {
-        return Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, 4);
+    randText(chars = 4) {
+        return Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, chars);   // abja
     }
 
     async isCommStatusChecked() {
@@ -1044,7 +1051,6 @@ class CommunityMgmt extends BasePage {
     async CWSuppressionDeactivate() {
 
         if (await isElmDisplayed(await this.CWSuppressionDiv)) {
-
             await waitAndClick(await this.CWSuppressionDeactivateBtn, "CWSuppressionDeactivateBtn");
             await expectToBeDisplayed(await this.CWSuppressionActivateBtn, "CWSuppressionActivate Button")
         } else {
@@ -1275,10 +1281,9 @@ class CommunityMgmt extends BasePage {
             await sendKeys(await this.buyerWorkPhoneTxtbx, '321321' + this.randomNum(10000));
 
             const floorPlan = await isElmDisplayed(await this.buyerFlrPlanDd, "buyerFloorrPlan dropdown")
-            //console.log("floorPlan ------- " + floorPlan)
+
             if (floorPlan) {
                 await selectBytheIndex(await this.buyerFlrPlanDd, 1, "FloorPlan")
-                //await expectToContainText(await getTextOfElement(await this.buyerFlrPlanLbl), "Plan", "Floor Plan")
             }
             await sendKeys(await this.buyerBaseHomePriceTxtBx, rows[0].BaseHomePrice, "BaseHomePrice")
             await sendKeys(await this.buyerDesignCompleteByDateTxtBx, rows[0].CompleteByDate, "DesignCompleteByDate")
@@ -1323,7 +1328,6 @@ class CommunityMgmt extends BasePage {
         } catch (err) {
             console.error(err)
         }
-        //        await pauseBrowser(11111);
     }
 
     async newDesignScenario(title) {
@@ -1534,7 +1538,11 @@ class CommunityMgmt extends BasePage {
                     await sendKeyStroke('Enter');  // hit download button
                     await pauseBrowser(2000) // required
 
-                    robot.typeString("C:\\ILG\\qa\\hds-wdio-tests\\projectDownloads\\floorQuote\\");  // 15 sec to type
+
+                    const pdfFolder = path.join(__dirname, '../../projectDownloads/floorQuote')
+                    //// C:\ILG\qa\hds-wdio-tests\projectDownloads\floorQuote
+                    
+                    robot.typeString(pdfFolder);  // 15 sec to type
 
                     await pauseBrowser(2000)
                     robot.keyTap('enter');
@@ -1560,6 +1568,8 @@ class CommunityMgmt extends BasePage {
 
         } catch (error) {
             console.error(error)
+            markTestFailed("-pdfEmbedNotFound-")
+            await switchToParentNoClosing();
         }
     }
 
@@ -1569,7 +1579,7 @@ class CommunityMgmt extends BasePage {
 
             let str = await getTheURL()
             //let url = "https://qa.homedesignsystems.com/BuyerReport.aspx?&quoteID=601293&jobID=187594&created=true&offeringID=4"
-            console.log("validateDownloadedQuoteValues() str ----------- " + str)
+            //console.log("validateDownloadedQuoteValues() str ----------- " + str)
             str = (str.substring(str.indexOf("quoteID=")))
             this.quoteID = str.substring(str.indexOf("=") + 1, str.indexOf("&")) // quoteID convertPDFtoText(601284)
 
@@ -1619,9 +1629,87 @@ class CommunityMgmt extends BasePage {
     }
 
     async copyCommunity() {
-        console.log('in copy comm');
+        let day = this.getDateMonth();
+
+        await waitAndClick(await commLocators.ckbAvailableProducts, "AvailableProducts checkbox")
+        await waitAndClick(await commLocators.cbxFloorplans, "Floorplans checkbox")
+        await waitAndClick(await commLocators.chkCopyAllAreasFlooringExtrasRules, "chkCopyAllAreasFlooringExtrasRules");
+
+        if (await (await commLocators.cbxlFPServiceOfferings).isEnabled())
+            await waitAndClick(await commLocators.cbxlFPServiceOfferings, "chkCopyAllAreasFlooringExtrasRules");
+
+        await waitAndClick(await commLocators.chkFlooringGroupSetup, 'chkFlooringGroupSetup')
+
+        await waitAndClick(await commLocators.ckbCreateNewComm, "ckbCreateNewComm");
+        await waitAndClick(await commLocators.chkStandardProducts, "chkStandardProducts")
+
+        this.copyCommunityName = await getTextOfElement(await commLocators.lblCommunityName) + "_" + this.randText() + "_" + day + "_CopyUty";
+        await sendKeys(await commLocators.txtNewCommunityName, this.copyCommunityName)
+        await sendKeys(await commLocators.txtNewCommunityId, "CCU_" + this.randomNum(100))
+
+        await waitAndClick(await commLocators.cmdCopy, "Copy button")
+        await waitForDisplay(await commLocators.lblConfirmMessage)
+
+        await browser.sharedStore.set("copyCommunityName", this.copyCommunityName);
+
+        // await pauseBrowser(60000)
+    }
+    getDateMonth() {
+        const date = new Date(Date.now());
+        return date.getDate() + date.toLocaleString('en-US', { month: 'short' });
+
     }
 
+    async verifyCopyCommunityInfo() {
+
+        if (await browser.sharedStore.get("copyCommunityName")) {
+            await browser.sharedStore.get("copyCommunityName")
+        }
+    }
+    /////
+    async clickingOnCommunityTab(CommunityTab) {
+        await waitAndClick(await this.getCommunityTab(CommunityTab), CommunityTab);
+        await pauseBrowser(500);
+    }
+
+    async validatePanelForCommunityTabIsDisplayed(CommunityPanel, CommunityTab) {
+        if (CommunityTab == "Community Setup") {
+            await expectToBeDisplayed(
+                await this.getCommunityPanel(CommunityPanel),
+                CommunityPanel
+            );
+        } else if (CommunityTab == "Report Setup") {
+            await expectToBeDisplayed(
+                await this.getCommunityPanel(CommunityPanel),
+                CommunityPanel
+            );
+        } else if (CommunityTab == "Email Setup") {
+            await expectToBeDisplayed(
+                await this.getCommunityPanel(CommunityPanel),
+                CommunityPanel
+            );
+        } else if (CommunityTab == "Calculation Setup") {
+            await expectToBeDisplayed(
+                await this.getCommunityPanel2(CommunityPanel),
+                CommunityPanel
+            );
+        } else if (CommunityTab == "Contact Setup") {
+            await expectToBeDisplayed(
+                await this.getCommunityPanel3(CommunityPanel),
+                CommunityPanel
+            );
+        } else if (CommunityTab == "Service Offerings") {
+            await expectToBeDisplayed(
+                await this.getCommunityPanel2(CommunityPanel),
+                CommunityPanel
+            );
+        }
+    }
+
+    /////
+    // async openCommunityTabPanel() {
+
+    // }
 }
 
 export default new CommunityMgmt();

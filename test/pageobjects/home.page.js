@@ -34,7 +34,7 @@ import {
   expectToContainText,
   getTheURL
 } from "../helpers/customcommands";
-
+import { default as homeLocators } from "../locators/home.locators";
 import { default as BasePage } from "./base.page";
 const allureReporter = require("@wdio/allure-reporter").default;
 const assert = require("assert");
@@ -43,6 +43,7 @@ const EXTRA_WAIT_FOR_TIMEOUT = 120000;
 
 
 class HomePage extends BasePage {
+
   get productList() {
     return $("=Products List");
   }
@@ -689,7 +690,7 @@ class HomePage extends BasePage {
   get buyersDC() {
     return $('//a[@href="/dc__buyer_list.aspx"]');
   }
-  get serchBox() {
+  get searchBox() {
     return $("#txtSearchPhrase");
   }
   get buyerStatusDD() {
@@ -2228,8 +2229,6 @@ class HomePage extends BasePage {
 
   async clickOnViewButton() {
     await waitAndClick(await this.gladesViewbtn, "Glades view button");
-
-    // await closePageWindow();
     await switchCloseWindow("BuyerReportPopup");
   }
 
@@ -2581,8 +2580,8 @@ class HomePage extends BasePage {
     try {
       //const url = await getTheURL();
       //if ((url).indexOf("dc__flooring_selector.aspx") == -1) {
-        await (await this.buyersDC).scrollIntoView();
-        await waitAndClick(await this.buyersDC, "buyers DC");
+      await (await this.buyersDC).scrollIntoView();
+      await waitAndClick(await this.buyersDC, "buyers DC");
       // } else {
       //   console.log("STEP SKIPPED-url------------- " + url)
       // }
@@ -2611,7 +2610,7 @@ class HomePage extends BasePage {
   }
 
   async searchCommunity(Community_Name = "Westford 3s PH") {
-    await sendKeys(await this.serchBox, Community_Name, "search Box Buyers");
+    await sendKeys(await homeLocators.searchBox, Community_Name, "search Box Buyers");
     await waitAndClick(await this.searchGo, "Search Go");
   }
 
@@ -2623,7 +2622,7 @@ class HomePage extends BasePage {
   async searchPendingCommunity(buyerStatus, communityName) {
     await selectByTxt(await this.buyerStatusDD, buyerStatus, "Status dropdown");
     await pauseBrowser(250); // 
-    await sendKeys(await this.serchBox, communityName, "search Box Buyers");
+    await sendKeys(await this.searchBox, communityName, "search Box Buyers");
 
     await waitAndClick(await this.searchGo, "Search Go");
   }
@@ -3080,11 +3079,23 @@ class HomePage extends BasePage {
     await waitAndClick(await this.commmunitiesCM, "commmunities link in CommMgmt");
   }
 
-  async setValueToCommunitiesSearchBox(Community_Name) {
-    await sendKeys(await this.serchBox, Community_Name, Community_Name);
+  async setValueToCommunitiesSearchBox(Community_Name = "westford 3s") {
+    await sendKeys(await this.searchBox, Community_Name, Community_Name);
     await waitAndClick(await this.searchGo, "search go");
     await waitForDisappear(await this.LoadingGif);
     await waitAndClick(await this.openButton2, "open button");
+  }
+
+
+  async setValueToCommunitiesSearchBoxCopy(copyComm) {
+
+    if (await browser.sharedStore.get("copyCommunityName")) {
+      const cpComm = await browser.sharedStore.get("copyCommunityName")
+      await this.setValueToCommunitiesSearchBox(cpComm);
+    }
+    else {
+      await this.setValueToCommunitiesSearchBox(copyComm);
+    }
   }
 
   async clickingOnCommunityTab(CommunityTab) {
@@ -3125,7 +3136,7 @@ class HomePage extends BasePage {
       );
     }
   }
-
+  
   async clickingOnAddNewContactLink() {
     await waitAndClick(await this.addNewContact, "Add New Contact link");
   }
@@ -3249,7 +3260,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnCopyUtilityCM() {
-    await waitAndClick(await this.copyUtilityCM, "copying utility");
+    await waitAndClick(await this.copyUtilityCM, "Copy Utility");
   }
 
   async clickingOnFlooringExtraRules() {

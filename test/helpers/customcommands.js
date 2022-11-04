@@ -646,7 +646,6 @@ module.exports = {
 
     },
 
-
     waitUntilElementIsDisplayed: async function (element, elementLabel = '', takeScreenshot = true) {
         try {
             await browser.waitUntil(async () => await element.isDisplayed(), {
@@ -714,6 +713,7 @@ module.exports = {
         try {
             return await browser.getWindowHandles();
         } catch (err) {
+            console.error(err);
             return await browser.getWindowHandle();
         }
     },
@@ -800,11 +800,10 @@ module.exports = {
 
             //await expect(browser).toHaveUrlContaining(urlText);
             chaiExpect(await browser.getUrl()).to.include(urlText)
-
             allureReporter.addStep('URL contains: ' + urlText, await getScreenshot(), 'passed');
-
             await browser.closeWindow();
             await browser.switchToWindow(handles[0]);
+
         } catch (error) {
             console.error("switchCloseWindow:: " + error.message)
             await browser.switchToWindow(handles[0]);
@@ -813,6 +812,6 @@ module.exports = {
 
     async quitBrowser(label = "") {
         await browser.closeWindow();
-        console.log(label + "-browser closed-")
+        console.log(label + "-browserClosed-")
     }
 }

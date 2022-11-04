@@ -1,80 +1,84 @@
-import { Given, When, Then } from "@cucumber/cucumber";
-import { pauseBrowser } from "../helpers/customcommands";
-import CommunityMgmtPage from "../pageobjects/CommunityMgmt.page";
+import { Then } from "@cucumber/cucumber";
+import communityMgmtPage from "../pageobjects/CommunityMgmt.page";
 
 Then(/^verify 'Community Status' checkbox to 'Include in Open Communities' is Checked$/, async function () {
-  await CommunityMgmtPage.isCommStatusChecked();
+  await communityMgmtPage.isCommStatusChecked();
 });
 
 Then(/^Save button is clicked and verify new community_name in sub-heading$/, async function () {
-  await CommunityMgmtPage.saveCommunity();
+  await communityMgmtPage.saveCommunity();
 });
 
 Then(/^Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'$/, async function () {
-  await CommunityMgmtPage.openCuttoffInfoPage()
-  await CommunityMgmtPage.cuttoffInfo()
+  await communityMgmtPage.openCuttoffInfoPage()
+  await communityMgmtPage.cuttoffInfo()
 });
 
 Then(/^validate 'Use The Whole House Carpet Efficiency Mode' option selected at 'yes'$/, async function () {
-  await CommunityMgmtPage.isWHCEfficiencySelect();
+  await communityMgmtPage.isWHCEfficiencySelect();
 });
 
 Then(/^Save the Standard Products to the community$/, async function () {
-  await CommunityMgmtPage.saveCommunityStandards()
+  await communityMgmtPage.saveCommunityStandards()
 });
 
 Then(/^Community Flooring Group Setup Page under Communities is opened and Saved$/, async function () {
-  await CommunityMgmtPage.clickFlooringGroupSetupLink();
+  await communityMgmtPage.clickFlooringGroupSetupLink();
 });
 
 Then(/^The Flooring Rooms page is Saved$/, async function () {
-  await CommunityMgmtPage.saveRoomStandards();
+  await communityMgmtPage.saveRoomStandards();
 });
 
 Then(/^Community Ready for Buyers Status - Set to Ready$/, async function () {
-  await CommunityMgmtPage.communityReady();
+  await communityMgmtPage.communityReady();
 });
 
 Then(/^CW Suppression flag - Set to Inactive if it is not set already$/, async function () {
-  await CommunityMgmtPage.CWSuppressionDeactivate();
+  await communityMgmtPage.CWSuppressionDeactivate();
 });
 
 Then(/^Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms$/, async function (productTable) {
-  await CommunityMgmtPage.takeOffsSetup(productTable);
+  await communityMgmtPage.takeOffsSetup(productTable);
 });
 
 Then(/^Product Control by Area for floor plan is saved for the TakeOffs$/, async function () {
-  await CommunityMgmtPage.productControl();
+  await communityMgmtPage.productControl();
 });
 
 Then(/^verified the Configured Room (.+) on the Alternate Room Configurations page$/, async function (altRoomTest) {
-  await CommunityMgmtPage.altRoomConfigSaved(altRoomTest)
+  await communityMgmtPage.altRoomConfigSaved(altRoomTest)
 });
 
 Then(/^the specifications are saved, the Alternate Room has been configured$/, async function () {
-  await CommunityMgmtPage.altRoomSpecsSaved()
+  await communityMgmtPage.altRoomSpecsSaved()
 });
 
 Then(/^a new homesite is created with the given attributes$/, async function (dt) {
-  await CommunityMgmtPage.createHomesite(dt)
+  await communityMgmtPage.createHomesite(dt)
 });
 
 Then(/^a new Buyer is created with corresponding attributes$/, async function (dt) {
-  await CommunityMgmtPage.createNewBuyer(dt)
+  await communityMgmtPage.createNewBuyer(dt)
 });
 
 Then(/^the new Flooring Design Scenario is shown$/, async function () {
-  await CommunityMgmtPage.newDesignScenario()
+  await communityMgmtPage.newDesignScenario()
 });
 
 Then(/^Adjustments are applied with reason to the room$/, async function () {
-  await CommunityMgmtPage.addAdjustments()
+  await communityMgmtPage.addAdjustments()
 });
 
 Then(/^Additional Items on the Design Scenario page is confirmed$/, async function () {
-  await CommunityMgmtPage.validateAddlItemsBlock()
+  await communityMgmtPage.validateAddlItemsBlock()
 });
 
 Then(/^Check the attributes on the downloaded quote: QuoteID, TotalAmount, Additional item attributes$/, async function () {
-  await CommunityMgmtPage.validateDownloadedQuoteValues()
+  await communityMgmtPage.validateDownloadedQuoteValues()
 });
+
+// Then(/^(.+) panel for (.+) tab is displayed in the Community Home page$/, async function (CommunityPanel, CommunityTab) {
+//   await communityMgmtPage.openCommunityTabPanel(CommunityPanel, CommunityTab);
+
+// })
