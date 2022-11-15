@@ -460,11 +460,11 @@ When(/^Complete Quote or Buyers page link under Accounting Menu is clicked$/, as
 When(/^the Go button is clicked in the complete quote buyer page$/, async function () {
     await HomePage.clickOnGoButton();
 })
-Then(/^a complete quote for the buyers displayed$/, async function () {
+Then(/^Complete Quotes list for the buyers displayed$/, async function () {
     await HomePage.validateCompleteQuoteIsDisplayed();
 })
 
-Then(/^click first View button in glades list$/, async function () {
+Then(/^click first View button in Complete Quotes list$/, async function () {
     await HomePage.clickOnViewButton()
 })
 
@@ -789,7 +789,7 @@ When(/^the link for the first tracer diagram listed is clicked in the Buyer Repo
     await HomePage.clickingOnFirstTracerDiagram();
 })
 Then(/^A new window for displaying tracer diagram selected from Buyer Report page is loaded$/, async function () {
-    await HomePage.closeTracerDiagrm();    
+    await HomePage.closeTracerDiagrm();
 })
 When(/^the Current Quote link for (.+) service offering is clicked in the buyer info page$/, async function (Service_Offering) {
     await HomePage.clickingOnCurrentQuoteLinkfor(Service_Offering);

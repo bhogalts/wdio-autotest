@@ -117,7 +117,7 @@ Feature: End-to-End Flooring Test-Suite
 	# 		| dummy_Community_Id |
 	# 		| 3874               |
 
-	@E2E @EE08  @wip
+	@E2E @EE08 @wip
 	Scenario Outline: EE08_Create_Homesite_For_The_Community
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
@@ -149,18 +149,18 @@ Feature: End-to-End Flooring Test-Suite
 			| dummy_Community_Id |
 			| 3854               |
 
-	@E2E @EE10  @wip
+	@E2E @EE10 @wip
 	Scenario Outline: EE10_Add_Additional_Items_And_Adjustments_To_The_Room_Editor_Page
 		# #if no value passed to color and grout-->they are picked randomly
 		# Given the Add New Item button is clicked in the Additional Items tab of the flooring room editor page
 		#Then the Additional Items Editor field is displayed in the flooring room editor page
 		When Additional items have been added to the room editor page
 		Then Additional Items on the Design Scenario page is confirmed
-	@E2E @EE11  @wip
+	@E2E @EE11 @wip
 	Scenario Outline: EE11_Apply_Adjustments_to_The_Rooms
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
 		Then Adjustments are applied with reason to the room
-	@E2E @EE12 @wip
+	@E2E @EE12 @wip1
 	Scenario Outline: EE12_Validate_View_Quote_Report_Entries_For_The_Design_Scenario
 		#Given Buyers Page link under Design Center Menu is clicked
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario

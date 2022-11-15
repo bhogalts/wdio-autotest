@@ -448,6 +448,10 @@ export default {
     get CompleteQuoteDisplayed() {
         return $("//*[@id='searchResults']/div[2]/table[1]/tbody/tr[2]");
     },
+    
+    get CompleteQuoteDiv() {
+        return $("div[class='grid']");
+    },
     get setCutoffDate() {
         return $("//a[text()='Set Cut-off Date']");
     },

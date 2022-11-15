@@ -73,7 +73,6 @@ module.exports = {
             } else
                 allureReporter.addStep("new window is closed", await getScreenshot(), 'passed')
 
-
         } catch (error) {
             await browser.switchToWindow(handles[0]);
             allureReporter.addStep("switched window - error: " + error.message, "", 'failed')
@@ -85,6 +84,22 @@ module.exports = {
             return await browser.getUrl();
         } catch (err) {
             console.errot(err)
+        }
+    },
+
+    async setSharedStore(key, val) {
+        try {
+            await browser.sharedStore.set(key, val)  // share-store service - added community name    
+        } catch (error) {
+            console.error(error);
+        }
+    },
+
+    async getSharedStore(key) {
+        try {
+            await browser.sharedStore.get(key)
+        } catch (error) {
+            console.error(error);
         }
     },
 
@@ -324,6 +339,22 @@ module.exports = {
         }
 
     },
+    elmIsChecked: async function (element, elementLabel) {
+        try {
+            if (await element.isChecked) {
+                expect(element).toBeChecked();
+                allureReporter.addStep(elementLabel + "-- is checked", "", 'passed');
+                return true
+            } else {
+                return false
+            }
+
+
+        } catch (error) {
+            allureReporter.addStep("isChecked() -- error.message: " + error.message, "", 'failed');
+        }
+    },
+
 
     isChecked: async function (element, elementLabel) {
         try {
@@ -438,10 +469,28 @@ module.exports = {
         }
     },
 
-    expectToContainText: async function (title, text) {
+    expectToContainText: async function (title, str) {
         try {
-            chaiExpect(title).to.include(text);
+            chaiExpect(title).to.include(str);
             allureReporter.addStep(title + " is displayed", await getScreenshot(), 'passed');
+        } catch (error) {
+            allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
+        }
+    },
+
+    expectToBeEqual: async function (title, str) {
+        try {
+            chaiExpect(title).to.be.equal(str);
+            allureReporter.addStep(title + '=' + str + ' validated', "", 'passed');
+        } catch (error) {
+            allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
+        }
+    },
+
+    expectToBeTrue: async function (val) {
+        try {
+            chaiExpect(val).to.true;
+            allureReporter.addStep(val + ' validated \'true\'', "", 'passed');
         } catch (error) {
             allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
         }
@@ -456,6 +505,15 @@ module.exports = {
             allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
         }
     },
+    expectElmChecked: async function (element) {
+        try {
+            chaiExpect(element).to.be.isChecked(text);
+            allureReporter.addStep(text + " is dispalyed", "", 'passed');
+        } catch (error) {
+            allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
+        }
+    },
+
 
     expectPromiseToContainText: async function (title, text) {
         try {
@@ -795,7 +853,7 @@ module.exports = {
     async switchCloseWindow(urlText) {
         try {
             const handles = await browser.getWindowHandles();
-            //console.log('handles.count ------------ ' + handles.length);
+           // console.log('handles.length ------------ ' + handles.length);
             await browser.switchToWindow(handles[1]); // new tab
 
             //await expect(browser).toHaveUrlContaining(urlText);

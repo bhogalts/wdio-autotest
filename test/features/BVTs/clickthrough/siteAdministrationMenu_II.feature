@@ -63,7 +63,7 @@ Feature: HDS Site Administration Menu_II Test-Suite
 		Then Edge Types Edit Modal displayed
 		And Close "EditEdgeType" Modal
 
-	@tc:SA_104 @clickthrough @bvt @siteAdmin10
+	@tc:SA_104 @clickthrough @bvt @siteAdmin
 	Scenario: SA_II_08_Verify_Site_Admin_Edge_Types_page_Close_Subscribers_Modal
 		#Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked
@@ -72,7 +72,7 @@ Feature: HDS Site Administration Menu_II Test-Suite
 		Then Edge Type Subscribers Modal displayed
 		And Close "SubsEdgeType" Modal
 
-	@tc:SA_105 @clickthrough @siteAdmin10
+	@tc:SA_105 @clickthrough @siteAdmin
 	Scenario: SA_II_09_Verify_Site_Admin_Edge_Types_page
 		#Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked

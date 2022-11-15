@@ -32,8 +32,18 @@ import {
   closePageWindowUrl,
   waitExtraAndClick,
   expectToContainText,
-  getTheURL
+  getTheURL,
+  setSharedStore,
+  expectToBeEqual,
+  elmIsChecked,
+  isElmExisting,
+  getValueOfElement,
+  getSharedStore,
+  expectToBeTrue,
+  expectToContainTextFF,
+
 } from "../helpers/customcommands";
+import communityLocators from "../locators/community.locators";
 import { default as homeLocators } from "../locators/home.locators";
 import { default as BasePage } from "./base.page";
 const allureReporter = require("@wdio/allure-reporter").default;
@@ -1314,9 +1324,95 @@ class HomePage extends BasePage {
   }
 
 
+  //# getters-Setters
+
+  get() {
+    return this.commID;
+  }
+  set(commID) {
+    return this.commID = commID;
+  }
+
+  get() {
+    return this.commName;
+  }
+  set(commName) {
+    return this.commName = commName;
+  }
+  get() {
+    return this.txtDateOpened;
+  }
+  set(txtDateOpened) {
+    return this.txtDateOpened = txtDateOpened;
+  }
+  get() {
+    return this.txtFlooringMargin;
+  }
+  set(txtFlooringMargin) {
+    return this.txtFlooringMargin = txtFlooringMargin;
+  }
+
+  get() {
+    return this.optCWCalculationType__GrossProfit;
+  }
+  set(optCWCalculationType__GrossProfit) {
+    return this.optCWCalculationType__GrossProfit = optCWCalculationType__GrossProfit;
+  }
+
+  get() {
+    return this.txtCWMargin;
+  }
+  set(txtCWMargin) {
+    return this.txtCWMargin = txtCWMargin;
+  }
+  get() {
+    return this.txtFlooringBP;
+  }
+  set(txtFlooringBP) {
+    return this.txtFlooringBP = txtFlooringBP;
+  }
+  get() {
+    return this.ddlServiceOfferingIsRequired_CW;
+  }
+  set(ddlServiceOfferingIsRequired_CW) {
+    return this.ddlServiceOfferingIsRequired_CW = ddlServiceOfferingIsRequired_CW;
+  }
+  get() {
+    return this.ddlServiceOfferingIsRequired_Fl;
+  }
+  set(ddlServiceOfferingIsRequired_Fl) {
+    return this.ddlServiceOfferingIsRequired_Fl = ddlServiceOfferingIsRequired_Fl;
+  }
+
+  get() {
+    return this.ddlServiceOfferingIsRequired_LO;
+  }
+  set(ddlServiceOfferingIsRequired_LO) {
+    return this.ddlServiceOfferingIsRequired_LO = ddlServiceOfferingIsRequired_LO;
+  }
+  get() {
+    return this.chkUseHDS_CW;
+  }
+  set(chkUseHDS_CW) {
+    return this.chkUseHDS_CW = chkUseHDS_CW;
+  }
+  get() {
+    return this.chkUseHDS_Fl;
+  }
+  set(chkUseHDS_Fl) {
+    return this.chkUseHDS_Fl = chkUseHDS_Fl;
+  }
+
+  get() {
+    return this.txtCommunityName;
+  }
+  set(txtCommunityName) {
+    return this.txtCommunityName = txtCommunityName;
+  }
 
 
 
+  //#endregion
 
   //////////////////////////
 
@@ -2228,13 +2324,13 @@ class HomePage extends BasePage {
   }
 
   async clickOnViewButton() {
-    await waitAndClick(await this.gladesViewbtn, "Glades view button");
+    await waitAndClick(await this.gladesViewbtn, "view button");
     await switchCloseWindow("BuyerReportPopup");
   }
 
   async validateCompleteQuoteIsDisplayed() {
     await waitForDisappear(await this.redLoading);
-    await expectToBePresent(await this.CompleteQuoteDisplayed, "Complete Quotes viewed");
+    await expectToBePresent(await homeLocators.CompleteQuoteDiv, "Complete Quote list viewed");
   }
 
   async clickingOnSetCutoffDate() {
@@ -3086,6 +3182,10 @@ class HomePage extends BasePage {
     await waitAndClick(await this.openButton2, "open button");
   }
 
+  async getCommID() {
+    this.commID = (await getTheURL()).replace(/\D/g, ""); // 3590
+    await setSharedStore("commID", this.commID);
+  }
 
   async setValueToCommunitiesSearchBoxCopy(copyComm) {
 
@@ -3105,38 +3205,145 @@ class HomePage extends BasePage {
 
   async validatePanelForCommunityTabIsDisplayed(CommunityPanel, CommunityTab) {
     if (CommunityTab == "Community Setup") {
-      await expectToBeDisplayed(
-        await this.getCommunityPanel(CommunityPanel),
-        CommunityPanel
-      );
+      await expectToBeDisplayed(await this.getCommunityPanel(CommunityPanel), CommunityPanel);
+
     } else if (CommunityTab == "Report Setup") {
-      await expectToBeDisplayed(
-        await this.getCommunityPanel(CommunityPanel),
-        CommunityPanel
-      );
+      await expectToBeDisplayed(await this.getCommunityPanel(CommunityPanel), CommunityPanel);
+
     } else if (CommunityTab == "Email Setup") {
-      await expectToBeDisplayed(
-        await this.getCommunityPanel(CommunityPanel),
-        CommunityPanel
-      );
+      await expectToBeDisplayed(await this.getCommunityPanel(CommunityPanel), CommunityPanel);
     } else if (CommunityTab == "Calculation Setup") {
-      await expectToBeDisplayed(
-        await this.getCommunityPanel2(CommunityPanel),
-        CommunityPanel
-      );
+      await expectToBeDisplayed(await this.getCommunityPanel2(CommunityPanel), CommunityPanel);
     } else if (CommunityTab == "Contact Setup") {
-      await expectToBeDisplayed(
-        await this.getCommunityPanel3(CommunityPanel),
-        CommunityPanel
-      );
+      await expectToBeDisplayed(await this.getCommunityPanel3(CommunityPanel), CommunityPanel);
     } else if (CommunityTab == "Service Offerings") {
-      await expectToBeDisplayed(
-        await this.getCommunityPanel2(CommunityPanel),
-        CommunityPanel
-      );
+      await expectToBeDisplayed(await this.getCommunityPanel2(CommunityPanel), CommunityPanel);
     }
   }
-  
+
+  async storeCommData(CommunityTab) {
+
+    try {
+      if (CommunityTab == "Community Setup") {
+
+        this.commName = await getValueOfElement(await communityLocators.txtCommunityName)
+        await setSharedStore('txtCommunityName', this.commName)
+        console.log("txtCommunityName -------- : " + this.commName)
+
+        this.txtDateOpened = await getValueOfElement(await communityLocators.txtDateOpened)
+        await setSharedStore('txtDateOpened', this.txtDateOpened)
+
+      } else if (CommunityTab == "Report Setup") {
+        if (await isElmExisting(await communityLocators.txtFlooringSelectorDisclosure))
+          await expectToBePresent(await communityLocators.txtFlooringSelectorDisclosure, "floor setup txtFlooringSelectorDisclosure")
+
+      } else if (CommunityTab == "Email Setup") {
+        //await expectToBePresent(await communityLocators.txtEmailSubjectForBuyerReports, "txtEmailSubjectForBuyerReports")
+        //await expectToBePresent(await communityLocators.txtEmailTemplateForBuyerReports, "txtEmailTemplateForBuyerReports")
+      } else if (CommunityTab == "Calculation Setup") {
+        this.txtFlooringMargin = await getValueOfElement(await communityLocators.txtFlooringMargin)
+        await setSharedStore("txtFlooringMargin", this.txtFlooringMargin)
+
+        if (await elmIsChecked(await communityLocators.optCWCalculationType__GrossProfit)) {
+          this.optCWCalculationType__GrossProfit = true
+          await setSharedStore("optCWCalculationType__GrossProfit", this.optCWCalculationType__GrossProfit)
+        }
+        this.txtCWMargin = await getValueOfElement(await communityLocators.txtCWMargin)
+        await setSharedStore("txtCWMargin", this.txtCWMargin)
+        this.txtFlooringBP = await getValueOfElement(await communityLocators.txtFlooringBP)
+        await setSharedStore("txtFlooringBP", this.txtFlooringBP)
+
+      } else if (CommunityTab == "Contact Setup") {
+        await expectToBePresent(await communityLocators.grdContactscboContact, "txtEmailSubjectForBuyerReports")
+
+      } else if (CommunityTab == "Service Offerings") {
+
+        this.ddlServiceOfferingIsRequired_CW = await getValueOfElement(await communityLocators.ddlServiceOfferingIsRequired_CW)
+        await setSharedStore("ddlServiceOfferingIsRequired_CW", this.ddlServiceOfferingIsRequired_CW)
+
+        this.ddlServiceOfferingIsRequired_Fl = await getValueOfElement(await communityLocators.ddlServiceOfferingIsRequired_Fl)
+        await setSharedStore("ddlServiceOfferingIsRequired_Fl", this.ddlServiceOfferingIsRequired_Fl)
+
+        this.ddlServiceOfferingIsRequired_LO = await getValueOfElement(await communityLocators.ddlServiceOfferingIsRequired_LO)
+
+        await setSharedStore("ddlServiceOfferingIsRequired_LO", this.ddlServiceOfferingIsRequired_LO)
+
+        if (elmIsChecked(await communityLocators.chkUseHDS_CW)) {
+          this.chkUseHDS_Fl = true;
+          await setSharedStore("chkUseHDS_CW", this.chkUseHDS_Fl)
+        }
+        if (elmIsChecked(await communityLocators.chkUseHDS_Fl)) {
+          this.chkUseHDS_Fl = true
+          await setSharedStore("chkUseHDS_Fl", this.chkUseHDS_Fl)
+        }
+
+      }
+    } catch (error) {
+
+    }
+  }
+
+  async compareStoredCommData(CommunityPanel, CommunityTab) {
+
+    try {
+      if (CommunityTab == "Community Setup") {
+        await expectToBeDisplayed(await this.getCommunityPanel(CommunityPanel), CommunityPanel);
+
+        await expectToContainTextFF(await getValueOfElement(await communityLocators.txtCommunityName), await browser.sharedStore.get("txtCommunityName"))
+        await expectToContainTextFF(await getValueOfElement(await communityLocators.txtDateOpened), await browser.sharedStore.get("txtDateOpened"))
+
+      } else if (CommunityTab == "Report Setup") {
+        await expectToBeDisplayed(await this.getCommunityPanel(CommunityPanel), CommunityPanel);
+        if (await isElmExisting(await communityLocators.txtFlooringSelectorDisclosure))
+          await expectToBePresent(await communityLocators.txtFlooringSelectorDisclosure, "floor setup txtFlooringSelectorDisclosure")
+
+      } else if (CommunityTab == "Email Setup") {
+        await expectToBeDisplayed(await this.getCommunityPanel(CommunityPanel), CommunityPanel);
+        await expectToBePresent(await communityLocators.txtEmailSubjectForBuyerReports, "txtEmailSubjectForBuyerReports")
+        await expectToBePresent(await communityLocators.txtEmailTemplateForBuyerReports, "txtEmailTemplateForBuyerReports")
+
+      } else if (CommunityTab == "Calculation Setup") {
+        await expectToBeDisplayed(await this.getCommunityPanel2(CommunityPanel), CommunityPanel);
+
+        await expectToBeEqual(await getValueOfElement(await communityLocators.txtFlooringMargin), await browser.sharedStore.get("txtFlooringMargin"));
+
+        //await expectToBeEqual(await getValueOfElement(await communityLocators.optCWCalculationType__GrossProfit), await browser.sharedStore.get("optCWCalculationType__GrossProfit"));
+
+        if (await (elmIsChecked(await communityLocators.optCWCalculationType__GrossProfit))) {
+          //this.optCWCalculationType__GrossProfit = true
+          await expectToBeTrue(await browser.sharedStore.get("optCWCalculationType__GrossProfit"))
+        }
+
+        await expectToBeEqual(await getValueOfElement(await communityLocators.txtCWMargin), await browser.sharedStore.get("txtCWMargin"));
+        await expectToBeEqual(await getValueOfElement(await communityLocators.txtFlooringBP), await browser.sharedStore.get("txtFlooringBP"));
+
+      } else if (CommunityTab == "Contact Setup") {
+        await expectToBeDisplayed(await this.getCommunityPanel3(CommunityPanel), CommunityPanel);
+        await expectToBePresent(await communityLocators.grdContactscboContact, "txtEmailSubjectForBuyerReports")
+
+      } else if (CommunityTab == "Service Offerings") {
+        await expectToBeDisplayed(await this.getCommunityPanel2(CommunityPanel), CommunityPanel);
+
+        await expectToBeEqual(await getValueOfElement(await communityLocators.ddlServiceOfferingIsRequired_CW), await browser.sharedStore.get("ddlServiceOfferingIsRequired_CW"))
+        await expectToBeEqual(await getValueOfElement(await communityLocators.ddlServiceOfferingIsRequired_Fl), await browser.sharedStore.get("ddlServiceOfferingIsRequired_Fl"))
+        await expectToBeEqual(await getValueOfElement(await communityLocators.ddlServiceOfferingIsRequired_LO), await browser.sharedStore.get("ddlServiceOfferingIsRequired_LO"))
+
+        if (elmIsChecked(await communityLocators.chkUseHDS_CW)) {
+          //this.chkUseHDS_Fl = true;
+          await expectToBeTrue(await browser.sharedStore.get("chkUseHDS_CW"))
+        }
+        if (elmIsChecked(await communityLocators.chkUseHDS_Fl)) {
+          //this.chkUseHDS_Fl = true
+          await expectToBeTrue(await browser.sharedStore.get("chkUseHDS_Fl"))
+        }
+
+      }
+    } catch (error) {
+
+      console.error(error);
+    }
+  }
+
   async clickingOnAddNewContactLink() {
     await waitAndClick(await this.addNewContact, "Add New Contact link");
   }

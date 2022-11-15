@@ -1,5 +1,6 @@
 import { Then } from "@cucumber/cucumber";
 import communityMgmtPage from "../pageobjects/CommunityMgmt.page";
+import homePage from "../pageobjects/home.page";
 
 Then(/^verify 'Community Status' checkbox to 'Include in Open Communities' is Checked$/, async function () {
   await communityMgmtPage.isCommStatusChecked();
@@ -77,8 +78,11 @@ Then(/^Additional Items on the Design Scenario page is confirmed$/, async functi
 Then(/^Check the attributes on the downloaded quote: QuoteID, TotalAmount, Additional item attributes$/, async function () {
   await communityMgmtPage.validateDownloadedQuoteValues()
 });
+Then(/^Store the data from the Community info page for different Tabs (.+)$/, async function (commTab) {
+  await homePage.storeCommData(commTab)
+});
 
-// Then(/^(.+) panel for (.+) tab is displayed in the Community Home page$/, async function (CommunityPanel, CommunityTab) {
-//   await communityMgmtPage.openCommunityTabPanel(CommunityPanel, CommunityTab);
+Then(/^validate the copied community_C2 (.+) for (.+) tab against the copy from community_C1$/, async function (CommunityPanel, CommunityTab) {
+  await homePage.compareStoredCommData(CommunityPanel, CommunityTab);
 
-// })
+})

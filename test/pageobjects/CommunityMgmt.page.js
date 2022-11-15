@@ -1541,7 +1541,7 @@ class CommunityMgmt extends BasePage {
 
                     const pdfFolder = path.join(__dirname, '../../projectDownloads/floorQuote')
                     //// C:\ILG\qa\hds-wdio-tests\projectDownloads\floorQuote
-                    
+
                     robot.typeString(pdfFolder);  // 15 sec to type
 
                     await pauseBrowser(2000)
@@ -1643,7 +1643,7 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await commLocators.ckbCreateNewComm, "ckbCreateNewComm");
         await waitAndClick(await commLocators.chkStandardProducts, "chkStandardProducts")
 
-        this.copyCommunityName = await getTextOfElement(await commLocators.lblCommunityName) + "_" + this.randText() + "_" + day + "_CopyUty";
+        this.copyCommunityName = await getTextOfElement(await commLocators.lblCommunityName) + " " + this.randText() + "_" + day + "_CopyUtility";
         await sendKeys(await commLocators.txtNewCommunityName, this.copyCommunityName)
         await sendKeys(await commLocators.txtNewCommunityId, "CCU_" + this.randomNum(100))
 
@@ -1652,12 +1652,10 @@ class CommunityMgmt extends BasePage {
 
         await browser.sharedStore.set("copyCommunityName", this.copyCommunityName);
 
-        // await pauseBrowser(60000)
     }
     getDateMonth() {
         const date = new Date(Date.now());
         return date.getDate() + date.toLocaleString('en-US', { month: 'short' });
-
     }
 
     async verifyCopyCommunityInfo() {
@@ -1667,45 +1665,6 @@ class CommunityMgmt extends BasePage {
         }
     }
     /////
-    async clickingOnCommunityTab(CommunityTab) {
-        await waitAndClick(await this.getCommunityTab(CommunityTab), CommunityTab);
-        await pauseBrowser(500);
-    }
-
-    async validatePanelForCommunityTabIsDisplayed(CommunityPanel, CommunityTab) {
-        if (CommunityTab == "Community Setup") {
-            await expectToBeDisplayed(
-                await this.getCommunityPanel(CommunityPanel),
-                CommunityPanel
-            );
-        } else if (CommunityTab == "Report Setup") {
-            await expectToBeDisplayed(
-                await this.getCommunityPanel(CommunityPanel),
-                CommunityPanel
-            );
-        } else if (CommunityTab == "Email Setup") {
-            await expectToBeDisplayed(
-                await this.getCommunityPanel(CommunityPanel),
-                CommunityPanel
-            );
-        } else if (CommunityTab == "Calculation Setup") {
-            await expectToBeDisplayed(
-                await this.getCommunityPanel2(CommunityPanel),
-                CommunityPanel
-            );
-        } else if (CommunityTab == "Contact Setup") {
-            await expectToBeDisplayed(
-                await this.getCommunityPanel3(CommunityPanel),
-                CommunityPanel
-            );
-        } else if (CommunityTab == "Service Offerings") {
-            await expectToBeDisplayed(
-                await this.getCommunityPanel2(CommunityPanel),
-                CommunityPanel
-            );
-        }
-    }
-
     /////
     // async openCommunityTabPanel() {
 
