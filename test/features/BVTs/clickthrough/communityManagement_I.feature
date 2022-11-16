@@ -171,7 +171,7 @@ Feature: Community_Management_I Test-Suite
 
 	#CM - Open - Standards Setup - Edit
 	#127
-	@tc:2194 @clickthrough
+	@tc:2194 @clickthrough @communityManagement
 	Scenario Outline: CM_I_14_Verify_Community_Standard_Setup_page_edit_Prod
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -198,7 +198,7 @@ Feature: Community_Management_I Test-Suite
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-	#CM - Open - Standards Setup - Flring Stndard prods (tab)
+	#CM - Open - Standards Setup - Flooring Standard products (tab)
 	#130
 	@tc:2196 @clickthrough @communityManagement @bvt
 	Scenario Outline: CM_I_17_Verify_Community_Standard_Setup_page_Flooring_Tab(3)
@@ -309,7 +309,7 @@ Feature: Community_Management_I Test-Suite
 
 	#CM - Open - LifeStyle Options   -  Plan Export - View Options
 	#177
-	@tc:2204 @clickthrough @bvt
+	@tc:2204 @clickthrough @bvt @communityManagement
 	Scenario Outline: CM_I_25_Verify_Community_LSO_Plan_Export_ViewOption_button
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked

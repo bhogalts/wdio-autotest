@@ -81,7 +81,7 @@ Feature: HDS Site Administration Menu_II Test-Suite
 		Then Edit Subscribers List modal should only filter the Subscriber Name
 		And Close "SubsEdgeType" Modal
 
-	@tc:SA_106 @clickthrough @siteAdmin10
+	@tc:SA_106 @clickthrough @siteAdmin
 	Scenario: SA_II_10_Verify_Site_Admin_Edge_Types_Disable_Edge
 		Given HDS Home page is displayed
 		And Edge Types link under Site Administration Menu is clicked

@@ -26,7 +26,7 @@ Feature: HDS Product Management_II Test-Suite
 
 	### tested all pass above Tan
 	# 	#05EE
-	@tc:2113 @clickthrough @productManagement04
+	@tc:2113 @clickthrough @productManagement
 	Scenario: PM_II_03_Verify_Global_HDS_Catalog_Search_for_Style_Number
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -35,7 +35,7 @@ Feature: HDS Product Management_II Test-Suite
 		And verify the search filter products according to the given keyword for Style Number
 
 	#F70ACCE
-	@tc:2114 @clickthrough @bvt @productManagement04
+	@tc:2114 @clickthrough @bvt @productManagement
 	Scenario: PM_II_04_Verify_Global_HDS_Catalog_Search_for_Style_Type
 		Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
