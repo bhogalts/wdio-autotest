@@ -44,7 +44,7 @@ class QuotePage extends BasePage {
 
     async validateDownloadedFilesFor(expectedFileName) {
         await pauseBrowser(10000)
-        fs.readdirSync('./Reports/downloads/').forEach( file => {
+        fs.readdirSync('./Reports/downloads/').forEach(file => {
             if (file.includes(expectedFileName)) {
                 allureReporter.addStep('Validated that the Quote Reports ' + file + ' is downloaded successfully', 'passed')
             } else {
