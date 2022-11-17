@@ -3,7 +3,7 @@ const fsextra = require('fs-extra')
 const path = require('path')
 const fs = require('fs')
 var baseUrl = 'https://qa.homedesignsystems.com/';
-//var baseUrl          = 'https://uat.homedesignsystems.com';
+//var baseUrl = 'https://uat.homedesignsystems.com';
 const commands = require('./test/helpers/customcommands.js')
 const pactum = require('pactum');
 const { clear } = require('console');
@@ -11,7 +11,7 @@ const request = pactum.request;
 const response = pactum.response;
 
 
-const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results']
+const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results', './projectDownloads/floorQuote']
 
 global.downloadDir = path.join(__dirname, './Reports/downloads')
 
@@ -43,7 +43,7 @@ exports.config = {
     bail: 0,
     baseUrl: baseUrl,
     //waitforTimeout: 300000,
-    connectionRetryTimeout: 60000,
+    connectionRetryTimeout: 30000,
     connectionRetryCount: 3,
     //version: 'latest',  // browser version
     //services:u [browserService, 'shared-store']
@@ -163,7 +163,7 @@ exports.config = {
         // <string> (expression) only execute the features or scenarios with tags matching the expression
         tagExpression: '',
         // <number> timeout for step definitions
-        timeout: 60000,
+        timeout: 40000,
         // <boolean> Enable this config to treat undefined definitions as warnings.
         ignoreUndefinedDefinitions: false
     },
@@ -285,7 +285,7 @@ exports.config = {
     // ###############################                                      ##################################################
 
     // afterStep: async function (step, scenario, result) {
-    //     await browser.pause(5000)
+    //     await browser.pause(4000)
     // },
 
     // afterStep: function (test, scenario, { error, duration, passed }) {
