@@ -1,9 +1,9 @@
 const ASSERT = require('assert')
 const allureReporter = require('@wdio/allure-reporter').default
-const WAIT_FOR_TIMEOUT = 150000;  // 45000
-const WAIT_UNTIL_TIMEOUT = 150000;
-const WAIT_UNTIL_FILE_DOWNLOAD = 60000;
-const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 150000;
+const WAIT_FOR_TIMEOUT = 45000;  // 45000
+const WAIT_UNTIL_TIMEOUT = 45000;
+const WAIT_UNTIL_FILE_DOWNLOAD = 30000;
+const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 45000;
 const moment = require('moment');
 const fs = require('fs');
 const chaiExpect = require('chai').use(require('chai-as-promised')).expect;
@@ -196,9 +196,9 @@ module.exports = {
     },
 
     async javaScriptClick(element, elementLabel) {
-        let selector = "document.querySelector(" + element + ").click()";
+        let jscpt = "document.querySelector(" + element + ").click()";
         try {
-            browser.executeScript(selector);
+            browser.executeScript(jscpt);
             allureReporter.addStep("Clicked on Webelement: " + elementLabel, "", 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' Webelement is not Clickable after waiting for ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds', await getScreenshot(), 'failed');
