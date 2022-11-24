@@ -84,5 +84,14 @@ Then(/^Store the data from the Community info page for different Tabs (.+)$/, as
 
 Then(/^validate the copied community_C2 (.+) for (.+) tab against the copy from community_C1$/, async function (CommunityPanel, CommunityTab) {
   await homePage.compareStoredCommData(CommunityPanel, CommunityTab);
-
 })
+
+Then(/^disallow CWSupression and set Community_Ready_for_Buyers status Ready if not set already$/, async function () {
+  await communityMgmtPage.CWSuppressionDeactivate();
+  await communityMgmtPage.communityReady()
+  await communityMgmtPage.cmdSave()
+});
+
+Then(/^Store the values for Standard Setup page$/, async () => {
+  await homePage.storeStandardSetup()
+});

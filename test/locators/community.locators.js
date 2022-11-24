@@ -1,5 +1,589 @@
 export default {
 
+    get NewCommBtn() {
+        return $("(//span[@class='glyphicon glyphicon-plus'])[1]");
+    },
+    get comNewBtn() {
+        return $("//a[@id='_ctl0_body_hypNew']");
+    },
+    get floorPlanNoTxtBx() {
+        return $("//input[@id='_ctl0_body_txtPlanNumber']");
+    },
+    get floorPlanNameTxtBx() {
+        return $("//input[@id='_ctl0_body_txtPlanName']");
+    },
+    get floorPlanSqrFootTxtBx() {
+        return $("//input[@id='_ctl0_body_txtSquareFootage']");
+    },
+    get floorPlanBasePrceTxtBx() {
+        return $("//input[@id='_ctl0_body_txtBaseHomePrice']");
+    },
+    get builderNameDD() {
+        return $("//select[@id='cboBuilder']");
+    },
+    get commNameTxtbox() {
+        return $("//input[@id='txtCommunityName']");
+    },
+    get commIdTxtbox() {
+        return $("//input[@id='txtCommunityID']");
+    },
+    get commStatusChkbox() {
+        return $("//input[@name='_ctl0:body:chkIncludeInOpenList']");
+    },
+    get commCitytxbox() {
+        return $("#txtCommunityCity");
+    },
+    get commSaveBtn() {
+        return $("//button[@title='Save']");
+    },
+    get saveBtn() {
+        return $("(//button[normalize-space()='Save'])[1]");
+    },
+    get aSaveBtn() {
+        return $("(//*[normalize-space()='Save'])[1]");
+    },
+    get cmdSaveBtn() {
+        return $("#cmdSave");
+    },
+    get cmdSaveAnc() {
+        return $("#_ctl0_body_cmdSave");
+    },
+    get gpSetupDescTxtbx() {
+        return $("#_ctl0_body_txtCommunityGroupLabel");
+    },
+    get commContenth2() {
+        return $("//div[@id='content']//h2");
+    },
+    get commContenth2span() {
+        return $("span[id='_ctl0_body_lblHeading'] small");
+    },
+    get WHCEfficiencyRdBtn() {
+        return $("//input[@id='_ctl0_body_WHCEfficiencyRadioButton1']");  // WHCEfficiencyRadioButton yes option
+    },
+    get commReadyRdBtn() {
+        return $("#_ctl0_body_ReadyforBuyersRadioButton1");
+    },
+    get CWSuppressionDiv() {
+        return $("#_ctl0_body_divWarningCommunityCWSuppression");
+    },
+    get CWSuppressionDeactivateBtn() {
+        return $("//button[@id='_ctl0_body_btnCWSuppressionDeactivate']");
+    },
+    get CWSuppressionActivateBtn() {
+        return $("//button[@id='_ctl0_body_btnCWSuppressionActivate']");
+    },
+    get AddNewCutoffBtn() {
+        return $("(//a[normalize-space()='Add New Cutoff'])[1]");
+    },
+    get CutoffDesctxtBox() {
+        return $("//input[@id='_ctl0_body_txtCutoffDateDescription']");
+    },
+    get CutoffDispOrdertxtBox() {
+        return $("//input[@id='_ctl0_body_txtDisplayOrder']");
+    },
+    get AppliancesChkbox() {
+        return $("//span[normalize-space()='Appliances']/preceding::input[@type='checkbox']");
+    },
+    get CWSelectDD() {
+        return $("//select[@id='_ctl0_body_serviceOfferingList__ctl1_ddlServiceOfferingIsRequired']");
+    },
+    get lifestyleSelectDD() {
+        return $("//select[@id='_ctl0_body_serviceOfferingList__ctl3_ddlServiceOfferingIsRequired']");
+    },
+    get tabcommunitysetup() {
+        return $("//a[@id='tabcommunitysetup']");
+    },
+    //span[normalize-space()='Appliances']/preceding::input[@type="checkbox"]
+    get LoadingGif() {
+        return $("//h3[contains(text(),'Loading')]");
+    },
+    get ProcessingLoader() {
+        return $("(//td//div[@data-bind='visible: IsExpanded()']//div[1])[1]");
+    },
+    get greenDismissX() {
+        return $("//button[@data-notify='dismiss']");
+    },
+    get greeSuccessMsgAlert() {
+        return $("//span[@data-notify='message']");
+    },
+    get commServiceOfferTab() {
+        return $("//a[@id='tabserviceofferings']");
+    },
+    //////////
+    get contactSetupTab() {
+        return $("#tabcontactsetup");
+    },
+    get contactSetupDDd() {
+        return $("#_ctl0_body_grdContacts__ctl2_cboContact"); /// Katherine Hill
+    },
+    get addNewContactLink() {
+        return $("#_ctl0_body_btnAddNewContact");
+    },
+    get contactJobtitleDd() {
+        return $("#_ctl0_body_grdContacts__ctl3_cboJobTitle"); /// Project Manager
+    },
+    get contactSetupPMDd() {
+        return $("#_ctl0_body_grdContacts__ctl3_cboContact"); /// Andrea Urch
+    },
+
+    //////////
+
+
+    get searchPhraseTxt() {
+        return $("//input[@id='txtSearchPhrase']");
+    },
+    get searchGoBtn() {
+        return $("//a[@id='cmdSearch']");
+    },
+    get openCommBtn() {
+        return $("(//a[normalize-space()='Open'])[1]");
+    },
+    get communitiesCM() {
+        return $("//a[@href='/communitymanagement/community/list.aspx']");
+    },
+    get addProductBtn() {
+        return $("//button[@id='btn-product-list']")
+    },
+    get modalSearchBtn() {
+        return $("//a[@id='search-button']")
+    },
+    get standardsSetupLink() {
+        return $("//a[normalize-space()='Standards Setup']")
+    },
+    get flooringCarpetCatDD() {
+        return $("//select[@id='cboFlooringCategories']")
+    },
+    get searchLoading() {
+        return $("//div[@class='search-loading']")
+    },
+    get floorProductRdBtn() {
+        return $("(//input[@name='optSearchRadio'])[3]")  // select third radio btn
+    },
+    get prodApplyBtn() {
+        return $("//button[@id='buttonApplySearch']")
+    },
+    get prodColorRadBtn() {
+        return $("(//input[@type='radio'])[1]") // click second radio btn
+    },
+    get prodColorRadBtn2() {
+        return $("((//table[@data-bind='visible: ShowFlooringColors'])[2]//input[@type='radio'])[1]") // click second radio btn
+    },
+    get NSISellPricetxtBox() {
+        return $("//input[contains(@title,'The NSI Sell Price')]")
+    },
+    get NSISellPricetxtBox2() {
+        return $("(//input[contains(@title,'The NSI Sell Price')])[2]")
+    },
+    get padbackoutPriceTxtBox() {
+        return $("//input[@class='back-out-price form-control form-control-inline ko-jq-error']");
+    },
+    get sellPricetxtBox() {
+        return $("//span[normalize-space()='Sell Price:']/following::input[1]")
+    },
+    get sellPricetxtBox2() {
+        return $("(//span[normalize-space()='Sell Price:']/following::input[1])[2]")
+    },
+    get edgeTypeTab() {
+        return $("//a[@id='edge_tab']")
+    },
+    get edgeTypeDefaultRd3() {
+        return $("//input[@value='3']")
+    },
+    get edgeTypePremRd4() {
+        return $("//input[@value='4']")
+    },
+    get flooringGroupSetupLink() {
+        return $("//a[normalize-space()='Flooring Group Setup']")
+    },
+    get flooringBtn() {
+        return $("//a[@id='_ctl0_body_lvData_ctrl0_btnFlooring']")
+    },
+    get flooringTakeOffLnk() {
+        return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff']")
+    },
+    get flooringControlLnk() {
+        return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringControl']")
+    },
+    get floorPlansLink() {
+        return $("//a[normalize-space()='Floor Plans']")
+    },
+    get roomsBtn() {
+        return $("//td[@id='_ctl0_body_lvData_ctrl0_tdRooms']//a[1]")
+    },
+    get rooms2TxtBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl2_txtRoomName']")
+    },
+    get rooms3TxtBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl3_txtRoomName']")
+    },
+    get rooms4TxtBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl4_txtRoomName']")
+    },
+    get rooms5TxtBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl5_txtRoomName']")
+    },
+    get rooms6TxtBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl6_txtRoomName']")
+    },
+    get roomsSF2TxtBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl2_txtRoomSF']")
+    },
+    get roomsSF3TxtBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl3_txtRoomSF']")
+    },
+    get roomsSF4TxtBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl4_txtRoomSF']")
+    },
+    get roomsSF5TxtBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl5_txtRoomSF']")
+    },
+    get roomsSF6TxtBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl6_txtRoomSF']")
+    },
+    get roomsOp5ChkBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl5_chkOptional']")
+    },
+    get roomsOp6ChkBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl6_chkOptional']")
+    },
+    get tilesProductsChkBx() {
+        return $("(//input[@type='checkbox'])[7]")
+    },
+    get carpetProductsChkBx() {
+        return $("(//input[@type='checkbox'])[6]")
+    },
+    get allroomsChkBx() {
+        return $("//input[@title='All Rooms']")
+    },
+    get applyProductsBtn() {
+        return $("//button[normalize-space()='Apply']")
+    },
+    get closeProductsModalBtn() {
+        return $("//button[@data-bind='click: $root.closeApplyDialog'][normalize-space()='Close']")
+    },
+    get applyProductstoRoomsBtn() {
+        return $("//button[normalize-space()='Apply Products to Rooms']")
+    },
+    get applyWHCtoRoomsBtn() {
+        return $("//a[contains(@data-bind, 'WHC')]")
+    },
+    get carpetProductsWHCChkBx() {
+        return $("(//input[@type='checkbox'])[5]")
+    },
+
+    /////////////
+
+    get WHCtakeOfftxtBx() {
+        return $("//input[@id='WH_Cpt12']")
+    },
+    get sectakeOfftxtBx() {
+        return $("//input[@id='_ctl0_body_List__ctl0_Cpt12']")
+    },
+    get thrtakeOfftxtBx() {
+        return $("//input[@id='_ctl0_body_List__ctl1_Cpt12']")
+    },
+    get fvtakeOfftxtBx() {
+        return $("//input[@id='_ctl0_body_List__ctl3_Cpt12']")
+    },
+    get sxtakeOfftxtBx() {
+        return $("//input[@id='_ctl0_body_List__ctl4_Cpt12']")
+    },
+    get frtakeOfftxtBx() {
+        return $("//input[@id='_ctl0_body_List__ctl2_Cpt12']")
+    },
+    get altRoomConfigBtn() {
+        return $("#_ctl0_body_cmdDefSecAssoc")
+    },
+    get altRoomConfigtxtbx() {
+        return $("#_ctl0_body_txtName");
+    },
+    get altRoomPageTitle() {
+        return $("#_ctl0_body_lblHeading");
+    },
+
+
+    ///////
+    get altRoomtxtbx5() {
+        return $("#_ctl0_body_List__ctl5_txtRoom");
+    },
+    get altRoomtxtbx6() {
+        return $("#_ctl0_body_List__ctl6_txtRoom");
+    },
+    get altRoomtxtbx7() {
+        return $("#_ctl0_body_List__ctl7_txtRoom");
+    },
+    get altRoomDD5() {
+        return $("#_ctl0_body_List__ctl5_ddlTakeoffType");
+    },
+    get altRoormProductBtn5() {
+        return $("#editButtonID--5");
+    },
+    get altRoomDD6() {
+        return $("#_ctl0_body_List__ctl6_ddlTakeoffType");
+    },
+    get altRoormProductBtn6() {
+        return $("#editButtonID--6");
+    },
+    get altRoomDD7() {
+        return $("#_ctl0_body_List__ctl7_ddlTakeoffType");
+    },
+    get altRoormProductBtn7() {
+        return $("#editButtonID--7");
+    },
+    get altRoormSFtb5() {
+        return $("#_ctl0_body_List__ctl5_NetSF");
+    },
+    get altRoormSFtb6() {
+        return $("#_ctl0_body_List__ctl6_NetSF");
+    },
+    get altRoormSFtb7() {
+        return $("#_ctl0_body_List__ctl7_NetSF");
+    },
+    get altRoormCpttx5() {
+        return $("#_ctl0_body_List__ctl5_Cpt12");
+    },
+    get altRoormCpttx6() {
+        return $("#_ctl0_body_List__ctl6_Cpt12");
+    },
+    get altRoormCpttx7() {
+        return $("#_ctl0_body_List__ctl7_Cpt12");
+    },
+    get altRoomAssnLeftDD() {
+        return $("#_ctl0_body_usercontrols_sectionAssociation_0_leftList_ddlSelector_0");
+    },
+    get altRoomAssnRightDD() {
+        return $("#_ctl0_body_usercontrols_sectionAssociation_0_rightList_ddlSelector_0");
+    },
+    get altRoormPnlDiv() {
+        return $("#_ctl0_body_pnlConfigurationList");
+    },
+    get altRoormPnltext() {
+        return $("#_ctl0_body_configurationList_usercontrols_associationGroup_0_btnGroupName");
+    },
+    get CWDD() {
+        return $("//button[text()='Counter & Wall ']");
+    },
+    get structureOption() {
+        return $("//a[text()='Structure']");
+    },
+    get structureBtn() {
+        return $("//button[normalize-space()='Structure']");
+    },
+    get expandAllRooms() {
+        return $("//span[@id='showHideRooms']");
+    },
+    get AddCounterWallArea2Btn() {
+        return $("(//a[@class='btn btn-success btn-xs'])[2]");  /// AddCounterandWallArea Btn
+    },
+    get roomName1Txtbx() {
+        return $("(//input[@placeholder='Name'])[1]");
+    },
+    get roomName2Txtbx() {
+        return $("(//input[@placeholder='Name'])[2]");
+    },
+    get roomName3Txtbx() {
+        return $("(//input[@placeholder='Name'])[3]");
+    },
+    get roomName4Txtbx() {
+        return $("(//input[@placeholder='Name'])[4]");
+    },
+    get roomName5Txtbx() {
+        return $("(//input[@placeholder='Name'])[5]");
+    },
+    get roomName6Txtbx() {
+        return $("(//input[@placeholder='Name'])[6]");
+    },
+    get CWAreaType1Dd() {
+        return $("(//select[@id='dplcwareatype'])[1]");
+    },
+    get CWAreaType2Dd() {
+        return $("(//select[@id='dplcwareatype'])[2]");
+    },
+    get CWAreaType3Dd() {
+        return $("(//select[@id='dplcwareatype'])[3]");
+    },
+    get CWAreaType4Dd() {
+        return $("(//select[@id='dplcwareatype'])[4]");
+    },
+    get CWAreaType5Dd() {
+        return $("(//select[@id='dplcwareatype'])[5]");
+    },
+    get CWAreaType6Dd() {
+        return $("(//select[@id='dplcwareatype'])[6]");
+    },
+    get CWAreaType7Dd() {
+        return $("(//select[@id='dplcwareatype'])[7]");
+    },
+    get CWAreaType7Dd() {
+        return $("(//select[@id='dplcwareatype'])[8]");
+    },
+    get roomNameDesc1Txtbx() {
+        return $("(//input[@placeholder='Description'])[1]");
+    },
+    get roomNameDesc2Txtbx() {
+        return $("(//input[@placeholder='Description'])[2]");
+    },
+    get roomNameDesc3Txtbx() {
+        return $("(//input[@placeholder='Description'])[3]");
+    },
+    get roomNameDesc4Txtbx() {
+        return $("(//input[@placeholder='Description'])[4]");
+    },
+    get roomNameDesc5Txtbx() {
+        return $("(//input[@placeholder='Description'])[5]");
+    },
+    get roomNameDesc6Txtbx() {
+        return $("(//input[@placeholder='Description'])[6]");
+    },
+    get altAreaType1Dd() {
+        return $("(//select[@id='dplalternateareatypes'])[1]")
+    },
+    get altAreaType2Dd() {
+        return $("(//select[@id='dplalternateareatypes'])[2]")
+    },
+    get altAreaType3Dd() {
+        return $("(//select[@id='dplalternateareatypes'])[3]")
+    },
+    get altAreaType4Dd() {
+        return $("(//select[@id='dplalternateareatypes'])[4]")
+    },
+    get altAreaType5Dd() {
+        return $("(//select[@id='dplalternateareatypes'])[5]")
+    },
+    get altAreaType6Dd() {
+        return $("(//select[@id='dplalternateareatypes'])[6]")
+    },
+    get CWDetailsDd() {
+        return $("(//a[normalize-space()='Details'])[1]")
+    },
+    get whc_allownceBaseTxtbx() {
+        return $("(//input[@type='text'])[2]");
+    },
+    get bathroom_allownceBaseTxtbx() {
+        return $("(//input[@type='text'])[5]");
+    },
+    get bathroom_allownceExtraTxtbx() {
+        return $("(//input[@type='text'])[6]");
+    },
+    get bedroom_allownceBaseTxtbx() {
+        return $("(//input[@type='text'])[34]");
+    },
+    get bedroom_allownceExtraTxtbx() {
+        return $("(//input[@type='text'])[35]");
+    },
+
+    ///homesite locators
+
+    get homesiteUnitTxtbx() {
+        return $("#unlinked-unit");
+    },
+    get homesiteAddTxtbx() {
+        return $("#requiredAddress");
+    },
+    get homesiteAdd2Txtbx() {
+        return $("#unlinked-address2");
+    },
+    get homesiteCityTxtbx() {
+        return $("#unlinked-city");
+    },
+    get homesiteLotNoTxtbx() {
+        return $("#requiredNumber1");
+    },
+    get homesiteLotSuffixTxtbx() {
+        return $("#unlinked-suffix");
+    },
+
+    get buyerFirstNameTxtbx() {
+        return $("#_ctl0_body_txtBuyerFirstName");
+    },
+    get buyerLastNameTxtbx() {
+        return $("#_ctl0_body_txtBuyerLastName");
+    },
+    get buyerAddressTxtbx() {
+        return $("#_ctl0_body_txtBuyerAddress");
+    },
+    get buyerAddCityTxtbx() {
+        return $("#_ctl0_body_txtBuyerCity");
+    },
+    get buyerAddStateTxtbx() {
+        return $("#_ctl0_body_txtBuyerState");
+    },
+    get buyerAddZipTxtbx() {
+        return $("#_ctl0_body_txtBuyerZip");
+    },
+    get buyerCommunityDd() {
+        return $("#_ctl0_body_cboCommunity");
+    },
+    get buyerCommDesignerDd() {
+        return $("#_ctl0_body_cboDesigner");
+    },
+    get buyerLotNumberDd() {
+        return $("#_ctl0_body_cboLotNumber");   // 2nd
+    },
+    get buyerTypesDd() {
+        return $("#_ctl0_body_cboBuyerTypes"); // 3rd
+    },
+    get buyerFlrPlanDd() {
+        return $("#_ctl0_body_cboPlanName"); // 3rd
+    },
+    get buyerFlrPlanLbl() {
+        return $("#_ctl0_body_lblPlanName"); // 3rd
+    },
+    get buyerWorkPhoneTxtbx() {
+        return $("#_ctl0_body_txtBuyerWorkPhone"); /// 2342342342
+    },
+    get buyerDesignCompleteByDateTxtBx() {
+        return $("#_ctl0_body_txtFinalizeBy");  //  12-13-2022
+    },
+    get buyerBaseHomePriceTxtBx() {
+        return $("#_ctl0_body_txtBaseHomePrice");
+    },
+    get desgScnNameTxtbx() {
+        return $("#_ctl0_body_txtDesignScenarioName");
+    },
+    get desgScnNotesTxtarea() {
+        return $("#_ctl0_body_txtDesignScenarioNotes");
+    },
+    get activeScenarioChk() {
+        return $("#_ctl0_body_chkActiveScenario");
+    },
+    get desgScnNextFinishBtn() {
+        return $("#_ctl0_body_cmdNext");
+    },
+    get h4WizardStep2Title() {
+        return $("//h4[contains(text(),'Step 2 of 2 - Advanced Configuration')]");
+    },
+    get desgScnAltRoomsCheckbx() {
+        return $("#_ctl0_body_configurationList_usercontrols_associationGroup_0_cbSelect");
+    },
+    get desgScnOptRooms1Checkbx() {
+        return $("#_ctl0_body_cblOptionalRooms_0");
+    },
+    get desgScnOptRooms2Checkbx() {
+        return $("#_ctl0_body_cblOptionalRooms_1");
+    },
+    get h2DSTitle() {
+        return $("h2 span:nth-child(2)");
+    },
+    get dsWHCLink() {
+        return $("//a[normalize-space()='Whole House Carpet']");
+    },
+    get dsRedColorLbl() {
+        return $("//span[normalize-space()='Color Required']");
+    },
+    get selectColorDd() {
+        return $("#_ctl0_body_cboColor");   // CORNMEAL
+    },
+    get selectedColorDd() {
+        $("select[id='_ctl0_body_cboColor'] option[selected='selected']")
+    },
+    get dsGuestroomLink() {
+        return $("(//a[normalize-space()='Guestroom'])[1]");
+    },
+    get totalPriceLbl() {
+        return $("tr[class='totalRow'] td[class='total']")
+    },
+
     get ckbAvailableProducts() { return $("#ckbAvailableProducts") },
     get cbxFloorplans() { return $("#cbxFloorplans") },
     get cbxlFPServiceOfferings() { return $("#_ctl0_body_cbxlFPServiceOfferings_0") }, /// Floorplans (including floorplan-specific Flooring Extras Rules)
@@ -28,4 +612,29 @@ export default {
     get ddlServiceOfferingIsRequired_LO() { return $("select[name='_ctl0:body:serviceOfferingList:_ctl3:ddlServiceOfferingIsRequired']") }, // Required be there
     get chkUseHDS_CW() { return $("input[name='_ctl0:body:serviceOfferingList:_ctl1:chkUseHDS']") }, // checkbox be checked
     get chkUseHDS_Fl() { return $("input[name='_ctl0:body:serviceOfferingList:_ctl2:chkUseHDS']") }, // checkbox be checked and disabled
+
+    get NSISellPricetxt1() { return $("(//input[@title='The NSI Sell Price should include any appropriate margin'])[1]") }, //NSI Sell Price txt box 1
+    get NSISellPricetxt2() { return $("(//input[@title='The NSI Sell Price should include any appropriate margin'])[2]") },
+    get NSISellPricetxt3() { return $("(//input[@title='The NSI Sell Price should include any appropriate margin'])[3]") },
+    get NSISellPricetxt4() { return $("(//input[@title='The NSI Sell Price should include any appropriate margin'])[4]") },
+
+    get SellPriceTxt() { return $("(//input[contains(@class,'price-point form-control form-control-inline')])[2]") }, // Sell Price txtbox 1
+    get SellPriceTxt2() { return $("(//input[contains(@class,'price-point form-control form-control-inline')])[4]") }, // Sell Price txtbox 2
+    get SellPriceTxt3() { return $("(//input[contains(@class,'price-point form-control form-control-inline')])[6]") }, // Sell Price txtbox 3
+    get SellPriceTxt4() { return $("(//input[contains(@class,'price-point form-control form-control-inline')])[8]") }, // Sell Price txtbox 3
+    /// (//input[contains(@class,'price-point form-control form-control-inline')])[4]
+    get backoutPricetxt() { return $(".back-out-price.form-control.form-control-inline") },
+    get cw_tab() { return $("#cw_tab") },
+    get flooring_tab() { return $("#flooring_tab") },
+    get edge_tab() { return $("#edge_tab") },
+    
+    get CWtileTotalInstallCostlbl() { return "(//span[@class='install-cost'])" },  // without $ - the web element not returned
+    //// (//span[@class='install-cost'])[6]   /// [6] to [13]
+    get defaultEdgeRad() { return "(//input[@class='watch-for-change'])[2]" },  // validate is checked
+
+    // get cssSelectorContains() { return $("a[href*='facebook']") },  // txtcontains attribute
+    // get cssSelectorStratwith() { return $("input[name^='prefix']") },  // txt start-with attribute
+    // get cssSelectorEndswith() { return $("input[name^='suffix']") },  // txt ends-with attribute
+
+
 }

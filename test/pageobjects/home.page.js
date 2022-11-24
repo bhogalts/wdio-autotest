@@ -43,7 +43,7 @@ import {
   expectToContainTextFF,
 
 } from "../helpers/customcommands";
-import communityLocators from "../locators/community.locators";
+import commLocator from "../locators/community.locators";
 import { default as homeLocators } from "../locators/home.locators";
 import { default as BasePage } from "./base.page";
 const allureReporter = require("@wdio/allure-reporter").default;
@@ -3226,53 +3226,53 @@ class HomePage extends BasePage {
     try {
       if (CommunityTab == "Community Setup") {
 
-        this.commName = await getValueOfElement(await communityLocators.txtCommunityName)
+        this.commName = await getValueOfElement(await commLocator.txtCommunityName)
         await setSharedStore('txtCommunityName', this.commName)
         console.log("txtCommunityName -------- : " + this.commName)
 
-        this.txtDateOpened = await getValueOfElement(await communityLocators.txtDateOpened)
+        this.txtDateOpened = await getValueOfElement(await commLocator.txtDateOpened)
         await setSharedStore('txtDateOpened', this.txtDateOpened)
 
       } else if (CommunityTab == "Report Setup") {
-        if (await isElmExisting(await communityLocators.txtFlooringSelectorDisclosure))
-          await expectToBePresent(await communityLocators.txtFlooringSelectorDisclosure, "floor setup txtFlooringSelectorDisclosure")
+        if (await isElmExisting(await commLocator.txtFlooringSelectorDisclosure))
+          await expectToBePresent(await commLocator.txtFlooringSelectorDisclosure, "floor setup txtFlooringSelectorDisclosure")
 
       } else if (CommunityTab == "Email Setup") {
         //await expectToBePresent(await communityLocators.txtEmailSubjectForBuyerReports, "txtEmailSubjectForBuyerReports")
         //await expectToBePresent(await communityLocators.txtEmailTemplateForBuyerReports, "txtEmailTemplateForBuyerReports")
       } else if (CommunityTab == "Calculation Setup") {
-        this.txtFlooringMargin = await getValueOfElement(await communityLocators.txtFlooringMargin)
+        this.txtFlooringMargin = await getValueOfElement(await commLocator.txtFlooringMargin)
         await setSharedStore("txtFlooringMargin", this.txtFlooringMargin)
 
-        if (await elmIsChecked(await communityLocators.optCWCalculationType__GrossProfit)) {
+        if (await elmIsChecked(await commLocator.optCWCalculationType__GrossProfit)) {
           this.optCWCalculationType__GrossProfit = true
           await setSharedStore("optCWCalculationType__GrossProfit", this.optCWCalculationType__GrossProfit)
         }
-        this.txtCWMargin = await getValueOfElement(await communityLocators.txtCWMargin)
+        this.txtCWMargin = await getValueOfElement(await commLocator.txtCWMargin)
         await setSharedStore("txtCWMargin", this.txtCWMargin)
-        this.txtFlooringBP = await getValueOfElement(await communityLocators.txtFlooringBP)
+        this.txtFlooringBP = await getValueOfElement(await commLocator.txtFlooringBP)
         await setSharedStore("txtFlooringBP", this.txtFlooringBP)
 
       } else if (CommunityTab == "Contact Setup") {
-        await expectToBePresent(await communityLocators.grdContactscboContact, "txtEmailSubjectForBuyerReports")
+        await expectToBePresent(await commLocator.grdContactscboContact, "txtEmailSubjectForBuyerReports")
 
       } else if (CommunityTab == "Service Offerings") {
 
-        this.ddlServiceOfferingIsRequired_CW = await getValueOfElement(await communityLocators.ddlServiceOfferingIsRequired_CW)
+        this.ddlServiceOfferingIsRequired_CW = await getValueOfElement(await commLocator.ddlServiceOfferingIsRequired_CW)
         await setSharedStore("ddlServiceOfferingIsRequired_CW", this.ddlServiceOfferingIsRequired_CW)
 
-        this.ddlServiceOfferingIsRequired_Fl = await getValueOfElement(await communityLocators.ddlServiceOfferingIsRequired_Fl)
+        this.ddlServiceOfferingIsRequired_Fl = await getValueOfElement(await commLocator.ddlServiceOfferingIsRequired_Fl)
         await setSharedStore("ddlServiceOfferingIsRequired_Fl", this.ddlServiceOfferingIsRequired_Fl)
 
-        this.ddlServiceOfferingIsRequired_LO = await getValueOfElement(await communityLocators.ddlServiceOfferingIsRequired_LO)
+        this.ddlServiceOfferingIsRequired_LO = await getValueOfElement(await commLocator.ddlServiceOfferingIsRequired_LO)
 
         await setSharedStore("ddlServiceOfferingIsRequired_LO", this.ddlServiceOfferingIsRequired_LO)
 
-        if (elmIsChecked(await communityLocators.chkUseHDS_CW)) {
+        if (elmIsChecked(await commLocator.chkUseHDS_CW)) {
           this.chkUseHDS_Fl = true;
           await setSharedStore("chkUseHDS_CW", this.chkUseHDS_Fl)
         }
-        if (elmIsChecked(await communityLocators.chkUseHDS_Fl)) {
+        if (elmIsChecked(await commLocator.chkUseHDS_Fl)) {
           this.chkUseHDS_Fl = true
           await setSharedStore("chkUseHDS_Fl", this.chkUseHDS_Fl)
         }
@@ -3283,56 +3283,135 @@ class HomePage extends BasePage {
     }
   }
 
+  async storeStandardSetup() {
+    await waitAndClick(await commLocator.standardsSetupLink, "StandardsSetup link")
+
+    await waitAndClick(await commLocator.flooring_tab, "flooring_tab");
+    await this.stroreflrStandardsValues();
+
+    await waitAndClick(await commLocator.cw_tab, "cw_tab");
+    await this.storeCWTilesValues()
+
+    await waitAndClick(await commLocator.edge_tab, "edge_tab");
+    await this.storeEdgeTypeValues();
+
+    console.log(await browser.sharedStore.get("CWtileTotalInstallCostlbl12"));
+    console.log(await browser.sharedStore.get("backoutPricetxt"));
+    console.log(await browser.sharedStore.get("defaultEdgeRad"));
+
+  }
+
+  async stroreflrStandardsValues() {
+
+    this.NSISellPricetxt1 = await getValueOfElement(await commLocator.NSISellPricetxt1);
+    await setSharedStore("NSISellPricetxt1", this.NSISellPricetxt1);
+
+    this.NSISellPricetxt2 = await getValueOfElement(await commLocator.NSISellPricetxt2);
+    await setSharedStore("NSISellPricetxt2", this.NSISellPricetxt2);
+    this.NSISellPricetxt3 = await getValueOfElement(await commLocator.NSISellPricetxt3);
+    await setSharedStore("NSISellPricetxt3", this.NSISellPricetxt3);
+    this.NSISellPricetxt4 = await getValueOfElement(await commLocator.NSISellPricetxt4);
+    await setSharedStore("NSISellPricetxt4", this.NSISellPricetxt4);
+
+    this.SellPriceTxt = await getValueOfElement(await commLocator.SellPriceTxt);
+    await setSharedStore("SellPriceTxt", this.SellPriceTxt);
+    this.SellPriceTxt2 = await getValueOfElement(await commLocator.SellPriceTxt2);
+    await setSharedStore("SellPriceTxt2", this.SellPriceTxt2);
+    this.SellPriceTxt3 = await getValueOfElement(await commLocator.SellPriceTxt3);
+    await setSharedStore("SellPriceTxt3", this.SellPriceTxt3);
+    this.SellPriceTxt4 = await getValueOfElement(await commLocator.SellPriceTxt4);
+    await setSharedStore("SellPriceTxt4", this.SellPriceTxt4);
+
+    this.backoutPricetxt = await getValueOfElement(await commLocator.backoutPricetxt);
+    await setSharedStore("backoutPricetxt", this.backoutPricetxt);
+    
+  }
+
+
+  async storeCWTilesValues() {
+
+    for (let i = 6; i <= 13; i++) {
+      let loc = commLocator.CWtileTotalInstallCostlbl + `[${i}]`;
+     // console.log(" ------------ ", loc)
+      this.CWtilecost = await getTextOfElement(await $(`${loc}`))//  $("(//span[@class='install-cost'])[6]"));
+      // console.log("this.CWtileTotalInstallCostlbl ------------ ", this.CWtileTotalInstallCostlbl6)
+      await setSharedStore(`CWtileTotalInstallCostlbl${i}`, this.CWtilecost);
+    }
+  }
+
+  async storeEdgeTypeValues() {
+    let checked = await elmIsChecked(commLocator.defaultEdgeRad, "defaultEdge radio button")
+    if (checked)
+      await setSharedStore(`defaultEdgeRad`, true);
+  }
+
+  async compareflrStandardsValues() {
+
+    await expectToContainTextFF(await getValueOfElement(await commLocator.NSISellPricetxt1), await browser.sharedStore.get("NSISellPricetxt1"))
+    await expectToContainTextFF(await getValueOfElement(await commLocator.NSISellPricetxt2), await browser.sharedStore.get("NSISellPricetxt2"))
+    await expectToContainTextFF(await getValueOfElement(await commLocator.NSISellPricetxt3), await browser.sharedStore.get("NSISellPricetxt3"))
+    await expectToContainTextFF(await getValueOfElement(await commLocator.NSISellPricetxt3), await browser.sharedStore.get("NSISellPricetxt4"))
+
+    await expectToContainTextFF(await getValueOfElement(await commLocator.SellPriceTxt), await browser.sharedStore.get("SellPriceTxt"))
+    await expectToContainTextFF(await getValueOfElement(await commLocator.SellPriceTxt2), await browser.sharedStore.get("SellPriceTxt2"))
+    await expectToContainTextFF(await getValueOfElement(await commLocator.SellPriceTxt3), await browser.sharedStore.get("SellPriceTxt3"))
+    await expectToContainTextFF(await getValueOfElement(await commLocator.SellPriceTxt4), await browser.sharedStore.get("SellPriceTxt4"))
+
+    await expectToContainTextFF(await getValueOfElement(await commLocator.backoutPricetxt), await browser.sharedStore.get("backoutPricetxt"))
+
+  }
+
+
   async compareStoredCommData(CommunityPanel, CommunityTab) {
 
     try {
       if (CommunityTab == "Community Setup") {
         await expectToBeDisplayed(await this.getCommunityPanel(CommunityPanel), CommunityPanel);
 
-        await expectToContainTextFF(await getValueOfElement(await communityLocators.txtCommunityName), await browser.sharedStore.get("txtCommunityName"))
-        await expectToContainTextFF(await getValueOfElement(await communityLocators.txtDateOpened), await browser.sharedStore.get("txtDateOpened"))
+        await expectToContainTextFF(await getValueOfElement(await commLocator.txtCommunityName), await browser.sharedStore.get("txtCommunityName"))
+        await expectToContainTextFF(await getValueOfElement(await commLocator.txtDateOpened), await browser.sharedStore.get("txtDateOpened"))
 
       } else if (CommunityTab == "Report Setup") {
         await expectToBeDisplayed(await this.getCommunityPanel(CommunityPanel), CommunityPanel);
-        if (await isElmExisting(await communityLocators.txtFlooringSelectorDisclosure))
-          await expectToBePresent(await communityLocators.txtFlooringSelectorDisclosure, "floor setup txtFlooringSelectorDisclosure")
+        if (await isElmExisting(await commLocator.txtFlooringSelectorDisclosure))
+          await expectToBePresent(await commLocator.txtFlooringSelectorDisclosure, "floor setup txtFlooringSelectorDisclosure")
 
       } else if (CommunityTab == "Email Setup") {
         await expectToBeDisplayed(await this.getCommunityPanel(CommunityPanel), CommunityPanel);
-        await expectToBePresent(await communityLocators.txtEmailSubjectForBuyerReports, "txtEmailSubjectForBuyerReports")
-        await expectToBePresent(await communityLocators.txtEmailTemplateForBuyerReports, "txtEmailTemplateForBuyerReports")
+        await expectToBePresent(await commLocator.txtEmailSubjectForBuyerReports, "txtEmailSubjectForBuyerReports")
+        await expectToBePresent(await commLocator.txtEmailTemplateForBuyerReports, "txtEmailTemplateForBuyerReports")
 
       } else if (CommunityTab == "Calculation Setup") {
         await expectToBeDisplayed(await this.getCommunityPanel2(CommunityPanel), CommunityPanel);
 
-        await expectToBeEqual(await getValueOfElement(await communityLocators.txtFlooringMargin), await browser.sharedStore.get("txtFlooringMargin"));
+        await expectToBeEqual(await getValueOfElement(await commLocator.txtFlooringMargin), await browser.sharedStore.get("txtFlooringMargin"));
 
         //await expectToBeEqual(await getValueOfElement(await communityLocators.optCWCalculationType__GrossProfit), await browser.sharedStore.get("optCWCalculationType__GrossProfit"));
 
-        if (await (elmIsChecked(await communityLocators.optCWCalculationType__GrossProfit))) {
+        if (await (elmIsChecked(await commLocator.optCWCalculationType__GrossProfit))) {
           //this.optCWCalculationType__GrossProfit = true
           await expectToBeTrue(await browser.sharedStore.get("optCWCalculationType__GrossProfit"))
         }
 
-        await expectToBeEqual(await getValueOfElement(await communityLocators.txtCWMargin), await browser.sharedStore.get("txtCWMargin"));
-        await expectToBeEqual(await getValueOfElement(await communityLocators.txtFlooringBP), await browser.sharedStore.get("txtFlooringBP"));
+        await expectToBeEqual(await getValueOfElement(await commLocator.txtCWMargin), await browser.sharedStore.get("txtCWMargin"));
+        await expectToBeEqual(await getValueOfElement(await commLocator.txtFlooringBP), await browser.sharedStore.get("txtFlooringBP"));
 
       } else if (CommunityTab == "Contact Setup") {
         await expectToBeDisplayed(await this.getCommunityPanel3(CommunityPanel), CommunityPanel);
-        await expectToBePresent(await communityLocators.grdContactscboContact, "txtEmailSubjectForBuyerReports")
+        await expectToBePresent(await commLocator.grdContactscboContact, "txtEmailSubjectForBuyerReports")
 
       } else if (CommunityTab == "Service Offerings") {
         await expectToBeDisplayed(await this.getCommunityPanel2(CommunityPanel), CommunityPanel);
 
-        await expectToBeEqual(await getValueOfElement(await communityLocators.ddlServiceOfferingIsRequired_CW), await browser.sharedStore.get("ddlServiceOfferingIsRequired_CW"))
-        await expectToBeEqual(await getValueOfElement(await communityLocators.ddlServiceOfferingIsRequired_Fl), await browser.sharedStore.get("ddlServiceOfferingIsRequired_Fl"))
-        await expectToBeEqual(await getValueOfElement(await communityLocators.ddlServiceOfferingIsRequired_LO), await browser.sharedStore.get("ddlServiceOfferingIsRequired_LO"))
+        await expectToBeEqual(await getValueOfElement(await commLocator.ddlServiceOfferingIsRequired_CW), await browser.sharedStore.get("ddlServiceOfferingIsRequired_CW"))
+        await expectToBeEqual(await getValueOfElement(await commLocator.ddlServiceOfferingIsRequired_Fl), await browser.sharedStore.get("ddlServiceOfferingIsRequired_Fl"))
+        await expectToBeEqual(await getValueOfElement(await commLocator.ddlServiceOfferingIsRequired_LO), await browser.sharedStore.get("ddlServiceOfferingIsRequired_LO"))
 
-        if (elmIsChecked(await communityLocators.chkUseHDS_CW)) {
+        if (elmIsChecked(await commLocator.chkUseHDS_CW)) {
           //this.chkUseHDS_Fl = true;
           await expectToBeTrue(await browser.sharedStore.get("chkUseHDS_CW"))
         }
-        if (elmIsChecked(await communityLocators.chkUseHDS_Fl)) {
+        if (elmIsChecked(await commLocator.chkUseHDS_Fl)) {
           //this.chkUseHDS_Fl = true
           await expectToBeTrue(await browser.sharedStore.get("chkUseHDS_Fl"))
         }

@@ -4,11 +4,11 @@ Feature: End-to-End Copy Community Test-Suite
 
 	Background: Login as HDS Admin
 		Given I am logged in to HDS as a Admin
-	@CopyE2E @CE01
+	@CopyE2E @CE01 @wip
 	Scenario Outline: EEC_01_Copy community having Counter and wall setup under Taylor-Morrison-Raleigh Subscriber
 		Given Open a Community "westford 3s" using Search in Communities list page under Community Management menu
-	@CE02
-	Scenario Outline: EEC_02_Copy community having Counter and wall setup under Taylor-Morrison-Raleigh Subscriber Save Data
+	@CE02 
+		Scenario Outline: EEC_02_Copy community having Counter and wall setup under Taylor-Morrison-Raleigh Subscriber Save Data
 		When the tab <CommunityTab> is clicked in the Community Home page
 		Then Store the data from the Community info page for different Tabs <CommunityTab>
 		Examples:
@@ -20,6 +20,10 @@ Feature: End-to-End Copy Community Test-Suite
 			| Contact Setup     |
 			| Service Offerings |
 
+	@CE02 @wip
+	Scenario Outline: EEC_02.1_Copy community having Counter and wall setup under Taylor-Morrison-Raleigh Subscriber Save Data
+		Then Store the values for Standard Setup page
+
 	@CopyE2E @CE03
 	Scenario Outline: EEC_03_Copy community having Counter and wall setup under Taylor-Morrison-Raleigh Subscriber
 		#Given Open a Community "westford 3s" using Search in Communities list page under Community Management menu
@@ -30,6 +34,7 @@ Feature: End-to-End Copy Community Test-Suite
 	@CopyE2E @CE04
 	Scenario Outline: EEC_04_verify Copied community Page
 		Given Open copied Community "copyUtility" using Search in Communities list page
+		Then disallow CWSupression and set Community_Ready_for_Buyers status Ready if not set already
 	# When User opens community named <Community_Name>
 	@CopyE2E @CE05
 	Scenario Outline: EEC_05_verify Copied community HomePage_Tabs(6)
@@ -43,20 +48,17 @@ Feature: End-to-End Copy Community Test-Suite
 			| Calculation Setup | Builder Calculation Method:  |
 			| Contact Setup     | Add New Contact              |
 			| Service Offerings | Service Offerings:           |
+	#Then Creation of new Community and presence of selected copy items in the new community is verified viz Builder Reference number, calculation setup, contact setup and service offerings dropdown values and Custom calculator checkbox
+	# Community Ready for Buyers Status – Set to Ready if it is not set already
+	# CW Suppression flag – Set to Inactive if it is not set already
+	# And Wall Tile is set as a required service offering and use of HDS Custom calculator is applied
 
-# | attributes         | value                   |
-# | Source_Comm        | Bella Fiore-25522250000 |
-# #copy items
-# | Available_Products | true                    |
-# | Options            | true                    |
-# | FloorPlans         | true                    |
-# | Create_New_Comm    | true                    |
-# #new Comm attributes  Jan18_2021_100_13
-# | New_Comm_name      | Jan25_2021_101_13       |
-# | New_Comm_Id        | TstID1                  |
 
-#Then Creation of new Community and presence of selected copy items in the new community is verified viz Builder Reference number, calculation setup, contact setup and service offerings dropdown values and Custom calculator checkbox
-# Community Ready for Buyers Status – Set to Ready if it is not set already
+	#  #Check for copied community attributes
+	#  #Flooring – Room list, specifically optional and alternate rooms, Net SF values, extra allowance, Flooring extra rules, and carpet take-off values
+	#  #Setup Standard products for Flooring and CW – Community Standard Setup page
+	#  #Setup these standard products on the Flooring Take-offs
+	@CopyE2E @CE06
+	Scenario Outline: Validate copied community attributes
+		Given Open copied Community "copyUtility" using Search in Communities list page
 
-# CW Suppression flag – Set to Inactive if it is not set already
-#And Wall Tile is set as a required service offering and use of HDS Custom calculator is applied

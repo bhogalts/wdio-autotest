@@ -18,7 +18,6 @@ Given(/^Open copied Community (.+) using Search in Communities list page$/, asyn
   await homePage.clickingOnCommunitiesCMLink()
   await homePage.expectPageTitle('HDS (QA) - Communities List - HDS')
   await homePage.setValueToCommunitiesSearchBoxCopy(commName.trim().replace(/^"(.+(?="$))"$/, '$1'))
-  await communityMgmtPage.CWSuppressionDeactivate();
 });
 
 Given(/^Communities page is opened and Standard Setups menu link is clicked$/, async function () {

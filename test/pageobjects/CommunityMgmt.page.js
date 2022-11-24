@@ -706,6 +706,12 @@ class CommunityMgmt extends BasePage {
     set(addItemPrice) {
         return this.addItemPrice = addItemPrice;
     }
+    get() {
+        return this.addlItemSubTotalPrice;
+    }
+    set(addlItemSubTotalPrice) {
+        return this.addlItemSubTotalPrice = addlItemSubTotalPrice;
+    }
 
     get() {
         return this.totalPrice;
@@ -747,6 +753,64 @@ class CommunityMgmt extends BasePage {
         return this.copyCommunityName = copyCommunityName;
     }
 
+    get() {
+        return this.addlItemSubNSISellPricetxt1TotalPrice;
+    }
+    set(NSISellPricetxt1) {
+        return this.NSISellPricetxt1 = NSISellPricetxt1;
+    }
+    get() {
+        return this.NSISellPricetxt2;
+    }
+    set(NSISellPricetxt2) {
+        return this.NSISellPricetxt2 = NSISellPricetxt2;
+    }
+
+    get() {
+        return this.NSISellPricetxt3;
+    }
+    set(NSISellPricetxt3) {
+        return this.NSISellPricetxt3 = NSISellPricetxt3;
+    }
+
+
+    get() {
+        return this.NSISellPricetxt4;
+    }
+    set(NSISellPricetxt4) {
+        return this.NSISellPricetxt4 = NSISellPricetxt4;
+    }
+    get() {
+        return this.SellPriceTxt;
+    }
+    set(SellPriceTxt) {
+        return this.SellPriceTxt = SellPriceTxt;
+    }
+    get() {
+        return this.SellPriceTxt2;
+    }
+    set(SellPriceTxt2) {
+        return this.SellPriceTxt2 = SellPriceTxt2;
+    }
+    get() {
+        return this.SellPriceTxt3;
+    }
+    set(SellPriceTxt3) {
+        return this.SellPriceTxt3 = SellPriceTxt3;
+    }
+    get() {
+        return this.SellPriceTxt4;
+    }
+    set(SellPriceTxt4) {
+        return this.SellPriceTxt4 = SellPriceTxt4;
+    }
+
+    get() {
+        return this.backoutPricetxt;
+    }
+    set(backoutPricetxt) {
+        return this.backoutPricetxt = backoutPricetxt;
+    }
 
     /////////////////////
     async clickNewBtn() {
@@ -931,7 +995,7 @@ class CommunityMgmt extends BasePage {
         }
 
         await waitAndClick(await this.openCommBtn, "openCommunity button")
-        await waitAndClick(await this.standardsSetupLink, "StandardsSetup link")
+        await waitAndClick(await commLocators.standardsSetupLink, "StandardsSetup link")
         const text = await getTextOfElement(await this.commContenth2)
 
         await expectToContainText(text, comm)
@@ -998,7 +1062,7 @@ class CommunityMgmt extends BasePage {
         expectToContainText((await getTextOfElement(await this.commContenth2)), "Group Setup")
 
         await sendKeys(await this.gpSetupDescTxtbx, await getTextOfElement(await this.commContenth2) + " desc", "groupSetupDescTxtbx")
-        await waitAndClick(await this.cmdSaveAnc, 'Save button')
+        await waitAndClick(await commLocators.cmdSaveAnc, 'Save button')
 
         //await pauseBrowser(8888)
     }
@@ -1045,13 +1109,15 @@ class CommunityMgmt extends BasePage {
         await sendKeys(await this.sxtakeOfftxtBx, rows[5].takeOff_Amount, rows[5].Rooms + " takeoff")
 
     }
+
     async communityReady() {
-        await waitAndClick(await this.commReadyRdBtn, "CommunityReady Radio Btn");
+        await waitAndClick(await commLocators.commReadyRdBtn, "CommunityReady Radio Btn");
     }
+
     async CWSuppressionDeactivate() {
 
         if (await isElmDisplayed(await this.CWSuppressionDiv)) {
-            await waitAndClick(await this.CWSuppressionDeactivateBtn, "CWSuppressionDeactivateBtn");
+            await waitAndClick(await commLocators.CWSuppressionDeactivateBtn, "CWSuppressionDeactivateBtn");
             await expectToBeDisplayed(await this.CWSuppressionActivateBtn, "CWSuppressionActivate Button")
         } else {
             // console.log("CW_Suppression alert not displayed -------------")
@@ -1344,7 +1410,7 @@ class CommunityMgmt extends BasePage {
             if (await isElmDisplayed(await this.dsRedColorLbl)) {
                 await waitAndClick(await this.dsWHCLink, "Whole House Carpet link");
                 await selectByTxt(await this.selectColorDd, "CORNMEAL", "WHC Color dropdown");
-                await waitAndClick(await this.cmdSaveAnc, 'Save button')
+                await waitAndClick(await commLocators.cmdSaveAnc, 'Save button')
 
                 const selectedText = await getValueOfElement(await this.selectColorDd)
 
@@ -1355,7 +1421,7 @@ class CommunityMgmt extends BasePage {
                 await waitAndClick(await this.dsGuestroomLink, "Guestroom link");
                 await selectByTxt(await this.selectColorDd, "CARIBBEAN BLUE", "Guestroom Color dropdown");
 
-                await waitAndClick(await this.cmdSaveAnc, 'Save button')
+                await waitAndClick(await commLocators.cmdSaveAnc, 'Save button')
 
                 this.newDesignScenario(dsTitle)
             }
@@ -1404,9 +1470,9 @@ class CommunityMgmt extends BasePage {
             await sendKeys(await $("#_ctl0_body_txtAdditionalItem__Price"), "550", "AdditionalItem_Price");
 
             ///save the page
-            await waitAndClick(await this.cmdSaveAnc, "Save Button");
+            await this.cmdSave() // await waitAndClick(await commLocators.cmdSaveAnc, "Save Button");
             await pauseBrowser(1000);
-            await waitAndClick(await this.cmdSaveAnc, "Save Button");  // to go to design scenario page
+            await this.cmdSave() // await waitAndClick(await commLocators.cmdSaveAnc, "Save Button");  // to go to design scenario page
 
             //  await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblHeading")), "Room Editor")
 
@@ -1455,9 +1521,9 @@ class CommunityMgmt extends BasePage {
             await sendKeys(await $("#_ctl0_body_tbxAdjNote"), "Adjustments Note tests8678", "Adjustment Note");
             await sendKeys(await $("#_ctl0_body_tbxAdjAmount"), "-1500", "Adjustment Amount");
 
-            await waitAndClick(await this.cmdSaveAnc, "Save Button");
+            await this.cmdSave(); // await waitAndClick(await commLocators.cmdSaveAnc, "Save Button");
             await pauseBrowser(1000)
-            await waitAndClick(await this.cmdSaveAnc, "Save Button"); // to go back to design scenerio page
+            await this.cmdSave(); // to go back to design scenerio page
             // await pauseBrowser(8888)
             let adjWHCPrice = (await getTextOfElement(await $("tbody tr:nth-child(2) td:nth-child(5)"))).replace(/\D/g, '')
 
@@ -1470,6 +1536,10 @@ class CommunityMgmt extends BasePage {
         } catch (err) {
             console.error(err)
         }
+    }
+
+    async cmdSave() {
+        await waitAndClick(await commLocators.cmdSaveAnc, "Save button");
     }
 
     async storeScnrPageValues() {
