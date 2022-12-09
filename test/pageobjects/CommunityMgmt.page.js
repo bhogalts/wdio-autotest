@@ -927,22 +927,28 @@ class CommunityMgmt extends BasePage {
     }
 
     async openFloorPlans(commID) {
-        let comm = await browser.sharedStore.get('CommunityName');
-        //console.log("openFloorPlans() -------------------- comm: " + comm)
-        //console.log("openFloorPlans() -------------------- url: " + await getTheURL())
 
-        if (!(await urlContainStr('dm__floorplan_list'))) {
+        try {
+            let comm = await browser.sharedStore.get('CommunityName');
+            //console.log("openFloorPlans() -------------------- comm: " + comm)
+            //console.log("openFloorPlans() -------------------- url: " + await getTheURL())
 
-            if (comm) {
-                await this.searchComm(comm)
-                await waitAndClick(await this.openCommBtn, "openCommuniy button")
+            if (!(await urlContainStr('dm__floorplan_list'))) {
+
+                if (comm) {
+                    await this.searchComm(comm)
+                    await waitAndClick(await this.openCommBtn, "openCommuniy button")
+                }
+                else {
+                    await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
+                    await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span));
+                }
+                await waitAndClick(await this.floorPlansLink, "FloorPlansMenuLink");
+                expectToContainText(await getTextOfElement(await this.commContenth2), 'Floor Plans')
             }
-            else {
-                await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
-                await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span));
-            }
-            await waitAndClick(await this.floorPlansLink, "FloorPlansMenuLink");
-            expectToContainText(await getTextOfElement(await this.commContenth2), 'Floor Plans')
+
+        } catch (error) {
+            console.error(error);
         }
 
     }
@@ -1324,14 +1330,13 @@ class CommunityMgmt extends BasePage {
     async createNewBuyer(dt) {
         let rows = dt.hashes();
         // const randTxt = this.randText();
-
         const lastname = rows[0].Last_Name + '_' + this.randText();
 
         try {
             await sendKeys(await this.buyerFirstNameTxtbx, rows[0].First_Name, "Buyer_FirsttName")
             await sendKeys(await this.buyerLastNameTxtbx, lastname, "Buyer_LastName")
 
-            console.log("Check community ------ shared community name " + await browser.sharedStore.get('CommunityName'))
+            console.log("createNewBuyer() ------ shared community name: " + await browser.sharedStore.get('CommunityName'))
 
             if (await browser.sharedStore.get('CommunityName'))
                 await selectByTxt(await this.buyerCommunityDd, await browser.sharedStore.get('CommunityName'), "Buyer Community")
@@ -1540,6 +1545,8 @@ class CommunityMgmt extends BasePage {
 
     async cmdSave() {
         await waitAndClick(await commLocators.cmdSaveAnc, "Save button");
+        await waitUntilElementIsDisplayed(await commLocators.greeSuccessMsgAlert, "GreenSuccessAlert")
+        await waitAndClick(await commLocators.greenDismissX, "Cross button");
     }
 
     async storeScnrPageValues() {
@@ -1715,12 +1722,14 @@ class CommunityMgmt extends BasePage {
 
         this.copyCommunityName = await getTextOfElement(await commLocators.lblCommunityName) + " " + this.randText() + "_" + day + "_CopyUtility";
         await sendKeys(await commLocators.txtNewCommunityName, this.copyCommunityName)
-        await sendKeys(await commLocators.txtNewCommunityId, "CCU_" + this.randomNum(100))
+        await sendKeys(await commLocators.txtNewCommunityId, "CCU_" + this.randomNum(1000))
 
         await waitAndClick(await commLocators.cmdCopy, "Copy button")
         await waitForDisplay(await commLocators.lblConfirmMessage)
 
-        await browser.sharedStore.set("copyCommunityName", this.copyCommunityName);
+        await browser.sharedStore.set("CommunityName", this.copyCommunityName);
+
+        console.log("Community name----", this.copyCommunityName);
 
     }
     getDateMonth() {

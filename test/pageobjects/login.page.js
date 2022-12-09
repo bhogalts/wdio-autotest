@@ -1,4 +1,4 @@
-import { selectByTxt, sendKeys, waitAndClick, waitForDisappear, isElmDisplayed, quitBrowser } from "../helpers/customcommands";
+import { selectByTxt, sendKeys, waitAndClick, waitForDisappear, isElmDisplayed, quitBrowser, pauseBrowser } from "../helpers/customcommands";
 import BasePage from "./base.page";
 let CREDENTIALS_FILE_NAME = 'credentials';
 
@@ -19,12 +19,12 @@ class LoginPage extends BasePage {
     async loginHDS(userType) {
         //const elmExists = await isElmDisplayed(await this.signoutLink, "signOutLink");
         //if (!(elmExists)) {
-        const uname = await this.getTestData()[userType]['username'];
-        const passwrd = await this.getTestData()[userType]['password'];
+        const un = await this.getTestData()[userType]['username'];
+        const pass = await this.getTestData()[userType]['password'];
         const subscriber = await this.getTestData()[userType]['subscriber']
-
-        await sendKeys(await this.hdsUserNametxt, uname, 'Username');
-        await sendKeys(await this.hdsPasswordtxt, passwrd, 'Password');
+        await this.hdsUserNametxt.clearValue()
+        await sendKeys(await this.hdsUserNametxt, un, 'Username');
+        await sendKeys(await this.hdsPasswordtxt, pass, 'Password');
         await waitAndClick(await this.ssoBtnSubmit, "Submit button");
 
 
@@ -45,9 +45,14 @@ class LoginPage extends BasePage {
     }
 
     async isLoggedIn() {
-        console.count('Scenario');
-        await waitForDisappear(await this.LoadingGif)
-        return await isElmDisplayed(await this.signoutLink, "User logged-in, signOutLink");
+        try {
+            //console.time('Excution_time');
+            console.count('Scenario');
+            await waitForDisappear(await this.LoadingGif)
+            return await isElmDisplayed(await this.signoutLink, "User logged-in, signOutLink");
+        } catch (error) {
+            console.error(error);
+        }
     }
     getTestData() {
         return this.testDataJson(CREDENTIALS_FILE_NAME);

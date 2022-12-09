@@ -16,8 +16,12 @@ Given(/^I am logged into HDS as a designer (.+)$/, async function (username) {
 });
 
 Given(/^I am logged in to HDS as a (.+)$/, async function (username) {
-    if (!(await LoginPage.isLoggedIn())) {
-        await LoginPage.open();
-        await LoginPage.loginHDS(username);
+    try {
+        if (!(await LoginPage.isLoggedIn())) {
+            await LoginPage.open();
+            await LoginPage.loginHDS(username);
+        }
+    } catch (error) {
+        console.error(error);
     }
 })

@@ -101,7 +101,7 @@ export default {
         return $("(//td//div[@data-bind='visible: IsExpanded()']//div[1])[1]");
     },
     get greenDismissX() {
-        return $("//button[@data-notify='dismiss']");
+        return $("button[data-notify='dismiss']");
     },
     get greeSuccessMsgAlert() {
         return $("//span[@data-notify='message']");
@@ -196,7 +196,7 @@ export default {
         return $("//a[normalize-space()='Flooring Group Setup']")
     },
     get flooringBtn() {
-        return $("//a[@id='_ctl0_body_lvData_ctrl0_btnFlooring']")
+        return $("//a[@id='_ctl0_body_lvData_ctrl0_btnFlooring']") //
     },
     get flooringTakeOffLnk() {
         return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff']")
@@ -205,7 +205,7 @@ export default {
         return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringControl']")
     },
     get floorPlansLink() {
-        return $("//a[normalize-space()='Floor Plans']")
+        return $("a[href='/dm__floorplan_list.aspx']")
     },
     get roomsBtn() {
         return $("//td[@id='_ctl0_body_lvData_ctrl0_tdRooms']//a[1]")
@@ -627,14 +627,56 @@ export default {
     get cw_tab() { return $("#cw_tab") },
     get flooring_tab() { return $("#flooring_tab") },
     get edge_tab() { return $("#edge_tab") },
-    
+
     get CWtileTotalInstallCostlbl() { return "(//span[@class='install-cost'])" },  // without $ - the web element not returned
     //// (//span[@class='install-cost'])[6]   /// [6] to [13]
-    get defaultEdgeRad() { return "(//input[@class='watch-for-change'])[2]" },  // validate is checked
+    get defaultEdgeRad() { return $("(//input[@class='watch-for-change'])[2]") },  // validate is checked
+
+    get floorPlansTrs() { return $$(".panel.panel-default tr") },  /// retuns 4 tr's length
+    ///floor plan page
+    get lblAllowanceTotal() { return $("#lblAllowanceTotal") }, // allowncetotal 
+    get spanAllowanceTotal() { return $("#_ctl0_body_List__ctl0_spanAllowanceTotal") },  // allowncetotal2
+    get spanAllowanceTotal3() { return $("(//span[@class='spanAllowanceTotal'])[3]") }, // allowncetotal2
+    get spanAllowanceTotal5() { return $("(//span[@class='spanAllowanceTotal'])[5]") },
+    get spanAllowanceTotal6() { return $("(//span[@class='spanAllowanceTotal'])[6]") },
+    get spanAllowanceTotal9() { return $("(//span[@class='spanAllowanceTotal'])[9]") },
+    get spanAllowanceTotal12() { return $("(//span[@class='spanAllowanceTotal'])[12]") },
+    get spanAllowanceTotal15() { return $("(//span[@class='spanAllowanceTotal'])[15]") },
+    
+    get NetSF1() { return $("#_ctl0_body_WH_NetSF") }, ///  NetSF1 values
+    get NetSF2() { return $("#_ctl0_body_List__ctl0_NetSF") },
+    get NetSF3() { return $("#_ctl0_body_List__ctl39_NetSF") },
+
+    get WH_Cpt12() { return $("#WH_Cpt12") },  // takeoff1
+    get Cpt124() { return $("#_ctl0_body_List__ctl2_Cpt12") },  // takeoff4
+    get Cpt125() { return $("#_ctl0_body_List__ctl3_Cpt12") },  // takeoff5
+    get Cpt126() { return $("#_ctl0_body_List__ctl32_Cpt12") },  // takeoff6
+
+    get ctl5_Vyl6() { return $("#_ctl0_body_List__ctl5_Vyl6") },  // takeoff5 vynl6_1
+    get ctl5_Vyl12() { return $("#_ctl0_body_List__ctl8_Vyl12") },  // takeoff5 vynl12_1
+
+    get altRoomConfigurationLists() { return $$("#_ctl0_body_configurationList_pnlConfigList div a") },  // Alternate Room Configurations // get the length
+    get flrPlnCnWbtn() { return $("div[id='_ctl0_body_lvData_ctrl0_grpCW'] button[type='button']") }, 
+    get CWStructurebtn() { return $("(//a[contains(text(),'Structure')])[1]") }, 
+    get CWStructureKitchenbtn() { return $("(//span[@class='glyphicon glyphicon-chevron-right'])[3]") },  
+    get CWstructureAreaName() { return ("(//input[@placeholder='Name'])[xx]") }, // no $
+    get CWstructureAreaName3() { return $("(//input[@placeholder='Name'])[3]") },  // last kitchen area
+    
+    // get CWstructureAreaName() { return $$("(//input[@placeholder='Name'])") }, /// length 47 (//input[@placeholder='Take off type description'])
+    get CW_Takeofftypedescription() { return $$("(//input[@placeholder='Take off type description'])") }  // 99 for kitchen
+
+   
+
+
+    // get CWstructureAreaNameDesc6() { return $("(//tbody)[6]/tr") }, /// 6th tr length 33
+    // get CWstructureAreaNameDesc39() { return $("(//tbody)[39]/tr") }, //39th tr LENTH 56
+    // get CWstructureAreaNameDesc36() { return $("(//tbody)[36]/tr") }, //39th tr LENTH 49
+    // get CWstructureAreaNameDesc45() { return $("(//tbody)[45]/tr") }, //39th tr LENTH 25
+    // get CWstructureAreaNameDesc54() { return $("(//tbody)[54]/tr") }, //39th tr LENTH 51
+    // get CWstructureAreaNameDesc87() { return $("(//tbody)[87]/tr") }, //39th tr LENTH 58
 
     // get cssSelectorContains() { return $("a[href*='facebook']") },  // txtcontains attribute
     // get cssSelectorStratwith() { return $("input[name^='prefix']") },  // txt start-with attribute
     // get cssSelectorEndswith() { return $("input[name^='suffix']") },  // txt ends-with attribute
-
 
 }

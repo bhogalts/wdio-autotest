@@ -131,11 +131,11 @@ module.exports = {
                 await browser.keys("Escape");
                 await browser.refresh();
                 await browser.acceptAlert();
-
             }
             catch (err) {
                 allureReporter.addStep("waitAndClick Catch - error.mgs: " + err.message, "", 'failed');
             }
+
             allureReporter.addStep(elementLabel + ' webelement is not Clickable after ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds , - error: ' + error.message, await getScreenshot(), 'failed');
             throw new ElementNotFoundError(elementLabel + ' element is not clicked - error: ' + error.message)
         }
@@ -343,18 +343,27 @@ module.exports = {
         try {
             if (await element.isChecked) {
                 expect(element).toBeChecked();
-                allureReporter.addStep(elementLabel + "-- is checked", "", 'passed');
+                allureReporter.addStep(elementLabel + " -- is checked", "", 'passed');
                 return true
             } else {
                 return false
             }
-
-
         } catch (error) {
-            allureReporter.addStep("isChecked() -- error.message: " + error.message, "", 'failed');
+            allureReporter.addStep("elmIsChecked() -- error.message: " + error.message, "", 'failed');
         }
     },
+    isElmSelected: async function (element) {
+        try {
 
+            if (await element.isSelected())
+                return true
+            else {
+                return false
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    },
 
     isChecked: async function (element, elementLabel) {
         try {
@@ -502,7 +511,7 @@ module.exports = {
             chaiExpect(title).to.include(text);
             allureReporter.addStep(text + " is dispalyed", "", 'passed');
         } catch (error) {
-            allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
+            allureReporter.addStep('expectToContainText, error.message: ' + error.message, '', 'failed');
         }
     },
     expectElmChecked: async function (element) {
@@ -611,6 +620,17 @@ module.exports = {
         try {
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
             allureReporter.addStep(elementLabel + ' is displayed', "", 'passed');
+            return true
+        } catch (Error) {
+            allureReporter.addStep(elementLabel + ' is NOT displayed', await getScreenshot(), 'failed');
+        }
+
+    },
+    waitExtraForDisplay: async function (element, elementLabel = "", WAIT_TIME = WAIT_FOR_TIMEOUT) {
+        try {
+            await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
+            allureReporter.addStep(elementLabel + ' is displayed', "", 'passed');
+            return true
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is NOT displayed', await getScreenshot(), 'failed');
         }
@@ -667,6 +687,7 @@ module.exports = {
         }
         return element;
     },
+
     async isElmDisplayed(elm, elementLabel = '') {
         try {
             if (await elm.isDisplayed()) {
@@ -853,7 +874,7 @@ module.exports = {
     async switchCloseWindow(urlText) {
         try {
             const handles = await browser.getWindowHandles();
-           // console.log('handles.length ------------ ' + handles.length);
+            // console.log('handles.length ------------ ' + handles.length);
             await browser.switchToWindow(handles[1]); // new tab
 
             //await expect(browser).toHaveUrlContaining(urlText);

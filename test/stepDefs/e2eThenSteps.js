@@ -95,3 +95,48 @@ Then(/^disallow CWSupression and set Community_Ready_for_Buyers status Ready if 
 Then(/^Store the values for Standard Setup page$/, async () => {
   await homePage.storeStandardSetup()
 });
+
+Then(/^Store the values for Floor Plans page$/, async () => {
+  await homePage.storeFloorPlans()
+});
+
+Then(/^store CW Structure page areas from the source community$/, async () => {
+  await homePage.storeCnWStructureAreas()
+})
+
+Then(/^Store the values for Floor Plans Alternate Room Configurtions page$/, async () => {
+  await homePage.storeAltRoomConfigurationLists()
+})
+Then(/^store Flooring Extras Rules List from the source community$/, async () => {
+  await homePage.storeFlooringExtrasRulesList()
+})
+// Then(/^validate Flooring Extras Rules List from the source community$/, async () => {
+//   await homePage.compareFlooringExtrasRulesList()
+// })
+
+Then(/^compare Copied Community Standard Setup page data$/, async () => {
+  await homePage.compareStandardSetup();
+})
+Then(/^validate Copied Community Floor Plan page data$/, async () => {
+  await homePage.compareFloorPlans()
+})
+Then(/^validate Copied Community Floor TakeOff page data$/, async () => {
+  await homePage.compareFloorTakeOffData()
+})
+Then(/^validate Copied Community Floor Plans Alternate Room Configurtions page$/, async () => {
+  await homePage.compareAltRoomConfigurationLists()
+})
+
+Then(/^validate CW Structure page areas from the source community$/, async () => {
+  await homePage.compareCnWStructureAreas()
+})
+Then(/^compare Flooring Extras Rules List from the source community$/, async () => {
+  await homePage.compareFlooringExtrasRulesList()
+})
+
+
+
+
+// Then(/^xxx$/, async () => {
+//   //xxxxx
+// })

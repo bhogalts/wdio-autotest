@@ -1,4 +1,3 @@
-// import { expect } from "pactum";
 import {
   isElmDisplayed,
   waitForDisappear,
@@ -41,6 +40,10 @@ import {
   getSharedStore,
   expectToBeTrue,
   expectToContainTextFF,
+  isElmSelected,
+  waitExtraForDisplay,
+  markTestFailed,
+  isChecked,
 
 } from "../helpers/customcommands";
 import commLocator from "../locators/community.locators";
@@ -49,7 +52,7 @@ import { default as BasePage } from "./base.page";
 const allureReporter = require("@wdio/allure-reporter").default;
 const assert = require("assert");
 const CATALOG_DATA_FILE_NAME = "catalog";
-const EXTRA_WAIT_FOR_TIMEOUT = 120000;
+const EXTRA_WAIT_FOR_TIMEOUT = 60000;
 
 
 class HomePage extends BasePage {
@@ -3189,8 +3192,8 @@ class HomePage extends BasePage {
 
   async setValueToCommunitiesSearchBoxCopy(copyComm) {
 
-    if (await browser.sharedStore.get("copyCommunityName")) {
-      const cpComm = await browser.sharedStore.get("copyCommunityName")
+    if (await browser.sharedStore.get("CommunityName")) {
+      const cpComm = await browser.sharedStore.get("CommunityName")
       await this.setValueToCommunitiesSearchBox(cpComm);
     }
     else {
@@ -3287,78 +3290,446 @@ class HomePage extends BasePage {
     await waitAndClick(await commLocator.standardsSetupLink, "StandardsSetup link")
 
     await waitAndClick(await commLocator.flooring_tab, "flooring_tab");
+    //await pauseBrowser(1000)
     await this.stroreflrStandardsValues();
 
     await waitAndClick(await commLocator.cw_tab, "cw_tab");
+    //await pauseBrowser(1000)
     await this.storeCWTilesValues()
 
     await waitAndClick(await commLocator.edge_tab, "edge_tab");
     await this.storeEdgeTypeValues();
 
-    console.log(await browser.sharedStore.get("CWtileTotalInstallCostlbl12"));
-    console.log(await browser.sharedStore.get("backoutPricetxt"));
-    console.log(await browser.sharedStore.get("defaultEdgeRad"));
+    // console.log(await browser.sharedStore.get("CWtileTotalInstallCostlbl12"));
+    // console.log(await browser.sharedStore.get("backoutPricetxt"));
+    // console.log(await browser.sharedStore.get("defaultEdgeRad"));
 
   }
+
+  async compareStandardSetup() {
+    await waitAndClick(await commLocator.standardsSetupLink, "StandardsSetup link")
+
+    await waitAndClick(await commLocator.flooring_tab, "flooring_tab");
+    //await pauseBrowser(1000)
+    await this.compareflrStandardsValues();
+
+    await waitAndClick(await commLocator.cw_tab, "cw_tab");
+    //await pauseBrowser(1000)
+    await this.compareCWTilesValues()
+
+    await waitAndClick(await commLocator.edge_tab, "edge_tab");
+    await this.compareEdgeTypeValues();
+
+  }
+
+  async storeCnWStructureAreas() {
+
+    await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+    await waitForDisappear(await commLocator.LoadingGif)
+
+    await waitAndClick(await commLocator.flrPlnCnWbtn, "Counter and Wall dropdown button");
+    await waitAndClick(await commLocator.CWStructurebtn, "CWStructurebtn")
+    // await waitAndClick(await commLocator.expandAllRooms, "expandAllRooms") ///  not to open all areas on the page becouse of huge delay on loading the page- time out error
+    await waitAndClick(await commLocator.CWStructureKitchenbtn, "CWStructure Kitchenbtn");
+    await waitForDisappear(await commLocator.LoadingGif);
+
+    if (await waitExtraForDisplay(await commLocator.CWstructureAreaName3, 'CWstructureAreaName', EXTRA_WAIT_FOR_TIMEOUT)) {
+      await setSharedStore("CWstructureAreaName", (await commLocator.CWstructureAreaName).length);  /// 4
+      await setSharedStore("CW_Takeofftypedescription", (await commLocator.CW_Takeofftypedescription).length);
+      for (let i = 1; i <= 3; i++) {
+        let loc = (await commLocator.CWstructureAreaName).replace('xx', i);
+        this.CWstructureAreaName = await getTextOfElement(await $(`${loc}`))
+        await setSharedStore(`CWstructureAreaName${i}`, this.CWstructureAreaName);
+        //console.log(`CWstructureAreaName${i}`, await browser.sharedStore.get(`CWstructureAreaName${i}`))
+      }
+
+      await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+      await acceptTheAlert();
+    } else {
+      await markTestFailed(`'CWStructure page not loded in (ms) 2 * ${EXTRA_WAIT_FOR_TIMEOUT}`)
+      console.log('CWStructure page not loded in (ms)', 2 * EXTRA_WAIT_FOR_TIMEOUT);
+    }
+
+  }
+
+  async compareCnWStructureAreas() {
+    await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+    await waitForDisappear(await commLocator.LoadingGif)
+
+    await waitAndClick(await commLocator.flrPlnCnWbtn, "Counter and Wall dropdown button");
+    await waitAndClick(await commLocator.CWStructurebtn, "CWStructurebtn")
+    await waitAndClick(await commLocator.CWStructureKitchenbtn, "CWStructureKitchenbtn")
+    await waitForDisappear(await commLocator.LoadingGif);
+
+    if (await waitExtraForDisplay(await commLocator.CWstructureAreaName3, 'CWstructureAreaName', EXTRA_WAIT_FOR_TIMEOUT)) {
+
+      await expectToBeEqual((await commLocator.CWstructureAreaName).length, await browser.sharedStore.get('CWstructureAreaName'))
+      await expectToBeEqual((await commLocator.CW_Takeofftypedescription).length, await browser.sharedStore.get('CW_Takeofftypedescription'))
+
+      for (let i = 1; i <= 3; i++) {
+        let loc = (await commLocator.CWstructureAreaName).replace('xx', i);
+
+        this.CWstructureAreaName = await getValueOfElement(await $(`${loc}`))
+        await expectToContainTextFF(this.CWstructureAreaName, await browser.sharedStore.get(`CWstructureAreaName${i}`));
+        //console.log(`CWstructureAreaName${i}`, await browser.sharedStore.get(`CWstructureAreaName${i}`))
+      }
+
+      await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+      await acceptTheAlert();
+    } else {
+      await markTestFailed(`'CWStructure page not loded in (ms) 2 * ${EXTRA_WAIT_FOR_TIMEOUT}`)
+      console.log('CWStructure page not loded in (ms)', 2 * EXTRA_WAIT_FOR_TIMEOUT);
+    }
+
+  }
+  async storeFloorPlans() {
+    await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+    await waitForDisappear(await commLocator.LoadingGif)
+    this.floorPlansTrs = (await commLocator.floorPlansTrs).length;  // 4 for westford_3s comm 
+
+    await setSharedStore("floorPlansTrs", this.floorPlansTrs)
+    //console.log(await browser.sharedStore.get("floorPlansTrs"));  /// 4
+
+    await waitAndClick(await commLocator.flooringBtn, "Flooring button")
+    await waitAndClick(await commLocator.flooringTakeOffLnk, "flooringTakeOffLnk button")
+    await waitForDisappear(await this.LoadingGif)
+    await this.storeflooringTakeOffValues()
+
+  }
+
+  async compareFloorPlans() {
+    await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+    await waitForDisappear(await commLocator.LoadingGif)
+    // this.floorPlansTrs = (await commLocator.floorPlansTrs).length;  // 4 for westford_3s comm 
+    // await setSharedStore("floorPlansTrs", this.floorPlansTrs)
+    await expectToBeEqual((await commLocator.floorPlansTrs).length, await browser.sharedStore.get(`floorPlansTrs`))
+
+    //await this.compareFloorTakeOffData();
+
+  }
+  async compareFloorTakeOffData() {
+    await waitAndClick(await commLocator.flooringBtn, "Flooring button");
+    await waitAndClick(await commLocator.flooringTakeOffLnk, "flooringTakeOffLnk button");
+    await waitForDisappear(await commLocator.LoadingGif);
+    await pauseBrowser(1000);
+    await this.compareflooringTakeOffValues();
+    await pauseBrowser(4000);
+  }
+
+  async storeFlooringExtrasRulesList() {
+    await waitAndClick(await homeLocators.flooringExtraRules, "FlooringExtraRulesList link")
+    await waitForDisappear(await commLocator.LoadingGif);
+    await setSharedStore("extraRulesSubFloorTableRows", (await homeLocators.extraRulesSubFloorTableRows).length);
+    // console.log((await homeLocators.extraRulesSubFloorTableRows).length);
+    await this.subFloorRulePriceColmValues()
+
+    // open first link 
+    await waitAndClick(await homeLocators.extraRulesSubFloorOpenBtn, "extraRulesSubFloor first Open button") // first Open
+    await this.extraFlooringRulesValues(1);
+    await waitAndClick(await homeLocators.goBackbutton, "Back button")
+    await waitAndClick(await homeLocators.extraRulesSubFloorOpen2Btn, "extraRulesSubFloor second Open button") // 2nd Open
+    await this.extraFlooringRulesValues(2);
+    await waitAndClick(await homeLocators.goBackbutton, "Back button")
+    await waitAndClick(await homeLocators.extraRulesSubFloorOpen3Btn, "extraRulesSubFloor third Open button") // 3rd Open
+    await this.extraFlooringRulesValues(3);
+
+    // await waitAndClick(await homeLocators.commmunitiesCM, "commmunities Comm Mgmt link")
+  }
+
+  async compareFlooringExtrasRulesList() {
+    try {
+      await waitAndClick(await homeLocators.flooringExtraRules, "FlooringExtraRulesList link")
+      await waitForDisappear(await commLocator.LoadingGif);
+
+      await expectToBeEqual((await homeLocators.extraRulesSubFloorTableRows).length, await browser.sharedStore.get("extraRulesSubFloorTableRows"))
+      await this.compareSubFloorRulePriceColmValues()
+
+      
+      // open first link 
+      await waitAndClick(await homeLocators.extraRulesSubFloorOpenBtn, "extraRulesSubFloor first Open button") // first Open
+      await expectToContainTextFF(await getTextOfElement(await homeLocators.plan_lblAreas), "Copy of")
+      await this.compareExtraFlooringRulesValues(1);
+      await waitAndClick(await homeLocators.goBackbutton, "Back button")
+
+      await waitAndClick(await homeLocators.extraRulesSubFloorOpen2Btn, "extraRulesSubFloor second Open button") // 2nd Open
+      await expectToContainTextFF(await getTextOfElement(await homeLocators.plan_lblAreas), "Copy of")
+      await this.compareExtraFlooringRulesValues(2);
+      await waitAndClick(await homeLocators.goBackbutton, "Back button")
+
+      await waitAndClick(await homeLocators.extraRulesSubFloorOpen3Btn, "extraRulesSubFloor third Open button") // 3rd Open
+      await this.compareExtraFlooringRulesValues(3);
+      await waitAndClick(await homeLocators.flooringExtraRules, "flooringExtraRules link")
+
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  async extraFlooringRulesValues(nom) {
+    try {
+      await waitForDisappear(await commLocator.LoadingGif);
+      await setSharedStore(`subFloorRuleNameTxt${nom}`, await getValueOfElement(await homeLocators.subFloorRuleNameTxt));
+      await setSharedStore(`ddlUnitOfMeasure${nom}`, await getValueOfElement(await homeLocators.ddlUnitOfMeasure));
+      await setSharedStore(`txtMaterialCost${nom}`, await getValueOfElement(await homeLocators.txtMaterialCost));
+      await setSharedStore(`txtLaborCost${nom}`, await getValueOfElement(await homeLocators.txtLaborCost));
+      await setSharedStore(`txtTaxCost${nom}`, await getValueOfElement(await homeLocators.txtTaxCost));
+      await setSharedStore(`txtPriceFactorPercentage${nom}`, await getValueOfElement(await homeLocators.txtPriceFactorPercentage));
+      await setSharedStore(`totalRuleCost${nom}`, await getTextOfElement(await homeLocators.totalRuleCost));
+      await setSharedStore(`lblTotalCost${nom}`, await getTextOfElement(await homeLocators.lblTotalCost));
+      await setSharedStore(`totalActualRuleCost${nom}`, await getTextOfElement(await homeLocators.totalActualRuleCost));
+
+      await setSharedStore(`txtAllowanceImpactCost${nom}`, await getValueOfElement(await homeLocators.txtAllowanceImpactCost));
+      await setSharedStore(`txtNSISellPrice${nom}`, await getValueOfElement(await homeLocators.txtNSISellPrice));
+
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  async compareExtraFlooringRulesValues(nom) {
+    try {
+      await waitForDisappear(await commLocator.LoadingGif);
+      await expectToContainTextFF(await getValueOfElement(await homeLocators.subFloorRuleNameTxt), await browser.sharedStore.get(`subFloorRuleNameTxt${nom}`));
+      await expectToContainTextFF(await getValueOfElement(await homeLocators.ddlUnitOfMeasure), await browser.sharedStore.get(`ddlUnitOfMeasure${nom}`));
+      await expectToContainTextFF(await getValueOfElement(await homeLocators.txtMaterialCost), await browser.sharedStore.get(`txtMaterialCost${nom}`));
+      await expectToContainTextFF(await getValueOfElement(await homeLocators.txtLaborCost), await browser.sharedStore.get(`txtLaborCost${nom}`));
+      await expectToContainTextFF(await getValueOfElement(await homeLocators.txtTaxCost), await browser.sharedStore.get(`txtTaxCost${nom}`));
+      await expectToContainTextFF(await getValueOfElement(await homeLocators.txtPriceFactorPercentage), await browser.sharedStore.get(`txtPriceFactorPercentage${nom}`));
+      await expectToContainTextFF(await getTextOfElement(await homeLocators.totalRuleCost), await browser.sharedStore.get(`totalRuleCost${nom}`));
+      await expectToContainTextFF(await getTextOfElement(await homeLocators.lblTotalCost), await browser.sharedStore.get(`lblTotalCost${nom}`));
+      await expectToContainTextFF(await getTextOfElement(await homeLocators.totalActualRuleCost), await browser.sharedStore.get(`totalActualRuleCost${nom}`));
+      await expectToContainTextFF(await getValueOfElement(await homeLocators.txtAllowanceImpactCost), await browser.sharedStore.get(`txtAllowanceImpactCost${nom}`));
+      await expectToContainTextFF(await getValueOfElement(await homeLocators.txtNSISellPrice), await browser.sharedStore.get(`txtNSISellPrice${nom}`));
+
+      await expectToContainTextFF(await getTextOfElement(await homeLocators.plan_lblAreas), "Copy of")
+
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  async storeAltRoomConfigurationLists() {
+    try {
+      await waitAndClick(await commLocator.altRoomConfigBtn, "alternateRoomConfiguration button")
+      await waitForDisappear(await commLocator.LoadingGif)
+      await setSharedStore("altRoomConfigurationLists", (await commLocator.altRoomConfigurationLists).length);
+    } catch (error) {
+      console.error(error)
+    }
+  }
+  async compareAltRoomConfigurationLists() {
+    try {
+      await waitAndClick(await commLocator.altRoomConfigBtn, "alternateRoomConfiguration button")
+      await waitForDisappear(await commLocator.LoadingGif)
+      await waitForDisappear(await commLocator.LoadingGif)
+      await expectToBeEqual((await commLocator.altRoomConfigurationLists).length, await browser.sharedStore.get(`altRoomConfigurationLists`))
+
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  async storeflooringTakeOffValues() {
+    try {
+      await pauseBrowser(1000);
+      await setSharedStore("lblAllowanceTotal", await getTextOfElement(await commLocator.lblAllowanceTotal));
+      await setSharedStore("spanAllowanceTotal", await getTextOfElement(await commLocator.spanAllowanceTotal));
+      await setSharedStore("spanAllowanceTotal3", await getTextOfElement(await commLocator.spanAllowanceTotal3));
+      await setSharedStore("spanAllowanceTotal5", await getTextOfElement(await commLocator.spanAllowanceTotal5));
+      await setSharedStore("spanAllowanceTotal6", await getTextOfElement(await commLocator.spanAllowanceTotal6));
+      await setSharedStore("spanAllowanceTotal9", await getTextOfElement(await commLocator.spanAllowanceTotal9));
+      await setSharedStore("spanAllowanceTotal12", await getTextOfElement(await commLocator.spanAllowanceTotal12));
+      await setSharedStore("spanAllowanceTotal15", await getTextOfElement(await commLocator.spanAllowanceTotal15));
+
+      await setSharedStore("NetSF1", await getValueOfElement(await commLocator.NetSF1));
+      await setSharedStore("NetSF2", await getValueOfElement(await commLocator.NetSF2));
+      await setSharedStore("NetSF3", await getValueOfElement(await commLocator.NetSF3));
+
+      await setSharedStore("WH_Cpt12", await getValueOfElement(await commLocator.WH_Cpt12));
+      await setSharedStore("Cpt124", await getValueOfElement(await commLocator.Cpt124));
+      await setSharedStore("Cpt125", await getValueOfElement(await commLocator.Cpt125));
+      await setSharedStore("Cpt126", await getValueOfElement(await commLocator.Cpt126));
+
+      await setSharedStore("ctl5_Vyl6", await getValueOfElement(await commLocator.ctl5_Vyl6));
+      await setSharedStore("ctl5_Vyl12", await getValueOfElement(await commLocator.ctl5_Vyl12));
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  async compareflooringTakeOffValues() {
+    try {
+      if (await browser.sharedStore.get(`lblAllowanceTotal`))
+        await expectToContainTextFF(await getTextOfElement(await commLocator.lblAllowanceTotal), await browser.sharedStore.get(`lblAllowanceTotal`))
+      if (await browser.sharedStore.get(`spanAllowanceTotal`))
+        await expectToContainTextFF(await getTextOfElement(await commLocator.spanAllowanceTotal), await browser.sharedStore.get(`spanAllowanceTotal`))
+
+      await expectToContainTextFF(await getTextOfElement(await commLocator.spanAllowanceTotal3), await browser.sharedStore.get(`spanAllowanceTotal3`))
+      await expectToContainTextFF(await getTextOfElement(await commLocator.spanAllowanceTotal5), await browser.sharedStore.get(`spanAllowanceTotal5`))
+      if (await browser.sharedStore.get(`spanAllowanceTotal6`))
+        await expectToContainTextFF(await getTextOfElement(await commLocator.spanAllowanceTotal6), await browser.sharedStore.get(`spanAllowanceTotal6`))
+      if (await browser.sharedStore.get(`spanAllowanceTotal9`))
+        await expectToContainTextFF(await getTextOfElement(await commLocator.spanAllowanceTotal9), await browser.sharedStore.get(`spanAllowanceTotal9`))
+      if (await browser.sharedStore.get(`spanAllowanceTotal12`))
+        await expectToContainTextFF(await getTextOfElement(await commLocator.spanAllowanceTotal12), await browser.sharedStore.get(`spanAllowanceTotal12`))
+      if (await browser.sharedStore.get(`spanAllowanceTotal15`))
+        await expectToContainTextFF(await getTextOfElement(await commLocator.spanAllowanceTotal15), await browser.sharedStore.get(`spanAllowanceTotal15`))
+
+      await expectToContainTextFF(await getValueOfElement(await commLocator.NetSF1), await browser.sharedStore.get(`NetSF1`))
+      await expectToContainTextFF(await getValueOfElement(await commLocator.NetSF2), await browser.sharedStore.get(`NetSF2`))
+      await expectToContainTextFF(await getValueOfElement(await commLocator.NetSF3), await browser.sharedStore.get(`NetSF3`))
+
+      await expectToContainTextFF(await getValueOfElement(await commLocator.WH_Cpt12), await browser.sharedStore.get(`WH_Cpt12`))
+      if (await browser.sharedStore.get(`Cpt124`))
+        await expectToContainTextFF(await getValueOfElement(await commLocator.Cpt124), await browser.sharedStore.get(`Cpt124`))
+      if (await browser.sharedStore.get(`Cpt125`))
+        await expectToContainTextFF(await getValueOfElement(await commLocator.Cpt125), await browser.sharedStore.get(`Cpt125`))
+      if (await browser.sharedStore.get(`Cpt126`))
+        await expectToContainTextFF(await getValueOfElement(await commLocator.Cpt126), await browser.sharedStore.get(`Cpt126`))
+      if (await browser.sharedStore.get(`ctl5_Vyl6`))
+        await expectToContainTextFF(await getValueOfElement(await commLocator.ctl5_Vyl6), await browser.sharedStore.get(`ctl5_Vyl6`))
+      if (await browser.sharedStore.get(`ctl5_Vyl12`))
+        await expectToContainTextFF(await getValueOfElement(await commLocator.ctl5_Vyl12), await browser.sharedStore.get(`ctl5_Vyl12`))
+      console.log('in the run ----------', await getValueOfElement(await commLocator.ctl5_Vyl12))
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
 
   async stroreflrStandardsValues() {
 
-    this.NSISellPricetxt1 = await getValueOfElement(await commLocator.NSISellPricetxt1);
-    await setSharedStore("NSISellPricetxt1", this.NSISellPricetxt1);
+    try {
+      this.NSISellPricetxt1 = await getValueOfElement(await commLocator.NSISellPricetxt1);
+      await setSharedStore("NSISellPricetxt1", this.NSISellPricetxt1);
 
-    this.NSISellPricetxt2 = await getValueOfElement(await commLocator.NSISellPricetxt2);
-    await setSharedStore("NSISellPricetxt2", this.NSISellPricetxt2);
-    this.NSISellPricetxt3 = await getValueOfElement(await commLocator.NSISellPricetxt3);
-    await setSharedStore("NSISellPricetxt3", this.NSISellPricetxt3);
-    this.NSISellPricetxt4 = await getValueOfElement(await commLocator.NSISellPricetxt4);
-    await setSharedStore("NSISellPricetxt4", this.NSISellPricetxt4);
+      this.NSISellPricetxt2 = await getValueOfElement(await commLocator.NSISellPricetxt2);
+      await setSharedStore("NSISellPricetxt2", this.NSISellPricetxt2);
+      this.NSISellPricetxt3 = await getValueOfElement(await commLocator.NSISellPricetxt3);
+      await setSharedStore("NSISellPricetxt3", this.NSISellPricetxt3);
+      this.NSISellPricetxt4 = await getValueOfElement(await commLocator.NSISellPricetxt4);
+      await setSharedStore("NSISellPricetxt4", this.NSISellPricetxt4);
 
-    this.SellPriceTxt = await getValueOfElement(await commLocator.SellPriceTxt);
-    await setSharedStore("SellPriceTxt", this.SellPriceTxt);
-    this.SellPriceTxt2 = await getValueOfElement(await commLocator.SellPriceTxt2);
-    await setSharedStore("SellPriceTxt2", this.SellPriceTxt2);
-    this.SellPriceTxt3 = await getValueOfElement(await commLocator.SellPriceTxt3);
-    await setSharedStore("SellPriceTxt3", this.SellPriceTxt3);
-    this.SellPriceTxt4 = await getValueOfElement(await commLocator.SellPriceTxt4);
-    await setSharedStore("SellPriceTxt4", this.SellPriceTxt4);
+      this.SellPriceTxt = await getValueOfElement(await commLocator.SellPriceTxt);
+      await setSharedStore("SellPriceTxt", this.SellPriceTxt);
+      this.SellPriceTxt2 = await getValueOfElement(await commLocator.SellPriceTxt2);
+      await setSharedStore("SellPriceTxt2", this.SellPriceTxt2);
+      this.SellPriceTxt3 = await getValueOfElement(await commLocator.SellPriceTxt3);
+      await setSharedStore("SellPriceTxt3", this.SellPriceTxt3);
+      this.SellPriceTxt4 = await getValueOfElement(await commLocator.SellPriceTxt4);
+      await setSharedStore("SellPriceTxt4", this.SellPriceTxt4);
 
-    this.backoutPricetxt = await getValueOfElement(await commLocator.backoutPricetxt);
-    await setSharedStore("backoutPricetxt", this.backoutPricetxt);
-    
+      this.backoutPricetxt = await getValueOfElement(await commLocator.backoutPricetxt);
+      await setSharedStore("backoutPricetxt", this.backoutPricetxt);
+
+    } catch (error) {
+
+    }
   }
 
+  async subFloorRulePriceColmValues() {
+    try {
+
+      for (let i = 3; i <= 20; i++) {
+        let loc = (homeLocators.subFloorRulePriceColm).replace('xx', i);
+        //    console.log(" ------------ ", loc)
+        this.subFloorRulePriceColm = await getTextOfElement(await $(`${loc}`))  //  $("(//span[@class='install-cost'])[6]"));
+        //console.log("this.CWtileTotalInstallCostlbl ------------ ", `CWtileTotalInstallCostlbl${i}`)
+        await setSharedStore(`subFloorRulePriceColm${i}`, this.subFloorRulePriceColm);
+        //      console.log(`subFloorRulePriceColm${i}`, await browser.sharedStore.get(`subFloorRulePriceColm${i}`))
+      }
+    } catch (error) {
+
+    }
+  }
+
+  async compareSubFloorRulePriceColmValues() {
+
+    try {
+      for (let i = 3; i <= 20; i++) {
+        let loc = (homeLocators.subFloorRulePriceColm).replace('xx', i);
+        // this.subFloorRulePriceColm = await getTextOfElement(await $(`${loc}`))  //  $("(//span[@class='install-cost'])[6]"));
+        await expectToContainTextFF(await getTextOfElement(await $(`${loc}`)), await browser.sharedStore.get(`subFloorRulePriceColm${i}`))
+      }
+    } catch (error) {
+
+    }
+  }
 
   async storeCWTilesValues() {
 
-    for (let i = 6; i <= 13; i++) {
-      let loc = commLocator.CWtileTotalInstallCostlbl + `[${i}]`;
-     // console.log(" ------------ ", loc)
-      this.CWtilecost = await getTextOfElement(await $(`${loc}`))//  $("(//span[@class='install-cost'])[6]"));
-      // console.log("this.CWtileTotalInstallCostlbl ------------ ", this.CWtileTotalInstallCostlbl6)
-      await setSharedStore(`CWtileTotalInstallCostlbl${i}`, this.CWtilecost);
+    try {
+      for (let i = 6; i <= 13; i++) {
+        let loc = commLocator.CWtileTotalInstallCostlbl + `[${i}]`;
+        // console.log(" ------------ ", loc)
+        this.CWtilecost = await getTextOfElement(await $(`${loc}`))  //  $("(//span[@class='install-cost'])[6]"));
+        //console.log("this.CWtileTotalInstallCostlbl ------------ ", `CWtileTotalInstallCostlbl${i}`)
+        await setSharedStore(`CWtileTotalInstallCostlbl${i}`, this.CWtilecost);
+
+      }
+    } catch (error) {
+
+    }
+  }
+
+  async compareCWTilesValues() {
+    try {
+      for (let i = 6; i <= 13; i++) {
+        let loc = commLocator.CWtileTotalInstallCostlbl + `[${i}]`;
+        this.CWtilecost = await getTextOfElement(await $(`${loc}`))//  $("(//span[@class='install-cost'])[6]"));
+        await setSharedStore(`CWtileTotalInstallCostlbl${i}`, this.CWtilecost);
+        await expectToContainTextFF(await getTextOfElement(await $(`${loc}`)), await browser.sharedStore.get(`CWtileTotalInstallCostlbl${i}`))
+
+      }
+    } catch (error) {
+
     }
   }
 
   async storeEdgeTypeValues() {
-    let checked = await elmIsChecked(commLocator.defaultEdgeRad, "defaultEdge radio button")
-    if (checked)
-      await setSharedStore(`defaultEdgeRad`, true);
+    try {
+      this.defaultEdgeRad = await isElmSelected(await commLocator.defaultEdgeRad)
+      //console.log(`defaultEdgeRad -------- `, this.defaultEdgeRad)
+      await setSharedStore(`defaultEdgeRad`, this.defaultEdgeRad);
+    } catch (error) {
+      console.error(error);
+    }
+
   }
+
+  async compareEdgeTypeValues() {
+    try {
+      // this.defaultEdgeRad = await isElmSelected(await commLocator.defaultEdgeRad)
+      // //console.log(`defaultEdgeRad -------- `, this.defaultEdgeRad)
+      // await setSharedStore(`defaultEdgeRad`, this.defaultEdgeRad);
+
+      await expectToBeTrue(await isElmSelected(await commLocator.defaultEdgeRad), await browser.sharedStore.get(`defaultEdgeRad`))
+
+    } catch (error) {
+      console.error(error);
+    }
+
+  }
+
+
 
   async compareflrStandardsValues() {
 
-    await expectToContainTextFF(await getValueOfElement(await commLocator.NSISellPricetxt1), await browser.sharedStore.get("NSISellPricetxt1"))
-    await expectToContainTextFF(await getValueOfElement(await commLocator.NSISellPricetxt2), await browser.sharedStore.get("NSISellPricetxt2"))
-    await expectToContainTextFF(await getValueOfElement(await commLocator.NSISellPricetxt3), await browser.sharedStore.get("NSISellPricetxt3"))
-    await expectToContainTextFF(await getValueOfElement(await commLocator.NSISellPricetxt3), await browser.sharedStore.get("NSISellPricetxt4"))
+    try {
+      await expectToContainTextFF(await getValueOfElement(await commLocator.NSISellPricetxt1), await browser.sharedStore.get("NSISellPricetxt1"))
+      await expectToContainTextFF(await getValueOfElement(await commLocator.NSISellPricetxt2), await browser.sharedStore.get("NSISellPricetxt2"))
+      await expectToContainTextFF(await getValueOfElement(await commLocator.NSISellPricetxt3), await browser.sharedStore.get("NSISellPricetxt3"))
+      await expectToContainTextFF(await getValueOfElement(await commLocator.NSISellPricetxt4), await browser.sharedStore.get("NSISellPricetxt4"))
 
-    await expectToContainTextFF(await getValueOfElement(await commLocator.SellPriceTxt), await browser.sharedStore.get("SellPriceTxt"))
-    await expectToContainTextFF(await getValueOfElement(await commLocator.SellPriceTxt2), await browser.sharedStore.get("SellPriceTxt2"))
-    await expectToContainTextFF(await getValueOfElement(await commLocator.SellPriceTxt3), await browser.sharedStore.get("SellPriceTxt3"))
-    await expectToContainTextFF(await getValueOfElement(await commLocator.SellPriceTxt4), await browser.sharedStore.get("SellPriceTxt4"))
+      await expectToContainTextFF(await getValueOfElement(await commLocator.SellPriceTxt), await browser.sharedStore.get("SellPriceTxt"))
+      await expectToContainTextFF(await getValueOfElement(await commLocator.SellPriceTxt2), await browser.sharedStore.get("SellPriceTxt2"))
+      await expectToContainTextFF(await getValueOfElement(await commLocator.SellPriceTxt3), await browser.sharedStore.get("SellPriceTxt3"))
+      await expectToContainTextFF(await getValueOfElement(await commLocator.SellPriceTxt4), await browser.sharedStore.get("SellPriceTxt4"))
 
-    await expectToContainTextFF(await getValueOfElement(await commLocator.backoutPricetxt), await browser.sharedStore.get("backoutPricetxt"))
-
+      await expectToContainTextFF(await getValueOfElement(await commLocator.backoutPricetxt), await browser.sharedStore.get("backoutPricetxt"))
+    } catch (error) {
+      console.error(error);
+    }
   }
 
 
@@ -3744,9 +4115,14 @@ class HomePage extends BasePage {
     await waitAndClick(await this.expandAllRooms, "expand All Rooms button");
   }
 
+  async clickOnKitchenRoomExpandBtn() {
+    await waitAndClick(await commLocator.CWStructureKitchenbtn, "CWStructureKitchenbtn")
+    await waitForDisappear(await commLocator.LoadingGif);
+  }
+
   async clickingOnCopyBtnAreaInCWStructre() {
     await waitForDisappear(await this.LoadingGif)
-    await pauseBrowser(30000);  /// reqd 
+    //await pauseBrowser(45000);  /// reqd 
     await waitForDisappear(await this.searchLoadingdiv);
     await pauseBrowser(500);
     await waitForDisappear(await this.loadingTakeOffs);

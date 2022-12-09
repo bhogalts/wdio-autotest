@@ -116,7 +116,7 @@ Feature: End-to-End Flooring Test-Suite
 	# 	Examples:
 	# 		| dummy_Community_Id |
 	# 		| 3874               |
-
+	#create homesite
 	@E2E @EE08 @wip
 	Scenario Outline: EE08_Create_Homesite_For_The_Community
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>

@@ -14,7 +14,7 @@ Given(/^Open a Community (.+) using Search in Communities list page under Commun
   await homePage.setValueToCommunitiesSearchBox(commName.trim().replace(/^"(.+(?="$))"$/, '$1'))
 });
 
-Given(/^Open copied Community (.+) using Search in Communities list page$/, async function (commName) {
+Given(/^open copied Community (.+) using Search in Communities list page$/, async function (commName) {
   await homePage.clickingOnCommunitiesCMLink()
   await homePage.expectPageTitle('HDS (QA) - Communities List - HDS')
   await homePage.setValueToCommunitiesSearchBoxCopy(commName.trim().replace(/^"(.+(?="$))"$/, '$1'))

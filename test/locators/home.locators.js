@@ -448,7 +448,7 @@ export default {
     get CompleteQuoteDisplayed() {
         return $("//*[@id='searchResults']/div[2]/table[1]/tbody/tr[2]");
     },
-    
+
     get CompleteQuoteDiv() {
         return $("div[class='grid']");
     },
@@ -931,6 +931,70 @@ export default {
     },
     get flooringExtraRules() {
         return $('//a[@href="/FlooringExtrasRulesList.aspx"]');
+    },
+    get extraRulesSubFloorOpenBtn() {
+        return $('#_ctl0_body_grdRules__ctl3_lnkOpen');
+    },
+    get extraRulesSubFloorOpen2Btn() {
+        return $('#_ctl0_body_grdRules__ctl4_lnkOpen');
+    },
+    get extraRulesSubFloorOpen3Btn() {
+        return $('#_ctl0_body_grdRules__ctl5_lnkOpen');
+    },
+    get extraRulesSubFloorTableRows() { /// count no of rows using OPEN button count
+        return $$("(//a[@class='btn btn-info btn-xs'][normalize-space()='Open'])");
+    },
+
+    /// get the css selector part only--- NOT WEB element
+    get subFloorRulePriceColm() {
+        return (`tbody tr:nth-child(xx) td:nth-child(3)`);   /// tr:nth-child(3) to tr:nth-child(20)
+    },
+    get subFloorRuleNameTxt() {
+        return $('#txtName');
+    },
+    get ddlUnitOfMeasure() {
+        return $('#ddlUnitOfMeasure');
+    },
+    get subFloorIsActive() {
+        return $('#rblActive_0');
+    },   /// checked
+    get subFloorIsRequired() {
+        return $('#rblSelectOnDesign_0');
+    },
+    get ddlUnitOfMeasure() {
+        return $("select[name='_ctl0:body:ddlUnitOfMeasure']");
+    },
+    /// checked
+    get txtLaborCost() {
+        return $('#txtLaborCost');
+    },
+    get txtTaxCost() {
+        return $('#txtTaxCost');
+    },
+    get totalRuleCost() {
+        return $('#totalRuleCost');
+    },
+    get txtPriceFactorPercentage() {
+        return $('#txtPriceFactorPercentage');
+    },
+    get lblTotalCost() {
+        return $('#lblTotalCost');
+    },
+    get totalActualRuleCost() {
+        return $('#totalActualRuleCost');
+    },
+    get txtAllowanceImpactCost() {
+        return $('#txtAllowanceImpactCost');
+    },
+    get txtNSISellPrice() {
+        return $('#txtNSISellPrice');
+    },
+    get plan_lblAreas() {
+        return $('#lblAreas');
+    },
+    
+    get txtMaterialCost() {
+        return $('#txtMaterialCost');
     },
     get changeplansTakeoffsModal() {
         return $("//h4[text()='Change Plans and Takeoffs']");

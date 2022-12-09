@@ -271,8 +271,9 @@ Feature: Community_Management_II Test-Suite
 		And User clicks on Floor Plan Link under Community Management
 		#	And User navigates to the Community CW structure page for floor plan named testPlan2
 		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
-		And clicked Expand All Rooms button in the community CW structure page
-		And the copy button for the first area displayed is clicked in the community CW structure page
+		#And clicked Expand All Rooms button in the community CW structure page
+		When clicked Kitchen room expand button in the community CW structure page
+		And the copy button for the area displayed is clicked in the community CW structure page
 		Then the modal for copying area is displayed in the community CW structure page
 		Then Close "CopyingArea" Modal
 		Examples:
