@@ -686,6 +686,25 @@ export default {
     get scenarioListCW() {
         return $("//a[@id='hypCWScenarioList']");
     },
+    get cmdNewCwDesignBtn() {
+        return $("#cmdNewCwDesign");
+    },
+    get txtScenarioName() {
+        return $("#txtScenarioName");
+    },
+    get cboDesigner() {
+        return $("#cboDesigner");  /// katharine
+    },
+    get chkActive() {
+        return $("#chkActive");
+    },
+    get insertNewBtn() {
+        return $("#_ctl0_body_btInsertNew");
+    },
+    get h2Smallspan() {
+        return $("span[data-bind='with: scenario']");
+    },
+
     get scenarioListFl() {
         return $("//a[@id='hypFloorinhScenarioList']");
     },
@@ -992,7 +1011,7 @@ export default {
     get plan_lblAreas() {
         return $('#lblAreas');
     },
-    
+
     get txtMaterialCost() {
         return $('#txtMaterialCost');
     },

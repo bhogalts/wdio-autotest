@@ -71,7 +71,6 @@ Then(/^Edge Types Edit Modal displayed$/, async function () {
 
 Then(/^Close (.+) Modal$/, async function (modal) {
     await HomePage.CloseTheModal(modal);
-
 })
 
 Then(/^Close (.+) modal pop-up$/, async function (modal) {
@@ -99,7 +98,7 @@ Then(/^Close the Alert with No button$/, async function () {
     await HomePage.dismissDisableEdgeTypesAlert()
 });
 
-Then(/^Area Typespage is loaded$/, async function () {
+Then(/^Area Types page is loaded$/, async function () {
     await HomePage.expectPageTitle('Area Types - HDS');
 })
 Then(/^Logo Management page is loaded$/, async function () {

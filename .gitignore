@@ -359,3 +359,9 @@ logs/*
 
 .gitignore
 projectDownloads/floorQuote/*
+test/helpers/pdf-parse copy.js
+test/helpers/pdf-parse.js
+test/helpers/mssql.js
+test/helpers/exercise.js
+
+

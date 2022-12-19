@@ -55,11 +55,11 @@ Then(/^the specifications are saved, the Alternate Room has been configured$/, a
   await communityMgmtPage.altRoomSpecsSaved()
 });
 
-Then(/^a new homesite is created with the given attributes$/, async function (dt) {
+Then(/^a new homesite is created with the given attributes in datatable$/, async function (dt) {
   await communityMgmtPage.createHomesite(dt)
 });
 
-Then(/^a new Buyer is created with corresponding attributes$/, async function (dt) {
+Then(/^a new Buyer is created with corresponding attributes in datatable$/, async function (dt) {
   await communityMgmtPage.createNewBuyer(dt)
 });
 
@@ -100,6 +100,9 @@ Then(/^Store the values for Floor Plans page$/, async () => {
   await homePage.storeFloorPlans()
 });
 
+Then(/^Store the values for Flooring Control page$/, async () => {
+  await homePage.storeFlooringControl()
+});
 Then(/^store CW Structure page areas from the source community$/, async () => {
   await homePage.storeCnWStructureAreas()
 })
@@ -120,7 +123,11 @@ Then(/^compare Copied Community Standard Setup page data$/, async () => {
 Then(/^validate Copied Community Floor Plan page data$/, async () => {
   await homePage.compareFloorPlans()
 })
-Then(/^validate Copied Community Floor TakeOff page data$/, async () => {
+Then(/^validate Copied Community Flooring Control page data$/, async () => {
+  await homePage.compareFlooringControl()
+})
+
+Then(/^validate Copied Community Flooring TakeOff page data$/, async () => {
   await homePage.compareFloorTakeOffData()
 })
 Then(/^validate Copied Community Floor Plans Alternate Room Configurtions page$/, async () => {
@@ -133,7 +140,12 @@ Then(/^validate CW Structure page areas from the source community$/, async () =>
 Then(/^compare Flooring Extras Rules List from the source community$/, async () => {
   await homePage.compareFlooringExtrasRulesList()
 })
-
+Then(/^New Counter & Wall Design scenario is created with the following attributes in datatable$/, async function (dt) {
+  await homePage.createCWDesignScenerio(dt)
+})
+Then(/^A grout product and products for all required takeOffs are added and saved in the details page for each of the WT areas listed in datatable$/, async (dt) => {
+  await homePage.addgroutandProduct(dt)
+})
 
 
 

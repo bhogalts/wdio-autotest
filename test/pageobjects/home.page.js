@@ -44,6 +44,7 @@ import {
   waitExtraForDisplay,
   markTestFailed,
   isChecked,
+  randomText,
 
 } from "../helpers/customcommands";
 import commLocator from "../locators/community.locators";
@@ -235,8 +236,9 @@ class HomePage extends BasePage {
       '//*[@id="editSubscribersModal"]/div/div/div[2]/div[3]/table/tbody/tr[8]/td[2]'
     );
   }
-  get editButton() {
-    return $('//a[@title="Edit"]');
+
+   get editButton() {
+    return $('(//a[@title="Edit"])[1]');
   }
   get editDefaultArea() {
     return $("//h4[text()='Edit Default Area']");
@@ -1222,7 +1224,8 @@ class HomePage extends BasePage {
     return $("//button[normalize-space()='No']");
   }
   get closeNewAreaModalLink() {
-    return $("//div/a[normalize-space()='Close'][1]");
+    return $("a[class='btn']")
+    // return $("//div/a[normalize-space()='Close'][1]");
   }
   get closeEditAreaModalLink() {
     return $("//div[@id='editModal']//a[normalize-space()='Close']");
@@ -1677,7 +1680,7 @@ class HomePage extends BasePage {
         break;
 
       case 'NewArea':
-        await scrollIntoViewfn(await this.closeNewAreaModalLink);
+        //await scrollIntoViewfn(await this.closeNewAreaModalLink);
         await waitAndClick(await this.closeNewAreaModalLink, "NewAreaTypeModal Link");
         break;
 
@@ -1852,7 +1855,7 @@ class HomePage extends BasePage {
     await waitAndClick(await this.SubscribersBuilderGoButton, "click on Subscriber Search Button");
   }
 
-  async validateAddDefaultAreaPopUpIsDisplayed() {
+  async validateaddNewLogoPopUpIsDisplayed() {
     await expectToBeDisplayed(await this.addNewLogo, "Add New Logo Modal");
   }
 
@@ -3383,57 +3386,104 @@ class HomePage extends BasePage {
 
   }
   async storeFloorPlans() {
-    await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
-    await waitForDisappear(await commLocator.LoadingGif)
-    this.floorPlansTrs = (await commLocator.floorPlansTrs).length;  // 4 for westford_3s comm 
+    try {
+      await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+      await waitForDisappear(await commLocator.LoadingGif)
+      this.floorPlansTrs = (await commLocator.floorPlansTrs).length;  // 4 for westford_3s comm 
 
-    await setSharedStore("floorPlansTrs", this.floorPlansTrs)
-    //console.log(await browser.sharedStore.get("floorPlansTrs"));  /// 4
+      await setSharedStore("floorPlansTrs", this.floorPlansTrs)
+      //console.log(await browser.sharedStore.get("floorPlansTrs"));  /// 4
 
-    await waitAndClick(await commLocator.flooringBtn, "Flooring button")
-    await waitAndClick(await commLocator.flooringTakeOffLnk, "flooringTakeOffLnk button")
-    await waitForDisappear(await this.LoadingGif)
-    await this.storeflooringTakeOffValues()
+      await waitAndClick(await commLocator.flooringBtn, "Flooring button")
+      await waitAndClick(await commLocator.flooringTakeOffLnk, "flooringTakeOffLnk button")
+      await waitForDisappear(await this.LoadingGif)
+      await this.storeflooringTakeOffValues()
+    } catch (error) {
+      console.error(error);
+    }
 
+  }
+
+  async storeFlooringControl() {
+    try {
+      await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+      await waitForDisappear(await commLocator.LoadingGif)
+      await waitAndClick(await commLocator.flooringBtn, "Flooring button")
+      await waitAndClick(await commLocator.flooringControlLnk, "Control option link")
+      await waitForDisappear(await commLocator.LoadingGif)
+      await setSharedStore(`flooringControlChecked`, (await commLocator.flooringControlChecked).length)
+      await setSharedStore(`flooringControlCheckedDISABLED`, (await commLocator.flooringControlCheckedDISABLED).length)
+    } catch (error) {
+      console.error(error);
+    }
+
+  }
+
+  async compareFlooringControl() {
+    try {
+      await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+      await waitForDisappear(await commLocator.LoadingGif)
+      await waitAndClick(await commLocator.flooringBtn, "Flooring button")
+      await waitAndClick(await commLocator.flooringControlLnk, "Control option link")
+      await waitForDisappear(await commLocator.LoadingGif)
+      await expectToBeEqual((await commLocator.flooringControlChecked).length, await browser.sharedStore.get(`flooringControlChecked`))
+      await expectToBeEqual((await commLocator.flooringControlCheckedDISABLED).length, await browser.sharedStore.get(`flooringControlCheckedDISABLED`))
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   async compareFloorPlans() {
-    await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
-    await waitForDisappear(await commLocator.LoadingGif)
-    // this.floorPlansTrs = (await commLocator.floorPlansTrs).length;  // 4 for westford_3s comm 
-    // await setSharedStore("floorPlansTrs", this.floorPlansTrs)
-    await expectToBeEqual((await commLocator.floorPlansTrs).length, await browser.sharedStore.get(`floorPlansTrs`))
+    try {
+      await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+      await waitForDisappear(await commLocator.LoadingGif)
+      // this.floorPlansTrs = (await commLocator.floorPlansTrs).length;  // 4 for westford_3s comm 
+      // await setSharedStore("floorPlansTrs", this.floorPlansTrs)
+      await expectToBeEqual((await commLocator.floorPlansTrs).length, await browser.sharedStore.get(`floorPlansTrs`))
 
-    //await this.compareFloorTakeOffData();
+      //await this.compareFloorTakeOffData();
+    } catch (error) {
+      console.error(error);
+    }
 
   }
+
+
   async compareFloorTakeOffData() {
-    await waitAndClick(await commLocator.flooringBtn, "Flooring button");
-    await waitAndClick(await commLocator.flooringTakeOffLnk, "flooringTakeOffLnk button");
-    await waitForDisappear(await commLocator.LoadingGif);
-    await pauseBrowser(1000);
-    await this.compareflooringTakeOffValues();
-    await pauseBrowser(4000);
+    try {
+      await waitAndClick(await commLocator.flooringBtn, "Flooring button");
+      await waitAndClick(await commLocator.flooringTakeOffLnk, "flooringTakeOffLnk button");
+      await waitForDisappear(await commLocator.LoadingGif);
+      await pauseBrowser(1000);
+      await this.compareflooringTakeOffValues();
+      await pauseBrowser(4000);
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   async storeFlooringExtrasRulesList() {
-    await waitAndClick(await homeLocators.flooringExtraRules, "FlooringExtraRulesList link")
-    await waitForDisappear(await commLocator.LoadingGif);
-    await setSharedStore("extraRulesSubFloorTableRows", (await homeLocators.extraRulesSubFloorTableRows).length);
-    // console.log((await homeLocators.extraRulesSubFloorTableRows).length);
-    await this.subFloorRulePriceColmValues()
+    try {
+      await waitAndClick(await homeLocators.flooringExtraRules, "FlooringExtraRulesList link")
+      await waitForDisappear(await commLocator.LoadingGif);
+      await setSharedStore("extraRulesSubFloorTableRows", (await homeLocators.extraRulesSubFloorTableRows).length);
+      // console.log((await homeLocators.extraRulesSubFloorTableRows).length);
+      await this.subFloorRulePriceColmValues()
 
-    // open first link 
-    await waitAndClick(await homeLocators.extraRulesSubFloorOpenBtn, "extraRulesSubFloor first Open button") // first Open
-    await this.extraFlooringRulesValues(1);
-    await waitAndClick(await homeLocators.goBackbutton, "Back button")
-    await waitAndClick(await homeLocators.extraRulesSubFloorOpen2Btn, "extraRulesSubFloor second Open button") // 2nd Open
-    await this.extraFlooringRulesValues(2);
-    await waitAndClick(await homeLocators.goBackbutton, "Back button")
-    await waitAndClick(await homeLocators.extraRulesSubFloorOpen3Btn, "extraRulesSubFloor third Open button") // 3rd Open
-    await this.extraFlooringRulesValues(3);
+      // open first link 
+      await waitAndClick(await homeLocators.extraRulesSubFloorOpenBtn, "extraRulesSubFloor first Open button") // first Open
+      await this.extraFlooringRulesValues(1);
+      await waitAndClick(await homeLocators.goBackbutton, "Back button")
+      await waitAndClick(await homeLocators.extraRulesSubFloorOpen2Btn, "extraRulesSubFloor second Open button") // 2nd Open
+      await this.extraFlooringRulesValues(2);
+      await waitAndClick(await homeLocators.goBackbutton, "Back button")
+      await waitAndClick(await homeLocators.extraRulesSubFloorOpen3Btn, "extraRulesSubFloor third Open button") // 3rd Open
+      await this.extraFlooringRulesValues(3);
 
-    // await waitAndClick(await homeLocators.commmunitiesCM, "commmunities Comm Mgmt link")
+      // await waitAndClick(await homeLocators.commmunitiesCM, "commmunities Comm Mgmt link")
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   async compareFlooringExtrasRulesList() {
@@ -3444,7 +3494,7 @@ class HomePage extends BasePage {
       await expectToBeEqual((await homeLocators.extraRulesSubFloorTableRows).length, await browser.sharedStore.get("extraRulesSubFloorTableRows"))
       await this.compareSubFloorRulePriceColmValues()
 
-      
+
       // open first link 
       await waitAndClick(await homeLocators.extraRulesSubFloorOpenBtn, "extraRulesSubFloor first Open button") // first Open
       await expectToContainTextFF(await getTextOfElement(await homeLocators.plan_lblAreas), "Copy of")
@@ -3699,19 +3749,11 @@ class HomePage extends BasePage {
 
   async compareEdgeTypeValues() {
     try {
-      // this.defaultEdgeRad = await isElmSelected(await commLocator.defaultEdgeRad)
-      // //console.log(`defaultEdgeRad -------- `, this.defaultEdgeRad)
-      // await setSharedStore(`defaultEdgeRad`, this.defaultEdgeRad);
-
       await expectToBeTrue(await isElmSelected(await commLocator.defaultEdgeRad), await browser.sharedStore.get(`defaultEdgeRad`))
-
     } catch (error) {
       console.error(error);
     }
-
   }
-
-
 
   async compareflrStandardsValues() {
 
@@ -3731,7 +3773,6 @@ class HomePage extends BasePage {
       console.error(error);
     }
   }
-
 
   async compareStoredCommData(CommunityPanel, CommunityTab) {
 
@@ -3789,9 +3830,74 @@ class HomePage extends BasePage {
 
       }
     } catch (error) {
-
       console.error(error);
     }
+  }
+
+  async createCWDesignScenerio(dt) {
+
+    try {
+      let row = dt.hashes();
+      const scenarioName = row[0].scenario_Name + "_" + randomText();
+
+      await waitAndClick(await homeLocators.cmdNewCwDesignBtn, "New CW Scenario Design button");
+      await sendKeys(await homeLocators.txtScenarioName, scenarioName, "CW_Scenario name")
+      await selectByTxt(await homeLocators.cboDesigner, 'Katherine Hill')
+      if (!(await elmIsChecked(await homeLocators.chkActive))) {
+        await waitAndClick(await homeLocators.chkActive, "check Active Scenario")
+      }
+
+      await waitAndClick(await homeLocators.insertNewBtn, "insertNew button")
+      await waitForDisappear(await homeLocators.LoadingGif)
+      await waitForDisappear(await homeLocators.LoadingGif)
+      await waitForDisplay(await homeLocators.h2Smallspan, "h2 SmallspanText")
+      await expectToContainText(await getTextOfElement(await homeLocators.h2Smallspan), scenarioName)
+
+    } catch (error) {
+      console.error(error)
+    }
+
+  }
+
+  async clickshowQuotabilityStatusButton() {
+
+    await waitAndClick(await commLocator.btnQuotability, "Show Quotability Status button");
+
+  }
+
+  async addgroutandProduct(dt) {
+    console.log('addgroutandProduct', dt.hashes());
+    if (await isElmDisplayed(await commLocator.quotabilityMessageRed)) {
+      await waitAndClick(await commLocator.GatheringKitchenLink, "GatheringKitchenLink")
+      await pauseBrowser(1000)
+      await waitForDisappear(await homeLocators.LoadingGif)
+      await waitAndClick(await commLocator.searchTrimBtn, "searchTrim button");
+
+      await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
+      await waitAndClick(await commLocator.product2RdBtn, "select product in Modal");
+      if (await isElmDisplayed(await commLocator.buttonApplySearch))
+        await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch")
+
+      await waitAndClick(await commLocator.searchZoneBtn, "searchTrim button");
+
+      await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
+      await waitAndClick(await commLocator.product7RdBtn, "select product in Modal");
+      if (await isElmDisplayed(await commLocator.buttonApplySearch))
+        await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch")
+
+      await waitAndClick(await commLocator.selectGroutBtn, "selectGrout button")
+      await waitAndClick(await commLocator.groutSearchButton, "search Grout button in Modal")
+      await waitAndClick(await commLocator.GroutSelection, "select second Grout color")
+
+      await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
+
+    } else {
+      console.log("quotabilityMessageRed not found");
+    }
+  }
+
+  async clickCWScenarioLink() {
+    await waitAndClick(await homeLocators.scenarioListCW, "scenario list counter & wall");
   }
 
   async clickingOnAddNewContactLink() {
@@ -4137,6 +4243,7 @@ class HomePage extends BasePage {
 
   async validateAllTheRoomsAreExpanded() {
     await waitForDisappear(await this.LoadingGif)
+    await pauseBrowser(30000); /// reqd 
     await waitForDisappear(await this.searchLoadingdiv);
     await expectToBeDisplayed(await this.roomExpandIcon, "All room Expand Icons");
     await this.unsavedAlert();

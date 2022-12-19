@@ -204,6 +204,13 @@ export default {
     get flooringControlLnk() {
         return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringControl']")
     },
+    get flooringControlChecked() {
+        return $$("input[checked='true']") // check the count for checked
+    },
+    get flooringControlCheckedDISABLED() {
+        return $$("input[checked='true'][Disabled='DISABLED']") // check the count for checked and disabled
+    },
+    
     get floorPlansLink() {
         return $("a[href='/dm__floorplan_list.aspx']")
     },
@@ -663,10 +670,9 @@ export default {
     get CWstructureAreaName3() { return $("(//input[@placeholder='Name'])[3]") },  // last kitchen area
     
     // get CWstructureAreaName() { return $$("(//input[@placeholder='Name'])") }, /// length 47 (//input[@placeholder='Take off type description'])
-    get CW_Takeofftypedescription() { return $$("(//input[@placeholder='Take off type description'])") }  // 99 for kitchen
+    get CW_Takeofftypedescription() { return $$("(//input[@placeholder='Take off type description'])") },  // 99 for kitchen
 
-   
-
+    
 
     // get CWstructureAreaNameDesc6() { return $("(//tbody)[6]/tr") }, /// 6th tr length 33
     // get CWstructureAreaNameDesc39() { return $("(//tbody)[39]/tr") }, //39th tr LENTH 56
@@ -678,5 +684,23 @@ export default {
     // get cssSelectorContains() { return $("a[href*='facebook']") },  // txtcontains attribute
     // get cssSelectorStratwith() { return $("input[name^='prefix']") },  // txt start-with attribute
     // get cssSelectorEndswith() { return $("input[name^='suffix']") },  // txt ends-with attribute
+    get btnQuotability() { return $("#btnQuotability") },
+    get GatheringKitchenLink() { return $("//span[@data-bind='text: Name'][normalize-space()='GatheringKitchen']") },
+    get quotabilityMessageRed() { return $("//div[@class='row grayed']//ul[@class='quotability-message']//li[1]") },
+    
 
+    get selectGroutBtn() { return $("//button[normalize-space()='Select Grout']") }, 
+    get groutSearchButton() { return $("#grout-search-button") }, 
+    get GroutSelection() { return $("div[id='modalGroutSelection'] div[class='modal-body'] button:nth-child(1)") },  // click second grout colour   
+    get searchGroutBtn() { return $("a[id='grout-search-button'] span[class='glyphicon glyphicon-search']") }, 
+    get selectsearchedGroutOption() { return $("div[id='modalGroutSelection'] div[class='modal-body'] button:nth-child(1)") }, 
+    get searchTrimBtn() { return $("(//button[@title='Search'])[1]") },  
+    get searchZoneBtn() { return $("(//button[@title='Search'])[2]") },  
+    get searchProductsBtn() { return $("a[id='tabSearchProducts'] span[class='glyphicon glyphicon-search']") }, // Q search btn, click
+    get product2RdBtn() { return $("//div[@id='searchProducts']//div[1]//div[1]//div[1]//label[1]") },
+    get product7RdBtn() { return $("(//input[@name='optSearchRadio'])[7]") },
+    get buttonApplySearch() { return $("//button[@id='buttonApplySearch']//span[@class='glyphicon glyphicon-ok']") },
+    
+     
+    // prodApplyBtn
 }

@@ -10,7 +10,7 @@ Feature: HDS Site Administration_I Test-Suite
 	Scenario: SA_I_01_Verify_Site_Admin_Area_Types_page
 		Given HDS Home page is displayed
 		When Area Types link under Site Administration Menu is clicked
-		Then Area Typespage is loaded
+		Then Area Types page is loaded
 
 
 	#Area Types-New
@@ -62,7 +62,7 @@ Feature: HDS Site Administration_I Test-Suite
 	# 	When the Missing Quantities Report link in the Site Admin menu is clicked
 	# 	Then the Report Viewer page loaded
 
-	@tc:SA_2083 @clickthrough @siteAdmin05
+	@tc:SA_2083 @clickthrough @siteAdmin
 	Scenario: SA_I_07_Verify_Site_Admin_Assign_TakeOff_Missing_Quantities_Report_Generated
 		#Given HDS Home page is displayed
 		Given the Missing Quantities Report link in the Site Admin menu is clicked
@@ -70,7 +70,7 @@ Feature: HDS Site Administration_I Test-Suite
 		Then the Report Viewer is successfully generated
 
 	#Assign Take Offs-Edit
-	@tc:SA_2065 @clickthrough @bvt @siteAdmin05
+	@tc:SA_2065 @clickthrough @bvt @siteAdmin 
 	Scenario: SA_I_08_Verify_Site_Admin_Assign_TakeOff_page_edit_button
 		  Given HDS Home page is displayed
 		Given Assign Take Offs page link under Site Administration Menu is clicked
@@ -79,7 +79,7 @@ Feature: HDS Site Administration_I Test-Suite
 		And Close "EditAssignTakeOff" Modal
 
 	#Assign Take Offs-Disable
-	@tc:SA_2067 @clickthrough @siteAdmin05
+	@tc:SA_2067 @clickthrough @siteAdmin
 	Scenario: SA_I_09_Verify_Site_Admin_Assign_TakeOff_page_disable_button
 		# Given HDS Home page is displayed
 		Given Assign Take Offs page link under Site Administration Menu is clicked

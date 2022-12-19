@@ -1384,16 +1384,14 @@ class CommunityMgmt extends BasePage {
             await sendKeys(await this.desgScnNotesTxtarea, rows[0].Design_Scenario_Comments + ' ' + randTxt, "designScenario Comments")
 
             await waitAndClick(await this.desgScnNextFinishBtn, "designScenario Next Button")
-
-            if (await isElmDisplayed(await this.h4WizardStep2Title)) {
-
+            // console.log(rows[0].createOptionalRooms, "rows[0].createOptionalRooms")
+            if ((rows[0].createOptionalRooms == true) && (await isElmDisplayed(await this.h4WizardStep2Title))) {
+                console.log(rows[0].createOptionalRooms, "rows[0].createOptionalRooms")
                 await waitAndClick(await this.desgScnAltRoomsCheckbx, "DesignScenario Alternate Rooms checkbox")
                 await waitAndClick(await this.desgScnOptRooms1Checkbx, "DesignScenario Optional Room 1 checkbox")
                 await waitAndClick(await this.desgScnOptRooms2Checkbx, "DesignScenario Optional Room 2 checkbox")
-
-                await waitAndClick(await this.desgScnNextFinishBtn, "design scenario Finish button")
             }
-
+            await waitAndClick(await this.desgScnNextFinishBtn, "design scenario Finish button")
             await this.newDesignScenario(desgName);
 
         } catch (err) {

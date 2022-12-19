@@ -578,7 +578,7 @@ module.exports = {
             if (await element.isExisting())
                 return await element.getValue();
             else
-                return "-elmNotExixting-";
+                return "-elementNotExisting-";
         } catch (error) {
             console.error(error)
             //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
@@ -590,7 +590,7 @@ module.exports = {
             if (await element.isExisting())
                 return await element.getText();
             else
-                return "-elmNotExixting-";
+                return "-elementNotExisting-";
         } catch (error) {
             console.error(error)
             //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
@@ -608,6 +608,10 @@ module.exports = {
         }
     },
 
+    randomText: function (chars = 4) {
+        return Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, chars);   // abja
+    },
+
     pauseBrowser: async function (time) {
         await browser.pause(time)
     },
@@ -622,7 +626,7 @@ module.exports = {
             allureReporter.addStep(elementLabel + ' is displayed', "", 'passed');
             return true
         } catch (Error) {
-            allureReporter.addStep(elementLabel + ' is NOT displayed', await getScreenshot(), 'failed');
+            allureReporter.addStep(elementLabel + ' element NOT displayed', await getScreenshot(), 'failed');
         }
 
     },

@@ -23,7 +23,7 @@ When(/^'Lifestyle' community service option set to 'Required' in service offerin
   await communityMgmtPage.lifestyleCommService();
 });
 
-When(/^Flooring products with the given attributes are added as standards$/, async function (productTable) {
+When(/^Flooring products with the given attributes in datatable are added as standards$/, async function (productTable) {
   await communityMgmtPage.standardSetup(productTable);
 });
 
@@ -31,15 +31,15 @@ When(/^EdgeType_Tab is clicked and 1-4inch Round edge_type option is selected$/,
   await communityMgmtPage.selectEdgeType()
 })
 
-When(/^A pad product with the given attributes is added as a standard$/, async function (productTable) {
+When(/^A pad product with the given attributes in datatable is added as a standard$/, async function (productTable) {
   await communityMgmtPage.padProductSetup(productTable);
 });
 
-When(/^New floor plan for the community is created and Save with the given attributes$/, async function (productTable) {
+When(/^New floor plan for the community is created and Save with the given attributes in datatable$/, async function (productTable) {
   await communityMgmtPage.floorPlanSetup(productTable);
 });
 
-When(/^Rooms button is clicked and given attributes are added to the floor plan$/, async function (productTable) {
+When(/^Rooms button is clicked and given attributes in datatable are added to the floor plan$/, async function (productTable) {
   await communityMgmtPage.roomsPlanSetup(productTable);
 });
 
@@ -55,7 +55,7 @@ When(/^the Configured Room from bedroom to GuestRoom named (.+)$/, async functio
   await communityMgmtPage.AltRoomConfig(altRoomTest);
 });
 
-When(/^Strucutre in Counter and Wall for floor plan is added with the given specifications$/, async function (dt) {
+When(/^Strucutre in Counter and Wall for floor plan is added with the given specifications in datatable$/, async function (dt) {
   await communityMgmtPage.setStructureSpecificationsCW(dt);
 });
 
@@ -72,10 +72,15 @@ When(/^Homesite Setup link is clicked in the design center community menu$/, asy
   await homePage.clickingOnNewButtonInHomesites();
 })
 
-When(/^a new flooring design scenario is created with optional and alternate rooms with given attributes$/, async function (dt) {
+When(/^a new flooring design scenario is created with optional and alternate rooms with given attributes in datatable$/, async function (dt) {
   await communityMgmtPage.createFloorDesignScenario(dt);
 })
-When(/^Color and grout, if Tile rooms present, are added to all rooms per following$/, async function (dt) {
+
+When(/^a new flooring design scenario is created with given attributes in datatable$/, async function (dt) {
+  await communityMgmtPage.createFloorDesignScenario(dt);
+})
+
+When(/^Color and grout, if Tile rooms present, are added to all rooms per following in datatable$/, async function (dt) {
   await communityMgmtPage.addDSColorGrout(dt);
 })
 When(/^the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page$/, async function () {
@@ -95,6 +100,14 @@ When(/^Copy Utility link is clicked, Copy Utility page is opened$/, async functi
  await homePage.expectPageTitle('Data Management Community Copy - HDS');
 
 });
-When(/^A community is copied based on the following specifications$/, async function (dt) {
+When(/^A community is copied based on the following specifications in datatable$/, async function (dt) {
   await communityMgmtPage.copyCommunity(dt);
 })
+When(/^Counter & Wall link under Design Center is open for a new Scenario$/, async function () {
+  await homePage.clickCWScenarioLink();
+})
+
+When(/^the Show Quotability Status button is clicked in the CW Scenario Overview page$/, async function () {
+  await homePage.clickshowQuotabilityStatusButton();
+})
+

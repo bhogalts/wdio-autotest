@@ -26,11 +26,11 @@ Feature: End-to-End Flooring Test-Suite
 	@E2E @EE02
 	Scenario Outline: EE02_Add_Flooring_Standard_Products_To_Community
 		Given Communities page is opened and Standard Setups menu link is clicked
-		When Flooring products with the given attributes are added as standards
+		When Flooring products with the given attributes in datatable are added as standards
 			| ProdCategory          | NSISellPrice | SellPrice |
 			| Carpet                | 6.05         | 6.25      |
 			| Tile Square/Geometric | 2.10         | 2.20      |
-		When A pad product with the given attributes is added as a standard
+		When A pad product with the given attributes in datatable is added as a standard
 			| ProdCategory | BackOut_Price |
 			| Pad          | 1.50          |
 		#When EdgeType_Tab is clicked and 1-4inch Round edge_type option is selected
@@ -43,10 +43,10 @@ Feature: End-to-End Flooring Test-Suite
 	Scenario Outline: EE03_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms
 		# Given Communities page is opened and Standard Setups menu link is clicked
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
-		When New floor plan for the community is created and Save with the given attributes
+		When New floor plan for the community is created and Save with the given attributes in datatable
 			| Floor_Plan_No | Floor_Plan_Name | Floor_Plan_SF |
 			| 1111          | FLPlan_11       | 2400          |
-		When Rooms button is clicked and given attributes are added to the floor plan
+		When Rooms button is clicked and given attributes in datatable are added to the floor plan 
 			| Rooom_Name | Sqr_Footage |
 			| Bedroom    | 500         |
 			| Kitchen    | 400         |
@@ -121,7 +121,7 @@ Feature: End-to-End Flooring Test-Suite
 	Scenario Outline: EE08_Create_Homesite_For_The_Community
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
-		Then a new homesite is created with the given attributes
+		Then a new homesite is created with the given attributes in datatable
 			| Homesite_Address | Address2              | City          | Lot_No | Lot_No_Suffix |
 			| site_add         | Sector_321, add2 line | HOlly Springs | LOT123 | sfx           |
 		Examples:
@@ -132,16 +132,16 @@ Feature: End-to-End Flooring Test-Suite
 	@E2E @EE09 @wip
 	Scenario Outline: EE09_Create_New_Buyer_And_Design_Scenario
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
-		Then a new Buyer is created with corresponding attributes
+		Then a new Buyer is created with corresponding attributes in datatable
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName | BaseHomePrice | BuyerType  | CompleteByDate |
 			| autoTest   | Byr       | --           | --             | plan89   | 400000        | Home Buyer | 10/11/2023     |
 		# @E2E @EE10
 		# Scenario Outline: @EE10_Create_Flooring_Design_Scenario_And_Quote
 		Given Flooring Design Scenario page is open for the Buyer
-		When a new flooring design scenario is created with optional and alternate rooms with given attributes
+		When a new flooring design scenario is created with optional and alternate rooms with given attributes in datatable
 			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio |
 			| AutoTstReactivateQt | autotest DScnrio     | ds notes testing comments 122 | true                |
-		When Color and grout, if Tile rooms present, are added to all rooms per following
+		When Color and grout, if Tile rooms present, are added to all rooms per following in datatable
 			| Prod_Category_of_Rooms | color | grout |
 			| WHC                    | any   | any   |
 			| Tile Square/Geometric  | any   | any   |

@@ -1,5 +1,4 @@
 import { Given } from "@cucumber/cucumber";
-import { pauseBrowser, quitBrowser } from "../helpers/customcommands";
 import communityMgmtPage from "../pageobjects/CommunityMgmt.page";
 import homePage from "../pageobjects/home.page";
 
@@ -41,7 +40,6 @@ Given(/^Buyers Page link under Design Center Menu is clicked and new Buyer butto
 Given(/^Buyers Page link under Design Center Menu is clicked$/, async function () {
   await homePage.clickingOnBuyersDC();
   //  await homePage.openURL("dc__flooring_selector.aspx?FloDesSce__FlooringDesignScenarioID=379353&bResetColorScheme=1");
-  // await pauseBrowser(22222)
 });
 
 Given(/^Flooring Design Scenario page is open for the Buyer$/, async function () {
@@ -50,7 +48,6 @@ Given(/^Flooring Design Scenario page is open for the Buyer$/, async function ()
   await homePage.clickDesignScNewbtn()
 });
 
-Given(/^Buyers Page link under Design Center Menu is clicked and (.+) and Open a Buyer$/, async function (buyerCommunity) {
-  //await homePage.searchBuyer(buyerCommunity);
-})
-
+// Given(/^Buyers Page link under Design Center Menu is clicked and (.+) and Open a Buyer$/, async function (buyerCommunity) {
+//   //await homePage.searchBuyer(buyerCommunity);
+// })
