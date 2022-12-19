@@ -68,7 +68,7 @@ exports.config = {
                 args: [
                     '--disable-infobars',
                     '--window-size=1920,1080',
-                    //'--headless',
+                    '--headless',
                     '--no-sandbox',
                     '--disable-gpu',
                     '--disable-setuid-sandbox',
@@ -163,7 +163,7 @@ exports.config = {
         // <string> (expression) only execute the features or scenarios with tags matching the expression
         tagExpression: '',
         // <number> timeout for step definitions
-        timeout: 90000, // 60000 * 5
+        timeout: 60000, // 60000 * 5
         // <boolean> Enable this config to treat undefined definitions as warnings.
         ignoreUndefinedDefinitions: false
     },
@@ -284,9 +284,9 @@ exports.config = {
 
     // ###############################          ##################################################
 
-    afterStep: async function (step, scenario, result) {
-        await browser.pause(3000)
-    },
+    // afterStep: async function (step, scenario, result) {
+    //     await browser.pause(3000)
+    // },
 
     /**
      *
