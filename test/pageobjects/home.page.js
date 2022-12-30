@@ -414,9 +414,9 @@ class HomePage extends BasePage {
     return $("(//a[@class='btn btn-info btn-xs'][normalize-space()='Open'])[1]");
   }
 
-  // get openButton3() {
-  //   return $("(//a[normalize-space()='Open'])[1]");
-  // } 
+  get openProdBtn() {
+    return $("(//a[normalize-space()='Open'])[1]");
+  }
 
   get openButton3() {
     /// returns loc string not web element
@@ -2093,10 +2093,8 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInBuyerTypes() {
     await waitForDisappear(await this.LoadingGif)
-    await waitAndClick(await $(`${this.openButton3}`), "open button");
-    // await waitAndClick(await this.openButton3, "Open button");
+    await waitAndClick(await homeLocators.openProdBtn, "open button");
   }
-
   async clickingOnCategoryServiceOffering() {
     await waitAndClick(await this.categoryServiceOffering, "Category service offering");
   }
@@ -2107,8 +2105,8 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInCategoryServiceOffering() {
     await waitForDisappear(await this.LoadingGif)
-    // await waitAndClick(await this.openButton3, "Open button");
-    await waitAndClick(await $(`${this.openButton3}`), "open button");
+
+    await waitAndClick(await homeLocators.openProdBtn, "open button");
   }
 
   async clickingOnDeleteBtnInAssignTakeOff() {
@@ -2264,8 +2262,8 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonFlooringGroups() {
     await waitForDisappear(await this.LoadingGif);
-    await waitAndClick(await $(`${this.openButton3}`), "open button");
-    // await waitAndClick(await this.openButton3, "Open button");
+    await waitAndClick(await homeLocators.openProdBtn, "open button");
+
   }
 
   async clickingOnViewButtonFlooringGroups() {
@@ -2360,8 +2358,8 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInCommissionForms() {
     await waitForDisappear(await this.LoadingGif)
-    await waitAndClick(await $(`${this.openButton3}`), "open button");
-    // await waitAndClick(await this.openButton3, "Open button");
+    await waitAndClick(await homeLocators.openProdBtn, "open button");
+
   }
 
   async clickingOnCatalogs() {
@@ -2402,8 +2400,7 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInProductList() {
     await waitForDisappear(await this.LoadingGif);
-    await waitAndClick(await $(`${this.openButton3}`), "open button");
-    // await waitAndClick(await this.openButton3, "Open button");
+    await waitAndClick(await homeLocators.openProdBtn, "Open button");
     await waitForDisappear(await this.LoadingGif);
   }
 
@@ -2571,8 +2568,8 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInProductTypes() {
     await waitForDisappear(await this.LoadingGif)
-    await waitAndClick(await $(`${this.openButton3}`), "open button");
-    //await waitAndClick(await this.openButton3, "open button");
+    await waitAndClick(await homeLocators.openProdBtn, "open button");
+
   }
 
   async clickingOnViewButtonInProductTypes() {
@@ -2603,10 +2600,10 @@ class HomePage extends BasePage {
   async clickingOnOpenButtonInInstallmethods() {
     await waitForDisappear(await this.LoadingGif)
 
-    // let loc = this.openButton3
-    await waitAndClick(await $(`${this.openButton3}`), "open button");
+    // let loc = homeLocators.openButton3
+    await waitAndClick(await homeLocators.openProdBtn, "open button");
 
-    //await waitAndClick(await this.openButton3, "open button");
+
   }
 
   async clickingOnNewButtonInInstallMethods() {
@@ -2727,9 +2724,9 @@ class HomePage extends BasePage {
     await this.searchCommunity(Community_Name);
     await waitForDisappear(await this.LoadingGif)
 
-    let loc = this.openButton3.replace('Westford 3s PH 2', Community_Name)
+    let loc = homeLocators.openButton3.replace('Westford 3s PH 2', Community_Name)
     await waitAndClick(await $(`${loc}`), "open button");
-    // await waitAndClick( this.openButton3, "open button");
+
 
   }
 
@@ -2746,7 +2743,7 @@ class HomePage extends BasePage {
     //~ this.CWstructureAreaName = await getTextOfElement(await $(`${loc}`))
 
 
-    let loc = this.openButton3.replace('Westford 3s PH 2', communityName)
+    let loc = homeLocators.openButton3.replace('Westford 3s PH 2', communityName)
     await waitAndClick(await $(`${loc}`), "open button");
   }
 
@@ -2864,7 +2861,7 @@ class HomePage extends BasePage {
   async clickingOnOpenButtonInActiveService_OfferingDS() {
     await waitForDisappear(await this.LoadingGif)
     await waitAndClick(await homeLocators.openProduct, "open button");
-    
+
   }
 
   async clickOpenButtonCWService_OfferingDS() {

@@ -7,6 +7,8 @@ export default {
         return $("//td/span[text()='Active']/parent::td/preceding-sibling::td/a")
         // return $("#_ctl0_body_grdData__ctl3_hypOpen");
     },
+
+
     get signOutOfHDS() {
         return $("=Sign Out");
     },
@@ -328,8 +330,12 @@ export default {
     get openButton_DS() {
         return $("(//a[@class='btn btn-info btn-xs'][normalize-space()='Open'])[1]");
     },
-    get openButton3() {
+    get openProdBtn() {
         return $("(//a[normalize-space()='Open'])[1]");
+    },
+    get openButton3() {
+        /// returns locator string not web element
+        return "(//td[text()='Westford 3s PH 2'])[1]/preceding-sibling::td/a";
     },
     get newFlooringButton() {
         return $('//a[@class="btn btn-success btn-xs"]');
