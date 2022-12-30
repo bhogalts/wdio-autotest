@@ -78,6 +78,13 @@ Then(/^Additional Items on the Design Scenario page is confirmed$/, async functi
 Then(/^Check the attributes on the downloaded quote: QuoteID, TotalAmount, Additional item attributes$/, async function () {
   await communityMgmtPage.validateDownloadedQuoteValues()
 });
+
+Then(/^verify the amount for the rooms are correct in the calculator breakdown$/, async function () {
+  const CWQuote = true;
+  await communityMgmtPage.parseQuotePDF(CWQuote)
+  await communityMgmtPage.validateDownloadedQuoteValues(CWQuote)
+});
+
 Then(/^Store the data from the Community info page for different Tabs (.+)$/, async function (commTab) {
   await homePage.storeCommData(commTab)
 });

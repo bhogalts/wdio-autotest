@@ -46,7 +46,7 @@ class ReportsPage extends BasePage {
             // waitUntilElementIsDisplayed(this.pdfCreated,"Missing Quantities report container")
             await browser.switchToFrame(await this.PDFiFrame);
             const handles = await browser.getWindowHandles();
-            console.log("winHandles -------------------- " + handles.length);
+            // console.log("winHandles -------------------- " + handles.length);
             if (await isElmDisplayed((await this.PDFiFrameHeading))) {
 
                 reportPageHeadingText = await getTextOfElement(await this.PDFiFrameHeading);
@@ -56,11 +56,11 @@ class ReportsPage extends BasePage {
                 await markTestPassed("report")
 
             } else if (reportPageHeadingText != undefined && reportPageHeadingText.indexOf('504') != -1) {
-              //  console.log("winHandles -------------------- 222222222" + handles.length);
+                //  console.log("winHandles -------------------- 222222222" + handles.length);
                 await markTestFailed("report error")
 
             }
-           // console.log("winHandles -------------------- " + handles.length);
+            // console.log("winHandles -------------------- " + handles.length);
             await browser.switchToWindow((await browser.getWindowHandles())[0])
         }
         catch (error) {

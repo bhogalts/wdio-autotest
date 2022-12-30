@@ -55,11 +55,13 @@ Given(/^User navigates to the report configuration page for Design Summary Buyer
 })
 
 Given(/^User selects (.+) in the Service offering dropdown of the Configuration page for Design Summary Buyer - Quote Report$/, async function (svcOffering) {
-    //  await buyersReportsPage.setServiceOfferingToViewReport(svcOffering);
+    if (svcOffering == 'Counter & Wall') {
+        await buyersReportsPage.setServiceOfferingToViewReport(svcOffering); // no action required - 'All Service Offerings' pre selected 
+    }
 })
 
 Then(/^A Design Summary Buyer Quote Report for (.+) is successfully generated$/, async function (svcOffering) {
-    await buyersReportsPage.validateReportViewer();
+    await buyersReportsPage.validateReportViewer(svcOffering);
 })
 
 

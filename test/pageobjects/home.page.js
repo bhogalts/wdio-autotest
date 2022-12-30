@@ -45,6 +45,7 @@ import {
   markTestFailed,
   isChecked,
   randomText,
+  markTestPassed,
 
 } from "../helpers/customcommands";
 import commLocator from "../locators/community.locators";
@@ -61,9 +62,10 @@ class HomePage extends BasePage {
   get productList() {
     return $("=Products List");
   }
-  get openProduct() {
-    return $("#_ctl0_body_grdData__ctl3_hypOpen");
-  }
+  // get openProduct() {
+  //   return $("//td/span[text()='Active']/parent::td/preceding-sibling::td/a")
+  //   // return $("#_ctl0_body_grdData__ctl3_hypOpen");
+  // }
   get signOutOfHDS() {
     return $("=Sign Out");
   }
@@ -237,7 +239,7 @@ class HomePage extends BasePage {
     );
   }
 
-   get editButton() {
+  get editButton() {
     return $('(//a[@title="Edit"])[1]');
   }
   get editDefaultArea() {
@@ -412,9 +414,15 @@ class HomePage extends BasePage {
     return $("(//a[@class='btn btn-info btn-xs'][normalize-space()='Open'])[1]");
   }
 
+  // get openButton3() {
+  //   return $("(//a[normalize-space()='Open'])[1]");
+  // } 
+
   get openButton3() {
-    return $("(//a[normalize-space()='Open'])[1]");
+    /// returns loc string not web element
+    return "(//td[text()='Westford 3s PH 2'])[1]/preceding-sibling::td/a";
   }
+  // (//td[text()='Westford 3s PH 2'])[1]/preceding-sibling::td/a
   get newFlooringButton() {
     return $('//a[@class="btn btn-success btn-xs"]');
   }
@@ -1424,7 +1432,7 @@ class HomePage extends BasePage {
 
   async navigateToProductListPage() {
     await waitAndClick(await this.productList, "Product List");
-    await waitAndClick(await this.openProduct, "Product");
+    await waitAndClick(await homeLocators.openProduct, "Open button");
   }
 
   async validateHDSHomePageIsDisplayed() {
@@ -2085,7 +2093,8 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInBuyerTypes() {
     await waitForDisappear(await this.LoadingGif)
-    await waitAndClick(await this.openButton3, "Open button");
+    await waitAndClick(await $(`${this.openButton3}`), "open button");
+    // await waitAndClick(await this.openButton3, "Open button");
   }
 
   async clickingOnCategoryServiceOffering() {
@@ -2098,7 +2107,8 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInCategoryServiceOffering() {
     await waitForDisappear(await this.LoadingGif)
-    await waitAndClick(await this.openButton3, "Open button");
+    // await waitAndClick(await this.openButton3, "Open button");
+    await waitAndClick(await $(`${this.openButton3}`), "open button");
   }
 
   async clickingOnDeleteBtnInAssignTakeOff() {
@@ -2254,7 +2264,8 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonFlooringGroups() {
     await waitForDisappear(await this.LoadingGif);
-    await waitAndClick(await this.openButton3, "Open button");
+    await waitAndClick(await $(`${this.openButton3}`), "open button");
+    // await waitAndClick(await this.openButton3, "Open button");
   }
 
   async clickingOnViewButtonFlooringGroups() {
@@ -2349,7 +2360,8 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInCommissionForms() {
     await waitForDisappear(await this.LoadingGif)
-    await waitAndClick(await this.openButton3, "Open button");
+    await waitAndClick(await $(`${this.openButton3}`), "open button");
+    // await waitAndClick(await this.openButton3, "Open button");
   }
 
   async clickingOnCatalogs() {
@@ -2390,7 +2402,8 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInProductList() {
     await waitForDisappear(await this.LoadingGif);
-    await waitAndClick(await this.openButton3, "Open button");
+    await waitAndClick(await $(`${this.openButton3}`), "open button");
+    // await waitAndClick(await this.openButton3, "Open button");
     await waitForDisappear(await this.LoadingGif);
   }
 
@@ -2558,7 +2571,8 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInProductTypes() {
     await waitForDisappear(await this.LoadingGif)
-    await waitAndClick(await this.openButton3, "open button");
+    await waitAndClick(await $(`${this.openButton3}`), "open button");
+    //await waitAndClick(await this.openButton3, "open button");
   }
 
   async clickingOnViewButtonInProductTypes() {
@@ -2588,7 +2602,11 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInInstallmethods() {
     await waitForDisappear(await this.LoadingGif)
-    await waitAndClick(await this.openButton3, "open button");
+
+    // let loc = this.openButton3
+    await waitAndClick(await $(`${this.openButton3}`), "open button");
+
+    //await waitAndClick(await this.openButton3, "open button");
   }
 
   async clickingOnNewButtonInInstallMethods() {
@@ -2708,18 +2726,30 @@ class HomePage extends BasePage {
   async setValueToSerchBoxBuyers(Buyer_Name, Community_Name) {
     await this.searchCommunity(Community_Name);
     await waitForDisappear(await this.LoadingGif)
-    await waitAndClick(await this.openButton3, "open button");
+
+    let loc = this.openButton3.replace('Westford 3s PH 2', Community_Name)
+    await waitAndClick(await $(`${loc}`), "open button");
+    // await waitAndClick( this.openButton3, "open button");
+
   }
 
-  async searchCommunity(Community_Name = "Westford 3s PH") {
+  async searchCommunity(Community_Name = "Westford 3s PH 2") {
     await sendKeys(await homeLocators.searchBox, Community_Name, "search Box Buyers");
     await waitAndClick(await this.searchGo, "Search Go");
   }
 
   async setStatusValueToBuyers(communityName, buyerStatus) {
     await this.searchPendingCommunity(buyerStatus, communityName);
-    await waitAndClick(await this.openButton3, "open button");
+
+    //await waitAndClick(await $`(//td[text()='${communityName}'])[1]/preceding-sibling::td/a`, "open button");  
+    // let loc = (await commLocator.CWstructureAreaName).replace('xx', i);
+    //~ this.CWstructureAreaName = await getTextOfElement(await $(`${loc}`))
+
+
+    let loc = this.openButton3.replace('Westford 3s PH 2', communityName)
+    await waitAndClick(await $(`${loc}`), "open button");
   }
+
 
   async searchPendingCommunity(buyerStatus, communityName) {
     await selectByTxt(await this.buyerStatusDD, buyerStatus, "Status dropdown");
@@ -2833,7 +2863,8 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInActiveService_OfferingDS() {
     await waitForDisappear(await this.LoadingGif)
-    await waitAndClick(await this.openButton3, "open button");
+    await waitAndClick(await homeLocators.openProduct, "open button");
+    
   }
 
   async clickOpenButtonCWService_OfferingDS() {
@@ -3866,33 +3897,71 @@ class HomePage extends BasePage {
   }
 
   async addgroutandProduct(dt) {
-    console.log('addgroutandProduct', dt.hashes());
-    if (await isElmDisplayed(await commLocator.quotabilityMessageRed)) {
-      await waitAndClick(await commLocator.GatheringKitchenLink, "GatheringKitchenLink")
-      await pauseBrowser(1000)
+
+    try {
+      if (await isElmDisplayed(await commLocator.quotabilityMessageRed)) {
+        await waitAndClick(await commLocator.GatheringKitchenLink, "GatheringKitchenLink")
+        await pauseBrowser(1000)
+        await waitForDisappear(await homeLocators.LoadingGif)
+        await waitAndClick(await commLocator.searchTrimBtn, "searchTrim button");
+
+        await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
+        //await pauseBrowser(2000) // reqd
+        await waitForDisappear(await commLocator.searchLoadingDiv)
+        if (await (await commLocator.product2RdBtn).waitForClickable())
+          await waitAndClick(await commLocator.product2RdBtn, "select product in Modal");
+
+        if (await isElmDisplayed(await commLocator.buttonApplySearch))
+          await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch")
+
+        await waitAndClick(await commLocator.searchZoneBtn, "searchTrim button");
+
+        await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
+        await waitForDisappear(await commLocator.searchLoadingDiv)
+        if (await (await commLocator.product7RdBtn).waitForClickable())
+          await waitAndClick(await commLocator.product7RdBtn, "select product in Modal");
+
+        if ((await commLocator.buttonApplySearch).waitForClickable())
+          await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch")
+
+        await waitAndClick(await commLocator.selectGroutBtn, "selectGrout button")
+        await waitAndClick(await commLocator.groutSearchButton, "search Grout button in Modal")
+        await waitForDisappear(await commLocator.searchLoadingDiv)
+
+        await waitAndClick(await commLocator.GroutSelection, "select second Grout color")
+
+        await sendKeys(await commLocator.trimInchesTxt, "6", "trimInchesTxt")
+        await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
+
+        await waitAndClick(await commLocator.SC_overviewLink, "SC_Overview link")
+        await pauseBrowser(1000);
+        await waitForDisappear(await homeLocators.LoadingGif)
+
+        await this.storeCWScerioValues();
+
+        console.log('CWScenrioName', await browser.sharedStore.get('CWScenrioName'))
+
+        await markTestPassed("CW scenario")
+
+      } else {
+        console.log("quotabilityMessageRed not found");
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  async storeCWScerioValues() {
+    try {
       await waitForDisappear(await homeLocators.LoadingGif)
-      await waitAndClick(await commLocator.searchTrimBtn, "searchTrim button");
 
-      await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
-      await waitAndClick(await commLocator.product2RdBtn, "select product in Modal");
-      if (await isElmDisplayed(await commLocator.buttonApplySearch))
-        await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch")
+      if (await (await homeLocators.h2Smallspan).isDisplayed())
+        await setSharedStore('CWScenrioName', await getTextOfElement(await homeLocators.h2Smallspan));
 
-      await waitAndClick(await commLocator.searchZoneBtn, "searchTrim button");
-
-      await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
-      await waitAndClick(await commLocator.product7RdBtn, "select product in Modal");
-      if (await isElmDisplayed(await commLocator.buttonApplySearch))
-        await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch")
-
-      await waitAndClick(await commLocator.selectGroutBtn, "selectGrout button")
-      await waitAndClick(await commLocator.groutSearchButton, "search Grout button in Modal")
-      await waitAndClick(await commLocator.GroutSelection, "select second Grout color")
-
-      await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
-
-    } else {
-      console.log("quotabilityMessageRed not found");
+      if (await (await homeLocators.roomValuesComputedTotal).isDisplayed())
+        await setSharedStore('roomValuesComputedTotal', await getTextOfElement(await homeLocators.roomValuesComputedTotal));
+    } catch (error) {
+      console.error(error);
     }
   }
 

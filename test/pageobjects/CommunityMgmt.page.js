@@ -1,5 +1,6 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, expectPromiseToContainText, scrollIntoViewfn, expectToContainTextFF, waitForDisplay } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, expectPromiseToContainText, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore } from "../helpers/customcommands";
 import { default as commLocators } from "../locators/community.locators";
+import homeLocators from "../locators/home.locators";
 import BasePage from "./base.page";
 const { config } = require('../../wdio.conf');
 const robot = require("robotjs");
@@ -1548,7 +1549,6 @@ class CommunityMgmt extends BasePage {
     }
 
     async storeScnrPageValues() {
-
         await waitForDisplay(await this.totalPriceLbl, "totalPriceLbl")
 
         this.designName = await getTextOfElement(await $("span[id='_ctl0_body_lblHeadingDetail'] small"))  // h2 small heading  ///autotest DScnrio_szlh
@@ -1558,9 +1558,9 @@ class CommunityMgmt extends BasePage {
             console.log('designName------------------ : ' + await browser.sharedStore.get('designName'));
         }
         // console.log('url --------- ' + await getTheURL());
-        waitUntilElementIsDisplayed()
+
         this.totalPrice = (await getTextOfElement(await this.totalPriceLbl)).substring(6) // $104,774
-        await browser.sharedStore.set('totalPrice', this.totalPrice)
+        await browser.sharedStore.set('totalPrice', await this.totalPrice)
 
         //   await scrollIntoViewfn(await $("span[class='EditorLabel'] strong")); /// NOTE text in the middle of the page
         this.additionalItmDesc = await getTextOfElement(await $("//td[contains(text(),'AdditionalItem_Summary text ')]"));
@@ -1580,55 +1580,61 @@ class CommunityMgmt extends BasePage {
         try {
 
             await this.storeScnrPageValues(); /// temp not reqd in e2e run 
-
-            //await pauseBrowser(000)
-            await scrollIntoViewfn(await $("#btnCreateQuote"))
-            await waitAndClick(await $("#btnCreateQuote"), "CreateQuote button");
-
-            await waitAndClick(await $("#answerYes"), "Create Quote answerYes")
-            //await expectToHaveTitle(" Buyer Report - HDS ") // HDS (QA) - Flooring Selector - HDS
-            await expectToHaveTitle("Flooring Selector - HDS")
+            await this.clickCreateQuoteBtn();
 
             // https://qa.homedesignsystems.com/BuyerReport.aspx?&quoteID=601170&jobID=187596&created=true&offeringID=4
 
-            await waitForDisappear(await $("div[class='modal-header'] h3"), "modal-header")
+            await this.parseQuotePDF();
 
-            const iframePresent = await isElmDisplayed(await $("#_ctl0_body_iframeViewPDF"), "iframeViewPDF")
+        } catch (error) {
+            console.error(error)
 
+        }
+    }
+
+    async parseQuotePDF(CWQoute = false) {
+        try {
+            if (await (await homeLocators.modalHeaderh3).isDisplayed())
+                await waitForDisappear(await homeLocators.modalHeaderh3, "h3 modal-header");
+
+            await pauseBrowser(1000)
+            const iframePresent = await (await homeLocators.iframeViewPDF).isDisplayed();
+
+            console.log("iframeViewPDFelm | pdfEmbed : " + iframePresent, "CWQoute- " + CWQoute);
             if (iframePresent) {
-                await switchToIframe(await $("#_ctl0_body_iframeViewPDF"))
-
-                const pdfEmbed = await isElmDisplayed(await $("embed[type='application/pdf']"), "application pdf embeded")
-
-                console.log("iframeViewPDFelm | pdfEmbed : " + iframePresent + " | " + pdfEmbed);
+                await switchToIframe(await homeLocators.iframeViewPDF);
+                const pdfEmbed = await isElmDisplayed(await $("embed[type='application/pdf']"), "application pdf embeded");
+                console.log("iframeViewPDFelm | pdfEmbed : " + iframePresent + " | " + pdfEmbed, "CWQoute- " + CWQoute);
 
                 if (pdfEmbed) {
                     await switchToParentNoClosing();
 
-                    await waitAndClick(await $(".Warning-Div"), "heading text for tabbing")   ///  #umsg iframe div
+                    await waitAndClick(await $(".Warning-Div"), "heading text for tabbing"); ///  #umsg iframe div
                     for (let index = 0; index < 11; index++) {
                         await sendKeyStroke('Tab');
-                        await pauseBrowser(100)
+                        await pauseBrowser(100);
                     }
-                    await sendKeyStroke('Enter');  // hit download button
-                    await pauseBrowser(2000) // required
+                    await sendKeyStroke('Enter'); // hit download button
+                    await pauseBrowser(2000); // required
 
-
-                    const pdfFolder = path.join(__dirname, '../../projectDownloads/floorQuote')
-                    //// C:\ILG\qa\hds-wdio-tests\projectDownloads\floorQuote
-
-                    robot.typeString(pdfFolder);  // 15 sec to type
-
-                    await pauseBrowser(2000)
+                    let pdfFolder = '';
+                    if (!CWQoute) {
+                        pdfFolder = path.join(__dirname, '../../projDocs/flrQuote');
+                        //// C:\ILG\qa\hds-wdio-tests\projDocs\floorQuote
+                    } else {
+                        pdfFolder = path.join(__dirname, '../../projDocs/cwQuote');
+                    }
+                    robot.typeString(pdfFolder); // 15 sec to type
+                    await pauseBrowser(2000);
                     robot.keyTap('enter');
-                    await pauseBrowser(1000)
+                    await pauseBrowser(1000);
 
                     robot.keyTap('S', 'alt');
-                    await pauseBrowser(5000)  /// to allow pdf to download
-                    await markTestPassed("flooring quote download completed");
+                    await pauseBrowser(5000); /// to allow pdf to download
+                    await markTestPassed("quote download completed");
 
                 } else {
-                    markTestFailed("-pdfEmbedNotFound-")
+                    markTestFailed("-pdfEmbedNotFound-");
                 }
             } else if (await waitUntilElementIsDisplayedTime(await $("body center h1"), 'h1', 45000)) {
                 if (await getTextOfElement(await $("body center h1")) == "504 Gateway Time-out")
@@ -1638,17 +1644,29 @@ class CommunityMgmt extends BasePage {
                 }
             } else {
                 //  console.log('pdf embed or 504 error not found')
-                markTestFailed("PDFquoteEmbed or 504-ErroNotFound")
+                markTestFailed("PDFquoteEmbed or 504-ErroNotFound");
             }
-
         } catch (error) {
-            console.error(error)
-            markTestFailed("-pdfEmbedNotFound-")
+            markTestFailed("-pdfEmbedNotFound-| catch_error: " + error)
             await switchToParentNoClosing();
         }
     }
 
-    async validateDownloadedQuoteValues() {
+    async clickCreateQuoteBtn() {
+        try {
+
+            console.log(await browser.sharedStore.get('roomValuesComputedTotal'))
+
+            await waitAndClick(await homeLocators.btnCreateQuote, "CreateQuote button");
+
+            await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
+            await expectToHaveTitle("Flooring Selector - HDS");
+        } catch (error) {
+            console.log(error);
+        }
+    }
+
+    async validateDownloadedQuoteValues(CWquote = false) {
         try {
             let pdfData = '';
 
@@ -1660,13 +1678,16 @@ class CommunityMgmt extends BasePage {
 
             if (parseInt(await this.quoteID) > 0) {
                 await browser.sharedStore.set('quoteID', await this.quoteID)
-                console.log("quoteID --------- " + await browser.sharedStore.get('quoteID'));
-                pdfData = await this.convertPDFtoText(await this.quoteID);
+                console.log("quoteID --------- " + await browser.sharedStore.get('quoteID'), "CWquote " + CWquote);
+                if (!CWquote)
+                    pdfData = await this.convertPDFtoText(await this.quoteID);
+                else
+                    pdfData = await this.comparePDFQuoteText(await this.quoteID);
             }
 
             /// JOB ID not shown on the quote
             str = (str.substring(str.indexOf("jobID=")))
-            this.jobID = str.substring(str.indexOf("=") + 1, str.indexOf("&")) // jobid (byr id)
+            this.jobID = str.substring(str.indexOf("=") + 1, str.indexOf("&")) // jobid = byr_id)
 
         } catch (error) {
             console.error(error)
@@ -1675,7 +1696,7 @@ class CommunityMgmt extends BasePage {
 
     async convertPDFtoText(quoteID = 0) {
         try {
-            const pdfFolder = path.join(__dirname, '../../projectDownloads/floorQuote')   //Quote_601268 C:\ILG\qa\hds-wdio-tests\projectDownloads\floorQuote
+            const pdfFolder = path.join(__dirname, '../../projDocs/floorQuote')   //Quote_601268 C:\ILG\qa\hds-wdio-tests\projDocs\floorQuote
 
             fs.readdirSync(pdfFolder).forEach(file => {
                 if (file.indexOf(quoteID) > 0) {
@@ -1689,6 +1710,31 @@ class CommunityMgmt extends BasePage {
                             await expectToContainTextFF(pdfText, await browser.sharedStore.get('quoteID'))
                             await expectToContainTextFF(pdfText, await browser.sharedStore.get('additionalItmDesc'))
                             await expectToContainTextFF(pdfText, await browser.sharedStore.get('totalPrice'))
+
+                        });
+                }
+                else
+                    console.error("-QuoteID_Not_Matched-")
+            });
+
+            await pauseBrowser(2000) /// wait for promises to execute
+
+        } catch (error) {
+            console.error(error)
+        }
+    }
+    async comparePDFQuoteText(quoteID = 0) {
+        try {
+            const pdfFolder = path.join(__dirname, '../../projDocs/cwQuote')   //Quote_601268 C:\ILG\qa\hds-wdio-tests\projDocs\floorQuote
+
+            fs.readdirSync(pdfFolder).forEach(file => {
+                if (file.indexOf(quoteID) > 0) {
+                    let dataBuffer = fs.readFileSync(path.join(pdfFolder, file));
+                    return pdf(dataBuffer)
+                        .then(async data => {
+                            const pdfText = data.text;
+                            await expectToContainText(pdfText, await browser.sharedStore.get('CWScenrioName'));
+                            await expectToContainTextFF(pdfText, await browser.sharedStore.get('roomValuesComputedTotal'))
 
                         });
                 }

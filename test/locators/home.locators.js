@@ -4,7 +4,8 @@ export default {
         return $("=Products List");
     },
     get openProduct() {
-        return $("#_ctl0_body_grdData__ctl3_hypOpen");
+        return $("//td/span[text()='Active']/parent::td/preceding-sibling::td/a")
+        // return $("#_ctl0_body_grdData__ctl3_hypOpen");
     },
     get signOutOfHDS() {
         return $("=Sign Out");
@@ -704,7 +705,21 @@ export default {
     get h2Smallspan() {
         return $("span[data-bind='with: scenario']");
     },
-
+    get roomValuesComputedTotal() {
+        return $("h3[class='roomComputed value-content-area pull-right'] span[data-bind='text: roomValuesComputed']");
+    },
+    get btnCreateQuote() {
+        return $("#btnCreateQuote")
+    },
+    get answerYes() {
+        return $("#answerYes")
+    },
+    get iframeViewPDF() {
+        return $("#_ctl0_body_iframeViewPDF")
+    },
+    get modalHeaderh3() {
+        return $("div[class='modal-header'] h3")
+    },
     get scenarioListFl() {
         return $("//a[@id='hypFloorinhScenarioList']");
     },

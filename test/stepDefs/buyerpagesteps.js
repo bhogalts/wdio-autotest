@@ -33,5 +33,7 @@ Given(/^User Navigates to The Buyer's Report page$/, async function () {
     await buyersPage.navigateToBuyersReportsPage();
 })
 
-
+Given(/^User clicks to The Buyer's Report page link$/, async function () {
+    await buyersPage.navigateToBuyersReportsPage();
+})
 

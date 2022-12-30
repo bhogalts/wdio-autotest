@@ -22,18 +22,18 @@ Feature: End-to-End Copy Community Test-Suite
 	@EEC
 	Scenario Outline: EEC_02.1_Copy community - Store the values for Standard Setup page for C1 Communinty
 		Then Store the values for Standard Setup page
-	@EEC @wip1
+	@EEC @wip
 	Scenario Outline: EEC_02.2_Copy community - Store the values for Floor Plans page for C1 Communinty
 		Then Store the values for Floor Plans page
 		Then Store the values for Floor Plans Alternate Room Configurtions page
 		Then Store the values for Flooring Control page
-	@EEC @wip1
+	@EEC @wip
 	Scenario Outline: EEC_02.2_Copy community - Store the values for Counter and Wall Structure page for source Communinty
 		Then store CW Structure page areas from the source community
-	@EEC @wip1
+	@EEC @wip
 	Scenario Outline: EEC_02.2_Copy community - Store the values for Counter and Wall Structure page for source Communinty
 		Then store Flooring Extras Rules List from the source community
-	@EEC
+	@EEC @wip
 	Scenario Outline: EEC_03_Copy community having Counter and wall setup under Taylor-Morrison-Raleigh Subscriber
 		#Given open copied Community "Westford 3s" using Search in Communities list page
 		When Copy Utility link is clicked, Copy Utility page is opened
@@ -54,7 +54,7 @@ Feature: End-to-End Copy Community Test-Suite
 			| Calculation Setup | Builder Calculation Method:  |
 			| Contact Setup     | Add New Contact              |
 			| Service Offerings | Service Offerings:           |
-	
+
 	@EEC @wip
 	Scenario Outline: EEC_06_Compare copied community attributes
 		Given open copied Community "13Dec_CopyUtility" using Search in Communities list page
@@ -90,7 +90,7 @@ Feature: End-to-End Copy Community Test-Suite
 		When a new flooring design scenario is created with given attributes in datatable
 			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio | createOptionalRooms |
 			| AutoTstReactivateQt | autotest DScnrio     | ds notes testing comments 122 | true                | false               |
-	@EEC @wip
+	@EEC
 	#CREATE Counter_&_Wall_Design_Scenario
 	Scenario Outline: EEC_10_Create_New_Counter_&_Wall_Design_Scenario
 		When Counter & Wall link under Design Center is open for a new Scenario
@@ -99,7 +99,32 @@ Feature: End-to-End Copy Community Test-Suite
 			| CW_DS_CopyComm | Katherine Hill | current date   | true               |
 		When the Show Quotability Status button is clicked in the CW Scenario Overview page
 		Then A grout product and products for all required takeOffs are added and saved in the details page for each of the WT areas listed in datatable
+			# not used
 			| Room_Name | Area_Name    |
 			| bathroom  | bathroomArea |
 			| bedroom   | bedroom1Area |
 			| kitchen   | kitchenArea  |
+		When The create quote button is clicked in the Scenario overview page
+		Then verify the amount for the rooms are correct in the calculator breakdown
+
+	@wip1
+	Scenario Outline: Design Summary Buyer Quote Report
+		Given User clicks to The Buyer's Report page link
+		When User navigates to the report configuration page for Design Summary Buyer - Quote Report
+		And User selects <Service_offering> in the Service offering dropdown of the Configuration page for Design Summary Buyer - Quote Report
+		When User clicks recalculate button to generate a report
+		Then A Design Summary Buyer Quote Report for <Service_offering> is successfully generated
+		Examples:
+			| Service_offering | Buyer_Name | Community_Name   |
+			| Counter & Wall   | alex       | Westford 3s PH 2 |
+		@wip1
+		Scenario Outline: Preliminary Design summary Report
+		Given User Navigates to The Buyer's Report page
+		And User navigates to the report configuration page for Preliminary Design summary report
+		# And User selects to group by Category with room list for Preliminary Design summary report
+		And User selects <Service_offering> in the Service offering dropdown of the Configuration page for Preliminary Design summary report
+		When User clicks recalculate button to generate a report
+		Then A Preliminary design summary report is successfully generated for Counter & Wall
+		Examples:
+			| Service_offering | Buyer_Name | Community_Name   |
+			| Counter & Wall   | alex       | Westford 3s PH 2 |

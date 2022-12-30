@@ -697,9 +697,14 @@ export default {
     get searchTrimBtn() { return $("(//button[@title='Search'])[1]") },  
     get searchZoneBtn() { return $("(//button[@title='Search'])[2]") },  
     get searchProductsBtn() { return $("a[id='tabSearchProducts'] span[class='glyphicon glyphicon-search']") }, // Q search btn, click
-    get product2RdBtn() { return $("//div[@id='searchProducts']//div[1]//div[1]//div[1]//label[1]") },
+    get product2RdBtn() { return $("(//input[@name='optSearchRadio'])[2]") }, 
     get product7RdBtn() { return $("(//input[@name='optSearchRadio'])[7]") },
+    get searchLoadingDiv() { return $("div[id='modalDetailSearch'] div[class='search-loading']") }, 
     get buttonApplySearch() { return $("//button[@id='buttonApplySearch']//span[@class='glyphicon glyphicon-ok']") },
+    get SC_overviewLink() { return $("#_ctl0_body_lnk_overview") },
+    get trimInchesTxt() { return $("(//input[@placeholder='inches'])[1]") },
+    
+    
     
      
     // prodApplyBtn
