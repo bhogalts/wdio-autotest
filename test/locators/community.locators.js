@@ -210,7 +210,7 @@ export default {
     get flooringControlCheckedDISABLED() {
         return $$("input[checked='true'][Disabled='DISABLED']") // check the count for checked and disabled
     },
-    
+
     get floorPlansLink() {
         return $("a[href='/dm__floorplan_list.aspx']")
     },
@@ -649,7 +649,7 @@ export default {
     get spanAllowanceTotal9() { return $("(//span[@class='spanAllowanceTotal'])[9]") },
     get spanAllowanceTotal12() { return $("(//span[@class='spanAllowanceTotal'])[12]") },
     get spanAllowanceTotal15() { return $("(//span[@class='spanAllowanceTotal'])[15]") },
-    
+
     get NetSF1() { return $("#_ctl0_body_WH_NetSF") }, ///  NetSF1 values
     get NetSF2() { return $("#_ctl0_body_List__ctl0_NetSF") },
     get NetSF3() { return $("#_ctl0_body_List__ctl39_NetSF") },
@@ -663,16 +663,16 @@ export default {
     get ctl5_Vyl12() { return $("#_ctl0_body_List__ctl8_Vyl12") },  // takeoff5 vynl12_1
 
     get altRoomConfigurationLists() { return $$("#_ctl0_body_configurationList_pnlConfigList div a") },  // Alternate Room Configurations // get the length
-    get flrPlnCnWbtn() { return $("div[id='_ctl0_body_lvData_ctrl0_grpCW'] button[type='button']") }, 
-    get CWStructurebtn() { return $("(//a[contains(text(),'Structure')])[1]") }, 
-    get CWStructureKitchenbtn() { return $("(//span[@class='glyphicon glyphicon-chevron-right'])[3]") },  
+    get flrPlnCnWbtn() { return $("div[id='_ctl0_body_lvData_ctrl0_grpCW'] button[type='button']") },
+    get CWStructurebtn() { return $("(//a[contains(text(),'Structure')])[1]") },
+    get CWStructureKitchenbtn() { return $("(//span[@class='glyphicon glyphicon-chevron-right'])[3]") },
     get CWstructureAreaName() { return ("(//input[@placeholder='Name'])[xx]") }, // no $
     get CWstructureAreaName3() { return $("(//input[@placeholder='Name'])[3]") },  // last kitchen area
-    
+
     // get CWstructureAreaName() { return $$("(//input[@placeholder='Name'])") }, /// length 47 (//input[@placeholder='Take off type description'])
     get CW_Takeofftypedescription() { return $$("(//input[@placeholder='Take off type description'])") },  // 99 for kitchen
 
-    
+
 
     // get CWstructureAreaNameDesc6() { return $("(//tbody)[6]/tr") }, /// 6th tr length 33
     // get CWstructureAreaNameDesc39() { return $("(//tbody)[39]/tr") }, //39th tr LENTH 56
@@ -687,25 +687,38 @@ export default {
     get btnQuotability() { return $("#btnQuotability") },
     get GatheringKitchenLink() { return $("//span[@data-bind='text: Name'][normalize-space()='GatheringKitchen']") },
     get quotabilityMessageRed() { return $("//div[@class='row grayed']//ul[@class='quotability-message']//li[1]") },
-    
 
-    get selectGroutBtn() { return $("//button[normalize-space()='Select Grout']") }, 
-    get groutSearchButton() { return $("#grout-search-button") }, 
+
+    get selectGroutBtn() { return $("//button[normalize-space()='Select Grout']") },
+    get groutSearchButton() { return $("#grout-search-button") },
     get GroutSelection() { return $("div[id='modalGroutSelection'] div[class='modal-body'] button:nth-child(1)") },  // click second grout colour   
-    get searchGroutBtn() { return $("a[id='grout-search-button'] span[class='glyphicon glyphicon-search']") }, 
-    get selectsearchedGroutOption() { return $("div[id='modalGroutSelection'] div[class='modal-body'] button:nth-child(1)") }, 
-    get searchTrimBtn() { return $("(//button[@title='Search'])[1]") },  
-    get searchZoneBtn() { return $("(//button[@title='Search'])[2]") },  
+    get searchGroutBtn() { return $("a[id='grout-search-button'] span[class='glyphicon glyphicon-search']") },
+    get selectsearchedGroutOption() { return $("div[id='modalGroutSelection'] div[class='modal-body'] button:nth-child(1)") },
+    get searchTrimBtn() { return $("(//button[@title='Search'])[1]") },
+    get searchZoneBtn() { return $("(//button[@title='Search'])[2]") },
     get searchProductsBtn() { return $("a[id='tabSearchProducts'] span[class='glyphicon glyphicon-search']") }, // Q search btn, click
-    get product2RdBtn() { return $("(//input[@name='optSearchRadio'])[2]") }, 
+    get product2RdBtn() { return $("(//input[@name='optSearchRadio'])[2]") },
     get product7RdBtn() { return $("(//input[@name='optSearchRadio'])[7]") },
-    get searchLoadingDiv() { return $("div[id='modalDetailSearch'] div[class='search-loading']") }, 
+    get searchLoadingDiv() { return $("div[id='modalDetailSearch'] div[class='search-loading']") },
     get buttonApplySearch() { return $("//button[@id='buttonApplySearch']//span[@class='glyphicon glyphicon-ok']") },
     get SC_overviewLink() { return $("#_ctl0_body_lnk_overview") },
     get trimInchesTxt() { return $("(//input[@placeholder='inches'])[1]") },
-    
-    
-    
-     
+
+    get CWDetailsLink() { return $("//li[@id='_ctl0_body_lvData_ctrl0_liCWDetails']//a") },
+
+    get CW19Bath2Areas() { return $("(//span[@data-bind='text: AreaCount()'])[33]") },  /// areas label to be stored
+    get CW19Bath2SumAllowance() { return $("(//span[@data-bind='text: SumAllowance'])[33]") },
+    get CW19Bath2StdProducts() { return $("//body[1]/form[1]/div[3]/div[1]/div[2]/div[2]/div[1]/div[2]/div[2]/div[9]/div[1]/div[2]/div[1]/div[2]/div[2]/span[2]") },
+    get CW19Bath2TakeOffs() { return $("//body[1]/form[1]/div[3]/div[1]/div[2]/div[2]/div[1]/div[2]/div[2]/div[9]/div[1]/div[2]/div[1]/div[2]/div[3]/span[2]") },
+    get CW19Bath2AllowanceProgress() { return $("//div[@class='col-md-6 pull-left']//div[9]//div[1]//div[2]//div[1]//div[2]//div[1]//div[1]//div[1]") },
+    get CW19Bath2ProdProgress() { return $("//div[9]//div[1]//div[2]//div[1]//div[2]//div[2]//div[1]//div[1]") },  ////100% 
+    get CW19Bath2takeOffProgress() { return $("//div[9]//div[1]//div[2]//div[1]//div[2]//div[3]//div[1]//div[1]") },
+
+    get CW19Bath2() { return $("//span[normalize-space()='19 Bath 2']/preceding-sibling::span") },
+    get CW19Bath2Area_xx() { return ("(//strong[@data-bind='text: Name'])[xx]") },  /// xx 1-3
+    //  get CW19Bath2Area1() { return $("(//strong[@data-bind='text: Name'])[2]") },
+    // get CW19Bath2Area1() { return $("(//strong[@data-bind='text: Name'])[3]") },
+    get CW19Bath2Values_xx() { return ("(//input[@type='text'])[xx]") }, //xx= 2-22, no $ second area 43-60, 84 - 102
+
     // prodApplyBtn
 }

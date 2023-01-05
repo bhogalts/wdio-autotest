@@ -113,6 +113,9 @@ Then(/^Store the values for Flooring Control page$/, async () => {
 Then(/^store CW Structure page areas from the source community$/, async () => {
   await homePage.storeCnWStructureAreas()
 })
+Then(/^store CW Details page areas from the source community$/, async () => {
+  await homePage.storeCnWDetailsAreas()
+})
 
 Then(/^Store the values for Floor Plans Alternate Room Configurtions page$/, async () => {
   await homePage.storeAltRoomConfigurationLists()
@@ -143,6 +146,10 @@ Then(/^validate Copied Community Floor Plans Alternate Room Configurtions page$/
 
 Then(/^validate CW Structure page areas from the source community$/, async () => {
   await homePage.compareCnWStructureAreas()
+})
+
+Then(/^validate CW Details page areas from the source community$/, async () => {
+  await homePage.compareCWDetailsAreas()
 })
 Then(/^compare Flooring Extras Rules List from the source community$/, async () => {
   await homePage.compareFlooringExtrasRulesList()

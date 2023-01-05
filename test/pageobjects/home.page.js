@@ -3353,6 +3353,92 @@ class HomePage extends BasePage {
 
   }
 
+  async storeCnWDetailsAreas() {
+
+    await this.OpenCWDetailsPage();
+
+    await scrollIntoViewfn(await commLocator.CW19Bath2);
+    await setSharedStore("CW19Bath2Areas", await getTextOfElement(await commLocator.CW19Bath2Areas))
+
+    await setSharedStore("CW19Bath2SumAllowance", await getTextOfElement(await commLocator.CW19Bath2SumAllowance))
+    await setSharedStore("CW19Bath2StdProducts", await getTextOfElement(await commLocator.CW19Bath2StdProducts))
+    await setSharedStore("CW19Bath2TakeOffs", await getTextOfElement(await commLocator.CW19Bath2TakeOffs))
+    await setSharedStore("CW19Bath2AllowanceProgress", await getTextOfElement(await commLocator.CW19Bath2AllowanceProgress))
+    await setSharedStore("CW19Bath2ProdProgress", await getTextOfElement(await commLocator.CW19Bath2ProdProgress))
+    await setSharedStore("CW19Bath2takeOffProgress", await getTextOfElement(await commLocator.CW19Bath2takeOffProgress))
+
+    await waitAndClick(await commLocator.CW19Bath2, "CW Bath 2 link")
+    await pauseBrowser(5000)
+    for (let i = 1; i <= 3; i++) {
+      let loc = (commLocator.CW19Bath2Area_xx).replace('xx', i);
+      await setSharedStore(`CW19Bath2Area_${i}`, await getTextOfElement(await $(`${loc}`)));
+    }
+
+    for (let i = 2; i <= 22; i += 2) {
+      let loc = (commLocator.CW19Bath2Values_xx).replace('xx', i);
+      await setSharedStore(`CW19Bath2Values_${i}`, await getValueOfElement(await $(`${loc}`)));
+    }
+
+    for (let i = 43; i <= 60; i += 2) {
+      let loc = (commLocator.CW19Bath2Values_xx).replace('xx', i);
+      await setSharedStore(`CW19Bath2Values_${i}`, await getValueOfElement(await $(`${loc}`)));
+      //console.log(`CW19Bath2Values_${i}`, await browser.sharedStore.get(`CW19Bath2Values_${i}`))
+    }
+
+    for (let i = 84; i <= 102; i += 2) {
+      let loc = (commLocator.CW19Bath2Values_xx).replace('xx', i);
+      await setSharedStore(`CW19Bath2Values_${i}`, await getValueOfElement(await $(`${loc}`)));
+    }
+  }
+
+  async OpenCWDetailsPage() {
+    await waitAndClick(await commLocator.flrPlnCnWbtn, "floor Plan CW button");
+    await waitAndClick(await commLocator.CWDetailsLink, "CWDetailsLink");
+    await pauseBrowser(2000);
+    await waitForDisappear(await homeLocators.LoadingGif);
+  }
+
+  async compareCWDetailsAreas() {
+    await this.OpenCWDetailsPage();
+    await scrollIntoViewfn(await commLocator.CW19Bath2);
+
+    await expectToBeEqual(await getTextOfElement(await commLocator.CW19Bath2Areas), await browser.sharedStore.get("CW19Bath2Areas"))
+    await expectToContainTextFF(await getTextOfElement(await commLocator.CW19Bath2SumAllowance), await browser.sharedStore.get("CW19Bath2SumAllowance"))
+    await expectToContainTextFF(await getTextOfElement(await commLocator.CW19Bath2StdProducts), await browser.sharedStore.get("CW19Bath2StdProducts"))
+    await expectToContainTextFF(await getTextOfElement(await commLocator.CW19Bath2TakeOffs), await browser.sharedStore.get("CW19Bath2TakeOffs"))
+
+    await expectToContainTextFF(await getTextOfElement(await commLocator.CW19Bath2AllowanceProgress), await browser.sharedStore.get("CW19Bath2AllowanceProgress"))
+    await expectToContainTextFF(await getTextOfElement(await commLocator.CW19Bath2ProdProgress), await browser.sharedStore.get("CW19Bath2ProdProgress"))
+    await expectToContainTextFF(await getTextOfElement(await commLocator.CW19Bath2takeOffProgress), await browser.sharedStore.get("CW19Bath2takeOffProgress"))
+
+    await waitAndClick(await commLocator.CW19Bath2, "CW Bath 2 link")
+    await pauseBrowser(5000)
+    for (let i = 1; i <= 3; i++) {
+      let loc = (commLocator.CW19Bath2Area_xx).replace('xx', i);
+      await expectToContainTextFF(await getTextOfElement(await $(`${loc}`)), await browser.sharedStore.get(`CW19Bath2Area_${i}`))
+
+    }
+
+    for (let i = 2; i <= 22; i += 2) {
+      let loc = (commLocator.CW19Bath2Values_xx).replace('xx', i);
+      await expectToBeEqual(await getValueOfElement(await $(`${loc}`)), await browser.sharedStore.get(`CW19Bath2Values_${i}`))
+
+    }
+
+    for (let i = 43; i <= 60; i += 2) {
+      let loc = (commLocator.CW19Bath2Values_xx).replace('xx', i);
+      await expectToBeEqual(await getValueOfElement(await $(`${loc}`)), await browser.sharedStore.get(`CW19Bath2Values_${i}`))
+
+    }
+
+    for (let i = 84; i <= 102; i += 2) {
+      let loc = (commLocator.CW19Bath2Values_xx).replace('xx', i);
+      await expectToBeEqual(await getValueOfElement(await $(`${loc}`)), await browser.sharedStore.get(`CW19Bath2Values_${i}`))
+
+    }
+
+  }
+
   async storeCnWStructureAreas() {
 
     await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
@@ -3371,7 +3457,6 @@ class HomePage extends BasePage {
         let loc = (await commLocator.CWstructureAreaName).replace('xx', i);
         this.CWstructureAreaName = await getTextOfElement(await $(`${loc}`))
         await setSharedStore(`CWstructureAreaName${i}`, this.CWstructureAreaName);
-        //console.log(`CWstructureAreaName${i}`, await browser.sharedStore.get(`CWstructureAreaName${i}`))
       }
 
       await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
@@ -3402,7 +3487,6 @@ class HomePage extends BasePage {
 
         this.CWstructureAreaName = await getValueOfElement(await $(`${loc}`))
         await expectToContainTextFF(this.CWstructureAreaName, await browser.sharedStore.get(`CWstructureAreaName${i}`));
-        //console.log(`CWstructureAreaName${i}`, await browser.sharedStore.get(`CWstructureAreaName${i}`))
       }
 
       await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
@@ -3915,6 +3999,9 @@ class HomePage extends BasePage {
 
         await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
         await waitForDisappear(await commLocator.searchLoadingDiv)
+
+        await pauseBrowser(1000)
+        await waitForDisappear(await commLocator.searchLoadingDiv)
         if (await (await commLocator.product7RdBtn).waitForClickable())
           await waitAndClick(await commLocator.product7RdBtn, "select product in Modal");
 
@@ -3924,7 +4011,6 @@ class HomePage extends BasePage {
         await waitAndClick(await commLocator.selectGroutBtn, "selectGrout button")
         await waitAndClick(await commLocator.groutSearchButton, "search Grout button in Modal")
         await waitForDisappear(await commLocator.searchLoadingDiv)
-
         await waitAndClick(await commLocator.GroutSelection, "select second Grout color")
 
         await sendKeys(await commLocator.trimInchesTxt, "6", "trimInchesTxt")
