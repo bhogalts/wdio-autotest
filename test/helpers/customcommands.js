@@ -733,7 +733,7 @@ module.exports = {
         try {
             await browser.waitUntil(async () => await element.isDisplayed(), {
                 timeout: WAIT_UNTIL_TIMEOUT,
-                timeoutMsg: "Element" + elementLabel + " is not enabled even after " + WAIT_UNTIL_TIMEOUT
+                timeoutMsg: "Element " + elementLabel + " is not enabled even after " + WAIT_UNTIL_TIMEOUT
             })
             if (takeScreenshot)
                 allureReporter.addStep(elementLabel + ' element is displayed', await getScreenshot(), 'passed');

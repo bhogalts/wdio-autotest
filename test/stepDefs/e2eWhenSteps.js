@@ -87,7 +87,7 @@ When(/^the Add New Adjustment button is clicked in the Adjustments tab in floori
   await communityMgmtPage.openAddjustmentsTab();
 })
 
-When(/^Additional items have been added to the room editor page$/, async function () {
+When(/^Additional items have been added to the flooring room editor page$/, async function () {
   await communityMgmtPage.addAddlItems()
 });
 
@@ -111,6 +111,6 @@ When(/^the Show Quotability Status button is clicked in the CW Scenario Overview
   await homePage.clickshowQuotabilityStatusButton();
 })
 When(/^The create quote button is clicked in the Scenario overview page$/, async function () {
-  await communityMgmtPage.clickCreateQuoteBtn();
+  await communityMgmtPage.clickCreateQuoteBtn(true);
 })
 

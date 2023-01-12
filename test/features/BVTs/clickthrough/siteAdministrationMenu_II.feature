@@ -6,7 +6,7 @@ Feature: HDS Site Administration Menu_II Test-Suite
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@tc:2079 @clickthrough @siteAdmin
+	@tc:2079 @clickthrough @siteAdmin01
 	Scenario: SA_II_01_Verify_Admin_Category_service_Offering_listPage
 		Given HDS Home page is displayed
 		When  Category Service Offering page link under Administration Menu is clicked
@@ -14,7 +14,7 @@ Feature: HDS Site Administration Menu_II Test-Suite
 
 	#Category service Offerings - New
 	#50
-	@tc:2080 @clickthrough @siteAdmin
+	@tc:2080 @clickthrough @siteAdmin01
 	Scenario: SA_II_02_Verify_Admin_Category_service_Offering_New_button
 		# Given HDS Home page is displayed
 		And Category Service Offering page link under Administration Menu is clicked

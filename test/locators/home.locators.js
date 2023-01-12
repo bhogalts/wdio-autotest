@@ -352,6 +352,9 @@ export default {
     get categoryServiceOffering() {
         return $("//a[text()='Category Service Offering']");
     },
+    get CatSrvOfferingAddNewBtn() {
+        return $("#_ctl0_body_lnkAddNew");
+    },
     get subscriberSettings() {
         return $("//a[text()='Subscriber Settings']");
     },
@@ -1280,7 +1283,11 @@ export default {
         return $('#iframeViewPDF')
     },
     get PDFiFrameHeading() {
-        return $('//h1')
+        return $('h1')
+    },
+    get PDFEmbedPlayer() {
+        return $('body > embed')
     }
+    
 
 }

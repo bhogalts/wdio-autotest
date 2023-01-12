@@ -1,5 +1,5 @@
 @test
-Feature: Community_Management_I Test-Suite
+Feature: HDS Community_Management_I Test-Suite
 
 	Feature Description "This Feature validates the critical functionalities in Community Management section. The feature is devided in two files, continued in CM_II"
 

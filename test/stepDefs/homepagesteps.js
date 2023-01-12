@@ -310,6 +310,8 @@ Then(/^Category Service Offering page is loaded$/, async function () {
 })
 When(/^the New button is clicked in the Category Service Offering list page$/, async function () {
     await HomePage.clickingOnCategoryServiceOffering();
+    await HomePage.clickOnNewBtnCatServOffering();
+    //#_ctl0_body_lnkAddNew
 })
 Then(/^the Category Service Offering editor page is loaded$/, async function () {
     await HomePage.expectPageTitle('Category Service Offering Editor - HDS')

@@ -1,5 +1,5 @@
 @test
-Feature: Community_Management_II Test-Suite
+Feature: HDS Community_Management_II Test-Suite
 
 	Feature Description "This Feature validates the critical functionalities in Community Management section. continued from  CM_II_"
 
@@ -35,7 +35,7 @@ Feature: Community_Management_II Test-Suite
 	#CM - Open - Floor Plans - Edit - Upload New
 	#151
 	@tc:2217 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM_II_03_Verify_Community_FloorPlan_Edit_uploadNewTrcerDiagram
+	Scenario Outline: CM_II_03_Verify_Community_FloorPlan_Edit_Upload_New_TracerDiagram
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -65,7 +65,7 @@ Feature: Community_Management_II Test-Suite
 
 	#CM - Open - Floor Plans - Edit - Import Diagram
 	@tc:2219 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM_II_05_Verify_Community_FloorPlan_Edit_ImportTrcerDiagram
+	Scenario Outline: CM_II_05_Verify_Community_FloorPlan_Edit_Import_TracerDiagram
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -80,7 +80,7 @@ Feature: Community_Management_II Test-Suite
 
 	#CM - Open - Floor Plans - Edit - Edit Diagram
 	@tc:2220 @clickthrough @communityManagement
-	Scenario Outline: CM_II_06_Verify_Community_FloorPlan_Edit_Edit_TrcerDiagram
+	Scenario Outline: CM_II_06_Verify_Community_FloorPlan_Edit_TracerDiagram
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -148,7 +148,7 @@ Feature: Community_Management_II Test-Suite
 
 	#CM - Open - Floor Plans  -  - Flooring Take off
 	@tc:2225 @clickthrough @communityManagement
-	Scenario Outline: CM_II_11_Verify_Community_FloorPlan_Flring_TakeOffs_page
+	Scenario Outline: CM_II_11_Verify_Community_FloorPlan_Flooring_TakeOffs_page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -161,7 +161,7 @@ Feature: Community_Management_II Test-Suite
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Allowance Comparison
 	@tc:2226 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM_II_12_Verify_Community_FloorPlan_FlooringTakeOffs_AllwnceComparison
+	Scenario Outline: CM_II_12_Verify_Community_FloorPlan_FlooringTakeOffs_AllowanceComparison
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>

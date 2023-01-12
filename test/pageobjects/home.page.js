@@ -46,6 +46,7 @@ import {
   isChecked,
   randomText,
   markTestPassed,
+  urlContainStr,
 
 } from "../helpers/customcommands";
 import commLocator from "../locators/community.locators";
@@ -1534,16 +1535,21 @@ class HomePage extends BasePage {
   }
 
   async clcikingOnAreaTypesInSiteAdmin() {
-    await waitAndClick(await this.areaTypes, "Area Types");
-    await waitForDisappear(await this.LoadingGif);
+    if (!(await urlContainStr('SiteAdministration/AreaTypes.aspx'))) {
+      await waitAndClick(await this.areaTypes, "Area Types");
+      await waitForDisappear(await this.LoadingGif);
+    }
   }
 
   async clcikingOnEdgeTypesInSiteAdmin() {
-    await waitAndClick(await this.edgeTypes, "Area Types");
+    if (!(await urlContainStr('SiteAdministration/EdgeTypes.aspx')))
+      await waitAndClick(await this.edgeTypes, "Area Types");
   }
 
   async clcikingOnLogoManagementInSiteAdmin() {
-    await waitAndClick(await this.logoManagement, "Logo Management");
+    // click if "SiteAdministration/LogoManagement.aspx" page already opened
+    if (!(await urlContainStr('SiteAdministration/LogoManagement.aspx')))
+      await waitAndClick(await this.logoManagement, "Logo Management");
   }
 
   async clcikingOnOptionFilterRulesInSiteAdmin() {
@@ -1895,14 +1901,17 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAssignTakeOffs() {
-    await waitForDisappear(await this.LoadingGif);
-    await waitAndClick(await this.assignTakeOffs, "Assign Take Offs");
-    await waitForDisappear(await this.LoadingGif);
-    // await pauseBrowser(1000);
+
+    if (!(await urlContainStr('SiteAdministration/AssignTakeOffs.aspx'))) {
+      await waitForDisappear(await this.LoadingGif);
+      await waitAndClick(await this.assignTakeOffs, "Assign Take Offs");
+      await waitForDisappear(await this.LoadingGif);
+    }
   }
 
   async clickingOnMissingQuantitiesReport() {
-    await waitExtraAndClick(await this.missingQuantitiesReport, "Missing Quantities Report", 120000);
+    await waitAndClick(await this.missingQuantitiesReport, "Missing Quantities Report");
+   
   }
 
   async clickingOnEditButtonInAssignTakeOffs() {
@@ -1934,8 +1943,10 @@ class HomePage extends BasePage {
   }
 
   async clickingOnPatterns() {
-    await waitForDisappear(await this.LoadingGif);
-    await waitAndClick(await this.patterns, "Patterns");
+    if (!(await urlContainStr('SiteAdministration/Patterns.aspx'))) {
+      await waitForDisappear(await this.LoadingGif);
+      await waitAndClick(await this.patterns, "Patterns");
+    }
   }
 
   async clickingOnNewPatternButtonInPatterns() {
@@ -2010,7 +2021,7 @@ class HomePage extends BasePage {
     if (button == "Copy") {
       await waitAndClick(await this.copyButton2, "Copy button in selected pattern");
     } else if (button == "Edit") {
-      await waitAndClick(await this.editBtn3, "Edit button  in selected pattern");
+      await waitAndClick(await this.editBtn3, "Edit button in selected pattern");
     } else if (button == "Disable") {
       await waitAndClick(await this.disableButton2, "Disable button in selected pattern");
     }
@@ -2084,7 +2095,8 @@ class HomePage extends BasePage {
   }
 
   async clickingOnBuyerTypes() {
-    await waitAndClick(await this.buyerTypes, "Buyer types");
+    if (!(await urlContainStr('dm__buyertype_list.aspx')))
+      await waitAndClick(await this.buyerTypes, "Buyer types");
   }
 
   async clickingOnNewButtonInBuyerTypes() {
@@ -2096,7 +2108,11 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.openProdBtn, "open button");
   }
   async clickingOnCategoryServiceOffering() {
-    await waitAndClick(await this.categoryServiceOffering, "Category service offering");
+    if (!(await urlContainStr('SiteAdministration/CategoryServiceOffering.aspx')))
+      await waitAndClick(await this.categoryServiceOffering, "Category service offering");
+  }
+  async clickOnNewBtnCatServOffering() {
+    await waitAndClick(await homeLocators.CatSrvOfferingAddNewBtn, "Category service offering New button");
   }
 
   async clickingOnNewButtonInCategoryServiceOffering() {
@@ -2695,13 +2711,10 @@ class HomePage extends BasePage {
 
   async clickingOnBuyersDC() {
     try {
-      //const url = await getTheURL();
-      //if ((url).indexOf("dc__flooring_selector.aspx") == -1) {
+
       await (await this.buyersDC).scrollIntoView();
       await waitAndClick(await this.buyersDC, "buyers DC");
-      // } else {
-      //   console.log("STEP SKIPPED-url------------- " + url)
-      // }
+
     } catch (err) {
       console.error(err);
     }
@@ -2906,18 +2919,15 @@ class HomePage extends BasePage {
   }
 
   async closeTheWindow(window) {
-    // console.log('closeTheWindow () --------------------------: ' + window)
     await closePageWindow(window);
   }
 
   async validatePageTitle(key) {
-    //  console.log("case key-------------------- " + key 1111111111)
     switch (key) {
       case "Floor Plan Diagram Tracer":
 
         try {
           const handles = await browser.getWindowHandles();
-          //console.log("winHandles -------------------- " + handles.length);
 
           if (handles.length > 1) {
             await browser.switchToWindow(handles[1]);
@@ -2965,7 +2975,7 @@ class HomePage extends BasePage {
 
   async clickingOnTabInRoomEditor(Tab) {
     if (Tab == "Additional Items") {
-      await waitAndClick(await this.addlItemsTab, "additional items  tab");
+      await waitAndClick(await this.addlItemsTab, "additional items tab");
       await pauseBrowser(500);
     } else if (Tab == "Adjustments") {
       await waitAndClick(await this.adjustmentsTab, "adjustments tab");
@@ -3003,7 +3013,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAddNewItemBtn() {
-    await waitAndClick(await this.addNewItemBtn, "add new item   button");
+    await waitAndClick(await this.addNewItemBtn, "add new item button");
   }
 
   async validateAddlItemsEditorFieldIsDisplayed() {
@@ -3030,7 +3040,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnCancelBtnInAdjustments() {
-    await waitAndClick(await this.cancelButton2, "cancel button  in adjustments");
+    await waitAndClick(await this.cancelButton2, "cancel button in adjustments");
   }
 
   async validateAdjustmentEditorFieldIsNotDisplayed() {
@@ -3045,11 +3055,11 @@ class HomePage extends BasePage {
   }
 
   async validateProductSearchModalIsDisplayed() {
-    await expectToBeDisplayed(await this.productSearchModal, "product search  modal");
+    await expectToBeDisplayed(await this.productSearchModal, "product search modal");
   }
 
   async clickingOnGoButtonInRoomEditor() {
-    await waitAndClick(await this.goButton, "go button  in room editor");
+    await waitAndClick(await this.goButton, "go button in room editor");
   }
 
   async clickingOnProductInProductSearchModal() {
@@ -3161,7 +3171,7 @@ class HomePage extends BasePage {
   async clickingOnOptionalDesignFeatureBtn() {
 
     await waitForDisappear(await this.LoadingGif)
-    await waitAndClick(await this.optionalDesignFeatureBtn, "optional design feature  button");
+    await waitAndClick(await this.optionalDesignFeatureBtn, "optional design feature button");
   }
 
   async validateOptionalDesignFeaturesModal() {
@@ -3169,7 +3179,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnSpecialityItemsBtn() {
-    await waitAndClick(await this.specialityItemsBtn, "speciality items  button");
+    await waitAndClick(await this.specialityItemsBtn, "speciality items button");
   }
 
   async validateSpecialityItemsModalIsDisplayed() {
@@ -4074,7 +4084,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAddNewCutOffBtn() {
-    await waitAndClick(await this.addNewCutOff, "add new cut off  button");
+    await waitAndClick(await this.addNewCutOff, "add new cut off button");
   }
 
   async validateLSOCutOffPageHeadingIsDisplayed() {
@@ -4083,7 +4093,7 @@ class HomePage extends BasePage {
 
   async clickingOnOpenBtnInLSOCutOffPage() {
     await (await this.LSOOpenBtn).scrollIntoView();
-    await waitAndClick(await this.LSOOpenBtn, "open button  in LSO CutOff page");
+    await waitAndClick(await this.LSOOpenBtn, "open button in LSO CutOff page");
   }
 
   async clickingOnProductSetupLinkCM() {

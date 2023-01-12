@@ -668,6 +668,9 @@ class CommunityMgmt extends BasePage {
     get selectColorDd() {
         return $("#_ctl0_body_cboColor");   // CORNMEAL
     }
+    get guestroomChk() {
+        return $("#_ctl0_body_rptRooms__ctl3_chkApply");   // CORNMEAL
+    }
 
     get selectedColorDd() {
         $("select[id='_ctl0_body_cboColor'] option[selected='selected']")
@@ -1383,15 +1386,15 @@ class CommunityMgmt extends BasePage {
                 await waitAndClick(await this.activeScenarioChk, "Use as Active Scenario Checkbox")
 
             await sendKeys(await this.desgScnNotesTxtarea, rows[0].Design_Scenario_Comments + ' ' + randTxt, "designScenario Comments")
-
+            // next button
             await waitAndClick(await this.desgScnNextFinishBtn, "designScenario Next Button")
-            // console.log(rows[0].createOptionalRooms, "rows[0].createOptionalRooms")
-            if ((rows[0].createOptionalRooms == true) && (await isElmDisplayed(await this.h4WizardStep2Title))) {
-                console.log(rows[0].createOptionalRooms, "rows[0].createOptionalRooms")
+
+            if ((rows[0].createOptionalRooms) && (await isElmDisplayed(await this.h4WizardStep2Title, "h4WizardStep2Title"))) {
                 await waitAndClick(await this.desgScnAltRoomsCheckbx, "DesignScenario Alternate Rooms checkbox")
                 await waitAndClick(await this.desgScnOptRooms1Checkbx, "DesignScenario Optional Room 1 checkbox")
                 await waitAndClick(await this.desgScnOptRooms2Checkbx, "DesignScenario Optional Room 2 checkbox")
             }
+            // finish button
             await waitAndClick(await this.desgScnNextFinishBtn, "design scenario Finish button")
             await this.newDesignScenario(desgName);
 
@@ -1405,34 +1408,35 @@ class CommunityMgmt extends BasePage {
         await expectToContainText(await getTextOfElement(await this.h2DSTitle), title)
     }
 
-    async addDSColorGrout() {
-
+    async addDSColorGrout(dt) {
         try {
-
             const dsTitle = await getTextOfElement(await this.h2DSTitle)
+            let rows = dt.hashes();
 
             if (await isElmDisplayed(await this.dsRedColorLbl)) {
+                console.log("addDSColorGrout", 'whc')
                 await waitAndClick(await this.dsWHCLink, "Whole House Carpet link");
-                await selectByTxt(await this.selectColorDd, "CORNMEAL", "WHC Color dropdown");
+                await selectByTxt(await this.selectColorDd, rows[0].color, "WHC Color dropdown"); // color :  CORNMEAL
+
+                //await scrollIntoViewfn(await this.guestroomChk)
+                //await waitAndClick(await this.guestroomChk, 'guestroomChk')
                 await waitAndClick(await commLocators.cmdSaveAnc, 'Save button')
-
-                const selectedText = await getValueOfElement(await this.selectColorDd)
-
-                this.newDesignScenario(dsTitle)
+                //const selectedText = await getValueOfElement(await this.selectColorDd)
+                await this.newDesignScenario(dsTitle)
 
             }
             if (await isElmDisplayed(await this.dsRedColorLbl)) {
+                console.log("addDSColorGrout", 'guestrm')
                 await waitAndClick(await this.dsGuestroomLink, "Guestroom link");
-                await selectByTxt(await this.selectColorDd, "CARIBBEAN BLUE", "Guestroom Color dropdown");
+                await selectByTxt(await this.selectColorDd, rows[1].color, "Guestroom Color dropdown"); // color: CARIBBEAN BLUE
 
                 await waitAndClick(await commLocators.cmdSaveAnc, 'Save button')
 
-                this.newDesignScenario(dsTitle)
+                await this.newDesignScenario(dsTitle)
             }
 
         } catch (err) {
             console.error(err)
-
         }
     }
 
@@ -1474,9 +1478,12 @@ class CommunityMgmt extends BasePage {
             await sendKeys(await $("#_ctl0_body_txtAdditionalItem__Price"), "550", "AdditionalItem_Price");
 
             ///save the page
-            await this.cmdSave() // await waitAndClick(await commLocators.cmdSaveAnc, "Save Button");
-            await pauseBrowser(1000);
-            await this.cmdSave() // await waitAndClick(await commLocators.cmdSaveAnc, "Save Button");  // to go to design scenario page
+            //await this.cmdSave() // 
+            await waitAndClick(await commLocators.cmdSaveAnc, "Save Button");
+
+            await pauseBrowser(2000);
+            await waitAndClick(await commLocators.lnkDSFlooring, "Design Scenario Flooring link")
+            // await this.cmdSave() // await waitAndClick(await commLocators.cmdSaveAnc, "Save Button");  // to go to design scenario page
 
             //  await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblHeading")), "Room Editor")
 
@@ -1525,9 +1532,10 @@ class CommunityMgmt extends BasePage {
             await sendKeys(await $("#_ctl0_body_tbxAdjNote"), "Adjustments Note tests8678", "Adjustment Note");
             await sendKeys(await $("#_ctl0_body_tbxAdjAmount"), "-1500", "Adjustment Amount");
 
-            await this.cmdSave(); // await waitAndClick(await commLocators.cmdSaveAnc, "Save Button");
+            //await this.cmdSave(); // 
+            await waitAndClick(await commLocators.cmdSaveAnc, "Save Button");
             await pauseBrowser(1000)
-            await this.cmdSave(); // to go back to design scenerio page
+            await waitAndClick(await commLocators.lnkDSFlooring, "Design Scenario Flooring link")
             // await pauseBrowser(8888)
             let adjWHCPrice = (await getTextOfElement(await $("tbody tr:nth-child(2) td:nth-child(5)"))).replace(/\D/g, '')
 
@@ -1620,7 +1628,7 @@ class CommunityMgmt extends BasePage {
                     let pdfFolder = '';
                     if (!CWQoute) {
                         pdfFolder = path.join(__dirname, '../../projDocs/flrQuote');
-                        //// C:\ILG\qa\hds-wdio-tests\projDocs\floorQuote
+                        //// C:\ILG\qa\hds-wdio-tests\projDocs\flrQuote
                     } else {
                         pdfFolder = path.join(__dirname, '../../projDocs/cwQuote');
                     }
@@ -1652,15 +1660,16 @@ class CommunityMgmt extends BasePage {
         }
     }
 
-    async clickCreateQuoteBtn() {
+    async clickCreateQuoteBtn(cwQuote = false) {
         try {
-
-            console.log(await browser.sharedStore.get('roomValuesComputedTotal'))
-
+            //console.log(await browser.sharedStore.get('roomValuesComputedTotal'))
             await waitAndClick(await homeLocators.btnCreateQuote, "CreateQuote button");
-
             await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
-            await expectToHaveTitle("Flooring Selector - HDS");
+            if (!cwQuote)
+                await expectToHaveTitle("Flooring Selector - HDS");
+            else
+                await expectToHaveTitle("Counter & Wall Scenario Editor - HDS");
+
         } catch (error) {
             console.log(error);
         }
@@ -1696,7 +1705,7 @@ class CommunityMgmt extends BasePage {
 
     async convertPDFtoText(quoteID = 0) {
         try {
-            const pdfFolder = path.join(__dirname, '../../projDocs/floorQuote')   //Quote_601268 C:\ILG\qa\hds-wdio-tests\projDocs\floorQuote
+            const pdfFolder = path.join(__dirname, '../../projDocs/flrQuote')   //Quote_601268 C:\ILG\qa\hds-wdio-tests\projDocs\flrQuote
 
             fs.readdirSync(pdfFolder).forEach(file => {
                 if (file.indexOf(quoteID) > 0) {
@@ -1725,7 +1734,7 @@ class CommunityMgmt extends BasePage {
     }
     async comparePDFQuoteText(quoteID = 0) {
         try {
-            const pdfFolder = path.join(__dirname, '../../projDocs/cwQuote')   //Quote_601268 C:\ILG\qa\hds-wdio-tests\projDocs\floorQuote
+            const pdfFolder = path.join(__dirname, '../../projDocs/cwQuote')   //Quote_601268 
 
             fs.readdirSync(pdfFolder).forEach(file => {
                 if (file.indexOf(quoteID) > 0) {

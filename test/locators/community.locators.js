@@ -715,10 +715,11 @@ export default {
     get CW19Bath2takeOffProgress() { return $("//div[9]//div[1]//div[2]//div[1]//div[2]//div[3]//div[1]//div[1]") },
 
     get CW19Bath2() { return $("//span[normalize-space()='19 Bath 2']/preceding-sibling::span") },
-    get CW19Bath2Area_xx() { return ("(//strong[@data-bind='text: Name'])[xx]") },  /// xx 1-3
+    get CW19Bath2Area_xx() { return ("(//strong[@data-bind='text: Name'])[xx]") },  /// WITHOUT $xx 1-3
     //  get CW19Bath2Area1() { return $("(//strong[@data-bind='text: Name'])[2]") },
     // get CW19Bath2Area1() { return $("(//strong[@data-bind='text: Name'])[3]") },
     get CW19Bath2Values_xx() { return ("(//input[@type='text'])[xx]") }, //xx= 2-22, no $ second area 43-60, 84 - 102
-
+    get lnkDSFlooring() { return $("#_ctl0_body_lnk_dc__flooring_selector") },
+    
     // prodApplyBtn
 }

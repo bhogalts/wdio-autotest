@@ -1,5 +1,5 @@
 @test
-Feature: End-to-End Flooring Test-Suite
+Feature: HDS End-to-End Flooring Qoute Test-Suite
 	Feature Description "End-to-End Community Set-up To Generate Flooring Quote"
 
 	Background: Login as HDS Admin
@@ -39,14 +39,13 @@ Feature: End-to-End Flooring Test-Suite
 
 	@E2E @EE03
 	#CREATE FLOOR PLAN and CREATE ROOMS : Community Management > Floor Plans
-
 	Scenario Outline: EE03_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms
 		# Given Communities page is opened and Standard Setups menu link is clicked
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When New floor plan for the community is created and Save with the given attributes in datatable
 			| Floor_Plan_No | Floor_Plan_Name | Floor_Plan_SF |
 			| 1111          | FLPlan_11       | 2400          |
-		When Rooms button is clicked and given attributes in datatable are added to the floor plan 
+		When Rooms button is clicked and given attributes in datatable are added to the floor plan
 			| Rooom_Name | Sqr_Footage |
 			| Bedroom    | 500         |
 			| Kitchen    | 400         |
@@ -116,6 +115,7 @@ Feature: End-to-End Flooring Test-Suite
 	# 	Examples:
 	# 		| dummy_Community_Id |
 	# 		| 3874               |
+
 	#create homesite
 	@E2E @EE08 @wip
 	Scenario Outline: EE08_Create_Homesite_For_The_Community
@@ -129,38 +129,38 @@ Feature: End-to-End Flooring Test-Suite
 			| 3912               |
 
 	#CREATE BUYER
-	@E2E @EE09 @wip
+	@E2E @EE09 @wip1
 	Scenario Outline: EE09_Create_New_Buyer_And_Design_Scenario
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with corresponding attributes in datatable
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName | BaseHomePrice | BuyerType  | CompleteByDate |
 			| autoTest   | Byr       | --           | --             | plan89   | 400000        | Home Buyer | 10/11/2023     |
-		# @E2E @EE10
-		# Scenario Outline: @EE10_Create_Flooring_Design_Scenario_And_Quote
 		Given Flooring Design Scenario page is open for the Buyer
 		When a new flooring design scenario is created with optional and alternate rooms with given attributes in datatable
-			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio |
-			| AutoTstReactivateQt | autotest DScnrio     | ds notes testing comments 122 | true                |
+			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio | createOptionalRooms |
+			| AutoTstReactivateQt | autotest DScnrio     | ds notes testing comments 122 | true                | true                |
 		When Color and grout, if Tile rooms present, are added to all rooms per following in datatable
-			| Prod_Category_of_Rooms | color | grout |
-			| WHC                    | any   | any   |
-			| Tile Square/Geometric  | any   | any   |
+			| Prod_Category_of_Rooms | color          | grout |
+			| WHC                    | CORNMEAL       | any   |
+			| Tile Square/Geometric  | CARIBBEAN BLUE | any   |
 		Examples:
 			| dummy_Community_Id |
 			| 3854               |
 
-	@E2E @EE10 @wip
-	Scenario Outline: EE10_Add_Additional_Items_And_Adjustments_To_The_Room_Editor_Page
-		# #if no value passed to color and grout-->they are picked randomly
-		# Given the Add New Item button is clicked in the Additional Items tab of the flooring room editor page
-		#Then the Additional Items Editor field is displayed in the flooring room editor page
-		When Additional items have been added to the room editor page
+	# #if no value passed to color and grout-->they are picked randomly
+	##Given the Add New Item button is clicked in the Additional Items tab of the flooring room editor page
+	##Then the Additional Items Editor field is displayed in the flooring room editor page
+	@E2E @EE10
+	Scenario Outline: EE10_Add_Additional_Items_And_Adjustments_Added_To_Flooring_Room_Editor_Page
+		When Additional items have been added to the flooring room editor page
 		Then Additional Items on the Design Scenario page is confirmed
-	@E2E @EE11 @wip
+
+	@E2E @EE11
 	Scenario Outline: EE11_Apply_Adjustments_to_The_Rooms
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
 		Then Adjustments are applied with reason to the room
-	@E2E @EE12 @wip1
+
+	@E2E @EE12
 	Scenario Outline: EE12_Validate_View_Quote_Report_Entries_For_The_Design_Scenario
 		#Given Buyers Page link under Design Center Menu is clicked
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario
