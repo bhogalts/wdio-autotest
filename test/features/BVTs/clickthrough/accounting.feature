@@ -10,8 +10,8 @@ Feature: HDS Accounting Test-Suite
 	@tc:101 @clickthrough @accounting
 	Scenario: Ac01_Verify_Accounting_Complete_Quote_Buyers_page
 		# Given HDS Home page is displayed
-		When  Complete Quote or Buyers page link under Accounting Menu is clicked
-		Then  Complete Quote or Buyers page is loaded
+		When  Complete Quote/Buyers page link under Accounting Menu is clicked
+		Then  Complete Quote/Buyers page is loaded
 
 	# @tc:102 @clickthrough @bvt @accounting
 	# Scenario: Ac02_Verify_Accounting_Complete_Quote_Buyers_page
@@ -43,10 +43,10 @@ Feature: HDS Accounting Test-Suite
 		Then  the Commission Form detail page under Accounting menu is loaded
 
 	@tc:103 @clickthrough @bvt @accounting
-	Scenario: Ac03_Verify_Accounting_Complete_Quotes_Buyers_Page_View_Quote
+	Scenario: Ac03_Verify_Accounting_Complete_Quotes/Buyers_Page_View_Quote
 		# Given HDS Home page is displayed
-		Given Complete Quote or Buyers page link under Accounting Menu is clicked
-		And Complete Quote or Buyers page is loaded
+		Given Complete Quote/Buyers page link under Accounting Menu is clicked
+		And Complete Quote/Buyers page is loaded
 		When the Go button is clicked in the complete quote buyer page
 		Then Complete Quotes list for the buyers displayed
 		Then click first View button in Complete Quotes list

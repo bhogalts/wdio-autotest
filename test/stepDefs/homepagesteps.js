@@ -455,7 +455,7 @@ When(/^Audit Report page link under Administration Menu is clicked$/, async func
 Then(/^Admin Audit Report page is loaded$/, async function () {
     await HomePage.expectPageTitle('Audit Reports - HDS');
 })
-When(/^Complete Quote or Buyers page link under Accounting Menu is clicked$/, async function () {
+When(/^Complete Quote\/Buyers page link under Accounting Menu is clicked$/, async function () {
     await HomePage.clickingOnCompleteQuotesBuyers();
 })
 When(/^the Go button is clicked in the complete quote buyer page$/, async function () {
@@ -469,7 +469,7 @@ Then(/^click first View button in Complete Quotes list$/, async function () {
     await HomePage.clickOnViewButton()
 })
 
-Then(/^Complete Quote or Buyers page is loaded$/, async function () {
+Then(/^Complete Quote\/Buyers page is loaded$/, async function () {
     await HomePage.expectPageTitle('Complete Quotes or Buyers - HDS');
 })
 When(/^Set Cut Off Dates page link under Accounting Menu is clicked$/, async function () {

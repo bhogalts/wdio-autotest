@@ -1,11 +1,11 @@
 @test
-Feature: HDS End-to-End Flooring Qoute Test-Suite
+Feature: HDS Flooring End-to-End Test-Suite
 	Feature Description "End-to-End Community Set-up To Generate Flooring Quote"
 
 	Background: Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@E2E @EE01
+	@E2E @EE01 @bvt
 	Scenario Outline: EE01_Create_New_Community_Setup_Page
 		Given Open Community_Home_Page by clicking Communities link under Community Management menu
 		When New button clicked to create new community and community information page
@@ -23,7 +23,7 @@ Feature: HDS End-to-End Flooring Qoute Test-Suite
 			| community_name | community_id | builder_name   |
 			| autotest       | cm_          | Tan_builders01 |
 
-	@E2E @EE02
+	@E2E @EE02 @bvt
 	Scenario Outline: EE02_Add_Flooring_Standard_Products_To_Community
 		Given Communities page is opened and Standard Setups menu link is clicked
 		When Flooring products with the given attributes in datatable are added as standards
@@ -37,7 +37,7 @@ Feature: HDS End-to-End Flooring Qoute Test-Suite
 		Then Save the Standard Products to the community
 		When Community Flooring Group Setup Page under Communities is opened and Saved
 
-	@E2E @EE03
+	@E2E @EE03 @bvt
 	#CREATE FLOOR PLAN and CREATE ROOMS : Community Management > Floor Plans
 	Scenario Outline: EE03_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms
 		# Given Communities page is opened and Standard Setups menu link is clicked
@@ -58,7 +58,7 @@ Feature: HDS End-to-End Flooring Qoute Test-Suite
 			| dummy_Community_Id |
 			| 3836               |
 
-	@E2E @EE04
+	@E2E @EE04 @bvt
 	Scenario Outline: EE04_Create_Flooring_TakeOffs_Add_Alternate_rooms
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		Then Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms
@@ -75,7 +75,7 @@ Feature: HDS End-to-End Flooring Qoute Test-Suite
 			| dummy_Community_Id |
 			| 3874               |
 
-	@E2E @EE05
+	@E2E @EE05 @bvt
 	Scenario Outline: EE05_Floor_Plan_With_Alternate_Room_Configurations
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		#When Alternate rooms are added to the floor plans
@@ -117,7 +117,7 @@ Feature: HDS End-to-End Flooring Qoute Test-Suite
 	# 		| 3874               |
 
 	#create homesite
-	@E2E @EE08 @wip
+	@E2E @EE08 @bvt
 	Scenario Outline: EE08_Create_Homesite_For_The_Community
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
@@ -129,7 +129,7 @@ Feature: HDS End-to-End Flooring Qoute Test-Suite
 			| 3912               |
 
 	#CREATE BUYER
-	@E2E @EE09 @wip1
+	@E2E @EE09 @bvt
 	Scenario Outline: EE09_Create_New_Buyer_And_Design_Scenario
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with corresponding attributes in datatable
@@ -150,17 +150,17 @@ Feature: HDS End-to-End Flooring Qoute Test-Suite
 	# #if no value passed to color and grout-->they are picked randomly
 	##Given the Add New Item button is clicked in the Additional Items tab of the flooring room editor page
 	##Then the Additional Items Editor field is displayed in the flooring room editor page
-	@E2E @EE10
+	@E2E @EE10 @bvt
 	Scenario Outline: EE10_Add_Additional_Items_And_Adjustments_Added_To_Flooring_Room_Editor_Page
 		When Additional items have been added to the flooring room editor page
 		Then Additional Items on the Design Scenario page is confirmed
 
-	@E2E @EE11
+	@E2E @EE11 @bvt
 	Scenario Outline: EE11_Apply_Adjustments_to_The_Rooms
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
 		Then Adjustments are applied with reason to the room
 
-	@E2E @EE12
+	@E2E @EE12 @bvt
 	Scenario Outline: EE12_Validate_View_Quote_Report_Entries_For_The_Design_Scenario
 		#Given Buyers Page link under Design Center Menu is clicked
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario

@@ -1,11 +1,11 @@
 @test
-Feature: HDS End-to-End Copy Community and CW Test-Suite
+Feature: HDS Copy Community and CW End-To-End Test-Suite
 	Feature Description "End-to-end Community Copy to Generating Counter and Wall Scenario Quote with standard products option- these tests are not independent"
 
 	Background: Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@E2E @EEC @wip
+	@E2E @EEC @bvt
 	Scenario Outline: EEC_01_Open_A_Community_Having_Counter_&_Wall_Setup_Under_Taylor-Morrison-Raleigh_Subscriber
 		Given Open a Community "westford 3s" using Search in Communities list page under Community Management menu
 
@@ -41,7 +41,7 @@ Feature: HDS End-to-End Copy Community and CW Test-Suite
 	Scenario Outline: EEC_06_Store_Values_for_Flooring_Extras_Rules_Page_for_Source_Community
 		Then store Flooring Extras Rules List from the source community
 
-	@E2E @EEC @wip
+	@E2E @EEC @bvt
 	Scenario Outline: EEC_07_Copy_A_Community_Having_Counter_&_Wall_Setup_Under_Taylor-Morrison-Raleigh_Subscriber
 		#Given open copied Community "Westford 3s" using Search in Communities list page
 		When Copy Utility link is clicked, Copy Utility page is opened
@@ -76,8 +76,8 @@ Feature: HDS End-to-End Copy Community and CW Test-Suite
 		Then validate CW Details page areas from the source community
 		Then compare Flooring Extras Rules List from the source community
 
-	@E2E @EEC
 	#Create_Homesite for copied community
+	@E2E @EEC @bvt
 	Scenario Outline: EEC_10_Create_Homesite_For_The_Community
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
@@ -88,24 +88,25 @@ Feature: HDS End-to-End Copy Community and CW Test-Suite
 			| dummy_Community_Id |
 			| 3912               |
 
-	@E2E @EEC
+
 	#CREATE BUYER
+	@E2E @EEC @bvt
 	Scenario Outline: EEC_11_Create_New_Buyer_And_Design_Scenario
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with corresponding attributes in datatable
 			| First_Name   | Last_Name | DesignerName   | HomeSiteNumber | PlanName                    | BaseHomePrice | BuyerType  | CompleteByDate |
 			| autoCopyComm | Byr       | Katherine Hill | --             | AutomationCommunity_Source_ | 480000        | Home Buyer | 10/11/2023     |
 
-	@E2E @EEC
 	#CREATE Flooring_Design_Scenario
+	@E2E @EEC @bvt
 	Scenario Outline: EEC_12_Create_Flooring_Design_Scenario_And_Quote
 		Given Flooring Design Scenario page is open for the Buyer
 		When a new flooring design scenario is created with given attributes in datatable
 			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio | createOptionalRooms |
 			| AutoTstReactivateQt | autotest DScnrio     | ds notes testing comments 122 | true                | false               |
 
-	@E2E @EEC @wip1
 	#CREATE Counter_&_Wall_Design_Scenario
+	@E2E @EEC @wip1 @bvt
 	Scenario Outline: EEC_13_Create_New_Counter_&_Wall_Design_Scenario
 		When Counter & Wall link under Design Center is open for a new Scenario
 		Then New Counter & Wall Design scenario is created with the following attributes in datatable
