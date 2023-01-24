@@ -425,12 +425,31 @@ Then(/^Design Extras page is loaded$/, async function () {
 When(/^the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page$/, async function () {
     await HomePage.clickingOnOpenButtonInCounterWallDesignExtras();
 })
+When(/^Space tree for the subscriber is clicked to expand to next level$/, async function () {
+    const level2Div = false
+    await HomePage.clickExpandSpaceTree(level2Div);
+})
+Then(/^Space tree for next level is clicked to expand$/, async function () {
+    await HomePage.clickExpandSpaceTree();
+    await pauseBrowser(1000);
+    await HomePage.clickCollapseSpaceTree();
+})
+
 Then(/^the design extra editor panel is displayed in the subscriber design extra page$/, async function () {
     await HomePage.valiadteDesignExtrasEditorPanelIsDisplayed();
 })
 When(/^the New button is clicked in the subscriber Design Extra list page$/, async function () {
     await HomePage.clickingOnNewButtonInDECounterWall();
 })
+
+When(/^editor page for (.+) Design Extra are Saved with given attributes$/, async function (serviceOffering, dt) {
+    await HomePage.createNewDesignExtra(serviceOffering, dt);
+})
+
+When(/^the Delete button is clicked for the first Design Extra from the list$/, async function () {
+    await HomePage.clickDeleteButtonInDECounterWall()
+})
+
 When(/^the product search button is clicked in the design Extra page$/, async function () {
 
 })

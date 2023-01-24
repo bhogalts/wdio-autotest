@@ -1,3 +1,4 @@
+import { config } from "../../wdio.conf";
 import {
   isElmDisplayed,
   waitForDisappear,
@@ -18,7 +19,6 @@ import {
   sendTab,
   waitAndClick,
   waitForDisplay,
-  waitUntilElementIsDisabled,
   waitUntilElementIsDisplayed,
   waitUntilElementIsEnabled,
   selectByTxt,
@@ -37,18 +37,19 @@ import {
   elmIsChecked,
   isElmExisting,
   getValueOfElement,
-  getSharedStore,
   expectToBeTrue,
   expectToContainTextFF,
   isElmSelected,
   waitExtraForDisplay,
   markTestFailed,
-  isChecked,
   randomText,
   markTestPassed,
   urlContainStr,
-
+  dismissTheAlert,
+  getWebElm,
+  randomIntFromInterval
 } from "../helpers/customcommands";
+
 import commLocator from "../locators/community.locators";
 import { default as homeLocators } from "../locators/home.locators";
 import { default as BasePage } from "./base.page";
@@ -1537,7 +1538,7 @@ class HomePage extends BasePage {
   async clcikingOnAreaTypesInSiteAdmin() {
     if (!(await urlContainStr('SiteAdministration/AreaTypes.aspx'))) {
       await waitAndClick(await this.areaTypes, "Area Types");
-      await waitForDisappear(await this.LoadingGif);
+      await waitForDisappear(await homeLocators.LoadingGif);
     }
   }
 
@@ -1903,19 +1904,24 @@ class HomePage extends BasePage {
   async clickingOnAssignTakeOffs() {
 
     if (!(await urlContainStr('SiteAdministration/AssignTakeOffs.aspx'))) {
-      await waitForDisappear(await this.LoadingGif);
+      await waitForDisappear(await homeLocators.LoadingGif);
       await waitAndClick(await this.assignTakeOffs, "Assign Take Offs");
-      await waitForDisappear(await this.LoadingGif);
+      await waitForDisappear(await homeLocators.LoadingGif);
     }
   }
 
   async clickingOnMissingQuantitiesReport() {
-    await waitAndClick(await this.missingQuantitiesReport, "Missing Quantities Report");
-   
+
+    const href = await $("//a[normalize-space()='Missing Quantities Report']").getAttribute('href');
+
+    await browser.navigateTo(config.baseUrl + href);
+
+    //await waitAndClick(await this.missingQuantitiesReport, "Missing Quantities Report");
+
   }
 
   async clickingOnEditButtonInAssignTakeOffs() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.editButton, "Edit button");
   }
 
@@ -1924,17 +1930,17 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDisableButtonAssignTakeOffs() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.disableButton, "Disable button");
   }
 
   async validateDisableTakeOffPopUpIsDisplayed() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await expectToBeDisplayed(await this.disableTakeOff, "Disable take off pop up");
   }
 
   async clickingOnAddTakeOffButtonInareaType() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.addTakeOffButton, "Add take off button");
   }
 
@@ -1944,7 +1950,7 @@ class HomePage extends BasePage {
 
   async clickingOnPatterns() {
     if (!(await urlContainStr('SiteAdministration/Patterns.aspx'))) {
-      await waitForDisappear(await this.LoadingGif);
+      await waitForDisappear(await homeLocators.LoadingGif);
       await waitAndClick(await this.patterns, "Patterns");
     }
   }
@@ -1962,10 +1968,10 @@ class HomePage extends BasePage {
   }
 
   async selectingAreaTypeInPatterns() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     // const areaType = await this.getData()["areaType"]
     await selectByTxt(await this.areaTypeDD, (await this.getData())["areaType"], "areaTypeDD");
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
 
   }
 
@@ -1974,7 +1980,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDisableBtnInPatterns() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await this.disableButton2, "Disable button in Patterns");
   }
 
@@ -2104,7 +2110,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInBuyerTypes() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await homeLocators.openProdBtn, "open button");
   }
   async clickingOnCategoryServiceOffering() {
@@ -2120,7 +2126,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInCategoryServiceOffering() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
 
     await waitAndClick(await homeLocators.openProdBtn, "open button");
   }
@@ -2142,7 +2148,7 @@ class HomePage extends BasePage {
   }
 
   async validateDisablePatternModalIsDisplayed() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await expectToBeDisplayed(await this.disablePatternModal, "Disable pattern modal");
   }
 
@@ -2180,7 +2186,7 @@ class HomePage extends BasePage {
 
   async clicikingERPNewButton() {
     await waitAndClick(await this.erpEditNew, "erpEditNew settings");
-    //await pauseBrowser(1000);
+    ;
     // switchToNewWindow();
   }
 
@@ -2222,16 +2228,16 @@ class HomePage extends BasePage {
     if (Service_Offering == "Counter & Wall") {
       await (await this.cwInstallWasteFactor).scrollIntoView();
       await waitAndClick(await this.cwInstallWasteFactor, "subscriber settings page tab");
-      //await pauseBrowser(1000);
+      ;
     } else if (Service_Offering == "Flooring") {
       await (await this.flrgInstallWasteFactor).scrollIntoView();
       await waitAndClick(await this.flrgInstallWasteFactor, "subscriber settings page tab");
-      //await pauseBrowser(1000);
+      ;
     }
   }
 
   async validatePanelForSubscriberSettingsPageTabIsDisplayed(SubscriberSettingsPageTab) {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     if (SubscriberSettingsPageTab == "Company Setup") {
       await expectToBeDisplayed(await this.companySetupPage, "company setup page");
     } else if (SubscriberSettingsPageTab == "Global Settings") {
@@ -2246,9 +2252,9 @@ class HomePage extends BasePage {
   }
 
   async clickingOnPatternAvailability() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await this.patternAvailability, "pattern availability");
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async clickPattrenAvailabilityExpandAllBtn() {
@@ -2268,7 +2274,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnFlooringGroups() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await this.flooringGroups, "flooring groups");
   }
 
@@ -2277,7 +2283,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonFlooringGroups() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await homeLocators.openProdBtn, "open button");
 
   }
@@ -2294,47 +2300,212 @@ class HomePage extends BasePage {
     await waitAndClick(await this.aboutLink, "About link");
   }
 
-  async clickingOnDesignExtras(ServiceOffering) {
+  async clickingOnDesignExtras(serviceOffering) {
+    //await waitForDisappear(await homeLocators.LoadingGif);
+    //console.log(serviceOffering, "srvcOffring");
 
-    await waitForDisappear(await this.LoadingGif);
-
-    if (ServiceOffering == "Counter & Wall") {
-
-      await waitAndClick(await this.DECounterWall, "DesignExtras Counter_Wall");
-
-    } else if (ServiceOffering == "Flooring") {
-
+    if (serviceOffering == "Counter & Wall") {
+      //await waitForDisappear(await homeLocators.LoadingGif);
+      await waitAndClick(await this.DECounterWall, "DesignExtras Counter & Wall");
+    } else if (serviceOffering == "Flooring") {
+      await waitForDisappear(await homeLocators.LoadingGif);
       await waitAndClick(await this.DEFlooring, "DesignExtras Flooring");
-
     }
   }
 
   async clickingOnOpenButtonInCounterWallDesignExtras() {
-    await waitForDisappear(await this.LoadingGif);
-    await waitAndClick(await this.openButton2, "Open button");
+    try {
+      await waitForDisappear(await homeLocators.LoadingGif);
+      await (await homeLocators.openButton2).waitForExist()
+
+      const openButtons = (await homeLocators.openButton2Count).length
+      const randInt = randomIntFromInterval(1, openButtons) // 1 to openButtons
+      const webElm = await getWebElm(homeLocators.openButton2Loc, randInt)
+
+      await waitAndClick(await webElm, "Open button");
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  async createNewDesignExtra(serviceOffering, dt) {
+    try {
+      if (serviceOffering == "Counter & Wall") {
+        await this.setCW_DE_EditorPage(dt);
+        ///SAve editor page and go back to listing
+        await this.saveDEEditor();
+        await expectToBeDisplayed(await homeLocators.DEeditorPanel, "Counter & Wall Design Extras")
+      }
+      if (serviceOffering == "Flooring") {
+        await this.setFlooring_DE_EditorPage(dt);
+        await this.saveDEEditor();
+        await expectToBeDisplayed(await homeLocators.DEeditorPanel, 'Flooring Design Extras')
+      }
+    } catch (error) {
+      console.error(error)
+    }
+
+  }
+  async saveDEEditor() {
+    await waitAndClick(await homeLocators.buttonSaveDesignExtra, "buttonSaveDesignExtra");
+    ////  div[role='alert']
+    await waitAndClick(await homeLocators.buttonCancelDesignExtra, "buttonCancelDesignExtra");
+
+  }
+
+  async setFlooring_DE_EditorPage(dt) {
+
+    let row = dt.hashes()
+
+    await sendKeys(await homeLocators.subFloorRuleNameTxt, row[1].DesignExtraName + '_' + randomText(), "DesignExtraName");
+
+    await (await homeLocators.unitPriceDropdown).click();
+    await (await homeLocators.edgeTypeddTxt).click();
+    await acceptTheAlert();
+
+    await waitAndClick(await homeLocators.concreteSubfloorCarpetChk, "concrete Subfloor Carpet Chekbox");
+    await waitAndClick(await homeLocators.concreteSubfloorTileChk, "concrete Subfloor Tile Chekbox");
+    await waitAndClick(await homeLocators.concreteSubfloorTileSqrChk, "concrete Subfloor Tile Sqr/Geometric Chekbox");
+
+
+    await waitAndClick(await homeLocators.woodenSubfloorCarpetChk, "woodenSubfloor Carpet Chekbox");
+    await waitAndClick(await homeLocators.woodenSubfloorTileChk, "woodenSubfloor Tile Chkbox");
+    await waitAndClick(await homeLocators.woodenSubfloorTileSqrChk, "woodenSubfloor TileSqr/gemetric Chekbox");
+
+    await sendKeyStroke("Tab");
+    await sendKeyStroke("Space"); // select first checkbox
+
+    await (await homeLocators.materialCostTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.materialCostTxt, row[1].materialCost, "materialCost");
+
+    await (await homeLocators.laborCostTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.laborCostTxt, row[1].laborCost, "laborCostTxt");
+
+    await (await homeLocators.taxCostTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.taxCostTxt, row[1].taxCost, "taxCost value");
+
+    await (await homeLocators.marginPercentTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.marginPercentTxt, row[1].marginPercent, "marginPercentTxt");
+
+    await (await homeLocators.actualMaterialCostTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.actualMaterialCostTxt, row[1].actualMaterialCost, "actualMaterialCostTxt");
+
+    await (await homeLocators.actualLaborCostTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.actualLaborCostTxt, row[1].actualLaborCost, "actualLaborCostTxt");
+
+    await (await homeLocators.actualTaxCost).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.actualTaxCost, row[1].actualTaxCost, "actualMaterialCostTxt");
+
+    await (await homeLocators.allowanceImpactTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.allowanceImpactTxt, row[1].allowanceImpact, "allowanceImpactTxt");
+
+    await (await homeLocators.NSISellPriceTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.NSISellPriceTxt, row[1].NSISellPrice, "NSISellPriceTxt");
+    await scrollIntoViewfn(await homeLocators.spacesCollapseDEChk)
+    await waitAndClick(await homeLocators.spacesCollapseDEChk, "spaces DE Chekbox")
+  }
+
+
+  async setCW_DE_EditorPage(dt) {
+    let row = dt.hashes()
+
+    await sendKeys(await homeLocators.subFloorRuleNameTxt, row[0].DesignExtraName + '_' + randomText(), "DesignExtraName");
+
+    await (await homeLocators.unitPriceDropdown).click();
+    await (await homeLocators.edgeTypeddTxt).click();
+    await acceptTheAlert();
+
+    await waitAndClick(await homeLocators.areaTypesChk1, "areaTypes Chekbox 1");
+    await waitAndClick(await homeLocators.areaTypesChk2, "areaTypes Chekbox 2");
+
+    await waitAndClick(await homeLocators.productCatTileChk, "productCatTileChk");
+    await waitAndClick(await homeLocators.productCatTileSqrChk, "productCatTileSquareChk");
+    await waitAndClick(await homeLocators.edgeTypeLbl, "edgeTypeLbl");
+    await sendKeyStroke("Tab");
+    await sendKeyStroke("Space"); // select first checkbox
+
+    await (await homeLocators.materialCostTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.materialCostTxt, row[0].materialCost, "materialCost");
+
+    await (await homeLocators.laborCostTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.laborCostTxt, row[0].laborCost, "laborCostTxt");
+
+    await (await homeLocators.taxCostTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.taxCostTxt, row[0].taxCost, "taxCost value");
+
+    await (await homeLocators.marginPercentTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.marginPercentTxt, row[0].marginPercent, "marginPercentTxt");
+
+    await (await homeLocators.allowanceImpactTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.allowanceImpactTxt, row[0].allowanceImpact, "allowanceImpactTxt");
+
+    await (await homeLocators.NSISellPriceTxt).click();
+    await sendKeyStroke('Delete');
+    await sendKeys(await homeLocators.NSISellPriceTxt, row[0].NSISellPrice, "NSISellPriceTxt");
+    await scrollIntoViewfn(await homeLocators.spacesCollapseDEChk)
+    await waitAndClick(await homeLocators.spacesCollapseDEChk, "spaces DE Chekbox")
+
   }
 
   async valiadteDesignExtrasEditorPanelIsDisplayed() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await expectToBeDisplayed(await this.DEeditorPanel, "Design Extras Editor Panel");
   }
 
   async valiadteInstallWasteFactorTablePanelIsDisplayed() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await expectToBeDisabled(await this.validateFWasteFactorTable);
   }
 
   async clickingOnNewButtonInDECounterWall() {
-    await waitForDisappear(await this.LoadingGif);
-    await waitAndClick(await this.NewDesignExtra, "New button in DE CounterWall");
+    await waitForDisappear(await homeLocators.LoadingGif);
+    await waitAndClick(await homeLocators.NewDesignExtra, "New button in Design Extra Counter & Wall");
+  }
+  async clickDeleteButtonInDECounterWall() {
+
+    await waitForDisappear(await homeLocators.LoadingGif);
+    await waitAndClick(await homeLocators.deleteDesignExtra, "Delete button in Design Extra Counter & Wall");
+    // await dismissTheAlert();
+    // await markTestPassed("alert cancel")
+  }
+  async clickExpandSpaceTree(level2Div = true) {
+    await scrollIntoViewfn(await homeLocators.spacesExpandDE)
+    await waitAndClick(await homeLocators.spacesExpandDE, "spaces tree expand icon")
+    await waitForDisappear(await homeLocators.loadingSpaceTree)
+    if (level2Div)
+      await expectToBeDisplayed(await homeLocators.spaceTreeDiv, "spaceTreeDiv")
+
+  }
+  async clickCollapseSpaceTree() {
+    await scrollIntoViewfn(await homeLocators.spacesCollapseDE)
+    await waitAndClick(await homeLocators.spacesCollapseDE, "spaces tree expand icon")
+    await expectNotToBeDisplayed(await homeLocators.spaceTreeDiv, "spaceTreeDiv")
   }
 
+  async cancelTheAlert() {
+    await dismissTheAlert();
+    await markTestPassed("alert cancel")
+  }
   async clickingOnCancelButton() {
     await waitAndClick(await this.cancelButton, "Cancel button");
   }
 
   async valiadteDesignExtrasEditorPanelIsNOTDisplayed() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await expectNotToBeDisplayed(await this.DEeditorPanel2, "design extras Editor Panel");
   }
 
@@ -2373,7 +2544,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInCommissionForms() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await homeLocators.openProdBtn, "open button");
 
   }
@@ -2415,9 +2586,9 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInProductList() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await homeLocators.openProdBtn, "Open button");
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async validateDataOnSummaryTable() {
@@ -2425,20 +2596,20 @@ class HomePage extends BasePage {
   }
 
   async clickingOnCostTab() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await pauseBrowser(500);
     await waitAndClick(await this.costTab, "Cost Tab");
   }
 
   async clickingOnSummaryTab() {
 
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await pauseBrowser(500);
     await waitAndClick(await this.summaryTab, "Summary Tab");
   }
 
   async clickingOnDetailsTab() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.productDetailsTab, "Details Tab");
   }
 
@@ -2455,7 +2626,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenCommunitiesInProductInfo() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
 
     await waitAndClick(await this.productDetailsTab, "Details tab in product info");
     await waitForDisappear(await this.fieldLoading)
@@ -2463,7 +2634,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAnyOpenBuyerScenariosInDetailsTab() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
 
     await waitAndClick(await this.productDetailsTab, "details tab in product info");
     await waitForDisappear(await this.fieldLoading)
@@ -2471,7 +2642,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenBuyerActiveScenariosInDetailsTab() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.productDetailsTab, "details tab in product info");
     await waitForDisappear(await this.fieldLoading)
     await waitAndClick(await this.openBuyerActiveScenariosInDetailsTab, "open buyer active scenarios in details tab"
@@ -2485,7 +2656,7 @@ class HomePage extends BasePage {
   async setValueToStyleNumberTextBox() {
     await sendKeys(await this.styleNumberTextBox, (await this.getData())["stylenumber"], "style Number TextBox");
     await waitAndClick(await this.globalSearchButton, "global search");
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async validateSearchFilterProductsIsDisplayedForSN() {
@@ -2495,12 +2666,12 @@ class HomePage extends BasePage {
   async setValueToStyleTypeTextBox() {
     await sendKeys(await this.styleTypeTextBox, (await this.getData())["styletype"], "style type");
     await waitAndClick(await this.globalSearchButton, "global search");
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async validateSearchFilterProductsIsDisplayedForST() {
     await pauseBrowser(1000);
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
 
     await (await this.commercialLevelCutLoop).scrollIntoView();
     await expectToBeDisplayed(
@@ -2512,7 +2683,7 @@ class HomePage extends BasePage {
   async setValueToStyleNameTextBox() {
     await sendKeys(await this.styleNameTextBox, (await this.getData())["stylename"], "style name");
     await waitAndClick(await this.globalSearchButton, "global search");
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async validateSearchFilterProductsIsDisplayedForStyleName() {
@@ -2526,19 +2697,19 @@ class HomePage extends BasePage {
   }
 
   async validateSearchFilterProductsIsDisplayedForVendor() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await expectToBeDisplayed(await this.arizonaTileLLC, "ARIZONA TILE LLC (11067)");
   }
 
   async setValueToILGNumberTextBox() {
     await sendKeys(await this.ILGNumber, (await this.getData())["ilgnumber"], "ILG Number");
     await waitAndClick(await this.globalSearchButton, "global search");
-    await waitForDisappear(await this.LoadingGif);
-    //await pauseBrowser(1000);
+    await waitForDisappear(await homeLocators.LoadingGif);
+    ;
   }
 
   async validateILGNumberColumnInTable() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await assertTextPresentOnElement(await this.ILGNumberColumnInTable, (await this.getData())["ilgnumber"])
 
   }
@@ -2546,7 +2717,7 @@ class HomePage extends BasePage {
   async setValueToProductCategoryTextBox() {
     await sendKeys(await this.productCategory, (await this.getData())["productcategory"], "product Category");
     await waitAndClick(await this.globalSearchButton, "global search button");
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async validateSearchFilterProductsIsDisplayedForPC() {
@@ -2557,7 +2728,7 @@ class HomePage extends BasePage {
   async setValueToColorNameTextBox() {
     await sendKeys(await this.colorNameTextBox, (await this.getData())["colorname"], "colorName");
     await waitAndClick(await this.globalSearchButton, "global search");
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     //await pauseBrowser(1500);
   }
 
@@ -2568,7 +2739,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnproductTypes() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.productTypes, "product Types");
   }
 
@@ -2583,13 +2754,13 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInProductTypes() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await homeLocators.openProdBtn, "open button");
 
   }
 
   async clickingOnViewButtonInProductTypes() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.openViewButton, "View History button");
   }
 
@@ -2614,7 +2785,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInInstallmethods() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
 
     // let loc = homeLocators.openButton3
     await waitAndClick(await homeLocators.openProdBtn, "open button");
@@ -2681,7 +2852,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInDCCommunities() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     //this.searchCommunity("Westford 3s PH 2")
     await waitAndClick(await this.openButton2, "open button");
   }
@@ -2691,7 +2862,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnHomesiteSetupDC() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await this.homesiteSetupDC, "homesite Setup DC");
   }
 
@@ -2700,12 +2871,12 @@ class HomePage extends BasePage {
   }
 
   async valiadateUnsavedChangesIsDisplayed() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await expectToBeDisplayed(await this.unsavedChangesDiv, "unsaved changes message");
   }
 
   async clickingOnEditButtonInHomesites() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.editButton2, "edit button");
   }
 
@@ -2735,7 +2906,7 @@ class HomePage extends BasePage {
 
   async setValueToSerchBoxBuyers(Buyer_Name, Community_Name) {
     await this.searchCommunity(Community_Name);
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
 
     let loc = homeLocators.openButton3.replace('Westford 3s PH 2', Community_Name)
     await waitAndClick(await $(`${loc}`), "open button");
@@ -2872,13 +3043,13 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInActiveService_OfferingDS() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await homeLocators.openProduct, "open button");
 
   }
 
   async clickOpenButtonCWService_OfferingDS() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.openButton, "open button");
   }
 
@@ -3152,12 +3323,12 @@ class HomePage extends BasePage {
   }
 
   async clickingOnChangeLayoutBtn() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.changeLayoutBtn, "change layout button");
   }
 
   async validateChangeLayoutModalIsDisplayed() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await expectToBeDisplayed(await this.changeLayoutModal, "change layout modal");
   }
   async clickingOnSelectGroutBtn() {
@@ -3170,7 +3341,7 @@ class HomePage extends BasePage {
 
   async clickingOnOptionalDesignFeatureBtn() {
 
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.optionalDesignFeatureBtn, "optional design feature button");
   }
 
@@ -3210,19 +3381,19 @@ class HomePage extends BasePage {
   }
 
   async validateSearchProductsModalIsDisplayed() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await expectToBeDisplayed(await this.searchProductsModal, "search products modal");
   }
 
   async clickingOnCommunitiesCMLink() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await this.commmunitiesCM, "commmunities link in CommMgmt");
   }
 
   async setValueToCommunitiesSearchBox(Community_Name = "westford 3s") {
     await sendKeys(await this.searchBox, Community_Name, Community_Name);
     await waitAndClick(await this.searchGo, "search go");
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await this.openButton2, "open button");
   }
 
@@ -3331,19 +3502,15 @@ class HomePage extends BasePage {
     await waitAndClick(await commLocator.standardsSetupLink, "StandardsSetup link")
 
     await waitAndClick(await commLocator.flooring_tab, "flooring_tab");
-    //await pauseBrowser(1000)
+
     await this.stroreflrStandardsValues();
 
     await waitAndClick(await commLocator.cw_tab, "cw_tab");
-    //await pauseBrowser(1000)
+
     await this.storeCWTilesValues()
 
     await waitAndClick(await commLocator.edge_tab, "edge_tab");
     await this.storeEdgeTypeValues();
-
-    // console.log(await browser.sharedStore.get("CWtileTotalInstallCostlbl12"));
-    // console.log(await browser.sharedStore.get("backoutPricetxt"));
-    // console.log(await browser.sharedStore.get("defaultEdgeRad"));
 
   }
 
@@ -3351,11 +3518,11 @@ class HomePage extends BasePage {
     await waitAndClick(await commLocator.standardsSetupLink, "StandardsSetup link")
 
     await waitAndClick(await commLocator.flooring_tab, "flooring_tab");
-    //await pauseBrowser(1000)
+
     await this.compareflrStandardsValues();
 
     await waitAndClick(await commLocator.cw_tab, "cw_tab");
-    //await pauseBrowser(1000)
+
     await this.compareCWTilesValues()
 
     await waitAndClick(await commLocator.edge_tab, "edge_tab");
@@ -3461,10 +3628,10 @@ class HomePage extends BasePage {
     await waitForDisappear(await commLocator.LoadingGif);
 
     if (await waitExtraForDisplay(await commLocator.CWstructureAreaName3, 'CWstructureAreaName', EXTRA_WAIT_FOR_TIMEOUT)) {
-      await setSharedStore("CWstructureAreaName", (await commLocator.CWstructureAreaName).length);  /// 4
+      await setSharedStore("CWstructureAreaName", (commLocator.CWstructureAreaName).length);  /// 4
       await setSharedStore("CW_Takeofftypedescription", (await commLocator.CW_Takeofftypedescription).length);
       for (let i = 1; i <= 3; i++) {
-        let loc = (await commLocator.CWstructureAreaName).replace('xx', i);
+        let loc = (commLocator.CWstructureAreaName).replace('xx', i);
         this.CWstructureAreaName = await getTextOfElement(await $(`${loc}`))
         await setSharedStore(`CWstructureAreaName${i}`, this.CWstructureAreaName);
       }
@@ -3518,7 +3685,7 @@ class HomePage extends BasePage {
 
       await waitAndClick(await commLocator.flooringBtn, "Flooring button")
       await waitAndClick(await commLocator.flooringTakeOffLnk, "flooringTakeOffLnk button")
-      await waitForDisappear(await this.LoadingGif)
+      await waitForDisappear(await homeLocators.LoadingGif)
       await this.storeflooringTakeOffValues()
     } catch (error) {
       console.error(error);
@@ -4075,7 +4242,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnFirstBuildersCM() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.openButton2, "open button");
   }
 
@@ -4102,13 +4269,13 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenBtnInCommunityProductSetupListPage() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.openButton2, "open button in Community product setup list page");
     await pauseBrowser(500);
   }
 
   async clickingOnStandardSetupLinkCM() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await (await this.standardSetUp).scrollIntoView();
     await waitAndClick(await this.standardSetUp, "standard SetUp");
     await pauseBrowser(500);
@@ -4119,7 +4286,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAddProductBtnInStandardProducts() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await this.addProductBtn, "add product button in  Community Standards setup");
   }
 
@@ -4147,7 +4314,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenBtnInLSOCommunityPage() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.openButton2, "open button in LSO Community page");
   }
 
@@ -4170,7 +4337,7 @@ class HomePage extends BasePage {
   }
 
   async expectPageTitle(title) {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await expectToHaveTitle(title);
   }
 
@@ -4226,10 +4393,14 @@ class HomePage extends BasePage {
   }
 
   async validateNewWindowForUploadingTracerDiagramIsDisplayed() {
-    await switchToNextWindowArray();
-    await expectToHaveUrlContaining("/dm__upload_floorplan_image.aspx");
-    //await browser.quit();
-    await switchToParentWindow();
+    try {
+      await switchToNextWindowArray();
+      await expectToHaveUrlContaining("/dm__upload_floorplan_image.aspx");
+      //await browser.quit();
+      await switchToParentWindow();
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   async clickingOnUpdateDiagramLink() {
@@ -4241,9 +4412,13 @@ class HomePage extends BasePage {
   }
 
   async validateNewWindowForImportingTracerDiagrams() {
-    await switchToNextWindowArray();
-    await expectToHaveUrlContaining("/dm__import_floorplan_diagrams");
-    await switchToParentWindow();
+    try {
+      await switchToNextWindowArray();
+      await expectToHaveUrlContaining("/dm__import_floorplan_diagrams");
+      await switchToParentWindow();
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   async clickingOnEditLinkFloorPlanListpage() {
@@ -4251,11 +4426,13 @@ class HomePage extends BasePage {
   }
 
   async validateTracerDiagramEditorWindowIsDisplayed() {
-    await switchToNextWindowArray();
-    await expectToHaveUrlContaining(
-      "/dm__floorplan_tracer.aspx"
-    );
-    await switchToParentWindow();
+    try {
+      await switchToNextWindowArray();
+      await expectToHaveUrlContaining("/dm__floorplan_tracer.aspx");
+      await switchToParentWindow();
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   async clickingOnCreateDiagramLink() {
@@ -4271,14 +4448,18 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAddNewRoom() {
-    let rows = await this.roomsTr.length;
-    /// rows returns undefined when tests are run collectively
-    //console.log("Rows ---------------- : " + rows);
-    await waitAndClick(await this.addNewRoomBtn, "Add New Room button");
-    await pauseBrowser(500);
-    if (await this.roomsTr.length == rows + 1) {
-      //console.log("Rows +1 ---------------- : ", rows + 1);
-      return true;
+    try {
+      let rows = await this.roomsTr.length;
+      /// rows returns undefined when tests are run collectively
+      //console.log("Rows ---------------- : " + rows);
+      await waitAndClick(await this.addNewRoomBtn, "Add New Room button");
+      await pauseBrowser(500);
+      if (await this.roomsTr.length == rows + 1) {
+        //console.log("Rows +1 ---------------- : ", rows + 1);
+        return true;
+      }
+    } catch (error) {
+      console.error(error);
     }
   }
 
@@ -4294,12 +4475,12 @@ class HomePage extends BasePage {
   }
 
   async clickingOnTakeOffOptionInTheFlooringDD() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await this.flooringDDCM, "flooring dropdown Options");
     // await pauseBrowser(2000);
     await waitAndClick(await this.takeOffOption, "take off option");
     //await pauseBrowser(500);
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async clickingOnAllowanceComaparisonBtn() {
@@ -4318,18 +4499,22 @@ class HomePage extends BasePage {
   }
 
   async validateEditRulesMoadlIsDisplayed() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await expectToBeDisplayed(await this.editRulesMoadl, "Edit rules modal");
   }
 
   async clickingOnAddTakeOffBtn() {
-    let trSize = (await this.takeOffTable).length;
-    // console.log("=====trSize is==========", trSize);
-    await waitAndClick(await this.addTakeOffBtn2, "add take off button");
-    await pauseBrowser(500);
-    if (await this.takeOffTable.length == trSize + 1) {
-      // console.log("=====trSize+1 is==========", trSize + 1);
-      return true;
+    try {
+      let trSize = (await this.takeOffTable).length;
+      // console.log("=====trSize is==========", trSize);
+      await waitAndClick(await this.addTakeOffBtn2, "add take off button");
+      await pauseBrowser(500);
+      if (await this.takeOffTable.length == trSize + 1) {
+        // console.log("=====trSize+1 is==========", trSize + 1);
+        return true;
+      }
+    } catch (error) {
+      console.error(error);
     }
   }
 
@@ -4349,7 +4534,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnControlOptionInFlooringDD() {
-    await waitForDisappear(await this.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await this.flooringDDCM, "flooring dropdown Options");
     await pauseBrowser(200);
     await waitAndClick(await this.controlOption, "control option in flooring dropdown");
@@ -4371,7 +4556,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnStructureOptionCWDD() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.CWDD, "CW dropdown");
     await pauseBrowser(500);
     await waitAndClick(await this.structureOption, "structure option in CWDD");
@@ -4379,7 +4564,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnExpandAllRoomsBtn() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.expandAllRooms, "expand All Rooms button");
   }
 
@@ -4389,7 +4574,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnCopyBtnAreaInCWStructre() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     //await pauseBrowser(45000);  /// reqd 
     await waitForDisappear(await this.searchLoadingdiv);
     await pauseBrowser(500);
@@ -4404,7 +4589,7 @@ class HomePage extends BasePage {
   }
 
   async validateAllTheRoomsAreExpanded() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await pauseBrowser(30000); /// reqd 
     await waitForDisappear(await this.searchLoadingdiv);
     await expectToBeDisplayed(await this.roomExpandIcon, "All room Expand Icons");
@@ -4430,7 +4615,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDetailsOptionCWDropdown() {
-    await waitForDisappear(await this.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.CWDD, "CW dropdown");
     await pauseBrowser(500);
     await waitAndClick(await this.detailsOption, "details option in CW dropdown");

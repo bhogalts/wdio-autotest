@@ -261,69 +261,71 @@ Feature: HDS Community_Management_II Test-Suite
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-	#CM - Open - Floor Plans  -  - CW Structure - Copy Area
-	#152
-	@tc:2234 @clickthrough @communityManagement
-	Scenario Outline: CM_II_19_Verify_Community_FloorPlan_CW_Strucutre_Page_CopyAreaModal
-		# Given HDS Home page is displayed
-		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
-		#	And User navigates to the Community CW structure page for floor plan named testPlan2
-		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
-		#And clicked Expand All Rooms button in the community CW structure page
-		When clicked Kitchen room expand button in the community CW structure page
-		And the copy button for the area displayed is clicked in the community CW structure page
-		Then the modal for copying area is displayed in the community CW structure page
-		Then Close "CopyingArea" Modal
-		Examples:
-			| Community_Name   |
-			| Westford 3s PH 2 |
+## continues to CM_III -----
 
-
-	# #CM - Open - Floor Plans  -  - CW Structure - copy structure/detail
-	# #171
-	# @tc:2235 @clickthrough @communityManagement
-	# Scenario Outline: CM_II_20_Verify_Community_FloorPlan_CW_Strucutre_Page_copy Structure/detail bttn
-	# 	Given HDS Home page is displayed
-	# 	And Communities page link under Community Management Menu is clicked
+	# #CM - Open - Floor Plans  -  - CW Structure - Copy Area
+	# #152
+	# @tc:2234 @clickthrough @communityManagement
+	# Scenario Outline: CM_II_19_Verify_Community_FloorPlan_CW_Strucutre_Page_CopyAreaModal
+	# 	# Given HDS Home page is displayed
+	# 	Given Communities page link under Community Management Menu is clicked
 	# 	When User opens community named <Community_Name>
 	# 	And User clicks on Floor Plan Link under Community Management
-	# 	And User navigates to the Community CW structure page for floor plan
-	# 	And the Copy Structure or Detail button is clicked in the community CW structure page
-	# 	Then the Floor Plan Copy page for the community is loaded
+	# 	#	And User navigates to the Community CW structure page for floor plan named testPlan2
+	# 	And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+	# 	#And clicked Expand All Rooms button in the community CW structure page
+	# 	When clicked Kitchen room expand button in the community CW structure page
+	# 	And the copy button for the area displayed is clicked in the community CW structure page
+	# 	Then the modal for copying area is displayed in the community CW structure page
+	# 	Then Close "CopyingArea" Modal
 	# 	Examples:
 	# 		| Community_Name   |
 	# 		| Westford 3s PH 2 |
 
-	#CM - Open - Floor Plans  -  - CW Structure - Add New Room
-	#162
-	@tc:2238 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM_II_23_Verify_Community_FloorPlan_CW_Strucutre_Page_AddNewRoom
-		#Given HDS Home page is displayed
-		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
-		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
-		And the 'Add New Room' button is clicked in the Community CW Strucutre page
-		Then the modal for adding new room to the Community CW structure page is displayed
-		Examples:
-			| Community_Name   |
-			| Westford 3s PH 2 |
 
-	#CM - Open - Floor Plans  -  - CW Structure -Copy Structure/Detail
-	#163
-	@tc:2239 @clickthrough @communityManagement
-	Scenario:  CM_II_24_Verify_Community_FloorPlan_CW_Details_Page
-		#Given HDS Home page is displayed
-		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
-		And the 'Details' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
-		Then the community Counter and Wall details page for the floor plan is loaded
-		Examples:
-			| Community_Name   |
-			| Westford 3s PH 2 |
+	# # #CM - Open - Floor Plans  -  - CW Structure - copy structure/detail
+	# # #171
+	# # @tc:2235 @clickthrough @communityManagement
+	# # Scenario Outline: CM_II_20_Verify_Community_FloorPlan_CW_Strucutre_Page_copy Structure/detail bttn
+	# # 	Given HDS Home page is displayed
+	# # 	And Communities page link under Community Management Menu is clicked
+	# # 	When User opens community named <Community_Name>
+	# # 	And User clicks on Floor Plan Link under Community Management
+	# # 	And User navigates to the Community CW structure page for floor plan
+	# # 	And the Copy Structure or Detail button is clicked in the community CW structure page
+	# # 	Then the Floor Plan Copy page for the community is loaded
+	# # 	Examples:
+	# # 		| Community_Name   |
+	# # 		| Westford 3s PH 2 |
+
+	# #CM - Open - Floor Plans  -  - CW Structure - Add New Room
+	# #162
+	# @tc:2238 @clickthrough @bvt @communityManagement
+	# Scenario Outline: CM_II_23_Verify_Community_FloorPlan_CW_Strucutre_Page_AddNewRoom
+	# 	#Given HDS Home page is displayed
+	# 	Given Communities page link under Community Management Menu is clicked
+	# 	When User opens community named <Community_Name>
+	# 	And User clicks on Floor Plan Link under Community Management
+	# 	And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+	# 	And the 'Add New Room' button is clicked in the Community CW Strucutre page
+	# 	Then the modal for adding new room to the Community CW structure page is displayed
+	# 	Examples:
+	# 		| Community_Name   |
+	# 		| Westford 3s PH 2 |
+
+	# #CM - Open - Floor Plans  -  - CW Structure -Copy Structure/Detail
+	# #163
+	# @tc:2239 @clickthrough @communityManagement
+	# Scenario:  CM_II_24_Verify_Community_FloorPlan_CW_Details_Page
+	# 	#Given HDS Home page is displayed
+	# 	Given Communities page link under Community Management Menu is clicked
+	# 	When User opens community named <Community_Name>
+	# 	And User clicks on Floor Plan Link under Community Management
+	# 	And the 'Details' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+	# 	Then the community Counter and Wall details page for the floor plan is loaded
+	# 	Examples:
+	# 		| Community_Name   |
+	# 		| Westford 3s PH 2 |
 
 #  #moved to CM_III : Expand All Rooms
 

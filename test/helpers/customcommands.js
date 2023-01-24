@@ -45,9 +45,10 @@ module.exports = {
                     allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed')
                 }
 
-            } else
+            } else {
                 allureReporter.addStep("new window is closed", await getScreenshot(), 'passed')
-
+                await browser.switchToWindow(handles[0]);
+            }
         } catch (error) {
             await browser.switchToWindow(handles[0]);
             allureReporter.addStep("switched window - error: " + error.message, "", 'failed')
@@ -128,12 +129,14 @@ module.exports = {
         } catch (error) {
 
             try {
+
+                console.log(error);
                 await browser.keys("Escape");
                 await browser.refresh();
                 await browser.acceptAlert();
             }
             catch (err) {
-                allureReporter.addStep("waitAndClick Catch - error.mgs: " + err.message, "", 'failed');
+                allureReporter.addStep("waitAndClick Catch - error.mgs: " + err, "", 'failed');
             }
 
             allureReporter.addStep(elementLabel + ' webelement is not Clickable after ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds , - error: ' + error.message, await getScreenshot(), 'failed');
@@ -172,8 +175,6 @@ module.exports = {
         }
     },
 
-
-
     scrollIntoViewfn: async function (elm) {
         try {
             await elm.scrollIntoView();
@@ -210,22 +211,33 @@ module.exports = {
         // let eleStatus = false;
         try {
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
-            await element.setValue(value);
+            await element.setValue(value); // setvalue clears the textbox
             await expect(element).toBeEnabled()
             allureReporter.addStep("Set value for " + elementLabel + " as " + value, "", 'passed');
         } catch (error) {
             allureReporter.addStep('unable to set value to ' + elementLabel + " error.message: " + error.message, "", 'failed');
             throw new ElementNotFoundError(elementLabel + ' not found error-msg: ' + error.message)
         }
-
+    },
+    sendKeys: async (element, value, elementLabel = '') => {
+        // let eleStatus = false;
+        try {
+            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
+            await element.addValue(value); // setvalue clears the textbox
+            await expect(element).toBeEnabled()
+            allureReporter.addStep("Set value for " + elementLabel + " as " + value, "", 'passed');
+        } catch (error) {
+            allureReporter.addStep('unable to set value to ' + elementLabel + " error.message: " + error.message, "", 'failed');
+            throw new ElementNotFoundError(elementLabel + ' not found error-msg: ' + error.message)
+        }
     },
 
     clearTextBox: async function (element) {
         try {
             await element.waitForExist();
-            await browser.elementClear(element);
+            await element.clearValue();
         } catch (error) {
-            throw new ElementNotFoundError(element + ' not found error msg: ' + error.message)
+            throw new ElementNotFoundError(element + ' not found error msg: ' + error)
         }
     },
 
@@ -454,9 +466,9 @@ module.exports = {
     expectNotToBeDisplayed: async function (element, elementLabel) {
         try {
             await expect(element).not.toBeDisplayed();
-            allureReporter.addStep(elementLabel + ' is not displayed', await getScreenshot(), 'passed');
+            allureReporter.addStep(elementLabel + ' not displayed as expected', await getScreenshot(), 'passed');
         } catch (Error) {
-            allureReporter.addStep(elementLabel + ' is  Present', await getScreenshot(), 'failed');
+            allureReporter.addStep(elementLabel + ' is present', await getScreenshot(), 'failed');
             throw new ElementNotFoundError(elementLabel + ' Element Is Present ');
         }
     },
@@ -608,6 +620,28 @@ module.exports = {
         }
     },
 
+    // await $(`${loc}`)
+    async getWebElm(loc, replaceValue) {
+        try {
+            loc = loc.replace('xx', replaceValue);
+
+            return await $(`${loc.replace('xx', replaceValue)}`);
+        } catch (error) {
+            console.error(error);
+        }
+
+    },
+
+   
+    randomIntFromInterval(min, max) { // min and max included 
+        return Math.floor(Math.random() * (max - min + 1) + min)
+    },
+
+    randomNum(num = 1000) {
+        // default : returns 3 digit 
+        return Math.floor(Math.random() * num);
+    },
+
     randomText: function (chars = 4) {
         return Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, chars);   // abja
     },
@@ -643,10 +677,11 @@ module.exports = {
 
     waitForDisappear: async function (element, elementLabel = '') {
         try {
+            await (element).waitForExist({ timeout: 3000 }) // required
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE, reverse: true })
             //allureReporter.addStep(elementLabel +' is Displayed',"", 'passed');
         } catch (err) {
-            allureReporter.addStep("Error: " + err.name, await getScreenshot(), 'failed');
+            allureReporter.addStep("Error: " + err, await getScreenshot(), 'failed');
         }
     },
 
@@ -802,14 +837,16 @@ module.exports = {
     },
 
     async switchToNextWindowArray() {
+        const handles = await browser.getWindowHandles();
         try {
             await browser.pause(500)
-            const handles = await browser.getWindowHandles();
+            //  const handles = await browser.getWindowHandles();
             await browser.switchToWindow(handles[1])
             allureReporter.addStep("switched to next window", await getScreenshot(), 'passed')
         } catch (error) {
             console.log("switchToNextWindowArray::: " + error.message)
             allureReporter.addStep("switchToNextWindowArray - error: ", "", 'failed')
+            await browser.switchToWindow(handles[0])
         }
     },
     async switchToParentWindow() {

@@ -160,7 +160,9 @@ Then(/^New Counter & Wall Design scenario is created with the following attribut
 Then(/^A grout product and products for all required takeOffs are added and saved in the details page for each of the WT areas listed in datatable$/, async (dt) => {
   await homePage.addgroutandProduct(dt)
 })
-
+Then(/^the alert appears and click Cancel on alert$/, async () => {
+  await homePage.cancelTheAlert()
+})
 
 
 // Then(/^xxx$/, async () => {

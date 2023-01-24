@@ -1,6 +1,11 @@
-import { getTextOfElement, selectByTxt, waitAndClick, isElmDisplayed, markTestFailed, markTestPassed, pauseBrowser } from "../helpers/customcommands";
-import FindFiles from 'file-regex'
+import {
+    markTestFailed,
+    selectByTxt,
+    waitAndClick,
+} from "../helpers/customcommands";
+//import FindFiles from 'file-regex'
 import quotePage from "./quote.page";
+import homeLocators from "../locators/home.locators";
 const { default: BasePage } = require("./base.page");
 
 const DirName = './Reports/downloads'
@@ -18,7 +23,7 @@ class ReportsPage extends BasePage {
     get participantReport() { return $('//a[text()="Design Summary - Participant"]') }
     get buyerDesignSummary() { return $('#_ctl0__ctl0_body_body_hypDesignBuyerSummaryqd') }
     get PDFiFrame() { return $('#iframeViewPDF') }
-    get PDFiFrameHeading() { return $('//h1') }
+    get PDFiFrameHeading() { return $('h1') }
     get EmbedPlayer() { return $('//*[@id="plugin"]') }
 
 
@@ -46,7 +51,7 @@ class ReportsPage extends BasePage {
             // waitUntilElementIsDisplayed(this.pdfCreated,"Missing Quantities report container")
             await browser.switchToFrame(await this.PDFiFrame);
             const handles = await browser.getWindowHandles();
-            // console.log("winHandles -------------------- " + handles.length);
+            console.log("validateReportViewer winHandles -------------------- " + handles.length);
             if (await isElmDisplayed((await this.PDFiFrameHeading))) {
 
                 reportPageHeadingText = await getTextOfElement(await this.PDFiFrameHeading);
@@ -56,15 +61,15 @@ class ReportsPage extends BasePage {
                 await markTestPassed("report")
 
             } else if (reportPageHeadingText != undefined && reportPageHeadingText.indexOf('504') != -1) {
-                //  console.log("winHandles -------------------- 222222222" + handles.length);
+                console.log("winHandles -------------------- 222222222" + handles.length);
                 await markTestFailed("report error")
 
             }
-            // console.log("winHandles -------------------- " + handles.length);
+            console.log("winHandles -------------------- " + handles.length);
             await browser.switchToWindow((await browser.getWindowHandles())[0])
         }
         catch (error) {
-            await markTestFailed("report not displayed - validateReportViewer error:  " + error.message)
+            await markTestFailed("report not displayed - validateReportViewer error:  " + error)
         }
 
     }

@@ -11,15 +11,9 @@ class QuotePage extends BasePage {
     get quoteCreatedMsg() { return $('#umsg') }
     get downloadBreakdownReport() { return $('#_ctl0_body_hypDLExcel') }
     get downloadBreakdownReportWallTile() { return $('#_ctl0_body_btnCalculatorBreakdownReport') }
-    get LoadingGif() {
-        return $("//h3[contains(text(),'Loading')]");
-    }
-    get CreateQuoteGif() {
-        return $("//h3[normalize-space()='Creating Quote']");
-    }
-    get DiagramsGif() {
-        return $("//h3[normalize-space()='Processing Diagrams']");
-    }
+    get LoadingGif() { return $("//h3[contains(text(),'Loading')]"); }
+    get CreateQuoteGif() { return $("//h3[normalize-space()='Creating Quote']"); }
+    get DiagramsGif() { return $("//h3[normalize-space()='Processing Diagrams']"); }
 
 
     async createQuote() {
