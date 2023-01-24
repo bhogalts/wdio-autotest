@@ -446,9 +446,13 @@ When(/^editor page for (.+) Design Extra are Saved with given attributes$/, asyn
     await HomePage.createNewDesignExtra(serviceOffering, dt);
 })
 
-When(/^the Delete button is clicked for the first Design Extra from the list$/, async function () {
-    await HomePage.clickDeleteButtonInDECounterWall()
+When(/^the Delete button is clicked for (.+) Design Extra from the list$/, async function (serviceOffering) {
+    await HomePage.clickDeleteButtonInDECounterWall(serviceOffering)
 })
+
+Then(/^the Deleted DE not displayed in the (.+) list$/, async (serviceOffering) => {
+    await HomePage.expectDENotDisplayed(serviceOffering)
+  })
 
 When(/^the product search button is clicked in the design Extra page$/, async function () {
 

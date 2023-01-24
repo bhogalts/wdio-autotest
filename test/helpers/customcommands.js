@@ -490,14 +490,24 @@ module.exports = {
         }
     },
 
-    expectToContainText: async function (title, str) {
+    expectToContainText: async function (text, textPart) {
         try {
-            chaiExpect(title).to.include(str);
-            allureReporter.addStep(title + " is displayed", await getScreenshot(), 'passed');
+            chaiExpect(text).to.include(textPart);
+            allureReporter.addStep(text + " is displayed", await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
         }
     },
+
+    expectToNotToContainText: async function (text, strPart) {
+        try {
+            chaiExpect(text).to.not.include(strPart);
+            allureReporter.addStep(text + " is not displayed as expected", await getScreenshot(), 'passed');
+        } catch (error) {
+            allureReporter.addStep('expectToNotToContainText, error.message: ' + error, await getScreenshot(), 'failed');
+        }
+    },
+
 
     expectToBeEqual: async function (title, str) {
         try {
@@ -632,7 +642,7 @@ module.exports = {
 
     },
 
-   
+
     randomIntFromInterval(min, max) { // min and max included 
         return Math.floor(Math.random() * (max - min + 1) + min)
     },

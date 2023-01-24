@@ -47,7 +47,8 @@ import {
   urlContainStr,
   dismissTheAlert,
   getWebElm,
-  randomIntFromInterval
+  randomIntFromInterval,
+
 } from "../helpers/customcommands";
 
 import commLocator from "../locators/community.locators";
@@ -2475,13 +2476,41 @@ class HomePage extends BasePage {
     await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await homeLocators.NewDesignExtra, "New button in Design Extra Counter & Wall");
   }
-  async clickDeleteButtonInDECounterWall() {
+  async clickDeleteButtonInDECounterWall(srvOffering) {
+    if (srvOffering == "Counter & Wall") {
+      await waitForDisappear(await homeLocators.LoadingGif);
 
-    await waitForDisappear(await homeLocators.LoadingGif);
-    await waitAndClick(await homeLocators.deleteDesignExtra, "Delete button in Design Extra Counter & Wall");
-    // await dismissTheAlert();
-    // await markTestPassed("alert cancel")
+      await setSharedStore("CWDesignExtraName", await getTextOfElement(await homeLocators.deleteCWDesignExtraName));
+
+      await waitAndClick(await homeLocators.deleteCWDesignExtra, "Delete button in Design Extra Counter & Wall");
+
+    } else if (srvOffering == "Flooring") {
+      await waitForDisappear(await homeLocators.LoadingGif);
+
+      await setSharedStore("FlooringDesignExtraName", await getTextOfElement(await homeLocators.deleteFlrDesignExtraName));
+
+      await waitAndClick(await homeLocators.deleteFlrDesignExtra, "Delete button in Design Extra Flooring");
+    }
   }
+
+  async expectDENotDisplayed(serviceOffering) {
+    if (serviceOffering == "Counter & Wall") {
+      const delDE = await browser.sharedStore.get("CWDesignExtraName");
+
+      let webElm = await getWebElm(homeLocators.deleted_CWDesignExtraName, delDE)
+
+      await expectNotToBeDisplayed(await webElm, delDE)
+
+    } else if (serviceOffering == "Flooring") {
+
+      const delFlr = await browser.sharedStore.get("FlooringDesignExtraName")
+      let webElm = await getWebElm(homeLocators.deleted_CWDesignExtraName, delFlr)
+      await expectNotToBeDisplayed(await webElm, delFlr)
+
+    }
+
+  }
+
   async clickExpandSpaceTree(level2Div = true) {
     await scrollIntoViewfn(await homeLocators.spacesExpandDE)
     await waitAndClick(await homeLocators.spacesExpandDE, "spaces tree expand icon")
@@ -2496,10 +2525,18 @@ class HomePage extends BasePage {
     await expectNotToBeDisplayed(await homeLocators.spaceTreeDiv, "spaceTreeDiv")
   }
 
-  async cancelTheAlert() {
-    await dismissTheAlert();
-    await markTestPassed("alert cancel")
+  async alertAction(act) {
+
+    if (act == 'Cancel') {
+      await dismissTheAlert();
+      await markTestPassed("cancel alert")
+    } else if (act == 'Accept') {
+      await acceptTheAlert();
+      await markTestPassed("accept alert")
+    }
   }
+
+
   async clickingOnCancelButton() {
     await waitAndClick(await this.cancelButton, "Cancel button");
   }

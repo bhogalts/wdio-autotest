@@ -204,7 +204,7 @@ export default {
         return $("div[role='dialog']");  /// grey div
     },
     get LoadingGif() {
-        return $("div[class='modal-header'] h3");   
+        return $("div[class='modal-header'] h3");
     },
     get fieldLoading() {
         return $("(//span[contains(@data-bind,'visible: ProductFlooringTypeListLoading()')])[3]")
@@ -446,9 +446,28 @@ export default {
     get NewDesignExtra() {
         return $("//a[@id='NewDesignExtra']");
     },
-    
     get deleteDesignExtra() {
         return $("(//a[@class='btn btn-danger btn-xs de-edit-button'])[1]");
+    },
+    get tableDesignExtra() {
+        return $("#de-list-table");
+    },
+
+    get deleted_CWDesignExtraName() {
+        return ("//td[normalize-space()='xx']");  /// //td[normalize-space()='autoTest CW_DE_rqem']
+    },
+
+    get deleteCWDesignExtraName() {
+        return $("(//td[contains(text(),'CW_DE')])[1]");
+    },
+    get deleteFlrDesignExtraName() {
+        return $("(//td[contains(text(),'Flooring_DE')])[1]");
+    },
+    get deleteCWDesignExtra() {
+        return $("(//td[contains(text(),'CW_DE')])[1]/following-sibling::td/a");
+    },
+    get deleteFlrDesignExtra() {
+        return $("(//td[contains(text(),'Flooring_DE')])[1]/following-sibling::td/a");
     },
     get loadingSpaceTree() {
         return $("strong[data-bind='visible: $root.spaceTreeUpdating()']");
@@ -465,13 +484,13 @@ export default {
     get spacesCollapseDEChk() {
         return $("(//i[@class='glyphicon checkbox-item glyphicon-unchecked'])[1]");
     },
-    get unitPriceDropdown() {  
+    get unitPriceDropdown() {
         return $("#uomDrop"); // accpt alert on SF selection
     },
     get areaTypesChk1() {
         return $("(//span[normalize-space()='Custom Area'])[1]/preceding-sibling::input");
     },
-    
+
     get areaTypesChk2() {
         return $("(//span[normalize-space()='Fireplaces'])[1]/preceding-sibling::input");
     },
@@ -500,14 +519,14 @@ export default {
     get edgeTypeddTxt() {
         return $("(//option[normalize-space()='SF'])[1]");
     },
-    
+
     get productCatTileChk() {
         return $("(//span[normalize-space()='Tile'])[1]/preceding-sibling::input");
     },
     get productCatTileSqrChk() {
         return $("(//span[normalize-space()='Tile Square/Geometric'])[1]/preceding-sibling::input");
     },
-    
+
     get materialCostTxt() {
         return $('//input[contains(@data-bind,"value: MaterialCost")]'); // floor and cw
     },
@@ -527,15 +546,15 @@ export default {
         return $('//input[contains(@data-bind,"value: NSISellPrice")]'); // floor and cw
     },
     get actualMaterialCostTxt() {
-        return $('//input[contains(@data-bind,"value: ActualMaterialCost")]');  
+        return $('//input[contains(@data-bind,"value: ActualMaterialCost")]');
     },
     get actualTaxCost() {
-        return $('//input[contains(@data-bind,"value: ActualTaxCost")]');  
+        return $('//input[contains(@data-bind,"value: ActualTaxCost")]');
     },
     get actualLaborCostTxt() {
-        return $('//input[contains(@data-bind,"value: ActualLaborCost")]');  
+        return $('//input[contains(@data-bind,"value: ActualLaborCost")]');
     },
-    
+
     get buttonSaveDesignExtra() {
         return $("#buttonSaveDesignExtra");
     },
@@ -545,8 +564,8 @@ export default {
     get greenSuccessDiv() {
         return $("div[role='alert']");
     },
-    
-    
+
+
     get cancelButton() {
         return $("//button[contains(text(), 'Cancel')]");
     },

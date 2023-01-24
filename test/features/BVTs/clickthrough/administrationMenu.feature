@@ -163,16 +163,17 @@ Feature: HDS Administration Menu Test-Suite
 			| Counter & Wall  |
 			| Flooring        |
 	@tc:2016 @clickthrough @admin
-	Scenario Outline: AM17_Verify_Admin_Design_Extras_Delete_Button(2)
+	Scenario Outline: AM17_Verify_Admin_Design_Extras_Delete_Button_with_Cancel_Alert_for_Flooring_and_CW(2)
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
-		When the Delete button is clicked for the first Design Extra from the list
-		Then the alert appears and click Cancel on alert
+		When the Delete button is clicked for <ServiceOffering> Design Extra from the list
+		Then the alert appears and Cancel alert
 		Examples:
 			| ServiceOffering |
 			| Counter & Wall  |
 			| Flooring        |
-	@tc:2017 @clickthrough @bvt @admin @wip
+
+	@tc:2017 @clickthrough @bvt @admin 
 	Scenario Outline: AM18_Verify_Admin_Create_New_Design_Extras_for_Flooring_and_CW(2)
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
@@ -182,6 +183,18 @@ Feature: HDS Administration Menu Test-Suite
 			| DesignExtraName      | unitMeasure | materialCost | laborCost | taxCost | marginPercent | allowanceImpact | NSISellPrice | actualMaterialCost | actualTaxCost | actualLaborCost |
 			| autoTest CW_DE       | SF          | 10           | 8         | 5       | 12            | 4               | 7            | 0                  | 0             | 0               |
 			| autoTest Flooring_DE | SF          | 15           | 12        | 8       | 15            | 8               | 7            | 15                 | 8             | 12              |
+		Examples:
+			| ServiceOffering |
+			| Counter & Wall  |
+			| Flooring        |
+
+		@tc:2016 @clickthrough @admin
+	Scenario Outline: AM17_Verify_Admin_Design_Extras_Delete_Button_with_Accept_Alert_for_Flooring_and_CW(2)
+		# Given HDS Home page is displayed
+		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
+		When the Delete button is clicked for <ServiceOffering> Design Extra from the list
+		Then the alert appears and Accept alert
+		Then the Deleted DE not displayed in the <ServiceOffering> list
 		Examples:
 			| ServiceOffering |
 			| Counter & Wall  |
@@ -237,7 +250,7 @@ Feature: HDS Administration Menu Test-Suite
 		Given Audit Report page link under Administration Menu is clicked
 		Then Admin Audit Report page is loaded
 
-	@tc:2023 @clickthrough @bvt @admin @wip
+	@tc:2023 @clickthrough @bvt @admin
 	Scenario Outline: AM24_Verify_Admin_Subscriber_Settings_page_GlobalSettings_Tab
 		# Given HDS Home page is displayed
 		Given Subscriber Settings page link under Administration Menu is clicked
