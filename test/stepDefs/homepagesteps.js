@@ -452,7 +452,7 @@ When(/^the Delete button is clicked for (.+) Design Extra from the list$/, async
 
 Then(/^the Deleted DE not displayed in the (.+) list$/, async (serviceOffering) => {
     await HomePage.expectDENotDisplayed(serviceOffering)
-  })
+})
 
 When(/^the product search button is clicked in the design Extra page$/, async function () {
 
@@ -546,16 +546,14 @@ When(/^the Import button in the Product list page is clicked$/, async function (
 Then(/^Subscriber Catalog Import page is loaded$/, async function () {
     await HomePage.validateCatalogImportPage();
 })
-When(/^the Open button for the first product listed in the Product list page is clicked$/, async function () {
+When(/^click on the Open button for a product listed in the page$/, async function () {
     await HomePage.clickingOnOpenButtonInProductList();
 })
 When(/^clicking on the Cost Tab$/, async function () {
     await HomePage.clickingOnCostTab();
-
 })
 When(/^clicking on the Summary Tab$/, async function () {
     await HomePage.clickingOnSummaryTab();
-
 })
 When(/^clicking on the Details Tab$/, async function () {
     await HomePage.clickingOnDetailsTab();
@@ -567,7 +565,7 @@ When(/^Check the data on product editor page under Cost Table$/, async function 
     await HomePage.validateDataOnCostTable();
 })
 When(/^Check the data on product editor page under Details Table$/, async function () {
-    await HomePage.validateDataOnDetailsTable();
+        await HomePage.validateDataOnDetailsTable();
 })
 When(/^the New button in the Product list page is clicked$/, async function () {
     await HomePage.clickingOnNewButtonInProductList();
@@ -581,6 +579,11 @@ When(/^the 'Open Communities' link is clicked in the Details tab in Product Edit
 Then(/^Communities page of the Community Management Menu is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Communities List - HDS');
 })
+Then(/^clicking on the Back button opens Details tab$/, async function () {
+    await HomePage.clickBackButton();
+    await HomePage.expectPageTitle('HDS (QA) - Product Editor - HDS');
+})
+
 When(/^the 'Any Open Buyer Scenarios' link is clicked in the Details tab in Product Editor page$/, async function () {
     await HomePage.clickingOnAnyOpenBuyerScenariosInDetailsTab();
 })
@@ -764,7 +767,7 @@ Then(/^the Homesite editor or information page for the design center community h
 })
 Then(/^ignore Homesite unsaved alert message and go back$/, async function () {
     await HomePage.valiadateUnsavedChangesIsDisplayed();
-    await HomePage.goBackToPreviousage()
+    await HomePage.goBackToPreviousPage()
 })
 When(/^the Edit button is clicked for a randomly selected homesite in the design center Community Homesite list page$/, async function () {
     await HomePage.clickingOnEditButtonInHomesites();

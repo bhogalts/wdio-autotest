@@ -720,6 +720,7 @@ export default {
     // get CW19Bath2Area1() { return $("(//strong[@data-bind='text: Name'])[3]") },
     get CW19Bath2Values_xx() { return ("(//input[@type='text'])[xx]") }, //xx= 2-22, no $ second area 43-60, 84 - 102
     get lnkDSFlooring() { return $("#_ctl0_body_lnk_dc__flooring_selector") },
-    
+    get quotesViewBtn() { return $("((//th[normalize-space()='Westford 3s PH 2'])[1]/parent::tr/following-sibling::tr/td/a)[1]") },
+    get backButton() { return $("#backButton") },
     // prodApplyBtn
 }

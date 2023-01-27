@@ -333,6 +333,12 @@ export default {
     get openProdBtn() {
         return $("(//a[normalize-space()='Open'])[1]");
     },
+    get openProdBtnLoc() {
+        return ("(//a[normalize-space()='Open'])[xx]");
+    },
+    get openProdBtnCount() {
+        return $$("(//a[normalize-space()='Open'])");
+    },
     get openButton3() {
         /// returns locator string not web element
         return "(//td[text()='Westford 3s PH 2'])[1]/preceding-sibling::td/a";
@@ -453,7 +459,7 @@ export default {
         return $("#de-list-table");
     },
 
-    get deleted_CWDesignExtraName() {
+    get deletedDesignExtraName() {
         return ("//td[normalize-space()='xx']");  /// //td[normalize-space()='autoTest CW_DE_rqem']
     },
 

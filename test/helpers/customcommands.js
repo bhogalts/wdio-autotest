@@ -631,11 +631,10 @@ module.exports = {
     },
 
     // await $(`${loc}`)
-    async getWebElm(loc, replaceValue) {
+    async getWebElm(loc, replaceStr) {
         try {
-            loc = loc.replace('xx', replaceValue);
-
-            return await $(`${loc.replace('xx', replaceValue)}`);
+            //loc = loc.replace('xx', replaceStr);
+            return await $(`${loc.replace('xx', replaceStr)}`);
         } catch (error) {
             console.error(error);
         }
@@ -687,11 +686,11 @@ module.exports = {
 
     waitForDisappear: async function (element, elementLabel = '') {
         try {
-            await (element).waitForExist({ timeout: 3000 }) // required
+            await (element).waitForExist({ timeout: 2000 }) // required
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE, reverse: true })
             //allureReporter.addStep(elementLabel +' is Displayed',"", 'passed');
         } catch (err) {
-            allureReporter.addStep("Error: " + err, await getScreenshot(), 'failed');
+            allureReporter.addStep("waitForDisappear error: " + err, "", 'failed');
         }
     },
 
@@ -799,7 +798,7 @@ module.exports = {
             });
 
         } catch (err) {
-            allureReporter.addStep('Element is still displayed after ' + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE + "error.message: " + err.message, await getScreenshot(), 'failed');
+            allureReporter.addStep('Element is still displayed after ' + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE / 1000 + "s error.message: " + err.message, await getScreenshot(), 'failed');
         }
 
     },
@@ -860,29 +859,16 @@ module.exports = {
         }
     },
     async switchToParentWindow() {
+        let handles = await browser.getWindowHandles()
         try {
             await browser.pause(500)
-            //if ((await browser.getWindowHandles())[1]) {
-            await browser.closeWindow();
+            if (handles.length > 1)
+                await browser.closeWindow();
 
-            await browser.switchToWindow((await browser.getWindowHandles())[0])
+            await browser.switchToWindow(handles[0])
             allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
-            // }
-        } catch (error) {
-            console.log("switchToParentWindow:: " + error.message)
-            allureReporter.addStep("switchToParentWindow - error: " + error.message, "", 'failed')
-        }
+            
 
-    },
-    async switchToParentWindow() {
-        try {
-            await browser.pause(500)
-            //if ((await browser.getWindowHandles())[1]) {
-            await browser.closeWindow();
-
-            await browser.switchToWindow((await browser.getWindowHandles())[0])
-            allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
-            // }
         } catch (error) {
             console.log("switchToParentWindow:: " + error.message)
             allureReporter.addStep("switchToParentWindow - error: " + error.message, "", 'failed')
@@ -890,27 +876,12 @@ module.exports = {
 
     },
 
-
-    async switchToParentWindow() {
-        try {
-            await browser.pause(500)
-            //if ((await browser.getWindowHandles())[1]) {
-            await browser.closeWindow();
-
-            await browser.switchToWindow((await browser.getWindowHandles())[0])
-            allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
-            // }
-        } catch (error) {
-            console.error(error)
-            allureReporter.addStep("switchToParentWindow - error: " + error.message, "", 'failed')
-        }
-
-    },
     async switchToParentNoClosing() {
         try {
             await browser.switchToWindow((await browser.getWindowHandles())[0])
 
         } catch (error) {
+            await browser.switchToWindow((await browser.getWindowHandles())[0])
             console.error(error)
         }
 
@@ -923,22 +894,45 @@ module.exports = {
         }
     },
     async switchCloseWindow(urlText) {
+        const handles = await browser.getWindowHandles();
         try {
-            const handles = await browser.getWindowHandles();
-            // console.log('handles.length ------------ ' + handles.length);
-            await browser.switchToWindow(handles[1]); // new tab
-
-            //await expect(browser).toHaveUrlContaining(urlText);
+            await browser.switchToWindow(handles[1]); // switch to new tab
             chaiExpect(await browser.getUrl()).to.include(urlText)
             allureReporter.addStep('URL contains: ' + urlText, await getScreenshot(), 'passed');
             await browser.closeWindow();
             await browser.switchToWindow(handles[0]);
 
         } catch (error) {
-            console.error("switchCloseWindow:: " + error.message)
+            console.error("switchCloseWindow:: " + error)
             await browser.switchToWindow(handles[0]);
         }
     },
+
+    async switchBackParentWindow(urlText) {
+        const handles = await browser.getWindowHandles();
+        try {
+            await browser.closeWindow();
+            await browser.switchToWindow(handles[0]);
+
+        } catch (error) {
+            console.error("switchBackParentWindow:: " + error)
+            await browser.switchToWindow(handles[0]);
+        }
+    },
+
+    async switchToNewWindow(urlText) {
+        const handles = await browser.getWindowHandles();
+        try {
+            await browser.switchToWindow(handles[1]); // switch to new tab
+            allureReporter.addStep('URL contains: ' + urlText, await getScreenshot(), 'passed');
+            chaiExpect(await browser.getUrl()).to.include(urlText)
+        } catch (error) {
+            console.error("switchCloseWindow:: " + error)
+            await browser.switchToWindow(handles[0]);
+        }
+    },
+
+
 
     async quitBrowser(label = "") {
         await browser.closeWindow();

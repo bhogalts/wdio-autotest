@@ -49,7 +49,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Source_Comm | Available_Products | FloorPlans | Create_New_Comm | New_Comm_name             | New_Comm_Id |
 			| Westford 3s | true               | true       | true            | Westford 3s Copy MonthDay | TstID1      |
 		Then open copied Community "copyUtility" using Search in Communities list page
-		Then disallow CWSupression and set Community_Ready_for_Buyers status Ready if not set already
+		Then disallow CW_Supression and set Community_Ready_for_Buyers status Ready if not set already
 
 	@E2E @EEC
 	Scenario Outline: EEC_08_Verify_Copied_Community_HomePage_Tabs(6)
@@ -66,7 +66,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 
 	@E2E @EEC
 	Scenario Outline: EEC_09_Compare_Copied_Community_Attributes_on_Different_Pages
-		Given open copied Community "4jan" using Search in Communities list page
+		Given open copied Community "24jan" using Search in Communities list page
 		Then compare Copied Community Standard Setup page data
 		Then validate Copied Community Floor Plan page data
 		Then validate Copied Community Flooring TakeOff page data

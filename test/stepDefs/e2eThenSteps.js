@@ -93,7 +93,7 @@ Then(/^validate the copied community_C2 (.+) for (.+) tab against the copy from 
   await homePage.compareStoredCommData(CommunityPanel, CommunityTab);
 })
 
-Then(/^disallow CWSupression and set Community_Ready_for_Buyers status Ready if not set already$/, async function () {
+Then(/^disallow CW_Supression and set Community_Ready_for_Buyers status Ready if not set already$/, async function () {
   await communityMgmtPage.CWSuppressionDeactivate();
   await communityMgmtPage.communityReady()
   await communityMgmtPage.cmdSave()

@@ -52,7 +52,7 @@ class LoginPage extends BasePage {
         try {
             //console.time('Excution_time');
             console.count('Scenario');
-            await waitForDisappear(await homeLocators.LoadingGif)
+            //await waitForDisappear(await homeLocators.LoadingGif)
             return await isElmDisplayed(await this.signoutLink, "User logged-in, signOutLink");
         } catch (error) {
             console.error(error);

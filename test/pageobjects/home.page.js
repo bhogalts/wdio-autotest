@@ -48,6 +48,7 @@ import {
   dismissTheAlert,
   getWebElm,
   randomIntFromInterval,
+  switchToNewWindow,
 
 } from "../helpers/customcommands";
 
@@ -592,6 +593,7 @@ class HomePage extends BasePage {
   get costDataTable() {
     return $("//*[@id='costtable']/tbody");
   }
+
   get detailsDataTable() {
     return $("//*[@id='TempID_1']");
   }
@@ -1197,7 +1199,6 @@ class HomePage extends BasePage {
     return $("//button[@data-bind='click: $root.closeDialog']");
   }
 
-
   get extrasModalCloseBtn() {
     return $("//div[@id='modalOptionalExtras']//a[normalize-space()='Close']");
   }
@@ -1802,9 +1803,13 @@ class HomePage extends BasePage {
     }
 
   }
-  async goBackToPreviousage() {
-    await waitAndClick(await this.goBackbutton)
+  async goBackToPreviousPage() {
+    await waitAndClick(await homeLocators.goBackbutton, "Back button")
     await acceptTheAlert()
+  }
+
+  async clickBackButton() {
+    await waitAndClick(await homeLocators.goBackbutton, "Back button")
   }
 
   async clickDisableEdgeTypesButton() {
@@ -2302,8 +2307,6 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDesignExtras(serviceOffering) {
-    //await waitForDisappear(await homeLocators.LoadingGif);
-    //console.log(serviceOffering, "srvcOffring");
 
     if (serviceOffering == "Counter & Wall") {
       //await waitForDisappear(await homeLocators.LoadingGif);
@@ -2474,7 +2477,7 @@ class HomePage extends BasePage {
 
   async clickingOnNewButtonInDECounterWall() {
     await waitForDisappear(await homeLocators.LoadingGif);
-    await waitAndClick(await homeLocators.NewDesignExtra, "New button in Design Extra Counter & Wall");
+    await waitAndClick(await homeLocators.NewDesignExtra, "New button in Counter & Wall Design Extra");
   }
   async clickDeleteButtonInDECounterWall(srvOffering) {
     if (srvOffering == "Counter & Wall") {
@@ -2482,14 +2485,15 @@ class HomePage extends BasePage {
 
       await setSharedStore("CWDesignExtraName", await getTextOfElement(await homeLocators.deleteCWDesignExtraName));
 
-      await waitAndClick(await homeLocators.deleteCWDesignExtra, "Delete button in Design Extra Counter & Wall");
+      await waitAndClick(await homeLocators.deleteCWDesignExtra, "Delete button in Counter & Wall Design Extra");
 
     } else if (srvOffering == "Flooring") {
       await waitForDisappear(await homeLocators.LoadingGif);
 
-      await setSharedStore("FlooringDesignExtraName", await getTextOfElement(await homeLocators.deleteFlrDesignExtraName));
-
-      await waitAndClick(await homeLocators.deleteFlrDesignExtra, "Delete button in Design Extra Flooring");
+      if (await (await homeLocators.deleteFlrDesignExtraName).isDisplayed())
+        await setSharedStore("FlooringDesignExtraName", await getTextOfElement(await homeLocators.deleteFlrDesignExtraName));
+      if (await (await homeLocators.deleteFlrDesignExtra).isDisplayed())
+        await waitAndClick(await homeLocators.deleteFlrDesignExtra, "Delete button in Flooring Design Extra");
     }
   }
 
@@ -2497,14 +2501,15 @@ class HomePage extends BasePage {
     if (serviceOffering == "Counter & Wall") {
       const delDE = await browser.sharedStore.get("CWDesignExtraName");
 
-      let webElm = await getWebElm(homeLocators.deleted_CWDesignExtraName, delDE)
-
+      let webElm = await getWebElm(homeLocators.deletedDesignExtraName, delDE)
+      //console.log('webelm', webElm );
       await expectNotToBeDisplayed(await webElm, delDE)
 
     } else if (serviceOffering == "Flooring") {
 
       const delFlr = await browser.sharedStore.get("FlooringDesignExtraName")
-      let webElm = await getWebElm(homeLocators.deleted_CWDesignExtraName, delFlr)
+      let webElm = await getWebElm(homeLocators.deletedDesignExtraName, delFlr)
+
       await expectNotToBeDisplayed(await webElm, delFlr)
 
     }
@@ -2563,8 +2568,15 @@ class HomePage extends BasePage {
   }
 
   async clickOnViewButton() {
-    await waitAndClick(await this.gladesViewbtn, "view button");
-    await switchCloseWindow("BuyerReportPopup");
+
+    await waitAndClick(await commLocator.quotesViewBtn, "view button");
+
+    await switchToNewWindow("BuyerReportPopup");
+    /// in new tab
+    await waitAndClick(await commLocator.backButton, "close window button");
+    await switchToParentWindow()
+    //await switchCloseWindow("BuyerReportPopup");
+
   }
 
   async validateCompleteQuoteIsDisplayed() {
@@ -2624,7 +2636,16 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInProductList() {
     await waitForDisappear(await homeLocators.LoadingGif);
-    await waitAndClick(await homeLocators.openProdBtn, "Open button");
+
+    const openButtons = (await homeLocators.openProdBtnCount).length
+    const randInt = randomIntFromInterval(1, openButtons) // 1 to openButtons
+    //console.log(openButtons, randInt);
+
+    const webElm = await getWebElm(homeLocators.openProdBtnLoc, randInt)
+    //console.log(openButtons, await webElm.isDisplayed());
+
+    await waitAndClick(await webElm, "Open button");
+    //await waitAndClick(await homeLocators.openProdBtn, "Open button");
     await waitForDisappear(await homeLocators.LoadingGif);
   }
 
@@ -2647,15 +2668,15 @@ class HomePage extends BasePage {
 
   async clickingOnDetailsTab() {
     await waitForDisappear(await homeLocators.LoadingGif)
-    await waitAndClick(await this.productDetailsTab, "Details Tab");
+    await waitAndClick(await homeLocators.productDetailsTab, "Details Tab");
   }
 
   async validateDataOnCostTable() {
-    await expectToBeDisplayed(await this.catalogImportPage, "Cost Table Data");
+    await expectToBeDisplayed(await homeLocators.costDataTable, "Cost Table Data");
   }
 
   async validateDataOnDetailsTable() {
-    await expectToBeDisplayed(await this.catalogImportPage, "Details Table Data");
+    await expectToBeDisplayed(await homeLocators.catalogImportPage, "Details Table Data");
   }
 
   async clickingOnNewButtonInProductList() {
