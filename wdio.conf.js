@@ -42,7 +42,7 @@ exports.config = {
     outputDir: path.join(__dirname, './test/logs'),
     bail: 0,
     baseUrl: baseUrl,
-    //waitforTimeout: 300000,
+    waitforTimeout: 30000,
     connectionRetryTimeout: 30000,
     connectionRetryCount: 3,
     //version: 'latest',  // browser version
