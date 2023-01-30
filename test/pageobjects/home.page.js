@@ -58,7 +58,7 @@ import { default as BasePage } from "./base.page";
 const allureReporter = require("@wdio/allure-reporter").default;
 const assert = require("assert");
 const CATALOG_DATA_FILE_NAME = "catalog";
-const EXTRA_WAIT_FOR_TIMEOUT = 60000;
+const EXTRA_WAIT_FOR_TIMEOUT = config.waitforTimeout;
 
 
 class HomePage extends BasePage {
@@ -2569,7 +2569,7 @@ class HomePage extends BasePage {
 
   async clickOnViewButton() {
 
-    await waitAndClick(await commLocator.quotesViewBtn, "view button");
+    await waitAndClick(await commLocator.quotesViewBtn, "view button"); ////first button for westford 3s community
 
     await switchToNewWindow("BuyerReportPopup");
     /// in new tab
@@ -2593,7 +2593,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInCommissionForms() {
-    await waitForDisappear(await homeLocators.LoadingGif)
+    //await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await homeLocators.openProdBtn, "open button");
 
   }
@@ -4224,7 +4224,7 @@ class HomePage extends BasePage {
         await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
         //await pauseBrowser(2000) // reqd
         await waitForDisappear(await commLocator.searchLoadingDiv)
-        if (await (await commLocator.product2RdBtn).waitForClickable())
+        if (await (await commLocator.product2RdBtn).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 2 }))
           await waitAndClick(await commLocator.product2RdBtn, "select product in Modal");
 
         if (await isElmDisplayed(await commLocator.buttonApplySearch))
@@ -4237,10 +4237,10 @@ class HomePage extends BasePage {
 
         await pauseBrowser(1000)
         await waitForDisappear(await commLocator.searchLoadingDiv)
-        if (await (await commLocator.product7RdBtn).waitForClickable())
+        if (await (await commLocator.product7RdBtn).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 2 }))
           await waitAndClick(await commLocator.product7RdBtn, "select product in Modal");
 
-        if ((await commLocator.buttonApplySearch).waitForClickable())
+        if ((await commLocator.buttonApplySearch).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 4 }))
           await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch")
 
         await waitAndClick(await commLocator.selectGroutBtn, "selectGrout button")

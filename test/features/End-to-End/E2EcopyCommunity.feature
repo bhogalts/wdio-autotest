@@ -106,7 +106,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| AutoTstReactivateQt | autotest DScnrio     | ds notes testing comments 122 | true                | false               |
 
 	#CREATE Counter_&_Wall_Design_Scenario
-	@E2E @EEC @wip1 @bvt
+	@E2E @EEC @wip @bvt
 	Scenario Outline: EEC_13_Create_New_Counter_&_Wall_Design_Scenario
 		When Counter & Wall link under Design Center is open for a new Scenario
 		Then New Counter & Wall Design scenario is created with the following attributes in datatable
@@ -122,7 +122,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		When The create quote button is clicked in the Scenario overview page
 		Then verify the amount for the rooms are correct in the calculator breakdown
 
-	@E2E @EEC
+	@E2E @EEC @wip1
 	Scenario Outline: EEC_14_Design_Summary_Buyer_Quote_Report
 		Given User clicks to The Buyer's Report page link
 		When User navigates to the report configuration page for Design Summary Buyer - Quote Report
@@ -133,7 +133,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Service_offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | alex       | Westford 3s PH 2 |
 
-	@E2E @EEC
+	@E2E @EEC @wip1
 	Scenario Outline: EEC_15_Preliminary_Design_Summary_Report
 		Given User clicks to The Buyer's Report page link
 		And User navigates to the report configuration page for Preliminary Design summary report

@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, expectPromiseToContainText, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, expectPromiseToContainText, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getTheWindowHandles } from "../helpers/customcommands";
 import { default as commLocators } from "../locators/community.locators";
 import homeLocators from "../locators/home.locators";
 import BasePage from "./base.page";
@@ -7,6 +7,7 @@ const robot = require("robotjs");
 const path = require('path')
 const fs = require('fs')
 const pdf = require('pdf-parse');
+
 
 class CommunityMgmt extends BasePage {
 
@@ -1600,23 +1601,25 @@ class CommunityMgmt extends BasePage {
         }
     }
 
-    async parseQuotePDF(CWQoute = false) {
+    async parseQuotePDF(CW_qoute = false) {
         try {
-            if (await (await homeLocators.modalHeaderh3).isDisplayed())
-                await waitForDisappear(await homeLocators.modalHeaderh3, "h3 modal-header");
+            //console.log((await getTheWindowHandles()).length, 'config.timeout: ' + config.waitforTimeout)
+            await waitForDisappear(await homeLocators.LoadingGif, "loading div");
 
-            await pauseBrowser(1000)
+            await (await homeLocators.iframeViewPDF).waitForDisplayed(({ timeout: config.waitforTimeout / 2 }));
+
             const iframePresent = await (await homeLocators.iframeViewPDF).isDisplayed();
 
-            console.log("iframeViewPDFelm | pdfEmbed : " + iframePresent, "CWQoute- " + CWQoute);
+            console.log("parseQuotePDF() iframeViewPDFelm: " + iframePresent, "CW_Qoute- " + CW_qoute);
+
             if (iframePresent) {
                 await switchToIframe(await homeLocators.iframeViewPDF);
                 const pdfEmbed = await isElmDisplayed(await $("embed[type='application/pdf']"), "application pdf embeded");
-                console.log("iframeViewPDFelm | pdfEmbed : " + iframePresent + " | " + pdfEmbed, "CWQoute- " + CWQoute);
+
+                console.log("iframeViewPDFelm | pdfEmbed : " + iframePresent + " | " + pdfEmbed, "CWQoute- " + CW_qoute);
 
                 if (pdfEmbed) {
                     await switchToParentNoClosing();
-
                     await waitAndClick(await $(".Warning-Div"), "heading text for tabbing"); ///  #umsg iframe div
                     for (let index = 0; index < 11; index++) {
                         await sendKeyStroke('Tab');
@@ -1626,7 +1629,7 @@ class CommunityMgmt extends BasePage {
                     await pauseBrowser(2000); // required
 
                     let pdfFolder = '';
-                    if (!CWQoute) {
+                    if (!CW_qoute) {
                         pdfFolder = path.join(__dirname, '../../projDocs/flrQuote');
                         //// C:\ILG\qa\hds-wdio-tests\projDocs\flrQuote
                     } else {
@@ -1656,6 +1659,7 @@ class CommunityMgmt extends BasePage {
             }
         } catch (error) {
             markTestFailed("-pdfEmbedNotFound-| catch_error: " + error)
+            console.log(error);
             await switchToParentNoClosing();
         }
     }

@@ -261,9 +261,19 @@ module.exports = {
     },
 
     switchToNewWindow: async function (windowName) {
+        const windows = await browser.getWindowHandles().length;
         try {
-            await browser.switchWindow(windowName);
-            allureReporter.addStep("switched to window" + windowName, await getScreenshot(), 'passed')
+            if (windows > 1) {
+                await browser.switchWindow(windowName);
+                allureReporter.addStep("switched to window" + windowName, await getScreenshot(), 'passed')
+            } else {
+                if (await (await $("//h1[normalize-space()='504 Gateway Time-out']")).isDisplayed()) {
+                    allureReporter.addStep("windows_count" + windows + " || 504 Gateway Time-out", await getScreenshot(), 'failed');
+                    await browser.back(); /// navigated to previous window
+                } else {
+                    throw new ElementNotFoundError(windowName + ' not found error msg: ' + error.message)
+                }
+            }
         } catch (error) {
             throw new ElementNotFoundError(windowName + ' not found error msg: ' + error.message)
         }
@@ -571,7 +581,7 @@ module.exports = {
             allureReporter.addStep('Page title displayed: ' + title, await getScreenshot(), 'passed');
 
         } catch (error) {
-            allureReporter.addStep('Expected text: ' + title + ' | Displayed text: ' + await browser.getTitle() + " | error: " + error.message, await getScreenshot(), 'failed');
+            allureReporter.addStep('Expected text: ' + title + ' | Displayed text: ' + await browser.getTitle() + " <br> error: " + error.message, await getScreenshot(), 'failed');
         }
     },
 
@@ -686,7 +696,7 @@ module.exports = {
 
     waitForDisappear: async function (element, elementLabel = '') {
         try {
-            await (element).waitForExist({ timeout: 2000 }) // required
+            await (element).waitForExist({ timeout: 1500 }) // required
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE, reverse: true })
             //allureReporter.addStep(elementLabel +' is Displayed',"", 'passed');
         } catch (err) {
@@ -779,6 +789,7 @@ module.exports = {
                 timeout: WAIT_UNTIL_TIMEOUT,
                 timeoutMsg: "Element " + elementLabel + " is not enabled even after " + WAIT_UNTIL_TIMEOUT
             })
+
             if (takeScreenshot)
                 allureReporter.addStep(elementLabel + ' element is displayed', await getScreenshot(), 'passed');
             else
@@ -859,7 +870,7 @@ module.exports = {
         }
     },
     async switchToParentWindow() {
-        let handles = await browser.getWindowHandles()
+        let handles = await browser.getWindowHandles();
         try {
             await browser.pause(500)
             if (handles.length > 1)
@@ -867,7 +878,6 @@ module.exports = {
 
             await browser.switchToWindow(handles[0])
             allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
-            
 
         } catch (error) {
             console.log("switchToParentWindow:: " + error.message)

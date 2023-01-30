@@ -80,9 +80,9 @@ Then(/^Check the attributes on the downloaded quote: QuoteID, TotalAmount, Addit
 });
 
 Then(/^verify the amount for the rooms are correct in the calculator breakdown$/, async function () {
-  const CWQuote = true;
-  await communityMgmtPage.parseQuotePDF(CWQuote)
-  await communityMgmtPage.validateDownloadedQuoteValues(CWQuote)
+  const CW_quote = true;
+  await communityMgmtPage.parseQuotePDF(CW_quote)
+  await communityMgmtPage.validateDownloadedQuoteValues(CW_quote)
 });
 
 Then(/^Store the data from the Community info page for different Tabs (.+)$/, async function (commTab) {

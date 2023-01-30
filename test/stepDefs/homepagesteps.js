@@ -507,7 +507,7 @@ When(/^Commission Forms page link under Accounting Menu is clicked$/, async func
 Then(/^the Commission Forms list page under Accounting menu is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Commission Forms - HDS')
 })
-When(/^the Open button for the first Commission form  listed in the commission forms list page is clicked$/, async function () {
+When(/^the Open button for the first Commission form listed in the commission forms list page is clicked$/, async function () {
     await HomePage.clickingOnOpenButtonInCommissionForms();
 })
 Then(/^the Commission Form detail page under Accounting menu is loaded$/, async function () {

@@ -1,11 +1,16 @@
 import {
+    getTextOfElement,
+    isElmDisplayed,
     markTestFailed,
+    markTestPassed,
+    pauseBrowser,
     selectByTxt,
     waitAndClick,
 } from "../helpers/customcommands";
 //import FindFiles from 'file-regex'
 import quotePage from "./quote.page";
 import homeLocators from "../locators/home.locators";
+import { config } from "../../wdio.conf";
 const { default: BasePage } = require("./base.page");
 
 const DirName = './Reports/downloads'
@@ -44,32 +49,43 @@ class ReportsPage extends BasePage {
         await waitAndClick(await this.recalculatePDF, "Recalculate PDF Report")
     }
 
-    async validateReportViewer() {
-
+    async validateReportViewer(serviceOffer = '') {
         try {
+            await pauseBrowser(2000)
             let reportPageHeadingText;
             // waitUntilElementIsDisplayed(this.pdfCreated,"Missing Quantities report container")
-            await browser.switchToFrame(await this.PDFiFrame);
-            const handles = await browser.getWindowHandles();
-            console.log("validateReportViewer winHandles -------------------- " + handles.length);
-            if (await isElmDisplayed((await this.PDFiFrameHeading))) {
 
-                reportPageHeadingText = await getTextOfElement(await this.PDFiFrameHeading);
+            await (await homeLocators.PDFiFrame).waitForDisplayed(({ timeout: config.waitforTimeout / 2 }));
+            console.log("validateReportViewer PDFiFrame " + await (await homeLocators.PDFiFrame).isDisplayed());
+
+            await browser.switchToFrame(await homeLocators.PDFiFrame);
+
+            //await (await homeLocators.PDFiFrameHeading).waitForDisplayed(({ timeout: config.waitforTimeout / 2 }));
+
+            if (await (await homeLocators.PDFiFrameHeading).isDisplayed()) {
+                reportPageHeadingText = await getTextOfElement(await homeLocators.PDFiFrameHeading);
+
+                if (reportPageHeadingText == undefined) {
+                    await markTestPassed("DesignSummaryBuyerQuoteReport")
+                } else if (reportPageHeadingText != undefined && reportPageHeadingText.indexOf('504') != -1) {
+                    //console.log("winHandles -------------------- 222222222" + handles.length);
+                    await markTestFailed("DesignSummaryBuyerQuoteReport failed")
+                }
+            } else {
+                if (await (await homeLocators.embedPlayerLocator).isDisplayed()) {
+                    await markTestPassed("DesignSummaryBuyerQuoteReport")
+
+                } else {
+                    await markTestFailed("DesignSummaryBuyerQuoteReport error")
+                }
             }
-
-            if (reportPageHeadingText == undefined) {
-                await markTestPassed("report")
-
-            } else if (reportPageHeadingText != undefined && reportPageHeadingText.indexOf('504') != -1) {
-                console.log("winHandles -------------------- 222222222" + handles.length);
-                await markTestFailed("report error")
-
-            }
-            console.log("winHandles -------------------- " + handles.length);
+            await markTestFailed("DesignSummaryBuyerQuoteReport error case")
             await browser.switchToWindow((await browser.getWindowHandles())[0])
         }
         catch (error) {
+            console.error(error);
             await markTestFailed("report not displayed - validateReportViewer error:  " + error)
+            await browser.switchToWindow((await browser.getWindowHandles())[0])
         }
 
     }
