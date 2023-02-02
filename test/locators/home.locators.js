@@ -846,6 +846,10 @@ export default {
     get h2Smallspan() {
         return $("span[data-bind='with: scenario']");
     },
+    get h2ReportViewer() {
+        return $("//h2//span[normalize-space()='Report Viewer']");
+    },
+    
     get roomValuesComputedTotal() {
         return $("h3[class='roomComputed value-content-area pull-right'] span[data-bind='text: roomValuesComputed']");
     },

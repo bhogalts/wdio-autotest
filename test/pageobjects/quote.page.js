@@ -1,8 +1,6 @@
-import { waitForDebugger } from 'inspector';
-
 const fs = require('fs')
 const allureReporter = require('@wdio/allure-reporter').default
-const { waitAndClick, waitUntilElementIsDisplayed, assertTextPresentOnElement, pauseBrowser, waitForDisappear } = require("../helpers/customcommands");
+const { waitAndClick, waitUntilElementIsDisplayed, pauseBrowser, waitForDisappear } = require("../helpers/customcommands");
 const { default: BasePage } = require("./base.page");
 
 class QuotePage extends BasePage {
@@ -37,12 +35,13 @@ class QuotePage extends BasePage {
     }
 
     async validateDownloadedFilesFor(expectedFileName) {
-        await pauseBrowser(10000)
+        await pauseBrowser(6000);
         fs.readdirSync('./Reports/downloads/').forEach(file => {
             if (file.includes(expectedFileName)) {
-                allureReporter.addStep('Validated that the Quote Reports ' + file + ' is downloaded successfully', 'passed')
+                allureReporter.addStep('Validated that the Quote Reports ' + file + ' is downloaded successfully', "", 'passed')
+
             } else {
-                pauseBrowser(10000)
+                // pauseBrowser(6000)
             }
         })
     }

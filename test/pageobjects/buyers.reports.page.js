@@ -38,56 +38,61 @@ class ReportsPage extends BasePage {
     }
 
     async setServiceOfferingToViewReport(svcOffering) {
-        await selectByTxt(await this.ddlServiceOffering, svcOffering, svcOffering);
+        await selectByTxt(await this.ddlServiceOffering, svcOffering, 'serviceOffering dropdown');
     }
 
     async calculateAndViewReport() {
-        await waitAndClick(await this.recalculateReportValue, "Recalculate");
+        await waitAndClick(await this.recalculateReportValue, "Recalculate button");
     }
 
     async calculateAndViewPDFReport() {
         await waitAndClick(await this.recalculatePDF, "Recalculate PDF Report")
     }
 
-    async validateReportViewer(serviceOffer = '') {
+    async validateReportViewer(serviceOffer = '', reporType = '') {
         try {
-            await pauseBrowser(2000)
-            let reportPageHeadingText;
+            await (await homeLocators.h2ReportViewer).waitForDisplayed(({ timeout: config.waitforTimeout / 3 }));
+
             // waitUntilElementIsDisplayed(this.pdfCreated,"Missing Quantities report container")
 
             await (await homeLocators.PDFiFrame).waitForDisplayed(({ timeout: config.waitforTimeout / 2 }));
-            console.log("validateReportViewer PDFiFrame " + await (await homeLocators.PDFiFrame).isDisplayed());
-
+            //  console.log("validateReportViewer PDFiFrame: " + await (await homeLocators.PDFiFrame).isDisplayed());
             await browser.switchToFrame(await homeLocators.PDFiFrame);
-
-            //await (await homeLocators.PDFiFrameHeading).waitForDisplayed(({ timeout: config.waitforTimeout / 2 }));
-
             if (await (await homeLocators.PDFiFrameHeading).isDisplayed()) {
-                reportPageHeadingText = await getTextOfElement(await homeLocators.PDFiFrameHeading);
+                let reportPageHeadingText = await getTextOfElement(await homeLocators.PDFiFrameHeading);
 
                 if (reportPageHeadingText == undefined) {
-                    await markTestPassed("DesignSummaryBuyerQuoteReport")
+                    if (reporType == "Preliminary")
+                        await markTestPassed("PreliminaryDesignSummaryBuyerReport")
+                    else if (reporType == "Quote")
+                        await markTestPassed("DesignSummaryBuyerQuoteReport")
+                    else
+                        await markTestPassed("Report")
+
                 } else if (reportPageHeadingText != undefined && reportPageHeadingText.indexOf('504') != -1) {
-                    //console.log("winHandles -------------------- 222222222" + handles.length);
                     await markTestFailed("DesignSummaryBuyerQuoteReport failed")
                 }
+
             } else {
                 if (await (await homeLocators.embedPlayerLocator).isDisplayed()) {
-                    await markTestPassed("DesignSummaryBuyerQuoteReport")
+                    if (reporType == "Preliminary")
+                        await markTestPassed("PreliminaryDesignSummaryBuyerReport")
+                    else if (reporType == "Quote")
+                        await markTestPassed("DesignSummaryBuyerQuoteReport")
+                    else
+                        await markTestPassed("Report")
 
                 } else {
-                    await markTestFailed("DesignSummaryBuyerQuoteReport error")
+                    await markTestFailed("Report error")
                 }
             }
-            await markTestFailed("DesignSummaryBuyerQuoteReport error case")
-            await browser.switchToWindow((await browser.getWindowHandles())[0])
+            await browser.switchToParentFrame()
         }
         catch (error) {
             console.error(error);
             await markTestFailed("report not displayed - validateReportViewer error:  " + error)
-            await browser.switchToWindow((await browser.getWindowHandles())[0])
+            await browser.switchToParentFrame()
         }
-
     }
 
     async getFlooringQuoteCalculator() {

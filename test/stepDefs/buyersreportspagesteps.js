@@ -19,7 +19,7 @@ When(/^User clicks recalculate button to generate a pdf report$/, async function
 })
 
 Then(/^A Preliminary design summary report is successfully generated for (.+)$/, async function (svcOffering) {
-    await buyersReportsPage.validateReportViewer(svcOffering);
+    await buyersReportsPage.validateReportViewer(svcOffering, 'Preliminary' );
 })
 
 When(/^User clicks on Flooring Quote Calculator Breakdown Link in the Buyer's Report list page$/, async function () {
@@ -61,7 +61,7 @@ Given(/^User selects (.+) in the Service offering dropdown of the Configuration 
 })
 
 Then(/^A Design Summary Buyer Quote Report for (.+) is successfully generated$/, async function (svcOffering) {
-    await buyersReportsPage.validateReportViewer(svcOffering);
+    await buyersReportsPage.validateReportViewer(svcOffering, 'Quote');
 })
 
 

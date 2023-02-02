@@ -26,6 +26,9 @@ Then(/^A Calculator breakdown report for the (.+) design scenario is successfull
         // console.log("FILE DOWNLOAD---------")
         await quotePage.validateDownloadedFilesFor('Flooring Design');
         // waitForFileToDownload(Flooring_Design_FileName);
+    } else if (svcOffering == 'Counter & Wall') {
+        // console.log("FILE DOWNLOAD---------")
+        await quotePage.validateDownloadedFilesFor('Counter & Wall');
     } else {
         await quotePage.validateDownloadedFilesFor('Wall Tile Design');
         //  waitForFileToDownload(WallTile_FileName);

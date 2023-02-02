@@ -3,7 +3,7 @@ const { default: buyersPage } = require("../pageobjects/buyers.page");
 const { default: homePage } = require("../pageobjects/home.page");
 
 Given(/^I am on Buyer list page$/, async function () {
-    homePage.navigateToBuyerList();
+    await homePage.navigateToBuyerList();
 })
 
 Given(/^A buyer with the following attributes is opened (.+) , (.+)$/, async function (communityName, buyerName) {
