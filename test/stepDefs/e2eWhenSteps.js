@@ -96,8 +96,8 @@ When(/^User clicks on the create quote button to download quote from the floorin
 });
 
 When(/^Copy Utility link is clicked, Copy Utility page is opened$/, async function () {
- await homePage.clickingOnCopyUtilityCM();
- await homePage.expectPageTitle('Data Management Community Copy - HDS');
+  await homePage.clickingOnCopyUtilityCM();
+  await homePage.expectPageTitle('Data Management Community Copy - HDS');
 
 });
 When(/^A community is copied based on the following specifications in datatable$/, async function (dt) {
@@ -112,5 +112,11 @@ When(/^the Show Quotability Status button is clicked in the CW Scenario Overview
 })
 When(/^The create quote button is clicked in the Scenario overview page$/, async function () {
   await communityMgmtPage.clickCreateQuoteBtn(true);
+})
+When(/^fill in the required values in the product info fields for the datatable$/, async function (dt) {
+  await homePage.createProduct(dt)
+})
+When(/^a product key, Product Line attribute is clicked an alert should appear and accepting alert, the ILG Product No value should be cleared$/, async function () {
+  await homePage.clickAKeyAttribute();
 })
 

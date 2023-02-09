@@ -5,10 +5,12 @@ export default {
     },
     get openProduct() {
         return $("//td/span[text()='Active']/parent::td/preceding-sibling::td/a")
-        // return $("#_ctl0_body_grdData__ctl3_hypOpen");
     },
 
-
+    get openButtonHyp() {
+        return $("#_ctl0_body_grdData__ctl3_hypOpen");
+    },
+    
     get signOutOfHDS() {
         return $("=Sign Out");
     },
@@ -42,7 +44,7 @@ export default {
     get redAlert() {
         return $('//strong[text()="YOU HAVE UNSAVED CHANGES!"]');
     },
-    get saveChanges() {
+    get koSaveBtn() {
         return $("#koSave");
     },
     get saveConfirmation() {
@@ -441,7 +443,7 @@ export default {
         return ("(//a[text()='Open'])[xx]");
     },
     get openButton2Count() {
-        return $$("//a[text()='Open']");
+        return $$("//a[text()='Open']");  /// $$ here
     },
     get DEeditorPanel() {
         return $("#PageLabel");
@@ -570,6 +572,9 @@ export default {
     get greenSuccessDiv() {
         return $("div[role='alert']");
     },
+    get redMessageDiv() {
+        return $("//span[@data-notify='message']");
+    },
 
 
     get cancelButton() {
@@ -691,6 +696,7 @@ export default {
     get ILGNumber() {
         return $("//input[@id='txtILGNumber']");
     },
+
     get ILGNumberColumnInTable() {
         return $("//tbody/tr[1]/td[8]/span");
     },
@@ -849,7 +855,7 @@ export default {
     get h2ReportViewer() {
         return $("//h2//span[normalize-space()='Report Viewer']");
     },
-    
+
     get roomValuesComputedTotal() {
         return $("h3[class='roomComputed value-content-area pull-right'] span[data-bind='text: roomValuesComputed']");
     },
@@ -1423,7 +1429,102 @@ export default {
     },
     get PDFEmbedPlayer() {
         return $('body > embed')
-    }
+    },
+
+    /// createNewProduct
 
 
+    get loadingProducts() {
+        return $(`//span[contains(@data-bind,'Loading()')]`)
+    },
+    get autoVendorNameTxt() {
+        return $('#autoVendorName')
+    },
+    get productCatDd() {
+        return $("(//select[contains(@data-bind,'disable: ProductCategoryID.Disabled,')])[1]")
+    },
+
+    get productVendorTxt() {
+        return $('//input[contains(@data-bind,"value: Vendor")]')
+    },
+
+    get productLengthTxt() {
+        return $('//input[contains(@data-bind,"value: ProductLength")]')
+    },
+    get productWidthTxt() {
+        return $('//input[contains(@data-bind,"value: ProductWidth")]')
+    },
+    get productLineTxt() {
+        return $('//input[contains(@data-bind,"value: ProductLine")]')
+    },
+
+    get ILG_ProdNumberTxt() {
+        return $('//input[contains(@data-bind,"value: ILGProductNumber")]')
+    },
+    get productStyleNumberTxt() {
+        return $('//input[contains(@data-bind,"value: StyleNumber")]')
+    },
+    get productStyleNameTxt() {
+        return $('//input[contains(@data-bind,"value: StyleName")]')
+    },
+    get privateLabelStyleNameTxt() {
+        return $('//input[contains(@data-bind,"value: PrivateLabelStyleName")]')
+    },
+    get productMaterialTypeTxt() {
+        return $('//input[contains(@data-bind,"value: MaterialType")]')
+    },
+    get productStyleTypeTxt() {
+        return $('//input[contains(@data-bind,"value: StyleType")]')
+    },
+
+    get Flooring_SuitabilityChkbx() {
+        return $(`//td[@data-bind="css: { 'imported-product': IsFlooringProductImported }"]/following-sibling::td/input`)  // click
+    },
+    get IsFlooringSuitedClassDd() {
+        return $(`//select[@class='form-control form-control-inline product-type-unsuited-confirm IsFlooringSuitedClass ko-jq-error']`)
+    },
+    get Flooring_ProductTypeChkbx() {  /// select the first from the list
+        return $(`div[data-bind='visible: IsFlooringSuitable()'] option:nth-child(1)`)
+    },
+    get CW_SuitabilityChkbx() {
+        return $(`//td[contains(@data-bind,"css: { 'imported-product': IsCounterAndWallProductImported }")]/following-sibling::td//input`) /// click
+    },
+    get CW_ProductTypeDd() {  /// select the first from the list
+        return $(`//select[@class='form-control form-control-inline product-type-unsuited-confirm IsCounterAndWallSuitedClass']`)
+    },
+    get productColorNameTxt() {
+        return $('//input[contains(@data-bind,"value: ColorName")]')
+    },
+    get productColorNumberTxt() {
+        return $('//input[contains(@data-bind,"value: ColorNumber")]')
+    },
+    get ProductPatternNameTxt() {
+        return $('//input[contains(@data-bind,"value: ProductPatternName")]')
+    },
+    get ProductMaterialCostTxt() {
+        return $('(//input[contains(@data-bind,"value: ProductMaterialCost")])[3]')
+    },
+    get FreightCostTxt() {
+        return $('(//input[contains(@data-bind,"value: Freight")])[3]')
+    },
+    get MiscMaterialCostTxt() {
+        return $('(//input[contains(@data-bind,"value: MiscMaterialCost")])[6]')
+    },
+    // save button #koSave
+
+    // get productLineKeyTxt() {
+    //     return $(`(//input[@data-bind="value: ProductLine, valueUpdate: 'afterkeydown', disable: ProductLine.Disabled"])[1]`)
+    // },
+    get confirmAlert() {
+        return $('.jconfirm-box.jconfirm-hilight-shake.jconfirm-type-default.jconfirm-type-animated')
+    },
+    get confirmAlertNo() {
+        return $("(//button[normalize-space()='No'])[1]")
+    },
+    get confirmAlertYes() {
+        return $("(//button[normalize-space()='Yes'])[1]")
+    },
+    get ILGProductNumberTxt() {
+        return $('//input[contains(@data-bind,"value: ILGProductNumber")]')
+    },
 }

@@ -48,6 +48,15 @@ Given(/^Flooring Design Scenario page is open for the Buyer$/, async function ()
   await homePage.clickDesignScNewbtn()
 });
 
-// Given(/^Buyers Page link under Design Center Menu is clicked and (.+) and Open a Buyer$/, async function (buyerCommunity) {
-//   //await homePage.searchBuyer(buyerCommunity);
-// })
+Given(/^open Product Editor page by clicking New button on Product list page$/, async function () {
+  await homePage.clickingOnProductsList();
+  await homePage.clickingOnNewButtonInProductList();
+  await homePage.expectPageTitle('HDS (QA) - Product Editor - HDS');
+})
+
+Given(/^Open the HDS only Product list using search (.+)$/, async function (product) {
+  await homePage.clickingOnProductsList();
+  await homePage.searchProduct(product)
+  await homePage.clickOpenButton('Open product button')
+
+})

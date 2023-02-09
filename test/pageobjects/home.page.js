@@ -49,6 +49,9 @@ import {
   getWebElm,
   randomIntFromInterval,
   switchToNewWindow,
+  selectBytheIndex,
+  randomNum,
+  expectToBeEmpty,
 
 } from "../helpers/customcommands";
 
@@ -1529,7 +1532,7 @@ class HomePage extends BasePage {
 
   async saveChangeAndConfirm() {
     //expectToBeEnabled(await this.saveConfirmation,"");
-    await waitAndClick(await this.saveChanges, "Save Changes Button");
+    await waitAndClick(await homeLocators.koSaveBtn, "Save Changes Button");
     await waitUntilElementIsDisplayed(await this.saveConfirmation);
   }
 
@@ -2498,20 +2501,27 @@ class HomePage extends BasePage {
   }
 
   async expectDENotDisplayed(serviceOffering) {
-    if (serviceOffering == "Counter & Wall") {
-      const delDE = await browser.sharedStore.get("CWDesignExtraName");
 
-      let webElm = await getWebElm(homeLocators.deletedDesignExtraName, delDE)
-      //console.log('webelm', webElm );
-      await expectNotToBeDisplayed(await webElm, delDE)
+    await waitForDisappear(await homeLocators.LoadingGif)
+    await pauseBrowser(1000)
+    if (!(await (await homeLocators.redMessageDiv).isDisplayed())) {
+      if (serviceOffering == "Counter & Wall") {
+        const delDE = await browser.sharedStore.get("CWDesignExtraName");
 
-    } else if (serviceOffering == "Flooring") {
+        let webElm = await getWebElm(homeLocators.deletedDesignExtraName, delDE)
+        //console.log('webelm', webElm );
+        await expectNotToBeDisplayed(await webElm, delDE)
 
-      const delFlr = await browser.sharedStore.get("FlooringDesignExtraName")
-      let webElm = await getWebElm(homeLocators.deletedDesignExtraName, delFlr)
+      } else if (serviceOffering == "Flooring") {
 
-      await expectNotToBeDisplayed(await webElm, delFlr)
+        const delFlr = await browser.sharedStore.get("FlooringDesignExtraName")
+        let webElm = await getWebElm(homeLocators.deletedDesignExtraName, delFlr)
 
+        await expectNotToBeDisplayed(await webElm, delFlr)
+
+      }
+    } else {
+      await markTestFailed('delete failed')
     }
 
   }
@@ -2623,6 +2633,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnProductsList() {
+
     await waitAndClick(await this.productsList, "Products List");
   }
 
@@ -2973,6 +2984,7 @@ class HomePage extends BasePage {
   }
 
   async searchCommunity(Community_Name = "Westford 3s PH 2") {
+
     await sendKeys(await homeLocators.searchBox, Community_Name, "search Box Buyers");
     await waitAndClick(await this.searchGo, "Search Go");
   }
@@ -4717,8 +4729,181 @@ class HomePage extends BasePage {
       "history modal in product setup product editor page"
     );
   }
+
+  async createProduct(dt) {
+
+
+    try {
+      const row = dt.hashes();
+
+      await waitForDisappear(await homeLocators.loadingProducts)
+      await pauseBrowser(1000);
+      await waitForDisappear(await homeLocators.loadingProducts)
+      await selectByTxt(await homeLocators.productCatDd, row[0].Product_Category, row[0].Product_Category);
+      await waitForDisappear(await homeLocators.loadingProducts)
+      await sendKeys(await homeLocators.productVendorTxt, row[0].Vendor, row[0].Vendor)
+      await waitForDisappear(await homeLocators.loadingProducts)
+
+      await sendKeys(await homeLocators.productLengthTxt, 12, 'dimension length')
+      await sendKeys(await homeLocators.productWidthTxt, 6, 'dimension width')
+
+      const ILG_ProdNumber = row[0].ILG_Product_Number + randomNum(10000);
+
+      await sendKeys(await homeLocators.productLineTxt, row[0].Product_Line, row[0].Product_Line)
+      await sendKeys(await homeLocators.ILG_ProdNumberTxt, ILG_ProdNumber, ILG_ProdNumber)
+      await sendKeys(await homeLocators.productStyleNumberTxt, row[0].Style_Number, row[0].Style_Number)
+      await sendKeys(await homeLocators.productStyleNameTxt, row[0].Style_Name, row[0].Style_Name)
+      await sendKeys(await homeLocators.privateLabelStyleNameTxt, row[0].Style_Name, row[0].Style_Name)
+      await sendKeys(await homeLocators.productMaterialTypeTxt, row[0].Material_Type, row[0].Material_Type)
+      await sendKeys(await homeLocators.productStyleTypeTxt, row[0].Material_Type, row[0].Material_Type)
+
+      await scrollIntoViewfn(await homeLocators.Flooring_SuitabilityChkbx)
+      await waitAndClick(await homeLocators.Flooring_SuitabilityChkbx, "Flooring_Suitability Chekbox")
+
+      await selectBytheIndex(await homeLocators.IsFlooringSuitedClassDd, 3)
+
+      await waitForDisappear(await homeLocators.loadingProducts)
+
+      await waitAndClick(await homeLocators.CW_SuitabilityChkbx, "CW_Suitability Chekbox")
+      await pauseBrowser(1000);
+      await selectBytheIndex(await homeLocators.CW_ProductTypeDd, 3)
+      await waitForDisappear(await homeLocators.loadingProducts)
+
+      await sendKeys(await homeLocators.productColorNameTxt, 'HollyTeak', "productColorName")
+      await sendKeys(await homeLocators.productColorNumberTxt, '9909Tk', "productColorNumber")
+      await sendKeys(await homeLocators.ProductPatternNameTxt, '9909Tk', "ProductPatternName")
+
+      await pauseBrowser(1000);
+
+      (await homeLocators.ProductMaterialCostTxt).doubleClick();
+      await sendKeys(await homeLocators.ProductMaterialCostTxt, 10.0, "ProductMaterialCost")
+
+      await pauseBrowser(1000);
+      await (await homeLocators.FreightCostTxt).doubleClick();
+      await sendKeys(await homeLocators.FreightCostTxt, 0.03, "FreightCost")
+
+      await pauseBrowser(1000);
+
+      (await homeLocators.MiscMaterialCostTxt).doubleClick()
+      await sendKeys(await homeLocators.MiscMaterialCostTxt, 1.0, "MiscMaterialCost")
+
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  async saveData() {
+
+    await waitAndClick(await homeLocators.koSaveBtn, 'Save Button');
+    await waitForDisappear(await homeLocators.LoadingGif);
+    //await pauseBrowser(1500);
+    await expectToBeDisplayed(await homeLocators.greenSuccessDiv, "greenSuccessDiv");
+  }
+
+  async searchProduct(product) {
+    await this.searchCommunity(product)
+
+  }
+
+  async clickOpenButton(el) {
+    await waitAndClick(await homeLocators.openButtonHyp, el)
+    //await pauseBrowser(6666)
+  }
+
+  async clickAKeyAttribute() {
+    try {
+      await (await homeLocators.ILGProductNumberTxt).waitForDisplayed({ timeout: 10000 })
+      let ILGProductNumber = await getValueOfElement(await homeLocators.ILGProductNumberTxt)
+      await setSharedStore("ILGProductNumber", ILGProductNumber)
+      // let productLineTxt = await getValueOfElement(await homeLocators.productLineTxt);
+
+      await waitAndClick(await homeLocators.productLineTxt, "productLine textbox");
+      await expectToBeDisplayed(await homeLocators.confirmAlert, "confirm alert");
+
+      await waitAndClick(await homeLocators.confirmAlertYes, "click Yes on alert");
+
+      await (await homeLocators.ILGProductNumberTxt).waitForDisplayed({ timeout: 1000 });
+      await expectToBeEmpty(await getValueOfElement(await homeLocators.ILGProductNumberTxt), ILGProductNumber + " ILGProductNumber ");
+
+      //       await sendKeys(await homeLocators.productLineTxt, productLineTxt + ' ' + randomText() + rndNum);
+      //       await sendKeys(await homeLocators.ILGProductNumberTxt, ILGProductNumber); //// use same ILG num 
+
+      // //      await this.saveProductWithSameILG_No(ILGProductNumber, productLineTxt, rndNum);
+
+      //      let pvtLabelStyleName = await getValueOfElement(await homeLocators.privateLabelStyleNameTxt);
+      //      const rndNum = randomNum(1000);
+
+      //       await pauseBrowser(12121)
+      //       await this.saveProductwithDifferentILG_No(rndNum, pvtLabelStyleName);
+      //       await pauseBrowser(12121)
+
+      //await this.clickSaveProduct(true)
+
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  async saveProductWithSameILG_No() {
+    // await (await homeLocators.ILGProductNumberTxt).waitForDisplayed({ timeout: 10000 })
+    // let ILGProductNumber = await getValueOfElement(await homeLocators.ILGProductNumberTxt)
+    let productLineTxt = await getValueOfElement(await homeLocators.productLineTxt);
+    const rndNum = randomNum(1000);
+    // await waitAndClick(await homeLocators.productLineTxt, "productLine textbox");
+    // await expectToBeDisplayed(await homeLocators.confirmAlert, "confirm alert");
+
+    // await waitAndClick(await homeLocators.confirmAlertYes, "click Yes on alert");
+
+    // await (await homeLocators.ILGProductNumberTxt).waitForDisplayed({ timeout: 1000 });
+    // await expectToBeEmpty(await getValueOfElement(await homeLocators.ILGProductNumberTxt), ILGProductNumber + " ILGProductNumber ");
+
+    await sendKeys(await homeLocators.productLineTxt, productLineTxt + ' ' + randomText() + rndNum);
+
+    await sendKeys(await homeLocators.ILGProductNumberTxt, await browser.sharedStore.get("ILGProductNumber")); //// use same ILG num 
+
+    await this.clickSaveProduct(true)
+
+  }
+
+  async saveProductwithDifferentILG_No() {
+   // await (await homeLocators.ILGProductNumberTxt).waitForDisplayed({ timeout: 10000 })
+    //let ILGProductNumber = await getValueOfElement(await homeLocators.ILGProductNumberTxt)
+    //let productLineTxt = await getValueOfElement(await homeLocators.productLineTxt);
+    let pvtLabelStyleName = await getValueOfElement(await homeLocators.privateLabelStyleNameTxt);
+    const rndNum = randomNum(1000);
+    // await waitAndClick(await homeLocators.productLineTxt, "productLine textbox");
+    // await expectToBeDisplayed(await homeLocators.confirmAlert, "confirm alert");
+
+    // await waitAndClick(await homeLocators.confirmAlertYes, "click Yes on alert");
+    // await sendKeys(await homeLocators.productLineTxt, productLineTxt + ' ' + randomText() + rndNum);
+
+    await sendKeys(await homeLocators.ILGProductNumberTxt, "ILG-1122-3344-" + rndNum + rndNum);
+    await sendKeys(await homeLocators.privateLabelStyleNameTxt, pvtLabelStyleName + ' edt_ ' + randomText());
+    //await sendKeyStroke("Escape");
+    // await waitAndClick(await homeLocators.koSaveBtn, "save button")
+
+    await this.clickSaveProduct(false)
+  }
+
+  async clickSaveProduct(validation) {
+    await waitAndClick(await homeLocators.koSaveBtn, "save button");
+    if (validation) {
+      await expectToBeDisplayed(await homeLocators.redMessageDiv, "The ILG Product Number is already in use")
+      await sendKeyStroke("Escape");
+
+      await this.clickingOnProductsList()
+      await acceptTheAlert()
+
+    } else {
+      await expectToBeDisplayed(await homeLocators.greenSuccessDiv, "The Product edited")
+    }
+
+  }
+
   getData() {
     return super.testDataJson(CATALOG_DATA_FILE_NAME);
   }
+
+
+
 }
 export default new HomePage();

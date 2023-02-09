@@ -163,8 +163,15 @@ Then(/^A grout product and products for all required takeOffs are added and save
 Then(/^the alert appears and (.+) alert$/, async (act) => {
   await homePage.alertAction(act)
 })
-
-
+Then(/^save the page details clicking Save button$/, async () => {
+  await homePage.saveData()
+})
+Then(/^saving the same ILG_Product_No should throw a validation$/, async () => {
+  await homePage.saveProductWithSameILG_No()
+})
+Then(/^Save the Product Editor page with new ILG_Product_No works fine$/, async () => {
+  await homePage.saveProductwithDifferentILG_No()
+})
 
 // Then(/^xxx$/, async () => {
 //   //xxxxx

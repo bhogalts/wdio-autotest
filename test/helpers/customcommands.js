@@ -232,6 +232,19 @@ module.exports = {
         }
     },
 
+    sendKeysSetValue: async (element, value, elementLabel = '') => {
+        // let eleStatus = false;
+        try {
+            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
+            await element.setValue(value); // setvalue clears the textbox
+            await expect(element).toBeEnabled()
+            allureReporter.addStep("Set value for " + elementLabel + " as " + value, "", 'passed');
+        } catch (error) {
+            allureReporter.addStep('unable to set value to ' + elementLabel + " error.message: " + error.message, "", 'failed');
+            throw new ElementNotFoundError(elementLabel + ' not found error-msg: ' + error.message)
+        }
+    },
+
     clearTextBox: async function (element) {
         try {
             await element.waitForExist();
@@ -324,11 +337,11 @@ module.exports = {
             // await expect(element).toBeEnabled();
 
             await element.selectByVisibleText(visibleTxt);
-            allureReporter.addStep('Selected the value: ' + visibleTxt + ' from: ' + elementLabel, await getScreenshot(), 'passed');
+            allureReporter.addStep('Selected the option: ' + visibleTxt + ' from: ' + elementLabel, "", 'passed');
 
         } catch (error) {
             allureReporter.addStep('selectByTxt dropdown - error.message ' + elementLabel + "-" + error.message, await getScreenshot(), 'failed');
-            ASSERT(element, 'Unable to set value to webelement ' + elementLabel + ' as the element is not enabled');
+            ASSERT(element, 'Unable to set option to element ' + elementLabel);
         }
     },
 
@@ -338,7 +351,7 @@ module.exports = {
             //await expect(element).toBeEnabled();
             await element.selectByIndex(index);
             //chaiExpect(element).to.exist;
-            allureReporter.addStep('Selected the value: ' + await element.getValue() + "  from " + elementLabel, await getScreenshot(), 'passed');
+            allureReporter.addStep('Selected the option at ' + index + ' INDEX from ' + elementLabel, "", 'passed');
 
         } catch (error) {
             allureReporter.addStep('selectByIndex dropdown - error.message -' + error.message, await getScreenshot(), 'failed');
@@ -452,7 +465,16 @@ module.exports = {
             allureReporter.addStep(elementLabel + ' is not displayed', await getScreenshot(), 'failed');
         }
     },
+    expectToBeEmpty: async function (element, elementLabel) {
+        try {
+            
+            chaiExpect(element).to.be.empty
 
+            allureReporter.addStep(elementLabel + ' is empty', await getScreenshot(), 'passed');
+        } catch (Error) {
+            allureReporter.addStep(elementLabel + ' is not empty - error: ' + Error, await getScreenshot(), 'failed');
+        }
+    },
     markTestPassed: async function (elementLabel = '') {
         try {
             chaiExpect(true).to.be.true;
