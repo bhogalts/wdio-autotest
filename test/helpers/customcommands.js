@@ -98,7 +98,7 @@ module.exports = {
 
     async getSharedStore(key) {
         try {
-            await browser.sharedStore.get(key)
+            return await browser.sharedStore.get(key)
         } catch (error) {
             console.error(error);
         }
@@ -335,9 +335,9 @@ module.exports = {
         try {
             // await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
             // await expect(element).toBeEnabled();
-
+            await element.waitForDisplayed({ timeout: 5000 })
             await element.selectByVisibleText(visibleTxt);
-            allureReporter.addStep('Selected the option: ' + visibleTxt + ' from: ' + elementLabel, "", 'passed');
+            allureReporter.addStep('Selected the option: ' + visibleTxt + ' from dropdown ' + elementLabel, "", 'passed');
 
         } catch (error) {
             allureReporter.addStep('selectByTxt dropdown - error.message ' + elementLabel + "-" + error.message, await getScreenshot(), 'failed');
@@ -349,9 +349,10 @@ module.exports = {
         try {
             //await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
             //await expect(element).toBeEnabled();
+            await element.waitForDisplayed({ timeout: 3000 })
             await element.selectByIndex(index);
             //chaiExpect(element).to.exist;
-            allureReporter.addStep('Selected the option at ' + index + ' INDEX from ' + elementLabel, "", 'passed');
+            allureReporter.addStep('Selected the option at ' + index + ' INDEX from dropdown' + elementLabel, "", 'passed');
 
         } catch (error) {
             allureReporter.addStep('selectByIndex dropdown - error.message -' + error.message, await getScreenshot(), 'failed');
@@ -467,7 +468,7 @@ module.exports = {
     },
     expectToBeEmpty: async function (element, elementLabel) {
         try {
-            
+
             chaiExpect(element).to.be.empty
 
             allureReporter.addStep(elementLabel + ' is empty', await getScreenshot(), 'passed');
@@ -644,7 +645,7 @@ module.exports = {
             if (await element.isExisting())
                 return await element.getText();
             else
-                return "-elementNotExisting-";
+                return "element_not_existing";
         } catch (error) {
             console.error(error)
             //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
@@ -663,9 +664,10 @@ module.exports = {
     },
 
     // await $(`${loc}`)
-    async getWebElm(loc, replaceStr) {
+    async getWebElement(loc, replaceStr) {
         try {
             //loc = loc.replace('xx', replaceStr);
+            //  console.log(loc, replaceStr)
             return await $(`${loc.replace('xx', replaceStr)}`);
         } catch (error) {
             console.error(error);

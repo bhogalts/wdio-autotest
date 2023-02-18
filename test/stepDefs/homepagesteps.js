@@ -1111,7 +1111,8 @@ When(/^User clicks on Edit button for one of the standard products listed in the
 Then(/^the product search modal is displayed in the community standard setup page$/, async function () {
     await HomePage.validateSearchProductsModalIsDisplayed();
 })
-When(/^User clicks on 'Add Product' button in the Community standard setup page$/, async function () {
+When(/^User clicks on 'Add Product' button in the Community standard setup page in Flooring$/, async function () {
+    await HomePage.clickNoProductChosen("Flooring");
     await HomePage.clickingOnAddProductBtnInStandardProducts();
 })
 When(/^the (.+) is clicked in the Community standard setup page$/, async function (tabname) {

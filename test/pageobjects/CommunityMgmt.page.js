@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, expectPromiseToContainText, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getTheWindowHandles } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, expectPromiseToContainText, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getTheWindowHandles, getWebElement, getSharedStore, randomIntFromInterval } from "../helpers/customcommands";
 import { default as commLocators } from "../locators/community.locators";
 import homeLocators from "../locators/home.locators";
 import BasePage from "./base.page";
@@ -948,14 +948,18 @@ class CommunityMgmt extends BasePage {
                     await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
                     await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span));
                 }
-                await waitAndClick(await this.floorPlansLink, "FloorPlansMenuLink");
-                expectToContainText(await getTextOfElement(await this.commContenth2), 'Floor Plans')
+                await this.clickFloorPlanLink();
             }
 
         } catch (error) {
             console.error(error);
         }
 
+    }
+
+    async clickFloorPlanLink() {
+        await waitAndClick(await this.floorPlansLink, "FloorPlansMenuLink");
+        await expectToContainText(await getTextOfElement(await this.commContenth2), 'Floor Plans');
     }
 
     async floorPlanSetup(dt) {
@@ -1198,10 +1202,101 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.aSaveBtn, "Save Button")
     }
     async openfloorTakOff() {
-        await waitAndClick(await this.flooringBtn, "flooring button");
-        await waitAndClick(await this.flooringTakeOffLnk, "flooring takeoffs link");
-        await waitForDisappear(await this.LoadingGif);
+        try {
+            await waitAndClick(await this.flooringBtn, "flooring button");
+            await waitAndClick(await this.flooringTakeOffLnk, "flooring takeoffs link");
+
+            (await (await homeLocators.LoadingGif)).waitForDisplayed({ timeout: 5000 })
+            await waitForDisappear(await homeLocators.LoadingGif);
+        } catch (error) {
+            console.error(error);
+        }
     }
+
+    async clickEditProductFlrBtn() {
+        await waitAndClick(await homeLocators.editProductsFlrTakeOffBtn, "edit Products Flooring TakeOff button")
+        const tan_teakPrdName = await getSharedStore("HDS_product_name")
+        if (tan_teakPrdName) {
+            const elm = await getWebElement("(//table[@class='applyproductstable']//span[contains(normalize-space(),'xx')])/preceding-sibling::input", tan_teakPrdName)
+            await waitAndClick(await elm, "tileRecProduct checkbox")
+        }
+        else
+            await waitAndClick(await homeLocators.tileRecTan_TeakChk, "tileRecProduct checkbox")
+
+        console.log("clickEditProductFlrBtn checkbox clicked  | HDS_product_name", tan_teakPrdName);
+
+        let product = await getTextOfElement(await homeLocators.productNameLbl, "productNameLbl")
+
+        await waitAndClick(await homeLocators.overrideExistingChk, "overrideExisting checkbox")
+        await waitAndClick(await homeLocators.modalApplyBtn, "apply button")
+
+        await waitAndClick(await homeLocators.takeOffModalCloseBtn, "takeOff modal Close Button")
+
+        const el = await getWebElement("(//*[normalize-space()='xx'])[1]", product);
+
+        await waitAndClick(await commLocators.cmdSaveAnc, "Save button");
+        await waitForDisappear(await homeLocators.LoadingGif);
+
+        // saved product for CW take off edit
+
+        await setSharedStore("HDS_product_edited_FlrTakeOff", await getTextOfElement(await el, "edited product name"))
+
+        await expectToContainText(el, product);
+
+    }
+
+    async clickEditProductCWBtn() {
+
+        await scrollIntoViewfn(await commLocators.CW19Bath2)
+        await waitAndClick(await commLocators.CW19Bath2, "CW 19Bath2 expand icon")
+        await waitForDisappear(await commLocators.searchIsLoadingDiv)
+
+        await waitAndClick(await homeLocators.applyProductsBtn, "applyProducts button")
+        await pauseBrowser(2000)
+        const HDS_product_edited = await getSharedStore("HDS_product_edited_FlrTakeOff");
+        console.log("HDS_product_edited", HDS_product_edited);
+        if (HDS_product_edited) {
+            const loc = (`(//table[@class='applyproductstable']//span[contains(normalize-space(),'xx')])/preceding-sibling::input`);
+            const tanElm = await getWebElement(loc, HDS_product_edited)
+            await waitAndClick(await tanElm, "tileRecProduct checkbox")
+        } else {
+            await waitAndClick(await homeLocators.tileRecTan_TeakChk, "tileRecProduct checkbox")
+        }
+        await pauseBrowser(1000)
+
+        let product = await getTextOfElement(await homeLocators.productNameLbl, "productNameLbl")
+        console.log("product", product);
+
+
+        const zonesElmCount = (await homeLocators.tileRecTakeOffTypeZoneChkCount).length
+        const randNo = randomIntFromInterval(1, zonesElmCount)
+        const elm = await getWebElement(homeLocators.tileRecTakeOffTypeChkLoc, randNo)
+
+        await waitAndClick(await elm, "TakeOff Type checkbox Zone " + randNo)
+
+        //await waitAndClick(await homeLocators.tileRecTakeOffTypeZoneChk, "Zone 01 TakeOff Type checkbox")
+
+        await waitAndClick(await homeLocators.overrideExistingChk, "overrideExisting checkbox")
+        await waitAndClick(await homeLocators.modalApplyBtn, "apply button")
+
+        await waitAndClick(await homeLocators.takeOffModalCloseBtn, "takeOff modal Close Button")
+
+        await pauseBrowser(3000)
+        const el = await getWebElement("(//*[normalize-space()='xx'])[1]", product)
+        await pauseBrowser(14000)
+        //await (await commLocators.searchIsLoadingDiv).waitForDisplayed({ timeout: 3000 })
+        await waitForDisappear(await commLocators.searchIsLoadingDiv)
+        await waitAndClick(await commLocators.cmdSaveBtn, "Save button")
+        await expectToBeDisplayed(await homeLocators.greenSuccessAlertDiv, "green success alert")
+        await waitAndClick(await homeLocators.greenXBtn, "close X button")
+        //await pauseBrowser(45000)
+        // await waitForDisappear(await homeLocators.LoadingGif)
+        await expectToBeDisplayed(el, "product takeOff")
+    }
+
+    // async saveTakeOff() {
+
+    // }
 
     async AltRoomConfig(altRoomTest) {
         altRoomTest = altRoomTest.trim().replace(/^"(.+(?="$))"$/, '$1');

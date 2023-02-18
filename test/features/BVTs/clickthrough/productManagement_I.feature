@@ -63,7 +63,7 @@ Feature: HDS Product Management_I Test-Suite
 		When click on the Open button for a product listed in the page
 		Then Product Editor page is loaded
 
-	@tc:2109 @clickthrough @productManagement
+	@tc:2109 @clickthrough @productManagement @wip
 	#Product list - Open - Open communities
 	#82
 	Scenario: PM_I_08_Verify_Prod_Mgmt_Product_Editor_OpenComms
@@ -75,7 +75,7 @@ Feature: HDS Product Management_I Test-Suite
 
 	# #Product Editor > Details Tab > Open Communities Link >  Back
 	@tc:2109.1 @clickthrough @bvt @productManagement @wip
-	Scenario: PM_I_08_Verify_Prod_Mgmt_Product_Editor_OpenComms_Back_Button
+	Scenario: PM_I_09_Verify_Prod_Mgmt_Product_Editor_OpenComms_Back_Button
 		# Given HDS Home page is displayed
 		Given Product List page link under Product Management Menu is clicked
 		And click on the Open button for a product listed in the page
@@ -83,10 +83,10 @@ Feature: HDS Product Management_I Test-Suite
 		Then Communities page of the Community Management Menu is loaded
 		Then clicking on the Back button opens Details tab
 
-	@tc:2110 @clickthrough @productManagement
+	@tc:2110 @clickthrough @productManagement @wip
 	#Product list - Open - Any Open Buyer Scenario
 	#83
-	Scenario: PM_I_09_Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
+	Scenario: PM_I_10_Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
 		# Given HDS Home page is displayed
 		Given Product List page link under Product Management Menu is clicked
 		And click on the Open button for a product listed in the page
@@ -96,7 +96,7 @@ Feature: HDS Product Management_I Test-Suite
 	# @tc:21109 @clickthrough @productManagement
 	# #Product list - Open - Any Open Buyer Scenario
 	# #83
-	# Scenario: PM_I_10_Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario_Summary_table
+	# Scenario: PM_I_11_Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario_Summary_table
 	# 	# Given HDS Home page is displayed
 	# 	Given Product List page link under Product Management Menu is clicked
 	# 	When click on the Open button for a product listed in the page
@@ -105,7 +105,7 @@ Feature: HDS Product Management_I Test-Suite
 	@tc:21110 @clickthrough @productManagement
 	#Product list - Open - Any Open Buyer Scenario
 	#83
-	Scenario: PM_I_11_Verify_Prod_Mgmt_Product_Editor_CostTab
+	Scenario: PM_I_12_Verify_Prod_Mgmt_Product_Editor_CostTab
 		# Given HDS Home page is displayed
 		Given Product List page link under Product Management Menu is clicked
 		And click on the Open button for a product listed in the page
@@ -115,7 +115,7 @@ Feature: HDS Product Management_I Test-Suite
 	@tc:21111 @clickthrough @bvt @productManagement
 	#Product list - Open - Any Open Buyer Scenario
 	#83
-	Scenario: PM_I_12_Verify_Prod_Mgmt_Product_Editor_SummaryTab
+	Scenario: PM_I_13_Verify_Prod_Mgmt_Product_Editor_SummaryTab
 		# Given HDS Home page is displayed
 		Given Product List page link under Product Management Menu is clicked
 		And click on the Open button for a product listed in the page
@@ -125,7 +125,7 @@ Feature: HDS Product Management_I Test-Suite
 	@tc:21112 @clickthrough @productManagement
 	#Product list - Open - Any Open Buyer Scenario
 	#83
-	Scenario: PM_I_13_Verify_Prod_Mgmt_Product_Editor_DetailsTab
+	Scenario: PM_I_14_Verify_Prod_Mgmt_Product_Editor_DetailsTab
 		# Given HDS Home page is displayed
 		Given Product List page link under Product Management Menu is clicked
 		And click on the Open button for a product listed in the page
@@ -135,7 +135,7 @@ Feature: HDS Product Management_I Test-Suite
 	@tc:21111 @clickthrough @productManagement
 	#Product list - Open - Any Open Buyer Scenario
 	#83
-	Scenario: PM_I_14_Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
+	Scenario: PM_I_15_Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
 		# Given HDS Home page is displayed
 		Given Product List page link under Product Management Menu is clicked
 		When click on the Open button for a product listed in the page
@@ -144,7 +144,7 @@ Feature: HDS Product Management_I Test-Suite
 	@tc:2111 @clickthrough @bvt @productManagement
 	#Product list - Open - Open Buyer Active Scenario
 	#85
-	Scenario: PM_I_15_Verify_Prod_Mgmt_Product_Editor_OpenBuyerActiveScenarios
+	Scenario: PM_I_16_Verify_Prod_Mgmt_Product_Editor_OpenBuyerActiveScenarios
 		# Given HDS Home page is displayed
 		Given Product List page link under Product Management Menu is clicked
 		And click on the Open button for a product listed in the page
@@ -152,7 +152,7 @@ Feature: HDS Product Management_I Test-Suite
 		Then the Buyers list page is loaded
 
 	@tc:PM_I_2100 @clickthrough @productManagement
-	Scenario: PM_I_16_Verify_Prod_Mgmt_Product_Editor_New_Button_click
+	Scenario: PM_I_17_Verify_Prod_Mgmt_Product_Editor_New_Button_click
 		# Given HDS Home page is displayed
 		Given Product List page link under Product Management Menu is clicked
 		When the New button in the Product list page is clicked

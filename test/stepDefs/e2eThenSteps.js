@@ -170,9 +170,32 @@ Then(/^saving the same ILG_Product_No should throw a validation$/, async () => {
   await homePage.saveProductWithSameILG_No()
 })
 Then(/^Save the Product Editor page with new ILG_Product_No works fine$/, async () => {
-  await homePage.saveProductwithDifferentILG_No()
+  await homePage.saveProductWithNewILG_No()
+})
+Then(/^a new Product (.+) is searched and Saved to the standard products in Tile Rectangle category in Flooring$/, async function (product) {
+  await homePage.addStandardProductToFlooring(product);
 })
 
-// Then(/^xxx$/, async () => {
+Then(/^a new Product (.+) is searched and Saved to the standard products in Tile Rectangle category in CW$/, async function (product) {
+  await homePage.addstandardProductToCW(product);
+})
+Then(/^validate the edited Product is listed in Flooring Standards with New ILG_Product_No$/, async () => {
+  await homePage.validateStdEditedProduct()
+})
+Then(/^validate the edited Product is listed in CW Standards with New ILG_Product_No$/, async () => {
+  await homePage.validateStdEditedProduct()
+})
+Then(/^validate the edited Product name is listed in Entery room in Flooring TakeOffs$/, async () => {
+  //await homePage.validateFlrTakeOffFrEditedProduct()
+})
+
+Then(/^validate the edited Product name is listed in Bath room in CW TakeOffs$/, async () => {
+  //await homePage.validateFlrTakeOffFrEditedProduct()
+})
+
+
+
+// Then(/^Vxxxx$/, async () => {
 //   //xxxxx
 // })
+

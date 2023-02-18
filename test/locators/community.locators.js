@@ -722,5 +722,7 @@ export default {
     get lnkDSFlooring() { return $("#_ctl0_body_lnk_dc__flooring_selector") },
     get quotesViewBtn() { return $("((//th[normalize-space()='Westford 3s PH 2'])[1]/parent::tr/following-sibling::tr/td/a)[1]") },
     get backButton() { return $("#backButton") },
-    // prodApplyBtn
+    get searchIsLoadingDiv() { return $("div[data-bind='visible: IsLoading()']") },
+    
+    
 }

@@ -60,3 +60,8 @@ Given(/^Open the HDS only Product list using search (.+)$/, async function (prod
   await homePage.clickOpenButton('Open product button')
 
 })
+
+Given(/^Open the HDS only Product list$/, async function () {
+ // await homePage.clickProductsLink();
+  await homePage.clickOpenButton('Open product button')
+})

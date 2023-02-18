@@ -10,7 +10,7 @@ export default {
     get openButtonHyp() {
         return $("#_ctl0_body_grdData__ctl3_hypOpen");
     },
-    
+
     get signOutOfHDS() {
         return $("=Sign Out");
     },
@@ -136,7 +136,7 @@ export default {
     get editLogoModaldiv() {
         return $("//div[@data-bind='foreach: logoarray']");
     },
-    get searchLoadingdiv() {
+    get isProcessingdiv() {
         return $('//div[@data-bind="visible: IsProcessing()"]');
     },
     get loadingTakeOffs() {
@@ -384,6 +384,11 @@ export default {
     get erpModalSearchbttn() {
         return $("//*[@class='glyphicon glyphicon-search']");
     },
+
+    get modalSearchBtn() {
+        return $(".glyphicon.glyphicon-search");
+    },
+
     get erpModalSearchtable() {
         return $("(//tbody)[21]");
     },
@@ -572,11 +577,13 @@ export default {
     get greenSuccessDiv() {
         return $("div[role='alert']");
     },
+    get greenSuccessAlertDiv() {
+        return $("//div[contains(@class,'alert-success')]");
+    },
+
     get redMessageDiv() {
         return $("//span[@data-notify='message']");
     },
-
-
     get cancelButton() {
         return $("//button[contains(text(), 'Cancel')]");
     },
@@ -632,6 +639,10 @@ export default {
     get productsList() {
         return $("//a[text()='Products List']");
     },
+    get productsLink() {  /// products Link in bread-crums
+        return $("(//a[normalize-space()='Products'])[1]");
+    },
+
     get importButton() {
         return $("//a[text()=' Import']");
     },
@@ -1286,8 +1297,11 @@ export default {
     get detailsOption() {
         return $("//a[contains(text(),'Details')]");
     },
-    get applyProducts() {
+    get applyProductsBtn() {
         return $("//button[text()='Apply Products']");
+    },
+    get modalApplyBtn() {
+        return $("//button[text()='Apply']");
     },
     get roomCollapseIcon2() {
         return $("//div[@class='col-md-6 pull-left']//div[2]//div[1]//div[1]//span[1]//span[1]");
@@ -1297,6 +1311,9 @@ export default {
     },
     get closeXBtn() {
         return $("//span[text()='×']");
+    },
+    get greenXBtn() {
+        return $(`button[aria-hidden='true']`);
     },
     get historyBtn() {
         return $("//a[text()=' History']");
@@ -1316,6 +1333,10 @@ export default {
     get gladesViewbtn() {
         return $("//*[@id='searchResults']/div[2]/table[1]/tbody/tr[2]/td[2]/a");
     },
+    get takeOffModalCloseBtn() {
+        return $("(//button[@data-bind='click: $root.closeApplyDialog'][normalize-space()='Close'])[1]");
+    },
+
     get closeModalBtn() {
         return $("//button[@id='btnCloseHistoryDlg']");
     },
@@ -1527,4 +1548,114 @@ export default {
     get ILGProductNumberTxt() {
         return $('//input[contains(@data-bind,"value: ILGProductNumber")]')
     },
+    get cboFlooringCategories() {
+        return $('#cboFlooringCategories')
+    },
+
+    get cboCWCategories() {
+        return $('#cboCWCategories')
+    },
+    get flooringVendorDd() {
+        return $("//strong[normalize-space()='Vendor']/following-sibling::select")
+    },
+
+    get tan_teakPrdRd() {
+        return ("(//table[@id='search-results-table']//span[contains(text(),'xx')])[1]/preceding-sibling::input")
+        //return ("//span[contains(text(),'xx')]/preceding-sibling::input")
+    },
+    get tan_teakPrdLbl() {
+        return $("(//table[@id='search-results-table']//span[contains(text(),'tan_teak')])[1]")
+    },
+
+    get NSI_SellPrice5() {
+        return $("(//input[@title='The NSI Sell Price should include any appropriate margin'])[5]")
+    },
+    get NSI_SellPriceTxtCount() {
+        return $$("(//input[@title='The NSI Sell Price should include any appropriate margin'])")
+    },
+    get NSI_SellPriceElPart() {
+        return ("(//input[@title='The NSI Sell Price should include any appropriate margin'])[xx]")
+    },
+    get SellPrice5() {
+        return $(`(//input[contains(@data-bind,"}, css: { 'ko-jq-error': InvalidPricePoint() }")])[5]`)
+    },
+    get SellPriceTxtCount() {
+        return $$(`(//input[contains(@data-bind,"}, css: { 'ko-jq-error': InvalidPricePoint() }")])`)
+    },
+    get SellPriceElPart() {
+        return (`(//input[contains(@data-bind,"}, css: { 'ko-jq-error': InvalidPricePoint() }")])[xx]`)
+    },
+    get productdColorRd() {
+        return $(`(//input[contains(@class,'radioWarning')])[1]`)
+    },
+    get CW_productColorRd() {
+        return $(`(//div[@class='added-product']//input[contains(@class,'radioWarning')])[1]`)
+    },
+    get saveStandardsBtn() {
+        return $(`#btn-save-standards`)
+    },
+    get searchLoading() {
+        return $(`.search-loading`)
+    },
+    get cw_tab() {
+        return $(`#cw_tab`)
+    },
+    get chkShowNoProductsChosen_CW() {
+        return $(`//div[@id='cw_products']//label[@class='toggle-checkbox']//input[@type='checkbox']`)
+    },
+    get chkShowNoProductsChosen_flr() {
+        return $(`//div[@id='flooring_products']//label[@class='toggle-checkbox']//input[@type='checkbox']`)
+    },
+    get noProductsChosenLbl() {
+        return $(`//span[contains(text(),'No products chosen.')][not(contains(@style,'display: none'))]`)
+    },
+    get CW_noProductsChosenLbl() {
+        return $(`//div[@id='cw_products']//span[contains(text(),'No products chosen.')][not(contains(@style,'display: none'))]`)
+    },
+
+    get editProductsFlrTakeOffBtn() {
+        return $(`(//a[@title='Edit Products'])[2]`)
+    },
+    // get tileRecProductChk() {
+    //     return $(`(//input[@type='checkbox'])[12]`)
+    // },
+    get tileRecTan_TeakChk() {
+        return $(`(//table[@class='applyproductstable']//span[contains(normalize-space(),'tan_teak')])/preceding-sibling::input`)
+    },
+
+
+    get tileRecTakeOffTypeChkLoc() {
+        return (`(//span[@data-bind="text: Name, css: { 'standard-bold': Selected() == true, 'modal-disabled-text' : IsDisabled() == true}"][contains(normalize-space(),'Zone')])[xx]/parent::td/preceding-sibling::td/input`)
+    },
+
+    get tileRecTakeOffTypeZoneChkCount() {
+        return $$(`(//span[@data-bind="text: Name, css: { 'standard-bold': Selected() == true, 'modal-disabled-text' : IsDisabled() == true}"][contains(normalize-space(),'Zone')])/parent::td/preceding-sibling::td/input`)
+    },
+    get tileRecTakeOffTypeZoneChk() {
+        return $(`(//span[@data-bind="text: Name, css: { 'standard-bold': Selected() == true, 'modal-disabled-text' : IsDisabled() == true}"][contains(normalize-space(),'Zone 01')])[1]/parent::td/preceding-sibling::td/input`)
+    },
+
+    get buyerActiv() {
+        return $(`(//td[contains(text(),'Active')])[25]`)
+    },
+    
+    get overrideExistingChk() {
+        return $(`//div[@class='pull-right']/child::input`)
+    },
+    get productNameLbl() {
+        return $(`(//span[contains(normalize-space(),'tan_teak')])[1]`)
+    },
+    get commTitleSmall() {
+        return $(`//span[@id='_ctl0_body_lblHeading']//small`)
+    },
+
+    get ILG_PrdNoDivLoc() {
+        return$(`(//div[contains(@id,'xx')])[1]`)
+        ////  `(//div[contains(@id,'ILG-1122-3344-55890')])[1]`
+
+    },
+
+    //  get cw_tab() {
+    //     return $(`#cw_tab`)
+    // },
 }

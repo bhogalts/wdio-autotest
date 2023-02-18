@@ -120,3 +120,29 @@ When(/^a product key, Product Line attribute is clicked an alert should appear a
   await homePage.clickAKeyAttribute();
 })
 
+When(/^User clicks CW tab and then 'Add Product' button in the Community standard setup page$/, async function () {
+  await homePage.clickCWTab();
+  await homePage.clickingOnAddProductBtnInStandardProducts()
+})
+When(/^Floor Plan link under Community Management menu is clicked and open Flooring takeOffs page$/, async function () {
+  await communityMgmtPage.clickFloorPlanLink()
+  await communityMgmtPage.openfloorTakOff()
+})
+When(/^Floor Plan link under Community Management menu is clicked and open CW Details takeOffs page$/, async function () {
+  await homePage.clickingOnFloorPlansCM()
+  await homePage.openCWDetailsPage()
+})
+When(/^edit products for Flooring TakeOffs for Entry room and Save the product$/, async function () {
+  await communityMgmtPage.clickEditProductFlrBtn()
+})
+When(/^edit products for CW TakeOffs for Bath room and Save the product$/, async function () {
+  await communityMgmtPage.clickEditProductCWBtn()
+})
+When(/^clicked the Floor Plan link and open CW Details page$/, async function () {
+  await homePage.clickingOnFloorPlansCM()
+  await homePage.openCWDetailsPage()
+})
+When(/^CW Standard Products Tab is clicked$/, async function () {
+  await homePage.clickCWTab();
+
+})

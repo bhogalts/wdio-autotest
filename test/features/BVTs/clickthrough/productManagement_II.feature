@@ -257,3 +257,16 @@ Feature: HDS Product Management_II Test-Suite
 		Examples:
 			| ServiceOffering |
 			| Flooring        |
+			
+	# Edit the HDS only product
+	# Product > New > Open an HDS only product
+	# Edit a key element >
+	# Change the ILG#. > First attempt - enter the same ILG# (logic should prevent it)
+	# > Second attempt - enter a new ILG#
+	# #can reverse the test order
+	@E2EP @productManagement @wip
+	Scenario: PM_III_06_Edit_The_Product_With_The_Same_ILG_Product_No
+		Given Open the HDS only Product list using search "tan_teak"
+		When a product key, Product Line attribute is clicked an alert should appear and accepting alert, the ILG Product No value should be cleared
+		Then saving the same ILG_Product_No should throw a validation
+

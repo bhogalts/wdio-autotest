@@ -192,7 +192,7 @@ Feature: HDS Community_Management_I Test-Suite
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Standards Setup link under Community Management
-		And User clicks on 'Add Product' button in the Community standard setup page
+		And User clicks on 'Add Product' button in the Community standard setup page in Flooring
 		Then the product search modal is displayed in the community standard setup page
 		Examples:
 			| Community_Name   |
