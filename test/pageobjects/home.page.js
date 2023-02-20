@@ -605,19 +605,18 @@ class HomePage extends BasePage {
   // get detailsTabInProductInfo() {
   //   return $("//a[text()='Details']");
   // }
-  get openCommunitiesInDetailsTab() {
-    //return $("//a[text()='Open Communities']");
-    return $("//div[@id='TempID_3']//a[@title='Open Communities'][normalize-space()='Open Communities']");
-  }
-  get anyOpenBuyerScenariosInDetailsTab() {
-    return $("//div[@id='TempID_3']//a[@title='Any Open Buyer Scenarios'][normalize-space()='Any Open Buyer Scenarios']")
-    //return $("//a[text()='Any Open Buyer Scenarios']");
-  }
-  get openBuyerActiveScenariosInDetailsTab() {
-    //return $("//a[text()='Open Buyer Active Scenarios']");
-    return $("//div[@id='TempID_3']//a[@title='Open Buyer Active Scenarios'][normalize-space()='Open Buyer Active Scenarios']");
-  }
-
+  // get openCommunitiesInDetailsTab() {
+  //   //return $("//a[text()='Open Communities']");
+  //   return $("//div[@id='TempID_1']//a[@title='Open Communities'][normalize-space()='Open Communities']");
+  // }
+  // get anyOpenBuyerScenariosInDetailsTab() {
+  //   return $("//div[@id='TempID_1']//a[@title='Any Open Buyer Scenarios'][normalize-space()='Any Open Buyer Scenarios']")
+  //   //return $("//a[text()='Any Open Buyer Scenarios']");
+  // }
+  // get openBuyerActiveScenariosInDetailsTab() {
+  //   //return $("//a[text()='Open Buyer Active Scenarios']");
+  //   return $("//div[@id='TempID_1']//a[@title='Open Buyer Active Scenarios'][normalize-space()='Open Buyer Active Scenarios']");
+  // }
 
   get globalHDSCatalogSearch() {
     return $("//a[text()='Global HDS Catalog Search']");
@@ -2656,9 +2655,9 @@ class HomePage extends BasePage {
     const webElm = await getWebElement(homeLocators.openProdBtnLoc, randInt)
     //console.log(openButtons, await webElm.isDisplayed());
 
-    await waitAndClick(await webElm, "Open button");
+    await waitAndClick(await webElm, "Open button " + randInt + '/' + openButtons);
     //await waitAndClick(await homeLocators.openProdBtn, "Open button");
-    await waitForDisappear(await homeLocators.LoadingGif);
+    //await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async validateDataOnSummaryTable() {
@@ -2696,26 +2695,36 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenCommunitiesInProductInfo() {
+    await waitForDisplay(await homeLocators.LoadingGif, "LoadingGif")
     await waitForDisappear(await homeLocators.LoadingGif)
 
+   // await waitForDisappear(await this.fieldLoading)
+
     await waitAndClick(await this.productDetailsTab, "Details tab in product info");
-    await waitForDisappear(await this.fieldLoading)
-    await waitAndClick(await this.openCommunitiesInDetailsTab, "Open Communities in details tab");
+    //await pauseBrowser(3000) // required
+   // await waitForDisappear(await this.fieldLoading, "fieldLoading")
+    await waitForDisplay(await homeLocators.openCommunitiesInDetailsTab, "openCommunitiesInDetailsTab")
+    await waitAndClick(await homeLocators.openCommunitiesInDetailsTab, "Open Communities in details tab");
   }
 
   async clickingOnAnyOpenBuyerScenariosInDetailsTab() {
     await waitForDisappear(await homeLocators.LoadingGif)
+    await waitForDisappear(await this.fieldLoading)
 
     await waitAndClick(await this.productDetailsTab, "Details tab in product info");
     await waitForDisappear(await this.fieldLoading)
-    await waitAndClick(await this.anyOpenBuyerScenariosInDetailsTab, "any open scenarios in details tab");
+    await waitAndClick(await homeLocators.anyOpenBuyerScenariosInDetailsTab, "any open scenarios in details tab");
   }
 
   async clickingOnOpenBuyerActiveScenariosInDetailsTab() {
+    await waitForDisplay(await homeLocators.LoadingGif, "LoadingGif")
     await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.productDetailsTab, "Details Tab in product info");
-    await waitForDisappear(await this.fieldLoading)
-    await waitAndClick(await this.openBuyerActiveScenariosInDetailsTab, "open buyer active scenarios in details tab");
+    //await waitForDisappear(await this.fieldLoading)
+    //await pauseBrowser(3000) // required
+    await waitForDisplay(await homeLocators.openBuyerActiveScenariosInDetailsTab, "openBuyerActiveScenariosInDetailsTab")
+
+    await waitAndClick(await homeLocators.openBuyerActiveScenariosInDetailsTab, "open buyer active scenarios in details tab");
   }
 
   async clickingOnGlobalHDSCatalogSearch() {
@@ -2999,7 +3008,7 @@ class HomePage extends BasePage {
     let loc = homeLocators.openButton3.replace('Westford 3s PH 2', communityName)
 
     await (await homeLocators.nextPageButton).waitForDisplayed()
-     if (await (await $(`${loc}`).isDisplayed)) {
+    if (await (await $(`${loc}`).isDisplayed)) {
       await waitAndClick(await $(`${loc}`), "open button");
     } else {// go to next page
       await waitAndClick(await homeLocators.nextPageButton, "nextPageButton")

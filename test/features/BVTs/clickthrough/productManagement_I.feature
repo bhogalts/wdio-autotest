@@ -63,7 +63,7 @@ Feature: HDS Product Management_I Test-Suite
 		When click on the Open button for a product listed in the page
 		Then Product Editor page is loaded
 
-	@tc:2109 @clickthrough @productManagement @wip
+	@tc:2109 @clickthrough @productManagement
 	#Product list - Open - Open communities
 	#82
 	Scenario: PM_I_08_Verify_Prod_Mgmt_Product_Editor_OpenComms
@@ -74,7 +74,7 @@ Feature: HDS Product Management_I Test-Suite
 		Then Communities page of the Community Management Menu is loaded
 
 	# #Product Editor > Details Tab > Open Communities Link >  Back
-	@tc:2109.1 @clickthrough @bvt @productManagement @wip
+	@tc:2109.1 @clickthrough @bvt @productManagement
 	Scenario: PM_I_09_Verify_Prod_Mgmt_Product_Editor_OpenComms_Back_Button
 		# Given HDS Home page is displayed
 		Given Product List page link under Product Management Menu is clicked
@@ -83,7 +83,7 @@ Feature: HDS Product Management_I Test-Suite
 		Then Communities page of the Community Management Menu is loaded
 		Then clicking on the Back button opens Details tab
 
-	@tc:2110 @clickthrough @productManagement @wip
+	@tc:2110 @clickthrough @productManagement
 	#Product list - Open - Any Open Buyer Scenario
 	#83
 	Scenario: PM_I_10_Verify_Prod_Mgmt_Product_Editor_OpenAnyBuyerScenario
@@ -148,7 +148,7 @@ Feature: HDS Product Management_I Test-Suite
 		# Given HDS Home page is displayed
 		Given Product List page link under Product Management Menu is clicked
 		And click on the Open button for a product listed in the page
-		When the 'Open Buyer Active Scenarios' link is clicked in the Product Editor page#
+		When the 'Open Buyer Active Scenarios' link is clicked in the Product Editor page
 		Then the Buyers list page is loaded
 
 	@tc:PM_I_2100 @clickthrough @productManagement

@@ -593,7 +593,7 @@ Then(/^the Buyers list page is loaded$/, async function () {
 Then(/^the product information page is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Product Editor - HDS');
 })
-When(/^the 'Open Buyer Active Scenarios' link is clicked in the Product Editor page#$/, async function () {
+When(/^the 'Open Buyer Active Scenarios' link is clicked in the Product Editor page$/, async function () {
     await HomePage.clickingOnOpenBuyerActiveScenariosInDetailsTab();
 })
 When(/^Global HDS Catalog Search List page link under Product Management Menu is clicked$/, async function () {

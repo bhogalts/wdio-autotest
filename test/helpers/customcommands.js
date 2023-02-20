@@ -697,20 +697,20 @@ module.exports = {
         await browser.reload();
     },
 
-    waitForDisplay: async function (element, elementLabel = "") {
+    waitForDisplay: async function (element, elementLabel = "elm") {
         try {
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
-            allureReporter.addStep(elementLabel + ' is displayed', "", 'passed');
+            allureReporter.addStep(elementLabel + ' displayed', "", 'passed');
             return true
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' element NOT displayed', await getScreenshot(), 'failed');
         }
 
     },
-    waitExtraForDisplay: async function (element, elementLabel = "", WAIT_TIME = WAIT_FOR_TIMEOUT) {
+    waitExtraForDisplay: async function (element, elementLabel = "elm", WAIT_TIME = WAIT_FOR_TIMEOUT) {
         try {
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
-            allureReporter.addStep(elementLabel + ' is displayed', "", 'passed');
+            allureReporter.addStep(elementLabel + '  displayed', "", 'passed');
             return true
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is NOT displayed', await getScreenshot(), 'failed');
@@ -718,13 +718,13 @@ module.exports = {
 
     },
 
-    waitForDisappear: async function (element, elementLabel = '') {
+    waitForDisappear: async function (element, elementLabel = 'Loading') {
         try {
             await (element).waitForExist({ timeout: 1500 }) // required
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE, reverse: true })
             //allureReporter.addStep(elementLabel +' is Displayed',"", 'passed');
         } catch (err) {
-            allureReporter.addStep("waitForDisappear error: " + err, "", 'failed');
+            allureReporter.addStep(elementLabel + " waitForDisappear error: " + err, "", 'failed');
         }
     },
 

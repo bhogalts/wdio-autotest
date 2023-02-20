@@ -662,16 +662,18 @@ export default {
     //   return $("//a[text()='Details']");
     //  } 
     get openCommunitiesInDetailsTab() {
-        //return $("//a[text()='Open Communities']");
-        return $("//div[@id='TempID_3']//a[@title='Open Communities'][normalize-space()='Open Communities']");
+        return $(`//div[contains(@data-bind,'foreach: ProductColors()')]//div[@data-bind="visible: Active() || (!Active() && !$root.showActive()), attr: { id: 'TempID_' + TemporaryID() }"][not(contains(@style,'display: none'))]//a[text()='Open Communities']`);
     },
+    // get openCommunitiesInDetailsTab() {
+    //     return $("//a[text()='Open Communities']");
+    // },
     get anyOpenBuyerScenariosInDetailsTab() {
-        return $("//div[@id='TempID_3']//a[@title='Any Open Buyer Scenarios'][normalize-space()='Any Open Buyer Scenarios']")
+        return $(`//div[contains(@data-bind,'foreach: ProductColors()')]//div[@data-bind="visible: Active() || (!Active() && !$root.showActive()), attr: { id: 'TempID_' + TemporaryID() }"][not(contains(@style,'display: none'))]//a[@title='Any Open Buyer Scenarios'][normalize-space()='Any Open Buyer Scenarios']`)
         //return $("//a[text()='Any Open Buyer Scenarios']");
     },
     get openBuyerActiveScenariosInDetailsTab() {
         //return $("//a[text()='Open Buyer Active Scenarios']");
-        return $("//div[@id='TempID_3']//a[@title='Open Buyer Active Scenarios'][normalize-space()='Open Buyer Active Scenarios']");
+        return $(`//div[contains(@data-bind,'foreach: ProductColors()')]//div[@data-bind="visible: Active() || (!Active() && !$root.showActive()), attr: { id: 'TempID_' + TemporaryID() }"][not(contains(@style,'display: none'))]//a[@title='Open Buyer Active Scenarios'][normalize-space()='Open Buyer Active Scenarios']`);
     },
 
     get globalHDSCatalogSearch() {
@@ -1638,7 +1640,7 @@ export default {
     get buyerActiv() {
         return $(`(//td[contains(text(),'Active')])[25]`)
     },
-    
+
     get overrideExistingChk() {
         return $(`//div[@class='pull-right']/child::input`)
     },
