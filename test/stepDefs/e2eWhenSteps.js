@@ -141,6 +141,7 @@ When(/^edit products for CW TakeOffs for Bath room and Save the product$/, async
 When(/^clicked the Floor Plan link and open CW Details page$/, async function () {
   await homePage.clickingOnFloorPlansCM()
   await homePage.openCWDetailsPage()
+  await communityMgmtPage.expand19Bath2Area()
 })
 When(/^CW Standard Products Tab is clicked$/, async function () {
   await homePage.clickCWTab();

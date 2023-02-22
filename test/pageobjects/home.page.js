@@ -2698,11 +2698,11 @@ class HomePage extends BasePage {
     await waitForDisplay(await homeLocators.LoadingGif, "LoadingGif")
     await waitForDisappear(await homeLocators.LoadingGif)
 
-   // await waitForDisappear(await this.fieldLoading)
+    // await waitForDisappear(await this.fieldLoading)
 
     await waitAndClick(await this.productDetailsTab, "Details tab in product info");
     //await pauseBrowser(3000) // required
-   // await waitForDisappear(await this.fieldLoading, "fieldLoading")
+    // await waitForDisappear(await this.fieldLoading, "fieldLoading")
     await waitForDisplay(await homeLocators.openCommunitiesInDetailsTab, "openCommunitiesInDetailsTab")
     await waitAndClick(await homeLocators.openCommunitiesInDetailsTab, "Open Communities in details tab");
   }
@@ -3490,7 +3490,7 @@ class HomePage extends BasePage {
         await sendKeys(await this.searchBox, Community_Name, Community_Name);
 
       await waitAndClick(await this.searchGo, "search go");
-      await waitForDisappear(await homeLocators.LoadingGif);
+      //await waitForDisappear(await homeLocators.LoadingGif);
       await waitAndClick(await this.openButton2, "open button");
       if (!strComm)
         await setSharedStore("commTitleSmall", await getTextOfElement(await homeLocators.commTitleSmall))
@@ -3671,7 +3671,9 @@ class HomePage extends BasePage {
   async openCWDetailsPage() {
     await waitAndClick(await commLocator.flrPlnCnWbtn, "floor Plan CW button");
     await waitAndClick(await commLocator.CWDetailsLink, "CWDetailsLink");
-    await pauseBrowser(2000);
+
+    await (await homeLocators.LoadingGif).waitForDisplayed({ timeout: 10000 })
+
     await waitForDisappear(await homeLocators.LoadingGif);
   }
 
@@ -4376,9 +4378,9 @@ class HomePage extends BasePage {
 
   async clickingOnStandardSetupLinkCM() {
     if (!(await urlContainStr("dm__standard_product_editor"))) {
-      await waitForDisappear(await homeLocators.LoadingGif);
+      //  await waitForDisappear(await homeLocators.LoadingGif);
       await (await homeLocators.standardSetUp).scrollIntoView();
-      await waitAndClick(await homeLocators.standardSetUp, "standard SetUp");
+      await waitAndClick(await homeLocators.standardSetUp, "Standards SetUp link");
       await pauseBrowser(500);
 
       if (await (await homeLocators.noProductsChosenLbl).isDisplayed())
@@ -4386,7 +4388,7 @@ class HomePage extends BasePage {
     }
   }
   async clickingOnEditBtnInStandardProducts() {
-    await waitAndClick(await this.editButton, "edit button in Community Standards setup list page");
+    await waitAndClick(await this.editButton, "edit button in Community Standards Setup list page");
   }
 
   async clickCWTab() {
@@ -4905,15 +4907,15 @@ class HomePage extends BasePage {
     let productLineTxt = await getValueOfElement(await homeLocators.productLineTxt);
     await sendKeysSetValue(await homeLocators.productLineTxt, productLineTxt + ' ' + rndText + rndNum);
 
-    let pvtLabelStyleName = await getValueOfElement(await homeLocators.privateLabelStyleNameTxt);
+    let productPvtLabelStyleName = rndText + '_edt ' + (await getValueOfElement(await homeLocators.privateLabelStyleNameTxt));
     const ILG_product_no = "ILG-1122-3304-55" + rndNum;
     await sendKeys(await homeLocators.ILGProductNumberTxt, ILG_product_no);
-    await sendKeysSetValue(await homeLocators.privateLabelStyleNameTxt, pvtLabelStyleName + ' edt_' + rndText);
+    await sendKeysSetValue(await homeLocators.privateLabelStyleNameTxt, productPvtLabelStyleName);
 
-    await this.clickSaveProduct(false, ILG_product_no)
+    await this.clickSaveProduct(false, ILG_product_no, productPvtLabelStyleName)
   }
 
-  async clickSaveProduct(validation, ILG_product_no) {
+  async clickSaveProduct(validation, ILG_product_no = '', productStylEditedName = '') {
     await waitAndClick(await homeLocators.koSaveBtn, "save button");
     if (validation) {
       await expectToBeDisplayed(await homeLocators.redMessageDiv, "The ILG Product Number is already in use")
@@ -4924,7 +4926,10 @@ class HomePage extends BasePage {
 
     } else {
       await expectToBeDisplayed(await homeLocators.greenSuccessDiv, "The Product edited")
-      await setSharedStore("ILG_product_no", ILG_product_no)
+      if (ILG_product_no)
+        await setSharedStore("ILG_product_no", ILG_product_no)
+      if (productStylEditedName)
+        await setSharedStore("productStylEditedName", productStylEditedName)
     }
 
   }
@@ -4933,15 +4938,13 @@ class HomePage extends BasePage {
 
     try {
       product = product.replace(/^"(.+(?="$))"$/, '$1')
-
       await this.searchAndAddProduct(false, product);  // false for CW
-
       await pauseBrowser(2000)
       await (await homeLocators.CW_productColorRd).waitForDisplayed({ timeout: 5000 })
       await waitAndClick(await homeLocators.CW_productColorRd, "productColor radio button")
       await this.clickSaveStandardsBtn();
     } catch (error) {
-      markTestFailed()
+      await markTestFailed()
     }
   }
 
@@ -4961,7 +4964,7 @@ class HomePage extends BasePage {
     await sendKeys(await sell, 9)
     await waitAndClick(await homeLocators.productdColorRd, "productColor radio button")
 
-    await this.clickSaveStandardsBtn();
+    await this.clickSaveStandardsBtn(true);
 
   }
   //  //div[@id='cw_products']//span[contains(text(),'No products chosen.')][not(contains(@style,'display: none'))]
@@ -4977,7 +4980,7 @@ class HomePage extends BasePage {
     }
   }
 
-  async clickSaveStandardsBtn() {
+  async clickSaveStandardsBtn(isFlr = false) {
     await waitAndClick(await homeLocators.saveStandardsBtn, "saveStandardsBtn");
     await (await homeLocators.LoadingGif).waitForDisplayed({ timeout: 5000 })
     await waitForDisappear(await homeLocators.LoadingGif)
@@ -4989,9 +4992,17 @@ class HomePage extends BasePage {
     await sendKeyStroke('Escape');
 
     console.log("clickSaveStandardsBtn", await getSharedStore("HDS_product_name"));
+
+    // await pauseBrowser(55555)
+
     if (await getSharedStore("HDS_product_name")) {
-      const elm = await getWebElement("//*[contains(text(),'xx')]", await getSharedStore("HDS_product_name"))
-      await expectToBeDisplayed(await elm), await getSharedStore("HDS_product_name")
+      let elm;
+      if (isFlr) {
+        elm = await getWebElement("(//*[contains(text(),'xx')])[1]", await getSharedStore("HDS_product_name"))
+      } else {
+        elm = await getWebElement("(//*[contains(text(),'xx')])[2]", await getSharedStore("HDS_product_name"))
+      }
+      await expectToBeDisplayed(await elm, await getSharedStore("HDS_product_name"))
     }
   }
 
@@ -5036,19 +5047,31 @@ class HomePage extends BasePage {
       await waitAndClick(await homeLocators.applyBtn, "apply button");
     } catch (error) {
       console.error(error);
-      markTestFailed("searchAndAddProduct error " + error.message)
+      await markTestFailed("searchAndAddProduct error " + error.message)
     }
   }
 
-  async validateStdEditedProduct() {
+  async validateStdEditedProduct(isFlooring = 'false') {
 
     const ilgProd = await getSharedStore("ILG_product_no");
-    const el = getWebElement("(//div[contains(@id,'xx')])[1]", ilgProd)
+    let el;
+    if (isFlooring)
+      el = getWebElement("(//div[contains(@id,'xx')])[1]", ilgProd)
+    else
+      el = getWebElement("(//div[contains(@id,'xx')])[2]", ilgProd)
 
     await scrollIntoViewfn(await el)
-
     await expectToBeDisplayed(await el, ilgProd)
-    await pauseBrowser(10000)
+
+  }
+
+  async validateFlrTakeOffEditedProduct() {
+
+    let elm = await getWebElement("(//*[normalize-space()='xx'])[1]", await getSharedStore("productStylEditedName"))
+    await (await elm).waitForDisplayed({ timeout: 10000 })
+    await scrollIntoViewfn(await elm)
+    await expectToBeDisplayed(await elm, await getSharedStore("productStylEditedName"))
+
   }
 
   // async  validateCWStdEditedProduct() {

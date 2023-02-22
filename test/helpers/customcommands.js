@@ -670,11 +670,9 @@ module.exports = {
             //  console.log(loc, replaceStr)
             return await $(`${loc.replace('xx', replaceStr)}`);
         } catch (error) {
-            console.error(error);
+            console.error('getWebElement', error);
         }
-
     },
-
 
     randomIntFromInterval(min, max) { // min and max included 
         return Math.floor(Math.random() * (max - min + 1) + min)

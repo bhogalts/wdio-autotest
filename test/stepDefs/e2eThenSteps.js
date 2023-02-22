@@ -180,17 +180,17 @@ Then(/^a new Product (.+) is searched and Saved to the standard products in Tile
   await homePage.addstandardProductToCW(product);
 })
 Then(/^validate the edited Product is listed in Flooring Standards with New ILG_Product_No$/, async () => {
-  await homePage.validateStdEditedProduct()
+  await homePage.validateStdEditedProduct(true)  /// true for Flooring
 })
 Then(/^validate the edited Product is listed in CW Standards with New ILG_Product_No$/, async () => {
-  await homePage.validateStdEditedProduct()
+  await homePage.validateStdEditedProduct(false) //false for CW
 })
-Then(/^validate the edited Product name is listed in Entery room in Flooring TakeOffs$/, async () => {
-  //await homePage.validateFlrTakeOffFrEditedProduct()
+Then(/^validate the edited Product name is listed in Entry room in Flooring TakeOffs$/, async () => {
+  await homePage.validateFlrTakeOffEditedProduct()
 })
 
 Then(/^validate the edited Product name is listed in Bath room in CW TakeOffs$/, async () => {
-  //await homePage.validateFlrTakeOffFrEditedProduct()
+  await homePage.validateFlrTakeOffEditedProduct()
 })
 
 
