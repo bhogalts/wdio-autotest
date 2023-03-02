@@ -1,5 +1,5 @@
 @test
-Feature: HDS Product Management_I Test-Suite
+Feature: HDS Product_Management_I Test-Suite
 
 	Feature Description "This feature validates the Business Functionality of the HDS Product Management"
 

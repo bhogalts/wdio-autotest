@@ -1,0 +1,111 @@
+{
+	"info": {
+		"_postman_id": "7c4d3bca-620e-468f-8708-5bd702f56ad8",
+		"name": "API demo",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "10633640"
+	},
+	"item": [
+		{
+			"name": "create Community",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"builderReferenceNumber\": \"Toll Brothers\",\r\n  \"builderRegionReference\": \"NVR\",\r\n  \"communityName\": \"Tan autotest Comm28Feb\",\r\n  \"builderCommunityReferenceNumber\": \"2023022801\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}Community",
+					"host": [
+						"{{url}}Community"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "craete Floorplan",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"builderReferenceNumber\": \"Toll Brothers\",\r\n  \"builderRegionReference\": \"NVR\",\r\n  \"builderFloorplanReferenceNumber\": \"Defect Test\",\r\n  \"planNumber\": \"Plan 1\",\r\n  \"planName\": \"Yuki Plan 1\",\r\n  \"squareFootage\": 1,\r\n  \"builderCommunityReferenceNumber\": \"64830000\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}Floorplan",
+					"host": [
+						"{{url}}Floorplan"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"pm.test(\"Status code is 200\", function () {",
+					"    pm.response.to.have.status(200);",
+					"});"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/",
+			"type": "string"
+		}
+	]
+}

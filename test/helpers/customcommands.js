@@ -122,7 +122,7 @@ module.exports = {
     waitAndClick: async function (element, elementLabel = '') {
 
         try {
-            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
+            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT / 2 });
             await expect(element).toBeEnabled();
             await element.click();
             allureReporter.addStep("Webelement clicked: " + elementLabel, "", 'passed');
@@ -196,6 +196,13 @@ module.exports = {
         }
     },
 
+    async executeJS(elm) {
+        const result = await browser.execute((elm) => {
+            return elm.indexOf("NO PRODUCT")
+        }, elm)
+        // node.js context - client and console are available
+        console.log(result) // outputs: 10
+    },
     async javaScriptClick(element, elementLabel) {
         let jscpt = "document.querySelector(" + element + ").click()";
         try {
@@ -222,7 +229,7 @@ module.exports = {
     sendKeys: async (element, value, elementLabel = '') => {
         // let eleStatus = false;
         try {
-            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
+            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT / 2 });
             await element.addValue(value); // setvalue clears the textbox
             await expect(element).toBeEnabled()
             allureReporter.addStep("Set value for " + elementLabel + " as " + value, "", 'passed');
@@ -485,8 +492,6 @@ module.exports = {
         }
     },
 
-
-
     markTestFailed: async function (elementLabel) {
         try {
             chaiExpect(false).to.be.true;
@@ -687,7 +692,7 @@ module.exports = {
         return Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, chars);   // abja
     },
 
-    pauseBrowser: async function (time) {
+    pauseBrowser: async function (time = 4000) {
         await browser.pause(time)
     },
 

@@ -8,7 +8,7 @@ Feature: HDS Design_Center_II Test-Suite
 
 #Buyers - Open - Flooring - Open - Open (Room)
 	@tc:2154 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_I_24_Verify_DC_Buyers_Flooring_Open_RoomEditor
+	Scenario Outline: DC_II_24_Verify_DC_Buyers_Flooring_Open_RoomEditor
 		Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
@@ -23,7 +23,7 @@ Feature: HDS Design_Center_II Test-Suite
 
 	
 	@tc:2155 @clickthrough @designCenter
-	Scenario Outline: DC_I_25_Verify_DC_Buyers_Flooring_Open_RoomEditor_Tabs(5)
+	Scenario Outline: DC_II_25_Verify_DC_Buyers_Flooring_Open_RoomEditor_Tabs(5)
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
@@ -43,7 +43,7 @@ Feature: HDS Design_Center_II Test-Suite
 
 
 	@tc:2156 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_I_26_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add_New_Additional_Items_Button
+	Scenario Outline: DC_II_26_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add_New_Additional_Items_Button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
@@ -60,7 +60,7 @@ Feature: HDS Design_Center_II Test-Suite
 
 
 	@tc:2157 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_I_27_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add_New_Additional_Items_Cancel_Button
+	Scenario Outline: DC_II_27_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add_New_Additional_Items_Cancel_Button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
@@ -77,7 +77,7 @@ Feature: HDS Design_Center_II Test-Suite
 			| Additional Items | Flooring         | Pending      | Westford 3s PH 2 | Whole House Carpet |
 
 	@tc:2158 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_I_28_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add_Adjustments_Button
+	Scenario Outline: DC_II_28_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add_Adjustments_Button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
@@ -94,7 +94,7 @@ Feature: HDS Design_Center_II Test-Suite
 			| Adjustments | Flooring         | Pending      | Westford 3s PH 2 | Whole House Carpet |
 
 	@tc:2159 @clickthrough @designCenter
-	Scenario Outline: DC_I_29_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add New Adjustment_Cancel_Button
+	Scenario Outline: DC_II_29_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_Add New Adjustment_Cancel_Button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
@@ -113,7 +113,7 @@ Feature: HDS Design_Center_II Test-Suite
 
 	#Buyers - Open - Flooring - Open - Open (Room) - - Select From Prod List (prod search)
 	@tc:2160 @clickthrough @designCenter
-	Scenario Outline: DC_I_30_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_SelectFromProdlist
+	Scenario Outline: DC_II_30_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_SelectFromProdlist
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
@@ -131,7 +131,7 @@ Feature: HDS Design_Center_II Test-Suite
 
 	###Buyers - Open - Flooring - Open - Open (Room) - - search product (go button)
 	@tc:2161 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_I_31_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_QuickProdSearch_Button
+	Scenario Outline: DC_II_31_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_QuickProdSearch_Button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
@@ -149,7 +149,7 @@ Feature: HDS Design_Center_II Test-Suite
 
 	# Buyers - Open - Flooring - Open - Open (Room) - - search product (go button) - select product
 	@tc:2162 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_I_32_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_QuickPrdSearch_addProd
+	Scenario Outline: DC_II_32_Verify_DC_Buyers_Open_Flooring_Open_RoomEditor_QuickPrdSearch_addProd
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>

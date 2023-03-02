@@ -1094,7 +1094,7 @@ export default {
     get productSetup() {
         return $("//a[text()='Product Setup']");
     },
-    get standardSetUp() {
+    get standardSetup() {
         return $("//a[text()='Standards Setup']");
     },
     get addProductBtn() {
@@ -1455,7 +1455,9 @@ export default {
     },
 
     /// createNewProduct
-
+    get searchingloading() {
+        return $(`.search-loading`)
+    },
 
     get loadingProducts() {
         return $(`//span[contains(@data-bind,'Loading()')]`)
@@ -1560,6 +1562,13 @@ export default {
     get flooringVendorDd() {
         return $("//strong[normalize-space()='Vendor']/following-sibling::select")
     },
+    get flooringVendorOptionDd() {
+        return $("(//strong[normalize-space()='Vendor']/following-sibling::select/option[not(normalize-space()='NO PRODUCT')][not(normalize-space()='All Vendors')])[1]")
+    },
+    get showNoItemsFoundLbl() {
+        return $(`//div[@data-bind='visible: ShowNoItemsFound']`)
+    },
+
 
     get tan_teakPrdRd() {
         return ("(//table[@id='search-results-table']//span[contains(text(),'xx')])[1]/preceding-sibling::input")
@@ -1567,6 +1576,13 @@ export default {
     },
     get tan_teakPrdLbl() {
         return $("(//table[@id='search-results-table']//span[contains(text(),'tan_teak')])[1]")
+    },
+    get NSI_SellPriceTxt() {
+        return $("//div[@class='added-product dirty-product']//input[@title='The NSI Sell Price should include any appropriate margin']")
+    },
+
+    get SellPriceTxt() {
+        return $(`(//input[contains(@data-bind,"}, css: { 'ko-jq-error': InvalidPricePoint() }")])[2]`)
     },
 
     get NSI_SellPrice5() {
@@ -1587,6 +1603,27 @@ export default {
     get SellPriceElPart() {
         return (`(//input[contains(@data-bind,"}, css: { 'ko-jq-error': InvalidPricePoint() }")])[xx]`)
     },
+    get productsfirstRd() {
+        return $(`(//input[@name='optSearchRadio'])[1]`)
+    },
+    get productNamefirstSpn() {
+        return $(`//span[@data-bind='visible: (Available || SPOverride), text: ProductName']`)
+    },
+    get tileGeomEditBtnRd() {
+        return $(`(//a[@title='Edit'])[14]`)
+    },
+
+
+    get allColoursfirstChk() {
+        return $(`(//div[contains(@class,'added-product')]//div[@class='col-md-4']//input[@type='checkbox'])[1]`)
+    },
+    get prodColorsfirstRd() {
+        return $(`(//div[contains(@class,'added-product')]//div[@class='col-md-4']//input[(@type='radio')])[1]`)
+    },
+    get firstColoursrd() {
+        return $(`(//input[@type='radio'])[34]`)
+    },
+
     get productdColorRd() {
         return $(`(//input[contains(@class,'radioWarning')])[1]`)
     },
@@ -1652,12 +1689,19 @@ export default {
     },
 
     get ILG_PrdNoDivLoc() {
-        return$(`(//div[contains(@id,'xx')])[1]`)
-        ////  `(//div[contains(@id,'ILG-1122-3344-55890')])[1]`
-
+        return$(`(//div[contains(@id,'xx')])[1]`)  ////  `(//div[contains(@id,'ILG-1122-3344-55890')])[1]`
+    },
+    get StdProductsEditBtn() {
+        return $(`((//div[@data-bind='foreach: { data: StdProducts }'])[1]//a[@title='Edit'])[1]`)
+    },
+    get vendorProductSpn() {
+        return $(`(//span[contains(text(),'Vendor:')])[1]/following-sibling::span`)
+    },
+    get vendorProductLoc() {
+        return (`(//span[@data-bind='text: VendorName'][normalize-space()='xx'])[1]`)  // xx to be replaced
     },
 
     //  get cw_tab() {
-    //     return $(`#cw_tab`)
+    //     return $(`xxxxspan`)
     // },
 }

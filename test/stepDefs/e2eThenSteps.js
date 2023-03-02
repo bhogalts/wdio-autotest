@@ -157,21 +157,27 @@ Then(/^compare Flooring Extras Rules List from the source community$/, async () 
 Then(/^New Counter & Wall Design scenario is created with the following attributes in datatable$/, async function (dt) {
   await homePage.createCWDesignScenerio(dt)
 })
+
 Then(/^A grout product and products for all required takeOffs are added and saved in the details page for each of the WT areas listed in datatable$/, async (dt) => {
   await homePage.addgroutandProduct(dt)
 })
+
 Then(/^the alert appears and (.+) alert$/, async (act) => {
   await homePage.alertAction(act)
 })
+
 Then(/^save the page details clicking Save button$/, async () => {
   await homePage.saveData()
 })
+
 Then(/^saving the same ILG_Product_No should throw a validation$/, async () => {
   await homePage.saveProductWithSameILG_No()
 })
+
 Then(/^Save the Product Editor page with new ILG_Product_No works fine$/, async () => {
   await homePage.saveProductWithNewILG_No()
 })
+
 Then(/^a new Product (.+) is searched and Saved to the standard products in Tile Rectangle category in Flooring$/, async function (product) {
   await homePage.addStandardProductToFlooring(product);
 })
@@ -179,9 +185,11 @@ Then(/^a new Product (.+) is searched and Saved to the standard products in Tile
 Then(/^a new Product (.+) is searched and Saved to the standard products in Tile Rectangle category in CW$/, async function (product) {
   await homePage.addstandardProductToCW(product);
 })
+
 Then(/^validate the edited Product is listed in Flooring Standards with New ILG_Product_No$/, async () => {
   await homePage.validateStdEditedProduct(true)  /// true for Flooring
 })
+
 Then(/^validate the edited Product is listed in CW Standards with New ILG_Product_No$/, async () => {
   await homePage.validateStdEditedProduct(false) //false for CW
 })
@@ -193,9 +201,32 @@ Then(/^validate the edited Product name is listed in Bath room in CW TakeOffs$/,
   await homePage.validateFlrTakeOffEditedProduct()
 })
 
+Then(/^validate the replaced Product name is listed in Flooring TakeOffs$/, async () => {
+  await homePage.validateFlrTakeOffEditedProduct(false)
+})
+
+Then(/^validate the replaced Product name is listed in CW TakeOffs$/, async () => {
+  await homePage.validateFlrTakeOffEditedProduct(false)
+})
+
+Then(/^Search Product modal is opened with Suitability and Category dropdown options are locked$/, async () => {
+  await homePage.validateSearchProductsModalIsDisplayed();
+  await homePage.validateSuitabilitynCatIsDisabled();
+})
+
+Then(/^select a product Vendor from the dropdown option other than added Standard product, a non HDS product$/, async () => {
+  await homePage.selectNonHDSVendor()
+})
+
+Then(/^select a product color and enter NSI and Sell prices and Save Standards$/, async () => {
+  await homePage.saveFlrProductColorNSIandSell()
+})
+Then(/^select a product color and Save Standards$/, async () => {
+  await homePage.saveCWProductStandard()
+})
 
 
-// Then(/^Vxxxx$/, async () => {
-//   //xxxxx
+// Then(/^xxxx$/, async () => {
+//   //ZZZZ
 // })
 

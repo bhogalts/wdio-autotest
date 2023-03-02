@@ -1,5 +1,5 @@
 @test
-Feature: HDS Product Management Test-Suite-III
+Feature: HDS Product_Management_III Test-Suite
 
 	Feature Description "HDS-only product as a standard product and Add Modify scenarios, DevOps 16430"
 
@@ -7,7 +7,7 @@ Feature: HDS Product Management Test-Suite-III
 		Given I am logged in to HDS as a Admin
 
 
-	@E2EP @productManagement 
+	@E2EP @productManagement
 	Scenario: PM_III_01_Create_New_Product_With_flooring_and_CW_Suitability
 		Given open Product Editor page by clicking New button on Product list page
 		When fill in the required values in the product info fields for the datatable
@@ -99,6 +99,48 @@ Feature: HDS Product Management Test-Suite-III
 		Then validate the edited Product name is listed in Entry room in Flooring TakeOffs
 		When clicked the Floor Plan link and open CW Details page
 		Then validate the edited Product name is listed in Bath room in CW TakeOffs
+		Examples:
+			| Community_Name |
+			| jan            |
+
+
+	# Need to do this for flooring and CW
+	# Community > Standard setup > Edit
+	# Select a different product. Select a new default
+	# Verify existing take-offs . They have changed their standard products and defaults,
+	@E2EP @productManagement @wip1
+		
+	Scenario: PM_III_10_Replace_a_Standard_Product_and_Verify_in_Flooring_and_CW_TakeOffs
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Standards Setup link under Community Management
+		When Edit button for a product in Carpet is clicked
+		Then Search Product modal is opened with Suitability and Category dropdown options are locked
+		Then select a product Vendor from the dropdown option other than added Standard product, a non HDS product
+		Then select a product color and enter NSI and Sell prices and Save Standards
+		Examples:
+			| Community_Name |
+			| jan            |
+
+	@E2EP @productManagement @wip1
+	Scenario: PM_III_11_Validate_The_Product_Name_in_TakeOffs_For_The_Edited_Product_For_Flooring_and_CW
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		When Floor Plan link under Community Management menu is clicked and open Flooring takeOffs page
+		Then validate the replaced Product name is listed in Flooring TakeOffs
+		Examples:
+			| Community_Name |
+			| jan            |
+
+	@E2EP @productManagement @wip1
+	Scenario: PM_III_12_Set_Product_as_a_Standard_Product_For_CW
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Standards Setup link under Community Management
+		When CW tab is clicked and Community Standard setup page opens, click on Edit button for first product
+		Then Search Product modal is opened with Suitability and Category dropdown options are locked
+		Then select a product Vendor from the dropdown option other than added Standard product, a non HDS product
+		Then select a product color and Save Standards
 		Examples:
 			| Community_Name |
 			| jan            |

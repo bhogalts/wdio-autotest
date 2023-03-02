@@ -54,6 +54,7 @@ import {
   expectToBeEmpty,
   sendKeysSetValue,
   getSharedStore,
+  executeJS,
 
 } from "../helpers/customcommands";
 
@@ -3472,6 +3473,10 @@ class HomePage extends BasePage {
     await expectToBeDisplayed(await this.searchProductsModal, "search products modal");
   }
 
+  async validateSuitabilitynCatIsDisabled() {
+    await expectToBeDisabled(await homeLocators.cboFlooringCategories, "cboFlooringCategories")
+  }
+
   async clickingOnCommunitiesCMLink() {
 
     if (!(await urlContainStr("dm__standard_product_editor"))) {
@@ -4379,8 +4384,8 @@ class HomePage extends BasePage {
   async clickingOnStandardSetupLinkCM() {
     if (!(await urlContainStr("dm__standard_product_editor"))) {
       //  await waitForDisappear(await homeLocators.LoadingGif);
-      await (await homeLocators.standardSetUp).scrollIntoView();
-      await waitAndClick(await homeLocators.standardSetUp, "Standards SetUp link");
+      await (await homeLocators.standardSetup).scrollIntoView();
+      await waitAndClick(await homeLocators.standardSetup, "Standards SetUp link");
       await pauseBrowser(500);
 
       if (await (await homeLocators.noProductsChosenLbl).isDisplayed())
@@ -4981,15 +4986,7 @@ class HomePage extends BasePage {
   }
 
   async clickSaveStandardsBtn(isFlr = false) {
-    await waitAndClick(await homeLocators.saveStandardsBtn, "saveStandardsBtn");
-    await (await homeLocators.LoadingGif).waitForDisplayed({ timeout: 5000 })
-    await waitForDisappear(await homeLocators.LoadingGif)
-
-    await (await homeLocators.greenSuccessAlertDiv).waitForDisplayed({ timeout: 5000 })
-    await expectToBeDisplayed(await homeLocators.greenSuccessAlertDiv, "green success message");
-
-    await waitAndClick(await homeLocators.greenXBtn, "close X button");
-    await sendKeyStroke('Escape');
+    await this.saveBtnGreenXclick();
 
     console.log("clickSaveStandardsBtn", await getSharedStore("HDS_product_name"));
 
@@ -5006,16 +5003,28 @@ class HomePage extends BasePage {
     }
   }
 
-  async searchAndAddProduct(isFlooring, product) {
 
+
+  async saveBtnGreenXclick() {
+    await waitAndClick(await homeLocators.saveStandardsBtn, "saveStandardsBtn");
+    await (await homeLocators.LoadingGif).waitForDisplayed({ timeout: 5000 });
+    await waitForDisappear(await homeLocators.LoadingGif, "Saving div");
+
+    await (await homeLocators.greenSuccessAlertDiv).waitForDisplayed({ timeout: 5000 });
+    await expectToBeDisplayed(await homeLocators.greenSuccessAlertDiv, "green success message");
+
+    await waitAndClick(await homeLocators.greenXBtn, "close X button");
+    await sendKeyStroke('Escape');
+  }
+
+  async searchAndAddProduct(isFlooring, product) {
     try {
       if (isFlooring)
         await selectByTxt(await homeLocators.cboFlooringCategories, "Tile Rectangle");
       else
         await selectByTxt(await homeLocators.cboCWCategories, "Tile Rectangle");
 
-      await pauseBrowser(1000);
-      await selectByTxt(await homeLocators.flooringVendorDd, "Autotest Holly");
+      await this.selectVendor();
 
       //await pauseBrowser(1000);
       await waitAndClick(await homeLocators.modalSearchBtn, "modalSearch button");
@@ -5051,6 +5060,81 @@ class HomePage extends BasePage {
     }
   }
 
+  async clickCWProductEditBtn() {
+    await waitAndClick(await homeLocators.tileGeomEditBtnRd, "tile Geometric EditBtnRd")
+
+  }
+
+  async selectNonHDSVendor() {
+
+    const vendor = (await getSharedStore("flrProductNameReplaced")) ? await getSharedStore("flrProductNameReplaced") : "NO PRODUCT"
+
+    let ddSelect = await homeLocators.flooringVendorDd;
+
+    let str = await $$("//strong[normalize-space()='Vendor']/following-sibling::select/option")
+      .map(option => option.getText())
+
+    const totalOptions = str.length;
+    const selectProductIndex = str.indexOf(vendor)
+    // console.log("totalOptions str----- selectProductIndex " + totalOptions, selectProductIndex)
+    if (totalOptions == 2) {
+      await markTestFailed("no product vendor available")
+    } else if (totalOptions == selectProductIndex + 1) {
+      await ddSelect.selectByIndex(selectProductIndex - 1);
+      await markTestPassed("product vendor " + selectProductIndex - 1)
+    } else if (totalOptions > selectProductIndex + 1) {
+      await ddSelect.selectByIndex(selectProductIndex + 1);
+      await markTestPassed("product vendor " + selectProductIndex + 1)
+    }
+    console.log("str----- " + str, str.length)
+
+    await waitAndClick(await homeLocators.modalSearchBtn, "Search Products modal Search button")
+    await waitForDisappear(await homeLocators.searchingloading)
+
+    if (await (await homeLocators.showNoItemsFoundLbl).isDisplayed()) {
+      await selectByTxt(ddSelect, "DAL TILE (10859)")
+      await waitAndClick(await homeLocators.modalSearchBtn, "Search Products modal Search button")
+      await waitForDisappear(await homeLocators.searchingloading)
+    }
+
+    if (await (await homeLocators.productNamefirstSpn).isDisplayed())
+      await setSharedStore("productNameReplaced", await getTextOfElement(await homeLocators.productNamefirstSpn))
+
+    await waitAndClick(await homeLocators.productsfirstRd, "productsfirstRd")
+
+    await waitAndClick(await homeLocators.applyBtn, "Apply button")
+    await pauseBrowser(1000)
+    if (await (await homeLocators.closeXBtn).isDisplayed())
+      await waitAndClick(await homeLocators.closeXBtn, "modal close X icon")
+
+    const el = await getWebElement(homeLocators.vendorProductLoc, vendor)
+    await expectNotToBeDisplayed(await el, vendor + " Product vendor")
+
+    // await this.saveProductColorNSIandSell();
+  }
+
+  async saveFlrProductColorNSIandSell() {
+
+    await waitAndClick(await homeLocators.allColoursfirstChk, "allColoursfirstChk");
+    await waitAndClick(await homeLocators.prodColorsfirstRd, "product Cloursfirst Radio");
+
+    await sendKeysSetValue(await homeLocators.NSI_SellPriceTxt, "8.00");
+    await sendKeysSetValue(await homeLocators.SellPriceTxt, "9.00");
+
+    await this.saveBtnGreenXclick();
+  }
+
+
+  async saveCWProductStandard() {
+    await waitAndClick(await homeLocators.firstColoursrd, "firstColoursrd");
+    await this.saveBtnGreenXclick()
+  }
+
+  async selectVendor(vendor = "Autotest Holly") {
+    await pauseBrowser(1000);
+    await selectByTxt(await homeLocators.flooringVendorDd, vendor);
+  }
+
   async validateStdEditedProduct(isFlooring = 'false') {
 
     const ilgProd = await getSharedStore("ILG_product_no");
@@ -5065,23 +5149,28 @@ class HomePage extends BasePage {
 
   }
 
-  async validateFlrTakeOffEditedProduct() {
+  async validateFlrTakeOffEditedProduct(edit = true) {
+    let elm
+    if (edit)
+      elm = await getWebElement("(//*[normalize-space()='xx'])[1]", await getSharedStore("productStylEditedName"))
+    else
+      elm = await getWebElement("(//*[normalize-space()='xx'])[1]", await getSharedStore("productNameReplaced"))
 
-    let elm = await getWebElement("(//*[normalize-space()='xx'])[1]", await getSharedStore("productStylEditedName"))
     await (await elm).waitForDisplayed({ timeout: 10000 })
     await scrollIntoViewfn(await elm)
     await expectToBeDisplayed(await elm, await getSharedStore("productStylEditedName"))
 
   }
 
-  // async  validateCWStdEditedProduct() {
-  //   const ilgProd = await getSharedStore("HDS_product_name");
-  //   const el = getWebElement("(//div[contains(@id,'xx')])[1]", ilgProd)
-  //   await expectToBeDisplayed(await el, ilgProd)
-  // }
+  async clickFlrProductEditBtn() {
+    await waitForDisappear(await homeLocators.LoadingGif);
 
+    const prodName = await getTextOfElement(await homeLocators.vendorProductSpn);
+    if (prodName)
+      await setSharedStore("flrProductNameReplaced", prodName)
 
-
+    await waitAndClick(await homeLocators.StdProductsEditBtn, "StdProductsEdit button")
+  }
 
   getData() {
     return super.testDataJson(CATALOG_DATA_FILE_NAME);

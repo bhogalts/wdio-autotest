@@ -1049,7 +1049,6 @@ When(/^the tab (.+) is clicked in the Community Home page$/, async function (Com
 })
 Then(/^the panel (.+) for (.+) tab is displayed in the Community Home page$/, async function (CommunityPanel, CommunityTab) {
     await HomePage.validatePanelForCommunityTabIsDisplayed(CommunityPanel, CommunityTab);
-
 })
 When(/^the Add New Contact link is clicked in the contact setup tab of the community home page$/, async function () {
     await HomePage.clickingOnAddNewContactLink();

@@ -145,5 +145,12 @@ When(/^clicked the Floor Plan link and open CW Details page$/, async function ()
 })
 When(/^CW Standard Products Tab is clicked$/, async function () {
   await homePage.clickCWTab();
-
 })
+When(/^Edit button for a product in Carpet is clicked$/, async function () {
+  await homePage.clickFlrProductEditBtn();
+})
+When(/^CW tab is clicked and Community Standard setup page opens, click on Edit button for first product$/, async function () {
+  await homePage.clickCWTab();
+  await homePage.clickCWProductEditBtn();
+})
+

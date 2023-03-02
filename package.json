@@ -27,6 +27,7 @@
     "test:BVT": "npx wdio run wdio.conf.js --cucumberOpts.tagExpression='@bvt'",
     "test:E2EFloor": "npx wdio run wdio.conf.js --spec .\\test\\features\\End-to-End\\E2EflooringQuote.feature",
     "test:E2ECopy_CW": "npx wdio run wdio.conf.js --spec .\\test\\features\\End-to-End\\E2EcopyCommunity.feature",
+    "test:E2E": "npx wdio run wdio.conf.js --cucumberOpts.tagExpression='@E2E'",
     "generatetestresults": "allure serve"
   },
   "author": "",
