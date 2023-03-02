@@ -26,7 +26,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n  \"builderReferenceNumber\": \"Toll Brothers\",\r\n  \"builderRegionReference\": \"NVR\",\r\n  \"communityName\": \"Tan autotest Comm28Feb\",\r\n  \"builderCommunityReferenceNumber\": \"2023022801\"\r\n}",
+					"raw": "{\r\n  \"builderReferenceNumber\": \"Toll Brothers\",\r\n  \"builderRegionReference\": \"NVR\",\r\n  \"communityName\": \"autotest tan Comm02Mar\",\r\n  \"builderCommunityReferenceNumber\": \"2023022807\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -62,7 +62,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n  \"builderReferenceNumber\": \"Toll Brothers\",\r\n  \"builderRegionReference\": \"NVR\",\r\n  \"builderFloorplanReferenceNumber\": \"Defect Test\",\r\n  \"planNumber\": \"Plan 1\",\r\n  \"planName\": \"Yuki Plan 1\",\r\n  \"squareFootage\": 1,\r\n  \"builderCommunityReferenceNumber\": \"64830000\"\r\n}",
+					"raw": "{\r\n  \"builderReferenceNumber\": \"Toll Brothers\",\r\n  \"builderRegionReference\": \"NVR\",\r\n  \"builderFloorplanReferenceNumber\": \"TollBroBuildrRefNum9909 autTest\",\r\n  \"planNumber\": \"032023\",\r\n  \"planName\": \"Tan flrPlan001\",\r\n  \"squareFootage\": 1200,\r\n  \"builderCommunityReferenceNumber\": \"2023022807\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
