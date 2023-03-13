@@ -757,12 +757,24 @@ module.exports = {
         }
     },
 
+    consoleLog(text = "") {
+        return console.log(text, 'timestamp:' + new Date().getTime())
+    },
+
+    getTimeStamp() {
+        return new Date().getTime();
+    },
+    getPreviousMonthShort() {
+        const date = new Date(Date.now());
+        //date.getMonth()
+        date.setMonth(date.getMonth() - 1)
+        return date.toLocaleString('en-US', { month: 'short' }); // {month:'long'}  // Feb
+    },
     waitUntilElementIsEnabled: async function (element, elementLabel, wait = (2 * WAIT_UNTIL_TIMEOUT)) {
         try {
-            await browser.waitUntil(
-                async () => {
-                    (await element.isEnabled())
-                },
+            await browser.waitUntil(async () => {
+                (await element.isEnabled())
+            },
                 {
                     timeout: wait,
                     timeoutMsg: "Element" + elementLabel + " is not enabled even after " + wait

@@ -55,6 +55,7 @@ import {
   sendKeysSetValue,
   getSharedStore,
   executeJS,
+  getPreviousMonthShort,
 
 } from "../helpers/customcommands";
 
@@ -2327,14 +2328,22 @@ class HomePage extends BasePage {
       await waitForDisappear(await homeLocators.LoadingGif);
       await (await homeLocators.openButton2).waitForExist()
 
-      const openButtons = (await homeLocators.openButton2Count).length
-      const randInt = randomIntFromInterval(1, openButtons) // 1 to openButtons
-      const webElm = await getWebElement(homeLocators.openButton2Loc, randInt)
+      const opnbtn = await this.openButtonRandomly();
 
-      await waitAndClick(await webElm, "Open button");
+      await waitAndClick(await opnbtn.webElm, opnbtn.randInt + " Open button");
     } catch (error) {
       console.error(error);
     }
+  }
+
+  async openButtonRandomly() {
+    const openButtons = (await homeLocators.openButton2Count).length;
+    const randInt = randomIntFromInterval(1, openButtons); // 1 to openButtons
+    const webElm = await getWebElement(homeLocators.openButton2Loc, randInt);
+    return {
+      "webElm": webElm,
+      "randInt": randInt
+    };
   }
 
   async createNewDesignExtra(serviceOffering, dt) {
@@ -3488,15 +3497,21 @@ class HomePage extends BasePage {
   async setValueToCommunitiesSearchBox(Community_Name = "westford 3s") {
     if (!(await urlContainStr("dm__standard_product_editor"))) {
       const strComm = await browser.sharedStore.get("commTitleSmall")
-      console.log('strComm', strComm);
+      //console.log('strComm', strComm);
+
       if (strComm)
         await sendKeys(await this.searchBox, strComm, strComm);
-      else
-        await sendKeys(await this.searchBox, Community_Name, Community_Name);
+      else {
+        if (Community_Name != "westford 3s")
+          Community_Name = getPreviousMonthShort()
 
+        await sendKeys(await this.searchBox, Community_Name, Community_Name);
+      }
       await waitAndClick(await this.searchGo, "search go");
       //await waitForDisappear(await homeLocators.LoadingGif);
-      await waitAndClick(await this.openButton2, "open button");
+
+      const elm = await this.openButtonRandomly();
+      await waitAndClick(elm.webElm, "open button");
       if (!strComm)
         await setSharedStore("commTitleSmall", await getTextOfElement(await homeLocators.commTitleSmall))
 
