@@ -1562,6 +1562,8 @@ export default {
     get flooringVendorDd() {
         return $("//strong[normalize-space()='Vendor']/following-sibling::select")
     },
+
+
     get flooringVendorOptionDd() {
         return $("(//strong[normalize-space()='Vendor']/following-sibling::select/option[not(normalize-space()='NO PRODUCT')][not(normalize-space()='All Vendors')])[1]")
     },
@@ -1620,10 +1622,12 @@ export default {
     get prodColorsfirstRd() {
         return $(`(//div[contains(@class,'added-product')]//div[@class='col-md-4']//input[(@type='radio')])[1]`)
     },
+    get CWfirstColoursRd() {
+        return $(`(//input[@class='radioWarning'])[1]`)
+    },
     get firstColoursrd() {
         return $(`(//input[@type='radio'])[34]`)
     },
-
     get productdColorRd() {
         return $(`(//input[contains(@class,'radioWarning')])[1]`)
     },
@@ -1646,18 +1650,18 @@ export default {
         return $(`//div[@id='flooring_products']//label[@class='toggle-checkbox']//input[@type='checkbox']`)
     },
     get noProductsChosenLbl() {
-        return $(`//span[contains(text(),'No products chosen.')][not(contains(@style,'display: none'))]`)
-    },
-    get CW_noProductsChosenLbl() {
         return $(`//div[@id='cw_products']//span[contains(text(),'No products chosen.')][not(contains(@style,'display: none'))]`)
     },
 
     get editProductsFlrTakeOffBtn() {
         return $(`(//a[@title='Edit Products'])[2]`)
     },
-    // get tileRecProductChk() {
-    //     return $(`(//input[@type='checkbox'])[12]`)
-    // },
+    get CW_edit1Btn() {
+        return $(`(//div[@id='cw_products']//a[@title='Edit'])[1]`)
+    },
+    get CW_venderSpn() {
+        return $(`(//div[@id='cw_products']//span[contains(text(),'Vendor:')])[1]/following-sibling::span`)
+    },
     get tileRecTan_TeakChk() {
         return $(`(//table[@class='applyproductstable']//span[contains(normalize-space(),'tan_teak')])/preceding-sibling::input`)
     },

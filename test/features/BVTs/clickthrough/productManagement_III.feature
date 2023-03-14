@@ -27,7 +27,7 @@ Feature: HDS Product_Management_III Test-Suite
 		Then a new Product "tan_teak" is searched and Saved to the standard products in Tile Rectangle category in Flooring
 		Examples:
 			| Community_Name |
-			| jan            |
+			| feb            |
 
 	# Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW )
 	@E2EP @productManagement @wip
@@ -40,7 +40,7 @@ Feature: HDS Product_Management_III Test-Suite
 		Then a new Product "tan_teak" is searched and Saved to the standard products in Tile Rectangle category in CW
 		Examples:
 			| Community_Name |
-			| jan            |
+			| feb            |
 
 	@E2EP @productManagement @wip
 	Scenario: PM_III_04_Add_Product_in_TakeOff_For_Flooring
@@ -50,7 +50,7 @@ Feature: HDS Product_Management_III Test-Suite
 		When edit products for Flooring TakeOffs for Entry room and Save the product
 		Examples:
 			| Community_Name |
-			| jan            |
+			| feb            |
 
 	@E2EP @productManagement @wip
 	Scenario: PM_III_05_Add_Product_in_TakeOff_For_CW
@@ -60,7 +60,7 @@ Feature: HDS Product_Management_III Test-Suite
 		When edit products for CW TakeOffs for Bath room and Save the product
 		Examples:
 			| Community_Name |
-			| jan            |
+			| feb            |
 
 	# Edit the HDS only product
 	# Edit a key element >
@@ -89,7 +89,7 @@ Feature: HDS Product_Management_III Test-Suite
 		Then validate the edited Product is listed in CW Standards with New ILG_Product_No
 		Examples:
 			| Community_Name |
-			| jan            |
+			| feb            |
 
 	@E2EP @productManagement @wip
 	Scenario: PM_III_09_Validate_The_Product_Name_in_TakeOffs_For_The_Edited_Product_For_Flooring_and_CW
@@ -101,28 +101,27 @@ Feature: HDS Product_Management_III Test-Suite
 		Then validate the edited Product name is listed in Bath room in CW TakeOffs
 		Examples:
 			| Community_Name |
-			| jan            |
+			| feb            |
 
 
 	# Need to do this for flooring and CW
 	# Community > Standard setup > Edit
 	# Select a different product. Select a new default
 	# Verify existing take-offs . They have changed their standard products and defaults,
-	@E2EP @productManagement @wip1
-		
+	@E2EP @productManagement @wip
 	Scenario: PM_III_10_Replace_a_Standard_Product_and_Verify_in_Flooring_and_CW_TakeOffs
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Standards Setup link under Community Management
 		When Edit button for a product in Carpet is clicked
 		Then Search Product modal is opened with Suitability and Category dropdown options are locked
-		Then select a product Vendor from the dropdown option other than added Standard product, a non HDS product
+		Then select a "Flooring" product Vendor from the dropdown option other than added Standard product, a non HDS product
 		Then select a product color and enter NSI and Sell prices and Save Standards
 		Examples:
 			| Community_Name |
-			| jan            |
+			| feb            |
 
-	@E2EP @productManagement @wip1
+	@E2EP @productManagement @wip
 	Scenario: PM_III_11_Validate_The_Product_Name_in_TakeOffs_For_The_Edited_Product_For_Flooring_and_CW
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -130,17 +129,17 @@ Feature: HDS Product_Management_III Test-Suite
 		Then validate the replaced Product name is listed in Flooring TakeOffs
 		Examples:
 			| Community_Name |
-			| jan            |
+			| feb            |
 
 	@E2EP @productManagement @wip1
 	Scenario: PM_III_12_Set_Product_as_a_Standard_Product_For_CW
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Standards Setup link under Community Management
-		When CW tab is clicked and Community Standard setup page opens, click on Edit button for first product
-		Then Search Product modal is opened with Suitability and Category dropdown options are locked
-		Then select a product Vendor from the dropdown option other than added Standard product, a non HDS product
-		Then select a product color and Save Standards
+		When CW tab is clicked and Community Standard setup page opens, click Edit button for first product
+		# When Edit button for a CW product is clicked
+		Then select a "CW" product Vendor from the dropdown option other than added Standard product, a non HDS product
+		Then select a CW product color and Save Standards
 		Examples:
 			| Community_Name |
-			| jan            |
+			| feb            |

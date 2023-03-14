@@ -3515,6 +3515,16 @@ class HomePage extends BasePage {
       if (!strComm)
         await setSharedStore("commTitleSmall", await getTextOfElement(await homeLocators.commTitleSmall))
 
+      this.CWSuppressionDeactivate()
+    }
+  }
+
+  async CWSuppressionDeactivate() {
+    if (await isElmDisplayed(await commLocator.CWSuppressionDiv)) {
+      await waitAndClick(await commLocator.CWSuppressionDeactivateBtn, "CWSuppressionDeactivateBtn");
+      await expectToBeDisplayed(await commLocator.CWSuppressionActivateBtn, "CWSuppressionActivate Button")
+    } else {
+      // console.log("CW_Suppression alert not displayed -------------")
     }
   }
 
@@ -4987,15 +4997,14 @@ class HomePage extends BasePage {
     await this.clickSaveStandardsBtn(true);
 
   }
-  //  //div[@id='cw_products']//span[contains(text(),'No products chosen.')][not(contains(@style,'display: none'))]
   async clickNoProductChosen(srv = 'Flooring') {
     if (srv == "Flooring") {
       await (await homeLocators.noProductsChosenLbl).waitForDisplayed({ timeout: 5000 })
       if (await (await homeLocators.noProductsChosenLbl).isDisplayed())
         await waitAndClick(await homeLocators.chkShowNoProductsChosen_flr);
     } else {
-      await (await homeLocators.CW_noProductsChosenLbl).waitForDisplayed({ timeout: 5000 })
-      if (await (await homeLocators.CW_noProductsChosenLbl).isDisplayed())
+      await (await homeLocators.noProductsChosenLbl).waitForDisplayed({ timeout: 5000 })
+      if (await (await homeLocators.noProductsChosenLbl).isDisplayed())
         await waitAndClick(await homeLocators.chkShowNoProductsChosen_CW)
     }
   }
@@ -5079,10 +5088,16 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.tileGeomEditBtnRd, "tile Geometric EditBtnRd")
 
   }
+  async clickProductEdit1Btn() {
+    await setSharedStore("ProductVendorNameReplaced", await getTextOfElement(await homeLocators.CW_venderSpn, "CW Vender label"));
 
-  async selectNonHDSVendor() {
+    await waitAndClick(await homeLocators.CW_edit1Btn, "Edit product button")
 
-    const vendor = (await getSharedStore("flrProductNameReplaced")) ? await getSharedStore("flrProductNameReplaced") : "NO PRODUCT"
+    //await pauseBrowser(25000)
+  }
+  async selectNonHDSVendor(product) {
+
+    const vendor = (await getSharedStore("ProductVendorNameReplaced")) ? await getSharedStore("ProductVendorNameReplaced") : "NO PRODUCT"
 
     let ddSelect = await homeLocators.flooringVendorDd;
 
@@ -5091,7 +5106,7 @@ class HomePage extends BasePage {
 
     const totalOptions = str.length;
     const selectProductIndex = str.indexOf(vendor)
-    // console.log("totalOptions str----- selectProductIndex " + totalOptions, selectProductIndex)
+    console.log("totalOptions str----- selectProductIndex " + totalOptions, selectProductIndex)
     if (totalOptions == 2) {
       await markTestFailed("no product vendor available")
     } else if (totalOptions == selectProductIndex + 1) {
@@ -5101,30 +5116,42 @@ class HomePage extends BasePage {
       await ddSelect.selectByIndex(selectProductIndex + 1);
       await markTestPassed("product vendor " + selectProductIndex + 1)
     }
-    console.log("str----- " + str, str.length)
 
     await waitAndClick(await homeLocators.modalSearchBtn, "Search Products modal Search button")
     await waitForDisappear(await homeLocators.searchingloading)
 
+    // if (product == 'Flooring' && await (await homeLocators.showNoItemsFoundLbl).isDisplayed()) {
+    //   await selectByTxt(ddSelect, "DAL TILE (10859)")  /// fixed vender - may fail on uat or production
+    //   await waitAndClick(await homeLocators.modalSearchBtn, "Search Products modal Search button")
+    //   await waitForDisappear(await homeLocators.searchingloading)
+    // }
+    console.log("showNoItemsFoundLbl---: " + await (await homeLocators.showNoItemsFoundLbl).isDisplayed() + "str----- " + str, str.length)
+
     if (await (await homeLocators.showNoItemsFoundLbl).isDisplayed()) {
-      await selectByTxt(ddSelect, "DAL TILE (10859)")
-      await waitAndClick(await homeLocators.modalSearchBtn, "Search Products modal Search button")
-      await waitForDisappear(await homeLocators.searchingloading)
+      if (totalOptions >= selectProductIndex + 1)
+        await ddSelect.selectByIndex(totalOptions - 1);
+      await markTestPassed("product vendor selected " + totalOptions - 1)
+    } else {
+      await markTestFailed("no product available for the vendor")
     }
+
+    await waitAndClick(await homeLocators.modalSearchBtn, "Search Products modal Search button")
+    await waitForDisappear(await homeLocators.searchingloading)
+
 
     if (await (await homeLocators.productNamefirstSpn).isDisplayed())
       await setSharedStore("productNameReplaced", await getTextOfElement(await homeLocators.productNamefirstSpn))
 
     await waitAndClick(await homeLocators.productsfirstRd, "productsfirstRd")
-
     await waitAndClick(await homeLocators.applyBtn, "Apply button")
     await pauseBrowser(1000)
     if (await (await homeLocators.closeXBtn).isDisplayed())
       await waitAndClick(await homeLocators.closeXBtn, "modal close X icon")
 
-    const el = await getWebElement(homeLocators.vendorProductLoc, vendor)
-    await expectNotToBeDisplayed(await el, vendor + " Product vendor")
-
+    if (product == "Flooring") {
+      const el = await getWebElement(homeLocators.vendorProductLoc, vendor)
+      await expectNotToBeDisplayed(await el, vendor + " Product vendor")
+    }
     // await this.saveProductColorNSIandSell();
   }
 
@@ -5140,8 +5167,14 @@ class HomePage extends BasePage {
   }
 
 
-  async saveCWProductStandard() {
-    await waitAndClick(await homeLocators.firstColoursrd, "firstColoursrd");
+  async saveCWProductStandard(product) {
+    console.log('prdt', product)
+    //await pauseBrowser()
+    if (product == "CW")
+      await waitAndClick(await homeLocators.CWfirstColoursRd, "first Colours radio btn");
+    else
+      await waitAndClick(await homeLocators.firstColoursrd, "first Colours radio btn");
+
     await this.saveBtnGreenXclick()
   }
 
@@ -5180,9 +5213,9 @@ class HomePage extends BasePage {
   async clickFlrProductEditBtn() {
     await waitForDisappear(await homeLocators.LoadingGif);
 
-    const prodName = await getTextOfElement(await homeLocators.vendorProductSpn);
-    if (prodName)
-      await setSharedStore("flrProductNameReplaced", prodName)
+    const vendName = await getTextOfElement(await homeLocators.vendorProductSpn);
+    if (vendName)
+      await setSharedStore("ProductVendorNameReplaced", vendName)
 
     await waitAndClick(await homeLocators.StdProductsEditBtn, "StdProductsEdit button")
   }

@@ -214,15 +214,15 @@ Then(/^Search Product modal is opened with Suitability and Category dropdown opt
   await homePage.validateSuitabilitynCatIsDisabled();
 })
 
-Then(/^select a product Vendor from the dropdown option other than added Standard product, a non HDS product$/, async () => {
-  await homePage.selectNonHDSVendor()
+Then(/^select a (.+) product Vendor from the dropdown option other than added Standard product, a non HDS product$/, async (product) => {
+  await homePage.selectNonHDSVendor(product)
 })
 
 Then(/^select a product color and enter NSI and Sell prices and Save Standards$/, async () => {
   await homePage.saveFlrProductColorNSIandSell()
 })
-Then(/^select a product color and Save Standards$/, async () => {
-  await homePage.saveCWProductStandard()
+Then(/^select a (.+) product color and Save Standards$/, async (product) => {
+  await homePage.saveCWProductStandard(product)
 })
 
 
