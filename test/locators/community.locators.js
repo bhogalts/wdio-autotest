@@ -201,6 +201,9 @@ export default {
     get flooringTakeOffLnk() {
         return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff']")
     },
+    get flooringTakeOffStr() {
+        return ("//a[@id='_ctl0_body_lvData_ctrlxx_lnkFlooringTakeOff']")
+    },
     get flooringControlLnk() {
         return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringControl']")
     },

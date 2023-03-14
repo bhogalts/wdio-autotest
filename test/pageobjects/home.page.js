@@ -54,8 +54,7 @@ import {
   expectToBeEmpty,
   sendKeysSetValue,
   getSharedStore,
-  executeJS,
-  getPreviousMonthShort,
+  getReqdMonthShort,
 
 } from "../helpers/customcommands";
 
@@ -3503,7 +3502,7 @@ class HomePage extends BasePage {
         await sendKeys(await this.searchBox, strComm, strComm);
       else {
         if (Community_Name != "westford 3s")
-          Community_Name = getPreviousMonthShort()
+          Community_Name = getReqdMonthShort()
 
         await sendKeys(await this.searchBox, Community_Name, Community_Name);
       }
@@ -4423,7 +4422,7 @@ class HomePage extends BasePage {
 
   async clickCWTab() {
     await waitAndClick(await homeLocators.cw_tab, "cw_tab")
-    if (await (await homeLocators.noProductsChosenLbl).isDisplayed())
+    if (await (await homeLocators.CW_noProductsChosenLbl).isDisplayed())
       await waitAndClick(await homeLocators.chkShowNoProductsChosen_CW)
   }
 

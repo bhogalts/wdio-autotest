@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, expectPromiseToContainText, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getTheWindowHandles, getWebElement, getSharedStore, randomIntFromInterval } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, expectPromiseToContainText, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getTheWindowHandles, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue } from "../helpers/customcommands";
 import { default as commLocators } from "../locators/community.locators";
 import homeLocators from "../locators/home.locators";
 import BasePage from "./base.page";
@@ -836,7 +836,6 @@ class CommunityMgmt extends BasePage {
         await sendKeys(await this.commCitytxbox, "Holly Springs", "commCity")
 
     }
-
     randText(chars = 4) {
         return Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, chars);   // abja
     }
@@ -1131,9 +1130,9 @@ class CommunityMgmt extends BasePage {
 
     async CWSuppressionDeactivate() {
 
-        if (await isElmDisplayed(await this.CWSuppressionDiv)) {
+        if (await isElmDisplayed(await commLocators.CWSuppressionDiv)) {
             await waitAndClick(await commLocators.CWSuppressionDeactivateBtn, "CWSuppressionDeactivateBtn");
-            await expectToBeDisplayed(await this.CWSuppressionActivateBtn, "CWSuppressionActivate Button")
+            await expectToBeDisplayed(await commLocators.CWSuppressionActivateBtn, "CWSuppressionActivate Button")
         } else {
             // console.log("CW_Suppression alert not displayed -------------")
         }
@@ -1204,7 +1203,14 @@ class CommunityMgmt extends BasePage {
     async openfloorTakOff() {
         try {
             await waitAndClick(await this.flooringBtn, "flooring button");
-            await waitAndClick(await this.flooringTakeOffLnk, "flooring takeOffs link");
+
+            let str = await getAttributeValue(await $("//td[contains(normalize-space(),'Copy of ')]/parent::tr"), "id")
+            str = str.substring(str.indexOf("ctrl") + 4, str.indexOf("ctrl") + 5); // _ctl0_body_lvData_ctrl1_trFloorPlan
+            if (str > 0) {
+                await waitAndClick(await (await getWebElement(commLocators.flooringTakeOffStr, str)), "flooring takeOffs link " + str);
+            }
+            else
+                await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring takeOffs link 0");
 
             (await (await homeLocators.LoadingGif)).waitForDisplayed({ timeout: 10000 })
             await waitForDisappear(await homeLocators.LoadingGif);

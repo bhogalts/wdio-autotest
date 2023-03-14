@@ -1650,6 +1650,9 @@ export default {
         return $(`//div[@id='flooring_products']//label[@class='toggle-checkbox']//input[@type='checkbox']`)
     },
     get noProductsChosenLbl() {
+        return $(`//span[contains(text(),'No products chosen.')][not(contains(@style,'display: none'))]`)
+    },
+    get CW_noProductsChosenLbl() {
         return $(`//div[@id='cw_products']//span[contains(text(),'No products chosen.')][not(contains(@style,'display: none'))]`)
     },
 

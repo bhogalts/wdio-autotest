@@ -507,7 +507,7 @@ module.exports = {
             allureReporter.addStep(elementLabel + ' not displayed as expected', await getScreenshot(), 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is present', await getScreenshot(), 'failed');
-           // throw new ElementNotFoundError(elementLabel + ' Element Is Present ');
+            // throw new ElementNotFoundError(elementLabel + ' Element Is Present ');
         }
     },
 
@@ -764,10 +764,11 @@ module.exports = {
     getTimeStamp() {
         return new Date().getTime();
     },
-    getPreviousMonthShort() {
+    getReqdMonthShort() {
         const date = new Date(Date.now());
-        //date.getMonth()
-        date.setMonth(date.getMonth() - 1)
+        // date.getMonth()
+          date.setMonth(date.getMonth())  // for production - devops
+       // date.setMonth(date.getMonth() - 2) // for dev-local
         return date.toLocaleString('en-US', { month: 'short' }); // {month:'long'}  // Feb
     },
     waitUntilElementIsEnabled: async function (element, elementLabel, wait = (2 * WAIT_UNTIL_TIMEOUT)) {
