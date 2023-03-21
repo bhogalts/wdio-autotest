@@ -421,6 +421,15 @@ module.exports = {
         }
     },
 
+    expectApiRetrunSuccessStatus: async function (res, num) {
+        try {
+            chaiExpect(res).to.have.status(num)
+            allureReporter.addStep("api response: " + res.status, "", 'passed');
+        } catch (error) {
+            allureReporter.addStep(error + " | api response: " + res.status, "", 'failed');
+        }
+    },
+
     expectToBeEnabled: async function (element, elementLabel) {
         let status = false;
         try {
@@ -543,6 +552,24 @@ module.exports = {
             allureReporter.addStep(text + " is not displayed as expected", await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep('expectToNotToContainText, error.message: ' + error, await getScreenshot(), 'failed');
+        }
+    },
+    expectStatusToBeOK: async function (title, str) {
+        try {
+            chaiExpect(title).to.be.equal(str);
+            allureReporter.addStep('response Status: ' + title, "", 'passed');
+        } catch (error) {
+            allureReporter.addStep('expectStatusToBeOK, error.message: ' + error.message, await getScreenshot(), 'failed');
+        }
+    },
+
+
+    expectStatusContains: function (status, str) {
+        try {
+            chaiExpect(status).contains(str);
+            allureReporter.addStep(str + ' validated', "", 'passed');
+        } catch (error) {
+            allureReporter.addStep('expectStatusToContain, error.message: ' + error.message, getScreenshot(), 'failed');
         }
     },
 
@@ -767,8 +794,8 @@ module.exports = {
     getReqdMonthShort() {
         const date = new Date(Date.now());
         // date.getMonth()
-          date.setMonth(date.getMonth())  // for production - devops
-       // date.setMonth(date.getMonth() - 2) // for dev-local
+        date.setMonth(date.getMonth() - 2)  // for production - devops
+        // date.setMonth(date.getMonth() - 2) // for dev-local
         return date.toLocaleString('en-US', { month: 'short' }); // {month:'long'}  // Feb
     },
     waitUntilElementIsEnabled: async function (element, elementLabel, wait = (2 * WAIT_UNTIL_TIMEOUT)) {

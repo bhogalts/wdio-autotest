@@ -224,6 +224,9 @@ Then(/^select a product color and enter NSI and Sell prices and Save Standards$/
 Then(/^select a (.+) product color and Save Standards$/, async (product) => {
   await homePage.saveCWProductStandard(product)
 })
+Then(/^open new (.+) community created using hdsApi$/, async (community) => {
+  await homePage.setValueToCommunitiesSearchBox(community);
+})
 
 
 // Then(/^xxxx$/, async () => {
