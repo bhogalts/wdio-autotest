@@ -22,6 +22,8 @@ global.downloadDir = path.join(__dirname, './Reports/downloads')
 
 var browserService = 'geckodriver';
 var baseUrlapi = 'https://api-uat.homedesignsystems.com/';
+let v2apiEndPoint = 'https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/';
+
 let testBrowser = 'firefox';  //  firefox  | chrome
 if (testBrowser === 'firefox') {
     browserService = 'geckodriver'
@@ -42,6 +44,7 @@ exports.config = {
     outputDir: path.join(__dirname, './test/logs'),
     bail: 0,
     baseUrl: baseUrl,
+    v2apiEndPoint: v2apiEndPoint,
     waitforTimeout: 30000,
     connectionRetryTimeout: 30000,
     connectionRetryCount: 3,

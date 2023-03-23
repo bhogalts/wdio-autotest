@@ -785,7 +785,11 @@ module.exports = {
     },
 
     consoleLog(text = "") {
-        return console.log(text, 'timestamp:' + new Date().getTime())
+        console.log(new Date().getTime() + ' - ' + '\x1b[36m%s\x1b[0m', text)  /// in cyan collor
+    },
+
+    consoleError(text = "") {
+        console.error(new Date().getTime() + ' - ' + '\x1b[33m%s\x1b[0m', text) // yellow color
     },
 
     getTimeStamp() {

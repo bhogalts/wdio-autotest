@@ -3488,14 +3488,14 @@ class HomePage extends BasePage {
   async clickingOnCommunitiesCMLink() {
 
     if (!(await urlContainStr("dm__standard_product_editor"))) {
-      await waitForDisappear(await homeLocators.LoadingGif);
+      //await waitForDisappear(await homeLocators.LoadingGif);
       await waitAndClick(await this.commmunitiesCM, "commmunities link in CommMgmt");
     }
   }
 
   async setValueToCommunitiesSearchBox(Community_Name = "westford 3s") {
     if (!(await urlContainStr("dm__standard_product_editor"))) {
-      const strComm = await browser.sharedStore.get("commTitleSmall")
+      const strComm = await getSharedStore("commTitleSmall")
       //console.log('strComm', strComm);
 
       if (strComm)
@@ -3508,6 +3508,8 @@ class HomePage extends BasePage {
       }
       await waitAndClick(await this.searchGo, "search go");
       //await waitForDisappear(await homeLocators.LoadingGif);
+      if (strComm)
+        await expectToBeDisplayed(await $(`//td[normalize-space()='${strComm}']`), strComm)
 
       const elm = await this.openButtonRandomly();
       await waitAndClick(elm.webElm, "open button");

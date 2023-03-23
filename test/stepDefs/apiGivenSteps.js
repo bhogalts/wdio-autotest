@@ -1,22 +1,36 @@
 import { Given } from "@cucumber/cucumber";
-import { consoleLog } from "../helpers/customcommands";
+import { consoleError, consoleLog, pauseBrowser } from "../helpers/customcommands";
 import apiPage from "../pageobjects/hds.api";
 
 let jsonData = require('../data/api/getToken.json')
 
 Given(/^create a community using hds-api$/, async function () {
     try {
-        await browser.call(async () => {
-            let res = await apiPage.createCommunity();
-            // res = res.json();
-            console.log("res000data-----------------------------------:" + res);
+        let token = await browser.call(async () => {
+            await apiPage.validateToken();
         })
+        consoleLog("token api wait0")
+        await pauseBrowser(8000) // required
+        consoleLog("token api wait1")
+
+        let res = await browser.call(async () => {
+            return await apiPage.createCommunity();
+        })
+        consoleLog("resGiven: " + res);
     } catch (error) {
-        console.error("error------------------------: " + error)
+        consoleError("error:  " + error)
     }
 })
 
-Given(/^update an (.+) community api request$/, async function (existing) {
+Given(/^update an ([^"].+) community api request$/, async function (existing) {
+
+    let token = await browser.call(async () => {
+        await apiPage.validateToken();
+    })
+    consoleLog("token api wait0")
+    await pauseBrowser(8000) // required
+    consoleLog("token api wait1")
+
     await browser.call(async () => {
         const res = await apiPage.updateCommunity("community", existing)
         consoleLog(res);
@@ -35,5 +49,5 @@ Given(/^create a new authtoken with Token api$/, async function () {
         return await apiPage.createToken()
     })
 
-    console.log(res);
+    //  console.log(res);
 })

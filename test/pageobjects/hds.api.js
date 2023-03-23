@@ -1,17 +1,16 @@
 import { timeStamp } from 'console';
 import { config } from '../../wdio.conf';
-import { consoleLog, expectStatusContains, expectStatusToBeOK, getSharedStore, markTestFailed, markTestPassed, setSharedStore } from '../helpers/customcommands';
+import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, getSharedStore, markTestFailed, markTestPassed, pauseBrowser, setSharedStore } from '../helpers/customcommands';
 import BasePage from './base.page';
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
 import authConfig from '../data/api/hdsAPI.json';
+const { parse, stringify, toJSON, fromJSON } = require('flatted');
 
 ////AXIOS GLOBALS
-axios.defaults.headers.common['Authorization'] = authConfig.authToken;
 axios.defaults.headers.common['Content-Type'] = 'application/json'
 axios.defaults.headers.common['connection'] = 'keep-alive'
-//axios.defaults.baseURL['url'] = 'https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/'
 
 class AxiosAPI {
 
@@ -19,101 +18,108 @@ class AxiosAPI {
    //    return await axios.get(endPoint)
    // }
 
-   async createCommunity(url = "community") {
-      // const config = {
-      //    headers: {
-      //       Authorization: "bearer" + authToken
-      //    }
-      // };
+   async validateToken() {
       const jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
-      //console.log('jsondoc', jsonDoc);
-      await this.jsonReader(jsonDoc, async (err, fileData) => {
-         if (err) {
-            console.log(err);
-         } else {
-            const authTokenExpirationTime = 1800;
-            const currentime = (new Date().getTime() / 1000)  // in sec // 1679402757
-            // console.log("fileData----------------", fileData);
 
-            // console.log("currentime", currentime);
-            // console.log('fileData.tokenGenetrateTime----------------', parseInt(fileData.tokenGenetrateTime));
-            // console.log("parseInt(authTokenExpirationTime)-------------", parseInt(authTokenExpirationTime));
-            // console.log("sum-------------", parseInt(fileData.tokenGenetrateTime) + parseInt(authTokenExpirationTime))
+      return this.jsonReader(jsonDoc, async (err, fileData) => {
+         if (err) {
+            consoleLog(err);
+         } else {
+            const authTokenExpirationTime = 1740;  // 29 min- 30min - - 1 min
+            const currentime = (new Date().getTime() / 1000)  // in sec // 1679402757
 
             if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(authTokenExpirationTime))) {
-               await this.createToken()
-               //console.log("fileData.authToken", fileData.authToken)
-               console.log("fileData.tokenGenetrateTime", fileData.tokenGenetrateTime)
+               let sts = await this.createToken('auth/token', "token_expired")
+               return sts;
             } else {
-               console.log("token is valid");
+               consoleLog("token_is_valid");
+               return true;
             }
          }
       })
+   }
 
-      let communityName = "apiTest tan CommMar230321005";
-      const builderCommunityReferenceNumber = 20230321005;
-      await setSharedStore("commTitleSmall", communityName)
-
-      console.log("authToken00 --------------: " + axios.defaults.headers.common['Authorization']);
-      // if (editComm)
-      //    communityName = communityName + 'edit_' + randomNum()
+   async createCommunity(url = "community") {
       try {
-         console.log("createCommunity post call------------------------------")
+         let communityName = "apiTest tan CommMar230323006";
+         const builderCommunityReferenceNumber = 20230323006;
+         await setSharedStore("commTitleSmall", communityName)
+         const callConfig = {
+            headers: {
+               Authorization: authConfig.authToken
+            }
+         };
+
+         consoleLog("createCommunity post call")
+
          const res = await axios.post(config.v2apiEndPoint + url, {
             "builderReferenceNumber": "Taylor Morrison",
             "builderRegionReference": "NC",
             "communityName": communityName,
             "builderCommunityReferenceNumber": builderCommunityReferenceNumber
-         })
+         },
+            callConfig
+         )
 
-         console.log("res00----------------------: " + JSON.stringify(res.response));
-         console.log("res00----------------------: " + JSON.stringify(res.data));
-         console.log("res00----------------------: " + JSON.stringify(res._headers));
-         //, res.status + '|' + res.statusText
+         // consoleLog("JSONres00_res.status-----: " + JSON.stringify(res.status));
+         // consoleLog("JSONres00_headers---------: " + JSON.stringify(res.headers));
+         // consoleLog("JSONres00_config---------: " + JSON.stringify(res.config));
+         // consoleLog("JSONres00_request---------: " + JSON.stringify(res.request));
+         consoleLog("JSONres00_data---------: " + JSON.stringify(res.data));
+
          await setSharedStore("apiResponseStatus", res.status)
 
          expectStatusContains(res.statusText, "OK")
          //await markTestPassed("COMMUNITY api response")
-         // console.log('response.data ---------' + JSON.stringify(res));
+         // consoleLog('response.data ---------' + JSON.stringify(res));
 
          return res.status;
 
       } catch (error) {
-         console.error('response error --------- ' + error);
-         console.error('response.data ---------' + JSON.stringify(error.response.data));
-         console.error("response.status---------" + error.response.status);
+         consoleError('Err_response error --------- ' + stringify(error));
+         consoleError('Err_response.data ---------' + JSON.stringify(error.response.data));
+         consoleError("Err_response.status---------" + error.response.status);
          await markTestFailed(JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status)
          return error.response.status;
       }
    }
 
-   async updateCommunity(url) {
-
-      let communityName = "apiTest tan Comm03Mar031609 edit01"
-      const builderCommunityReferenceNumber = 2023022031609
-      await setSharedStore("commTitleSmall", communityName)
-
+   async updateCommunity(url = 'community', existing) {
       try {
-         // console.log("in post call")
+         let communityName = "apiTest tan Comm03Mar23006 edit03"
+         const builderCommunityReferenceNumber = 20230323006
+         await setSharedStore("commTitleSmall", communityName)
+
+         const callConfig = {
+            headers: {
+               Authorization: authConfig.authToken
+            }
+         };
+         consoleLog("updateCommunity call")
          const response = await axios.post(config.v2apiEndPoint + url, {
             "builderReferenceNumber": "Taylor Morrison",
             "builderRegionReference": "NC",
             "communityName": communityName,
             "builderCommunityReferenceNumber": builderCommunityReferenceNumber
          },
-            //  config
+            callConfig
          )
          await setSharedStore("apiResponseStatus", response.status)
          expectStatusContains(response.statusText, "OK")
          await markTestPassed("COMMUNITY api response")
 
-         //console.log(response);
+         consoleLog("updateCommunity res.status:--- " + response.status);
+         return response.status;
 
       } catch (error) {
-         await markTestFailed("COMMUNITY api failed")
-         console.error(error);
+
+         consoleError("Err_response.status---------" + error.response);
+         await markTestFailed("updateCommunity api status: " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status)
+         return error.response.status;
       }
+
    }
 
    async createFloorPlanForCommunity(url) {
@@ -122,7 +128,7 @@ class AxiosAPI {
             "builderReferenceNumber": "Taylor Morrison",
             "builderRegionReference": "NC",
             "builderFloorplanReferenceNumber": "TM_BuilderRefNo_031601",
-            "planNumber": "2023031601",
+            "planNumber": "20230322001",
             "planName": "AutoTan flrPlan09",
             "squareFootage": 1800,
             "builderCommunityReferenceNumber": "2023022031601"
@@ -140,54 +146,62 @@ class AxiosAPI {
       }
    }
 
-   async createToken(url = "auth/token") {
+   async createToken(url = "auth/token", token) {
       try {
-         console.log("createToken call -url-----: ", config.v2apiEndPoint + url);
+         consoleLog("createToken call--- " + token);
+
          const response = await axios.post(config.v2apiEndPoint + url, {
             grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
             assertion: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL0hEU0FQSS5pbnRlcmlvcmxvZ2ljZ3JvdXAuY29tIiwic3ViIjoiNGdidGwzMG0xMjM0NTE2OWNhYmNkZWZnaCIsImF1ZCI6Imh0dHBzOi8vSERTQVBJLmludGVyaW9ybG9naWNncm91cC5jb20iLCJpYXQiOiIxNjc1MjY5NDg3IiwiZXhwIjoiMTcwMTE4OTQ4NyJ9.S8rMyq2dp6tbS_Ov0KBS1PhCY2pMjpUuTz6oO9W9m_c"
          },
-            //config
+            //callConfig
          )
+
+         consoleLog("tokenApi response.status: " + response.status)
+
          await setSharedStore("apiResponseStatus", response.status)
+
          expectStatusContains(response.statusText, "OK")
-         await markTestPassed("TOKEN api response")
-         console.log(response.data);
+         await markTestPassed("TOKEN api response: " + response.statusText)
+         //consoleLog("createtoken api response data: " + JSON.stringify(response.data));
 
+         if (response.status == 200) {
+            const jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
+            //consoleLog('jsondoc', jsonDoc);
+            this.jsonReader(jsonDoc, (err, fileData) => {
+               if (err) {
+                  consoleError(err);
+               } else {
+                  //const authTokenExpirationTime = 1800;
+                  const currentime = (new Date().getTime() / 1000)  // in sec
 
-         const jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
-         //console.log('jsondoc', jsonDoc);
-         await this.jsonReader(jsonDoc, async (err, fileData) => {
-            if (err) {
-               console.log(err);
-            } else {
-               //const authTokenExpirationTime = 1800;
-               const currentime = (new Date().getTime() / 1000)  // in sec
+                  fileData.authToken = response.data.token;
+                  fileData.tokenGenetrateTime = currentime; // current time in sec -- 30 min = 1800 sec
 
-               fileData.authToken = response.data.token;
-               fileData.tokenGenetrateTime = currentime; // current time in sec -- 30 min = 1800 sec
-
-               console.log("authToken saved ", fileData.authToken)
-               console.log("new tokenGenetrateTime", fileData.tokenGenetrateTime)
-
-               axios.defaults.headers.common['Authorization'] = response.data.token;
-
-               fs.writeFile(jsonDoc, JSON.stringify(fileData, null, 2), err => {
-                  if (err)
-                     console.error(err);
-               })
-            }
-         })
-         return response.data.token;
+                  consoleLog("authToken saved: " + (fileData.authToken).slice(-10))
+                  //consoleLog("new tokenGenetrateTime: " + fileData.tokenGenetrateTime)
+                  fs.writeFile(jsonDoc, JSON.stringify(fileData, null, 2), (err) => {
+                     if (err)
+                        consoleError(err);
+                     else {
+                        consoleLog('writeFile done')
+                        return response.status;
+                     }
+                  })
+               }
+            })
+         } else {
+            return response.status; /// non-200 
+         }
 
       } catch (error) {
-         await markTestFailed("TOKEN api failed")
+         await markTestFailed("TOKEN api failed Status:" + response.status)
          console.error(error);
       }
    }
 
    async validateAapiResponseStatus() {
-      consoleLog("apiResponseStatus-------------------: " + await getSharedStore('apiResponseStatus'))
+      consoleLog("apiResponseStatus:------ " + await getSharedStore('apiResponseStatus'))
       if (await getSharedStore('apiResponseStatus') == 200) {
          await expectStatusToBeOK(await getSharedStore('apiResponseStatus'), 200)  // 200 OK
          await markTestPassed(await getSharedStore('apiResponseStatus'))
@@ -195,7 +209,7 @@ class AxiosAPI {
          await markTestFailed("status " + await getSharedStore('apiResponseStatus'))
    }
 
-   async jsonReader(filePath, cback) {
+   jsonReader(filePath, cback) {
       fs.readFile(filePath, 'utf-8', (err, fileData) => {
          if (err) {
             return cback && cback(err)
