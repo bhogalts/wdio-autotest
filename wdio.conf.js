@@ -11,7 +11,7 @@ const request = pactum.request;
 const response = pactum.response;
 
 
-const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results', './projDocs/flrQuote', './projDocs/cwQuote']
+const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results', './projDocs/flrQuote', './projDocs/cwQuote', './test/logs']
 
 global.downloadDir = path.join(__dirname, './Reports/downloads')
 
