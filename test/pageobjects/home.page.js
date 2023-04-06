@@ -55,6 +55,8 @@ import {
   sendKeysSetValue,
   getSharedStore,
   getReqdMonthShort,
+  isChecked,
+  consoleLog,
 
 } from "../helpers/customcommands";
 
@@ -1193,7 +1195,7 @@ class HomePage extends BasePage {
   get closeSecBtn() {
     return $("(//button[normalize-space()='Close'])[2]");
   }
-  get aCloseBtn() {
+  get ancBtn() {
     return $("//a[@type='button']");
   }
   get cCloseBtn() {
@@ -1667,8 +1669,8 @@ class HomePage extends BasePage {
         break;
 
       case 'SpecialityItems':
-        await scrollIntoViewfn(await this.aCloseBtn);
-        await waitAndClick(await this.aCloseBtn, "SpecialityItems modal Close button");
+        await scrollIntoViewfn(await this.ancBtn);
+        await waitAndClick(await this.ancBtn, "SpecialityItems modal Close button");
         break;
 
       case 'NewEdgeType':
@@ -3493,26 +3495,35 @@ class HomePage extends BasePage {
     }
   }
 
-  async setValueToCommunitiesSearchBox(Community_Name = "westford 3s") {
-    if (!(await urlContainStr("dm__standard_product_editor"))) {
-      const strComm = await getSharedStore("commTitleSmall")
-      //console.log('strComm', strComm);
+  async setValueToCommunitiesSearchBox(communityName = "Westford 3s PH 2") {
 
+    //consoleLog("communityName : " + communityName)
+    if (!(await urlContainStr("dm__standard_product_editor"))) {
+
+      const strComm = await getSharedStore("commTitleSmall")
+      //  consoleLog('commTitle00 :' + strComm);
       if (strComm)
         await sendKeys(await this.searchBox, strComm, strComm);
-      else {
-        if (Community_Name != "westford 3s")
-          Community_Name = getReqdMonthShort()
 
-        await sendKeys(await this.searchBox, Community_Name, Community_Name);
+      else {
+        if (communityName != "Westford 3s PH 2")
+          communityName = getReqdMonthShort()
+
+        await sendKeys(await this.searchBox, communityName, communityName);
       }
       await waitAndClick(await this.searchGo, "search go");
       //await waitForDisappear(await homeLocators.LoadingGif);
       if (strComm)
         await expectToBeDisplayed(await $(`//td[normalize-space()='${strComm}']`), strComm)
 
-      const elm = await this.openButtonRandomly();
-      await waitAndClick(elm.webElm, "open button");
+      if (communityName != "Westford 3s PH 2") {
+        const elmObj = await this.openButtonRandomly();
+        await waitAndClick(elmObj.webElm, "open button");
+      } else {
+        await waitAndClick(await homeLocators.openButton2, "open button");
+      }
+
+
       if (!strComm)
         await setSharedStore("commTitleSmall", await getTextOfElement(await homeLocators.commTitleSmall))
 
@@ -4445,6 +4456,9 @@ class HomePage extends BasePage {
     await (await homeLocators.floorPlansCM).scrollIntoView();
     await waitAndClick(await homeLocators.floorPlansCM, "floor plans CommMgmt");
   }
+  async clickfpEditBtn() {
+    await waitAndClick(await homeLocators.ancBtn, "floor plan Edit button");
+  }
 
   async clickingOnFlooringGroupLinkCM() {
     await (await this.flooringGroupLinkCM).scrollIntoView();
@@ -4475,12 +4489,20 @@ class HomePage extends BasePage {
     await waitAndClick(await this.homesiteSetup, "homesite setup link");
   }
 
+  async clickHomesiteEditButton() {
+    await waitAndClick(await homeLocators.openButtonBCW, "homesite edit button");
+  }
+  async validateHomesitePageDetails() {
+    await scrollIntoViewfn(await homeLocators.editHomesiteTitle)
+    await expectToBeDisplayed(await getTextOfElement(await homeLocators.editHomesiteTitle));
+    await markTestPassed("lot details")
+  }
   async clickingOnEditButtonInHomesiteSetupPageCM() {
     await waitAndClick(await this.editButton2, "edit button in homesite setup page");
   }
 
   async expectPageTitle(title) {
-    await waitForDisappear(await homeLocators.LoadingGif);
+    //  await waitForDisappear(await homeLocators.LoadingGif);
     await expectToHaveTitle(title);
   }
 
@@ -5219,6 +5241,16 @@ class HomePage extends BasePage {
       await setSharedStore("ProductVendorNameReplaced", vendName)
 
     await waitAndClick(await homeLocators.StdProductsEditBtn, "StdProductsEdit button")
+  }
+
+  async radioButtonChecked() {
+    const isElm = await isElmSelected(await homeLocators.readyforBuyersRadioButton2)
+    await expectToBeTrue(isElm, 'ReadyforBuyers radio button')
+  }
+
+  async validateIfDisabled() {
+    await expectToBeDisabled(await homeLocators.cboBuilder, "Builder HDS Name field")
+
   }
 
   getData() {

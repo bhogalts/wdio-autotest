@@ -323,6 +323,10 @@ export default {
     get buyerTypes() {
         return $("//a[text()='Buyer Types']");
     },
+    get editHomesiteTitle() {
+        return $("#editorType");
+    },
+    
     get openButton() {
         return $("(//button[@title='Open'][normalize-space()='Open'])[1]");
     },
@@ -1112,6 +1116,10 @@ export default {
     get floorPlansCM() {
         return $('//a[@href="/dm__floorplan_list.aspx"]');
     },
+    get floorPlansCM() {
+        return $('//a[@href="/dm__floorplan_list.aspx"]');
+    },
+
     get flooringGroupLinkCM() {
         return $('//a[@href="/dm__group_editor.aspx?Is_Proposal=0"]');
     },
@@ -1351,7 +1359,7 @@ export default {
     get closeSecBtn() {
         return $("(//button[normalize-space()='Close'])[2]");
     },
-    get aCloseBtn() {
+    get ancBtn() {
         return $("//a[@type='button']");
     },
     get cCloseBtn() {
@@ -1707,6 +1715,13 @@ export default {
     get vendorProductLoc() {
         return (`(//span[@data-bind='text: VendorName'][normalize-space()='xx'])[1]`)  // xx to be replaced
     },
+    get readyforBuyersRadioButton2() {
+        return $(`#_ctl0_body_ReadyforBuyersRadioButton2`)
+    },
+    get cboBuilder() {
+        return $(`#cboBuilder`)
+    },
+    
 
     //  get cw_tab() {
     //     return $(`xxxxspan`)

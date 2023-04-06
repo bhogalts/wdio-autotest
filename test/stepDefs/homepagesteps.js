@@ -1,5 +1,5 @@
 import { Given, When, Then } from "@cucumber/cucumber";
-import { pauseBrowser, expectToHaveTitle } from "../helpers/customcommands";
+import { pauseBrowser, expectToHaveTitle, urlContainStr } from "../helpers/customcommands";
 import buyersPage from "../pageobjects/buyers.page";
 import buyersReportsPage from "../pageobjects/buyers.reports.page";
 import HomePage from "../pageobjects/home.page";
@@ -12,7 +12,8 @@ Then(/^The appropriate settings pertaining to the (.+) should be validated$/, as
 });
 
 Given(/^HDS Home page is displayed$/, async function () {
-    await HomePage.open('/')
+    if (!(await urlContainStr("/Default.aspx")))
+        await HomePage.open('/')
     await HomePage.expectPageTitle('- HDS');
 })
 
@@ -565,7 +566,7 @@ When(/^Check the data on product editor page under Cost Table$/, async function 
     await HomePage.validateDataOnCostTable();
 })
 When(/^Check the data on product editor page under Details Table$/, async function () {
-        await HomePage.validateDataOnDetailsTable();
+    await HomePage.validateDataOnDetailsTable();
 })
 When(/^the New button in the Product list page is clicked$/, async function () {
     await HomePage.clickingOnNewButtonInProductList();
@@ -1160,6 +1161,11 @@ When(/^User clicks on Homesite Link under Community Management$/, async function
 Then(/^the Community Homesite Setup page is loaded$/, async function () {
     await HomePage.expectPageTitle('Homesite Setup - HDS');
 })
+Then(/^click the Homesite edit button to validate lot details$/, async function () {
+    await HomePage.clickHomesiteEditButton();
+    await HomePage.validateHomesitePageDetails();
+})
+
 When(/^the Edit button for the first homesite listed in the commmunity Homesite setup page is clicked$/, async function () {
     await HomePage.clickingOnEditButtonInHomesiteSetupPageCM();
 })

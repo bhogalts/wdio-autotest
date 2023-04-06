@@ -224,9 +224,22 @@ Then(/^select a product color and enter NSI and Sell prices and Save Standards$/
 Then(/^select a (.+) product color and Save Standards$/, async (product) => {
   await homePage.saveCWProductStandard(product)
 })
-Then(/^open new (.+) community created using hdsApi$/, async (community) => {
+Then(/^open new (.+) community created using hds-api$/, async (community) => {
   await homePage.setValueToCommunitiesSearchBox(community);
 })
+
+Then(/^open the floor plan details page$/, async () => {
+  await homePage.clickfpEditBtn();
+})
+
+Then(/^validate Community Ready for Buyers Status is set to Not Ready$/, async () => {
+  await homePage.radioButtonChecked()
+})
+
+Then(/^Builder HDS name field is Disabled$/, async () => {
+  await homePage.validateIfDisabled()
+})
+
 
 
 // Then(/^xxxx$/, async () => {

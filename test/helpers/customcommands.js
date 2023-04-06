@@ -31,7 +31,7 @@ module.exports = {
     closePageWindow: async function (title = "", isClose = true) {
         const handles = await browser.getWindowHandles();
         try {
-            // console.log('winhandles-------------' + handles.length)
+            // this.consoleLog('winhandles-------------' + handles.length)
             if (handles.length > 1) {
                 await browser.switchToWindow(handles[1]);
 
@@ -40,7 +40,7 @@ module.exports = {
 
                 if (isClose) {
                     await browser.closeWindow();
-                    // console.log('closePageWindow ------------- ' + isClose)
+                    // this.consoleLog('closePageWindow ------------- ' + isClose)
                     await browser.switchToWindow(handles[0]);
                     allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed')
                 }
@@ -57,7 +57,7 @@ module.exports = {
     closePageWindowUrl: async function (title = "", isClose = true) {
         const handles = await browser.getWindowHandles();
         try {
-            // console.log('handles-------------' + handles.length)
+            // this.consoleLog('handles-------------' + handles.length)
             if (handles.length > 1) {
                 await browser.switchToWindow(handles[1]);
 
@@ -67,7 +67,7 @@ module.exports = {
 
                 if (isClose) {
                     await browser.closeWindow();
-                    //console.log('closePageWindowUrl ------------- ' + isClose)
+                    //this.consoleLog('closePageWindowUrl ------------- ' + isClose)
                     await browser.switchToWindow(handles[0]);
                     allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed')
                 }
@@ -92,7 +92,7 @@ module.exports = {
         try {
             await browser.sharedStore.set(key, val)  // share-store service - added community name    
         } catch (error) {
-            console.error(error);
+            this.consoleError(error);
         }
     },
 
@@ -100,7 +100,7 @@ module.exports = {
         try {
             return await browser.sharedStore.get(key)
         } catch (error) {
-            console.error(error);
+            this.consoleError(error);
         }
     },
 
@@ -115,7 +115,7 @@ module.exports = {
             } else
                 return false;
         } catch (err) {
-            console.error(err);
+            this.consoleError(err);
         }
     },
 
@@ -130,7 +130,7 @@ module.exports = {
 
             try {
 
-                console.log(error);
+                this.consoleLog(error);
                 await browser.keys("Escape");
                 await browser.refresh();
                 await browser.acceptAlert();
@@ -201,7 +201,7 @@ module.exports = {
             return elm.indexOf("NO PRODUCT")
         }, elm)
         // node.js context - client and console are available
-        console.log(result) // outputs: 10
+        this.consoleLog(result) // outputs: 10
     },
     async javaScriptClick(element, elementLabel) {
         let jscpt = "document.querySelector(" + element + ").click()";
@@ -384,7 +384,7 @@ module.exports = {
     },
     elmIsChecked: async function (element, elementLabel) {
         try {
-            if (await element.isChecked) {
+            if (await element.isSelected()) {
                 expect(element).toBeChecked();
                 allureReporter.addStep(elementLabel + " -- is checked", "", 'passed');
                 return true
@@ -395,6 +395,7 @@ module.exports = {
             allureReporter.addStep("elmIsChecked() -- error.message: " + error.message, "", 'failed');
         }
     },
+
     isElmSelected: async function (element) {
         try {
 
@@ -404,11 +405,25 @@ module.exports = {
                 return false
             }
         } catch (error) {
-            console.error(error);
+            this.consoleError(error);
+            return false
+        }
+    },
+    isElementClickable: async function (element) {
+        try {
+            if (await element.isClickable())
+                return true
+            else
+                return false
+        } catch (error) {
+            this.consoleError(error);
+            return false
         }
     },
 
+
     isChecked: async function (element, elementLabel) {
+        //// Will return true or false whether or not an <option> or <input> element of type checkbox or radio is currently selected.
         try {
             await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
             if (await element.isSelected())
@@ -492,24 +507,48 @@ module.exports = {
             allureReporter.addStep(elementLabel + ' is not empty - error: ' + Error, await getScreenshot(), 'failed');
         }
     },
-    markTestPassed: async function (elementLabel = '') {
+    markTestPassed: async function (elementLabel = '', isScreenshot = true) {
         try {
             chaiExpect(true).to.be.true;
-            allureReporter.addStep(elementLabel + ' displayed', await getScreenshot(), 'passed');
+            if (isScreenshot)
+                allureReporter.addStep(elementLabel + ' displayed', await getScreenshot(), 'passed');
+            else
+                allureReporter.addStep(elementLabel + ' displayed', '', 'passed');
+
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' not displayed', await getScreenshot(), 'failed');
         }
     },
 
-    markTestFailed: async function (elementLabel) {
+    markTestFailed: async function (elementLabel, isScreenshot = true) {
         try {
             chaiExpect(false).to.be.true;
-            allureReporter.addStep(elementLabel, await getScreenshot(), 'failed');
+            if (isScreenshot)
+                allureReporter.addStep(elementLabel, await getScreenshot(), 'failed');
+            allureReporter.addStep(elementLabel, '', 'failed');
         } catch (Error) {
             allureReporter.addStep("error: " + Error.message, await getScreenshot(), 'failed');
         }
     },
+    markAPITestPassed: async function (elementLabel = '') {
+        try {
+            chaiExpect(true).to.be.true;
+            allureReporter.addStep(elementLabel, '', 'passed');
 
+        } catch (Error) {
+            allureReporter.addStep(elementLabel, "", 'failed');
+        }
+    },
+
+    markAPITestFailed: async function (elementLabel = '') {
+        try {
+            chaiExpect(true).to.be.true;
+            allureReporter.addStep(elementLabel, '', 'failed');
+
+        } catch (Error) {
+            allureReporter.addStep(elementLabel + " error: " + Error, "", 'failed');
+        }
+    },
     expectNotToBeDisplayed: async function (element, elementLabel) {
         try {
             await expect(element).not.toBeDisplayed();
@@ -521,7 +560,7 @@ module.exports = {
     },
 
     expectToNotToHaveText: async function (title) {
-        console.log("expectToNotToHaveText ---------- title: " + title);
+        this.consoleLog("expectToNotToHaveText ---------- title: " + title);
         try {
             if (title == undefined) {
                 chaiExpect(title).to.be.undefined;
@@ -601,15 +640,15 @@ module.exports = {
             allureReporter.addStep('expectToContainText, error.message: ' + error.message, '', 'failed');
         }
     },
+
     expectElmChecked: async function (element) {
         try {
-            chaiExpect(element).to.be.isChecked(text);
-            allureReporter.addStep(text + " is dispalyed", "", 'passed');
+            chaiExpect(element).to.be.
+                allureReporter.addStep(text + " is dispalyed", "", 'passed');
         } catch (error) {
             allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
         }
     },
-
 
     expectPromiseToContainText: async function (title, text) {
         try {
@@ -620,12 +659,21 @@ module.exports = {
         }
     },
 
+    expectPromiseToHaveStatus: async function (res, status) {
+        try {
+            chaiExpect(res).to.eventually.contain(status);
+            allureReporter.addStep('displayed: ' + status, 'passed');
+        } catch (error) {
+            allureReporter.addStep('text not faund, error.message: ' + error.message, 'failed');
+        }
+    },
+
     getTheTitle: async function () {
         try {
             await browser.getTitle()
 
         } catch (err) {
-            console.error(err)
+            this.consoleError(err)
         }
     },
 
@@ -660,6 +708,8 @@ module.exports = {
             allureReporter.addStep('getAttributeValue error.message: ' + error.message, "", 'failed');
         }
     },
+
+    ///Get the value of a <textarea>, <select> or text <input> 
     getValueOfElement: async function (element) {
         try {
             if (await element.isExisting())
@@ -667,11 +717,11 @@ module.exports = {
             else
                 return "-elementNotExisting-";
         } catch (error) {
-            console.error(error)
+            this.consoleError(error)
             //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
         }
     },
-
+    ///Get the text content from a DOM-element
     getTextOfElement: async function (element) {
         try {
             if (await element.isExisting())
@@ -679,7 +729,7 @@ module.exports = {
             else
                 return "element_not_existing";
         } catch (error) {
-            console.error(error)
+            this.consoleError(error)
             //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
         }
     },
@@ -687,7 +737,7 @@ module.exports = {
     getTextSeletectedOption: async function (element, opt = 'checked') {
         try {
 
-            console.log(`'option:${opt}'`)
+            this.consoleLog(`'option:${opt}'`)
 
             return await element.getText(`'option:${opt}'`);
         } catch (error) {
@@ -699,10 +749,10 @@ module.exports = {
     async getWebElement(loc, replaceStr) {
         try {
             //loc = loc.replace('xx', replaceStr);
-            //  console.log(loc, replaceStr)
+            //  this.consoleLog(loc, replaceStr)
             return await $(`${loc.replace('xx', replaceStr)}`);
         } catch (error) {
-            console.error('getWebElement', error);
+            this.consoleError('getWebElement', error);
         }
     },
 
@@ -784,6 +834,20 @@ module.exports = {
         }
     },
 
+
+    getDateCurrent() {
+        const today = new Date();
+        const yyyy = today.getFullYear();
+        let mm = today.getMonth() + 1; // Months start at 0!
+        let dd = today.getDate();
+
+        if (dd < 10) dd = '0' + dd;
+        if (mm < 10) mm = '0' + mm;
+
+        return yyyy + mm + dd;  //20230328
+    },
+
+
     consoleLog(text = "") {
         console.log(new Date().getTime() + ' - ' + '\x1b[36m%s\x1b[0m', text)  /// in cyan collor
     },
@@ -798,7 +862,7 @@ module.exports = {
     getReqdMonthShort() {
         const date = new Date(Date.now());
         // date.getMonth()
-        date.setMonth(date.getMonth() - 2)  // for production - devops
+        date.setMonth(date.getMonth() - 4)  // for production - devops
         // date.setMonth(date.getMonth() - 2) // for dev-local
         return date.toLocaleString('en-US', { month: 'short' }); // {month:'long'}  // Feb
     },
@@ -922,7 +986,7 @@ module.exports = {
         try {
             return await browser.getWindowHandles();
         } catch (err) {
-            console.error(err);
+            this.consoleError(err);
             return await browser.getWindowHandle();
         }
     },
@@ -935,7 +999,7 @@ module.exports = {
             await browser.switchToWindow(handles[1])
             allureReporter.addStep("switched to next window", await getScreenshot(), 'passed')
         } catch (error) {
-            console.log("switchToNextWindowArray::: " + error.message)
+            this.consoleLog("switchToNextWindowArray::: " + error.message)
             allureReporter.addStep("switchToNextWindowArray - error: ", "", 'failed')
             await browser.switchToWindow(handles[0])
         }
@@ -951,7 +1015,7 @@ module.exports = {
             allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
 
         } catch (error) {
-            console.log("switchToParentWindow:: " + error.message)
+            this.consoleLog("switchToParentWindow:: " + error.message)
             allureReporter.addStep("switchToParentWindow - error: " + error.message, "", 'failed')
         }
 
@@ -963,7 +1027,7 @@ module.exports = {
 
         } catch (error) {
             await browser.switchToWindow((await browser.getWindowHandles())[0])
-            console.error(error)
+            this.consoleError(error)
         }
 
     },
@@ -971,7 +1035,7 @@ module.exports = {
         try {
             await browser.switchToFrame(id)
         } catch (err) {
-            console.error(err)
+            this.consoleError(err)
         }
     },
     async switchCloseWindow(urlText) {
@@ -984,7 +1048,7 @@ module.exports = {
             await browser.switchToWindow(handles[0]);
 
         } catch (error) {
-            console.error("switchCloseWindow:: " + error)
+            this.consoleError("switchCloseWindow:: " + error)
             await browser.switchToWindow(handles[0]);
         }
     },
@@ -996,7 +1060,7 @@ module.exports = {
             await browser.switchToWindow(handles[0]);
 
         } catch (error) {
-            console.error("switchBackParentWindow:: " + error)
+            this.consoleError("switchBackParentWindow:: " + error)
             await browser.switchToWindow(handles[0]);
         }
     },
@@ -1008,7 +1072,7 @@ module.exports = {
             allureReporter.addStep('URL contains: ' + urlText, await getScreenshot(), 'passed');
             chaiExpect(await browser.getUrl()).to.include(urlText)
         } catch (error) {
-            console.error("switchCloseWindow:: " + error)
+            this.consoleError("switchCloseWindow:: " + error)
             await browser.switchToWindow(handles[0]);
         }
     },
@@ -1017,6 +1081,6 @@ module.exports = {
 
     async quitBrowser(label = "") {
         await browser.closeWindow();
-        console.log(label + "-browserClosed-")
+        this.consoleLog(label + "-browserClosed-")
     }
 }
