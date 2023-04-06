@@ -31,7 +31,7 @@ module.exports = {
     closePageWindow: async function (title = "", isClose = true) {
         const handles = await browser.getWindowHandles();
         try {
-            // this.consoleLog('winhandles-------------' + handles.length)
+            // console.log('winhandles-------------' + handles.length)
             if (handles.length > 1) {
                 await browser.switchToWindow(handles[1]);
 
@@ -40,7 +40,7 @@ module.exports = {
 
                 if (isClose) {
                     await browser.closeWindow();
-                    // this.consoleLog('closePageWindow ------------- ' + isClose)
+                    // console.log('closePageWindow ------------- ' + isClose)
                     await browser.switchToWindow(handles[0]);
                     allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed')
                 }
@@ -57,7 +57,7 @@ module.exports = {
     closePageWindowUrl: async function (title = "", isClose = true) {
         const handles = await browser.getWindowHandles();
         try {
-            // this.consoleLog('handles-------------' + handles.length)
+            // console.log('handles-------------' + handles.length)
             if (handles.length > 1) {
                 await browser.switchToWindow(handles[1]);
 
@@ -67,7 +67,7 @@ module.exports = {
 
                 if (isClose) {
                     await browser.closeWindow();
-                    //this.consoleLog('closePageWindowUrl ------------- ' + isClose)
+                    //console.log('closePageWindowUrl ------------- ' + isClose)
                     await browser.switchToWindow(handles[0]);
                     allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed')
                 }
@@ -92,7 +92,7 @@ module.exports = {
         try {
             await browser.sharedStore.set(key, val)  // share-store service - added community name    
         } catch (error) {
-            this.consoleError(error);
+            console.error(error);
         }
     },
 
@@ -100,7 +100,7 @@ module.exports = {
         try {
             return await browser.sharedStore.get(key)
         } catch (error) {
-            this.consoleError(error);
+            console.error(error);
         }
     },
 
@@ -115,7 +115,7 @@ module.exports = {
             } else
                 return false;
         } catch (err) {
-            this.consoleError(err);
+            console.error(err);
         }
     },
 
@@ -130,7 +130,7 @@ module.exports = {
 
             try {
 
-                this.consoleLog(error);
+                console.log(error);
                 await browser.keys("Escape");
                 await browser.refresh();
                 await browser.acceptAlert();
@@ -201,7 +201,7 @@ module.exports = {
             return elm.indexOf("NO PRODUCT")
         }, elm)
         // node.js context - client and console are available
-        this.consoleLog(result) // outputs: 10
+        console.log(result) // outputs: 10
     },
     async javaScriptClick(element, elementLabel) {
         let jscpt = "document.querySelector(" + element + ").click()";
@@ -405,7 +405,7 @@ module.exports = {
                 return false
             }
         } catch (error) {
-            this.consoleError(error);
+            console.error(error);
             return false
         }
     },
@@ -416,7 +416,7 @@ module.exports = {
             else
                 return false
         } catch (error) {
-            this.consoleError(error);
+            console.error(error);
             return false
         }
     },
@@ -560,7 +560,7 @@ module.exports = {
     },
 
     expectToNotToHaveText: async function (title) {
-        this.consoleLog("expectToNotToHaveText ---------- title: " + title);
+        console.log("expectToNotToHaveText ---------- title: " + title);
         try {
             if (title == undefined) {
                 chaiExpect(title).to.be.undefined;
@@ -673,7 +673,7 @@ module.exports = {
             await browser.getTitle()
 
         } catch (err) {
-            this.consoleError(err)
+            console.error(err)
         }
     },
 
@@ -717,7 +717,7 @@ module.exports = {
             else
                 return "-elementNotExisting-";
         } catch (error) {
-            this.consoleError(error)
+            console.error(error)
             //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
         }
     },
@@ -729,7 +729,7 @@ module.exports = {
             else
                 return "element_not_existing";
         } catch (error) {
-            this.consoleError(error)
+            console.error(error)
             //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
         }
     },
@@ -737,7 +737,7 @@ module.exports = {
     getTextSeletectedOption: async function (element, opt = 'checked') {
         try {
 
-            this.consoleLog(`'option:${opt}'`)
+            console.log(`'option:${opt}'`)
 
             return await element.getText(`'option:${opt}'`);
         } catch (error) {
@@ -749,10 +749,10 @@ module.exports = {
     async getWebElement(loc, replaceStr) {
         try {
             //loc = loc.replace('xx', replaceStr);
-            //  this.consoleLog(loc, replaceStr)
+            //  console.log(loc, replaceStr)
             return await $(`${loc.replace('xx', replaceStr)}`);
         } catch (error) {
-            this.consoleError('getWebElement', error);
+            console.error('getWebElement error: ' + error);
         }
     },
 
@@ -846,7 +846,6 @@ module.exports = {
 
         return yyyy + mm + dd;  //20230328
     },
-
 
     consoleLog(text = "") {
         console.log(new Date().getTime() + ' - ' + '\x1b[36m%s\x1b[0m', text)  /// in cyan collor
@@ -986,7 +985,7 @@ module.exports = {
         try {
             return await browser.getWindowHandles();
         } catch (err) {
-            this.consoleError(err);
+            console.error(err);
             return await browser.getWindowHandle();
         }
     },
@@ -999,7 +998,7 @@ module.exports = {
             await browser.switchToWindow(handles[1])
             allureReporter.addStep("switched to next window", await getScreenshot(), 'passed')
         } catch (error) {
-            this.consoleLog("switchToNextWindowArray::: " + error.message)
+            console.log("switchToNextWindowArray::: " + error.message)
             allureReporter.addStep("switchToNextWindowArray - error: ", "", 'failed')
             await browser.switchToWindow(handles[0])
         }
@@ -1015,7 +1014,7 @@ module.exports = {
             allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
 
         } catch (error) {
-            this.consoleLog("switchToParentWindow:: " + error.message)
+            console.log("switchToParentWindow:: " + error.message)
             allureReporter.addStep("switchToParentWindow - error: " + error.message, "", 'failed')
         }
 
@@ -1027,7 +1026,7 @@ module.exports = {
 
         } catch (error) {
             await browser.switchToWindow((await browser.getWindowHandles())[0])
-            this.consoleError(error)
+            console.error(error)
         }
 
     },
@@ -1035,7 +1034,7 @@ module.exports = {
         try {
             await browser.switchToFrame(id)
         } catch (err) {
-            this.consoleError(err)
+            console.error(err)
         }
     },
     async switchCloseWindow(urlText) {
@@ -1048,7 +1047,7 @@ module.exports = {
             await browser.switchToWindow(handles[0]);
 
         } catch (error) {
-            this.consoleError("switchCloseWindow:: " + error)
+            console.error("switchCloseWindow:: " + error)
             await browser.switchToWindow(handles[0]);
         }
     },
@@ -1060,7 +1059,7 @@ module.exports = {
             await browser.switchToWindow(handles[0]);
 
         } catch (error) {
-            this.consoleError("switchBackParentWindow:: " + error)
+            console.error("switchBackParentWindow:: " + error)
             await browser.switchToWindow(handles[0]);
         }
     },
@@ -1072,7 +1071,7 @@ module.exports = {
             allureReporter.addStep('URL contains: ' + urlText, await getScreenshot(), 'passed');
             chaiExpect(await browser.getUrl()).to.include(urlText)
         } catch (error) {
-            this.consoleError("switchCloseWindow:: " + error)
+            console.error("switchCloseWindow:: " + error)
             await browser.switchToWindow(handles[0]);
         }
     },
@@ -1081,6 +1080,6 @@ module.exports = {
 
     async quitBrowser(label = "") {
         await browser.closeWindow();
-        this.consoleLog(label + "-browserClosed-")
+        console.log(label + "-browserClosed-")
     }
 }
