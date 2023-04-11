@@ -20,8 +20,8 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Save button is clicked and verify new community_name in sub-heading
 		Then Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'
 		Examples:
-			| community_name | community_id | builder_name   |
-			| autotest       | cm_          | Tan_builders01 |
+			| community_name    | community_id | builder_name   |
+			| autotest e2efloor | cm_          | Tan_builders01 |
 
 	@E2E @EE02 @bvt
 	Scenario Outline: EE02_Add_Flooring_Standard_Products_To_Community

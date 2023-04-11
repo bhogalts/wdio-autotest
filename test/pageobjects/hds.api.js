@@ -39,6 +39,19 @@ class AxiosAPI {
       })
    }
 
+   async initializeParams(dt) {
+      const rows = dt.hashes();
+      
+      await setSharedStore("commTitleSmall", rows[0].communityName)
+      await setSharedStore("communityNameFixed", rows[0].communityNameFixed)
+      await setSharedStore("builderReferenceNumber", rows[0].builderReferenceNumber)
+      await setSharedStore("builderRegionReference", rows[0].builderRegionReference)
+      await setSharedStore("builderCommunityReferenceNumber", rows[0].builderCommunityReferenceNumber)
+      await setSharedStore("nonExistingBuilderCommunityRefNum", rows[0].nonExistingBuilderCommunityRefNum)
+      await setSharedStore("communityNameFixed", rows[0].communityNameFixed)
+      await setSharedStore("closedCommunityName", rows[0].closedCommunityName)
+
+   }
    async createCommunity(url = "community", dt) {
       try {
          const rows = dt.hashes();
@@ -116,48 +129,52 @@ class AxiosAPI {
          if (existingComm == "nonexisting" && nameOrRegion == "Region")
             builderRegionReference = builderRegionReference + "AA";
 
-         const callConfig = {
-            headers: {
-               Authorization: authConfig.authToken
-            }
-         };
-         consoleLog("update community api")
-
          let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber;
          if (await getSharedStore("communityRefNum")) {
             builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
          }
 
+         return await this.modifyCommunity(url, builderReferenceNumber, builderRegionReference, communityName, builderCommunityReferenceNumber, existingComm);
+
+      } catch (error) {
+         consoleError("Err_response.status---------" + stringify(error));
+      }
+   }
+
+   async modifyCommunity(url, builderReferenceNumber, builderRegionReference, communityName, builderCommunityReferenceNumber, existingComm) {
+      consoleLog("modifyCommunity")
+      try {
+         const callConfig = {
+            headers: {
+               Authorization: authConfig.authToken
+            }
+         };
          const response = await axios.post(config.v2apiEndPoint + url, {
-            "builderReferenceNumber": builderReferenceNumber, ///  "Taylor Morrison",
-            "builderRegionReference": builderRegionReference,  /// "NC",
+            "builderReferenceNumber": builderReferenceNumber,
+            "builderRegionReference": builderRegionReference,
             "communityName": communityName,
             "builderCommunityReferenceNumber": builderCommunityReferenceNumber
          },
             callConfig
-         )
+         );
 
-         await setSharedStore("apiResponseStatus", response.status)
+         await setSharedStore("apiResponseStatus", response.status);
          if (existingComm == "nonexisting")
-            expectStatusContains(response.data.errorMessage, "Unable to find HDS Subscriber/Builder")
+            expectStatusContains(response.data.errorMessage, "Unable to find HDS Subscriber/Builder");
 
-         await markAPITestPassed("COMMUNITY api response message " + response.statusText)
+         await markAPITestPassed("COMMUNITY api response message " + response.statusText);
 
          consoleLog("updateCommunity res.status:--- " + response.status);
          consoleLog("updateCommunity response.data.errorMessage:--- " + (response.data.errorMessage));
 
          //  consoleLog("updateCommunity response:--- " + stringify(response));
-
          return response.statusText;
-
       } catch (error) {
-
          consoleError("Err_response.status---------" + stringify(error));
          await markAPITestFailed("updateCommunity api status: " + stringify(error.response))
          //await setSharedStore("apiResponseStatus", error.response.status)
          //return error.response.status;
       }
-
    }
 
    async updateFloorPlanForCommunity(url = 'floorplan', dt, builderRefNum = false) {
@@ -208,30 +225,30 @@ class AxiosAPI {
    }
 
    async createFloorPlanForCommunity(url = 'floorplan', dt, commStatus = '') {
-
-      let rows = dt.hashes();
-
-      const
-         builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber, // "TM_BuildRefNo_2023032700101 added01",
-         planNumber = rows[0].planNumber, // "2023032701",
-         planName = rows[0].planName, //"apitest Plan2023032701",
-         squareFootage = rows[0].squareFootage // 2000
-
-      let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber // rows[0].planNumber
-
-
-      if (await getSharedStore("communityRefNum")) {
-         builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
-      }
-
       try {
+
+         let rows = dt.hashes();
+
+         const
+            builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber, // "TM_BuildRefNo_2023032700101 added01",
+            planNumber = rows[0].planNumber, // "2023032701",
+            planName = rows[0].planName, //"apitest Plan2023032701",
+            squareFootage = rows[0].squareFootage // 2000
+         let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber // rows[0].planNumber
+
+         if (await getSharedStore("builderCommunityReferenceNumber"))
+            builderCommunityReferenceNumber = await getSharedStore("builderCommunityReferenceNumber") // rows[0].planNumber
+
+         if (await getSharedStore("communityRefNum"))
+            builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
+
          const callConfig = {
             headers: {
                Authorization: authConfig.authToken
             }
-         };
+         }
 
-         consoleLog('create floorplan---: ' + floorplan)
+         consoleLog(url + ' api request')
          const response = await axios.post(config.v2apiEndPoint + url, {
             "builderReferenceNumber": rows[0].builderReferenceNumber, /// "Taylor Morrison",
             "builderRegionReference": rows[0].builderRegionReference, /// "NC"
@@ -244,11 +261,15 @@ class AxiosAPI {
             callConfig
          )
 
-         await setSharedStore("apiResponseStatus", response.status)
-         expectStatusContains(response.statusText, "OK")
-         await markAPITestPassed("FLOORPLAN api response")
-         consoleLog(stringify(response.data))
-
+         if (response.status == 200) {
+            await setSharedStore("apiResponseStatus", response.status)
+            expectStatusContains(response.statusText, "OK")
+            await markAPITestPassed("FLOORPLAN api reponse OK")
+            consoleLog(stringify(response.data))
+            consoleLog(url + " api - " + builderFloorplanReferenceNumber)
+         } else {
+            await markAPITestFailed("FLOORPLAN api response: " + response.status)
+         }
          // consoleLog(stringify(response))
 
       } catch (error) {
@@ -346,7 +367,7 @@ class AxiosAPI {
       })
    }
 
-   async createLot(url = "lot", dt, address = false) {
+   async createLot(url = "lot", dt, address = false, lotBRN = false) {
       try {
          const rows = dt.hashes();
          let
@@ -396,6 +417,10 @@ class AxiosAPI {
             callConfig
          )
 
+         // consoleLog("response " + response.status)
+         // consoleLog("response.data.errorMessage: " + response.data.errorMessage)
+         // consoleLog("response:- " + stringify(response))
+
          if (response.status == 200) {
 
             consoleLog(stringify(response.request.data))
@@ -406,9 +431,8 @@ class AxiosAPI {
             if (!(await getSharedStore("commTitleSmall")))
                await setSharedStore("commTitleSmall", rows[0].communityName)
 
-
-       
-            expectStatusContains(response.data.errorMessage, "Detected existing active lot for lot number ")
+            if (lotBRN)
+               expectStatusContains(response.data.errorMessage, "Detected existing active lot for lot number")
 
             consoleLog(stringify(response.data))
             //consoleLog(stringify(response))

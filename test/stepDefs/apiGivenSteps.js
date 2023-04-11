@@ -1,5 +1,5 @@
 import { Given } from "@cucumber/cucumber";
-import { consoleError, markTestFailed, markTestPassed } from "../helpers/customcommands";
+import { consoleError, markAPITestPassed, markAPITestFailed, consoleLog } from "../helpers/customcommands";
 import apiPage from "../pageobjects/hds.api";
 import { stringify } from "flatted";
 
@@ -8,7 +8,7 @@ import { stringify } from "flatted";
 Given(/^create a community using hds-api$/, async function (dt) {
     try {
         await apiPage.createCommunity("community", dt);
-        await markTestPassed("create community api completed")
+        await markAPITestPassed("create community api completed")
     } catch (error) {
         consoleError("community api - error: " + error)
     }
@@ -17,7 +17,7 @@ Given(/^create a community using hds-api$/, async function (dt) {
 Given(/^update community name in ([^"].+) community$/, async function (existingComm, dt) {
     try {
         await apiPage.updateCommunity("community", dt, existingComm)
-        await markTestPassed("update " + existingComm + " community")
+        await markAPITestPassed("update " + existingComm + " community")
     } catch (error) {
 
     }
@@ -27,7 +27,7 @@ Given(/^update community name in ([^"].+) community$/, async function (existingC
 Given(/^update ([^"].+) builder ([^"].+) for a community$/, async function (existingComm, nameRegion, dt) {
     try {
         await apiPage.updateCommunity("community", dt, existingComm, nameRegion)
-        await markTestPassed("update  " + existingComm + " + community with region " + nameRegion)
+        await markAPITestPassed("update  " + existingComm + " + community with region " + nameRegion)
     } catch (error) {
         consoleError("update community - error: " + error)
     }
@@ -36,10 +36,10 @@ Given(/^update ([^"].+) builder ([^"].+) for a community$/, async function (exis
 Given(/^create a floorplan for ([^"].+) community using hds-api$/, async function (commStatus, dt) {
     try {
         await apiPage.createFloorPlanForCommunity('floorplan', dt, commStatus)
-        await markTestPassed("create floorplan for " + commStatus + " community completed")
-    } catch {
+        await markAPITestPassed("create floorplan for " + commStatus + " community completed")
+    } catch (error) {
         consoleError("create floorplan error: " + error)
-        await markTestFailed("create floorplan for " + commStatus + " community failed | error: " + stringify(error))
+        await markAPITestFailed("create floorplan for " + commStatus + " community failed | error: " + stringify(error))
     }
 
 })
@@ -47,7 +47,7 @@ Given(/^create a floorplan for ([^"].+) community using hds-api$/, async functio
 Given(/^update floorplan name and Square Footage of a floor plan$/, async function (dt) {
     try {
         await apiPage.updateFloorPlanForCommunity('floorplan', dt)
-        await markTestPassed("update floorplan completed")
+        await markAPITestPassed("update floorplan completed")
     } catch (error) {
         consoleError("update floorplan - error: " + stringify(error))
     }
@@ -58,7 +58,7 @@ Given(/^update builderRefNumber of a floor plan$/, async function () {
     try {
         const buildRefName = true
         await apiPage.updateFloorPlanForCommunity('floorplan', buildRefName)
-        await markTestPassed("update floorplan BRN completed")
+        await markAPITestPassed("update floorplan BRN completed")
     } catch (error) {
         consoleError("update floorplan BRN - error" + stringify(error))
     }
@@ -68,7 +68,7 @@ Given(/^create a new authtoken with Token api$/, async function () {
     try {
         await apiPage.validateToken()
         await new Promise(resolve => setTimeout(resolve, 7000))  /// delay for 7 sec for token api to complete
-        await markTestPassed("create token api completed")
+        await markAPITestPassed("create token api completed")
     } catch (error) {
         consoleError(stringify(error))
     }
@@ -78,21 +78,33 @@ Given(/^create a new authtoken with Token api$/, async function () {
 Given(/^make a request to lot api to create a lot for a community with given attributes$/, async function (dt) {
     try {
         await apiPage.createLot('lot', dt)
-        await markTestPassed("create lot api completed")
+        await markAPITestPassed("create lot api completed")
     } catch (error) {
         consoleError(stringify(error))
     }
 })
 
-Given(/^make a request to lot api to modify ([^"].+) of the lot for the community with given attributes$/, async function (address, dt) {
+Given(/^make a request to lot api to modify ([^"].+) of the lot with given attributes$/, async function (modifyCase, dt) {
+    consoleLog("modifyCase " + modifyCase)
     try {
-        if(address=="address"){
-            await apiPage.createLot('lot', dt, true)
-        }        
-        await markTestPassed("upadte lot api completed")
+        if (modifyCase == "address") {
+            await apiPage.createLot('lot', dt, true, false)
+        }
+        if (modifyCase == "LotBRN") {
+            await apiPage.createLot('lot', dt, false, true)
+        }
+        // await markAPITestPassed(`upadte ${modifyCase} - lot api completed`)
     } catch (error) {
         consoleError(stringify(error))
     }
 })
-        
+
+Given(/^initialize common params for api tests$/, async function (dt) {
+    try {
+        await apiPage.initializeParams(dt)
+    } catch (error) {
+        consoleError(error)
+    }
+
+})
 

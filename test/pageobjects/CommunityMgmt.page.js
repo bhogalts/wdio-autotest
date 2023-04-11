@@ -1202,18 +1202,22 @@ class CommunityMgmt extends BasePage {
     }
     async openfloorTakOff() {
         try {
+            let str;
             await waitAndClick(await this.flooringBtn, "flooring button");
 
-            let str = await getAttributeValue(await $("//td[contains(normalize-space(),'Copy of ')]/parent::tr"), "id")
-            str = str.substring(str.indexOf("ctrl") + 4, str.indexOf("ctrl") + 5); // _ctl0_body_lvData_ctrl1_trFloorPlan
-            if (str > 0) {
+            str = await getAttributeValue(await $("//td[contains(normalize-space(),'Copy of ')]/parent::tr"), "id")
+
+            if (str)
+                str = str.substring(str.indexOf("ctrl") + 4, str.indexOf("ctrl") + 5); // _ctl0_body_lvData_ctrl1_trFloorPlan
+
+            if (str > 0)
                 await waitAndClick(await (await getWebElement(commLocators.flooringTakeOffStr, str)), "flooring takeOffs link " + str);
-            }
             else
                 await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring takeOffs link 0");
 
-            (await (await homeLocators.LoadingGif)).waitForDisplayed({ timeout: 10000 })
+            (await (await homeLocators.LoadingGif)).waitForDisplayed({ timeout: 2000 })
             await waitForDisappear(await homeLocators.LoadingGif);
+
         } catch (error) {
             console.error(error);
         }
@@ -1482,9 +1486,9 @@ class CommunityMgmt extends BasePage {
 
             const floorPlan = await isElmDisplayed(await this.buyerFlrPlanDd, "buyerFloorrPlan dropdown")
 
-            if (floorPlan) {
+            if (floorPlan)
                 await selectBytheIndex(await this.buyerFlrPlanDd, 1, "FloorPlan")
-            }
+
             await sendKeys(await this.buyerBaseHomePriceTxtBx, rows[0].BaseHomePrice, "BaseHomePrice")
             await sendKeys(await this.buyerDesignCompleteByDateTxtBx, rows[0].CompleteByDate, "DesignCompleteByDate")
 
