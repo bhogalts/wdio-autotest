@@ -1,4 +1,4 @@
-import { selectByTxt, sendKeys, waitAndClick, isElmDisplayed, quitBrowser, markTestFailed, consoleError } from "../helpers/customcommands";
+import { selectByTxt, sendKeys, waitAndClick, isElmDisplayed, quitBrowser, markTestFailed, consoleError, consoleLog } from "../helpers/customcommands";
 import BasePage from "./base.page";
 let CREDENTIALS_FILE_NAME = 'credentials';
 
@@ -49,7 +49,8 @@ class LoginPage extends BasePage {
 
     async isLoggedIn() {
         try {
-            console.count(new Date().getTime() + ' Scenario');
+            consoleLog()
+            console.count('Scenario');
             return await isElmDisplayed(await this.signoutLink, "User logged-in, signOutLink");
         } catch (error) {
             consoleError(error);

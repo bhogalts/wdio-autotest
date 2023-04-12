@@ -460,14 +460,15 @@ Feature: HDS Community_Management_I Test-Suite
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
-
-	@cm37
-	Scenario: CM_I_37_Mark_community_Closed
-		#Given HDS Home page is displayed
-		Given Communities page link under Community Management Menu is clicked
+	
+	##to set Closed communities 
+	# @cm37 
+	# Scenario: CM_I_37_Mark_community_Closed
+	# 	#Given HDS Home page is displayed
+	# 	Given Communities page link under Community Management Menu is clicked
 		
-		Then uncheck the 'Include in Open Communities' and save
-		# Then verify 'Community Status' checkbox to 'Include in Open Communities' is Checked
+	# 	Then uncheck the 'Include in Open Communities' and save
+	# 	# Then verify 'Community Status' checkbox to 'Include in Open Communities' is Checked
 			
 
 

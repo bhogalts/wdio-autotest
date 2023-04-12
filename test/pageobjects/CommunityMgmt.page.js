@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectNotToBeDisplayed, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, expectPromiseToContainText, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getTheWindowHandles, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog } from "../helpers/customcommands";
 import { default as commLocators } from "../locators/community.locators";
 import homeLocators from "../locators/home.locators";
 import BasePage from "./base.page";
@@ -844,6 +844,24 @@ class CommunityMgmt extends BasePage {
         await isChecked(await this.commStatusChkbox, "Community status");
     }
 
+    async uncheckOpenCommunity(comm = "autotest") {
+
+        for (let index = 0; index < 90; index++) {
+            await waitAndClick(await homeLocators.commmunitiesCM, "commmunities link in CommMgmt");
+            await sendKeys(await this.searchPhraseTxt, comm);
+
+            await waitAndClick(await this.searchGoBtn);
+
+            await waitAndClick(await homeLocators.openButton2, "open button");
+            if (await isElmSelected(await this.commStatusChkbox))
+                await waitAndClick(await this.commStatusChkbox, "Community status");
+            await this.saveCommunity()
+
+            consoleLog("index " + index)
+
+        }
+    }
+
     async isWHCEfficiencySelect() {
         await isChecked(await this.WHCEfficiencyRdBtn, "WHCEfficiencyRadio btn yes");
     }
@@ -933,7 +951,7 @@ class CommunityMgmt extends BasePage {
     async openFloorPlans(commID) {
 
         try {
-            let comm = await browser.sharedStore.get('CommunityName');
+            let comm = await getSharedStore('CommunityName');
             //console.log("openFloorPlans() -------------------- comm: " + comm)
             //console.log("openFloorPlans() -------------------- url: " + await getTheURL())
 
@@ -1469,13 +1487,13 @@ class CommunityMgmt extends BasePage {
             await sendKeys(await this.buyerFirstNameTxtbx, rows[0].First_Name, "Buyer_FirsttName")
             await sendKeys(await this.buyerLastNameTxtbx, lastname, "Buyer_LastName")
 
-            console.log("createNewBuyer() ------ shared community name: " + await browser.sharedStore.get('CommunityName'))
+            console.log("createNewBuyer() ------ shared community name: " + await getSharedStore('CommunityName'))
 
-            if (await browser.sharedStore.get('CommunityName'))
-                await selectByTxt(await this.buyerCommunityDd, await browser.sharedStore.get('CommunityName'), "Buyer Community")
+            if (await getSharedStore('CommunityName'))
+                await selectByTxt(await this.buyerCommunityDd, await getSharedStore('CommunityName'), "Buyer Community")
             else {
                 await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span))
-                await selectByTxt(await this.buyerCommunityDd, await browser.sharedStore.get('CommunityName'), "Buyer Community")
+                await selectByTxt(await this.buyerCommunityDd, await getSharedStore('CommunityName'), "Buyer Community")
             }
             await selectByTxt(await this.buyerCommDesignerDd, "Katherine Hill", "Buyer Community Designer")
             await selectBytheIndex(await this.buyerLotNumberDd, 1, "Homesite Number") // 2nd
@@ -1911,16 +1929,15 @@ class CommunityMgmt extends BasePage {
         await sendKeys(await commLocators.txtNewCommunityId, "CCU_" + this.randomNum(1000))
 
         await waitAndClick(await commLocators.cmdCopy, "Copy button")
-        await waitForDisplay(await commLocators.lblConfirmMessage)
+        await waitForDisplay(await commLocators.lblConfirmMessage, 'ConfirmMessage')
 
-        await browser.sharedStore.set("CommunityName", this.copyCommunityName);
-
-        console.log("Community name----", this.copyCommunityName);
-
+        await setSharedStore("CommunityName", this.copyCommunityName);
+        consoleLog("Copy fn Community created: " + await getSharedStore("CommunityName"));
     }
+
     getDateMonth() {
         const date = new Date(Date.now());
-        return date.getDate() + date.toLocaleString('en-US', { month: 'short' });
+        return date.getDate() + date.toLocaleString('en-US', { month: 'short' }); ///24mar
     }
 
     async verifyCopyCommunityInfo() {
