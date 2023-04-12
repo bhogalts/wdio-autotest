@@ -1,5 +1,6 @@
-import { Given, When, Then } from "@cucumber/cucumber";
+import { Given, When } from "@cucumber/cucumber";
 import LoginPage from '../pageobjects/login.page'
+import { consoleError } from "../helpers/customcommands";
 
 Given(/^I am logged into HDS as a Administrator (.+)$/, async function (username) {
     await LoginPage.open();
@@ -22,6 +23,6 @@ Given(/^I am logged in to HDS as a (.+)$/, async function (username) {
             await LoginPage.loginHDS(username);
         }
     } catch (error) {
-        console.error(error);
+        consoleError(error);
     }
 })

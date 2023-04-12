@@ -3497,10 +3497,9 @@ class HomePage extends BasePage {
 
   async setValueToCommunitiesSearchBox(communityName = "Westford 3s PH 2") {
 
-    //consoleLog("communityName : " + communityName)
     if (!(await urlContainStr("dm__standard_product_editor"))) {
 
-      const strComm = await getSharedStore("commTitleSmall")
+      let strComm = await getSharedStore("commTitleSmall")
       //  consoleLog('commTitle00 :' + strComm);
       if (strComm)
         await sendKeys(await this.searchBox, strComm, strComm);
@@ -3546,13 +3545,17 @@ class HomePage extends BasePage {
   }
 
   async setValueToCommunitiesSearchBoxCopy(copyComm) {
-    const cpComm = await browser.sharedStore.get("CommunityName")
+
+    const cpComm = await getSharedStore("CommunityName")
+
     if (cpComm) {
-      await this.setValueToCommunitiesSearchBox(cpComm);
+      //await this.setValueToCommunitiesSearchBox(cpComm);
+      await this.searchCommunity(cpComm);
+      await this.clickingOnFirstBuildersCM()
     }
-    else {
+    else
       await this.setValueToCommunitiesSearchBox(copyComm);
-    }
+
   }
 
   async clickingOnCommunityTab(CommunityTab) {
@@ -4073,7 +4076,7 @@ class HomePage extends BasePage {
         await expectToContainTextFF(await getValueOfElement(await commLocator.ctl5_Vyl6), await browser.sharedStore.get(`ctl5_Vyl6`))
       if (await browser.sharedStore.get(`ctl5_Vyl12`))
         await expectToContainTextFF(await getValueOfElement(await commLocator.ctl5_Vyl12), await browser.sharedStore.get(`ctl5_Vyl12`))
-      console.log('in the run ----------', await getValueOfElement(await commLocator.ctl5_Vyl12))
+      console.log('compareflooringTakeOffValues() in the run ----------', await getValueOfElement(await commLocator.ctl5_Vyl12))
     } catch (error) {
       console.error(error);
     }

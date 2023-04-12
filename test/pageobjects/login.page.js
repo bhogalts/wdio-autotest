@@ -1,5 +1,4 @@
-import { selectByTxt, sendKeys, waitAndClick, waitForDisappear, isElmDisplayed, quitBrowser, pauseBrowser, markTestFailed } from "../helpers/customcommands";
-import homeLocators from "../locators/home.locators";
+import { selectByTxt, sendKeys, waitAndClick, isElmDisplayed, quitBrowser, markTestFailed, consoleError } from "../helpers/customcommands";
 import BasePage from "./base.page";
 let CREDENTIALS_FILE_NAME = 'credentials';
 
@@ -37,7 +36,7 @@ class LoginPage extends BasePage {
             const subscriber = await this.getTestData()[userType]['subscriber']
             await selectByTxt(await this.subsciberDD, subscriber, "Select a subscriber");
         }
-        
+
     }
 
     async selectSubscriber() {
@@ -50,12 +49,10 @@ class LoginPage extends BasePage {
 
     async isLoggedIn() {
         try {
-            //console.time('Excution_time');
-            console.count('Scenario');
-            //await waitForDisappear(await homeLocators.LoadingGif)
+            console.count(new Date().getTime() + ' Scenario');
             return await isElmDisplayed(await this.signoutLink, "User logged-in, signOutLink");
         } catch (error) {
-            console.error(error);
+            consoleError(error);
         }
     }
     getTestData() {

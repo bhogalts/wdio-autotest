@@ -5,11 +5,11 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 	Background: Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@E2E @EEC @bvt
+	@E2E @EEC @copyCreateAction @bvt
 	Scenario Outline: EEC_01_Open_A_Community_Having_Counter_&_Wall_Setup_Under_Taylor-Morrison-Raleigh_Subscriber
-		Given Open a Community "westford 3s" using Search in Communities list page under Community Management menu
+		Given Open a Community "Westford 3s PH 2" using Search in Communities list page under Community Management menu
 
-	@E2E @EEC @wip
+	@E2E @EEC @Store
 	Scenario Outline: EEC_02_Store_the_Data_From_the_Community_Info_Page_for_Different_Tabs(6)_for_Source_Community
 		When the tab <CommunityTab> is clicked in the Community Home page
 		Then Store the data from the Community info page for different Tabs <CommunityTab>
@@ -22,36 +22,37 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Contact Setup     |
 			| Service Offerings |
 
-	@E2E @EEC @wip
+	@E2E @EEC @Store
 	Scenario Outline: EEC_03_Store_the_Values_for_Standard_Setup_Page_for_Source_Community
 		Then Store the values for Standard Setup page
 
-	@E2E @EEC @wip
+	@E2E @EEC @Store
 	Scenario Outline: EEC_04_Store_the_Values_for_Floor_Plan_Alternate_Room_Configuration_Pages_for_Source_Community
 		Then Store the values for Floor Plans page
 		Then Store the values for Floor Plans Alternate Room Configurtions page
 		Then Store the values for Flooring Control page
 
-	@E2E @EEC @wip
+	@E2E @EEC @Store
 	Scenario Outline: EEC_05_Store_Values_for_Counter_and_Wall_Structure_and_Details_Pages_for_Source_Community
 		Then store CW Structure page areas from the source community
 		Then store CW Details page areas from the source community
 
-	@E2E @EEC @wip
+	@E2E @EEC @Store
 	Scenario Outline: EEC_06_Store_Values_for_Flooring_Extras_Rules_Page_for_Source_Community
 		Then store Flooring Extras Rules List from the source community
 
-	@E2E @EEC @bvt
+	#copyCommunity function
+	@E2E @EEC @copyCreateAction @bvt
 	Scenario Outline: EEC_07_Copy_A_Community_Having_Counter_&_Wall_Setup_Under_Taylor-Morrison-Raleigh_Subscriber
-		#Given open copied Community "Westford 3s" using Search in Communities list page
+		#Given open copied Community "Westford 3s PH 2" using Search in Communities list page
 		When Copy Utility link is clicked, Copy Utility page is opened
 		When A community is copied based on the following specifications in datatable
-			| Source_Comm | Available_Products | FloorPlans | Create_New_Comm | New_Comm_name             | New_Comm_Id |
-			| Westford 3s | true               | true       | true            | Westford 3s Copy MonthDay | TstID1      |
+			| Source_Comm      | Available_Products | FloorPlans | Create_New_Comm | New_Comm_name             | New_Comm_Id |
+			| Westford 3s PH 2 | true               | true       | true            | Westford 3s Copy MonthDay | TstID1      |
 		Then open copied Community "copyUtility" using Search in Communities list page
 		Then disallow CW_Supression and set Community_Ready_for_Buyers status Ready if not set already
 
-	@E2E @EEC
+	@E2E @EEC @copyValidate
 	Scenario Outline: EEC_08_Verify_Copied_Community_HomePage_Tabs(6)
 		When the tab <CommunityTab> is clicked in the Community Home page
 		Then validate the copied community_C2 <CommunityPanel> for <CommunityTab> tab against the copy from community_C1
@@ -64,7 +65,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Contact Setup     | Add New Contact              |
 			| Service Offerings | Service Offerings:           |
 
-	@E2E @EEC
+	@E2E @EEC @copyValidate
 	Scenario Outline: EEC_09_Compare_Copied_Community_Attributes_on_Different_Pages
 		Given open copied Community "24jan" using Search in Communities list page
 		Then compare Copied Community Standard Setup page data
@@ -77,7 +78,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Then compare Flooring Extras Rules List from the source community
 
 	#Create_Homesite for copied community
-	@E2E @EEC @bvt
+	@E2E @EEC @copyCreateAction @bvt
 	Scenario Outline: EEC_10_Create_Homesite_For_The_Community
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
@@ -88,9 +89,8 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| dummy_Community_Id |
 			| 3912               |
 
-
 	#CREATE BUYER
-	@E2E @EEC @bvt
+	@E2E @EEC @copyCreateAction @bvt
 	Scenario Outline: EEC_11_Create_New_Buyer_And_Design_Scenario
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with corresponding attributes in datatable
@@ -98,7 +98,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| autoCopyComm | Byr       | Katherine Hill | --             | AutomationCommunity_Source_ | 480000        | Home Buyer | 10/11/2023     |
 
 	#CREATE Flooring_Design_Scenario
-	@E2E @EEC @bvt
+	@E2E @EEC @copyCreateAction @bvt
 	Scenario Outline: EEC_12_Create_Flooring_Design_Scenario_And_Quote
 		Given Flooring Design Scenario page is open for the Buyer
 		When a new flooring design scenario is created with given attributes in datatable
@@ -106,7 +106,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| AutoTstReactivateQt | autotest DScnrio     | ds notes testing comments 122 | true                | false               |
 
 	#CREATE Counter_&_Wall_Design_Scenario
-	@E2E @EEC @wip @bvt
+	@E2E @EEC @copyCreateAction @bvt
 	Scenario Outline: EEC_13_Create_New_Counter_&_Wall_Design_Scenario
 		When Counter & Wall link under Design Center is open for a new Scenario
 		Then New Counter & Wall Design scenario is created with the following attributes in datatable
@@ -122,7 +122,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		When The create quote button is clicked in the Scenario overview page
 		Then verify the amount for the rooms are correct in the calculator breakdown
 
-	@E2E @EEC @wip1
+	@E2E @EEC @copyCreateAction
 	Scenario Outline: EEC_14_Design_Summary_Buyer_Quote_Report
 		Given User clicks to The Buyer's Report page link
 		When User navigates to the report configuration page for Design Summary Buyer - Quote Report
@@ -133,7 +133,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Service_offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | alex       | Westford 3s PH 2 |
 
-	@E2E @EEC @wip1
+	@E2E @EEC @copyCreateAction
 	Scenario Outline: EEC_15_Preliminary_Design_Summary_Report
 		Given User clicks to The Buyer's Report page link
 		And User navigates to the report configuration page for Preliminary Design summary report
