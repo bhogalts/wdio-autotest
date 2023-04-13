@@ -54,13 +54,13 @@ Feature: HDS Site Administration_I Test-Suite
 		When Assign Take Offs page link under Site Administration Menu is clicked
 		Then Assign Take Offs page is loaded
 
-	### moved to reports feature	
-	# @tc:SA_2083 @clickthrough @siteAdmin
-	# Scenario: SA_I_07_Verify_Site_Admin_Assign_TakeOff_Missing_Quantities_Report_Generated
-	# 	#Given HDS Home page is displayed
-	# 	Given the Missing Quantities Report link in the Site Admin menu is clicked
-	# 	When the Report Viewer page loaded
-	# 	Then the Report Viewer is successfully generated
+	
+	@tc:SA_2083 @clickthrough @siteAdmin
+	Scenario: SA_I_07_Verify_Site_Admin_Assign_TakeOff_Missing_Quantities_Report_Generated
+		#Given HDS Home page is displayed
+		Given the Missing Quantities Report link in the Site Admin menu is clicked
+		When the Report Viewer page loaded
+		Then the Report Viewer is successfully generated
 
 	#Assign Take Offs-Edit
 	@tc:SA_2065 @clickthrough @bvt @siteAdmin

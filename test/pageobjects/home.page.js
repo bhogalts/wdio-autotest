@@ -3017,13 +3017,14 @@ class HomePage extends BasePage {
     //~ this.CWstructureAreaName = await getTextOfElement(await $(`${loc}`))
 
     let loc = homeLocators.openButton3.replace('Westford 3s PH 2', communityName)
+    
+    //await (await homeLocators.nextPageButton).waitForDisplayed()
 
-    await (await homeLocators.nextPageButton).waitForDisplayed()
-    if (await (await $(`${loc}`).isDisplayed)) {
+    if (await (await $(`${loc}`)).isDisplayed()) {
       await waitAndClick(await $(`${loc}`), "open button");
     } else {// go to next page
       await waitAndClick(await homeLocators.nextPageButton, "nextPageButton")
-      if (await (await $(`${loc}`).isDisplayed)) {
+      if (await (await $(`${loc}`)).isDisplayed()) {
         await waitAndClick(await $(`${loc}`), "open button");
       }
     }

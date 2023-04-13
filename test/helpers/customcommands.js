@@ -1,7 +1,7 @@
 const ASSERT = require('assert')
 const allureReporter = require('@wdio/allure-reporter').default
-const WAIT_FOR_TIMEOUT = 45000;  // 45000
-const WAIT_UNTIL_TIMEOUT = 45000;
+const WAIT_FOR_TIMEOUT = 48000;  // 45000
+const WAIT_UNTIL_TIMEOUT = 48000;
 const WAIT_UNTIL_FILE_DOWNLOAD = 30000;
 const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 45000;
 const moment = require('moment');
@@ -847,6 +847,7 @@ module.exports = {
         return yyyy + mm + dd;  //20230328
     },
 
+    //// console.log('\x1b[33m%s\x1b[0m', stringToMakeYellow);  //yellow
     consoleLog(text = "") {
         console.log(new Date().getTime() + ' - ' + '\x1b[36m%s\x1b[0m', text)  /// in cyan collor
     },

@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent } from "../helpers/customcommands";
 import { default as commLocators } from "../locators/community.locators";
 import homeLocators from "../locators/home.locators";
 import BasePage from "./base.page";
@@ -827,7 +827,7 @@ class CommunityMgmt extends BasePage {
     async CreateCommunity(commName, CommId) {
         //console.log(commName + '|' + CommId)
         const randText = this.randText();
-        this.commName = commName + ' ' + randText;
+        this.commName = commName + ' Community ' + randText + '_' + getDateCurrent(); /// E2E_Floor autotest Community oiew_20230413
         await browser.sharedStore.set('CommunityName', this.commName)  // share-store service - added community name
 
         await selectOptionDD(await this.builderNameDD, 1);  /// first option in the dd selected
@@ -1922,11 +1922,12 @@ class CommunityMgmt extends BasePage {
 
         await waitAndClick(await commLocators.ckbCreateNewComm, "ckbCreateNewComm");
         await waitAndClick(await commLocators.chkStandardProducts, "chkStandardProducts")
-
-        this.copyCommunityName = ((await getTextOfElement(await commLocators.lblCommunityName)).trim()).replaceAll(' ', '_') + " " + this.randText() + "_" + day + "_CopyUtility"; /// Westford-3s-PH-2 qlgk_25Jan_CopyUtility	
+        const randTxt = this.randText()
+        /// E2E_CopyUtility Westford_3s_PH_2 qlgk_25Jan
+        this.copyCommunityName = "E2E_CopyUtility " + ((await getTextOfElement(await commLocators.lblCommunityName)).trim()).replaceAll(' ', '_') + " " + randTxt + "_" + day;
 
         await sendKeys(await commLocators.txtNewCommunityName, this.copyCommunityName)
-        await sendKeys(await commLocators.txtNewCommunityId, "CCU_" + this.randomNum(1000))
+        await sendKeys(await commLocators.txtNewCommunityId, "CID_" + randTxt)
 
         await waitAndClick(await commLocators.cmdCopy, "Copy button")
         await waitForDisplay(await commLocators.lblConfirmMessage, 'ConfirmMessage')
