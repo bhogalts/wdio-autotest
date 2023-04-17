@@ -5,6 +5,10 @@ import homePage from "../pageobjects/home.page";
 Then(/^verify 'Community Status' checkbox to 'Include in Open Communities' is Checked$/, async function () {
   await communityMgmtPage.isCommStatusChecked();
 });
+Then(/^uncheck the 'Include in Open Communities' and save$/, async function () {
+  await communityMgmtPage.uncheckOpenCommunity('copyutility')
+});
+
 
 Then(/^Save button is clicked and verify new community_name in sub-heading$/, async function () {
   await communityMgmtPage.saveCommunity();

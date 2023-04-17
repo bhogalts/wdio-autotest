@@ -54,13 +54,13 @@ Feature: HDS Site Administration_I Test-Suite
 		When Assign Take Offs page link under Site Administration Menu is clicked
 		Then Assign Take Offs page is loaded
 
-	
-	@tc:SA_2083 @clickthrough @siteAdmin
-	Scenario: SA_I_07_Verify_Site_Admin_Assign_TakeOff_Missing_Quantities_Report_Generated
-		#Given HDS Home page is displayed
-		Given the Missing Quantities Report link in the Site Admin menu is clicked
-		When the Report Viewer page loaded
-		Then the Report Viewer is successfully generated
+	## time consuming test - placed siteAdmin_III
+	# @tc:SA_2083 @clickthrough @siteAdmin
+	# Scenario: SA_I_07_Verify_Site_Admin_Assign_TakeOff_Missing_Quantities_Report_Generated
+	# 	#Given HDS Home page is displayed
+	# 	Given the Missing Quantities Report link in the Site Admin menu is clicked
+	# 	When the Report Viewer page loaded
+	# 	Then the Report Viewer is successfully generated
 
 	#Assign Take Offs-Edit
 	@tc:SA_2065 @clickthrough @bvt @siteAdmin
@@ -95,10 +95,12 @@ Feature: HDS Site Administration_I Test-Suite
 		When Patterns link under Site Administration Menu is clicked
 		Then Patterns page is loaded
 
+	# UI changes on Pattern page - New button is disable on page load
 	@tc:SA_2070 @clickthrough @siteAdmin
 	Scenario: SA_I_12_Verify_Site_Admin_Patterns_New_Pattern_button
 		#Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
+		And Fireplaces Area Type is selected
 		When the New Pattern button is clicked in the site-level Patterns list page
 		Then the New Pattern Modal is displayed in the site-level patterns list page
 		And Close "NewPattern" Modal
@@ -107,7 +109,7 @@ Feature: HDS Site Administration_I Test-Suite
 	Scenario: SA_I_13_Verify_Site_Admin_Patterns_Edit_button
 		#Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
-		And Area Type is selected
+		And Fireplaces Area Type is selected
 		When the Edit button is clicked for a randomly selected Pattern in the site-level Pattern page
 		Then the pattern editor Modal is displayed in the site-level patterns list page
 		And Close "EditPattern" Modal
@@ -125,13 +127,13 @@ Feature: HDS Site Administration_I Test-Suite
 	Scenario Outline: SA_I_15_Verify_Site_Admin_Patterns_Modals(3)_Hide_Image
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
-		And Area Type is selected
+		And Fireplaces Area Type is selected
 		And the <button> is clicked for a randomly selected Pattern in the Patterns list page
 		When the hide link is clicked in the modal displayed in the site-level <pattern> page
 		Then the pattern image in <pattern> modal is not displayed
 		When the show link is clicked in the modal displayed in the site-level <pattern> page
 		Then the pattern image in <pattern> modal is displayed
-		And Close <button> Modal with click
+		And close <button> Modal with click
 		Examples:
 			| button  | pattern         |
 			| Copy    | Copy_Pattern    |
@@ -142,7 +144,7 @@ Feature: HDS Site Administration_I Test-Suite
 	Scenario: SA_I_16_Verify_Site_Admin_Patterns_Edit_uploadNew Image
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
-		And Area Type is selected
+		And Fireplaces Area Type is selected
 		And the Edit button is clicked for a randomly selected Pattern in the site-level Pattern page
 		When the image is clicked in the Pattern Editor modal
 		Then file upload field is displayed in the Pattern editor modal
@@ -153,16 +155,16 @@ Feature: HDS Site Administration_I Test-Suite
 	Scenario: SA_I_17_Verify_Site_Admin_Patterns_Disable_button
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
-		And Area Type is selected
+		And Fireplaces Area Type is selected
 		When the Disable button is clicked for a randomly selected Pattern in the site-level Patterns list page
 		Then the Disable Pattern Modal is displayed in the site-level patterns list page
 		Then Close "DisablePattern" modal pop-up
 
-	@tc:2075_3 @clickthrough @bvt @siteAdmin
+	@tc:2075_3 @clickthrough @bvt @siteAdmin15
 	Scenario: SA_I_18_Verify_Site_Admin_Patterns_AddNewTakeOff_Button
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
-		And Area Type is selected
+		And Fireplaces Area Type is selected
 		When the Add New TakeOff button is clicked for a randomly selected Pattern in the site-level Patterns list page
 		Then the Add New TakeOff Modal is displayed in the site-level patterns list page
 		And Close "AddNewTakeOff" Modal
@@ -171,7 +173,7 @@ Feature: HDS Site Administration_I Test-Suite
 	Scenario: SA_I_19_Verify_Site_Admin_Patterns_Tracer_button
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
-		And Area Type is selected
+		And Fireplaces Area Type is selected
 		When the 'Tracer' button is clicked for a randomly selected Pattern in the site-level Patterns list page
 		Then A new window for editing CW Pattern tracer is opened from the Site-Admin Patterns page
 
@@ -205,4 +207,4 @@ Feature: HDS Site Administration_I Test-Suite
 		When the Open button is clicked for a randomly selected Buyer type in the Buyer Types list page
 		Then the Buyer type editor page under Site Admin menu is loaded
 
-	#### EOD------------
+#### EOD------------

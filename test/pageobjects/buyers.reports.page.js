@@ -51,7 +51,7 @@ class ReportsPage extends BasePage {
 
     async validateReportViewer(serviceOffer = '', reporType = '') {
         try {
-            await (await homeLocators.h2ReportViewer).waitForDisplayed(({ timeout: config.waitforTimeout / 3 }));
+            await (await homeLocators.h2ReportViewer).waitForDisplayed(({ timeout: config.waitforTimeout }));
 
             // waitUntilElementIsDisplayed(this.pdfCreated,"Missing Quantities report container")
 

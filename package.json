@@ -11,6 +11,7 @@
     "test:accounting": "npx wdio run wdio.conf.js --spec .\\test\\features\\BVTs\\clickthrough\\accounting.feature",
     "test:siteAdmin_I": "npx wdio run wdio.conf.js --spec .\\test\\features\\BVTs\\clickthrough\\siteAdministrationMenu_I.feature",
     "test:siteAdmin_II": "npx wdio run wdio.conf.js --spec .\\test\\features\\BVTs\\clickthrough\\siteAdministrationMenu_II.feature",
+    "test:siteAdmin_III": "npx wdio run wdio.conf.js --spec .\\test\\features\\BVTs\\clickthrough\\siteAdministrationMenu_III.feature",
     "test:siteAdmin": "npx wdio run wdio.conf.js --cucumberOpts.tagExpression='@siteAdmin'",
     "test:administrationMenu": "npx wdio run wdio.conf.js --spec .\\test\\features\\BVTs\\clickthrough\\administrationMenu.feature",
     "test:designCenter_I": "npx wdio run wdio.conf.js --spec .\\test\\features\\BVTs\\clickthrough\\designCenter_I.feature",

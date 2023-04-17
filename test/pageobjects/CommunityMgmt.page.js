@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue } from "../helpers/customcommands";
 import { default as commLocators } from "../locators/community.locators";
 import homeLocators from "../locators/home.locators";
 import BasePage from "./base.page";
@@ -844,18 +844,29 @@ class CommunityMgmt extends BasePage {
         await isChecked(await this.commStatusChkbox, "Community status");
     }
 
-    async uncheckOpenCommunity(comm = "autotest") {
+    async uncheckOpenCommunity(comm = "copyutility") {
 
         for (let index = 0; index < 90; index++) {
             await waitAndClick(await homeLocators.commmunitiesCM, "commmunities link in CommMgmt");
+            await selectByTxt(await $("#_ctl0_body_cboViews"), "Closed Communities")
+
             await sendKeys(await this.searchPhraseTxt, comm);
 
             await waitAndClick(await this.searchGoBtn);
 
             await waitAndClick(await homeLocators.openButton2, "open button");
-            if (await isElmSelected(await this.commStatusChkbox))
+
+            if (await isElmDisplayed(await commLocators.CWSuppressionDiv)) {
+                await sendKeysSetValue(await commLocators.txtCommunityName, "Westford 3s PH 2 cw supression " + this.randText())
+                await this.saveCommunity()
+
+            }
+            else {
                 await waitAndClick(await this.commStatusChkbox, "Community status");
-            await this.saveCommunity()
+                await this.saveCommunity()
+                
+            }
+
 
             consoleLog("index " + index)
 

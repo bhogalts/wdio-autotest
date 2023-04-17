@@ -17,7 +17,7 @@ Feature: HDS Product_Management_III Test-Suite
 
 
 	# Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW )
-	@E2EP @productManagement @wip
+	@E2EP @productManagement @wip1
 	Scenario: PM_III_02_Set_Product_As_a_Standard_Product_For_Flooring
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -27,10 +27,10 @@ Feature: HDS Product_Management_III Test-Suite
 		Then a new Product "tan_teak" is searched and Saved to the standard products in Tile Rectangle category in Flooring
 		Examples:
 			| Community_Name |
-			| feb            |
+			| copyutility    |
 
 	# Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW )
-	@E2EP @productManagement @wip
+	@E2EP @productManagement @wip11
 	Scenario: PM_III_03_Set_Product_as_a_Standard_Product_For_CW
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -40,7 +40,7 @@ Feature: HDS Product_Management_III Test-Suite
 		Then a new Product "tan_teak" is searched and Saved to the standard products in Tile Rectangle category in CW
 		Examples:
 			| Community_Name |
-			| feb            |
+			| copyutility    |
 
 	@E2EP @productManagement @wip
 	Scenario: PM_III_04_Add_Product_in_TakeOff_For_Flooring
@@ -50,7 +50,7 @@ Feature: HDS Product_Management_III Test-Suite
 		When edit products for Flooring TakeOffs for Entry room and Save the product
 		Examples:
 			| Community_Name |
-			| feb            |
+			| copyutility    |
 
 	@E2EP @productManagement @wip
 	Scenario: PM_III_05_Add_Product_in_TakeOff_For_CW
@@ -60,7 +60,7 @@ Feature: HDS Product_Management_III Test-Suite
 		When edit products for CW TakeOffs for Bath room and Save the product
 		Examples:
 			| Community_Name |
-			| feb            |
+			| copyutility    |
 
 	# Edit the HDS only product
 	# Edit a key element >
@@ -89,7 +89,7 @@ Feature: HDS Product_Management_III Test-Suite
 		Then validate the edited Product is listed in CW Standards with New ILG_Product_No
 		Examples:
 			| Community_Name |
-			| feb            |
+			| copyutility    |
 
 	@E2EP @productManagement @wip
 	Scenario: PM_III_09_Validate_The_Product_Name_in_TakeOffs_For_The_Edited_Product_For_Flooring_and_CW
@@ -101,7 +101,7 @@ Feature: HDS Product_Management_III Test-Suite
 		Then validate the edited Product name is listed in Bath room in CW TakeOffs
 		Examples:
 			| Community_Name |
-			| feb            |
+			| copyutility    |
 
 
 	# Need to do this for flooring and CW
@@ -119,7 +119,7 @@ Feature: HDS Product_Management_III Test-Suite
 		Then select a product color and enter NSI and Sell prices and Save Standards
 		Examples:
 			| Community_Name |
-			| feb            |
+			| copyutility    |
 
 	@E2EP @productManagement @wip
 	Scenario: PM_III_11_Validate_The_Product_Name_in_TakeOffs_For_The_Edited_Product_For_Flooring_and_CW
@@ -129,7 +129,7 @@ Feature: HDS Product_Management_III Test-Suite
 		Then validate the replaced Product name is listed in Flooring TakeOffs
 		Examples:
 			| Community_Name |
-			| feb            |
+			| copyutility    |
 
 	@E2EP @productManagement @wip1
 	Scenario: PM_III_12_Set_Product_as_a_Standard_Product_For_CW
@@ -142,4 +142,4 @@ Feature: HDS Product_Management_III Test-Suite
 		Then select a CW product color and Save Standards
 		Examples:
 			| Community_Name |
-			| feb            |
+			| copyutility    |

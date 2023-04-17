@@ -181,6 +181,13 @@ export default {
     get patternImg() {
         return $("//img[@id='originalPatternImage']");
     },
+    get copyPatternImg() {
+        return $("//div[@id='copyPatternModal']//img");
+    },
+    get disablePatternImg() {
+        return $("//div[@id='disablePatternModal']//img");
+    },
+
     get disableDefaultArea() {
         return $("//h4[text()='Disable Default Area']");
     },
@@ -254,13 +261,16 @@ export default {
         return $("//img[@id='originalPatternImage']");
     },
     get hideDisableImage() {
-        return $(
-            "//div[@id='disablePatternModal']//div[@class='modal-body']//div[2]/img"
-        );
+        return $("//div[@id='disablePatternModal']//img");
     },
     get hideEditImagediv() {
         return $("//div[@id='editPatternModal']//div[@class='modal-body']/div[1]");
     },
+
+    get areasModal() {
+        return $("div[class= 'modal in'] div[class= 'modal-dialog modal-lg']");
+    },
+
     get hideDisableImagediv() {
         return $(
             "//div[@id='disablePatternModal']//div[@class='modal-body']//div[2]"
@@ -326,7 +336,7 @@ export default {
     get editHomesiteTitle() {
         return $("#editorType");
     },
-    
+
     get openButton() {
         return $("(//button[@title='Open'][normalize-space()='Open'])[1]");
     },
@@ -1026,6 +1036,10 @@ export default {
     get areaTypeDD() {
         return $("//select[@id='areaTypeFilter']");
     },
+    get searchGoBtn() {
+        return $("//select[@id='areaTypeFilter']/following-sibling::span");
+    },
+
     get standardArea() {
         return $("//span[text()= 'Gourmet Kitchen Backsplash']");
     },
@@ -1721,7 +1735,7 @@ export default {
     get cboBuilder() {
         return $(`#cboBuilder`)
     },
-    
+
 
     //  get cw_tab() {
     //     return $(`xxxxspan`)

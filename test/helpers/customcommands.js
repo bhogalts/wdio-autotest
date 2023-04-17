@@ -122,7 +122,7 @@ module.exports = {
     waitAndClick: async function (element, elementLabel = '') {
 
         try {
-            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT / 2 });
+            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT / 3});
             await expect(element).toBeEnabled();
             await element.click();
             allureReporter.addStep("Webelement clicked: " + elementLabel, "", 'passed');

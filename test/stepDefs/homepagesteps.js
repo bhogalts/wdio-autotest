@@ -210,7 +210,7 @@ When(/^the New Pattern button is clicked in the site-level Patterns list page$/,
 Then(/^the New Pattern Modal is displayed in the site-level patterns list page$/, async function () {
     await HomePage.validateAddPatternPopUpIsDisplayed();
 })
-Given(/^Area Type is selected$/, async function () {
+Given(/^Fireplaces Area Type is selected$/, async function () {
     await HomePage.selectingAreaTypeInPatterns();
 })
 When(/^the Edit button is clicked for a randomly selected Pattern in the site-level Pattern page$/, async function () {
@@ -232,11 +232,14 @@ Then(/^the Copy Pattern Modal is displayed in the site-level patterns list page$
 Given(/^the (.+) is clicked for a randomly selected Pattern in the Patterns list page$/, async function (button) {
     await HomePage.clickingOnButtonsInPatterns(button);
 })
+
 When(/^the hide link is clicked in the modal displayed in the site-level (.+) page$/, async function (pattern) {
     await HomePage.clickingOnHideLinkInPatternModal(pattern);
 })
+
+
 Then(/^the pattern image in (.+) modal is not displayed$/, async function (pattern) {
-    await HomePage.validatePatternImgIsNotDisplayed();
+    await HomePage.validatePatternImgIsNotDisplayed(pattern);
 })
 
 When(/^the show link is clicked in the modal displayed in the site-level (.+) page$/, async function (pattern) {
@@ -246,7 +249,7 @@ Then(/^the pattern image in (.+) modal is displayed$/, async function (pattern) 
     await HomePage.validatePatternImgIsDisplayed(pattern);
 })
 
-Then(/^Close (.+) Modal with click$/, async function (button) {
+Then(/^close (.+) Modal with click$/, async function (button) {
     await HomePage.closeModal(button);
 })
 

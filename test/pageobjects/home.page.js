@@ -266,6 +266,7 @@ class HomePage extends BasePage {
   get patternImg() {
     return $("//img[@id='originalPatternImage']");
   }
+
   get disableDefaultArea() {
     return $("//h4[text()='Disable Default Area']");
   }
@@ -334,15 +335,14 @@ class HomePage extends BasePage {
     return $("(//div[@class='well well-sm no-bottom-margin'])[10]");
   }
   get hideCopyImage() {
-    return $("(//div[@class='well well-sm no-bottom-margin'])[10]/img");
+    return $("//div[@class='modal in']//img")
+    //return $("(//div[@class='well well-sm no-bottom-margin'])[10]/img");
   }
   get hideEditImage() {
     return $("//img[@id='originalPatternImage']");
   }
   get hideDisableImage() {
-    return $(
-      "//div[@id='disablePatternModal']//div[@class='modal-body']//div[2]/img"
-    );
+    return $("//div[@id='disablePatternModal']//img");
   }
   get hideEditImagediv() {
     return $("//div[@id='editPatternModal']//div[@class='modal-body']/div[1]");
@@ -374,7 +374,8 @@ class HomePage extends BasePage {
   }
 
   get cancelCopyModalBtn() {
-    return $("div[class='modal-dialog modal-lg'] a[class='btn']");
+    return $("div[id='copyPatternModal'] a[class='btn']");
+    //return $("div[class='modal-dialog modal-lg'] a[class='btn']");
   }
   get editPatternModaldiv() {
     return $("#editPatternModal");
@@ -1735,7 +1736,7 @@ class HomePage extends BasePage {
 
       case 'NewPattern':
         await scrollIntoViewfn(await this.closeNewPattrenModalBtn);
-        await waitAndClick(await this.closeNewPattrenModalBtn, "NewPattrenModal Button");
+        await waitAndClick(await this.closeNewPattrenModalBtn, "close NewPattrenModal Button");
         break;
 
       case 'AddNewTakeOff':
@@ -1963,7 +1964,7 @@ class HomePage extends BasePage {
 
   async clickingOnPatterns() {
     if (!(await urlContainStr('SiteAdministration/Patterns.aspx'))) {
-      await waitForDisappear(await homeLocators.LoadingGif);
+      // await waitForDisappear(await homeLocators.LoadingGif);
       await waitAndClick(await this.patterns, "Patterns");
     }
   }
@@ -1985,6 +1986,8 @@ class HomePage extends BasePage {
     // const areaType = await this.getData()["areaType"]
     await selectByTxt(await this.areaTypeDD, (await this.getData())["areaType"], "areaTypeDD");
     await waitForDisappear(await homeLocators.LoadingGif);
+    /// click on Go button
+    await waitAndClick(await homeLocators.searchGoBtn, "search Go Button")
 
   }
 
@@ -2007,26 +2010,32 @@ class HomePage extends BasePage {
 
   async clickingOnHideLinkInPatternModal(pattern) {
 
-    //console.log("pattern ------------------- " + pattern);
+    await waitForDisplay(await homeLocators.areasModal, 'modal');
+
     if (pattern == "Edit_Pattern") {
-      await waitAndClick(await this.hideShowEditPattern, "hide link Edit pattern");
-      await expectNotToBeDisplayed(await this.hideEditImagediv, "edit image div");
+      await waitAndClick(await this.hideShowEditPattern, "hide link in Edit pattern");
+      await expectNotToBeDisplayed(await homeLocators.patternImg, "edit image div");
+
     } else if (pattern == "Copy_Pattern") {
-      await waitAndClick(await this.hideShowCopyPattern, "hide link copy pattern");
-      await expectNotToBeDisplayed(await this.hideCopyImagediv, "copy image div");
+      await waitAndClick(await this.hideShowCopyPattern, "hide link in copy pattern");
+      await expectNotToBeDisplayed(await homeLocators.copyPatternImg, "copy image div");
+
     } else if (pattern == "Disable_Pattern") {
-      await waitAndClick(await this.hideShowDisableaPattern, "hide link disable pattern");
-      await expectNotToBeDisplayed(await this.hideDisableImagediv, "Disable image div");
+      await waitAndClick(await this.hideShowDisableaPattern, "hide link in disable pattern");
+      await expectNotToBeDisplayed(await homeLocators.disablePatternImg, "Disable image div");
+
     }
   }
 
   async clickingOnShowLinkInPatternModal(pattern) {
+    await pauseBrowser(1000)
+
     if (pattern == "Edit_Pattern") {
       await waitAndClick(await this.hideShowEditPattern, "show link");
       await expectToBeDisplayed(await this.hideEditImagediv, "Edit_Pattern image");
     } else if (pattern == "Copy_Pattern") {
       await waitAndClick(await this.hideShowCopyPattern, "show link");
-      await pauseBrowser(200);
+      //await pauseBrowser(200);
       await expectToBeDisplayed(await this.hideCopyImagediv, "Copy_Pattern image");
     } else if (pattern == "Disable_Pattern") {
       await waitAndClick(await this.hideShowDisableaPattern, "show link");
@@ -2036,13 +2045,13 @@ class HomePage extends BasePage {
 
   async clickingOnButtonsInPatterns(button) {
 
-    // console.log("button ----------------------- " + button)
     if (button == "Copy") {
-      await waitAndClick(await this.copyButton2, "Copy button in selected pattern");
+      await waitAndClick(await this.copyButton2, "Copy button");
+
     } else if (button == "Edit") {
-      await waitAndClick(await this.editBtn3, "Edit button in selected pattern");
+      await waitAndClick(await this.editBtn3, "Edit button");
     } else if (button == "Disable") {
-      await waitAndClick(await this.disableButton2, "Disable button in selected pattern");
+      await waitAndClick(await this.disableButton2, "Disable button");
     }
   }
 
@@ -2065,8 +2074,15 @@ class HomePage extends BasePage {
     }
   }
 
-  async validatePatternImgIsNotDisplayed() {
-    await expectNotToBeDisplayed(await this.patternImg, "pattern image");
+  async validatePatternImgIsNotDisplayed(pattern) {
+    await pauseBrowser(1000)
+    if (pattern == "Edit_Pattern") {
+      await expectNotToBeDisplayed(await homeLocators.patternImg, "edit pattern image");
+    } else if (pattern == "Copy_Pattern") {
+      await expectNotToBeDisplayed(await homeLocators.copyPatternImg, "copy pattern image");
+    } else if (pattern == "Disable_Pattern") {
+      await expectNotToBeDisplayed(await homeLocators.disablePatternImg, "disabled pattern image");
+    }
   }
 
   async validatePatternImgIsDisplayed(pattern) {
@@ -2075,7 +2091,7 @@ class HomePage extends BasePage {
     } else if (pattern == "Copy_Pattern") {
       await expectToBeDisplayed(await this.hideCopyImage, "Copy_Pattern image");
     } else if (pattern == "Disable_Pattern") {
-      await expectToBeDisplayed(await this.hideDisableImage, "Disable_Pattern image");
+      await expectToBeDisplayed(await homeLocators.hideDisableImage, "Disable_Pattern image");
     }
   }
 
@@ -3017,7 +3033,7 @@ class HomePage extends BasePage {
     //~ this.CWstructureAreaName = await getTextOfElement(await $(`${loc}`))
 
     let loc = homeLocators.openButton3.replace('Westford 3s PH 2', communityName)
-    
+
     //await (await homeLocators.nextPageButton).waitForDisplayed()
 
     if (await (await $(`${loc}`)).isDisplayed()) {
@@ -3504,13 +3520,15 @@ class HomePage extends BasePage {
       //  consoleLog('commTitle00 :' + strComm);
       if (strComm)
         await sendKeys(await this.searchBox, strComm, strComm);
-
       else {
-        if (communityName != "Westford 3s PH 2")
-          communityName = getReqdMonthShort()
-
-        await sendKeys(await this.searchBox, communityName, communityName);
+        await sendKeys(await this.searchBox, communityName, strComm);
       }
+      // else {
+      //   if (communityName != "Westford 3s PH 2")
+      //     communityName = getReqdMonthShort()
+
+      //   await sendKeys(await this.searchBox, communityName, communityName);
+      // }
       await waitAndClick(await this.searchGo, "search go");
       //await waitForDisappear(await homeLocators.LoadingGif);
       if (strComm)
@@ -3518,7 +3536,7 @@ class HomePage extends BasePage {
 
       if (communityName != "Westford 3s PH 2") {
         const elmObj = await this.openButtonRandomly();
-        await waitAndClick(elmObj.webElm, "open button");
+        await waitAndClick(elmObj.webElm, "open button " + elmObj.randInt);
       } else {
         await waitAndClick(await homeLocators.openButton2, "open button");
       }
@@ -4506,7 +4524,7 @@ class HomePage extends BasePage {
   }
 
   async expectPageTitle(title) {
-    //  await waitForDisappear(await homeLocators.LoadingGif);
+    //await waitForDisappear(await homeLocators.LoadingGif);
     await expectToHaveTitle(title);
   }
 

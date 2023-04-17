@@ -54,6 +54,17 @@ Given(/^update floorplan name and Square Footage of a floor plan$/, async functi
 })
 
 
+Given(/^Add a new builderFloorplanReferenceNumber BRN to an existing floorplan$/, async function (dt) {
+    try {
+        const builderFloorplanRefNum = true
+        await apiPage.updateFloorPlanForCommunity('floorplan', dt, builderFloorplanRefNum)
+    } catch (error) {
+        consoleError("update floorplan - error: " + stringify(error))
+    }
+})
+
+
+
 Given(/^update builderRefNumber of a floor plan$/, async function () {
     try {
         const buildRefName = true
@@ -78,7 +89,7 @@ Given(/^create a new authtoken with Token api$/, async function () {
 Given(/^make a request to lot api to create a lot for a community with given attributes$/, async function (dt) {
     try {
         await apiPage.createLot('lot', dt)
-        await markAPITestPassed("create lot api completed")
+        await markAPITestPassed("LOT api completed")
     } catch (error) {
         consoleError(stringify(error))
     }
@@ -99,12 +110,11 @@ Given(/^make a request to lot api to modify ([^"].+) of the lot with given attri
     }
 })
 
-Given(/^initialize common params for api tests$/, async function (dt) {
-    try {
-        await apiPage.initializeParams(dt)
-    } catch (error) {
-        consoleError(error)
-    }
+Given(/^make a request to buyer api to create a buyer on a floorplan BRN with given attributes$/, async function (dt) {
+    await apiPage.createBuyer('buyer', dt)
+})
 
+Given(/^make a request to buyer api to create a buyer on multiple floorplan BRNs with given attributes$/, async function (dt) {
+    await apiPage.createBuyer('buyer', dt)
 })
 
