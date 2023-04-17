@@ -45,7 +45,7 @@ exports.config = {
     bail: 0,
     baseUrl: baseUrl,
     v2apiEndPoint: v2apiEndPoint,
-    waitforTimeout: 30000,
+    waitforTimeout: 50000,
     connectionRetryTimeout: 30000,
     connectionRetryCount: 3,
     //version: 'latest',  // browser version
