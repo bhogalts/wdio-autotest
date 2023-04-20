@@ -879,6 +879,10 @@ export default {
     get h2Smallspan() {
         return $("span[data-bind='with: scenario']");
     },
+    get cboCommunity() {
+        return $("#_ctl0_body_cboCommunity");
+    },
+
     get h2ReportViewer() {
         return $("//h2//span[normalize-space()='Report Viewer']");
     },

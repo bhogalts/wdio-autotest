@@ -37,7 +37,14 @@ Then(/^The Flooring Rooms page is Saved$/, async function () {
 
 Then(/^Community Ready for Buyers Status - Set to Ready$/, async function () {
   await communityMgmtPage.communityReady();
+
 });
+Then(/^set community Ready for Buyers Status yes$/, async function () {
+  await communityMgmtPage.communityReady();
+  await communityMgmtPage.cmdSave();
+
+});
+
 
 Then(/^CW Suppression flag - Set to Inactive if it is not set already$/, async function () {
   await communityMgmtPage.CWSuppressionDeactivate();

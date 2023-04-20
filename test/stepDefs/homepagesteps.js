@@ -779,6 +779,13 @@ When(/^the Edit button is clicked for a randomly selected homesite in the design
 When(/^Buyers page link under Design Center Menu is clicked$/, async function () {
     await HomePage.clickingOnBuyersDC();
 })
+When(/^search the buyer using (.+) community dropdown list$/, async function (comStr) {
+    await HomePage.selectCommunity(comStr.replace(/['"]+/g, ''));
+})
+When(/^Open the Buyer page to validate the details$/, async function () {
+    await HomePage.openBuyer();
+})
+
 When(/^the New button is clicked in the Buyers List Page$/, async function () {
     await HomePage.clickingOnNewButtonInBuyerListPage();
 })

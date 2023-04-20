@@ -19,7 +19,7 @@ Given(/^update community name in ([^"].+) community$/, async function (existingC
         await apiPage.updateCommunity("community", dt, existingComm)
         await markAPITestPassed("update " + existingComm + " community")
     } catch (error) {
-
+        consoleError(error)
     }
 
 })
@@ -34,13 +34,13 @@ Given(/^update ([^"].+) builder ([^"].+) for a community$/, async function (exis
 })
 
 Given(/^create a floorplan for ([^"].+) community using hds-api$/, async function (commStatus, dt) {
-    try {
-        await apiPage.createFloorPlanForCommunity('floorplan', dt, commStatus)
-        await markAPITestPassed("create floorplan for " + commStatus + " community completed")
-    } catch (error) {
-        consoleError("create floorplan error: " + error)
-        await markAPITestFailed("create floorplan for " + commStatus + " community failed | error: " + stringify(error))
-    }
+
+    await apiPage.createFloorPlanForCommunity('floorplan', dt, commStatus)
+    await markAPITestPassed("create floorplan for " + commStatus + " community completed")
+    // } catch (error) {
+    //     consoleError("create floorplan error: " + error)
+    //     await markAPITestFailed("create floorplan for " + commStatus + " community failed | error: " + error)
+    // }
 
 })
 
@@ -53,7 +53,6 @@ Given(/^update floorplan name and Square Footage of a floor plan$/, async functi
     }
 })
 
-
 Given(/^Add a new builderFloorplanReferenceNumber BRN to an existing floorplan$/, async function (dt) {
     try {
         const builderFloorplanRefNum = true
@@ -62,8 +61,6 @@ Given(/^Add a new builderFloorplanReferenceNumber BRN to an existing floorplan$/
         consoleError("update floorplan - error: " + stringify(error))
     }
 })
-
-
 
 Given(/^update builderRefNumber of a floor plan$/, async function () {
     try {
@@ -84,7 +81,6 @@ Given(/^create a new authtoken with Token api$/, async function () {
         consoleError(stringify(error))
     }
 })
-
 
 Given(/^make a request to lot api to create a lot for a community with given attributes$/, async function (dt) {
     try {
@@ -111,10 +107,15 @@ Given(/^make a request to lot api to modify ([^"].+) of the lot with given attri
 })
 
 Given(/^make a request to buyer api to create a buyer on a floorplan BRN with given attributes$/, async function (dt) {
-    await apiPage.createBuyer('buyer', dt)
+    await apiPage.buyerAction('buyer', dt)
 })
 
 Given(/^make a request to buyer api to create a buyer on multiple floorplan BRNs with given attributes$/, async function (dt) {
-    await apiPage.createBuyer('buyer', dt)
+    await apiPage.buyerAction('buyer', dt)
+})
+
+Given(/^make a request to buyer api to update a buyer name, address and buyer_type$/, async function (dt) {
+    const isEdit = true;
+    await apiPage.buyerAction('buyer', dt, isEdit)
 })
 

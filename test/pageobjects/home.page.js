@@ -2989,7 +2989,7 @@ class HomePage extends BasePage {
     try {
 
       await (await this.buyersDC).scrollIntoView();
-      await waitAndClick(await this.buyersDC, "buyers DC");
+      await waitAndClick(await this.buyersDC, "Buyers link");
 
     } catch (err) {
       console.error(err);
@@ -4315,11 +4315,26 @@ class HomePage extends BasePage {
   }
 
   async clickshowQuotabilityStatusButton() {
-
     await waitAndClick(await commLocator.btnQuotability, "Show Quotability Status button");
+  }
+
+  async selectCommunity(comm) {
+
+    // consoleLog("comm999:- " + comm + "_" + await getSharedStore("communityRefNum"))
+    if (await getSharedStore("communityRefNum")) {
+
+      await selectByTxt(await homeLocators.cboCommunity, comm + "_" + await getSharedStore("communityRefNum"))    //// TanComm apiTest_202304181
+    } else {
+      consoleLog('community not found')
+    }
 
   }
 
+  async openBuyer() {
+    await waitAndClick(await homeLocators.openButtonHyp, 'open button')
+    await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblCommunity")), await getSharedStore("communityRefNum"))
+
+  }
   async addgroutandProduct(dt) {
 
     try {
