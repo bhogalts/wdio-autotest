@@ -9,9 +9,9 @@ class QuotePage extends BasePage {
     get quoteCreatedMsg() { return $('#umsg') }
     get downloadBreakdownReport() { return $('#_ctl0_body_hypDLExcel') }
     get downloadBreakdownReportWallTile() { return $('#_ctl0_body_btnCalculatorBreakdownReport') }
-    get LoadingGif() { return $("//h3[contains(text(),'Loading')]"); }
-    get CreateQuoteGif() { return $("//h3[normalize-space()='Creating Quote']"); }
-    get DiagramsGif() { return $("//h3[normalize-space()='Processing Diagrams']"); }
+    get LoadingGif() { return $("div[class='modal-header'] h3"); }
+   // get CreateQuoteGif() { return $("//h3[normalize-space()='Creating Quote']"); }
+    //get DiagramsGif() { return $("//h3[normalize-space()='Processing Diagrams']"); }
 
 
     async createQuote() {
@@ -21,8 +21,8 @@ class QuotePage extends BasePage {
     }
 
     async validateQuoteIsCreated(svcOffering) {
-        await waitForDisappear(await this.CreateQuoteGif)
-        await waitForDisappear(await this.DiagramsGif)
+        await waitForDisappear(await this.LoadingGif)
+        await waitForDisappear(await this.LoadingGif)
         await waitUntilElementIsDisplayed(await this.quoteCreatedMsg, "Quote has been successfully created for " + svcOffering)
     }
 

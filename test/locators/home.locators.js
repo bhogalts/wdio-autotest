@@ -266,16 +266,16 @@ export default {
     get hideEditImagediv() {
         return $("//div[@id='editPatternModal']//div[@class='modal-body']/div[1]");
     },
-
+    get expandIcon() {
+       return $("(//span[@title='Expand'])[1]")
+    },
     get areasModal() {
         return $("div[class= 'modal in'] div[class= 'modal-dialog modal-lg']");
     },
-
     get hideDisableImagediv() {
-        return $(
-            "//div[@id='disablePatternModal']//div[@class='modal-body']//div[2]"
-        );
+        return $("//div[@id='disablePatternModal']//div[@class='modal-body']//div[2]");
     },
+
     get closeEditPatModalBtn() {
         return $("div[id='editPatternModal'] a[class='btn']");
     },

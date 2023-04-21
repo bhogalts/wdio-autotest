@@ -292,7 +292,7 @@ class HomePage extends BasePage {
     return $("div[role='dialog']");  /// grey div
   }
   get LoadingGif() {
-    return $("div[class='modal-header'] h3");   //// //h3[normalize-space()='Loading']    //// //h3[contains(text(),'Loading')]
+    return $("div[class='modal-header'] h3");
   }
   get fieldLoading() {
     return $("(//span[contains(@data-bind,'visible: ProductFlooringTypeListLoading()')])[3]")
@@ -2182,6 +2182,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAddNewTakeOffButton() {
+    await waitAndClick(await homeLocators.expandIcon);
     await waitAndClick(await this.addNewTakeOffButton, "Add new take off button");
   }
 
@@ -2289,7 +2290,7 @@ class HomePage extends BasePage {
   async clickPattrenAvailabilityExpandAllBtn() {
     //await waitUntilElementIsDisplayed(await this.expandAllPattrenAvailBtn, "expandAllPattrenAvailability button");
     await waitAndClick(await this.expandAllPattrenAvailBtn, "expandAllPattrenAvailability button"); /// take screenshot false
-    await pauseBrowser(2000);
+    await pauseBrowser(25000);
     await waitUntilElementIsDisplayed(await this.expandAllPattrenImages, "Pattren block expanded", false); /// take screenshot: false | (Page.captureScreenshot): Unable to capture screenshot
   }
 
@@ -4539,8 +4540,12 @@ class HomePage extends BasePage {
   }
 
   async expectPageTitle(title) {
-    //await waitForDisappear(await homeLocators.LoadingGif);
+
     await expectToHaveTitle(title);
+  }
+
+  async disappearLoadingDiv() {
+    await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async unsavedAlert() {

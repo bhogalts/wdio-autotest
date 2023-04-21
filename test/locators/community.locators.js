@@ -94,9 +94,8 @@ export default {
         return $("//a[@id='tabcommunitysetup']");
     },
     //span[normalize-space()='Appliances']/preceding::input[@type="checkbox"]
-    get LoadingGif() {
-        return $("//h3[contains(text(),'Loading')]");
-    },
+    get LoadingGif() { return $("div[class='modal-header'] h3"); },
+
     get ProcessingLoader() {
         return $("(//td//div[@data-bind='visible: IsExpanded()']//div[1])[1]");
     },

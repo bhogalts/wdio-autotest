@@ -268,11 +268,12 @@ class AxiosAPI {
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status)
             await setSharedStore("builderFloorplanReferenceNumber", builderFloorplanReferenceNumber)
-
+            await setSharedStore("communityRefNum", builderCommunityReferenceNumber)
 
             expectStatusContains(response.statusText, "OK")
             await markAPITestPassed("FLOORPLAN api reponse OK")
-            consoleLog(url + " api - " + builderFloorplanReferenceNumber)
+            consoleLog(url + " api - BFPR: " + builderFloorplanReferenceNumber)
+            consoleLog(url + " api - CRN: " + builderCommunityReferenceNumber)
             consoleLog(stringify(response.data))
 
          } else {

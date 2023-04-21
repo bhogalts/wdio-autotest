@@ -412,6 +412,7 @@ When(/^Diagram Colors page link under Administration Menu is clicked$/, async fu
 })
 Then(/^Diagram Colors page is loaded$/, async function () {
     await HomePage.expectPageTitle('Diagram Color Preferences - HDS');
+    await HomePage.disappearLoadingDiv()
 })
 
 When(/^About page link under Administration Menu is clicked$/, async function () {
@@ -425,6 +426,7 @@ When(/^Design Extras page link under Administration Menu is clicked for (.+) ser
 })
 Then(/^Design Extras page is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Design Extras - HDS');
+    await HomePage.disappearLoadingDiv()
 })
 When(/^the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page$/, async function () {
     await HomePage.clickingOnOpenButtonInCounterWallDesignExtras();
@@ -475,6 +477,7 @@ When(/^Tagging Install Methods page link under Administration Menu is clicked$/,
 })
 Then(/^Tagging Install Methods page is loaded$/, async function () {
     await HomePage.expectPageTitle('Tagging Install Methods - HDS');
+    await HomePage.disappearLoadingDiv()
 })
 When(/^Audit Report page link under Administration Menu is clicked$/, async function () {
     await HomePage.clickingOnAuditReports();

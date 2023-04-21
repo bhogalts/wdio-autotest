@@ -9,7 +9,7 @@ class LoginPage extends BasePage {
     get ssoBtnSubmit() { return $('#_ctl0_full__ctl0_cmdSignin') }
     get subsciberDD() { return $('#ddlSubscriber') }
     get signoutLink() { return $('//a[text()="Sign Out"]') }
-    // get LoadingGif() { return $("//h3[contains(text(),'Loading')]") }
+    get LoadingGif() { return $("div[class='modal-header'] h3"); }
     get redUnsaveddv() { return $("//strong[normalize-space()='YOU HAVE UNSAVED CHANGES!']") }
     get homeLnk() { return $("//a[normalize-space()='Home']") }
     get loginFailedDiv() { return $("//span[@id='_ctl0_full__ctl0_Message']") }
