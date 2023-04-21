@@ -2339,6 +2339,7 @@ class HomePage extends BasePage {
       await waitForDisappear(await homeLocators.LoadingGif);
       await waitAndClick(await this.DEFlooring, "DesignExtras Flooring");
     }
+    await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async clickingOnOpenButtonInCounterWallDesignExtras() {
@@ -2349,6 +2350,8 @@ class HomePage extends BasePage {
       const opnbtn = await this.openButtonRandomly();
 
       await waitAndClick(await opnbtn.webElm, opnbtn.randInt + " Open button");
+      await waitForDisappear(await homeLocators.LoadingGif);
+
     } catch (error) {
       console.error(error);
     }
@@ -2582,6 +2585,8 @@ class HomePage extends BasePage {
 
 
   async clickingOnCancelButton() {
+    await waitForDisappear(await homeLocators.LoadingGif);
+
     await waitAndClick(await this.cancelButton, "Cancel button");
   }
 
@@ -2595,6 +2600,8 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAuditReports() {
+    await waitForDisappear(await homeLocators.LoadingGif);
+
     await waitAndClick(await this.auditReports, "Audit Reports");
   }
 
