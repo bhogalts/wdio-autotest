@@ -10,6 +10,10 @@ export default {
     get openButtonHyp() {
         return $("#_ctl0_body_grdData__ctl3_hypOpen");
     },
+    get btnPrintPrelim() {
+        return $("#_ctl0_body_btnPrintPrelim");
+    },
+    
 
     get signOutOfHDS() {
         return $("=Sign Out");

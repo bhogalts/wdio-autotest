@@ -412,7 +412,7 @@ When(/^Diagram Colors page link under Administration Menu is clicked$/, async fu
 })
 Then(/^Diagram Colors page is loaded$/, async function () {
     await HomePage.expectPageTitle('Diagram Color Preferences - HDS');
-    await HomePage.disappearLoadingDiv()
+    await HomePage.letLoadingDisappear()
 })
 
 When(/^About page link under Administration Menu is clicked$/, async function () {
@@ -426,7 +426,7 @@ When(/^Design Extras page link under Administration Menu is clicked for (.+) ser
 })
 Then(/^Design Extras page is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Design Extras - HDS');
-    await HomePage.disappearLoadingDiv()
+    await HomePage.letLoadingDisappear()
 })
 When(/^the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page$/, async function () {
     await HomePage.clickingOnOpenButtonInCounterWallDesignExtras();
@@ -477,7 +477,7 @@ When(/^Tagging Install Methods page link under Administration Menu is clicked$/,
 })
 Then(/^Tagging Install Methods page is loaded$/, async function () {
     await HomePage.expectPageTitle('Tagging Install Methods - HDS');
-    await HomePage.disappearLoadingDiv()
+    await HomePage.letLoadingDisappear()
 })
 When(/^Audit Report page link under Administration Menu is clicked$/, async function () {
     await HomePage.clickingOnAuditReports();
@@ -589,6 +589,7 @@ Then(/^Communities page of the Community Management Menu is loaded$/, async func
 Then(/^clicking on the Back button opens Details tab$/, async function () {
     await HomePage.clickBackButton();
     await HomePage.expectPageTitle('HDS (QA) - Product Editor - HDS');
+    await HomePage.letLoadingDisappear()
 })
 
 When(/^the 'Any Open Buyer Scenarios' link is clicked in the Details tab in Product Editor page$/, async function () {
@@ -788,6 +789,10 @@ When(/^search the buyer using (.+) community dropdown list$/, async function (co
 When(/^Open the Buyer page to validate the details$/, async function () {
     await HomePage.openBuyer();
 })
+Then(/^click on Print Preliminary Quote button$/, async function () {
+    await HomePage.clickPrintPreliminaryQuoteBtn()
+})
+
 
 When(/^the New button is clicked in the Buyers List Page$/, async function () {
     await HomePage.clickingOnNewButtonInBuyerListPage();
@@ -1019,13 +1024,13 @@ When(/^the Select Grout button is clicked in the CW design scenario details page
 Then(/^the Grout selection modal is displayed in the CW scenario details page$/, async function () {
     await HomePage.validateSelectGroutModalIsDisplayed();
 })
-When(/^the Optional Design Feature buttn is clicked in the CW design scenario details page$/, async function () {
+When(/^the Optional Design Feature button is clicked in the CW design scenario details page$/, async function () {
     await HomePage.clickingOnOptionalDesignFeatureBtn();
 })
 Then(/^the Optional Design Feature selection modal is displayed in the CW scenario details page$/, async function () {
     await HomePage.validateOptionalDesignFeaturesModal();
 })
-When(/^the Speciality Items buttn is clicked in the CW design scenario details page$/, async function () {
+When(/^the Speciality Items button is clicked in the CW design scenario details page$/, async function () {
     await HomePage.clickingOnSpecialityItemsBtn();
 })
 Then(/^the Speciality Items selection modal is displayed in the CW scenario details page$/, async function () {
@@ -1037,7 +1042,7 @@ When(/^the Extras button is clicked in the CW design scenario details page$/, as
 Then(/^the Optional Extras selection modal is displayed in the CW scenario details page$/, async function () {
     await HomePage.validateExtrasModalIsDisplayed();
 })
-When(/^the Adjustments buttn is clicked in the CW design scenario details page$/, async function () {
+When(/^the Adjustments button is clicked in the CW design scenario details page$/, async function () {
     await HomePage.clickingOnAdjustmentsBtn();
 })
 Then(/^the Adjustments modal is displayed in the CW scenario details page$/, async function () {

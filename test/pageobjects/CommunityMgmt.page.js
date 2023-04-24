@@ -1944,7 +1944,7 @@ class CommunityMgmt extends BasePage {
         await waitForDisplay(await commLocators.lblConfirmMessage, 'ConfirmMessage')
 
         await setSharedStore("CommunityName", this.copyCommunityName);
-        consoleLog("Copy fn Community created: " + await getSharedStore("CommunityName"));
+        consoleLog("Copy Community fn: " + await getSharedStore("CommunityName"));
     }
 
     getDateMonth() {

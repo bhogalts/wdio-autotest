@@ -89,7 +89,7 @@ Feature: HDS Design_Center_III Test-Suite
 
 	# #Buyers - Open - CW - Open -  Scenario details page (open area) - Change Grout
 	@tc:2173 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_III_Verify_DC_Buyers_Open_CW_Details_Page_Change_Grout_Button
+	Scenario Outline: DC_III_11_Verify_DC_Buyers_Open_CW_Details_Page_Change_Grout_Button
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
@@ -110,7 +110,7 @@ Feature: HDS Design_Center_III Test-Suite
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
 		And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
 		And the link for one of the areas listed in the CW Scenario overview page is clicked
-		And the Optional Design Feature buttn is clicked in the CW design scenario details page
+		And the Optional Design Feature button is clicked in the CW design scenario details page
 		Then the Optional Design Feature selection modal is displayed in the CW scenario details page
 		Then Close "DesignsFeatures" Modal
 
@@ -126,7 +126,7 @@ Feature: HDS Design_Center_III Test-Suite
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
 		And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
 		And the link for one of the areas listed in the CW Scenario overview page is clicked
-		And the Speciality Items buttn is clicked in the CW design scenario details page
+		And the Speciality Items button is clicked in the CW design scenario details page
 		Then the Speciality Items selection modal is displayed in the CW scenario details page
 		Then Close "SpecialityItems" Modal
 
@@ -158,7 +158,7 @@ Feature: HDS Design_Center_III Test-Suite
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
 		And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
 		And the link for one of the areas listed in the CW Scenario overview page is clicked
-		And the Adjustments buttn is clicked in the CW design scenario details page
+		And the Adjustments button is clicked in the CW design scenario details page
 		Then the Adjustments modal is displayed in the CW scenario details page
 		Then Close "Adjustments" Modal
 		Examples:

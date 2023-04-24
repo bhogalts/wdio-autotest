@@ -1988,7 +1988,7 @@ class HomePage extends BasePage {
     await waitForDisappear(await homeLocators.LoadingGif);
     /// click on Go button
     await waitAndClick(await homeLocators.searchGoBtn, "search Go Button")
-
+    await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async clckingOnEditBtnInSelectedPattern() {
@@ -2182,6 +2182,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAddNewTakeOffButton() {
+    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await homeLocators.expandIcon);
     await waitAndClick(await this.addNewTakeOffButton, "Add new take off button");
   }
@@ -3029,8 +3030,8 @@ class HomePage extends BasePage {
 
   async searchCommunity(Community_Name = "Westford 3s PH 2") {
 
-    await sendKeys(await homeLocators.searchBox, Community_Name, "search Box Buyers");
-    await waitAndClick(await this.searchGo, "Search Go");
+    await sendKeys(await homeLocators.searchBox, Community_Name, "commuities search box");
+    await waitAndClick(await this.searchGo, "Search Go button");
   }
 
   async setStatusValueToBuyers(communityName, buyerStatus) {
@@ -3166,14 +3167,15 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInActiveService_OfferingDS() {
-    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await homeLocators.openProduct, "open button");
+    await waitForDisappear(await homeLocators.LoadingGif)
 
   }
 
   async clickOpenButtonCWService_OfferingDS() {
-    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.openButton, "open button");
+    await waitForDisappear(await homeLocators.LoadingGif)
+
   }
 
 
@@ -3442,7 +3444,7 @@ class HomePage extends BasePage {
 
   async clickingOnStandardAreaCW() {
     await waitAndClick(await this.standardArea, "standard area CW");
-    await pauseBrowser(500);
+    await waitForDisappear(await homeLocators.LoadingGif)
   }
 
   async clickingOnChangeLayoutBtn() {
@@ -3489,6 +3491,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAdjustmentsBtn() {
+    await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.adjustmentsBtn, "adjustments button");
   }
 
@@ -4328,7 +4331,7 @@ class HomePage extends BasePage {
 
   async selectCommunity(comm) {
 
-    // consoleLog("comm999:- " + comm + "_" + await getSharedStore("communityRefNum"))
+   // consoleLog("comm999:- " + comm + "_" + await getSharedStore("communityRefNum"))
     if (await getSharedStore("communityRefNum")) {
 
       await selectByTxt(await homeLocators.cboCommunity, comm + "_" + await getSharedStore("communityRefNum"))    //// TanComm apiTest_202304181
@@ -4341,10 +4344,13 @@ class HomePage extends BasePage {
   async openBuyer() {
     await waitAndClick(await homeLocators.openButtonHyp, 'open button')
     await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblCommunity")), await getSharedStore("communityRefNum"))
-
   }
-  async addgroutandProduct(dt) {
 
+  async clickPrintPreliminaryQuoteBtn() {
+    await waitAndClick(await homeLocators.btnPrintPrelim, 'Print Preliminary Quote button')
+  }
+
+  async addgroutandProduct(dt) {
     try {
       if (await isElmDisplayed(await commLocator.quotabilityMessageRed)) {
         await waitAndClick(await commLocator.GatheringKitchenLink, "GatheringKitchenLink")
@@ -4551,7 +4557,7 @@ class HomePage extends BasePage {
     await expectToHaveTitle(title);
   }
 
-  async disappearLoadingDiv() {
+  async letLoadingDisappear() {
     await waitForDisappear(await homeLocators.LoadingGif);
   }
 
