@@ -699,13 +699,13 @@ export default {
     get searchTrimBtn() { return $("(//button[@title='Search'])[1]") },
     get searchZoneBtn() { return $("(//button[@title='Search'])[2]") },
     get searchProductsBtn() { return $("a[id='tabSearchProducts'] span[class='glyphicon glyphicon-search']") }, // Q search btn, click
-    get product2RdBtn() { return $("(//input[@name='optSearchRadio'])[2]") },
-    get product7RdBtn() { return $("(//input[@name='optSearchRadio'])[7]") },
+    get product2RdBtn() { return $("(//input[@name='optSearchRadio'])[7]") },  /// [2]
+    get product7RdBtn() { return $("(//input[@name='optSearchRadio'])[3]") },
     get searchLoadingDiv() { return $("div[id='modalDetailSearch'] div[class='search-loading']") },
     get buttonApplySearch() { return $("//button[@id='buttonApplySearch']//span[@class='glyphicon glyphicon-ok']") },
     get SC_overviewLink() { return $("#_ctl0_body_lnk_overview") },
     get trimInchesTxt() { return $("(//input[@placeholder='inches'])[1]") },
-
+    get trimInches2Txt() { return $("(//input[@placeholder='inches'])[3]") },
     get CWDetailsLink() { return $("//li[@id='_ctl0_body_lvData_ctrl0_liCWDetails']//a") },
 
     get CW19Bath2Areas() { return $("(//span[@data-bind='text: AreaCount()'])[33]") },  /// areas label to be stored

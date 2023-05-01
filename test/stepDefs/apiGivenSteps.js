@@ -118,4 +118,17 @@ Given(/^make a request to buyer api to update a buyer name, address and buyer_ty
     const isEdit = true;
     await apiPage.buyerAction('buyer', dt, isEdit)
 })
+Given(/^make a request to buyer api to ([^"].+) a buyer Project Status$/, async function (projectStatus, dt) {
+    const isEdit = true;
+    //const cancelProject = true;
+    await apiPage.buyerAction('buyer', dt, isEdit, projectStatus)
+})
 
+Given(/^Update buyer info created on a reused lot with same floorplan$/, async function (dt) {
+    const isEdit = true;
+    await apiPage.buyerActionLot('buyer', dt, isEdit)
+})
+
+Given(/^make a request to buyer api to create a buyer on a non-existing community$/, async function (dt) {
+    await apiPage.buyerAction('buyer', dt)
+})

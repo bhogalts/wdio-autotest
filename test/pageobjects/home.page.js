@@ -1966,6 +1966,8 @@ class HomePage extends BasePage {
     if (!(await urlContainStr('SiteAdministration/Patterns.aspx'))) {
       // await waitForDisappear(await homeLocators.LoadingGif);
       await waitAndClick(await this.patterns, "Patterns");
+      await waitForDisplay(await homeLocators.LoadingGif, "clickingOnPatterns LoadingGif")
+      await waitForDisappear(await homeLocators.LoadingGif);
     }
   }
 
@@ -2182,9 +2184,14 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAddNewTakeOffButton() {
+
     await waitForDisappear(await homeLocators.LoadingGif);
-    await waitAndClick(await homeLocators.expandIcon);
-    await waitAndClick(await this.addNewTakeOffButton, "Add new take off button");
+    await waitAndClick(await homeLocators.expandIcon, "expand Pattern icon");
+
+    await pauseBrowser(2000)
+    await waitAndClick(await homeLocators.addNewTakeOffBtn, "Add new take off button");
+
+    await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async validateNewWindowForEditingCWPatternTracerIsOpened() {
@@ -2344,18 +2351,15 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInCounterWallDesignExtras() {
-    try {
-      await waitForDisappear(await homeLocators.LoadingGif);
-      await (await homeLocators.openButton2).waitForExist()
 
-      const opnbtn = await this.openButtonRandomly();
+    await waitForDisappear(await homeLocators.LoadingGif);
+    await (await homeLocators.openButton2).waitForExist()
 
-      await waitAndClick(await opnbtn.webElm, opnbtn.randInt + " Open button");
-      await waitForDisappear(await homeLocators.LoadingGif);
+    const opnbtn = await this.openButtonRandomly();
 
-    } catch (error) {
-      console.error(error);
-    }
+    await waitAndClick(await opnbtn.webElm, opnbtn.randInt + " Open button");
+    await waitForDisappear(await homeLocators.LoadingGif);
+
   }
 
   async openButtonRandomly() {
@@ -2682,7 +2686,6 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInProductList() {
-    // await waitForDisappear(await homeLocators.LoadingGif);
 
     const openButtons = (await homeLocators.openProdBtnCount).length
     const randInt = randomIntFromInterval(1, openButtons) // 1 to openButtons
@@ -2693,7 +2696,7 @@ class HomePage extends BasePage {
 
     await waitAndClick(await webElm, "Open button " + randInt + '/' + openButtons);
     //await waitAndClick(await homeLocators.openProdBtn, "Open button");
-    //await waitForDisappear(await homeLocators.LoadingGif);
+    await waitForDisappear(await homeLocators.LoadingGif);
   }
 
   async validateDataOnSummaryTable() {
@@ -2753,7 +2756,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenBuyerActiveScenariosInDetailsTab() {
-    await waitForDisplay(await homeLocators.LoadingGif, "LoadingGif")
+    //    await waitForDisplay(await homeLocators.LoadingGif, "LoadingGif")
     await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await this.productDetailsTab, "Details Tab in product info");
     //await waitForDisappear(await this.fieldLoading)
@@ -2761,6 +2764,8 @@ class HomePage extends BasePage {
     await waitForDisplay(await homeLocators.openBuyerActiveScenariosInDetailsTab, "openBuyerActiveScenariosInDetailsTab")
 
     await waitAndClick(await homeLocators.openBuyerActiveScenariosInDetailsTab, "open buyer active scenarios in details tab");
+
+
   }
 
   async clickingOnGlobalHDSCatalogSearch() {
@@ -3528,7 +3533,7 @@ class HomePage extends BasePage {
     if (!(await urlContainStr("dm__standard_product_editor"))) {
 
       let strComm = await getSharedStore("commTitleSmall")
-      //  consoleLog('commTitle00 :' + strComm);
+      consoleLog('setValueToCommunitiesSearchBox(): ' + strComm);
       if (strComm)
         await sendKeys(await this.searchBox, strComm, strComm);
       else {
@@ -3551,7 +3556,6 @@ class HomePage extends BasePage {
       } else {
         await waitAndClick(await homeLocators.openButton2, "open button");
       }
-
 
       if (!strComm)
         await setSharedStore("commTitleSmall", await getTextOfElement(await homeLocators.commTitleSmall))
@@ -3576,8 +3580,9 @@ class HomePage extends BasePage {
 
   async setValueToCommunitiesSearchBoxCopy(copyComm) {
 
-    const cpComm = await getSharedStore("CommunityName")
 
+    const cpComm = await getSharedStore("CommunityName")
+    consoleLog("copyComm: " + copyComm + " |  cpComm: " + cpComm)
     if (cpComm) {
       //await this.setValueToCommunitiesSearchBox(cpComm);
       await this.searchCommunity(cpComm);
@@ -4331,7 +4336,7 @@ class HomePage extends BasePage {
 
   async selectCommunity(comm) {
 
-   // consoleLog("comm999:- " + comm + "_" + await getSharedStore("communityRefNum"))
+    // consoleLog("comm999:- " + comm + "_" + await getSharedStore("communityRefNum"))
     if (await getSharedStore("communityRefNum")) {
 
       await selectByTxt(await homeLocators.cboCommunity, comm + "_" + await getSharedStore("communityRefNum"))    //// TanComm apiTest_202304181
@@ -4347,7 +4352,10 @@ class HomePage extends BasePage {
   }
 
   async clickPrintPreliminaryQuoteBtn() {
+
     await waitAndClick(await homeLocators.btnPrintPrelim, 'Print Preliminary Quote button')
+    await pauseBrowser(10000)
+    await markTestPassed("Print Preliminary Quote")
   }
 
   async addgroutandProduct(dt) {
@@ -4385,7 +4393,11 @@ class HomePage extends BasePage {
         await waitForDisappear(await commLocator.searchLoadingDiv)
         await waitAndClick(await commLocator.GroutSelection, "select second Grout color")
 
-        await sendKeys(await commLocator.trimInchesTxt, "6", "trimInchesTxt")
+        if (await (await commLocator.trimInchesTxt).isDisplayed())
+          await sendKeys(await commLocator.trimInchesTxt, "6", "trimInches value")
+        else
+          await sendKeys(await commLocator.trimInches2Txt, "12", "trimInches value")
+
         await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
 
         await waitAndClick(await commLocator.SC_overviewLink, "SC_Overview link")

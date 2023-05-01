@@ -13,7 +13,7 @@ export default {
     get btnPrintPrelim() {
         return $("#_ctl0_body_btnPrintPrelim");
     },
-    
+
 
     get signOutOfHDS() {
         return $("=Sign Out");
@@ -237,6 +237,10 @@ export default {
     get addNewTakeOffButton() {
         return $('//a[text()=" Add New Take Off"]');
     },
+
+    get addNewTakeOffBtn() {
+        return $("(//button[@type='button'][normalize-space()='Add New Take Off'])[1]");
+    },
     get addTakeOffPopUp() {
         return $('//h4[text()="Add Take Off"]');
     },
@@ -271,7 +275,7 @@ export default {
         return $("//div[@id='editPatternModal']//div[@class='modal-body']/div[1]");
     },
     get expandIcon() {
-       return $("(//span[@title='Expand'])[1]")
+        return $("(//span[@title='Expand'])[1]")
     },
     get areasModal() {
         return $("div[class= 'modal in'] div[class= 'modal-dialog modal-lg']");

@@ -122,7 +122,7 @@ module.exports = {
     waitAndClick: async function (element, elementLabel = '') {
 
         try {
-            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT / 3});
+            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT / 3 });
             await expect(element).toBeEnabled();
             await element.click();
             allureReporter.addStep("Webelement clicked: " + elementLabel, "", 'passed');
@@ -136,10 +136,10 @@ module.exports = {
                 await browser.acceptAlert();
             }
             catch (err) {
-                allureReporter.addStep("waitAndClick Catch - error.mgs: " + err, "", 'failed');
+                allureReporter.addStep("waitAndClick - error.mgs: " + err, "", 'failed');
             }
 
-            allureReporter.addStep(elementLabel + ' webelement is not Clickable after ' + WAIT_FOR_TIMEOUT / 1000 + ' seconds , - error: ' + error.message, await getScreenshot(), 'failed');
+            allureReporter.addStep(elementLabel + ' webelement is not Clickable after ' + WAIT_FOR_TIMEOUT / 3000 + ' seconds, error: ' + error.message, await getScreenshot(), 'failed');
             throw new ElementNotFoundError(elementLabel + ' element is not clicked - error: ' + error.message)
         }
     },

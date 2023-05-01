@@ -2,7 +2,6 @@ var allure = require('allure-commandline')
 const fsextra = require('fs-extra')
 const path = require('path')
 const fs = require('fs')
-var baseUrl = 'https://qa.homedesignsystems.com/';
 //var baseUrl = 'https://uat.homedesignsystems.com';
 const commands = require('./test/helpers/customcommands.js')
 const pactum = require('pactum');
@@ -13,6 +12,19 @@ const response = pactum.response;
 
 const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results', './projDocs/flrQuote', './projDocs/cwQuote', './test/logs']
 
+import data from "./test/utility/appData"
+
+let baseUrl = 'https://qa.homedesignsystems.com/';
+let v2apiEndPoint = 'https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/';
+
+const urlEnv = new data().getUrl()
+baseUrl = (urlEnv).hdsBaseUrl;
+//let v2apiEndPoint = 'https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/';
+
+v2apiEndPoint = (urlEnv).apiBaseUrl;
+
+commands.consoleLog("baseUrl: " + baseUrl + "\n" + "v2apiEndPoint: " + v2apiEndPoint)
+
 global.downloadDir = path.join(__dirname, './Reports/downloads')
 
 // console.log('TEST_BROWSER is '+process.env.TEST_BROWSER)
@@ -22,7 +34,7 @@ global.downloadDir = path.join(__dirname, './Reports/downloads')
 
 var browserService = 'geckodriver';
 var baseUrlapi = 'https://api-uat.homedesignsystems.com/';
-let v2apiEndPoint = 'https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/';
+
 
 let testBrowser = 'firefox';  //  firefox  | chrome
 if (testBrowser === 'firefox') {
@@ -349,7 +361,7 @@ exports.config = {
     // onComplete: function(exitCode, config, capabilities, results) {
     // },
     onComplete: async function () {
-       
+
         const generation = allure(['generate', 'allure-results', '--clean'])
         return new Promise((resolve, reject) => {
             const generationTimeout = setTimeout(() =>
