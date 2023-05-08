@@ -57,6 +57,7 @@ import {
   getReqdMonthShort,
   isChecked,
   consoleLog,
+  markAPITestFailed,
 
 } from "../helpers/customcommands";
 
@@ -5289,14 +5290,19 @@ class HomePage extends BasePage {
 
   async validateFlrTakeOffEditedProduct(edit = true) {
     let elm
+    consoleLog("productStylEditedName: " + await getSharedStore("productStylEditedName") + " productNameReplaced: " + await getSharedStore("productNameReplaced"))
     if (edit)
       elm = await getWebElement("(//*[normalize-space()='xx'])[1]", await getSharedStore("productStylEditedName"))
     else
       elm = await getWebElement("(//*[normalize-space()='xx'])[1]", await getSharedStore("productNameReplaced"))
 
-    await (await elm).waitForDisplayed({ timeout: 10000 })
-    await scrollIntoViewfn(await elm)
-    await expectToBeDisplayed(await elm, await getSharedStore("productStylEditedName"))
+    if (elm) {
+      await (await elm).waitForDisplayed({ timeout: 10000 })
+      await scrollIntoViewfn(await elm)
+      await expectToBeDisplayed(await elm, await getSharedStore("productStylEditedName"))
+    } else {
+      await markAPITestFailed("productStylEditedName element not found")
+    }
 
   }
 

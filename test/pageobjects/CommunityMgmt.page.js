@@ -827,7 +827,7 @@ class CommunityMgmt extends BasePage {
     async CreateCommunity(commName, CommId) {
         //console.log(commName + '|' + CommId)
         const randText = this.randText();
-        this.commName = commName + ' Community ' + randText + '_' + getDateCurrent(); /// E2E_Floor autotest Community oiew_20230413
+        this.commName = commName + ' ' + randText + '_' + getDateCurrent(); /// E2E_Floor autotest Community oiew_20230413
         await browser.sharedStore.set('CommunityName', this.commName)  // share-store service - added community name
 
         await selectOptionDD(await this.builderNameDD, 1);  /// first option in the dd selected
@@ -1474,11 +1474,11 @@ class CommunityMgmt extends BasePage {
         //  await pauseBrowser(1000)
         await waitForDisappear(await this.LoadingGif)
 
-        //const randNum = this.randomNum(1000); /// for three digit num
+        const randNum = this.randomNum(1000); /// for three digit num
 
-        await sendKeys(await this.homesiteAddTxtbx, rows[0].Homesite_Address + ' ' + this.randomNum(1000), 'Homesite_Address')
+        await sendKeys(await this.homesiteAddTxtbx, rows[0].Homesite_Address + ' ' + randNum, 'Homesite_Address')
         await sendKeys(await this.homesiteAdd2Txtbx, rows[0].Address2, 'Homesite_Address2')
-        await sendKeys(await this.homesiteLotNoTxtbx, rows[0].Lot_No, 'Lot_Number')
+        await sendKeys(await this.homesiteLotNoTxtbx, rows[0].Lot_No + randNum, 'Lot_Number')  /// LRN683
         await sendKeys(await this.homesiteLotSuffixTxtbx, rows[0].Lot_No_Suffix, 'Lot_No_Suffix')
         await this.saveData();
         //await browser.sharedStore.get('CommunityName')

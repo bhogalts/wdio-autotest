@@ -18,7 +18,7 @@ export default class appData {
         //consoleLog(" data.urls['QA'] " + data.urls["QA"])
         const env = (this.getEnv())
         let jsonData = JSON.parse(JSON.stringify(data.urls))
-       
+
         if (env == 'QA') {
             return {
                 hdsBaseUrl: jsonData[env],
@@ -27,7 +27,7 @@ export default class appData {
         }
         else if (env == 'UAT') {
             return {
-                hdsBaseUrl: jsonData["UAT"],
+                hdsBaseUrl: jsonData[env],
                 apiBaseUrl: jsonData["UAT_API"]
             }
         }

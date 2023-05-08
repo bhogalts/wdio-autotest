@@ -37,10 +37,6 @@ Given(/^create a floorplan for ([^"].+) community using hds-api$/, async functio
 
     await apiPage.createFloorPlanForCommunity('floorplan', dt, commStatus)
     await markAPITestPassed("create floorplan for " + commStatus + " community completed")
-    // } catch (error) {
-    //     consoleError("create floorplan error: " + error)
-    //     await markAPITestFailed("create floorplan for " + commStatus + " community failed | error: " + error)
-    // }
 
 })
 
@@ -83,12 +79,10 @@ Given(/^create a new authtoken with Token api$/, async function () {
 })
 
 Given(/^make a request to lot api to create a lot for a community with given attributes$/, async function (dt) {
-    try {
-        await apiPage.createLot('lot', dt)
-        await markAPITestPassed("LOT api completed")
-    } catch (error) {
-        consoleError(stringify(error))
-    }
+
+    await apiPage.createLot('lot', dt)
+    await markAPITestPassed("LOT api completed")
+
 })
 
 Given(/^make a request to lot api to modify ([^"].+) of the lot with given attributes$/, async function (modifyCase, dt) {
@@ -109,6 +103,10 @@ Given(/^make a request to lot api to modify ([^"].+) of the lot with given attri
 Given(/^make a request to buyer api to create a buyer on a floorplan BRN with given attributes$/, async function (dt) {
     await apiPage.buyerAction('buyer', dt)
 })
+Given(/^make a request to buyer api to create a buyer on a floorplan ([^"].+)$/, async function (reusedLot, dt) {
+    await apiPage.buyerActionReused('buyer', dt, reusedLot)
+})
+
 
 Given(/^make a request to buyer api to create a buyer on multiple floorplan BRNs with given attributes$/, async function (dt) {
     await apiPage.buyerAction('buyer', dt)
@@ -124,11 +122,11 @@ Given(/^make a request to buyer api to ([^"].+) a buyer Project Status$/, async 
     await apiPage.buyerAction('buyer', dt, isEdit, projectStatus)
 })
 
-Given(/^Update buyer info created on a reused lot with same floorplan$/, async function (dt) {
+Given(/^Update buyer info created on a reused lot with ([^"].+) floorplan$/, async function (fpType, dt) {
     const isEdit = true;
-    await apiPage.buyerActionLot('buyer', dt, isEdit)
+    await apiPage.buyerActionLot('buyer', dt, isEdit, fpType)
 })
 
-Given(/^make a request to buyer api to create a buyer on a non-existing community$/, async function (dt) {
-    await apiPage.buyerAction('buyer', dt)
+Given(/^make a request to buyer api to create a buyer on a non-existing ([^"].+)$/, async function (module, dt) {
+    await apiPage.buyerAction('buyer', dt, module)
 })

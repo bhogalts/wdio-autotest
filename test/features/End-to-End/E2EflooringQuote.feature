@@ -21,7 +21,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'
 		Examples:
 			| community_name    | community_id | builder_name   |
-			| E2E_Floor autotest  | CID_          | Tan_builders01 |
+			| E2Efloor autotest  | CID_          | Tan_builders01 |
 
 	@E2E @EE02 @bvt
 	Scenario Outline: EE02_Add_Flooring_Standard_Products_To_Community
@@ -123,7 +123,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes in datatable
 			| Homesite_Address | Address2              | City          | Lot_No | Lot_No_Suffix |
-			| site_add         | Sector_321, add2 line | HOlly Springs | LOT123 | sfx           |
+			| site_add         | Sector_321, add2 line | HOlly Springs | LRN | sfx           |
 		Examples:
 			| dummy_Community_Id |
 			| 3912               |
