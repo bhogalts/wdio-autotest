@@ -1,4 +1,4 @@
-var allure = require('allure-commandline')
+let allure = require('allure-commandline')
 const fsextra = require('fs-extra')
 const path = require('path')
 const fs = require('fs')
@@ -8,22 +8,31 @@ const pactum = require('pactum');
 const { clear } = require('console');
 const request = pactum.request;
 const response = pactum.response;
+require('dotenv').config({ path: `.env.${process.env.ENV}` })
 
+//const RerunService = require('wdio-rerun-service')
 
 const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results', './projDocs/flrQuote', './projDocs/cwQuote', './test/logs']
 
-import data from "./test/utility/appData"
+//import data from "./test/utility/appData"
 
 let baseUrl = 'https://qa.homedesignsystems.com/';
 let v2apiEndPoint = 'https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/';
 
-const urlEnv = new data().getUrl()
-baseUrl = (urlEnv).hdsBaseUrl;
-//let v2apiEndPoint = 'https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/';
+if (process.env.ENV == 'QA') {
+    baseUrl = process.env.QA_HDS
+    v2apiEndPoint = process.env.QA_API
+} else if (process.env.ENV == 'UAT') {
+    baseUrl = process.env.UAT_HDS
+    v2apiEndPoint = process.env.UAT_API
+}
 
-v2apiEndPoint = (urlEnv).apiBaseUrl;
+// const urlEnv = new data().getUrl()
+// baseUrl = (urlEnv).hdsBaseUrl;
 
-commands.consoleLog("baseUrl: " + baseUrl + "\n" + "v2apiEndPoint: " + v2apiEndPoint)
+// v2apiEndPoint = (urlEnv).apiBaseUrl;
+
+commands.consoleLog('Env: ' + process.env.ENV + "\n HDS url: " + baseUrl + "\n API url: " + v2apiEndPoint)
 
 global.downloadDir = path.join(__dirname, './Reports/downloads')
 
@@ -32,8 +41,8 @@ global.downloadDir = path.join(__dirname, './Reports/downloads')
 // console.log('TEST_ENVIRONMENT is '+process.env.TEST_ENVIRONMENT)
 // console.log('ENVIRONMENT IS '+process.env['env'])
 
-var browserService = 'geckodriver';
-var baseUrlapi = 'https://api-uat.homedesignsystems.com/';
+let browserService = 'geckodriver';
+let baseUrlapi = 'https://api-uat.homedesignsystems.com/';
 
 
 let testBrowser = 'firefox';  //  firefox  | chrome
