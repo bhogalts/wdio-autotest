@@ -2,37 +2,27 @@ let allure = require('allure-commandline')
 const fsextra = require('fs-extra')
 const path = require('path')
 const fs = require('fs')
-//var baseUrl = 'https://uat.homedesignsystems.com';
 const commands = require('./test/helpers/customcommands.js')
 const pactum = require('pactum');
 const { clear } = require('console');
 const request = pactum.request;
 const response = pactum.response;
-require('dotenv').config({ path: `.env.${process.env.ENV}` })
-
-//const RerunService = require('wdio-rerun-service')
+require('dotenv').config()
+import data from "./test/utility/appData"
 
 const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results', './projDocs/flrQuote', './projDocs/cwQuote', './test/logs']
-
-//import data from "./test/utility/appData"
 
 let baseUrl = 'https://qa.homedesignsystems.com/';
 let v2apiEndPoint = 'https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/';
 
-if (process.env.ENV == 'QA') {
-    baseUrl = process.env.QA_HDS
-    v2apiEndPoint = process.env.QA_API
-} else if (process.env.ENV == 'UAT') {
-    baseUrl = process.env.UAT_HDS
-    v2apiEndPoint = process.env.UAT_API
+const urlEnv = new data().getUrl()
+
+if (process.env.ENV && process.env.ENV.trim() === 'UAT') {
+    baseUrl = (urlEnv).hdsBaseUrl;
+    v2apiEndPoint = (urlEnv).apiBaseUrl;
 }
 
-// const urlEnv = new data().getUrl()
-// baseUrl = (urlEnv).hdsBaseUrl;
-
-// v2apiEndPoint = (urlEnv).apiBaseUrl;
-
-commands.consoleLog('Env: ' + process.env.ENV + "\n HDS url: " + baseUrl + "\n API url: " + v2apiEndPoint)
+commands.consoleLog("HDS-url: " + baseUrl + "\n API-url: " + v2apiEndPoint)
 
 global.downloadDir = path.join(__dirname, './Reports/downloads')
 

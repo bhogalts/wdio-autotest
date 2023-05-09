@@ -4,10 +4,10 @@ const data = require('../data/appCredentials.json');
 
 export default class appData {
     getEnv() {
-        consoleLog("process.env.ENV: " + process.env.ENV)
+        consoleLog("ENV: " + process.env.ENV)
 
         if (process.env.ENV)
-            return process.env.ENV
+            return process.env.ENV.trim()
         else
             return process.env.ENV = "QA"
     }
@@ -30,7 +30,7 @@ export default class appData {
                 hdsBaseUrl: jsonData[env],
                 apiBaseUrl: jsonData["UAT_API"]
             }
-        }
+        } ``
         // else {
         //     return {
         //         hdsBaseUrl: jsonData["QA"],
