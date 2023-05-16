@@ -13,7 +13,7 @@ Feature: HDS API Test-Suite
     # CRN2023050563   | LRN2023050580             | BYR2023050564
     @api @token @apiCreate @buyer @reuseLot1
     Scenario Outline: API_01 Token api-get autorization token from hds-api
-        Given create a new authtoken with Token api
+        Given create a new access token with Token api
         Then the token api response status is success-200
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
@@ -25,7 +25,7 @@ Feature: HDS API Test-Suite
     Scenario Outline: API_02_Create a community using hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName   | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | TanComm apiTest | CRN                             |
+            | Taylor Morrison        | NC                     | TanComm apitest | CRN                             |
         Then the community api response status is success-200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -143,11 +143,11 @@ Feature: HDS API Test-Suite
     Scenario Outline: API_10_Update buyer info created on a reused lot with a different floorplan
         Given Update buyer info created on a reused lot with different floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
-            | Taylor Morrison        | NC                     | CRN                             | LRN                       | BBFPCanceled                    | BYR                         | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
+            | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP_canceled                    | BYR                         | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api response status is success-200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'TanComm apiTest' community dropdown list
+        When search the buyer using 'TanComm apitest' community dropdown list
         Then Open the Buyer page to validate the details
 

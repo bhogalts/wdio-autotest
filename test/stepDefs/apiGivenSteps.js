@@ -1,132 +1,187 @@
 import { Given } from "@cucumber/cucumber";
-import { consoleError, markAPITestPassed, markAPITestFailed, consoleLog } from "../helpers/customcommands";
+import { markAPITestPassed, consoleLog } from "../helpers/customcommands";
 import apiPage from "../pageobjects/hds.api";
-import { stringify } from "flatted";
+
 
 //let jsonData = require('../data/api/getToken.json')
 
 Given(/^create a community using hds-api$/, async function (dt) {
-    try {
+    // try {
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.createCommunity("communities", dt);
+    else
         await apiPage.createCommunity("community", dt);
-        await markAPITestPassed("create community api completed")
-    } catch (error) {
-        consoleError("community api - error: " + error)
-    }
+
+    await markAPITestPassed("create community api completed")
+    // } catch (error) {
+    //     consoleError("community api - error: " + error)
+    //    }
 })
 //update community existing community name api request
 Given(/^update community name in ([^"].+) community$/, async function (existingComm, dt) {
-    try {
+    // try {
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.updateCommunity("communities", dt, existingComm)
+    else
         await apiPage.updateCommunity("community", dt, existingComm)
-        await markAPITestPassed("update " + existingComm + " community")
-    } catch (error) {
-        consoleError(error)
-    }
+
+    await markAPITestPassed("update " + existingComm + " community")
+    // } catch (error) {
+    //     consoleError(error)
+    // }
 
 })
 
 Given(/^update ([^"].+) builder ([^"].+) for a community$/, async function (existingComm, nameRegion, dt) {
-    try {
+    //try {
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.updateCommunity("communities", dt, existingComm, nameRegion)
+    else
         await apiPage.updateCommunity("community", dt, existingComm, nameRegion)
-        await markAPITestPassed("update  " + existingComm + " + community with region " + nameRegion)
-    } catch (error) {
-        consoleError("update community - error: " + error)
-    }
+
+    await markAPITestPassed("update  " + existingComm + " + community with region " + nameRegion)
+    // } catch (error) {
+    //     consoleError("update community - error: " + error)
+    // }
 })
 
 Given(/^create a floorplan for ([^"].+) community using hds-api$/, async function (commStatus, dt) {
-
-    await apiPage.createFloorPlanForCommunity('floorplan', dt, commStatus)
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.createFloorPlanForCommunity('floorplans', dt, commStatus)
+    else
+        await apiPage.createFloorPlanForCommunity('floorplan', dt, commStatus)
+    
     await markAPITestPassed("create floorplan for " + commStatus + " community completed")
 
 })
 
 Given(/^update floorplan name and Square Footage of a floor plan$/, async function (dt) {
-    try {
+    // try {
+    if ((process.env.ENV).trim() == "UAT")
         await apiPage.updateFloorPlanForCommunity('floorplan', dt)
-        await markAPITestPassed("update floorplan completed")
-    } catch (error) {
-        consoleError("update floorplan - error: " + stringify(error))
-    }
+    await markAPITestPassed("update floorplan completed")
+    // } catch (error) {
+    //     consoleError("update floorplan - error: " + stringify(error))
+    // }
 })
 
 Given(/^Add a new builderFloorplanReferenceNumber BRN to an existing floorplan$/, async function (dt) {
-    try {
-        const builderFloorplanRefNum = true
+    //try {
+
+    const builderFloorplanRefNum = true
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.updateFloorPlanForCommunity('floorplans', dt, builderFloorplanRefNum)
+    else
         await apiPage.updateFloorPlanForCommunity('floorplan', dt, builderFloorplanRefNum)
-    } catch (error) {
-        consoleError("update floorplan - error: " + stringify(error))
-    }
+    // } catch (error) {
+    //     consoleError("update floorplan - error: " + stringify(error))
+    // }
 })
 
 Given(/^update builderRefNumber of a floor plan$/, async function () {
-    try {
-        const buildRefName = true
+    //try {
+    const buildRefName = true
+    if ((process.env.ENV).trim() == "UAT")
         await apiPage.updateFloorPlanForCommunity('floorplan', buildRefName)
-        await markAPITestPassed("update floorplan BRN completed")
-    } catch (error) {
-        consoleError("update floorplan BRN - error" + stringify(error))
-    }
+    else
+        await apiPage.updateFloorPlanForCommunity('floorplans', buildRefName)
+
+    await markAPITestPassed("update floorplan BRN completed")
+    // } catch (error) {
+    //     consoleError("update floorplan BRN - error" + stringify(error))
+    // }
 })
 
-Given(/^create a new authtoken with Token api$/, async function () {
-    try {
-        await apiPage.validateToken()
-        await new Promise(resolve => setTimeout(resolve, 7000))  /// delay for 7 sec for token api to complete
-        await markAPITestPassed("create token api completed")
-    } catch (error) {
-        consoleError(stringify(error))
-    }
+Given(/^create a new access token with Token api$/, async function () {
+    await apiPage.validateToken()
+    await new Promise(resolve => setTimeout(resolve, 7000))  /// delay for 7 sec for token api to complete
+    // } catch (error) {
+    //     consoleError(stringify(error))
+    // }
 })
 
 Given(/^make a request to lot api to create a lot for a community with given attributes$/, async function (dt) {
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.createLot('lots', dt)
+    else
+        await apiPage.createLot('lot', dt)
 
-    await apiPage.createLot('lot', dt)
     await markAPITestPassed("LOT api completed")
 
 })
 
 Given(/^make a request to lot api to modify ([^"].+) of the lot with given attributes$/, async function (modifyCase, dt) {
     consoleLog("modifyCase " + modifyCase)
-    try {
-        if (modifyCase == "address") {
+    //try {
+    if (modifyCase == "address") {
+        if ((process.env.ENV).trim() == "UAT")
+            await apiPage.createLot('lots', dt, true, false)
+        else
             await apiPage.createLot('lot', dt, true, false)
-        }
-        if (modifyCase == "LotBRN") {
-            await apiPage.createLot('lot', dt, false, true)
-        }
-        // await markAPITestPassed(`upadte ${modifyCase} - lot api completed`)
-    } catch (error) {
-        consoleError(stringify(error))
+
     }
+    if (modifyCase == "LotBRN") {
+        if ((process.env.ENV).trim() == "UAT")
+            await apiPage.createLot('lots', dt, false, true)
+        else
+            await apiPage.createLot('lot', dt, false, true)
+    }
+    // await markAPITestPassed(`upadte ${modifyCase} - lot api completed`)
+    // } catch (error) {
+    //     consoleError(stringify(error))
+    // }
 })
 
 Given(/^make a request to buyer api to create a buyer on a floorplan BRN with given attributes$/, async function (dt) {
-    await apiPage.buyerAction('buyer', dt)
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.buyerAction('buyers', dt)
+    else
+        await apiPage.buyerAction('buyer', dt)
 })
 Given(/^make a request to buyer api to create a buyer on a floorplan ([^"].+)$/, async function (reusedLot, dt) {
-    await apiPage.buyerActionReused('buyer', dt, reusedLot)
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.buyerActionReused('buyers', dt, reusedLot)
+    else
+        await apiPage.buyerActionReused('buyer', dt, reusedLot)
 })
 
 
 Given(/^make a request to buyer api to create a buyer on multiple floorplan BRNs with given attributes$/, async function (dt) {
-    await apiPage.buyerAction('buyer', dt)
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.buyerAction('buyers', dt)
+    else
+        await apiPage.buyerAction('buyer', dt)
+
 })
 
 Given(/^make a request to buyer api to update a buyer name, address and buyer_type$/, async function (dt) {
     const isEdit = true;
-    await apiPage.buyerAction('buyer', dt, isEdit)
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.buyerAction('buyers', dt, isEdit)
+    else
+        await apiPage.buyerAction('buyer', dt, isEdit)
 })
 Given(/^make a request to buyer api to ([^"].+) a buyer Project Status$/, async function (projectStatus, dt) {
     const isEdit = true;
     //const cancelProject = true;
-    await apiPage.buyerAction('buyer', dt, isEdit, projectStatus)
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.buyerAction('buyers', dt, isEdit, projectStatus)
+    else
+        await apiPage.buyerAction('buyer', dt, isEdit, projectStatus)
 })
 
 Given(/^Update buyer info created on a reused lot with ([^"].+) floorplan$/, async function (fpType, dt) {
     const isEdit = true;
-    await apiPage.buyerActionLot('buyer', dt, isEdit, fpType)
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.buyerActionLot('buyers', dt, isEdit, fpType)
+    else
+        await apiPage.buyerActionLot('buyer', dt, isEdit, fpType)
+
 })
 
 Given(/^make a request to buyer api to create a buyer on a non-existing ([^"].+)$/, async function (module, dt) {
-    await apiPage.buyerAction('buyer', dt, module)
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.buyerAction('buyers', dt, module)
+    else
+        await apiPage.buyerAction('buyer', dt, module)
 })

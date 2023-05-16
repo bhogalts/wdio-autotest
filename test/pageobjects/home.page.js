@@ -4339,8 +4339,11 @@ class HomePage extends BasePage {
 
     // consoleLog("comm999:- " + comm + "_" + await getSharedStore("communityRefNum"))
     if (await getSharedStore("communityRefNum")) {
+      if ((process.env.ENV).trim() == "UAT")
+        await selectByTxt(await homeLocators.cboCommunity, comm + '_ext_' + await getSharedStore("communityRefNum"))    //// TanComm apiTest_202304181
+      else
+        await selectByTxt(await homeLocators.cboCommunity, comm + "_" + await getSharedStore("communityRefNum"))    //// TanComm apiTest_202304181
 
-      await selectByTxt(await homeLocators.cboCommunity, comm + "_" + await getSharedStore("communityRefNum"))    //// TanComm apiTest_202304181
     } else {
       consoleLog('community not found')
     }
@@ -4349,7 +4352,7 @@ class HomePage extends BasePage {
 
   async openBuyer() {
     await waitAndClick(await homeLocators.openButtonHyp, 'open button')
-    await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblCommunity")), await getSharedStore("communityRefNum"))
+    await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
   }
 
   async clickPrintPreliminaryQuoteBtn() {

@@ -28,15 +28,11 @@ export default class appData {
         else if (env == 'UAT') {
             return {
                 hdsBaseUrl: jsonData[env],
-                apiBaseUrl: jsonData["UAT_API"]
+                apiBaseUrl: jsonData["UAT_API"],
+                ssoUrl: jsonData["SSO_URL"]
             }
-        } ``
-        // else {
-        //     return {
-        //         hdsBaseUrl: jsonData["QA"],
-        //         apiBaseUrl: jsonData["QA_API"]
-        //     }
-        // }
+        }
+
     }
 
     getCredentials() {

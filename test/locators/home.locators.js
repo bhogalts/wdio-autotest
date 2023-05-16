@@ -8,12 +8,14 @@ export default {
     },
 
     get openButtonHyp() {
-        return $("#_ctl0_body_grdData__ctl3_hypOpen");
+        return $("//td[normalize-space()='Active']/parent::tr//a[contains(@href,'dc__buyer_editor.aspx')]")   ///  $("#_ctl0_body_grdData__ctl3_hypOpen");
     },
     get btnPrintPrelim() {
         return $("#_ctl0_body_btnPrintPrelim");
     },
-
+    get lblCommunity() {
+        return $("#_ctl0_body_lblCommunity");
+    },
 
     get signOutOfHDS() {
         return $("=Sign Out");
