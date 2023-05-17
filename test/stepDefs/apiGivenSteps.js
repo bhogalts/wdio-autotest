@@ -1,5 +1,5 @@
 import { Given } from "@cucumber/cucumber";
-import { markAPITestPassed, consoleLog } from "../helpers/customcommands";
+import { markAPITestPassed, consoleLog, consoleError } from "../helpers/customcommands";
 import apiPage from "../pageobjects/hds.api";
 
 
@@ -50,7 +50,7 @@ Given(/^create a floorplan for ([^"].+) community using hds-api$/, async functio
         await apiPage.createFloorPlanForCommunity('floorplans', dt, commStatus)
     else
         await apiPage.createFloorPlanForCommunity('floorplan', dt, commStatus)
-    
+
     await markAPITestPassed("create floorplan for " + commStatus + " community completed")
 
 })
@@ -132,12 +132,15 @@ Given(/^make a request to lot api to modify ([^"].+) of the lot with given attri
     // }
 })
 
-Given(/^make a request to buyer api to create a buyer on a floorplan BRN with given attributes$/, async function (dt) {
+Given(/^create a buyer on a floorplan BRN with given attributes$/, async function (dt) {
+
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.buyerAction('buyers', dt)
     else
         await apiPage.buyerAction('buyer', dt)
+
 })
+
 Given(/^make a request to buyer api to create a buyer on a floorplan ([^"].+)$/, async function (reusedLot, dt) {
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.buyerActionReused('buyers', dt, reusedLot)
@@ -161,9 +164,9 @@ Given(/^make a request to buyer api to update a buyer name, address and buyer_ty
     else
         await apiPage.buyerAction('buyer', dt, isEdit)
 })
-Given(/^make a request to buyer api to ([^"].+) a buyer Project Status$/, async function (projectStatus, dt) {
+Given(/^make a request to buyer api to ([^"].+) a buyer Status$/, async function (projectStatus, dt) {
     const isEdit = true;
-    //const cancelProject = true;
+    //const projectStatus = "Cancel";
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.buyerAction('buyers', dt, isEdit, projectStatus)
     else

@@ -4339,10 +4339,12 @@ class HomePage extends BasePage {
 
     // consoleLog("comm999:- " + comm + "_" + await getSharedStore("communityRefNum"))
     if (await getSharedStore("communityRefNum")) {
-      if ((process.env.ENV).trim() == "UAT")
-        await selectByTxt(await homeLocators.cboCommunity, comm + '_ext_' + await getSharedStore("communityRefNum"))    //// TanComm apiTest_202304181
-      else
-        await selectByTxt(await homeLocators.cboCommunity, comm + "_" + await getSharedStore("communityRefNum"))    //// TanComm apiTest_202304181
+
+      await this.searchCommunity(await getSharedStore("communityRefNum"))
+      // if ((process.env.ENV).trim() == "UAT")
+      //   await selectByTxt(await homeLocators.cboCommunity, comm + '_ext_' + await getSharedStore("communityRefNum"))    //// TanComm apiTest_202304181
+      // else
+      //   await selectByTxt(await homeLocators.cboCommunity, comm + "_" + await getSharedStore("communityRefNum"))    //// TanComm apiTest_202304181
 
     } else {
       consoleLog('community not found')
