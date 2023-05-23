@@ -789,6 +789,12 @@ When(/^search the buyer using (.+) community dropdown list$/, async function (co
 When(/^Open the Buyer page to validate the details$/, async function () {
     await HomePage.openBuyer();
 })
+When(/^Open the Buyer details page and floorplan BRN$/, async function () {
+    await HomePage.openBuyer();
+    await HomePage.validateFP_BRN()
+})
+
+
 Then(/^click on Print Preliminary Quote button$/, async function () {
     await HomePage.clickPrintPreliminaryQuoteBtn()
 })

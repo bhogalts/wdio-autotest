@@ -4355,8 +4355,26 @@ class HomePage extends BasePage {
   async openBuyer() {
     await waitAndClick(await homeLocators.openButtonHyp, 'open button')
     await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
+
   }
 
+
+  async validateFP_BRN() {
+    await waitAndClick(await homeLocators.cboFloorplanBuilderReference, 'FloorplanBuilderReference dropdown')
+    await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
+
+    //consoleLog(" dd text: " + await getValueOfElement(await homeLocators.cboFloorplanBuilderReference))
+    if (await getSharedStore("builderFloorplanReferenceNumber")) {
+      await expectToContainText(await getTextOfElement(await homeLocators.cboFloorplanBuilderReference), await getSharedStore("builderFloorplanReferenceNumber"))
+
+
+      const elmSelected = await isElmSelected(await (await $(`//option[normalize-space()='${await getSharedStore("builderFloorplanReferenceNumber")}']`)))
+
+      await expectToBeTrue(elmSelected)
+
+      // //option[normalize-space()='BFP20230523509']
+    }
+  }
   async clickPrintPreliminaryQuoteBtn() {
 
     await waitAndClick(await homeLocators.btnPrintPrelim, 'Print Preliminary Quote button')
