@@ -73,7 +73,8 @@ Given(/^create a floorplan for ([^"].+) community using hds-api$/, async functio
 Given(/^update floorplan name and Square Footage of a floor plan$/, async function (dt) {
     // try {
     if ((process.env.ENV).trim() == "UAT")
-        await apiPage.updateFloorPlanForCommunity('floorplan', dt)
+        await apiPage.updateFloorplan('floorplan', dt)
+
     await markAPITestPassed("update floorplan completed")
     // } catch (error) {
     //     consoleError("update floorplan - error: " + stringify(error))
@@ -81,25 +82,21 @@ Given(/^update floorplan name and Square Footage of a floor plan$/, async functi
 })
 
 Given(/^Add a new builderFloorplanReferenceNumber BRN to an existing floorplan$/, async function (dt) {
-    //try {
 
     const builderFloorplanRefNum = true
     if ((process.env.ENV).trim() == "UAT")
-        await apiPage.updateFloorPlanForCommunity('floorplans', dt, builderFloorplanRefNum)
+        await apiPage.updateFloorplan('floorplans', dt, builderFloorplanRefNum)
     else
-        await apiPage.updateFloorPlanForCommunity('floorplan', dt, builderFloorplanRefNum)
-    // } catch (error) {
-    //     consoleError("update floorplan - error: " + stringify(error))
-    // }
+        await apiPage.updateFloorplan('floorplan', dt, builderFloorplanRefNum)
 })
 
 Given(/^update builderRefNumber of a floor plan$/, async function () {
     //try {
     const buildRefName = true
     if ((process.env.ENV).trim() == "UAT")
-        await apiPage.updateFloorPlanForCommunity('floorplan', buildRefName)
+        await apiPage.updateFloorplan('floorplan', buildRefName)
     else
-        await apiPage.updateFloorPlanForCommunity('floorplans', buildRefName)
+        await apiPage.updateFloorplan('floorplans', buildRefName)
 
     await markAPITestPassed("update floorplan completed")
     // } catch (error) {
@@ -107,7 +104,7 @@ Given(/^update builderRefNumber of a floor plan$/, async function () {
     // }
 })
 
-Given(/^create a new access token with Token api$/, async function () {
+Given(/^validate and create access token with Token api$/, async function () {
     await apiPage.validateToken()
     await new Promise(resolve => setTimeout(resolve, 7000))  /// delay for 7 sec for token api to complete
     // } catch (error) {
@@ -140,7 +137,7 @@ Given(/^make a request to lot api to modify ([^"].+) of the lot with given attri
         else
             await apiPage.createLot('lot', dt, false, true)
     }
- 
+
 })
 
 Given(/^create a buyer on a floorplan BRN with given attributes$/, async function (dt) {
@@ -216,4 +213,11 @@ Given(/^make a request to buyer api to create a buyer on a non-existing ([^"].+)
         await apiPage.buyerActionDT('buyers', dt, module)
     else
         await apiPage.buyerActionDT('buyer', dt, module)
+})
+
+Given(/^get buyer selections data returned for the selected LOD$/, async function (dt) {
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.buyerSelections('selections', dt)
+    else
+        await apiPage.buyerSelections('selections', dt)
 })
