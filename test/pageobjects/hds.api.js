@@ -24,14 +24,8 @@ class AxiosAPI {
 
    async validateToken() {
 
-      let jsonDoc;
-
-      if ((process.env.ENV).trim() == "QA") {
-         consoleLog("validateToken env: " + process.env.ENV)
-
-         jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
-
-      }
+      let jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
+     
       if ((process.env.ENV).trim() == "UAT") {
          consoleLog("validateToken env: " + process.env.ENV)
          jsonDoc = path.join(__dirname, '../data/api/hdsExtAPI.json');
@@ -86,7 +80,6 @@ class AxiosAPI {
       await setSharedStore("communityNameFixed", rows[0].communityNameFixed)
       await setSharedStore("closedCommunityName", rows[0].closedCommunityName)
       await setSharedStore("builderFloorplanReferenceNumberIn", rows[0].builderFloorplanReferenceNumber)
-      await setSharedStore("communityRefNum", rows[0].communityRefNum)
 
    }
 
@@ -145,7 +138,7 @@ class AxiosAPI {
 
    async updateCommunity(url = 'community', dt, existingComm, nameOrRegion = '') {
 
-      consoleLog('comm is existing ------: ' + existingComm)
+      consoleLog('update existing communiity: ' + existingComm)
       try {
          const rows = dt.hashes();
 
@@ -178,7 +171,7 @@ class AxiosAPI {
    }
 
    async modifyCommunity(url, builderReferenceNumber, builderRegionReference, communityName, builderCommunityReferenceNumber, existingComm) {
-      consoleLog("modifyCommunity")
+
       try {
          const callConfig = {
             headers: {
@@ -195,10 +188,11 @@ class AxiosAPI {
          );
 
          await setSharedStore("apiResponseStatus", response.status);
+
          if (existingComm == "nonexisting")
             expectStatusContains(response.data.errorMessage, "Unable to find HDS Subscriber/Builder");
 
-         await markAPITestPassed(url + " API success response");
+         await markAPITestPassed(url + " API success response | message: " + response.data.errorMessage);
 
          consoleLog("updateCommunity res.status: " + response.status);
          consoleLog("updateCommunity response.data.errorMessage: " + (response.data.errorMessage));
@@ -216,7 +210,7 @@ class AxiosAPI {
       }
    }
 
-   async updateFloorPlanForCommunity(url = 'floorplan', dt, builderRefNum = false) {
+   async updateFloorplan(url = 'floorplan', dt, builderRefNum = false) {
 
       try {
          const rows = dt.hashes();
@@ -227,9 +221,14 @@ class AxiosAPI {
             squareFootage = rows[0].squareFootage,
             builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber // 20230327001
 
+         if (await getSharedStore("builderCommunityReferenceNumber"))
+            builderCommunityReferenceNumber = await getSharedStore("builderCommunityReferenceNumber")
+
+         if (await getSharedStore("builderFloorplanReferenceNumber"))
+            builderFloorplanReferenceNumber = await getSharedStore("builderFloorplanReferenceNumber")
+
          if (builderRefNum)
             builderFloorplanReferenceNumber = builderFloorplanReferenceNumber + randomNum(100)
-
 
          const callConfig = {
             headers: {
@@ -251,9 +250,11 @@ class AxiosAPI {
          )
 
          await setSharedStore("apiResponseStatus", response.status)
-         await markAPITestPassed("FLOORPLAN api response")
+         await markAPITestPassed(url + " api success response - builderFloorplanRefNum: " + builderFloorplanReferenceNumber)
 
-         consoleLog(stringify(response.data))
+         consoleLog("builderFloorplanRefNum: " + builderFloorplanReferenceNumber)
+         consoleLog("builderCommunityRefNum: " + builderCommunityReferenceNumber)
+         //consoleLog(stringify(response.data))
 
       } catch (error) {
          // await markAPITestFailed("FLOORPLAN api status" + error.response.status)
@@ -273,7 +274,7 @@ class AxiosAPI {
 
          const
             planNumber = rows[0].planNumber + getDateCurrent(), // "2023032701",
-            planName = rows[0].planName + + getDateCurrent(), //"apitest Plan2023032701",
+            planName = rows[0].planName + getDateCurrent(), //"apitest Plan2023032701",
             squareFootage = rows[0].squareFootage, // 200
 
             builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber + getDateCurrent() + randomNum() // "TM_BuildRefNo_2023032700101 added01",
@@ -283,7 +284,7 @@ class AxiosAPI {
          // if (await getSharedStore("builderCommunityReferenceNumber"))
          //    builderCommunityReferenceNumber = await getSharedStore("builderCommunityReferenceNumber") 
 
-         if (await getSharedStore("communityRefNum"))
+         if (commStatus == "CLOSED" && await getSharedStore("communityRefNum"))
             builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
          else if (builderCommunityReferenceNumber == 'BFP')
             throw new Error('communityRefNum is not found!');
@@ -331,10 +332,9 @@ class AxiosAPI {
             await setSharedStore("builderFloorplanReferenceNumber", builderFloorplanReferenceNumber);
             await setSharedStore("communityRefNum", builderCommunityReferenceNumber);
 
-            await markAPITestPassed(url + " api success, BRN: " + builderFloorplanReferenceNumber);
+            await markAPITestPassed(url + " api success, BRN: " + builderFloorplanReferenceNumber + " resonse.data: " + stringify(response.data.errorMessage));
             consoleLog("CRN: " + await getSharedStore("communityRefNum"));
-            consoleLog("floorplan() completed - BFP: " + await getSharedStore("builderFloorplanReferenceNumber"));
-          
+            consoleLog("floorplan() completed - BFP: " + await getSharedStore("builderFloorplanReferenceNumber") + " resonse.data: " + stringify(response.data.errorMessage));
 
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " resonse.data: " + stringify(response.data));
@@ -484,6 +484,9 @@ class AxiosAPI {
    }
 
    jsonReader(filePath, cback) {
+
+      
+
       fs.readFile(filePath, 'utf-8', (err, fileData) => {
          if (err) {
             return cback && cback(err)
@@ -693,6 +696,139 @@ class AxiosAPI {
       }
    }
 
+   async buyerEdit(url = "buyer", dt, isEdit = false) {
+      try {
+
+         consoleLog("buyerAction -- isEdit: " + isEdit)
+
+         const rows = dt.hashes();
+         let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber,
+            builderLotReferenceNumber = rows[0].builderLotReferenceNumber, // "LRN040401"
+            builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber,
+            builderBuyerReferenceNumber = rows[0].builderBuyerReferenceNumber,
+
+            addStreet = randomNum(100) + " Buyer Ave Str",
+            buyerType = rows[0].type,
+            lastName = rows[0].lastName,
+            firstName = (rows[0].firstName).replace('xx', randomText(3)),
+
+            buyerAction = "buyerEdit";
+
+         if (await getSharedStore("builderLotReferenceNumber"))
+            builderLotReferenceNumber = await getSharedStore("builderLotReferenceNumber")
+
+         if (await getSharedStore("communityRefNum"))
+            builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
+
+         if (await getSharedStore("builderFloorplanReferenceNumber"))
+            builderFloorplanReferenceNumber = await getSharedStore("builderFloorplanReferenceNumber")
+
+         if (await getSharedStore("builderBuyerReferenceNumber"))
+            builderBuyerReferenceNumber = await getSharedStore("builderBuyerReferenceNumber")
+
+         if (isEdit) {
+            buyerType = 'Spec Home'  /// Home Buyer, Spec Home, Spec Home Buyer, Model Buyer
+            const ranTxt = randomText(2);
+            firstName = firstName + ' Edt' + ranTxt
+            lastName = rows[0].lastName + " " + ranTxt
+            addStreet = addStreet + ranTxt
+         }
+
+         await this.buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, addStreet, isEdit, buyerType, buyerAction);
+
+      } catch (error) {
+         consoleError(error)
+      }
+   }
+
+   async buyerEditFixed(url = "buyer", dt, isEdit = false) {
+      try {
+
+         consoleLog("buyerEditFixed -- isEdit: " + isEdit)
+
+         const rows = dt.hashes();
+         let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber,
+            builderLotReferenceNumber = rows[0].builderLotReferenceNumber, // "LRN040401"
+            builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber,
+            builderBuyerReferenceNumber = rows[0].builderBuyerReferenceNumber,
+
+            addStreet = randomNum(100) + " Buyer Ave Str",
+            buyerType = rows[0].type,
+            lastName = rows[0].lastName,
+            firstName = (rows[0].firstName).replace('xx', randomText(3)),
+
+            buyerAction = "buyerEditFixed";
+
+         // if (await getSharedStore("builderLotReferenceNumber"))
+         //    builderLotReferenceNumber = await getSharedStore("builderLotReferenceNumber")
+
+         // if (await getSharedStore("communityRefNum"))
+         //    builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
+
+         // if (await getSharedStore("builderFloorplanReferenceNumber"))
+         //    builderFloorplanReferenceNumber = await getSharedStore("builderFloorplanReferenceNumber")
+
+         // if (await getSharedStore("builderBuyerReferenceNumber"))
+         //    builderBuyerReferenceNumber = await getSharedStore("builderBuyerReferenceNumber")
+
+         if (isEdit) {
+            buyerType = 'Spec Home'  /// Home Buyer, Spec Home, Spec Home Buyer, Model Buyer
+            const ranTxt = randomText(2);
+            firstName = firstName + ' Edt' + ranTxt
+            lastName = rows[0].lastName + " " + ranTxt
+            addStreet = addStreet + ranTxt
+         }
+
+         await this.buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, addStreet, isEdit, buyerType, buyerAction);
+
+      } catch (error) {
+         consoleError(error)
+      }
+   }
+
+   async buyerWithDesignEdit(url = "buyer", dt, isEdit = false) {
+      try {
+
+         consoleLog("buyerAction -- isEdit: " + isEdit)
+
+         const rows = dt.hashes();
+         let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber,
+            builderLotReferenceNumber = rows[0].builderLotReferenceNumber, // "LRN040401"
+            builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber,
+            builderBuyerReferenceNumber = rows[0].builderBuyerReferenceNumber,
+
+            addStreet = randomNum(100) + " Buyer Ave Str",
+            buyerType = rows[0].type,
+            lastName = rows[0].lastName,
+            firstName = (rows[0].firstName).replace('xx', randomText(3)),
+
+            buyerAction = "buyerEdit";
+
+         // if (await getSharedStore("builderLotReferenceNumber"))
+         //    builderLotReferenceNumber = await getSharedStore("builderLotReferenceNumber")
+
+         // if (await getSharedStore("communityRefNum"))
+         //    builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
+
+         // if (await getSharedStore("builderFloorplanReferenceNumber"))
+         //    builderFloorplanReferenceNumber = await getSharedStore("builderFloorplanReferenceNumber")
+
+         // if (await getSharedStore("builderBuyerReferenceNumber"))
+         //    builderBuyerReferenceNumber = await getSharedStore("builderBuyerReferenceNumber")
+
+         if (isEdit) {
+            buyerType = 'Spec Home'  /// Home Buyer, Spec Home, Spec Home Buyer, Model Buyer
+            const ranTxt = randomText(2);
+            firstName = firstName + ' Edt' + ranTxt
+            lastName = rows[0].lastName + " " + ranTxt
+            addStreet = addStreet + ranTxt
+         }
+         await this.buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, addStreet, isEdit, buyerType, buyerAction);
+
+      } catch (error) {
+         consoleError(error)
+      }
+   }
 
    async buyerAction(url = "buyer", dt, isEdit = false, cancelProject = '') {
       try {
@@ -926,9 +1062,7 @@ class AxiosAPI {
             consoleLog("BuyerRefNum: " + builderBuyerReferenceNumber);
             //consoleLog("response.data.errorMessage: " + response.data.errorMessage);
             consoleError("Buyer() completed successfully------------------------------");
-
          }
-         
 
       } catch (error) {
          consoleError("stringify(error.res): " + (error.response.status))
@@ -940,6 +1074,57 @@ class AxiosAPI {
 
       }
    }
+
+   async buyerSelections(url, dt) {
+      try {
+         const rows = dt.hashes();
+
+         // const callConfig = {
+         //    headers: {
+         //       Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+         //    }
+         // };
+
+         consoleError(url + ' api');
+         const response = await axios.get(config.v2apiEndPoint + url, {
+            params: {
+               "builderReferenceNumber": rows[0].builderReferenceNumber,
+               "builderRegionReference": rows[0].builderRegionReference,
+               "builderCommunityReferenceNumber": rows[0].builderCommunityReferenceNumber,
+               "builderLotReferenceNumber": rows[0].builderLotReferenceNumber,
+               "lod": rows[0].lod,
+               "partialSelections": rows[0].partialSelections
+            },
+            headers: {
+               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+            }
+         }
+         );
+
+         //consoleLog(url + " stringify(response): " + stringify(response))
+
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+
+            await setSharedStore("communityRefNum", rows[0].builderCommunityReferenceNumber);
+
+            await markAPITestPassed(url + " api success, CRN: " + await getSharedStore("communityRefNum") + " resonse.data: " + stringify(response.data));
+            consoleLog("CRN: " + await getSharedStore("communityRefNum"));
+
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " resonse.data: " + stringify(response.data));
+         }
+      } catch (error) {
+         consoleError("error - " + stringify(error))
+         consoleError("error.response - " + stringify(error.response))
+
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText))
+         await setSharedStore("apiResponseStatus", error.response.status);
+
+      }
+   }
+
+   /// end of the class
 }
 export default new AxiosAPI();
 

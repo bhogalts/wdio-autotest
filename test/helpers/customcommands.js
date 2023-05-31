@@ -436,14 +436,14 @@ module.exports = {
         }
     },
 
-    expectApiRetrunSuccessStatus: async function (res, num) {
-        try {
-            chaiExpect(res).to.have.status(num)
-            allureReporter.addStep("api response: " + res.status, "", 'passed');
-        } catch (error) {
-            allureReporter.addStep(error + " | api response: " + res.status, "", 'failed');
-        }
-    },
+    // expectApiRetrunSuccessStatus: async function (res, num) {
+    //     try {
+    //         chaiExpect(res).to.have(num)
+    //         allureReporter.addStep("api response: " + res.status, "", 'passed');
+    //     } catch (error) {
+    //         allureReporter.addStep(error + " | api response: " + res.status, "", 'failed');
+    //     }
+    // },
 
     expectToBeEnabled: async function (element, elementLabel) {
         let status = false;
@@ -622,14 +622,15 @@ module.exports = {
         }
     },
 
-    expectToBeTrue: async function (val) {
+    expectToBeTrue: async function (boolVal) {
         try {
-            chaiExpect(val).to.true;
-            allureReporter.addStep(val + ' validated \'true\'', "", 'passed');
+            chaiExpect(boolVal).to.true;
+            allureReporter.addStep(boolVal + ' validated \'true\'', "", 'passed');
         } catch (error) {
-            allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
+            allureReporter.addStep('error.message: ' + error.message, await getScreenshot(), 'failed');
         }
     },
+
 
     /// expectToContainText with no screenshot or text
     expectToContainTextFF: async function (title, text) {
@@ -847,6 +848,10 @@ module.exports = {
         return yyyy + mm + dd;  //20230328
     },
 
+    getDateMonth() {
+        const date = new Date(Date.now());
+        return date.getDate() + date.toLocaleString('en-US', { month: 'short' }); ///24mar
+    },
     //// console.log('\x1b[33m%s\x1b[0m', stringToMakeYellow);  //yellow
     consoleLog(text = "") {
         console.log(new Date().getTime() + ' - ' + '\x1b[36m%s\x1b[0m', text)  /// in cyan collor
@@ -860,9 +865,9 @@ module.exports = {
         return new Date().getTime();
     },
     getReqdMonthShort() {
-        const date = new Date(Date.now());
+        let date = new Date(Date.now());
         // date.getMonth()
-        date.setMonth(date.getMonth() - 4)  // for production - devops
+        date.setMonth(date.getMonth() - 1)  //current month for production - devops
         // date.setMonth(date.getMonth() - 2) // for dev-local
         return date.toLocaleString('en-US', { month: 'short' }); // {month:'long'}  // Feb
     },

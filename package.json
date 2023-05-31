@@ -30,9 +30,10 @@
     "test:E2EFloor": "npx wdio run wdio.conf.js --spec .\\test\\features\\End-to-End\\E2EflooringQuote.feature",
     "test:E2ECopy_CW": "npx wdio run wdio.conf.js --spec .\\test\\features\\End-to-End\\E2EcopyCommunity.feature",
     "test:E2E": "npx wdio run wdio.conf.js --cucumberOpts.tagExpression='@E2E'",
-    "test:BuyerApiReuseFloorplan": "npx wdio run wdio.conf.js --spec .\\test\\features\\hdsAPI\\buyerAPI.feature",
-    "test:apiCreate": "npx wdio run wdio.conf.js --cucumberOpts.tagExpression='@apiCreate'",
+    "test:BuyerAPI": "npx wdio run wdio.conf.js --spec .\\test\\features\\hdsAPI\\buyerAPI.feature",
     "test:apiUpdate": "npx wdio run wdio.conf.js --cucumberOpts.tagExpression='@apiUpdate'",
+    "test:HDS": "npx wdio run wdio.conf.js --spec .\\test\\features\\BVTs\\clickthrough\\accounting.feature   .\\test\\features\\End-to-End\\E2EcopyCommunity.feature   .\\test\\features\\BVTs\\clickthrough\\administrationMenu.feature        .\\test\\features\\BVTs\\clickthrough\\siteAdministrationMenu_I.feature    .\\test\\features\\BVTs\\clickthrough\\siteAdministrationMenu_II.feature  .\\test\\features\\BVTs\\checkReports.feature     .\\test\\features\\BVTs\\clickthrough\\siteAdministrationMenu_III.feature    .\\test\\features\\BVTs\\clickthrough\\designCenter_I.feature    .\\test\\features\\BVTs\\clickthrough\\designCenter_II.feature    .\\test\\features\\BVTs\\clickthrough\\designCenter_III.feature  .\\test\\features\\End-to-End\\E2EflooringQuote.feature  .\\test\\features\\BVTs\\clickthrough\\communityManagement_I.feature  .\\test\\features\\BVTs\\clickthrough\\productManagement_III.feature  .\\test\\features\\BVTs\\clickthrough\\communityManagement_II.feature    .\\test\\features\\BVTs\\clickthrough\\communityManagement_III.feature    .\\test\\features\\BVTs\\clickthrough\\productManagement_I.feature    .\\test\\features\\BVTs\\clickthrough\\productManagement_II.feature",
+    "test:API": "npx wdio run wdio.conf.js --spec .\\test\\features\\hdsAPI\\buyerAPI.feature .\\test\\features\\hdsAPI\\hdsAPI.feature",
     "generatetestresults": "allure serve"
   },
   "author": "",

@@ -185,9 +185,17 @@ Given(/^make a request to buyer api to create a buyer on multiple floorplan BRNs
 Given(/^make a request to buyer api to update a buyer name, address and buyer_type$/, async function (dt) {
     const isEdit = true;
     if ((process.env.ENV).trim() == "UAT")
-        await apiPage.buyerAction('buyers', dt, isEdit)
+        await apiPage.buyerEdit('buyers', dt, isEdit)
     else
-        await apiPage.buyerAction('buyer', dt, isEdit)
+        await apiPage.buyerEdit('buyer', dt, isEdit)
+})
+
+Given(/^make a request to buyer api to update a buyer name, address and buyer_type having a design$/, async function (dt) {
+    const isEdit = true;
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.buyerWithDesignEdit('buyers', dt, isEdit)
+    else
+        await apiPage.buyerWithDesignEdit('buyer', dt, isEdit)
 })
 
 Given(/^make a request to buyer api to ([^"].+) a buyer Status$/, async function (projectStatus, dt) {

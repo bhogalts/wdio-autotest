@@ -14,8 +14,6 @@ class LoginPage extends BasePage {
     get homeLnk() { return $("//a[normalize-space()='Home']") }
     get loginFailedDiv() { return $("//span[@id='_ctl0_full__ctl0_Message']") }
 
-
-
     async loginHDS(userType) {
 
         if (await (await this.hdsUserNametxt).isDisplayed()) {
@@ -30,6 +28,7 @@ class LoginPage extends BasePage {
             markTestFailed("-LoginPageNotOpened-")
         }
 
+        
         if (await isElmDisplayed(await this.loginFailedDiv))
             await quitBrowser("loginFailed");
         else {
@@ -49,8 +48,8 @@ class LoginPage extends BasePage {
 
     async isLoggedIn() {
         try {
-            consoleLog()
             console.count('Scenario');
+            consoleLog()
             return await isElmDisplayed(await this.signoutLink, "User logged-in, signOutLink");
         } catch (error) {
             consoleError(error);

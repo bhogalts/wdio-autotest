@@ -58,6 +58,7 @@ import {
   isChecked,
   consoleLog,
   markAPITestFailed,
+  getDateMonth,
 
 } from "../helpers/customcommands";
 
@@ -2291,7 +2292,9 @@ class HomePage extends BasePage {
   }
 
   async clickingOnPatternAvailability() {
-    await waitForDisappear(await homeLocators.LoadingGif);
+    await waitForDisplay(await homeLocators.LoadingGif, "LoadingGif")
+
+    await waitForDisappear(await homeLocators.LoadingGif, "LoadingGif");
     await waitAndClick(await this.patternAvailability, "pattern availability");
     await waitForDisappear(await homeLocators.LoadingGif);
   }
@@ -3529,23 +3532,47 @@ class HomePage extends BasePage {
     }
   }
 
+
+  async searchAndOpenCommunity(communityName) {
+
+    if (!(await urlContainStr("dm__standard_product_editor"))) {
+
+      let strComm = await getSharedStore("commTitleSmall")
+      //consoleLog('setValueToCommunitiesSearchBox(): ' + strComm);
+      if (strComm)
+        await sendKeys(await this.searchBox, strComm, strComm);
+      else {
+        let dayMonth = getDateMonth()  // get the community created today using copyUtility
+        await sendKeys(await this.searchBox, dayMonth, dayMonth);
+      }
+      await waitAndClick(await this.searchGo, "search go");
+      if (await (await homeLocators.openButton2).isDisplayed())
+        await waitAndClick(await homeLocators.openButton2, "open button");
+      else {
+        await sendKeysSetValue(await this.searchBox, getReqdMonthShort());
+        await waitAndClick(await this.searchGo, "search go");
+        const elmObj = await this.openButtonRandomly();
+        await waitAndClick(elmObj.webElm, "open button " + elmObj.randInt);
+      }
+      if (!strComm)
+        await setSharedStore("commTitleSmall", await getTextOfElement(await homeLocators.commTitleSmall))
+
+      this.CWSuppressionDeactivate()
+    }
+  }
+
   async setValueToCommunitiesSearchBox(communityName = "Westford 3s PH 2") {
 
     if (!(await urlContainStr("dm__standard_product_editor"))) {
 
       let strComm = await getSharedStore("commTitleSmall")
-      consoleLog('setValueToCommunitiesSearchBox(): ' + strComm);
+      //consoleLog('setValueToCommunitiesSearchBox(): ' + strComm);
       if (strComm)
         await sendKeys(await this.searchBox, strComm, strComm);
       else {
         await sendKeys(await this.searchBox, communityName, strComm);
       }
-      // else {
-      //   if (communityName != "Westford 3s PH 2")
-      //     communityName = getReqdMonthShort()
 
-      //   await sendKeys(await this.searchBox, communityName, communityName);
-      // }
       await waitAndClick(await this.searchGo, "search go");
       //await waitForDisappear(await homeLocators.LoadingGif);
       if (strComm)
@@ -5006,7 +5033,14 @@ class HomePage extends BasePage {
   }
 
   async clickOpenButton(el) {
-    await waitAndClick(await homeLocators.openButtonHyp, el)
+
+    await (await homeLocators.grdData).waitForDisplayed({ timeout: 10000 })
+
+    if (await (await homeLocators.openButtonHyp).isDisplayed())
+      await waitAndClick(await homeLocators.openButtonHyp, el)
+    else
+      await waitAndClick(await homeLocators.openButtonHypId, el)
+
   }
 
   async clickProductsLink() {

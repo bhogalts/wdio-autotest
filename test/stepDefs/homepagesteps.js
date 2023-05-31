@@ -1066,6 +1066,11 @@ When(/^Communities page link under Community Management Menu is clicked$/, async
 When(/^User opens community named (.+)$/, async function (Community_Name) {
     await HomePage.setValueToCommunitiesSearchBox(Community_Name);
 })
+
+When(/^User searches and opens a community named (.+)$/, async function (Community_Name) {
+    await HomePage.searchAndOpenCommunity(Community_Name);
+})
+
 Then(/^Community info page is loaded$/, async function () {
     await HomePage.expectPageTitle('Community Editor - HDS');
 })

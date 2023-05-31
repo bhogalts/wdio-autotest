@@ -10,6 +10,14 @@ export default {
     get openButtonHyp() {
         return $("//td[normalize-space()='Active']/parent::tr//a[contains(@href,'dc__buyer_editor.aspx')]")   ///  $("#_ctl0_body_grdData__ctl3_hypOpen");
     },
+    get openButtonHypId() {
+        return $("#_ctl0_body_grdData__ctl3_hypOpen")
+    },
+
+    get grdData() {
+        return $("#_ctl0_body_grdData")
+    },
+    
     get cboFloorplanBuilderReference() {
         return $("//select[@name='_ctl0:body:cboFloorplanBuilderReference']");
     },
