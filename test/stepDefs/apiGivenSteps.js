@@ -6,16 +6,14 @@ import apiPage from "../pageobjects/hds.api";
 //let jsonData = require('../data/api/getToken.json')
 
 Given(/^create a community using hds-api$/, async function (dt) {
-    // try {
+ 
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.createCommunity("communities", dt);
     else
         await apiPage.createCommunity("community", dt);
 
     await markAPITestPassed("create community api completed")
-    // } catch (error) {
-    //     consoleError("community api - error: " + error)
-    //    }
+ 
 })
 
 
@@ -112,7 +110,7 @@ Given(/^validate and create access token with Token api$/, async function () {
     // }
 })
 
-Given(/^make a request to lot api to create a lot for a community with given attributes$/, async function (dt) {
+Given(/^create a lot for the community with given attributes using api$/, async function (dt) {
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.createLot('lots', dt)
     else
@@ -166,7 +164,7 @@ Given(/^create a new buyer on a lot assigned to an active job$/, async function 
         await apiPage.newBuyer('buyer', dt)
 })
 
-Given(/^make a request to buyer api to create a buyer on a floorplan ([^"].+)$/, async function (reuseLot, dt) {
+Given(/^call buyer api to create a buyer on a floorplan ([^"].+)$/, async function (reuseLot, dt) {
     consoleLog('resuse - ' + reuseLot)
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.buyerActionReused('buyers', dt, reuseLot)
@@ -174,7 +172,7 @@ Given(/^make a request to buyer api to create a buyer on a floorplan ([^"].+)$/,
         await apiPage.buyerActionReused('buyer', dt, reuseLot)
 })
 
-Given(/^make a request to buyer api to create a buyer on multiple floorplan BRNs with given attributes$/, async function (dt) {
+Given(/^call buyer api to create a buyer on multiple floorplan BRNs with given attributes$/, async function (dt) {
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.buyerAction('buyers', dt)
     else
@@ -182,7 +180,7 @@ Given(/^make a request to buyer api to create a buyer on multiple floorplan BRNs
 
 })
 
-Given(/^make a request to buyer api to update a buyer name, address and buyer_type$/, async function (dt) {
+Given(/^call buyer api to update a buyer name, address and buyer_type$/, async function (dt) {
     const isEdit = true;
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.buyerEdit('buyers', dt, isEdit)
@@ -190,7 +188,7 @@ Given(/^make a request to buyer api to update a buyer name, address and buyer_ty
         await apiPage.buyerEdit('buyer', dt, isEdit)
 })
 
-Given(/^make a request to buyer api to update a buyer name, address and buyer_type having a design$/, async function (dt) {
+Given(/^call buyer api to update a buyer name, address and buyer_type having a design$/, async function (dt) {
     const isEdit = true;
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.buyerWithDesignEdit('buyers', dt, isEdit)
@@ -198,7 +196,7 @@ Given(/^make a request to buyer api to update a buyer name, address and buyer_ty
         await apiPage.buyerWithDesignEdit('buyer', dt, isEdit)
 })
 
-Given(/^make a request to buyer api to ([^"].+) a buyer Status$/, async function (projectStatus, dt) {
+Given(/^call buyer api to ([^"].+) a buyer$/, async function (projectStatus, dt) {
     const isEdit = true;
     //const projectStatus = "Cancel";
     if ((process.env.ENV).trim() == "UAT")
@@ -216,7 +214,7 @@ Given(/^Update buyer info created on a reused lot with ([^"].+) floorplan$/, asy
 
 })
 
-Given(/^make a request to buyer api to create a buyer on a non-existing ([^"].+)$/, async function (module, dt) {
+Given(/^call buyer api to create a buyer on a non-existing ([^"].+)$/, async function (module, dt) {
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.buyerActionDT('buyers', dt, module)
     else

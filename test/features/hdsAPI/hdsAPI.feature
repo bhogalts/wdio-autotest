@@ -128,7 +128,7 @@
 #     #Create a lot #lotNumber: LNxx : xx will be replaced dynamically LN23040402`
 #     @api @lot @apiCreate @wip1
 #     Scenario Outline: API_11_create a homesite Lot
-#         Given make a request to lot api to create a lot for a community with given attributes
+#         Given create a lot for the community with given attributes using api
 #             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
 #             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
 #         Then the lot api returns a success status-200
@@ -150,7 +150,7 @@
 #     # Attempt to create a lot to a closed community
 #     @api @lot @wip1
 #     Scenario Outline: API_12_create a homesite Lot for a closed community
-#         Given make a request to lot api to create a lot for a community with given attributes
+#         Given create a lot for the community with given attributes using api
 #             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
 #             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | 2023040333                      | apiTest TanComm_2023040333 edt_88 |
 #         Then the lot api returns a success status-200
@@ -165,7 +165,7 @@
 #     # Attempt to create a lot in a non-existing community
 #     @api @lot @wip1
 #     Scenario Outline: API_13_create a homesite Lot for a NON-Existing community
-#         Given make a request to lot api to create a lot for a community with given attributes
+#         Given create a lot for the community with given attributes using api
 #             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                |
 #             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | 2023033039                      | apiTest Comm_NONExixsting009 |
 #         Then the lot api returns a success status-200
@@ -231,7 +231,7 @@
 #     ##bug hds-175 - 'TanComm apiTest_xxxxxxx' community
 #     @api @buyer @wip1
 #     Scenario Outline: API_19_Create a buyer on a floorplan using multiple Floorplan BRNs
-#         Given make a request to buyer api to create a buyer on multiple floorplan BRNs with given attributes
+#         Given call buyer api to create a buyer on multiple floorplan BRNs with given attributes
 #             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
 #             | Taylor Morrison        | NC                     | 2023033086                      | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
 #         Then the buyer api returns a success status-200
@@ -246,7 +246,7 @@
 #     ## Attempt to create a buyer in a non-existing community
 #     @api @buyer @wip1
 #     Scenario Outline: API_19_Create a buyer on a floorplan with Non-existing Community
-#         Given make a request to buyer api to create a buyer on a non-existing community
+#         Given call buyer api to create a buyer on a non-existing community
 #             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
 #             | Taylor Morrison        | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
 #         Then the buyer api returns a success status-200
@@ -261,7 +261,7 @@
 #     ## Attempt to create a buyer in a non-existing Floorplan
 #     @api @buyer @wip1
 #     Scenario Outline: API_19_Create a buyer on a floorplan with Non-existing Floorplan
-#         Given make a request to buyer api to create a buyer on a non-existing Floorplan
+#         Given call buyer api to create a buyer on a non-existing Floorplan
 #             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
 #             | Taylor Morrison        | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
 #         Then the buyer api returns a success status-200
@@ -271,7 +271,7 @@
 #     ## Attempt to create a buyer in a non-existing Floorplan
 #     @api @buyer @wip1
 #     Scenario Outline: API_19_Create a buyer on a floorplan with Non-existing Lot
-#         Given make a request to buyer api to create a buyer on a non-existing Lot
+#         Given call buyer api to create a buyer on a non-existing Lot
 #             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
 #             | Taylor Morrison        | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
 #         Then the buyer api returns a success status-200
@@ -283,7 +283,7 @@
 #     # Updates buyer type "
 #     @api @buyer @wip1
 #     Scenario Outline: API_20_buyer api to update a buyer name, address and buyer_type
-#         Given make a request to buyer api to update a buyer name, address and buyer_type
+#         Given call buyer api to update a buyer name, address and buyer_type
 #             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
 #             | Taylor Morrison        | NC                     | CRN2023041914                   | LRN2023041986             | BFP20230419950                  | BYR2023041919               | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
 #         Then the buyer api returns a success status-200
@@ -295,7 +295,7 @@
 
 #     @api @buyer @wip1
 #     Scenario Outline: API_21_buyer api to update a buyer name, address and buyer_type
-#         Given make a request to buyer api to update a buyer name, address and buyer_type
+#         Given call buyer api to update a buyer name, address and buyer_type
 #             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address  | active | designCompleteByDate     | salesContractDate        | type      |
 #             | Taylor Morrison        | NC                     | CRN202304199                    | TMR-B55-00015             | BFP2023041440                   |                             | Apix      | Byrauto  | use code | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
 #         Then the buyer api returns a success status-200
@@ -316,7 +316,7 @@
 #     # BFP20230425400
 #     @api @wip1
 #     Scenario Outline: API_22_Change buyer floorplan with buyer having no design and no quote
-#         Given make a request to buyer api to update a buyer name, address and buyer_type
+#         Given call buyer api to update a buyer name, address and buyer_type
 #             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
 #             | Taylor Morrison        | NC                     | CRN2023042529                   | LRN2023042560             | BFP20230425147                  | BYR2023042512               | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
 #         Then the buyer api returns a success status-200
@@ -330,7 +330,7 @@
 #     # BFP20230425731 (used)
 #     @api @wip1
 #     Scenario Outline: API_23_Change buyer floorplan with buyer having a design or quote
-#         Given make a request to buyer api to update a buyer name, address and buyer_type
+#         Given call buyer api to update a buyer name, address and buyer_type
 #             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
 #             | Taylor Morrison        | NC                     | CRN2023042512                   | LRN2023042570             | BFP20230425281                  | BYR2023042592               | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
 #         Then the buyer api returns a success status-200
@@ -351,7 +351,7 @@
 
 #     @api
 #     Scenario Outline: API_24_Attempt to create a new buyer on a lot assigned to an active job
-#         Given make a request to buyer api to update a buyer name, address and buyer_type
+#         Given call buyer api to update a buyer name, address and buyer_type
 #             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
 #             | Taylor Morrison        | NC                     | CRN2023042585                   | LRN2023042535             | BFP20230425158                  | BYR                         | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
 #         Then the buyer api returns a success status-200
@@ -361,7 +361,7 @@
 
 #     @api @wip1
 #     Scenario Outline: API_25_Create a new buyer on a lot that was assigned to a cancelled job
-#         Given make a request to buyer api to update a buyer name, address and buyer_type
+#         Given call buyer api to update a buyer name, address and buyer_type
 #             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
 #             | Taylor Morrison        | NC                     | CRN2023042585                   | LRN2023042535             | BFP20230425158                  | BYR                         | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
 #         Then the buyer api returns a success status-200
@@ -372,7 +372,7 @@
 #     ### CRN2023042727 | LRN2023042774             | BFP20230427895                 | BYR2023042744
 #     @api @wip1 @reuseLot1 @reuseLot2
 #     Scenario Outline: API_26_cancel a buyer project - set the buyer status active to false for Cancelled
-#         Given make a request to buyer api to Cancel a buyer Status
+#         Given call buyer api to Cancel a buyer Status
 #             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
 #             | Taylor Morrison        | NC                     | CRN2023050235                   | LRN2023050285             | BFP20230502774                  | BYR2023050225               | Fnxx      | Byrlm    | code    | false  | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
 #         Then the buyer api returns a success status-200
@@ -407,7 +407,7 @@
 
 #     @api @wip1
 #     Scenario Outline: API_29_Activate a buyer project - set the buyer status active to true for Active
-#         Given make a request to buyer api to Active a buyer Status
+#         Given call buyer api to Active a buyer Status
 #             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
 #             | Taylor Morrison        | NC                     | CRN2023042727                   | LRN2023042774             | BFP20230427895                  | BYR2023042744               | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
 #         Then the buyer api returns a success status-200
