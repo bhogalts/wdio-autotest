@@ -788,7 +788,7 @@ class AxiosAPI {
    async buyerWithDesignEdit(url = "buyer", dt, isEdit = false) {
       try {
 
-         consoleLog("buyerAction -- isEdit: " + isEdit)
+         consoleLog("buyerWithDesignEdit -- isEdit: " + isEdit)
 
          const rows = dt.hashes();
          let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber,
@@ -801,7 +801,7 @@ class AxiosAPI {
             lastName = rows[0].lastName,
             firstName = (rows[0].firstName).replace('xx', randomText(3)),
 
-            buyerAction = "buyerEdit";
+            buyerAction = "buyerWithDesignEdit";
 
          // if (await getSharedStore("builderLotReferenceNumber"))
          //    builderLotReferenceNumber = await getSharedStore("builderLotReferenceNumber")
@@ -1076,7 +1076,7 @@ class AxiosAPI {
    }
 
    async buyerSelections(url, dt) {
-      try {
+      //try {
          const rows = dt.hashes();
          consoleError(url + ' api');
          const response = await axios.get(config.v2apiEndPoint + url, {
@@ -1091,10 +1091,9 @@ class AxiosAPI {
             headers: {
                Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
             }
-         }
-         );
+         });
 
-         //consoleLog(url + " stringify(response): " + stringify(response))
+         consoleLog(url + " stringify(response): " + stringify(response))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -1107,14 +1106,14 @@ class AxiosAPI {
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + stringify(response.data));
          }
-      } catch (error) {
-         consoleError("error - " + stringify(error))
-         consoleError("error.response - " + stringify(error.response))
+      // } catch (error) {
+      //    consoleError("error - " + stringify(error))
+      //    consoleError("error.response - " + stringify(error.response))
 
-         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText))
-         await setSharedStore("apiResponseStatus", error.response.status);
+      //    await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText))
+      //    await setSharedStore("apiResponseStatus", error.response.status);
 
-      }
+      // }
    }
 
    /// end of the class
