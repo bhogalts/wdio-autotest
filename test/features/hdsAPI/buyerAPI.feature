@@ -3,7 +3,7 @@ Feature: HDS API: buyer api
     Feature Description "HDS API test scenarios create and update buyer information"
     # #auth TOKEN expire after 30 min on production and QA, run this before any other test
 
-    @api @buyer @reuseLot @reuseLotFP @wip1
+    @api @uatapi @buyer @reuseLot @reuseLotFP @wip1
     Scenario Outline: API_01 Token api-get autorization token from hds-api
         Given validate and create access token with Token api
         Then the token api returns a success status-200
@@ -11,7 +11,7 @@ Feature: HDS API: buyer api
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN                             | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
 
-    @api @Community @updateCommunity @wip
+    @api @uatapi @Community @updateCommunity @wip
     Scenario Outline: API_02_Modify a community using hds-api - Community name is changed
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -35,7 +35,7 @@ Feature: HDS API: buyer api
         Then open new apitest community created using hds-api
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @buyer @buyerOneFpBRN @wip
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03_Create a buyer on a floorplan using one Floorplan BRN
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -71,7 +71,7 @@ Feature: HDS API: buyer api
 
     ### "Precondition: new buyer who has no design or quote created
     ### Updates buyer name and address, buyer type
-    @api @buyer @wip
+    @api @uatapi @buyer @wip
     Scenario Outline: API_04_buyer api to update a buyer name, address and buyer_type
         Given call buyer api to update a buyer name, address and buyer_type
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
@@ -85,7 +85,7 @@ Feature: HDS API: buyer api
 
     # # Create a buyer on a floorplan having multiple BRN Floorplan BRN expected: New buyer is created
     # # bug hds-175 - 'Comm apitest_xxxxxxx' community
-    @api @buyer @buyermultipleFpBRN @wip
+    @api @uatapi @buyer @buyermultipleFpBRN @wip
     Scenario Outline: API_05_Create a buyer on a floorplan using multiple Floorplan BRNs
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -131,7 +131,7 @@ Feature: HDS API: buyer api
         Then Open the Buyer details page and floorplan BRN
 
     # #Precondition: The lot has a floorplan assigned, as it has been used by a job which was cancelled.
-    @api @buyer @reuseLot @wip
+    @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_06_Remove a floorplan from the lot
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -167,7 +167,7 @@ Feature: HDS API: buyer api
         Then the buyer api returns a success status-200
 
 
-    @api @buyer @reuseLot @wip
+    @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_07_Create a new buyer on a lot that was assigned to a cancelled job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -208,7 +208,7 @@ Feature: HDS API: buyer api
         Then the buyer api returns a success status-200
 
 
-    @api @buyer @reuseLot @wip
+    @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_08_Update buyer info created on a reused lot (same floorplan) and use the lot from the cancelled job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -249,7 +249,7 @@ Feature: HDS API: buyer api
             | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a success status-200
 
-    @api @buyer @reuseLotFP @wip
+    @api @uatapi @buyer @reuseLotFP @wip
     Scenario Outline: API_09_Update buyer info created on a reused lot (different floorplan) assert the newly created floorplan
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -298,7 +298,7 @@ Feature: HDS API: buyer api
         When search the buyer using 'Comm apitest' community dropdown list
         Then Open the Buyer details page and floorplan BRN
 
-    @api @buyer @buyerOnActiveLot
+    @api @uatapi @buyer @buyerOnActiveLot
     Scenario Outline: API_10_Attempt to create a new buyer on a lot assigned to an active job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -332,7 +332,7 @@ Feature: HDS API: buyer api
             | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns an error message
 
-    @api @buyer @buyerNotReady @wip
+    @api @uatapi @buyer @buyerNotReady @wip
     Scenario Outline: API_11_Attempt to create a buyer on community not ready for buyers
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -364,7 +364,7 @@ Feature: HDS API: buyer api
     #NON existing CRN used
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing community
-    @api @buyer @wip
+    @api @uatapi @buyer @wip
     Scenario Outline: API_12_Create a buyer on a floorplan with Non-existing Community
         Given call buyer api to create a buyer on a non-existing community
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -375,7 +375,7 @@ Feature: HDS API: buyer api
     #NON existing LOT used
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing Floorplan
-    @api @buyer
+    @api @uatapi @buyer
     Scenario Outline: API_13_Create a buyer on a floorplan with Non-existing Lot
         Given call buyer api to create a buyer on a non-existing Lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -384,7 +384,7 @@ Feature: HDS API: buyer api
 
 
     #When HDS QA site is opened
-    @api @floorplan
+    @api @uatapi @floorplan
     Scenario Outline: API_14_Modify a Floorplan for a community using hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -414,7 +414,7 @@ Feature: HDS API: buyer api
         Then open new apiTest community created using hds-api
         And User clicks on Floor Plan Link under Community Management
 
-    @api @floorplan
+    @api @uatapi @floorplan
     Scenario Outline: API_15_Add a new BRN to an existing floorplan
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -450,7 +450,7 @@ Feature: HDS API: buyer api
 
 
     #Create a lot #lotNumber: LNxx : xx will be replaced dynamically LN23040402`
-    @api @lot @apiCreate
+    @api @uatapi @lot @apiCreate
     Scenario Outline: API_16_create a homesite Lot
         Given create a lot for the community with given attributes using api
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
@@ -458,7 +458,7 @@ Feature: HDS API: buyer api
         Then the lot api returns a success status-200
 
     #edit a lot address # LRNxx + Date + randomNo = LRN2023041376
-    @api @lot
+    @api @uatapi @lot
     Scenario Outline: API_17_modify address of a homesite Lot
         Given make a request to lot api to modify address of the lot with given attributes
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName              |
@@ -472,36 +472,36 @@ Feature: HDS API: buyer api
         Then click the Homesite edit button to validate lot details
 
     ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
-    @api @selections @wip
+    @api @uatapi @selections @wip1
     Scenario Outline: API_18_get buyer selections data returned for the selected LOD and amounts
-        Given get buyer selections data returned for the selected LOD 
+        Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections |
-            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-00026             | 1   | true              |
+            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-010192            | 1   | true              |
         Then the selections api returns a success status-200
     # Then validate all upgrade amounts matching
 
-    @api @selections @wip1
+    @api @uatapi @selections @wip1
     Scenario Outline: API_19_get buyer selections data returned for the selected LOD and amounts
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections |
-            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-00026             | 5   | true              |
+            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-010192            | 5   | true              |
         Then the selections api returns a success status-200
 
-    @api @selections @wip1
+    @api @uatapi @selections @wip
     Scenario Outline: API_20_get buyer selections data returned for the selected LOD and amounts
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections |
             | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-00056             | 3   | true              |
         Then the selections api returns a success status-200
 
-    @api @communityUpdate @wip
+    @api @uatapi @communityUpdate @wip
     Scenario Outline: API_21_Update a community with non-existing Subscriber
         Given update nonexisting builder Name for a community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | 20230413001                     |
         Then the community api returns a success status-200
 
-    @api @communityUpdate @wip
+    @api @uatapi @communityUpdate @wip
     Scenario Outline: API_22_Update a community with non-existing builder Region (NCAA) of Subscriber
         Given update nonexisting builder Region for a community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -511,7 +511,7 @@ Feature: HDS API: buyer api
 
     # CRN2023042512     # LRN2023042570    # BYR2023042592    # BFP20230425281    # BFP20230425362
     # BFP20230425731 (used)
-    @api @communityUpdate @wip
+    @api @uatapi @communityUpdate @wip
     Scenario Outline: API_23_Change buyer floorplan with buyer having a design or quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
@@ -526,7 +526,7 @@ Feature: HDS API: buyer api
         Then click on Print Preliminary Quote button
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
-    @api @floorPlan @wip
+    @api @uatapi @floorPlan @wip
     Scenario Outline: API_24_Attempt to create a floorplan to a closed community
         Given create a floorplan for CLOSED community using hds-api
             | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |

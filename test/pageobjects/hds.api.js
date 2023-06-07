@@ -1093,15 +1093,13 @@ class AxiosAPI {
             }
          });
 
-         consoleLog(url + " stringify(response): " + stringify(response))
-
+         
          if (parseInt(response.status) == 200) {
+            consoleLog(url + " response " + stringify(response.data))
             await setSharedStore("apiResponseStatus", response.status);
-
             await setSharedStore("communityRefNum", rows[0].builderCommunityReferenceNumber);
-
             await markAPITestPassed(url + " api success, CRN: " + await getSharedStore("communityRefNum") + " response.data: " + stringify(response.data));
-            consoleLog("CRN: " + await getSharedStore("communityRefNum"));
+            consoleLog(url + " response " + stringify(response.data) + " CRN: " + await getSharedStore("communityRefNum"));
 
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + stringify(response.data));

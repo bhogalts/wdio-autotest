@@ -6,14 +6,14 @@ import apiPage from "../pageobjects/hds.api";
 //let jsonData = require('../data/api/getToken.json')
 
 Given(/^create a community using hds-api$/, async function (dt) {
- 
+
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.createCommunity("communities", dt);
     else
         await apiPage.createCommunity("community", dt);
 
     await markAPITestPassed("create community api completed")
- 
+
 })
 
 
@@ -222,8 +222,6 @@ Given(/^call buyer api to create a buyer on a non-existing ([^"].+)$/, async fun
 })
 
 Given(/^get buyer selections data returned for the selected LOD$/, async function (dt) {
-    if ((process.env.ENV).trim() == "UAT")
-        await apiPage.buyerSelections('selections', dt)
-    else
-        await apiPage.buyerSelections('selections', dt)
+    await apiPage.buyerSelections('selections', dt)
+
 })
