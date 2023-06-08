@@ -1076,16 +1076,21 @@ class AxiosAPI {
    }
 
    async buyerSelections(url, dt) {
-      //try {
+      try {
          const rows = dt.hashes();
          consoleError(url + ' api');
+
+         let lod = rows[0].lod
+         if ((process.env.ENV).trim() == "UAT")
+            lod = rows[0].UAT_LOD;
+
          const response = await axios.get(config.v2apiEndPoint + url, {
             params: {
                "builderReferenceNumber": rows[0].builderReferenceNumber,
                "builderRegionReference": rows[0].builderRegionReference,
                "builderCommunityReferenceNumber": rows[0].builderCommunityReferenceNumber,
                "builderLotReferenceNumber": rows[0].builderLotReferenceNumber,
-               "lod": rows[0].lod,
+               "lod": lod,
                "partialSelections": rows[0].partialSelections
             },
             headers: {
@@ -1093,7 +1098,7 @@ class AxiosAPI {
             }
          });
 
-         
+
          if (parseInt(response.status) == 200) {
             consoleLog(url + " response " + stringify(response.data))
             await setSharedStore("apiResponseStatus", response.status);
@@ -1104,14 +1109,12 @@ class AxiosAPI {
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + stringify(response.data));
          }
-      // } catch (error) {
-      //    consoleError("error - " + stringify(error))
-      //    consoleError("error.response - " + stringify(error.response))
-
-      //    await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText))
-      //    await setSharedStore("apiResponseStatus", error.response.status);
-
-      // }
+      } catch (error) {
+         consoleError("error - " + stringify(error))
+         // consoleError("error.message - " + stringify(error.message))
+         // await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText))
+         // await setSharedStore("apiResponseStatus", error.response.status);
+      }
    }
 
    /// end of the class

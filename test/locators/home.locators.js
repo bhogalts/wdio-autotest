@@ -478,7 +478,8 @@ export default {
         return $("//a[@href='/Administration/FlooringDesignExtras.aspx']");
     },
     get openButton2() {
-        return $("//a[text()='Open']");
+        return $("//td[normalize-space()='Westford3sPH2']/..//a[text()='Open']");
+        // return $("//a[text()='Open']");
     },
     get openButton2Loc() {
         return ("(//a[text()='Open'])[xx]");

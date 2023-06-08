@@ -475,8 +475,8 @@ Feature: HDS API: buyer api
     @api @uatapi @selections @wip1
     Scenario Outline: API_18_get buyer selections data returned for the selected LOD and amounts
         Given get buyer selections data returned for the selected LOD
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections |
-            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-010192            | 1   | true              |
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
+            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-010192            | 1   | true              | SUMMARY_BY_TYPE |
         Then the selections api returns a success status-200
     # Then validate all upgrade amounts matching
 
@@ -487,7 +487,7 @@ Feature: HDS API: buyer api
             | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-010192            | 5   | true              |
         Then the selections api returns a success status-200
 
-    @api @uatapi @selections @wip
+    @api @uatapi @selections @wip1
     Scenario Outline: API_20_get buyer selections data returned for the selected LOD and amounts
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections |
@@ -507,7 +507,6 @@ Feature: HDS API: buyer api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | 20230413001                     |
         Then the community api returns a success status-200
-
 
     # CRN2023042512     # LRN2023042570    # BYR2023042592    # BFP20230425281    # BFP20230425362
     # BFP20230425731 (used)
