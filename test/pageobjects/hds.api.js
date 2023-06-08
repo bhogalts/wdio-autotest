@@ -1080,9 +1080,7 @@ class AxiosAPI {
          const rows = dt.hashes();
          consoleError(url + ' api');
 
-         let lod = rows[0].lod
-         if ((process.env.ENV).trim() == "UAT")
-            lod = rows[0].UAT_LOD;
+         const lod = ((process.env.ENV).trim() == "UAT") ? rows[0].UAT_LOD : rows[0].lod
 
          const response = await axios.get(config.v2apiEndPoint + url, {
             params: {

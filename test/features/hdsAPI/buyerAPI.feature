@@ -471,38 +471,59 @@ Feature: HDS API: buyer api
         And User clicks on Homesite Link under Community Management
         Then click the Homesite edit button to validate lot details
 
+
+    # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
+    # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
+
     ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
     @api @uatapi @selections @wip1
     Scenario Outline: API_18_get buyer selections data returned for the selected LOD and amounts
         Given get buyer selections data returned for the selected LOD
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
-            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-010192            | 1   | true              | SUMMARY_BY_TYPE |
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
+            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-010192            | 1   | true              | FULL_SUMMARY |
         Then the selections api returns a success status-200
     # Then validate all upgrade amounts matching
 
+    ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
     @api @uatapi @selections @wip1
     Scenario Outline: API_19_get buyer selections data returned for the selected LOD and amounts
         Given get buyer selections data returned for the selected LOD
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections |
-            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-010192            | 5   | true              |
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
+            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-010192            | 2   | true              | SUMMARY_BY_TYPE |
         Then the selections api returns a success status-200
 
     @api @uatapi @selections @wip1
     Scenario Outline: API_20_get buyer selections data returned for the selected LOD and amounts
         Given get buyer selections data returned for the selected LOD
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections |
-            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-00056             | 3   | true              |
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
+            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-010192            | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
         Then the selections api returns a success status-200
 
+    ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
+    @api @uatapi @selections @wip1
+    Scenario Outline: API_21_get buyer selections data returned for the selected LOD and amounts
+        Given get buyer selections data returned for the selected LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
+            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-010192            | 4   | true              | PRODUCT_DETAIL |
+        Then the selections api returns a success status-200
+    ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
+    @api @uatapi @selections @wip1
+    Scenario Outline: API_22_get buyer selections data returned for the selected LOD and amounts
+        Given get buyer selections data returned for the selected LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
+            | Taylor Morrison        | NC                     | Westford3sPH2                   | TMR-WF3-010192            | 5   | true              | ROOM_INFO |
+        Then the selections api returns a success status-200
+
+
     @api @uatapi @communityUpdate @wip
-    Scenario Outline: API_21_Update a community with non-existing Subscriber
+    Scenario Outline: API_23_Update a community with non-existing Subscriber
         Given update nonexisting builder Name for a community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | 20230413001                     |
         Then the community api returns a success status-200
 
     @api @uatapi @communityUpdate @wip
-    Scenario Outline: API_22_Update a community with non-existing builder Region (NCAA) of Subscriber
+    Scenario Outline: API_24_Update a community with non-existing builder Region (NCAA) of Subscriber
         Given update nonexisting builder Region for a community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | 20230413001                     |
@@ -511,7 +532,7 @@ Feature: HDS API: buyer api
     # CRN2023042512     # LRN2023042570    # BYR2023042592    # BFP20230425281    # BFP20230425362
     # BFP20230425731 (used)
     @api @uatapi @communityUpdate @wip
-    Scenario Outline: API_23_Change buyer floorplan with buyer having a design or quote
+    Scenario Outline: API_25_Change buyer floorplan with buyer having a design or quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | Taylor Morrison        | NC                     | CRN2023042512                   | LRN2023042570             | BFP20230425281                  | BYR2023042592               | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
@@ -526,7 +547,7 @@ Feature: HDS API: buyer api
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
     @api @uatapi @floorPlan @wip
-    Scenario Outline: API_24_Attempt to create a floorplan to a closed community
+    Scenario Outline: API_26_Attempt to create a floorplan to a closed community
         Given create a floorplan for CLOSED community using hds-api
             | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | BFP                             | PNm      | PNo        | 1600          | 2023040333                      |
