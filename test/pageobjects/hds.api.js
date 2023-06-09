@@ -1080,8 +1080,8 @@ class AxiosAPI {
          const rows = dt.hashes();
          consoleError(url + ' api');
 
-         const lod = ((process.env.ENV).trim() == "UAT") ? rows[0].UAT_LOD : rows[0].lod
-
+         // const lod = ((process.env.ENV).trim() == "UAT") ? rows[0].UAT_LOD : rows[0].lod
+         const lod = rows[0].UAT_LOD
          const response = await axios.get(config.v2apiEndPoint + url, {
             params: {
                "builderReferenceNumber": rows[0].builderReferenceNumber,
