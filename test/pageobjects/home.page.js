@@ -2357,11 +2357,14 @@ class HomePage extends BasePage {
   async clickingOnOpenButtonInCounterWallDesignExtras() {
 
     await waitForDisappear(await homeLocators.LoadingGif);
-    await (await homeLocators.openButton2).waitForExist()
 
-    const opnbtn = await this.openButtonRandomly();
-
-    await waitAndClick(await opnbtn.webElm, opnbtn.randInt + " Open button");
+    if (await (await homeLocators.openButton2west).isDisplayed())
+      await waitAndClick(await homeLocators.openButton2west, "Open button");
+    else {
+      await (await homeLocators.openButton2).waitForExist()
+      const opnbtn = await this.openButtonRandomly();
+      await waitAndClick(await opnbtn.webElm, opnbtn.randInt + " Open button");
+    }
     await waitForDisappear(await homeLocators.LoadingGif);
 
   }
@@ -3546,8 +3549,8 @@ class HomePage extends BasePage {
         await sendKeys(await this.searchBox, dayMonth, dayMonth);
       }
       await waitAndClick(await this.searchGo, "search go");
-      if (await (await homeLocators.openButton2).isDisplayed())
-        await waitAndClick(await homeLocators.openButton2, "open button");
+      if (await (await homeLocators.openButton2west).isDisplayed())
+        await waitAndClick(await homeLocators.openButton2west, "open button");
       else {
         await sendKeysSetValue(await this.searchBox, getReqdMonthShort());
         await waitAndClick(await this.searchGo, "search go");
@@ -4617,6 +4620,9 @@ class HomePage extends BasePage {
 
   async expectPageTitle(title) {
 
+    if (await (await homeLocators.LoadingGif).isDisplayed())
+      await waitForDisappear(await homeLocators.LoadingGif)
+
     await expectToHaveTitle(title);
   }
 
@@ -4839,7 +4845,10 @@ class HomePage extends BasePage {
   }
 
   async clickingOnStructureOptionCWDD() {
-    await waitForDisappear(await homeLocators.LoadingGif)
+
+    if (await (await homeLocators.LoadingGif).isDisplayed())
+      await waitForDisappear(await homeLocators.LoadingGif)
+
     await waitAndClick(await this.CWDD, "CW dropdown");
     await pauseBrowser(500);
     await waitAndClick(await this.structureOption, "structure option in CWDD");

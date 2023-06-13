@@ -17,7 +17,7 @@ export default {
     get grdData() {
         return $("#_ctl0_body_grdData")
     },
-    
+
     get cboFloorplanBuilderReference() {
         return $("//select[@name='_ctl0:body:cboFloorplanBuilderReference']");
     },
@@ -477,9 +477,12 @@ export default {
     get DEFlooring() {
         return $("//a[@href='/Administration/FlooringDesignExtras.aspx']");
     },
-    get openButton2() {
+    get openButton2west() {
         return $("//td[normalize-space()='Westford3sPH2']/..//a[text()='Open']");
         // return $("//a[text()='Open']");
+    },
+    get openButton2() {
+        return $("//a[text()='Open']");
     },
     get openButton2Loc() {
         return ("(//a[text()='Open'])[xx]");
