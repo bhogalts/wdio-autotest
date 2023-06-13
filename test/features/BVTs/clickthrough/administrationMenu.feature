@@ -69,11 +69,12 @@ Feature: HDS Administration Menu Test-Suite
 	# 	Given Subscriber Settings page link under Administration Menu is clicked
 	# 	When the Global Settings Tab is clicked
 
-	@tc:206 @clickthrough @admin
-	Scenario: AM06_Verify_Pattern_Availability_page
-		# Given HDS Home page is displayed
-		Given Pattern Availability page link under Administration Menu is clicked
-		Then Pattern Availability page is loaded
+	###test is includded in next scenario
+	# @tc:206 @clickthrough @admin
+	# Scenario: AM06_Verify_Pattern_Availability_page
+	# 	# Given HDS Home page is displayed
+	# 	Given Pattern Availability page link under Administration Menu is clicked
+	# 	Then Pattern Availability page is loaded
 
 	## issue :  (Page.captureScreenshot): Unable to capture screenshot at last step
 	@tc:AM_210 @clickthrough @admin
