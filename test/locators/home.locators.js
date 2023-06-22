@@ -919,6 +919,10 @@ export default {
     get btnCreateQuote() {
         return $("#btnCreateQuote")
     },
+    get btnLSOCreateQuote() {
+        return $("#_ctl0__ctl0_body_body_btnCreateQuote")
+    },
+    
     get answerYes() {
         return $("#answerYes")
     },
@@ -1170,6 +1174,13 @@ export default {
     get lifestyleOptionsCM() {
         return $('//a[@href="/dm__option_list.aspx"]');
     },
+    get lifestyleOptionsByr() {
+        return $('#hypOptionList');
+    },
+    get lifestyleOptionQuoteMsg() {
+        return $("#_ctl0__ctl0_body_body_pnlHasNewLifestyleOptions");
+    },
+
     get viewOptionsBtn() {
         return $('//input[@value="View Options"]');
     },

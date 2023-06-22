@@ -3564,16 +3564,53 @@ class HomePage extends BasePage {
     }
   }
 
+  async communitiesSearchBox(communityName = "Westford 3s PH 2") {
+
+    if (!(await urlContainStr("dm__standard_product_editor"))) {
+
+      //const strComm = await getSharedStore("commTitleSmall")
+
+      // consoleLog('commTitleSmall: ' + strComm);
+
+      // if (strComm)
+      //   await sendKeys(await this.searchBox, strComm, strComm);
+      // else {
+      await sendKeys(await this.searchBox, communityName, "communityName");
+
+    }
+
+    await waitAndClick(await this.searchGo, "search go");
+    //await waitForDisappear(await homeLocators.LoadingGif);
+    // if (strComm)
+    //   await expectToBeDisplayed(await $(`//td[normalize-space()='${strComm}']`), strComm)
+
+    if (communityName != "Westford 3s PH 2") {
+      const elmObj = await this.openButtonRandomly();
+      await waitAndClick(elmObj.webElm, "open button " + elmObj.randInt);
+    } else {
+      await waitAndClick(await homeLocators.openButton2, "open button");
+    }
+
+    // if (!strComm)
+    //   await setSharedStore("commTitleSmall", await getTextOfElement(await homeLocators.commTitleSmall))
+
+    this.CWSuppressionDeactivate()
+
+  }
+
+
   async setValueToCommunitiesSearchBox(communityName = "Westford 3s PH 2") {
 
     if (!(await urlContainStr("dm__standard_product_editor"))) {
 
-      let strComm = await getSharedStore("commTitleSmall")
-      //consoleLog('setValueToCommunitiesSearchBox(): ' + strComm);
+      const strComm = await getSharedStore("commTitleSmall")
+
+      //consoleLog('commTitleSmall: ' + strComm);
+
       if (strComm)
-        await sendKeys(await this.searchBox, strComm, strComm);
+        await sendKeys(await this.searchBox, strComm, "communityName");
       else {
-        await sendKeys(await this.searchBox, communityName, strComm);
+        await sendKeys(await this.searchBox, communityName, "communityName");
       }
 
       await waitAndClick(await this.searchGo, "search go");
@@ -4377,7 +4414,8 @@ class HomePage extends BasePage {
       //   await selectByTxt(await homeLocators.cboCommunity, comm + "_" + await getSharedStore("communityRefNum"))    //// TanComm apiTest_202304181
 
     } else {
-      consoleLog('community not found')
+      consoleLog('searching comm: '+ comm)
+      await this.searchCommunity(comm)      
     }
 
   }
@@ -4387,6 +4425,23 @@ class HomePage extends BasePage {
     await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
 
   }
+
+  async clickifestyleOptionsLinkBuyer() {
+    await waitAndClick(await homeLocators.lifestyleOptionsByr, 'Buyer Lifestyle Option link')
+    //// New lifestyle option selections have been added. Remember to create a new lifestyle options quote for the buyer to sign
+    await expectToContainText(await getTextOfElement(await homeLocators.lifestyleOptionQuoteMsg), "Remember to create a new lifestyle options quote for the buyer to sign")
+  }
+
+  async clickLSOCreateQuoteBtn() {
+
+    //console.log(await browser.sharedStore.get('roomValuesComputedTotal'))
+    await waitAndClick(await homeLocators.btnLSOCreateQuote, "CreateQuote button");
+    await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
+
+    await expectToHaveTitle("Counter & Wall Scenario Editor - HDS");
+
+  }
+
 
 
   async validateFP_BRN() {

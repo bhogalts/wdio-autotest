@@ -1,8 +1,8 @@
 @test
-Feature: HDS API: buyer api
-    Feature Description "HDS API test scenarios create and update buyer information"
-    # #auth TOKEN expire after 30 min on production and QA, run this before any other test
+Feature: HDS APIs: community - floorplan - lot - buyer
+    Feature Description "HDS API test scenarios"
 
+    # #auth TOKEN expire after 120 min on production and QA, run this before any other test
     @api @uatapi @buyer @reuseLot @reuseLotFP @wip1
     Scenario Outline: API_01 Token api-get autorization token from hds-api
         Given validate and create access token with Token api
@@ -61,7 +61,7 @@ Feature: HDS API: buyer api
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
+            | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxson     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a success status-200
         # Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
