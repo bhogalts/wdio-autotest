@@ -23,14 +23,14 @@ Feature: HDS Security Menu Test-Suite
         # Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
         When the New button is clicked in the Manage Users list page
-        Then  the User editor page is loaded
+        Then the User editor page is loaded
 
     @tc:SM_2062 @clickthrough @bvt @security
     Scenario: SM04_Verify_Security_User_Editor_Page_for_New_User_Link_to_ERP_Designer_Search_Modal
         # Given HDS Home page is displayed
-        When  Manage User link under Security Menu is clicked
+        When Manage User link under Security Menu is clicked
         When the New button is clicked in the Manage Users list page
-        Then  the User editor page is loaded
+        Then the User editor page is loaded
         Then Click Link to ERP button - ERP Designer Search Modal opens
         Then Click on the search icon ERP designer result populated
         Then Modal is closed by clicking Close link
@@ -48,7 +48,7 @@ Feature: HDS Security Menu Test-Suite
         And  Manage User link under Security Menu is clicked
         When the New ERP Linked button is clicked in the Manage Users list page
         Then The ERP Designer Search modal is displayed and Skipped
-        Then  the User editor page is loaded
+        Then the User editor page is loaded
 
     # # Manage Users - Open
 
@@ -57,7 +57,7 @@ Feature: HDS Security Menu Test-Suite
         # Given HDS Home page is displayed
         And  Manage User link under Security Menu is clicked
         When the Open button is clicked for the first user listed in the Manage users list page
-        Then  the User editor page is loaded
+        Then the User editor page is loaded
 
     @tc:SM_2057 @clickthrough @bvt @security
     Scenario: SM08_Verify_Security_Users_New_ERP_Linked_button

@@ -9,8 +9,8 @@ Feature: HDS Design_Center_I Test-Suite
 	@tc:2131 @clickthrough @designCenter
 	Scenario: DC_I_01_Verify_DC_Communities_page
 		# Given HDS Home page is displayed
-		When  Communities page link under Design Center Menu is clicked
-		Then  Communities page of the Design Center Menu is loaded
+		When Communities page link under Design Center Menu is clicked
+		Then Communities page of the Design Center Menu is loaded
 
 	@tc:2132 @clickthrough @bvt @designCenter
 	#Communities - Open
@@ -24,8 +24,8 @@ Feature: HDS Design_Center_I Test-Suite
 	#Commission Forms  18
 	Scenario: DC_I_03_Verify_DC_CommissionForm page
 		Given HDS Home page is displayed
-		When  Commission Forms page link under Design Center Menu is clicked
-		Then  the design center Commission Form page is loaded
+		When Commission Forms page link under Design Center Menu is clicked
+		Then the design center Commission Form page is loaded
 
 	@tc:2134 @clickthrough @designCenter
 	#Communities - Open - Home Sites
@@ -61,8 +61,8 @@ Feature: HDS Design_Center_I Test-Suite
 	@tc:2137 @clickthrough @bvt @designCenter
 	Scenario: DC_I_07_Verify_DC_Buyers_page
 		# Given HDS Home page is displayed
-		When  Buyers page link under Design Center Menu is clicked
-		Then  the Buyers list page is loaded
+		When Buyers page link under Design Center Menu is clicked
+		Then the Buyers list page is loaded
 
 
 	#Buyers -  New
@@ -72,14 +72,14 @@ Feature: HDS Design_Center_I Test-Suite
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When the New button is clicked in the Buyers List Page
-		Then  The buyers info page loaded
+		Then The buyers info page loaded
 
 	@tc:2139 @clickthrough @bvt @designCenter
 	Scenario Outline: DC_I_09_Verify_DC_Buyers_Info_Page
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
-		Then  The buyers info page loaded
+		Then The buyers info page loaded
 		Examples:
 			| Buyer_Status | Community_Name   |
 			| Pending      | Westford 3s PH 2 |
@@ -100,7 +100,7 @@ Feature: HDS Design_Center_I Test-Suite
 	Scenario Outline: DC_I_11_Verify_DC_Buyers_Info_Page_Additional_Buyer_info_Button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
-		When  a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
+		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
 		And the Add Additional Buyer button is clicked in the Buyer info Page
 		Then the Additional Buyer Info page is loaded
 		Examples:

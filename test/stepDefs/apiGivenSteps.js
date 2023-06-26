@@ -222,6 +222,13 @@ Given(/^call buyer api to create a buyer on a non-existing ([^"].+)$/, async fun
 })
 
 Given(/^get buyer selections data returned for the selected LOD$/, async function (dt) {
+    
     await apiPage.buyerSelections('selections', dt)
+
+})
+
+Given(/^Create a lifestyle option for the buyer using api$/, async function (dt) {
+    
+    await apiPage.lifestyleOptions('lifestyle/options', dt)
 
 })

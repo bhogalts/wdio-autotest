@@ -7,7 +7,7 @@ Given(/^I am on Buyer list page$/, async function () {
 })
 
 Given(/^A buyer with the following attributes is opened (.+) , (.+)$/, async function (communityName, buyerName) {
-    await buyersPage.searchBuyer(buyerName);
+    await buyersPage.searchBuyer(communityName);
 })
 // Given(/^a buyer with the given attributes is opened Buyer_Status: (.+) and Community_Name: (.+)$/, async function (buyerStatus , communityName) {
 //     //await buyersPage.searchBuyer(communityName, buyerName);

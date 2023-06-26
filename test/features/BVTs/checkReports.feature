@@ -6,7 +6,7 @@ Feature: HDS Reports Test Suite
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@reports @tier1 @101 @bvt
+	@reports @tier1 @101 @bvt1
 	Scenario Outline:  CR01_Check_Quote_Reports_Generated_For_Active_Designs_Option_Selections(3)
 		Given I am on Buyer list page
 		And A buyer with the following attributes is opened <Community_Name> , <Buyer_Name>
@@ -16,9 +16,9 @@ Feature: HDS Reports Test Suite
 		Then A quote should be successfully created for <Service_offering>
 		Examples:
 			| Service_offering  | Buyer_Name | Community_Name   |
-			| Flooring          | alex       | Westford 3s PH 2 |
-			| Lifestyle Options | alex       | Westford 3s PH 2 |
-			| Counter & Wall    | alex       | Westford 3s PH 2 |
+			| Flooring          | byr       | Westford 3s PH 2 |
+			| Lifestyle Options | byr       | Westford 3s PH 2 |
+			| Counter & Wall    | byr       | Westford 3s PH 2 |
 
 	@reports @102 @bvt
 	Scenario Outline: CR02_Check_CalcBreakDown_Report_For_An_Active_Design_In_Service_Offerings(2)
@@ -30,8 +30,8 @@ Feature: HDS Reports Test Suite
 		Then A Calculator breakdown report for the <Service_offering> design scenario is successfully generated
 		Examples:
 			| Service_offering | Buyer_Name | Community_Name   |
-			| Flooring         | alex       | Westford 3s PH 2 |
-			| Counter & Wall   | alex       | Westford 3s PH 2 |
+			| Flooring         | byr       | Westford 3s PH 2 |
+			| Counter & Wall   | byr       | Westford 3s PH 2 |
 
 	@reports @103 @bvt
 	Scenario Outline: CR03_Check_Preliminary_Design_Summary_Reports_For_Service_Offerings(3)
@@ -44,9 +44,9 @@ Feature: HDS Reports Test Suite
 		Then A Preliminary design summary report is successfully generated for <Service_offering>
 		Examples:
 			| Service_offering  | Buyer_Name | Community_Name   |
-			| Flooring          | alex       | Westford 3s PH 2 |
-			| LifeStyle Options | alex       | Westford 3s PH 2 |
-			| Counter & Wall    | alex       | Westford 3s PH 2 |
+			| Flooring          | byr       | Westford 3s PH 2 |
+			| LifeStyle Options | byr       | Westford 3s PH 2 |
+			| Counter & Wall    | byr       | Westford 3s PH 2 |
 
 	@reports @104 @bvt
 	Scenario Outline: CR04_Check_Flooring_Quote_Calculator_Breakdown_Reports
@@ -57,7 +57,7 @@ Feature: HDS Reports Test Suite
 		Then A Flooring Calculator Breakdown Quote report is successfully generated
 		Examples:
 			| Service_offering | Buyer_Name | Community_Name   |
-			| Flooring         | alex       | Westford 3s PH 2 |
+			| Flooring         | byr       | Westford 3s PH 2 |
 
 	@reports @105 @bvt
 	Scenario Outline: CR05_Check_Job_Report_Material_and_Labor_Breakdown
@@ -66,11 +66,11 @@ Feature: HDS Reports Test Suite
 		And User Navigates to The Buyer's Report page
 		And User navigates to the report configuration page for the Job detail report
 		And User selects <Service_offering> in the Service offering dropdown of the Configuration page for the Job detail report
-		When  User clicks recalculate button to generate a pdf report
+		When User clicks recalculate button to generate a pdf report
 		Then A material and Labor breakdown report Cost Breakdown report is successfully generated for <Service_offering>
 		Examples:
 			| Service_offering      | Buyer_Name | Community_Name   |
-			| All Service Offerings | alex       | Westford 3s PH 2 |
+			| All Service Offerings | byr       | Westford 3s PH 2 |
 
 	@reports @106 @bvt
 	Scenario Outline: CR06_Check_Quote_Report_Design_Summary_Participant
@@ -82,7 +82,7 @@ Feature: HDS Reports Test Suite
 		Then A Design Summary - Participant report is successfully generated
 		Examples:
 			| Service_offering      | Buyer_Name | Community_Name   |
-			| All Service Offerings | alex       | Westford 3s PH 2 |
+			| All Service Offerings | byr       | Westford 3s PH 2 |
 
 	@reports @107 @bvt
 	Scenario Outline: CR07_Check_Design_Summary_Buyer_Quote_Report
@@ -95,5 +95,5 @@ Feature: HDS Reports Test Suite
 		Then A Design Summary Buyer Quote Report for <Service_offering> is successfully generated
 		Examples:
 			| Service_offering      | Buyer_Name | Community_Name   |
-			| All Service Offerings | alex       | Westford 3s PH 2 |
+			| All Service Offerings | byr       | Westford 3s PH 2 |
 

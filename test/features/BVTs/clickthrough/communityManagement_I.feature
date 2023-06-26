@@ -11,15 +11,15 @@ Feature: HDS Community_Management_I Test-Suite
 	@tc:300 @clickthrough @communityManagement
 	Scenario: CM_I_01_Verify_Community_Communities_List_page
 		Given HDS Home page is displayed
-		When  Communities page link under Community Management Menu is clicked
-		Then  Communities page of the Community Management Menu is loaded
+		When Communities page link under Community Management Menu is clicked
+		Then Communities page of the Community Management Menu is loaded
 
 	#111
-	@tc:301 @clickthrough @communityManagement
+	@tc:301 @clickthrough @communityManagement @wip1
 	Scenario Outline: CM_I_02_Verify_Community_HomePage
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		Then Community info page is loaded
 		Examples:
 			| Community_Name   |
@@ -35,7 +35,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_03_Verify_Community_HomePage_Tabs(6)
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And the tab <CommunityTab> is clicked in the Community Home page
 		Then the panel <CommunityPanel> for <CommunityTab> tab is displayed in the Community Home page
 		Examples:
@@ -52,7 +52,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_04_Verify_Community_HomePage_ContactSetup_Add_New_Contact
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And the tab <CommunityTab> is clicked in the Community Home page
 		And the Add New Contact link is clicked in the contact setup tab of the community home page
 		Then a new row is added to the contact setup tab of the community home page
@@ -89,12 +89,12 @@ Feature: HDS Community_Management_I Test-Suite
 		Then the community Builder Editor page is opened
 
 	#CM - Open - Community Setup - Add New cutoff
-	#119
-	@tc:307 @clickthrough @communityManagement @bvt
+	#119 
+	@tc:307 @clickthrough @communityManagement @bvt @wip1
 	Scenario Outline: CM_I_08_Verify_Community_HomePage_Add_New_Cutoff
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And the Add New Cutoff button is clicked in the community home page
 		Then the LSO cutoff page for the community is loaded
 		Examples:
@@ -107,7 +107,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario: CM_I_09_Verify_Community_HomePage_Open_LSO_Cutoff
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And the Open button is clicked for a randomly selected LSO Cutoff in the community home page
 		Then the LSO cutoff page for the community is loaded
 		Examples:
@@ -120,7 +120,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario: CM_I_10_Verify_Community_ProdSetupPage
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Product Setup Link under Community Management
 		Then the Community Product setup page is loaded
 		Examples:
@@ -133,7 +133,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario: CM_I_11_Verify_Community_ProdSetupPage_Open
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Product Setup Link under Community Management
 		And the Open button is clicked for a randomly selected product in the community product setup list page
 		Then the Product Editor page for the community product setup is loaded
@@ -147,7 +147,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_12_Verify_Community_ProdSetupPage_Open_ViewHistory
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Product Setup Link under Community Management
 		And the Open button is clicked for a randomly selected product in the community product setup list page
 		And the history button in the community product setup product editor page is clicked
@@ -162,7 +162,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_13_Verify_Community_Standard_Setup_page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		When User clicks on Standards Setup link under Community Management
 		Then the Community Standards setup page is loaded
 		Examples:
@@ -175,7 +175,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_14_Verify_Community_Standard_Setup_page_edit_Prod
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Standards Setup link under Community Management
 		And User clicks on Edit button for one of the standard products listed in the Community standard setup page
 		Then the product search modal is displayed in the community standard setup page
@@ -190,7 +190,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_16_Verify_Community_Standard_Setup_page_Add_Products
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Standards Setup link under Community Management
 		And User clicks on 'Add Product' button in the Community standard setup page in Flooring
 		Then the product search modal is displayed in the community standard setup page
@@ -200,11 +200,11 @@ Feature: HDS Community_Management_I Test-Suite
 
 	#CM - Open - Standards Setup - Flooring Standard products (tab)
 	#130
-	@tc:2196 @clickthrough @communityManagement @bvt
+	@tc:2196 @clickthrough @communityManagement
 	Scenario Outline: CM_I_17_Verify_Community_Standard_Setup_page_Flooring_Tab(3)
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Standards Setup link under Community Management
 		And the <tabname> is clicked in the Community standard setup page
 		Then <Categories> are displayed in the Community standard setup page
@@ -219,7 +219,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_18_Verify_Community_FloorPlan_Page
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Floor Plan Link under Community Management
 		Then the Community Floor Plan list page is loaded
 		Examples:
@@ -231,7 +231,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_19_Verify_Community_FlooringGrpSetUp_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Flooring Group Link under Community Management
 		Then the Community Flooring Group list page is loaded
 		Examples:
@@ -243,8 +243,8 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_20_Verify_Community_LSO_list_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
-		And User clicks on Lifestyle Options Link under CM
+		When open button is clicked for community named <Community_Name>
+		And User clicks on Lifestyle Options Link under Community Management
 		Then the Community Lifestyle Options list page is displayed
 		Examples:
 			| Community_Name   |
@@ -252,12 +252,12 @@ Feature: HDS Community_Management_I Test-Suite
 
 	#CM - Open - LifeStyle Options  - Open
 	#169
-	@tc:2200 @clickthrough @communityManagement @bvt
+	@tc:2200 @clickthrough @communityManagement @bvt1
 	Scenario Outline: CM_I_21_Verify_Community_LSO_list_Page_Open
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
-		And User clicks on Lifestyle Options Link under CM
+		When open button is clicked for community named <Community_Name>
+		And User clicks on Lifestyle Options Link under Community Management
 		And the Open button is clicked for a randomly selected LSO in the community LSO page
 		Then the Community LSO editor page is loaded
 		Examples:
@@ -270,8 +270,8 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_22_Verify_Community_LSO_list_Page_New
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
-		And User clicks on Lifestyle Options Link under CM
+		When open button is clicked for community named <Community_Name>
+		And User clicks on Lifestyle Options Link under Community Management
 		And the New button is clicked in the community LSO page
 		Then the Community LSO editor page is loaded
 		Examples:
@@ -283,7 +283,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_23_Verify_Community_LSO_all_options(4)
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Lifestyle Options <link> under Community Management
 		Then the Community Lifestyle Options <linkpage> is loaded
 		Examples:
@@ -295,11 +295,11 @@ Feature: HDS Community_Management_I Test-Suite
 
 	#  CM - Open - LifeStyle Options Export  - View Options
 	#173
-	@tc:2203 @clickthrough @communityManagement
+	@tc:2203 @clickthrough @communityManagement @wip1
 	Scenario Outline: CM_I_24_Verify_Community_LSO_Option_Export_ViewOption_button
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Lifestyle Options <link> under Community Management
 		And the View Options button is clicked in the community LSO <link> page
 		Then the options table is displayed in the community LSO <link> page
@@ -309,11 +309,11 @@ Feature: HDS Community_Management_I Test-Suite
 
 	#CM - Open - LifeStyle Options   -  Plan Export - View Options
 	#177
-	@tc:2204 @clickthrough @bvt @communityManagement
+	@tc:2204 @clickthrough @bvt @communityManagement @wip1
 	Scenario Outline: CM_I_25_Verify_Community_LSO_Plan_Export_ViewOption_button
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Lifestyle Options <link> under Community Management
 		And the View Options button is clicked in the community LSO <link> page
 		Then the options table is displayed in the community LSO <link> page
@@ -322,11 +322,11 @@ Feature: HDS Community_Management_I Test-Suite
 			| Westford 3s PH 2 | plan_export |
 
 	#CM - Open - Homesites
-	@tc:2205 @clickthrough @communityManagement
+	@tc:2205 @clickthrough @communityManagement @wip1
 	Scenario Outline: CM_I_26_Verify_Community_Homesite_Setup_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Homesite Link under Community Management
 		Then the Community Homesite Setup page is loaded
 		Examples:
@@ -338,7 +338,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_27_Verify_Community_Homesite_Setup_Page_Edit
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Homesite Link under Community Management
 		When the Edit button for the first homesite listed in the commmunity Homesite setup page is clicked
 		Then the Community Homesite Editor page is loaded
@@ -351,7 +351,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_28_Verify_Community_Homesite_Setup_Page_New
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Homesite Link under Community Management
 		And the New button is clicked in the commmunity Homesite setup page
 		Then the Community Homesite Editor page is loaded
@@ -364,7 +364,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_29_Verify_Community_Copy_Utilities_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Copy Utilities Link under Community Management
 		Then the Community Copy Utilities page is loaded
 		Examples:
@@ -376,7 +376,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_30_Verify_Community_Flring_Extra_Rules_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Flooring Extra rules Link under Community Management
 		Then the Community Flooring Extra rules page is loaded
 		Examples:
@@ -388,7 +388,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_31_Verify_Community_Flring_ExtraRules_New_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Flooring Extra rules Link under Community Management
 		And the New button is clicked in the Flooring Extra Rules list page
 		Then the Flooring Extra Rules Editor page is loaded
@@ -401,7 +401,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_32_Verify_Community_Flooring_ExtraRules_Open
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Flooring Extra rules Link under Community Management
 		And the first flooring extra rule is opened from the Flooring Extra Rules list page
 		Then the Flooring Extra Rules Editor page is loaded
@@ -426,7 +426,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario: CM_I_34_Verify_Community_Flring_ExtraRules_New_ChangePlansAndTakeOffs
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Flooring Extra rules Link under Community Management
 		And the New button is clicked in the Flooring Extra Rules list page
 		And the 'Change Plans and Takeoffs' button is clicked in the Flooring Extra Rules Editor Page
@@ -452,7 +452,7 @@ Feature: HDS Community_Management_I Test-Suite
 	Scenario Outline: CM_I_36_Verify_Community_Flooring_ExtraRules_Open_ChangePlansAndTakeOffs
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
+		When open button is clicked for community named <Community_Name>
 		And User clicks on Flooring Extra rules Link under Community Management
 		And the first flooring extra rule is opened from the Flooring Extra Rules list page
 		And the 'Change Plans and Takeoffs' button is clicked in the Flooring Extra Rules Editor Page

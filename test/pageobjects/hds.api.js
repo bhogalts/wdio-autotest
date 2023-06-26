@@ -129,7 +129,7 @@ class AxiosAPI {
 
       } catch (error) {
 
-         consoleError("(error.res.data): " + stringify(error.response.data))
+         consoleError("(error.res): " + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
 
@@ -1114,6 +1114,90 @@ class AxiosAPI {
          // await setSharedStore("apiResponseStatus", error.response.status);
       }
    }
+   async    lifestyleOptions(url = 'lifestyle/options', dt) {
+      try {
+         const rows = dt.hashes();
+
+         const callConfig = {
+            headers: {
+               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+            }
+         };
+
+         let today = new Date().toISOString().slice(0, 10)
+
+         const response = await axios.post(config.v2apiEndPoint + url, {
+            "Lot_GRID": rows[0].LOT_GRDID,  // "204203_test1", //Trina Test-CW1//// this is manually 
+            "Options": [
+               {
+                  "quantity": rows[0].quantity, //1,
+                  "itemNumber": rows[0].itemNumber,  // "FN09.340ddsd",
+                  "itemName": rows[0].itemName,  //"Chrome Hardware Finish Package - Delta Woodhurst",
+                  "transactionDate": today,  // "2022-12-12 16:12:05",
+                  "deposit": 0.0,
+                  "comments": null,
+                  "buyerPrice": rows[0].buyerPrice, // 0
+                  "serviceBalance": rows[0].serviceBalance, //0
+                  "categoryName": rows[0].categoryName, //"Plumbing",
+                  "categoryGroupName": rows[0].categoryGroupName,// "Bath Faucets",
+                  "tag": null,
+                  "roomGrid": rows[0].roomGrid, //"109",
+                  "isUpgrade": rows[0].isUpgrade, // false,
+                  "components": [
+                     {
+                        "modelNumber": null,
+                        "skuNumber": "73224",
+                        "brand": "Delta Faucet Company",
+                        "componentName": rows[0].componentName, // "Woodh",
+                        "styleName": null
+                     }
+                  ]
+               }
+               , {
+                  "quantity": 1,
+                  "itemNumber": "FN09.340",
+                  "itemName": "Chrome Finish - Omega Woodhurst DMH",
+                  "transactionDate": today,
+                  "deposit": 0.0,
+                  "comments": null,
+                  "buyerPrice": 0.0,
+                  "serviceBalance": 0.0,
+                  "categoryName": "Plumbing",
+                  "categoryGroupName": "Bath Faucets",
+                  "tag": null,
+                  "roomGrid": "102",
+                  "isUpgrade": false,
+                  "components": [
+                     {
+                        "modelNumber": null,
+                        "skuNumber": "P2168-15",
+                        "brand": "Progress Lighting II",
+                        "componentName": "Fleet Collection Four-Light Bath & Vanity",
+                        "styleName": null
+                     }
+                  ]
+               }
+            ]
+         },
+            callConfig
+         )
+
+         consoleError("error. " + stringify(response))
+
+         //return response.status;
+
+      } catch (error) {
+
+         consoleError("(error.res): " + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+
+      }
+
+   }
+
+
+
 
    /// end of the class
 }

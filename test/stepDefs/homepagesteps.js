@@ -794,6 +794,13 @@ When(/^Open the Buyer details page and floorplan BRN$/, async function () {
     await HomePage.validateFP_BRN()
 })
 
+When(/^Lifestyle Options Link under Buyers in Design Center is clicked$/, async function () {
+    await HomePage.clickifestyleOptionsLinkBuyer();
+})
+
+When(/^Create Quote button is clicked in Options List page$/, async function () {
+    await HomePage.clickLSOCreateQuoteBtn();
+})
 
 Then(/^click on Print Preliminary Quote button$/, async function () {
     await HomePage.clickPrintPreliminaryQuoteBtn()
@@ -1063,8 +1070,12 @@ Then(/^the Product Search modal is displayed in the CW scenario details page$/, 
 When(/^Communities page link under Community Management Menu is clicked$/, async function () {
     await HomePage.clickingOnCommunitiesCMLink();
 })
-When(/^User opens community named (.+)$/, async function (Community_Name) {
-    await HomePage.setValueToCommunitiesSearchBox(Community_Name);
+When(/^User opens community named (.+)$/, async function (community_Name) {
+    await HomePage.setValueToCommunitiesSearchBox(community_Name);
+})
+
+When(/^open button is clicked for community named (.+)$/, async function (community_Name) {
+    await HomePage.communitiesSearchBox(community_Name);
 })
 
 When(/^User searches and opens a community named (.+)$/, async function (Community_Name) {
@@ -1163,7 +1174,7 @@ When(/^User clicks on Flooring Group Link under Community Management$/, async fu
 Then(/^the Community Flooring Group list page is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Flooring Group Setup - HDS');
 })
-When(/^User clicks on Lifestyle Options Link under CM$/, async function () {
+When(/^User clicks on Lifestyle Options Link under Community Management$/, async function () {
     await HomePage.clickingOnLifestyleOptionsLinkCM();
 })
 Then(/^the Community Lifestyle Options list page is displayed$/, async function () {

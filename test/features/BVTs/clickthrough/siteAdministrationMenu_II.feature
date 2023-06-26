@@ -9,8 +9,8 @@ Feature: HDS Site Administration Menu_II Test-Suite
     @tc:2079 @clickthrough @siteAdmin01
     Scenario: SA_II_01_Verify_Admin_Category_service_Offering_listPage
         Given HDS Home page is displayed
-        When  Category Service Offering page link under Administration Menu is clicked
-        Then  Category Service Offering page is loaded
+        When Category Service Offering page link under Administration Menu is clicked
+        Then Category Service Offering page is loaded
 
     #Category service Offerings - New
     #50
