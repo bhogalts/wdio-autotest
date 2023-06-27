@@ -938,9 +938,9 @@ class CommunityMgmt extends BasePage {
         //  await waitAndClick(await this.CWSelectDD, 'C&W services dropdown')
         await selectByTxt(await this.CWSelectDD, 'Required')
     }
-    async contactSetup() {
+    async contactSetup(designName) {
         await waitAndClick(await this.contactSetupTab, "contactSetupTab");
-        await selectByTxt(await this.contactSetupDDd, "Katherine Hill", "Designer Katherine Hill")
+        await selectByTxt(await this.contactSetupDDd, designName, "Designer name text")
         await waitAndClick(await this.addNewContactLink, "addNewContactLink")
         await selectByTxt(await this.contactJobtitleDd, "Project Manager", "Project Manager dropdown")
         await pauseBrowser(250);
@@ -1506,7 +1506,7 @@ class CommunityMgmt extends BasePage {
                 await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span))
                 await selectByTxt(await this.buyerCommunityDd, await getSharedStore('CommunityName'), "Buyer Community")
             }
-            await selectByTxt(await this.buyerCommDesignerDd, "Katherine Hill", "Buyer Community Designer")
+            await selectByTxt(await this.buyerCommDesignerDd, rows[0].DesignerName, "Buyer Community Designer")
             await selectBytheIndex(await this.buyerLotNumberDd, 1, "Homesite Number") // 2nd
 
             await selectByTxt(await this.buyerTypesDd, rows[0].BuyerType, "BuyerType")

@@ -14,14 +14,14 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Community Ready for Buyers Status - Set to Ready
 		Then CW Suppression flag - Set to Inactive if it is not set already
 		Then validate 'Use The Whole House Carpet Efficiency Mode' option selected at 'yes'
-		When Contact Setup tab is opened, Designer and Project Manager are selected
+		When Contact Setup tab is opened, <designer_name> and Project Manager are selected
 		When Service Offerings page is opened, set 'Counter & Wall' and 'Lifestyle' community services to 'Required'
 
 		Then Save button is clicked and verify new community_name in sub-heading
 		Then Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'
 		Examples:
-			| community_name    | community_id | builder_name   |
-			| E2Efloor autotest  | CID_          | Tan_builders01 |
+			| community_name    | community_id | builder_name   | designer_name |
+			| E2Efloor autotest | CID_         | Tan_builders01 | Keelea Krear  |
 
 	@E2E @EE02 @bvt
 	Scenario Outline: EE02_Add_Flooring_Standard_Products_To_Community
@@ -123,7 +123,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes in datatable
 			| Homesite_Address | Address2              | City          | Lot_No | Lot_No_Suffix |
-			| site_add         | Sector_321, add2 line | HOlly Springs | LRN | sfx           |
+			| site_add         | Sector_321, add2 line | HOlly Springs | LRN    | sfx           |
 		Examples:
 			| dummy_Community_Id |
 			| 3912               |

@@ -49,7 +49,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		When A community is copied based on the following specifications in datatable
 			| Source_Comm      | Available_Products | FloorPlans | Create_New_Comm | New_Comm_name             | New_Comm_Id |
 			| Westford 3s PH 2 | true               | true       | true            | Westford 3s Copy MonthDay | TstID1      |
-		Then open copied Community "copyUtility" using Search in Communities list page
+		Then open copied Community "copy" using Search in Communities list page
 		Then disallow CW_Supression and set Community_Ready_for_Buyers status Ready if not set already
 
 	@E2E @EEC @copyValidate
@@ -67,7 +67,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 
 	@E2E @EEC @copyValidate
 	Scenario Outline: EEC_09_Compare_Copied_Community_Attributes_on_Different_Pages
-		Given open copied Community "CopyUtility" using Search in Communities list page
+		Given open copied Community "copy" using Search in Communities list page
 		Then compare Copied Community Standard Setup page data
 		Then validate Copied Community Floor Plan page data
 		Then validate Copied Community Flooring TakeOff page data
@@ -94,8 +94,8 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 	Scenario Outline: EEC_11_Create_New_Buyer_And_Design_Scenario
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with corresponding attributes in datatable
-			| First_Name   | Last_Name | DesignerName   | HomeSiteNumber | PlanName                    | BaseHomePrice | BuyerType  | CompleteByDate |
-			| autoCopyComm | Byr       | Katherine Hill | --             | AutomationCommunity_Source_ | 480000        | Home Buyer | 10/11/2023     |
+			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName              | BaseHomePrice | BuyerType  | CompleteByDate |
+			| Autocopy   | Byr       | Keelea Krear | --             | AutoCommunity_Source_ | 480000        | Home Buyer | 10/11/2023     |
 
 	#CREATE Flooring_Design_Scenario
 	@E2E @EEC @copyAction @bvt
@@ -110,8 +110,8 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 	Scenario Outline: EEC_13_Create_New_Counter_&_Wall_Design_Scenario
 		When Counter & Wall link under Design Center is open for a new Scenario
 		Then New Counter & Wall Design scenario is created with the following attributes in datatable
-			| scenario_Name  | Designer_Name  | effective_Date | is_Active_Scenario |
-			| CW_DS_CopyComm | Katherine Hill | current date   | true               |
+			| scenario_Name  | designer_name | effective_Date | is_Active_Scenario |
+			| CW_DS_CopyComm | Keelea Krear  | current date   | true               |
 		When the Show Quotability Status button is clicked in the CW Scenario Overview page
 		Then A grout product and products for all required takeOffs are added and saved in the details page for each of the WT areas listed in datatable
 			# not used iin the test step
@@ -132,7 +132,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Then A Design Summary Buyer Quote Report for <Service_offering> is successfully generated
 		Examples:
 			| Service_offering | Buyer_Name | Community_Name   |
-			| Counter & Wall   | alex       | Westford 3s PH 2 |
+			| Counter & Wall   | byr        | Westford 3s PH 2 |
 
 	##not-Independent
 	@E2E @EEC11 @copyAction
@@ -144,6 +144,6 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Then A Preliminary design summary report is successfully generated for Counter & Wall
 		Examples:
 			| Service_offering | Buyer_Name | Community_Name   |
-			| Counter & Wall   | alex       | Westford 3s PH 2 |
+			| Counter & Wall   | byr        | Westford 3s PH 2 |
 
 

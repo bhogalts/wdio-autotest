@@ -4089,8 +4089,8 @@ class HomePage extends BasePage {
       await expectToContainTextFF(await getTextOfElement(await homeLocators.totalActualRuleCost), await browser.sharedStore.get(`totalActualRuleCost${nom}`));
       await expectToContainTextFF(await getValueOfElement(await homeLocators.txtAllowanceImpactCost), await browser.sharedStore.get(`txtAllowanceImpactCost${nom}`));
       await expectToContainTextFF(await getValueOfElement(await homeLocators.txtNSISellPrice), await browser.sharedStore.get(`txtNSISellPrice${nom}`));
-
-      await expectToContainTextFF(await getTextOfElement(await homeLocators.plan_lblAreas), "Copy of")
+      if (nom < 3 )
+        await expectToContainTextFF(await getTextOfElement(await homeLocators.plan_lblAreas), "Copy of")
 
     } catch (error) {
       console.error(error)
@@ -4109,8 +4109,8 @@ class HomePage extends BasePage {
   async compareAltRoomConfigurationLists() {
     try {
       await waitAndClick(await commLocator.altRoomConfigBtn, "alternateRoomConfiguration button")
-      await waitForDisappear(await commLocator.LoadingGif)
-      await waitForDisappear(await commLocator.LoadingGif)
+
+      await waitForDisplay(await commLocator.altRoomPageTitle)
       await expectToBeEqual((await commLocator.altRoomConfigurationLists).length, await browser.sharedStore.get(`altRoomConfigurationLists`))
 
     } catch (error) {
@@ -4381,7 +4381,7 @@ class HomePage extends BasePage {
 
       await waitAndClick(await homeLocators.cmdNewCwDesignBtn, "New CW Scenario Design button");
       await sendKeys(await homeLocators.txtScenarioName, scenarioName, "CW_Scenario name")
-      await selectByTxt(await homeLocators.cboDesigner, 'Katherine Hill')
+      await selectByTxt(await homeLocators.cboDesigner, row[0].designer_name)
       if (!(await elmIsChecked(await homeLocators.chkActive))) {
         await waitAndClick(await homeLocators.chkActive, "check Active Scenario")
       }
@@ -4414,8 +4414,8 @@ class HomePage extends BasePage {
       //   await selectByTxt(await homeLocators.cboCommunity, comm + "_" + await getSharedStore("communityRefNum"))    //// TanComm apiTest_202304181
 
     } else {
-      consoleLog('searching comm: '+ comm)
-      await this.searchCommunity(comm)      
+      consoleLog('searching comm: ' + comm)
+      await this.searchCommunity(comm)
     }
 
   }

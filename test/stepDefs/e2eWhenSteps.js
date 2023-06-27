@@ -15,8 +15,8 @@ When(/^Service Offerings page is opened, set 'Counter & Wall' and 'Lifestyle' co
   await communityMgmtPage.lifestyleCommService();
 });
 
-When(/^Contact Setup tab is opened, Designer and Project Manager are selected$/, async function () {
-  await communityMgmtPage.contactSetup();
+When(/^Contact Setup tab is opened, (.+) and Project Manager are selected$/, async function (designer) {
+  await communityMgmtPage.contactSetup(designer);
 });
 
 When(/^'Lifestyle' community service option set to 'Required' in service offerings page$/, async function () {
