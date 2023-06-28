@@ -8,7 +8,7 @@ import extAuthConfig from '../data/api/hdsExtAPI.json';
 const { parse, stringify, toJSON, fromJSON } = require('flatted');
 
 import data from "../../test/utility/appData";
-import { error } from 'console';
+//import { error, log } from 'console';
 
 const envUrl = new data().getUrl()
 
@@ -111,19 +111,21 @@ class AxiosAPI {
             callConfig
          )
 
+         //consoleError(url + " response : " + stringify(response))
+
          if (response.status == 200) {
             await setSharedStore("commTitleSmall", commName)
             await setSharedStore("communityNamefp", commName)
             await setSharedStore("communityRefNum", commRefNum)
             await setSharedStore("apiResponseStatus", response.status)
 
-            markAPITestPassed(url + " API success response, builderCommunityRefNum: " + commRefNum)
+            markAPITestPassed(url + " API success response - builderCommunityRefNum: " + commRefNum + " - response-data: " + stringify(response.data.errorMessage))
 
          } else {
             await markAPITestFailed(url + " api errorMessage: " + (response.error.data) + " - Status: " + response.status);
          }
 
-         consoleLog(url + " completed - CRN: " + await getSharedStore("communityRefNum"))
+         consoleLog(url + " completed - CRN: " + await getSharedStore("communityRefNum") + " - statusText: " + stringify(response.data.errorMessage))
 
          //return response.status;
 
@@ -369,7 +371,7 @@ class AxiosAPI {
       )
       // .then(function (response) {
       //    console.log(response);
-      // })
+      // }) 
       // .catch(function (error) {
       //    console.error((error))
       // });
@@ -388,11 +390,13 @@ class AxiosAPI {
 
    async createToken(url = "auth/token", token) {
       try {
+
+         const apiToken = require('../data/api/hdsAPI.json');
          consoleError("api endpoint: " + url + " | " + token + " process.env.ENV:  " + process.env.ENV);
 
          let response = await axios.post(config.v2apiEndPoint + url, {
-            grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-            assertion: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL0hEU0FQSS5pbnRlcmlvcmxvZ2ljZ3JvdXAuY29tIiwic3ViIjoiNGdidGwzMG0xMjM0NTE2OWNhYmNkZWZnaCIsImF1ZCI6Imh0dHBzOi8vSERTQVBJLmludGVyaW9ybG9naWNncm91cC5jb20iLCJpYXQiOiIxNjc1MjY5NDg3IiwiZXhwIjoiMTcwMTE4OTQ4NyJ9.S8rMyq2dp6tbS_Ov0KBS1PhCY2pMjpUuTz6oO9W9m_c"
+            grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
+            assertion: apiToken.assertion
          },
             //callConfig
          )
@@ -551,8 +555,9 @@ class AxiosAPI {
          },
             callConfig
          )
-
-         //consoleLog("lot() stringify(response): " + stringify(response))
+         //  consoleLog("lot() stringify(config): " + stringify(response.config))
+         // consoleLog("lot() stringify(request): " + stringify(response.request))
+         // consoleLog("lot() stringify(response): " + stringify(response))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status)
@@ -1114,7 +1119,7 @@ class AxiosAPI {
          // await setSharedStore("apiResponseStatus", error.response.status);
       }
    }
-   async    lifestyleOptions(url = 'lifestyle/options', dt) {
+   async lifestyleOptions(url = 'lifestyle/options', dt) {
       try {
          const rows = dt.hashes();
 
