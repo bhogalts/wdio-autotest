@@ -1934,8 +1934,9 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await commLocators.ckbCreateNewComm, "ckbCreateNewComm");
         await waitAndClick(await commLocators.chkStandardProducts, "chkStandardProducts")
         const randTxt = this.randText()
-        /// E2E_CopyUtility Westford_3s_PH_2 qlgk_25Jan  e2ecopy oelk_1May Westford_3s_PH_2  E2E_C
-        this.copyCommunityName = "E2Ecopy " + randTxt + "_" + day + " " + ((await getTextOfElement(await commLocators.lblCommunityName)).trim()).replaceAll(' ', '_');
+
+        /// oelk_19May E2Ecopy Westford_3s_PH_2
+        this.copyCommunityName = randTxt + "_" + day + " E2Ecopy " + ((await getTextOfElement(await commLocators.lblCommunityName)).trim()).replaceAll(' ', '_');
 
         await sendKeys(await commLocators.txtNewCommunityName, this.copyCommunityName)
         await sendKeys(await commLocators.txtNewCommunityId, "CID_" + randTxt)
