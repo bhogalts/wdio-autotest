@@ -751,7 +751,10 @@ module.exports = {
         try {
             //loc = loc.replace('xx', replaceStr);
             //  console.log(loc, replaceStr)
-            return await $(`${loc.replace('xx', replaceStr)}`);
+            if (replaceStr)
+                return await $(`${loc.replace('xx', replaceStr)}`);
+            else
+                return await $(`${loc}`);
         } catch (error) {
             console.error('getWebElement error: ' + error);
         }

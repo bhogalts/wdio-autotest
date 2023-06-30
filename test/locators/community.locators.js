@@ -688,6 +688,8 @@ export default {
     // get cssSelectorEndswith() { return $("input[name^='suffix']") },  // txt ends-with attribute
     get btnQuotability() { return $("#btnQuotability") },
     get GatheringKitchenLink() { return $("//span[@data-bind='text: Name'][normalize-space()='GatheringKitchen']") },
+    get KitchenBacksplashStd() { return $("//span[normalize-space()='Kitchen Backsplash (standard)']") },
+
     get quotabilityMessageRed() { return $("//div[@class='row grayed']//ul[@class='quotability-message']//li[1]") },
 
 
@@ -725,6 +727,6 @@ export default {
     get quotesViewBtn() { return $("((//th[normalize-space()='Westford 3s PH 2'])[1]/parent::tr/following-sibling::tr/td/a)[1]") },
     get backButton() { return $("#backButton") },
     get searchIsLoadingDiv() { return $("div[data-bind='visible: IsLoading()']") },
-    
-    
+
+
 }

@@ -1101,13 +1101,13 @@ class AxiosAPI {
             }
          });
 
+         consoleLog(url + " response " + stringify(response.data) + " CRN: " + await getSharedStore("communityRefNum"));
 
          if (parseInt(response.status) == 200) {
             consoleLog(url + " response " + stringify(response.data))
             await setSharedStore("apiResponseStatus", response.status);
             await setSharedStore("communityRefNum", rows[0].builderCommunityReferenceNumber);
             await markAPITestPassed(url + " api success, CRN: " + await getSharedStore("communityRefNum") + " response.data: " + stringify(response.data));
-            consoleLog(url + " response " + stringify(response.data) + " CRN: " + await getSharedStore("communityRefNum"));
 
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + stringify(response.data));
@@ -1160,8 +1160,8 @@ class AxiosAPI {
                }
                , {
                   "quantity": 1,
-                  "itemNumber": "FN09.340",
-                  "itemName": "Chrome Finish - Omega Woodhurst DMH",
+                  "itemNumber": "DHMFN09.340",
+                  "itemName": "TanChrome Finish - Omega Woodhurst DMH",
                   "transactionDate": today,
                   "deposit": 0.0,
                   "comments": null,
@@ -1187,16 +1187,23 @@ class AxiosAPI {
             callConfig
          )
 
-         consoleError("error. " + stringify(response))
+         consoleError(url + " api errorMessage response: " + stringify(response.data.errorMessage))
 
-         //return response.status;
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+            await markAPITestPassed(url + " api response errorMessage : " + stringify(response.data.errorMessage));
+
+            await setSharedStore("LSOitemNumber", rows[0].itemNumber)
+            await setSharedStore("LSOitemName", rows[0].itemName)
+
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + stringify(response.data));
+         }
 
       } catch (error) {
-
          consoleError("(error.res): " + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
-
       }
 
    }

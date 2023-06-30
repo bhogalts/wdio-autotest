@@ -4089,7 +4089,7 @@ class HomePage extends BasePage {
       await expectToContainTextFF(await getTextOfElement(await homeLocators.totalActualRuleCost), await browser.sharedStore.get(`totalActualRuleCost${nom}`));
       await expectToContainTextFF(await getValueOfElement(await homeLocators.txtAllowanceImpactCost), await browser.sharedStore.get(`txtAllowanceImpactCost${nom}`));
       await expectToContainTextFF(await getValueOfElement(await homeLocators.txtNSISellPrice), await browser.sharedStore.get(`txtNSISellPrice${nom}`));
-      if (nom < 3 )
+      if (nom < 3)
         await expectToContainTextFF(await getTextOfElement(await homeLocators.plan_lblAreas), "Copy of")
 
     } catch (error) {
@@ -4432,6 +4432,25 @@ class HomePage extends BasePage {
     await expectToContainText(await getTextOfElement(await homeLocators.lifestyleOptionQuoteMsg), "Remember to create a new lifestyle options quote for the buyer to sign")
   }
 
+  async validateLSQuoteMessageDisaapeared() {
+
+    await waitAndClick(await homeLocators.lifestyleOptionsByr, 'Buyer Lifestyle Option link')
+
+    await expectNotToBeDisplayed(await homeLocators.lifestyleOptionQuoteMsg)
+  }
+
+  async validateLSO_details() {
+
+    consoleLog(await getSharedStore("LSOitemNumber"))
+    consoleLog(await getSharedStore("LSOitemName"))
+
+    const nameElm = `//td[normalize-space()='${await getSharedStore("LSOitemName")}']`,
+      numElm = `//td[normalize-space()='${await getSharedStore("LSOitemNumber")}']`
+
+    expectToBeDisplayed(await getWebElement(nameElm))
+    expectToBeDisplayed(await getWebElement(numElm))
+  }
+
   async clickLSOCreateQuoteBtn() {
 
     //console.log(await browser.sharedStore.get('roomValuesComputedTotal'))
@@ -4470,7 +4489,12 @@ class HomePage extends BasePage {
   async addgroutandProduct(dt) {
     try {
       if (await isElmDisplayed(await commLocator.quotabilityMessageRed)) {
-        await waitAndClick(await commLocator.GatheringKitchenLink, "GatheringKitchenLink")
+        if (await (await commLocator.GatheringKitchenLink).isDisplayed())
+          await waitAndClick(await commLocator.GatheringKitchenLink, "GatheringKitchenLink")
+
+        if (await (await commLocator.KitchenBacksplashStd).isDisplayed())
+          await waitAndClick(await commLocator.KitchenBacksplashStd, "KitchenBacksplash Std link")
+
         await pauseBrowser(1000)
         await waitForDisappear(await homeLocators.LoadingGif)
         await waitAndClick(await commLocator.searchTrimBtn, "searchTrim button");

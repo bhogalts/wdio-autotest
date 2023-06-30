@@ -802,6 +802,14 @@ When(/^Create Quote button is clicked in Options List page$/, async function () 
     await HomePage.clickLSOCreateQuoteBtn();
 })
 
+Then(/^'create Quote alert message for lifestyle options' disappears on Option Selecton page$/, async function () {
+    await HomePage.validateLSQuoteMessageDisaapeared();
+})
+
+Then(/^LS option details are visible on Option Selector page$/, async function () {
+    await HomePage.validateLSO_details();
+})
+
 Then(/^click on Print Preliminary Quote button$/, async function () {
     await HomePage.clickPrintPreliminaryQuoteBtn()
 })
