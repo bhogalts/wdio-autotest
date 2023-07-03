@@ -41,7 +41,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 	Scenario Outline: EEC_06_Store_Values_for_Flooring_Extras_Rules_Page_for_Source_Community
 		Then store Flooring Extras Rules List from the source community
 
-	#copyCommunity function
+	#copyUtility function
 	@E2E @EEC @copyAction @bvt
 	Scenario Outline: EEC_07_Copy_A_Community_Having_Counter_&_Wall_Setup_Under_Taylor-Morrison-Raleigh_Subscriber
 		#Given open copied Community "Westford 3s PH 2" using Search in Communities list page

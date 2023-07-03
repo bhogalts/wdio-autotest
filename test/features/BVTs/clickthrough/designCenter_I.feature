@@ -34,7 +34,7 @@ Feature: HDS Design_Center_I Test-Suite
 		Given Communities page link under Design Center Menu is clicked
 		And the open button is clicked for the first Community in the Design Center Communities list page
 		When the Homesite setup link is clicked in the design center community home page
-		Then the Homesite list page for the  design center community is loaded
+		Then the Homesite list page for the design center community is loaded
 
 
 	#Communities - Open - Home Sites - New
@@ -57,6 +57,7 @@ Feature: HDS Design_Center_I Test-Suite
 		And the Homesite setup link is clicked in the design center community home page
 		When the Edit button is clicked for a randomly selected homesite in the design center Community Homesite list page
 		Then the Homesite editor or information page for the design center community homesite is loaded
+		Then ignore Homesite unsaved alert message and go back
 
 	@tc:2137 @clickthrough @bvt @designCenter
 	Scenario: DC_I_07_Verify_DC_Buyers_page
@@ -95,7 +96,7 @@ Feature: HDS Design_Center_I Test-Suite
 			| Buyer_Status | Community_Name   |
 			| Pending      | Westford 3s PH 2 |
 
-	
+
 	@tc:2141 @clickthrough @bvt @designCenter
 	Scenario Outline: DC_I_11_Verify_DC_Buyers_Info_Page_Additional_Buyer_info_Button
 		# Given HDS Home page is displayed
@@ -295,6 +296,6 @@ Feature: HDS Design_Center_I Test-Suite
 			| Service_Offering | Buyer_Status | Community_Name   | Page_Title                |
 			| Flooring         | Pending      | Westford 3s PH 2 | Floor Plan Diagram Tracer |
 
-	
+
 # ##----------------- continued to DC_II
 

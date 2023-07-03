@@ -764,7 +764,7 @@ Then(/^the design center Commission Form page is loaded$/, async function () {
 When(/^the Homesite setup link is clicked in the design center community home page$/, async function () {
     await HomePage.clickingOnHomesiteSetupDC();
 })
-Then(/^the Homesite list page for the  design center community is loaded$/, async function () {
+Then(/^the Homesite list page for the design center community is loaded$/, async function () {
     await HomePage.expectPageTitle("Homesite Setup - HDS")
 })
 When(/^the New button is clicked in the design center Community Homesite list page$/, async function () {
