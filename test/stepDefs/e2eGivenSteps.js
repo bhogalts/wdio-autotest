@@ -19,17 +19,17 @@ Given(/^open copied Community (.+) using Search in Communities list page$/, asyn
   await homePage.setValueToCommunitiesSearchBoxCopy(commName.trim().replace(/^"(.+(?="$))"$/, '$1'))
 });
 
-Given(/^Communities page is opened and Standard Setups menu link is clicked$/, async function () {
-  await communityMgmtPage.openCommunityEditPage();
+Given(/^(.+) community info page is opened and Standard Setups menu link is clicked$/, async function (commName) {
+  await communityMgmtPage.openCommunityEditPage(commName);
 });
 
 Given(/^Floor Plans page in Communities menu under Community Management menu is opened (.+)$/, async function (community_Id) {
   await communityMgmtPage.openFloorPlans(community_Id)
 });
+Given(/^to avoid 'No Default Standard Edge Type Has Been Set' warning, set standard for default edge type for the community$/, async function () {
+ await communityMgmtPage.setDefaultEdgeType()
 
-// Given(/^Floor plan editor page is opened when Floor plans link under Community Mgmt clicked$/, async function () {
-
-// });
+})
 
 Given(/^Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked$/, async function () {
   await homePage.clickingOnBuyersDC();

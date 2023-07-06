@@ -9,7 +9,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 	Scenario Outline: EE01_Create_New_Community_Setup_Page
 		Given Open Community_Home_Page by clicking Communities link under Community Management menu
 		When New button clicked to create new community and community information page
-		When a Builder HDS Name from the dropdown, <community_name>, <community_id> added to the respective input boxes
+		When create community with <community_name>, <community_id>, a Builder HDS Name
 		Then verify 'Community Status' checkbox to 'Include in Open Communities' is Checked
 		Then Community Ready for Buyers Status - Set to Ready
 		Then CW Suppression flag - Set to Inactive if it is not set already
@@ -23,9 +23,10 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| community_name    | community_id | builder_name   | designer_name |
 			| E2Efloor autotest | CID_         | Tan_builders01 | Keelea Krear  |
 
-	@E2E @EE02 @bvt
+	@E2E @EE02 @bvt @wip
 	Scenario Outline: EE02_Add_Flooring_Standard_Products_To_Community
-		Given Communities page is opened and Standard Setups menu link is clicked
+		Given <community_name> community info page is opened and Standard Setups menu link is clicked
+		#Given to avoid 'No Default Standard Edge Type Has Been Set' warning, set standard for default edge type for the community
 		When Flooring products with the given attributes in datatable are added as standards
 			| ProdCategory          | NSISellPrice | SellPrice |
 			| Carpet                | 6.05         | 6.25      |
@@ -36,6 +37,9 @@ Feature: HDS Flooring End-to-End Test-Suite
 		#When EdgeType_Tab is clicked and 1-4inch Round edge_type option is selected
 		Then Save the Standard Products to the community
 		When Community Flooring Group Setup Page under Communities is opened and Saved
+		Examples:
+			| community_name |
+			| apitest_CRN2023062819  |
 
 	@E2E @EE03 @bvt
 	#CREATE FLOOR PLAN and CREATE ROOMS : Community Management > Floor Plans
@@ -58,7 +62,8 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| dummy_Community_Id |
 			| 3836               |
 
-	@E2E @EE04 @bvt
+	@E2E @EE04 @bvt @wip1
+
 	Scenario Outline: EE04_Create_Flooring_TakeOffs_Add_Alternate_rooms
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		Then Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms

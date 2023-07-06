@@ -229,6 +229,9 @@ class CommunityMgmt extends BasePage {
     get edgeTypeTab() {
         return $("//a[@id='edge_tab']")
     }
+    get edgeTypeDefaultRd2() {
+        return $("//input[@value='2']")
+    }
     get edgeTypeDefaultRd3() {
         return $("//input[@value='3']")
     }
@@ -826,8 +829,8 @@ class CommunityMgmt extends BasePage {
 
     async CreateCommunity(commName, CommId) {
         //console.log(commName + '|' + CommId)
-        const randText = this.randText();
-        this.commName = commName + ' ' + randText + '_' + getDateCurrent(); /// E2E_Floor autotest Community oiew_20230413
+        const randText = this.randText(3);
+        this.commName = randText + '_' + commName + ' ' + getDateCurrent(); /// E2Efloor autotest oiew_20230413
         await browser.sharedStore.set('CommunityName', this.commName)  // share-store service - added community name
 
         await selectOptionDD(await this.builderNameDD, 1);  /// first option in the dd selected
@@ -959,29 +962,45 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.searchGoBtn);
     }
 
-    async openFloorPlans(commID) {
 
-        try {
-            let comm = await getSharedStore('CommunityName');
-            //console.log("openFloorPlans() -------------------- comm: " + comm)
-            //console.log("openFloorPlans() -------------------- url: " + await getTheURL())
+    async setDefaultEdgeType() {
 
-            if (!(await urlContainStr('dm__floorplan_list'))) {
+        await waitForDisplay(await commLocators.LoadingGif)
+        await waitForDisappear(await commLocators.LoadingGif)
 
-                if (comm) {
-                    await this.searchComm(comm)
-                    await waitAndClick(await this.openCommBtn, "openCommuniy button")
-                }
-                else {
-                    await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
-                    await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span));
-                }
-                await this.clickFloorPlanLink();
-            }
+        if (await (await commLocators.standardEdgeTypeWarning).isDisplayed()) {
+            await waitAndClick(await commLocators.edgeTypeTab, "edgeTypeTab")
+            await waitAndClick(await commLocators.edgeTypeDefaultRd2, 'edge type radio button')
+            await this.saveCommunityStandards();
 
-        } catch (error) {
-            console.error(error);
+            await waitAndClick(await commLocators.standardsSetupLink, "StandardsSetup link")
+
+        } else {
+            consoleLog("default edge type is already set")
         }
+
+    }
+
+    async openFloorPlans(commID) {
+        // try {
+        let comm = await getSharedStore('CommunityName');
+
+        if (!(await urlContainStr('dm__floorplan_list'))) {
+
+            if (comm) {
+                await this.searchComm(comm)
+                await waitAndClick(await this.openCommBtn, "openCommuniy button")
+            }
+            else {
+                await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
+                await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span));
+            }
+            await this.clickFloorPlanLink();
+        }
+
+        // } catch (error) {
+        //     console.error(error);
+        // }
 
     }
 
@@ -1027,13 +1046,13 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.roomsOp6ChkBx, "Livingroom Bathroom")
     }
 
-    async openCommunityEditPage() {
+    async openCommunityEditPage(commName = "AutoTest") {
         let comm = await browser.sharedStore.get('CommunityName');
         //console.log("openCommunityEditPage -- com ------------- :  " + comm)
         if (comm)
             await this.searchComm(comm)
         else {
-            await this.searchComm("AutoTest")
+            await this.searchComm(commName)
             comm = await browser.sharedStore.set('CommunityName', "AutoTest");
         }
 
@@ -1045,14 +1064,14 @@ class CommunityMgmt extends BasePage {
     }
 
     async standardSetup(prodtable) {
-
         let rows = prodtable.hashes();
 
         await this.addProductSearch(rows[0].ProdCategory);
 
         await waitAndClick(await this.floorProductRdBtn, "carpetProductRadioBtn")
         await waitAndClick(await this.prodApplyBtn, "ProductApplyButton")
-        await pauseBrowser(1000)
+
+        await pauseBrowser(2000)
         await waitAndClick(await this.prodColorRadBtn, "CarpetColorRadioBtn")
         await sendKeys(await this.NSISellPricetxtBox, rows[0].NSISellPrice, "NSISellPriceTxtBox")
         await sendKeys(await this.sellPricetxtBox, rows[0].SellPrice, "sellPriceTxtBox")
@@ -1085,9 +1104,8 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.floorProductRdBtn, "PadProductRadioBtn")
         await waitAndClick(await this.prodApplyBtn, "ProductApplyButton")
         await pauseBrowser(1000)
-        await waitAndClick(await this.prodColorRadBtn2, "PadColorRadioBtn")
-
         await sendKeys(await this.padbackoutPriceTxtBox, rows[0].BackOut_Price)
+        await waitAndClick(await this.prodColorRadBtn2, "PadColorRadioBtn")
 
     }
 

@@ -685,7 +685,8 @@ module.exports = {
             allureReporter.addStep('Page title displayed: ' + title, await getScreenshot(), 'passed');
 
         } catch (error) {
-            allureReporter.addStep('Expected text: ' + title + ' | Displayed text: ' + await browser.getTitle() + " <br> error: " + error.message, await getScreenshot(), 'failed');
+            allureReporter.addStep('Expected text: ' + title + ' | Displayed text: ' + await browser.getTitle() + " <br/> error: " + error.message, await getScreenshot(), 'failed');
+       
         }
     },
 

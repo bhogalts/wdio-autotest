@@ -1239,6 +1239,9 @@ class HomePage extends BasePage {
   get disableEdgeTypeBtn() {
     return $("(//a[@title='Disable'][normalize-space()='Disable'])[1]");
   }
+  get disableEdgeTypeBtn2() {
+    return $("(//a[@title='Disable'][normalize-space()='Disable'])[2]");
+  }
   get confirmAlert() {
     return $("//div[@class='jconfirm-buttons']");
   }
@@ -1823,7 +1826,12 @@ class HomePage extends BasePage {
   }
 
   async clickDisableEdgeTypesButton() {
-    await waitExtraAndClick(await this.disableEdgeTypeBtn, "disable EdgeType button");
+    if (await (await this.disableEdgeTypeBtn).isDisplayed())
+      await waitExtraAndClick(await this.disableEdgeTypeBtn, "disable EdgeType button");
+    else
+      await waitExtraAndClick(await this.disableEdgeTypeBtn2, "disable EdgeType button 2");
+
+
   }
 
   async validateConfirmAlert() {
@@ -2652,7 +2660,10 @@ class HomePage extends BasePage {
 
   async clickingOnOpenButtonInCommissionForms() {
     //await waitForDisappear(await homeLocators.LoadingGif)
-    await waitAndClick(await homeLocators.openProdBtn, "open button");
+    if (await (await homeLocators.openProdBtn).isDisplayed())
+      await waitAndClick(await homeLocators.openProdBtn, "open button");
+    else
+      markTestFailed("Commision form Open button not found")
 
   }
 

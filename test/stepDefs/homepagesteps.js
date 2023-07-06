@@ -1182,7 +1182,7 @@ When(/^User clicks on Flooring Group Link under Community Management$/, async fu
 Then(/^the Community Flooring Group list page is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Flooring Group Setup - HDS');
 })
-When(/^User clicks on Lifestyle Options Link under Community Management$/, async function () {
+When(/^Lifestyle Options Link is clicked under Community Management$/, async function () {
     await HomePage.clickingOnLifestyleOptionsLinkCM();
 })
 Then(/^the Community Lifestyle Options list page is displayed$/, async function () {

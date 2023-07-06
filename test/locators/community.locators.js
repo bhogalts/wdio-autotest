@@ -182,11 +182,19 @@ export default {
     get sellPricetxtBox2() {
         return $("(//span[normalize-space()='Sell Price:']/following::input[1])[2]")
     },
+
+    get standardEdgeTypeWarning() {
+        return $("#StandardEdgeTypeWarning")
+    },
+
     get edgeTypeTab() {
         return $("//a[@id='edge_tab']")
     },
     get edgeTypeDefaultRd3() {
         return $("//input[@value='3']")
+    },
+    get edgeTypeDefaultRd2() {
+        return $("//input[@value='2']")
     },
     get edgeTypePremRd4() {
         return $("//input[@value='4']")
@@ -198,7 +206,8 @@ export default {
         return $("//a[@id='_ctl0_body_lvData_ctrl0_btnFlooring']") //
     },
     get flooringTakeOffLnk() {
-        return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff']")
+        return $("#_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff")
+       // return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff']")
     },
     get flooringTakeOffStr() {
         return ("//a[@id='_ctl0_body_lvData_ctrlxx_lnkFlooringTakeOff']")

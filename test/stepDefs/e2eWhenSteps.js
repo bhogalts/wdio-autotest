@@ -6,7 +6,7 @@ When(/^New button clicked to create new community and community information page
   await communityMgmtPage.clickNewBtn();
 });
 
-When(/^a Builder HDS Name from the dropdown, (.+), (.+) added to the respective input boxes$/, async function (communityName, communityId) {
+When(/^create community with (.+), (.+), a Builder HDS Name$/, async function (communityName, communityId) {
   await communityMgmtPage.CreateCommunity(communityName, communityId)
 });
 
