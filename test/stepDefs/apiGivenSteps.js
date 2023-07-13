@@ -222,13 +222,40 @@ Given(/^call buyer api to create a buyer on a non-existing ([^"].+)$/, async fun
 })
 
 Given(/^get buyer selections data returned for the selected LOD$/, async function (dt) {
-    
+
     await apiPage.buyerSelections('selections', dt)
 
 })
 
 Given(/^Create a lifestyle option for the buyer using api$/, async function (dt) {
-    
+
     await apiPage.lifestyleOptions('lifestyle/options', dt)
+
+})
+
+Given(/^Create quote for a buyer having (.+) service offering with the given attributes$/, async function (service, dt) {
+
+    await apiPage.quoteStatusUpdate('quote/statusupdate', dt, service)
+
+})
+Given(/^Create quote for a buyer having non-qoutable service offerings for (.+)$/, async function (service, dt) {
+
+    await apiPage.quoteStatusUpdate('quote/statusupdate', dt, service)
+
+})
+Given(/^Create quote for a buyer having quotable Flooring and non-qoutable CW service offerings for (.+)$/, async function (service, dt) {
+
+    await apiPage.quoteStatusUpdate('quote/statusupdate', dt, service)
+
+})
+Given(/^Create quote for a buyer having quotable CW and non-qoutable Flooring service offerings for (.+)$/, async function (service, dt) {
+
+    await apiPage.quoteStatusUpdate('quote/statusupdate', dt, service)
+
+})
+
+Given(/^Creates a new CW design for an existing buyer using hds api with the given attributes$/, async function (dt) {
+
+    await apiPage.CW_DesignCreate('CWDesign/create', dt)
 
 })

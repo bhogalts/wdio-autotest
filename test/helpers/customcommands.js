@@ -686,7 +686,7 @@ module.exports = {
 
         } catch (error) {
             allureReporter.addStep('Expected text: ' + title + ' | Displayed text: ' + await browser.getTitle() + " <br/> error: " + error.message, await getScreenshot(), 'failed');
-       
+
         }
     },
 
@@ -1086,10 +1086,13 @@ module.exports = {
         }
     },
 
-
-
     async quitBrowser(label = "") {
         await browser.closeWindow();
         console.log(label + "-browserClosed-")
+    },
+
+    getDummyName() {
+        const myArray = ['apple', 'banana', 'cherry', 'date', 'elderberry', 'fig', 'grape', 'Plums', 'Sloes', 'Pomegranates', 'Tamarind', 'Sapota', 'Sitafal', 'Custard ', 'Apple', 'Figs', 'Avocados', 'Mango', 'Strawberry', 'Raspberry, ', 'Blackberry, ', 'Mulberry', 'Gooseberry', 'Lichi', 'Melons', 'Peaches', 'Sheesham', 'Mahogini'];
+        return myArray[Math.floor(Math.random() * myArray.length)]
     }
 }

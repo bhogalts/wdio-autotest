@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName } from "../helpers/customcommands";
 import { default as commLocators } from "../locators/community.locators";
 import homeLocators from "../locators/home.locators";
 import BasePage from "./base.page";
@@ -1251,16 +1251,20 @@ class CommunityMgmt extends BasePage {
         try {
             let str;
             await waitAndClick(await this.flooringBtn, "flooring button");
+            if (await $("//td[contains(normalize-space(),'Copy of ')]/parent::tr").isDisplayed()) {
+                str = await getAttributeValue(await $("//td[contains(normalize-space(),'Copy of ')]/parent::tr"), "id")
 
-            str = await getAttributeValue(await $("//td[contains(normalize-space(),'Copy of ')]/parent::tr"), "id")
+                if (str)
+                    str = str.substring(str.indexOf("ctrl") + 4, str.indexOf("ctrl") + 5); // _ctl0_body_lvData_ctrl1_trFloorPlan
 
-            if (str)
-                str = str.substring(str.indexOf("ctrl") + 4, str.indexOf("ctrl") + 5); // _ctl0_body_lvData_ctrl1_trFloorPlan
+                if (str > 0)
+                    await waitAndClick(await (await getWebElement(commLocators.flooringTakeOffStr, str)), "flooring takeOffs link " + str);
+                else
+                    await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring takeOffs link 0")
 
-            if (str > 0)
-                await waitAndClick(await (await getWebElement(commLocators.flooringTakeOffStr, str)), "flooring takeOffs link " + str);
-            else
-                await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring takeOffs link 0");
+            } else {
+                await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring takeOffs link 0")
+            }
 
             (await (await homeLocators.LoadingGif)).waitForDisplayed({ timeout: 2000 })
             await waitForDisappear(await homeLocators.LoadingGif);
@@ -1511,40 +1515,43 @@ class CommunityMgmt extends BasePage {
         let rows = dt.hashes();
         // const randTxt = this.randText();
         const lastname = rows[0].Last_Name + '_' + this.randText();
+        //await browser.sharedStore.set('CommunityName', "apo_E2Efloor autotest 20230712")
+        // try {
+        await sendKeys(await this.buyerFirstNameTxtbx, getDummyName() + rows[0].First_Name, "Buyer_First_Name")
+        await sendKeys(await this.buyerLastNameTxtbx, lastname, "Buyer_LastName")
 
-        try {
-            await sendKeys(await this.buyerFirstNameTxtbx, rows[0].First_Name, "Buyer_FirsttName")
-            await sendKeys(await this.buyerLastNameTxtbx, lastname, "Buyer_LastName")
+        console.log("createNewBuyer() ------ shared community name: " + await getSharedStore('CommunityName'))
 
-            console.log("createNewBuyer() ------ shared community name: " + await getSharedStore('CommunityName'))
-
-            if (await getSharedStore('CommunityName'))
-                await selectByTxt(await this.buyerCommunityDd, await getSharedStore('CommunityName'), "Buyer Community")
-            else {
-                await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span))
-                await selectByTxt(await this.buyerCommunityDd, await getSharedStore('CommunityName'), "Buyer Community")
-            }
-            await selectByTxt(await this.buyerCommDesignerDd, rows[0].DesignerName, "Buyer Community Designer")
-            await selectBytheIndex(await this.buyerLotNumberDd, 1, "Homesite Number") // 2nd
-
-            await selectByTxt(await this.buyerTypesDd, rows[0].BuyerType, "BuyerType")
-            await pauseBrowser(1000)
-            await sendKeys(await this.buyerWorkPhoneTxtbx, '321321' + this.randomNum(10000));
-
-            const floorPlan = await isElmDisplayed(await this.buyerFlrPlanDd, "buyerFloorrPlan dropdown")
-
-            if (floorPlan)
-                await selectBytheIndex(await this.buyerFlrPlanDd, 1, "FloorPlan")
-
-            await sendKeys(await this.buyerBaseHomePriceTxtBx, rows[0].BaseHomePrice, "BaseHomePrice")
-            await sendKeys(await this.buyerDesignCompleteByDateTxtBx, rows[0].CompleteByDate, "DesignCompleteByDate")
-
-            await browser.sharedStore.set('buyerName', rows[0].First_Name + ' ' + lastname) //autoTest Byr_asdf
-
-            await waitAndClick(await this.cmdSaveBtn, "Save button - buyer");
-        } catch (err) {
-            console.error(err)
+        if (await getSharedStore('CommunityName'))
+            await selectByTxt(await this.buyerCommunityDd, await getSharedStore('CommunityName'), "Buyer Community")
+        else {
+            await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span))
+            await selectByTxt(await this.buyerCommunityDd, await getSharedStore('CommunityName'), "Buyer Community")
         }
+        //await selectByTxt(await this.buyerCommDesignerDd, rows[0].DesignerName, "Buyer Community Designer")
+        //await pauseBrowser(1000)
+        await selectBytheIndex(await this.buyerCommDesignerDd, 1, "Buyer Community Designer")
+        await selectBytheIndex(await this.buyerLotNumberDd, 1, "Homesite Number") // 2nd
+
+        await selectByTxt(await this.buyerTypesDd, rows[0].BuyerType, "BuyerType")
+        await pauseBrowser(1000)
+        await sendKeys(await this.buyerWorkPhoneTxtbx, '321321' + this.randomNum(10000));
+
+        const floorPlan = await isElmDisplayed(await this.buyerFlrPlanDd, "buyerFloorrPlan dropdown")
+
+        if (floorPlan)
+            await selectBytheIndex(await this.buyerFlrPlanDd, 1, "FloorPlan")
+
+        await sendKeys(await this.buyerBaseHomePriceTxtBx, rows[0].BaseHomePrice, "BaseHomePrice")
+        await sendKeys(await this.buyerDesignCompleteByDateTxtBx, rows[0].CompleteByDate, "DesignCompleteByDate")
+
+        await browser.sharedStore.set('buyerName', rows[0].First_Name + ' ' + lastname) //autoTest Byr_asdf
+
+        
+        await waitAndClick(await this.cmdSaveBtn, "Save button - buyer");
+        // } catch (err) {
+        //     console.error(err)
+        // }
 
     }
 
@@ -1553,7 +1560,7 @@ class CommunityMgmt extends BasePage {
         try {
             let rows = dt.hashes();
             const randTxt = this.randText();
-            await waitForDisappear(await this.LoadingGif);
+            //await waitForDisappear(await this.LoadingGif);
             const desgName = rows[0].Design_Scenario_Name + '_' + randTxt;
 
             await sendKeys(await this.desgScnNameTxtbx, desgName, "DesignScenario Name")

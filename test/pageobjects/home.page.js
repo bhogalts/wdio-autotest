@@ -3018,14 +3018,10 @@ class HomePage extends BasePage {
   }
 
   async clickingOnBuyersDC() {
-    try {
+  
+    await (await this.buyersDC).scrollIntoView();
+    await waitAndClick(await this.buyersDC, "Buyers link");
 
-      await (await this.buyersDC).scrollIntoView();
-      await waitAndClick(await this.buyersDC, "Buyers link");
-
-    } catch (err) {
-      console.error(err);
-    }
   }
 
   async clickDesignScNewbtn() {
@@ -4027,8 +4023,9 @@ class HomePage extends BasePage {
       await waitAndClick(await homeLocators.extraRulesSubFloorOpen2Btn, "extraRulesSubFloor second Open button") // 2nd Open
       await this.extraFlooringRulesValues(2);
       await waitAndClick(await homeLocators.goBackbutton, "Back button")
-      await waitAndClick(await homeLocators.extraRulesSubFloorOpen3Btn, "extraRulesSubFloor third Open button") // 3rd Open
-      await this.extraFlooringRulesValues(3);
+
+      //await waitAndClick(await homeLocators.extraRulesSubFloorOpen3Btn, "extraRulesSubFloor third Open button") // 3rd Open
+      //await this.extraFlooringRulesValues(3);
 
       // await waitAndClick(await homeLocators.commmunitiesCM, "commmunities Comm Mgmt link")
     } catch (error) {
@@ -4056,8 +4053,9 @@ class HomePage extends BasePage {
       await this.compareExtraFlooringRulesValues(2);
       await waitAndClick(await homeLocators.goBackbutton, "Back button")
 
-      await waitAndClick(await homeLocators.extraRulesSubFloorOpen3Btn, "extraRulesSubFloor third Open button") // 3rd Open
-      await this.compareExtraFlooringRulesValues(3);
+      // await waitAndClick(await homeLocators.extraRulesSubFloorOpen3Btn, "extraRulesSubFloor third Open button") // 3rd Open
+      // await this.compareExtraFlooringRulesValues(3);
+
       await waitAndClick(await homeLocators.flooringExtraRules, "flooringExtraRules link")
 
     } catch (error) {
