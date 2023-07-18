@@ -1257,9 +1257,13 @@ class CommunityMgmt extends BasePage {
                 if (str)
                     str = str.substring(str.indexOf("ctrl") + 4, str.indexOf("ctrl") + 5); // _ctl0_body_lvData_ctrl1_trFloorPlan
 
-                if (str > 0)
-                    await waitAndClick(await (await getWebElement(commLocators.flooringTakeOffStr, str)), "flooring takeOffs link " + str);
-                else
+                if (str > 0) {
+                    let elm = (await getWebElement(commLocators.flooringTakeOffStr, str))
+                    if (await (await elm).isDisplayed())
+                        await waitAndClick(await (await getWebElement(commLocators.flooringTakeOffStr, str)), "flooring takeOffs link " + str);
+                    else
+                        await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring takeOffs link 0 | " + str + " notfound ")
+                } else
                     await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring takeOffs link 0")
 
             } else {
@@ -1547,7 +1551,7 @@ class CommunityMgmt extends BasePage {
 
         await browser.sharedStore.set('buyerName', rows[0].First_Name + ' ' + lastname) //autoTest Byr_asdf
 
-        
+
         await waitAndClick(await this.cmdSaveBtn, "Save button - buyer");
         // } catch (err) {
         //     console.error(err)

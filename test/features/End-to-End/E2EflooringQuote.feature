@@ -14,7 +14,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Community Ready for Buyers Status - Set to Ready
 		Then CW Suppression flag - Set to Inactive if it is not set already
 		Then validate 'Use The Whole House Carpet Efficiency Mode' option selected at 'yes'
-		When Contact Setup tab is opened, <designer_name> and Project Manager are selected
+		When Contact Setup tab is opened, <designer_name> Designer and Project Manager are selected
 		When Service Offerings page is opened, set 'Counter & Wall' and 'Lifestyle' community services to 'Required'
 
 		Then Save button is clicked and verify new community_name in sub-heading

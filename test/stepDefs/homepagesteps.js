@@ -1086,7 +1086,7 @@ When(/^open button is clicked for community named (.+)$/, async function (commun
     await HomePage.communitiesSearchBox(community_Name);
 })
 
-When(/^User searches and opens a community named (.+)$/, async function (Community_Name) {
+When(/^User search and opens a community named (.+)$/, async function (Community_Name) {
     await HomePage.searchAndOpenCommunity(Community_Name);
 })
 

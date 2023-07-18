@@ -1270,13 +1270,13 @@ class AxiosAPI {
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
-            await markAPITestPassed(url + " api response errorMessage : " + stringify(response.data.errorMessage));
+            await markAPITestPassed(url + " api response errorMessage : " + stringify(response.data));
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + stringify(response.data));
          }
-         
+
       } catch (error) {
-         consoleError("(error.res): " + stringify(error.response))
+         consoleError("err.res " + (error.response.statusText) + "\n" + stringify(error.response.data) + "\n" + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
       }
@@ -1284,6 +1284,65 @@ class AxiosAPI {
    }
 
 
+   async CW_DesignAreaDetails(url = 'CWDesign/AreaDetails', designId) {
+      try {
+
+         const callConfig = {
+            headers: {
+               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+            }
+         };
+
+         const response = await axios.get(config.v2apiEndPoint + url + '?designId=' + designId,
+            callConfig
+         )
+         consoleError(url + " api errorMessage response: " + stringify(response.data.errorMessage))
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+            expectToContainTextFF(stringify(response.data), "scenarioName")
+            await markAPITestPassed(url + " api response errorMessage : " + stringify(response.data));
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + stringify(response.data));
+         }
+
+      } catch (error) {
+         consoleError("err.res " + (error.response.statusText) + "\n" + stringify(error.response.data) + "\n" + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+      }
+
+   }
+
+   async CW_DesignOptionalZones(url = 'CWDesign/OptionalZones', designareaId) {
+      try {
+
+         const callConfig = {
+            headers: {
+               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+            }
+         };
+
+         const response = await axios.get(config.v2apiEndPoint + url + '?DesignAreaID=' + designareaId,
+            callConfig
+         )
+
+         consoleError(url + " api errorMessage response: " + stringify(response.data.errorMessage))
+
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+            expectToContainTextFF(stringify(response.data), "optionalZones")
+            await markAPITestPassed(url + " api response errorMessage : " + stringify(response.data));
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + stringify(response.data));
+         }
+
+      } catch (error) {
+         consoleError("err.res " + (error.response.statusText) + "\n" + stringify(error.response.data) + "\n" + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+      }
+
+   }
    /// end of the class
 }
 export default new AxiosAPI();

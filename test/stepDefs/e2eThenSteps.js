@@ -41,7 +41,7 @@ Then(/^Community Ready for Buyers Status - Set to Ready$/, async function () {
 });
 Then(/^set community Ready for Buyers Status yes$/, async function () {
   await communityMgmtPage.communityReady();
-  await communityMgmtPage.cmdSave();
+//  await communityMgmtPage.cmdSave();
 
 });
 

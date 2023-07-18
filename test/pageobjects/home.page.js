@@ -3018,7 +3018,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnBuyersDC() {
-  
+
     await (await this.buyersDC).scrollIntoView();
     await waitAndClick(await this.buyersDC, "Buyers link");
 
@@ -5219,7 +5219,7 @@ class HomePage extends BasePage {
       await waitAndClick(await homeLocators.CW_productColorRd, "productColor radio button")
       await this.clickSaveStandardsBtn();
     } catch (error) {
-      await markTestFailed()
+      await markTestFailed(error)
     }
   }
 
@@ -5424,7 +5424,7 @@ class HomePage extends BasePage {
   }
 
   async selectVendor(vendor = "Autotest Holly") {
-    await pauseBrowser(1000);
+    await pauseBrowser(2000);
     await selectByTxt(await homeLocators.flooringVendorDd, vendor);
   }
 

@@ -259,3 +259,23 @@ Given(/^Creates a new CW design for an existing buyer using hds api with the giv
     await apiPage.CW_DesignCreate('CWDesign/create', dt)
 
 })
+
+Given(/^CWDesign-AreaDetails api is called to get a list of all areas within a CW design (.+)$/, async function (designId) {
+    await apiPage.CW_DesignAreaDetails('CWDesign/AreaDetails', designId)
+})
+
+Given(/^CWDesign-OptionalZones api is called to get a list of all DTOs for the area (.+)$/, async function (designAreaId) {
+    await apiPage.CW_DesignOptionalZones('CWDesign/OptionalZones', designAreaId)
+})
+
+Given(/^CWDesign-OptionalZones api is called to validate no DTO is retured for the area (.+)$/, async function (designAreaId) {
+    await apiPage.CW_DesignOptionalZones('CWDesign/OptionalZones', designAreaId)
+})
+Given(/^CWDesign-OptionalZones api is called to get a list of Alternate area DTOs for the area (.+)$/, async function (designAreaId) {
+    await apiPage.CW_DesignOptionalZones('CWDesign/OptionalZones', designAreaId)
+})
+
+Given(/^CWDesign-OptionalZones api is called to get a list of mix of active and inactive DTOs for the area (.+)$/, async function (designAreaId) {
+    await apiPage.CW_DesignOptionalZones('CWDesign/OptionalZones', designAreaId)
+})
+
