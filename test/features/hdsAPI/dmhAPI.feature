@@ -99,14 +99,16 @@ Feature: HDS API: Test Suite for the DMH
     # # 2. Make sure all selections are made to the flooring design, so a quote can be created
     # # Test Steps: Run the endpoint and verify that a flooring quote is created
     ###"Scenario_Ids":[427305, 101793]
-    ##The service offering IDs are as follows: Flooring =4; CW=2; Lifestyle Options =1
+    ##The service offering IDs are as follows: Flooring=4; CW=2; Lifestyle Options=1
     ##  | 222610    | Finalized  | 427307       |
+
+    #LOT_GRDID is not used in a Quote/statusupdate api
     ##Quote/statusupdate
-    @api @dmh @wip1
+    @api @dmh
     Scenario Outline: DMHAPI_04_Create_quote_for_Flooring_service_offering
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRDID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
-            | 222610    | Finalized  | 427307   | 4                 | 2023-07-18 | null          |
+            | 222610    | Finalized  | 427307   | 4                 | 2023-07-18 |               |
         Then the community api returns a success status-200
 
     ##| 222611    | Finalized  | 101796       |
@@ -115,17 +117,35 @@ Feature: HDS API: Test Suite for the DMH
     Scenario Outline: DMHAPI_05_Create_quote_for_CW_service_offering
         Given Create quote for a buyer having 'CW' service offering with the given attributes
             | LOT_GRDID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
-            | 222611    | Finalized  | 101796   | 2                 | 2023-07-18 | null          |
+            | 222611    | Finalized  | 101796   | 2                 | 2023-07-18 |               |
         Then the community api returns a success status-200
 
     ##| 222612    | Finalized  | 427305, 101793 |
     ##Quote/statusupdate
     #Create quote for two quotable service offerings
-    @api @dmh @wip1
+    @api @dmh
     Scenario Outline: DMHAPI_06_Create_quote_for_CW_And_Flooring_service_offerings
         Given Create quote for a buyer having both 'CW_and_Flooring' service offerings with the given attributes
             | LOT_GRDID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
-            | 222612    | Finalized  | 101793      | 427305      | 1                 | 2023-07-18 | null          |
+            | 222612    | Finalized  | 101793      | 427305      | 2                 | 2023-07-18 |               |
+        Then the community api returns a success status-200
+
+    # Lifestyle Options=1, designId of flooring is assigned for LSO
+    ##Quote/statusupdate
+    @api @dmh @wip
+    Scenario Outline: DMHAPI_05_Create_quote_for_lifestyle_service_offering
+        Given Create quote for a buyer having 'Lifestyle' service offering with the given attributes
+            | LOT_GRDID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
+            | 222611    | Finalized  | 406424   | 1                 | 2023-07-18 |               |
+        Then the community api returns a success status-200
+
+
+    #Create quote for two quotable service offerings
+    @api @dmh @wip1
+    Scenario Outline: DMHAPI_06_Create_quote_for_CW_Flooring_And_Lifestyle_Options_service_offerings
+        Given Create quote for a buyer having CW_Flooring_LSO service offerings with the given attributes
+            | LOT_GRDID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
+            | 222612    | Finalized  | 101793      | 406424      | 2                 | 2023-07-18 |               |
         Then the community api returns a success status-200
 
     ##Create quote for two non-quotable service offerings
@@ -134,7 +154,7 @@ Feature: HDS API: Test Suite for the DMH
     Scenario Outline: DMHAPI_07_Create_quote_for_non_quotable_CW_and_Flooring_service_offerings
         Given Create quote for a buyer having non-qoutable service offerings for 'CW_and_Flooring'
             | LOT_GRDID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
-            | 222612    | Finalized  | 101794      | 427306      | 1                 | 2023-07-18 | null          |
+            | 222612    | Finalized  | 101794      | 427306      | 2                 | 2023-07-18 |               |
         Then the community api returns a success status-200
 
     ##Quote/statusupdate
@@ -145,7 +165,7 @@ Feature: HDS API: Test Suite for the DMH
     Scenario Outline: DMHAPI_08_Create_quote_for_quotable_Flooring_and_non_quotable_CW_service_offerings
         Given Create quote for a buyer having quotable Flooring and non-qoutable CW service offerings for 'CW_and_Flooring'
             | LOT_GRDID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
-            | 222612    | Finalized  | 101793      | 427305      | 1                 | 2023-07-18 | null          |
+            | 222612    | Finalized  | 101793      | 427305      | 2                 | 2023-07-18 |               |
         Then the community api returns a success status-200
 
     ##Quote/statusupdate
@@ -153,7 +173,7 @@ Feature: HDS API: Test Suite for the DMH
     Scenario Outline: DMHAPI_09_Create_quote_for_quotable_CW_and_non_quotable_Flooring_service_offerings
         Given Create quote for a buyer having quotable CW and non-qoutable Flooring service offerings for 'CW_and_Flooring'
             | LOT_GRDID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
-            | 222612    | Finalized  | 101793      | 427306      | 1                 | 2023-07-18 | null          |
+            | 222612    | Finalized  | 101793      | 427306      | 2                 | 2023-07-18 |               |
         Then the community api returns a success status-200
 
     #CWDesign/create

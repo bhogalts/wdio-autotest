@@ -259,6 +259,12 @@ Given(/^Create quote for a buyer having quotable CW and non-qoutable Flooring se
     await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
+Given(/^Create quote for a buyer having CW_Flooring_LSO service offerings with the given attributes$/, async function (dt) {
+
+    await apiPage.quoteStatusUpdate_Fr_CW_LS('quote/statusupdate', dt)
+
+})
+
 
 Given(/^Creates a new CW design for an existing buyer using hds api with the given attributes$/, async function (dt) {
 

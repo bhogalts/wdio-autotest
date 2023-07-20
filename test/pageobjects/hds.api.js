@@ -1208,6 +1208,67 @@ class AxiosAPI {
 
    }
 
+   async quoteStatusUpdate_Fr_CW_LS(url = 'quote/statusupdate', dt) {
+
+      try {
+
+         const rows = dt.hashes();
+
+         const callConfig = {
+            headers: {
+               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+            }
+         };
+         let designId = rows[0].designId_CW;
+
+
+         let signedOn = new Date().toISOString().slice(0, 10);
+         // console.log(signedOn);
+
+         // if (service == 'CW_and_Flooring')
+         //    designId = [rows[0].designId + rows[0].designId1]
+
+         const response = await axios.post(config.v2apiEndPoint + url, {
+            "DesignDetails": [{
+               "id": rows[0].designId_Fr,
+               "DMH_Status": rows[0].DMH_Status,
+               "serviceOfferingId": 4,
+               "signedOn": signedOn,
+               "designerEmail": ''
+            },
+            {
+               "id": rows[0].designId_CW,
+               "DMH_Status": rows[0].DMH_Status,
+               "serviceOfferingId": 2,
+               "signedOn": signedOn,
+               "designerEmail": ''
+            },
+            {
+               "id": rows[0].designId_Fr,
+               "serviceOfferingId": 1,
+               "DMH_Status": rows[0].DMH_Status,
+               "signedOn": signedOn,
+               "designerEmail": null
+            }]
+         },
+            callConfig
+         )
+         consoleError(url + " api errorMessage response: " + stringify(response.data.errorMessage))
+
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+            await markAPITestPassed(url + " api response errorMessage : " + stringify(response.data.errorMessage));
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + stringify(response.data));
+         }
+
+      } catch (error) {
+         consoleError("(error.res): " + stringify(error))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+      }
+   }
+
 
    async quoteStatusUpdate_Fr_CW(url = 'quote/statusupdate', dt, service) {
 
@@ -1222,24 +1283,28 @@ class AxiosAPI {
          };
          let designId = rows[0].designId_CW;
 
+
+         let signedOn = new Date().toISOString().slice(0, 10);
+         //console.log(signedOn);
+
          // if (service == 'CW_and_Flooring')
          //    designId = [rows[0].designId + rows[0].designId1]
 
-         consoleLog("service: " + service + " scenarioIds: " + designId)
+        // consoleLog("service: " + service + " scenarioIds: " + designId)
 
          const response = await axios.post(config.v2apiEndPoint + url, {
             "DesignDetails": [{
                "id": rows[0].designId_Fr,
                "DMH_Status": rows[0].DMH_Status,
                "serviceOfferingId": 4,
-               "signedOn": rows[0].signedOn,
+               "signedOn": signedOn,
                "designerEmail": ''
             },
             {
                "id": rows[0].designId_CW,
                "DMH_Status": rows[0].DMH_Status,
                "serviceOfferingId": 2,
-               "signedOn": rows[0].signedOn,
+               "signedOn": signedOn,
                "designerEmail": ''
             }]
          },
@@ -1274,6 +1339,9 @@ class AxiosAPI {
          };
          let designId = rows[0].designId;
 
+         let signedOn = new Date().toISOString().slice(0, 10);
+         console.log('signedOn ' + signedOn);
+
          if (service == 'CW_and_Flooring')
             designId = [rows[0].designId + rows[0].designId1]
 
@@ -1284,7 +1352,7 @@ class AxiosAPI {
                "id": designId,
                "DMH_Status": rows[0].DMH_Status,
                "serviceOfferingId": rows[0].serviceOfferingId,
-               "signedOn": rows[0].signedOn,
+               "signedOn": signedOn,
                "designerEmail": ''
             }]
          },
