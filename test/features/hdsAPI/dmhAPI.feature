@@ -99,57 +99,65 @@ Feature: HDS API: Test Suite for the DMH
     # # 2. Make sure all selections are made to the flooring design, so a quote can be created
     # # Test Steps: Run the endpoint and verify that a flooring quote is created
     ###"Scenario_Ids":[427305, 101793]
+    ##The service offering IDs are as follows: Flooring =4; CW=2; Lifestyle Options =1
     ##  | 222610    | Finalized  | 427307       |
-    @api @dmh
+    ##Quote/statusupdate
+    @api @dmh @wip1
     Scenario Outline: DMHAPI_04_Create_quote_for_Flooring_service_offering
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
-            | LOT_GRDID | DMH_Status | Scenario_Ids |
-            | 222610    | Finalized  | 427307       |
+            | LOT_GRDID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
+            | 222610    | Finalized  | 427307   | 4                 | 2023-07-18 | null          |
         Then the community api returns a success status-200
+
     ##| 222611    | Finalized  | 101796       |
+    ##Quote/statusupdate
     @api @dmh
     Scenario Outline: DMHAPI_05_Create_quote_for_CW_service_offering
         Given Create quote for a buyer having 'CW' service offering with the given attributes
-            | LOT_GRDID | DMH_Status | Scenario_Ids |
-            | 222611    | Finalized  | 101796       |
+            | LOT_GRDID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
+            | 222611    | Finalized  | 101796   | 2                 | 2023-07-18 | null          |
         Then the community api returns a success status-200
 
     ##| 222612    | Finalized  | 427305, 101793 |
+    ##Quote/statusupdate
     #Create quote for two quotable service offerings
-    @api @dmh
+    @api @dmh @wip1
     Scenario Outline: DMHAPI_06_Create_quote_for_CW_And_Flooring_service_offerings
-        Given Create quote for a buyer having 'CW_and_Flooring' service offering with the given attributes
-            | LOT_GRDID | DMH_Status | Scenario_Ids | Scenario_Ids1 |
-            | 222612    | Finalized  | 101793       | 427305        |
+        Given Create quote for a buyer having both 'CW_and_Flooring' service offerings with the given attributes
+            | LOT_GRDID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
+            | 222612    | Finalized  | 101793      | 427305      | 1                 | 2023-07-18 | null          |
         Then the community api returns a success status-200
 
     ##Create quote for two non-quotable service offerings
+    ##Quote/statusupdate
     @api @dmh
     Scenario Outline: DMHAPI_07_Create_quote_for_non_quotable_CW_and_Flooring_service_offerings
         Given Create quote for a buyer having non-qoutable service offerings for 'CW_and_Flooring'
-            | LOT_GRDID | DMH_Status | Scenario_Ids | Scenario_Ids1 |
-            | 222612    | Finalized  | 101794       | 427306        |
+            | LOT_GRDID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
+            | 222612    | Finalized  | 101794      | 427306      | 1                 | 2023-07-18 | null          |
         Then the community api returns a success status-200
 
+    ##Quote/statusupdate
     #Create quote for quotable Flooring, not quotable CW
     # Run the endpoint for flooring 1 and cw2.
     # Verify that the endpoint returns all errors for CW and does not return errors for flooring
     @api @dmh
     Scenario Outline: DMHAPI_08_Create_quote_for_quotable_Flooring_and_non_quotable_CW_service_offerings
         Given Create quote for a buyer having quotable Flooring and non-qoutable CW service offerings for 'CW_and_Flooring'
-            | LOT_GRDID | DMH_Status | Scenario_Ids | Scenario_Ids1 |
-            | 222612    | Finalized  | 101793       | 427305        |
+            | LOT_GRDID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
+            | 222612    | Finalized  | 101793      | 427305      | 1                 | 2023-07-18 | null          |
         Then the community api returns a success status-200
 
+    ##Quote/statusupdate
     @api @dmh
     Scenario Outline: DMHAPI_09_Create_quote_for_quotable_CW_and_non_quotable_Flooring_service_offerings
         Given Create quote for a buyer having quotable CW and non-qoutable Flooring service offerings for 'CW_and_Flooring'
-            | LOT_GRDID | DMH_Status | Scenario_Ids | Scenario_Ids1 |
-            | 222612    | Finalized  | 101793       | 427306        |
+            | LOT_GRDID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
+            | 222612    | Finalized  | 101793      | 427306      | 1                 | 2023-07-18 | null          |
         Then the community api returns a success status-200
 
     #CWDesign/create
-    @api @dmh @wip
+    @api @dmh
     Scenario Outline: DMHAPI_10_Creates_a_new_CW_design_for_an_existing_buyer
         Given Creates a new CW design for an existing buyer using hds api with the given attributes
             | buyerBuilderReferenceNumber | DesignName   |
@@ -160,7 +168,7 @@ Feature: HDS API: Test Suite for the DMH
     ##Precondition: Have a CW design which has standard, optional and alternate areas
     ##designId: 101810 , 96117
     #{{url}}CWDesign/AreaDetails?designId=96117
-    @api @dmh @wip
+    @api @dmh
     Scenario Outline: DMHAPI_11_CWDesign/AreaDetails Api returns a list of all areas within a CW design
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Then the community api returns a success status-200
@@ -172,7 +180,7 @@ Feature: HDS API: Test Suite for the DMH
     ##Precondition: Have a CW design which has standard, optional and alternate areas
     ##designId: 101810 , 96117
     #{{url}}CWDesign/AreaDetails?designId=96117
-    @api @dmh @wip
+    @api @dm
     Scenario Outline: DMHAPI_12_CWDesign/AreaDetails Api returns error for non-existing CW design
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Then the community api returns a success status-200
@@ -188,7 +196,7 @@ Feature: HDS API: Test Suite for the DMH
     # //93448 - Alternate area DTOs
     ##{{url}}CWDesign/OptionalZones/?DesignAreaID=93444
     ## Precondition: Have a CW design which has at least one area with DTOs
-    @api @dmh @wip1
+    @api @dmh
     Scenario Outline: DMHAPI_13_CWArea/OptionalZones Get DTOs - Run for an area with valid DTOs
         Given CWDesign-OptionalZones api is called to get a list of all DTOs for the area <designAreaId>
         Then the community api returns a success status-200
@@ -196,7 +204,7 @@ Feature: HDS API: Test Suite for the DMH
             | designAreaId |
             | 93444        |
 
-    @api @dmh @wip1
+    @api @dmh
     Scenario Outline: DMHAPI_14_CWArea/OptionalZones Get DTOs - Optional area DTOs and mix of available and unavailable DTOs
         Given CWDesign-OptionalZones api is called to get a list of all DTOs for the area <designAreaId>
         Then the community api returns a success status-200
@@ -204,7 +212,7 @@ Feature: HDS API: Test Suite for the DMH
             | designAreaId |
             | 93523        |
 
-    @api @dmh @wip1
+    @api @dmh
     Scenario Outline: DMHAPI_15_CWArea/OptionalZones Get DTOs - Alternate area DTOs DTOs
         Given CWDesign-OptionalZones api is called to get a list of Alternate area DTOs for the area <designAreaId>
         Then the community api returns a success status-200
@@ -212,7 +220,7 @@ Feature: HDS API: Test Suite for the DMH
             | designAreaId |
             | 93448        |
 
-    @api @dmh @wip1
+    @api @dmh
     Scenario Outline: DMHAPI_16_CWArea/OptionalZones Get DTOs - Alternate area DTOs DTOs
         Given CWDesign-OptionalZones api is called to get a list of mix of active and inactive DTOs for the area <designAreaId>
         Then the community api returns a success status-200
@@ -220,7 +228,7 @@ Feature: HDS API: Test Suite for the DMH
             | designAreaId |
             | 93445        |
 
-    @api @dmh @wip1
+    @api @dmh
     Scenario Outline: DMHAPI_17_CWArea/OptionalZones Get DTOs - Run for an area with no DTOs
         Given CWDesign-OptionalZones api is called to validate no DTO is retured for the area <designAreaId>
         Then the community api returns a success status-200

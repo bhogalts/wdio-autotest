@@ -1208,7 +1208,8 @@ class AxiosAPI {
 
    }
 
-   async quoteStatusUpdate(url = 'quote/statusupdate', dt, service) {
+
+   async quoteStatusUpdate_Fr_CW(url = 'quote/statusupdate', dt, service) {
 
       try {
 
@@ -1219,17 +1220,73 @@ class AxiosAPI {
                Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
             }
          };
-         let scenarioIds = [rows[0].Scenario_Ids];
+         let designId = rows[0].designId_CW;
 
-         if (service == 'CW_and_Flooring')
-            scenarioIds = [rows[0].Scenario_Ids + rows[0].Scenario_Ids1]
+         // if (service == 'CW_and_Flooring')
+         //    designId = [rows[0].designId + rows[0].designId1]
 
-         consoleLog("service: " + service + " scenarioIds: " + scenarioIds)
+         consoleLog("service: " + service + " scenarioIds: " + designId)
 
          const response = await axios.post(config.v2apiEndPoint + url, {
-            "Lot_GRID": rows[0].LOT_GRDID,
-            "DMH_Status": rows[0].DMH_Status,
-            "Scenario_Ids": scenarioIds
+            "DesignDetails": [{
+               "id": rows[0].designId_Fr,
+               "DMH_Status": rows[0].DMH_Status,
+               "serviceOfferingId": 4,
+               "signedOn": rows[0].signedOn,
+               "designerEmail": ''
+            },
+            {
+               "id": rows[0].designId_CW,
+               "DMH_Status": rows[0].DMH_Status,
+               "serviceOfferingId": 2,
+               "signedOn": rows[0].signedOn,
+               "designerEmail": ''
+            }]
+         },
+            callConfig
+         )
+         consoleError(url + " api errorMessage response: " + stringify(response.data.errorMessage))
+
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+            await markAPITestPassed(url + " api response errorMessage : " + stringify(response.data.errorMessage));
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + stringify(response.data));
+         }
+
+      } catch (error) {
+         consoleError("(error.res): " + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+      }
+   }
+   async quoteStatusUpdate(url = 'quote/statusupdate', dt, service) {
+
+      try {
+
+         const rows = dt.hashes();
+         // import qs from 'qs';
+
+         const callConfig = {
+            headers: {
+               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+            }
+         };
+         let designId = rows[0].designId;
+
+         if (service == 'CW_and_Flooring')
+            designId = [rows[0].designId + rows[0].designId1]
+
+         consoleLog("service: " + service + " scenarioIds: " + designId)
+
+         const response = await axios.post(config.v2apiEndPoint + url, {
+            "DesignDetails": [{
+               "id": designId,
+               "DMH_Status": rows[0].DMH_Status,
+               "serviceOfferingId": rows[0].serviceOfferingId,
+               "signedOn": rows[0].signedOn,
+               "designerEmail": ''
+            }]
          },
             callConfig
          )

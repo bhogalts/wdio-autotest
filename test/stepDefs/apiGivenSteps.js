@@ -238,19 +238,25 @@ Given(/^Create quote for a buyer having (.+) service offering with the given att
     await apiPage.quoteStatusUpdate('quote/statusupdate', dt, service)
 
 })
+
+Given(/^Create quote for a buyer having both (.+) service offerings with the given attributes$/, async function (service, dt) {
+
+    await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
+
+})
 Given(/^Create quote for a buyer having non-qoutable service offerings for (.+)$/, async function (service, dt) {
 
-    await apiPage.quoteStatusUpdate('quote/statusupdate', dt, service)
+    await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
 Given(/^Create quote for a buyer having quotable Flooring and non-qoutable CW service offerings for (.+)$/, async function (service, dt) {
 
-    await apiPage.quoteStatusUpdate('quote/statusupdate', dt, service)
+    await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
 Given(/^Create quote for a buyer having quotable CW and non-qoutable Flooring service offerings for (.+)$/, async function (service, dt) {
 
-    await apiPage.quoteStatusUpdate('quote/statusupdate', dt, service)
+    await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
 
