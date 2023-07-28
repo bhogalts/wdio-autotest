@@ -2371,7 +2371,7 @@ class HomePage extends BasePage {
     else {
       await (await homeLocators.openButton2).waitForExist()
       const opnbtn = await this.openButtonRandomly();
-      await waitAndClick(await opnbtn.webElm, opnbtn.randInt + " Open button");
+      await waitAndClick(await opnbtn.webElm, "Open button " + opnbtn.randInt);
     }
     await waitForDisappear(await homeLocators.LoadingGif);
 
@@ -2669,7 +2669,7 @@ class HomePage extends BasePage {
 
   async clickingOnCatalogs() {
     await waitAndClick(await this.catalogs, "Catalogs");
-  }
+  } 
 
   async clickingOnEditButtonInCatalogList() {
     await waitAndClick(await this.editButton2, "Edit button");

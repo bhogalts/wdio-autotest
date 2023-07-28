@@ -244,24 +244,40 @@ Given(/^Create quote for a buyer having both (.+) service offerings with the giv
     await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
+
 Given(/^Create quote for a buyer having non-qoutable service offerings for (.+)$/, async function (service, dt) {
 
     await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
+
 Given(/^Create quote for a buyer having quotable Flooring and non-qoutable CW service offerings for (.+)$/, async function (service, dt) {
 
     await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
+
 Given(/^Create quote for a buyer having quotable CW and non-qoutable Flooring service offerings for (.+)$/, async function (service, dt) {
 
     await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
+
 Given(/^Create quote for a buyer having CW_Flooring_LSO service offerings with the given attributes$/, async function (dt) {
 
     await apiPage.quoteStatusUpdate_Fr_CW_LS('quote/statusupdate', dt)
+
+})
+
+Given(/^validate quotatbility status for (.+) scenario with given attributes$/, async function (scene, dt) {
+
+    await apiPage.quotabilityValidation('quote/QuotabilityValidation', dt, scene)
+
+})
+
+Given(/^Quote_ServiceOfferings api is called to receive service offerings for lot_grid (.+) of a buyer for which quote can be created$/, async function (Lot_GRID) {
+
+    await apiPage.getQuoteServiceOfferings('quote/ServiceOfferings', Lot_GRID)
 
 })
 
@@ -273,21 +289,35 @@ Given(/^Creates a new CW design for an existing buyer using hds api with the giv
 })
 
 Given(/^CWDesign-AreaDetails api is called to get a list of all areas within a CW design (.+)$/, async function (designId) {
+
     await apiPage.CW_DesignAreaDetails('CWDesign/AreaDetails', designId)
 })
 
 Given(/^CWDesign-OptionalZones api is called to get a list of all DTOs for the area (.+)$/, async function (designAreaId) {
+
     await apiPage.CW_DesignOptionalZones('CWDesign/OptionalZones', designAreaId)
 })
 
 Given(/^CWDesign-OptionalZones api is called to validate no DTO is retured for the area (.+)$/, async function (designAreaId) {
+
     await apiPage.CW_DesignOptionalZones('CWDesign/OptionalZones', designAreaId)
 })
+
 Given(/^CWDesign-OptionalZones api is called to get a list of Alternate area DTOs for the area (.+)$/, async function (designAreaId) {
+
     await apiPage.CW_DesignOptionalZones('CWDesign/OptionalZones', designAreaId)
 })
 
 Given(/^CWDesign-OptionalZones api is called to get a list of mix of active and inactive DTOs for the area (.+)$/, async function (designAreaId) {
+
     await apiPage.CW_DesignOptionalZones('CWDesign/OptionalZones', designAreaId)
+
 })
+
+Given(/^CWDesign-AddOptionalArea api is called to Add Optional Area to a CW design$/, async function (dt) {
+
+    await apiPage.CW_DesignAddOptionalArea('CWDesign/AddOptionalArea', dt)
+
+})
+
 

@@ -41,7 +41,7 @@ Then(/^Community Ready for Buyers Status - Set to Ready$/, async function () {
 });
 Then(/^set community Ready for Buyers Status yes$/, async function () {
   await communityMgmtPage.communityReady();
-//  await communityMgmtPage.cmdSave();
+  //  await communityMgmtPage.cmdSave();
 
 });
 
@@ -176,7 +176,9 @@ Then(/^A grout product and products for all required takeOffs are added and save
 Then(/^the alert appears and (.+) alert$/, async (act) => {
   await homePage.alertAction(act)
 })
-
+Then(/^the alert appears and (.+) alert in (.+)$/, async (act, service) => {
+  await homePage.alertAction(act)
+})
 Then(/^save the page details clicking Save button$/, async () => {
   await homePage.saveData()
 })

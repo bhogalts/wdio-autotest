@@ -398,7 +398,7 @@ When(/^the New button is clicked in the in the Flooring Groups list page under A
 Then(/^the Flooring Groups editor page is loaded$/, async function () {
     await HomePage.expectPageTitle('Flooring Group Editor - HDS');
 })
-When(/^the Open button is clicked for a randomly selected group in the flooring group list page$/, async function () {
+When(/^Open button is clicked for a randomly selected group in the flooring group list page$/, async function () {
     await HomePage.clickingOnOpenButtonFlooringGroups();
 })
 When(/^the 'view' button is clicked in the Flooring Group Editor page under Administration menu$/, async function () {
@@ -424,24 +424,40 @@ Then(/^About page is loaded$/, async function () {
 When(/^Design Extras page link under Administration Menu is clicked for (.+) service offering$/, async function (ServiceOffering) {
     await HomePage.clickingOnDesignExtras(ServiceOffering);
 })
-Then(/^Design Extras page is loaded$/, async function () {
+Then(/^(.+) Design Extras page is loaded$/, async function (service) {
     await HomePage.expectPageTitle('HDS (QA) - Design Extras - HDS');
     await HomePage.letLoadingDisappear()
 })
-When(/^the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page$/, async function () {
+When(/^Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page$/, async function () {
     await HomePage.clickingOnOpenButtonInCounterWallDesignExtras();
 })
+
+When(/^Open button is clicked for a randomly selected design Extra in (.+) Design Extras list page$/, async function (service) {
+    await HomePage.clickingOnOpenButtonInCounterWallDesignExtras();
+})
+
 When(/^Space tree for the subscriber is clicked to expand to next level$/, async function () {
     const level2Div = false
     await HomePage.clickExpandSpaceTree(level2Div);
 })
+When(/^Space tree for the subscriber is clicked to expand to next level in (.+) Design Extras list page$/, async function (service) {
+    const level2Div = false
+    await HomePage.clickExpandSpaceTree(level2Div);
+})
+
+Then(/^Space tree for next level is clicked to expand in (.+) Design Extras list page$/, async function (service) {
+    await HomePage.clickExpandSpaceTree();
+    await pauseBrowser(1000);
+    await HomePage.clickCollapseSpaceTree();
+})
+
 Then(/^Space tree for next level is clicked to expand$/, async function () {
     await HomePage.clickExpandSpaceTree();
     await pauseBrowser(1000);
     await HomePage.clickCollapseSpaceTree();
 })
 
-Then(/^the design extra editor panel is displayed in the subscriber design extra page$/, async function () {
+Then(/^the design extra editor panel is displayed in the (.+) design extra page$/, async function (service) {
     await HomePage.valiadteDesignExtrasEditorPanelIsDisplayed();
 })
 When(/^the New button is clicked in the subscriber Design Extra list page$/, async function () {
@@ -466,10 +482,10 @@ When(/^the product search button is clicked in the design Extra page$/, async fu
 Then(/^the Design Extra Item Selector Modal is displayed in the subscriber design extra page$/, async function () {
 
 })
-When(/^the Cancel button is clicked in the design Extra page$/, async function () {
+When(/^the Cancel button is clicked in the (.+) design Extra page$/, async function (service) {
     await HomePage.clickingOnCancelButton();
 })
-Then(/^the design extra editor panel is no longer displayed in the subscriber design extra page$/, async function () {
+Then(/^the design extra editor panel is no longer displayed in the (.+) design extra page$/, async function (service) {
     await HomePage.valiadteDesignExtrasEditorPanelIsNOTDisplayed();
 })
 When(/^Tagging Install Methods page link under Administration Menu is clicked$/, async function () {

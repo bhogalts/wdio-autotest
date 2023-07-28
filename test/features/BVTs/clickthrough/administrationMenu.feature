@@ -76,14 +76,6 @@ Feature: HDS Administration Menu Test-Suite
 	# 	Given Pattern Availability page link under Administration Menu is clicked
 	# 	Then Pattern Availability page is loaded
 
-	## issue :  (Page.captureScreenshot): Unable to capture screenshot at last step
-	@tc:AM_210 @clickthrough @admin
-	Scenario: AM07_Verify_Pattern_Availability_page
-		## Given HDS Home page is displayed
-		Given Pattern Availability page link under Administration Menu is clicked
-		Then Pattern Availability page is loaded
-		Then Expand All button is clicked pattren images appear for every block
-		Then Collapse All button is clicked pattren images disappear for every block
 
 	@tc:207 @clickthrough @admin
 	Scenario: AM08_Verify_Admin_Flooring_Groups_List_Page
@@ -104,7 +96,7 @@ Feature: HDS Administration Menu Test-Suite
 	Scenario: AM10_Verify_Admin_Flooring_Groups_Page_Open
 		# Given HDS Home page is displayed
 		Given Flooring Groups page link under Administration Menu is clicked
-		When the Open button is clicked for a randomly selected group in the flooring group list page
+		When Open button is clicked for a randomly selected group in the flooring group list page
 		Then the Flooring Groups editor page is loaded
 
 	@tc:2010 @clickthrough @bvt @admin
@@ -112,7 +104,7 @@ Feature: HDS Administration Menu Test-Suite
 	Scenario: AM11_Verify_Admin_Flooring_Groups_Open_View_History
 		# Given HDS Home page is displayed
 		Given Flooring Groups page link under Administration Menu is clicked
-		When the Open button is clicked for a randomly selected group in the flooring group list page
+		When Open button is clicked for a randomly selected group in the flooring group list page
 		When the 'view' button is clicked in the Flooring Group Editor page under Administration menu
 		Then the view history page for the flooring group is loaded
 
@@ -132,7 +124,7 @@ Feature: HDS Administration Menu Test-Suite
 	Scenario Outline: AM14_Verify_Admin_Design_Extras_Pages_Links_for_Flooring_and_CW(2)
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
-		Then Design Extras page is loaded
+		Then <ServiceOffering> Design Extras page is loaded
 		Examples:
 			| ServiceOffering |
 			| Flooring        |
@@ -144,8 +136,8 @@ Feature: HDS Administration Menu Test-Suite
 	Scenario Outline: AM15_Verify_Admin_Design_Extras_Open_button_for_Flooring_and_CW(2)
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
-		When the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page
-		Then the design extra editor panel is displayed in the subscriber design extra page
+		When Open button is clicked for a randomly selected design Extra in <ServiceOffering> Design Extras list page
+		Then the design extra editor panel is displayed in the <ServiceOffering> design extra page
 		Examples:
 			| ServiceOffering |
 			| Counter & Wall  |
@@ -158,28 +150,29 @@ Feature: HDS Administration Menu Test-Suite
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		When the New button is clicked in the subscriber Design Extra list page
-		Then the design extra editor panel is displayed in the subscriber design extra page
+		Then the design extra editor panel is displayed in the <ServiceOffering> design extra page
 		Examples:
 			| ServiceOffering |
 			| Counter & Wall  |
 			| Flooring        |
+			
 	@tc:2016 @clickthrough @admin
 	Scenario Outline: AM17_Verify_Admin_Design_Extras_Delete_Button_with_Cancel_Alert_for_Flooring_and_CW(2)
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		When the Delete button is clicked for <ServiceOffering> Design Extra from the list
-		Then the alert appears and Cancel alert
+		Then the alert appears and Cancel alert in <ServiceOffering>
 		Examples:
 			| ServiceOffering |
 			| Counter & Wall  |
 			| Flooring        |
 
-	@tc:2017 @clickthrough @bvt @admin 
+	@tc:2017 @clickthrough @bvt @admin
 	Scenario Outline: AM18_Verify_Admin_Create_New_Design_Extras_for_Flooring_and_CW(2)
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		When the New button is clicked in the subscriber Design Extra list page
-		Then the design extra editor panel is displayed in the subscriber design extra page
+		Then the design extra editor panel is displayed in the <ServiceOffering> design extra page
 		When editor page for <ServiceOffering> Design Extra are Saved with given attributes
 			| DesignExtraName      | unitMeasure | materialCost | laborCost | taxCost | marginPercent | allowanceImpact | NSISellPrice | actualMaterialCost | actualTaxCost | actualLaborCost |
 			| autoTest CW_DE       | SF          | 10           | 8         | 5       | 12            | 4               | 7            | 0                  | 0             | 0               |
@@ -189,8 +182,8 @@ Feature: HDS Administration Menu Test-Suite
 			| Counter & Wall  |
 			| Flooring        |
 
-		@tc:2016 @clickthrough @admin
-	Scenario Outline: AM17_Verify_Admin_Design_Extras_Delete_Button_with_Accept_Alert_for_Flooring_and_CW(2)
+	@tc:2016 @clickthrough @admin
+	Scenario Outline: AM19_Verify_Admin_Design_Extras_Delete_Button_with_Accept_Alert_for_Flooring_and_CW(2)
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		When the Delete button is clicked for <ServiceOffering> Design Extra from the list
@@ -207,7 +200,7 @@ Feature: HDS Administration Menu Test-Suite
 	# Scenario Outline: AM19_Verify_Admin_Design_Extras_Open_ProdSearch_Modal
 	# 	Given HDS Home page is displayed
 	# 	And  Design Extras page link under Administration Menu is clicked for Counter and Wall service offering
-	# 	When the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page
+	# 	When Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page
 	#  When the product search button is clicked in the design Extra page
 	#  	# Then the Design Extra Item Selector Modal is displayed in the subscriber design extra page
 
@@ -217,23 +210,25 @@ Feature: HDS Administration Menu Test-Suite
 	Scenario: AM20_Verify_Admin_Design_Extras_Cancel_Button_for_Flooring_and_CW(2)
 		#Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
-		When the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page
-		When the Cancel button is clicked in the design Extra page
+		When Open button is clicked for a randomly selected design Extra in <ServiceOffering> Design Extras list page
+		When the Cancel button is clicked in the <ServiceOffering> design Extra page
 		Then the design extra editor panel is no longer displayed in the subscriber design extra page
 		Examples:
 			| ServiceOffering |
 			| Counter & Wall  |
 			| Flooring        |
 
+
+
 	#Design Extras - Open - Product Search
 	#67
-	@tc:2020 @clickthrough @bvt @admin
-	Scenario Outline: AM21_Verify_Admin_Design_Extras_Open_Spaces_Tree_for_Flooring_and_CW(2)
+	@tc:2020 @clickthrough @bvt
+	Scenario Outline: AM21.0_Verify_Admin_Design_Extras_Open_Spaces_Tree_for_Flooring_and_CW(2)
 		#Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
-		When the Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page
-		When Space tree for the subscriber is clicked to expand to next level
-		Then Space tree for next level is clicked to expand
+		When Open button is clicked for a randomly selected design Extra in <ServiceOffering> Design Extras list page
+		When Space tree for the subscriber is clicked to expand to next level in <ServiceOffering> Design Extras list page
+		Then Space tree for next level is clicked to expand in <ServiceOffering> Design Extras list page
 		Examples:
 			| ServiceOffering |
 			| Counter & Wall  |
@@ -260,5 +255,14 @@ Feature: HDS Administration Menu Test-Suite
 		Examples:
 			| SubscriberSettingsPageTab |
 			| Global Settings           |
+
+	## issue :  (Page.captureScreenshot): Unable to capture screenshot at last step
+	@tc:AM_210 @clickthrough @admin
+	Scenario: AM25_Verify_Pattern_Availability_page
+		## Given HDS Home page is displayed
+		Given Pattern Availability page link under Administration Menu is clicked
+		Then Pattern Availability page is loaded
+		Then Expand All button is clicked pattren images appear for every block
+		Then Collapse All button is clicked pattren images disappear for every block
 
 

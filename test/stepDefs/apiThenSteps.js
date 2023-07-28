@@ -7,6 +7,11 @@ Then(/^the (.+) api returns a success status-200$/, async function (api) {
   // 
 })
 
+Then(/^the (.+) api returns a success status-200 for (.+)$/, async function (api, str) {
+  await apiPage.validateApiResponseStatus(api)
+  // 
+})
+
 Then(/^initialize common params for api tests$/, async function (dt) {
   await apiPage.initializeParams(dt)
 })
