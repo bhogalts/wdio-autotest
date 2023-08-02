@@ -1,5 +1,5 @@
 @test
-Feature: HDS APIs Test Suite for community - floorplan - lot - buyer modules
+Feature: HDS APIs Test Suite for community - floorplan - lot - buyer APIs
     Feature Description "HDS API test scenarios"
 
     # #auth TOKEN expire after 120 min on production and QA, run this before any other test

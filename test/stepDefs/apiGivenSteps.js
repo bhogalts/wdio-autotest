@@ -277,15 +277,8 @@ Given(/^validate quotatbility status for (.+) scenario with given attributes$/, 
 
 Given(/^Quote_ServiceOfferings api is called to receive service offerings for lot_grid (.+) of a buyer for which quote can be created$/, async function (Lot_GRID) {
 
+
     await apiPage.getQuoteServiceOfferings('quote/ServiceOfferings', Lot_GRID)
-
-})
-
-
-Given(/^Creates a new CW design for an existing buyer using hds api with the given attributes$/, async function (dt) {
-
-    await apiPage.CW_DesignCreate('CWDesign/create', dt)
-
 })
 
 Given(/^CWDesign-AreaDetails api is called to get a list of all areas within a CW design (.+)$/, async function (designId) {
@@ -320,4 +313,14 @@ Given(/^CWDesign-AddOptionalArea api is called to Add Optional Area to a CW desi
 
 })
 
+Given(/^Creates a new CW design for an existing buyer using hds api with the given attributes$/, async function (dt) {
 
+    await apiPage.CW_DesignCreate('CWDesign/create', dt)
+
+})
+
+Given(/^HDS flooringdesign-ProductCategories API called to get Additional Items$/, async function () {
+
+    await apiPage.flooringdesign_ProductCategories('flooringdesign/ProductCategories')
+
+})

@@ -10,8 +10,8 @@ Feature: HDS API: Test Suite for the DMH
 
     # ## lifestyle/options 1- Endpoint does not return error 2- Lifestyle options are displayed on the HDS page
     # ## Have a new buyer who does not have any lifestyle options- # ## 2. Run the endpoint lifestyle\options # ## 3. Verify that the LSO are displayed # ## 4. Create a LSO quote"
-    # lifestyle\options
-    # @community
+    # ##lifestyle\options
+    # @community @wip
     # Scenario Outline: DMHAPI_02 Send Lifestyle options to new buyer
     #     #     ##Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
     #     Given create a community using hds-api
@@ -44,11 +44,11 @@ Feature: HDS API: Test Suite for the DMH
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
     #         | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
     #     Then the buyer api returns a success status-200
-    # # Given I am logged in to HDS as a Admin
-    # Given HDS Home page is displayed
-    # When Buyers page link under Design Center Menu is clicked
-    # When search the buyer using 'Comm DMHapi' community dropdown list
-    # Then Open the Buyer page to validate the details
+    #     # Given I am logged in to HDS as a Admin
+    #     Given HDS Home page is displayed
+    #     When Buyers page link under Design Center Menu is clicked
+    #     When search the buyer using 'Comm DMHapi' community dropdown list
+    #     Then Open the Buyer page to validate the details
 
 
     # ###CRN2023062727 LOT_GRID: 222547
@@ -197,7 +197,7 @@ Feature: HDS API: Test Suite for the DMH
             | 222612   | 427306   | 2                 |
         Then the quote-QuotabilityValidation api returns a success status-200
 
-    @api @dmh 
+    @api @dmh
     #Quote/ServiceOfferings
     Scenario Outline: API to return allowed service offerings for a buyer for which quote can be created
         Given Quote_ServiceOfferings api is called to receive service offerings for lot_grid <LOT_GRID> of a buyer for which quote can be created
@@ -215,7 +215,7 @@ Feature: HDS API: Test Suite for the DMH
         Given Creates a new CW design for an existing buyer using hds api with the given attributes
             | buyerBuilderReferenceNumber | DesignName   |
             | BRN222313                   | CW DSJul1601 |
-        Then the community api returns a success status-200
+        Then the CWDesign-create api returns a success status-200
 
     ##CWDesign/AreaDetails Api --  Returns a list of all areas within a CW design
     ##Precondition: Have a CW design which has standard, optional and alternate areas
@@ -224,7 +224,7 @@ Feature: HDS API: Test Suite for the DMH
     @api @dmh
     Scenario Outline: DMHAPI_11_CWDesign/AreaDetails Api returns a list of all areas within a CW design
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
-        Then the community api returns a success status-200
+        Then the CWDesign-AreaDetails api returns a success status-200
         Examples:
             | designId |
             | 96117    |
@@ -236,7 +236,7 @@ Feature: HDS API: Test Suite for the DMH
     @api @dm
     Scenario Outline: DMHAPI_12_CWDesign/AreaDetails Api returns error for non-existing CW design
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
-        Then the community api returns a success status-200
+        Then the CWDesign-AreaDetails api returns a success status-200
         Examples:
             | designId |
             | 9000     |
@@ -252,7 +252,7 @@ Feature: HDS API: Test Suite for the DMH
     @api @dmh
     Scenario Outline: DMHAPI_13_CWArea/OptionalZones Get DTOs - Run for an area with valid DTOs
         Given CWDesign-OptionalZones api is called to get a list of all DTOs for the area <designAreaId>
-        Then the community api returns a success status-200
+        Then the CWDesign-OptionalZones api returns a success status-200
         Examples:
             | designAreaId |
             | 93444        |
@@ -260,7 +260,7 @@ Feature: HDS API: Test Suite for the DMH
     @api @dmh
     Scenario Outline: DMHAPI_14_CWArea/OptionalZones Get DTOs - Optional area DTOs and mix of available and unavailable DTOs
         Given CWDesign-OptionalZones api is called to get a list of all DTOs for the area <designAreaId>
-        Then the community api returns a success status-200
+        Then the CWDesign-OptionalZones api returns a success status-200
         Examples:
             | designAreaId |
             | 93523        |
@@ -268,7 +268,7 @@ Feature: HDS API: Test Suite for the DMH
     @api @dmh
     Scenario Outline: DMHAPI_15_CWArea/OptionalZones Get DTOs - Alternate area DTOs DTOs
         Given CWDesign-OptionalZones api is called to get a list of Alternate area DTOs for the area <designAreaId>
-        Then the community api returns a success status-200
+        Then the CWDesign-OptionalZones api returns a success status-200
         Examples:
             | designAreaId |
             | 93448        |
@@ -276,7 +276,7 @@ Feature: HDS API: Test Suite for the DMH
     @api @dmh
     Scenario Outline: DMHAPI_16_CWArea/OptionalZones Get DTOs - Alternate area DTOs DTOs
         Given CWDesign-OptionalZones api is called to get a list of mix of active and inactive DTOs for the area <designAreaId>
-        Then the community api returns a success status-200
+        Then the CWDesign-OptionalZones api returns a success status-200
         Examples:
             | designAreaId |
             | 93445        |
@@ -284,20 +284,26 @@ Feature: HDS API: Test Suite for the DMH
     @api @dmh
     Scenario Outline: DMHAPI_17_CWArea/OptionalZones Get DTOs - Run for an area with no DTOs
         Given CWDesign-OptionalZones api is called to validate no DTO is retured for the area <designAreaId>
-        Then the community api returns a success status-200
+        Then the CWDesign-OptionalZones api returns a success status-200
         Examples:
             | designAreaId |
             | 93441        |
 
-
     # {{url}}CWDesign/AddOptionalArea endpoint
     # Precondition: Have a CW design which has at least one optional area available to add.
-    # Note: the design may be re-used, create a new CW design when run out of opt areas
+    ##| 1107385 | 95994
     @api @dmh @wip
     Scenario Outline: DMHAPI_18_Add_an_optional_area_to_a_CW_design
         Given CWDesign-AddOptionalArea api is called to Add Optional Area to a CW design
-            | areaId  | designId |
-            | 1107385 | 95994    |
-        Then the community api returns a success status-200
+            | areaID   | designId |
+            | 11073005 | 959904   |
+        Then the CWDesign-AddOptionalArea api returns a success status-200
+
+
+    @api @dmh @wip1
+    Scenario Outline: DMHAPI_20_flooringdesign/ProductCategories HDS Product Category API for Additional Item
+        Given HDS flooringdesign-ProductCategories API called to get Additional Items
+        Then the flooringdesign-ProductCategories api returns a success status-200
+        
 
 
