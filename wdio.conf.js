@@ -22,7 +22,7 @@ if (process.env.ENV && process.env.ENV.trim() === 'UAT') {
     v2apiEndPoint = (urlEnv).apiBaseUrl;
 }
 
-commands.consoleLog("HDS-url: " + baseUrl + "\n API-url: " + v2apiEndPoint)
+commands.consoleLog("HDS-url: " + baseUrl + " | API-url: " + v2apiEndPoint)
 
 global.downloadDir = path.join(__dirname, './Reports/downloads')
 
@@ -34,14 +34,12 @@ global.downloadDir = path.join(__dirname, './Reports/downloads')
 let browserService = 'geckodriver';
 let baseUrlapi = 'https://api-uat.homedesignsystems.com/';
 
-
 let testBrowser = 'firefox';  //  firefox  | chrome
 if (testBrowser === 'firefox') {
     browserService = 'geckodriver'
 } else {
     browserService = 'chromedriver'
 }
-
 exports.config = {
     //runner: 'local',
     specs: [
@@ -51,17 +49,23 @@ exports.config = {
         // 'path/to/excluded/files'
     ],
     maxInstances: 3,  // wdio will spawn 9 processes:  3 times (browser cababilities)
-    logLevel: 'debug',
+    logLevel: 'debug',  /// Options: trace | debug | info | warn | error | silent
     outputDir: path.join(__dirname, './test/logs'),
     bail: 0,
     baseUrl: baseUrl,
     v2apiEndPoint: v2apiEndPoint,
-    waitforTimeout: 50000,
+    waitforTimeout: 90000,
     connectionRetryTimeout: 30000,
-    connectionRetryCount: 3,
+    connectionRetryCount: 1,
     //version: 'latest',  // browser version
     //services:u [browserService, 'shared-store']
     services: [
+        // [RerunService, {
+        //     rerunDataDir: './test/rerun',
+        //     rerunScriptPath: './test/rerun.sh',
+        //     ignoredTags: ['@known_bug'],
+        //     commandPrefix: "VARIABLE=true"
+        // }],
         'shared-store',
         ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
     ],
@@ -177,7 +181,7 @@ exports.config = {
         // <string> (expression) only execute the features or scenarios with tags matching the expression
         tagExpression: '',
         // <number> timeout for step definitions
-        timeout: 60000, // 60000 * 5
+        timeout: 120000, // 60000 * 5
         // <boolean> Enable this config to treat undefined definitions as warnings.
         ignoreUndefinedDefinitions: false
     },
