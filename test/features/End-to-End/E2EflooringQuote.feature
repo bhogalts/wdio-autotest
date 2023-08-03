@@ -126,17 +126,17 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes in datatable
-			| Homesite_Address | Address2              | City          | Lot_No | Lot_No_Suffix |
-			| site_add         | Sector_321, add2 line | HOlly Springs | LRN    | sfx           |
+			| Homesite_Address | Address2               | City          | Lot_No | Lot_No_Suffix |
+			| site_add         | Sector 32, Nector Add2 | Holly Springs | LRN    | sfx           |
 		Examples:
 			| dummy_Community_Id |
-			| 3912               |
+			| 4507               |
 
 	#CREATE BUYER
 	@E2E @EE09 @bvt
-	Scenario Outline: EE09_Create_New_Buyer_And_Design_Scenario_In_Flooring
+	Scenario Outline: EE09_Create_New_Buyer_For_The_Lot
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
-		Then a new Buyer is created with corresponding attributes in datatable
+		Then a new Buyer is created with given attributes in datatable
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName | BaseHomePrice | BuyerType  | CompleteByDate |
 			| auto       | Byr       | --           | --             | plan89   | 400000        | Home Buyer | 10/11/2023     |
 		Examples:

@@ -468,22 +468,24 @@ class AxiosAPI {
 
    }
 
-   async validateApiResponseStatus(api) {
+   async validateApiResponseStatus(api, status = 200) {
       // consoleLog(api + " apiResponseStatus: " + await getSharedStore('apiResponseStatus'))
 
-      if (await getSharedStore('apiResponseStatus') == 200) {
-         await expectStatusToBeOK(await getSharedStore('apiResponseStatus'), 200)  // 200 OK
+      status = parseInt(status);
+
+      if (await getSharedStore('apiResponseStatus') == status) {
+         await expectStatusToBeOK(await getSharedStore('apiResponseStatus'), status)  // 200 OK
          //await markAPITestPassed(api + ' api status ' + await getSharedStore('apiResponseStatus'))
       }
       else if (await getSharedStore('apiResponseStatus') == 199)
          await markAPITestPassed("TOKEN api skipped")
       else if (await getSharedStore('apiResponseStatus') >= 400)
          await markAPITestFailed(api + " response status " + await getSharedStore('apiResponseStatus'))
-      else {
-         await markAPITestPassed(api + " response status:" + await getSharedStore('apiResponseStatus'))
-      }
+      // else {
+      //    await markAPITestPassed(api + " response status:" + await getSharedStore('apiResponseStatus'))
+      // }
 
-      consoleLog(api + " apiResponseStatus: " + await getSharedStore('apiResponseStatus') + " | step completed")
+      //consoleLog(api + " apiResponseStatus: " + await getSharedStore('apiResponseStatus') + " | step completed")
 
    }
 
@@ -1520,11 +1522,9 @@ class AxiosAPI {
 
    }
 
-   async CW_DesignAddOptionalArea(url = 'CWDesign/AddOptionalArea', dt) {
+   async CW_DesignAddOptionalArea(url = 'CWDesign/AddOptionalArea', areaId, designId) {
       try {
-         const rows = dt.hashes();
-
-         consoleLog("rows: " + stringify(rows))
+         // const rows = dt.hashes();
 
          const callConfig = {
             headers: {
@@ -1533,8 +1533,8 @@ class AxiosAPI {
          };
 
          const response = await axios.post(config.v2apiEndPoint + url, {
-            "areaID": rows[0].areaID,
-            "designId": rows[0].designId
+            "areaID": areaId,
+            "designId": designId
          },
             callConfig
          )

@@ -70,7 +70,7 @@ Then(/^a new homesite is created with the given attributes in datatable$/, async
   await communityMgmtPage.createHomesite(dt)
 });
 
-Then(/^a new Buyer is created with corresponding attributes in datatable$/, async function (dt) {
+Then(/^a new Buyer is created with given attributes in datatable$/, async function (dt) {
   await communityMgmtPage.createNewBuyer(dt)
 });
 

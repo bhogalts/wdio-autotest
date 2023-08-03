@@ -2,8 +2,8 @@ import { Then } from "@cucumber/cucumber";
 import apiPage from "../pageobjects/hds.api";
 
 
-Then(/^the (.+) api returns a success status-200$/, async function (api) {
-  await apiPage.validateApiResponseStatus(api)
+Then(/^the (.+) api returns a success status-(.+)$/, async function (api, status) {
+  await apiPage.validateApiResponseStatus(api, status)
   // 
 })
 

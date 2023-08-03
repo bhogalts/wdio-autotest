@@ -307,9 +307,9 @@ Given(/^CWDesign-OptionalZones api is called to get a list of mix of active and 
 
 })
 
-Given(/^CWDesign-AddOptionalArea api is called to Add Optional Area to a CW design$/, async function (dt) {
+Given(/^CWDesign-AddOptionalArea api is called to Add Optional Area Id (.+) to a CW design Id (.+)$/, async function (areaId, designId) {
 
-    await apiPage.CW_DesignAddOptionalArea('CWDesign/AddOptionalArea', dt)
+    await apiPage.CW_DesignAddOptionalArea('CWDesign/AddOptionalArea', areaId, designId)
 
 })
 

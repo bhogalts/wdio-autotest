@@ -870,7 +870,6 @@ class CommunityMgmt extends BasePage {
 
             }
 
-
             consoleLog("index " + index)
 
         }
@@ -893,7 +892,7 @@ class CommunityMgmt extends BasePage {
         // await pauseBrowser(1000);
         await waitAndClick(await this.cmdSaveBtn, "Save button");
         await pauseBrowser(2000); // reqd to get screenshot of the green alert div
-        await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessAlert")
+        await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessDiv")
 
         await sendKeyStroke("Escape")
 
@@ -1500,12 +1499,13 @@ class CommunityMgmt extends BasePage {
         //  await pauseBrowser(1000)
         await waitForDisappear(await this.LoadingGif)
 
-        const randNum = this.randomNum(1000); /// for three digit num
+        const randNum = this.randomNum(10000); /// for three digit num
 
         await sendKeys(await this.homesiteAddTxtbx, rows[0].Homesite_Address + ' ' + randNum, 'Homesite_Address')
         await sendKeys(await this.homesiteAdd2Txtbx, rows[0].Address2, 'Homesite_Address2')
         await sendKeys(await this.homesiteLotNoTxtbx, rows[0].Lot_No + randNum, 'Lot_Number')  /// LRN683
         await sendKeys(await this.homesiteLotSuffixTxtbx, rows[0].Lot_No_Suffix, 'Lot_No_Suffix')
+
         await this.saveData();
         //await browser.sharedStore.get('CommunityName')
         //await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span))
@@ -1516,12 +1516,13 @@ class CommunityMgmt extends BasePage {
     }
 
     async createNewBuyer(dt) {
+
         let rows = dt.hashes();
         // const randTxt = this.randText();
-        const lastname = rows[0].Last_Name + '_' + this.randText();
-        //await browser.sharedStore.set('CommunityName', "apo_E2Efloor autotest 20230712")
+        const lastname = rows[0].Last_Name + this.randText();
+        // await setSharedStore('CommunityName', "kdp_E2Efloor autotest 20230731")
         // try {
-        await sendKeys(await this.buyerFirstNameTxtbx, getDummyName() + rows[0].First_Name, "Buyer_First_Name")
+        await sendKeys(await this.buyerFirstNameTxtbx, getDummyName() + ' ' + rows[0].First_Name, "Buyer_First_Name")
         await sendKeys(await this.buyerLastNameTxtbx, lastname, "Buyer_LastName")
 
         console.log("createNewBuyer() ------ shared community name: " + await getSharedStore('CommunityName'))
@@ -1529,7 +1530,7 @@ class CommunityMgmt extends BasePage {
         if (await getSharedStore('CommunityName'))
             await selectByTxt(await this.buyerCommunityDd, await getSharedStore('CommunityName'), "Buyer Community")
         else {
-            await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span))
+            await setSharedStore('CommunityName', await getTextOfElement(await this.commContenth2span))
             await selectByTxt(await this.buyerCommunityDd, await getSharedStore('CommunityName'), "Buyer Community")
         }
         //await selectByTxt(await this.buyerCommDesignerDd, rows[0].DesignerName, "Buyer Community Designer")
@@ -1549,13 +1550,19 @@ class CommunityMgmt extends BasePage {
         await sendKeys(await this.buyerBaseHomePriceTxtBx, rows[0].BaseHomePrice, "BaseHomePrice")
         await sendKeys(await this.buyerDesignCompleteByDateTxtBx, rows[0].CompleteByDate, "DesignCompleteByDate")
 
-        await browser.sharedStore.set('buyerName', rows[0].First_Name + ' ' + lastname) //autoTest Byr_asdf
+        await setSharedStore('buyerName', rows[0].First_Name + ' ' + lastname) //autoTest Byr_asdf
 
+        await this.saveBuyer();
+
+
+    }
+
+    async saveBuyer() {
 
         await waitAndClick(await this.cmdSaveBtn, "Save button - buyer");
-        // } catch (err) {
-        //     console.error(err)
-        // }
+
+        //await waitUntilElementIsDisplayed(await commLocators.greenMessageDiv, "greenMessageDiv")
+        await expectToBeDisplayed(await commLocators.greenMessageDiv, "greenMessageDiv")
 
     }
 

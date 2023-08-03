@@ -510,6 +510,9 @@ export default {
     get homesiteLotSuffixTxtbx() {
         return $("#unlinked-suffix");
     },
+    get greenMessageDiv() {
+        return $("#_ctl0_body_pnlMessage");
+    },
 
     get buyerFirstNameTxtbx() {
         return $("#_ctl0_body_txtBuyerFirstName");

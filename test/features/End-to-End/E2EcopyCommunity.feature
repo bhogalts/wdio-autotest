@@ -91,9 +91,9 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 
 	#CREATE BUYER
 	@E2E @EEC @copyAction @bvt
-	Scenario Outline: EEC_11_Create_New_Buyer_And_Design_Scenario
+	Scenario Outline: EEC_11_Create_New_Buyer
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
-		Then a new Buyer is created with corresponding attributes in datatable
+		Then a new Buyer is created with given attributes in datatable
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName              | BaseHomePrice | BuyerType  | CompleteByDate |
 			| Autocopy   | Byr       | Keelea Krear | --             | AutoCommunity_Source_ | 480000        | Home Buyer | 10/11/2023     |
 
