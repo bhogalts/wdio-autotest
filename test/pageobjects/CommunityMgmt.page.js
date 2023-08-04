@@ -561,6 +561,7 @@ class CommunityMgmt extends BasePage {
     get homesiteAddTxtbx() {
         return $("#requiredAddress");
     }
+
     get homesiteAdd2Txtbx() {
         return $("#unlinked-address2");
     }
@@ -893,7 +894,7 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.cmdSaveBtn, "Save button");
         await pauseBrowser(2000); // reqd to get screenshot of the green alert div
         await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessDiv")
-
+        await expectToBeDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessDiv")
         await sendKeyStroke("Escape")
 
     }
@@ -904,8 +905,8 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.aSaveBtn, "Save button");
         await pauseBrowser(2000); // reqd to get screenshot of the green alert div
         await waitUntilElementIsDisplayed(await this.greeSuccessMsgAlert, "GreenSuccessAlert")
-
-        await pauseBrowser(1000);
+        await expectToBeDisplayed(await this.greeSuccessMsgAlert, 'greenSuccessMessage')
+        //await pauseBrowser(1000);
         await sendKeyStroke("Escape")
 
     }
@@ -1011,8 +1012,9 @@ class CommunityMgmt extends BasePage {
     async floorPlanSetup(dt) {
         await waitAndClick(await this.comNewBtn, "NewFloorPlan Button")
         let rows = dt.hashes();
-        await sendKeys(await this.floorPlanNoTxtBx, rows[0].Floor_Plan_No)
-        await sendKeys(await this.floorPlanNameTxtBx, rows[0].Floor_Plan_Name)
+        const randNm = this.randomNum()
+        await sendKeys(await this.floorPlanNoTxtBx, rows[0].Floor_Plan_No + randNm)
+        await sendKeys(await this.floorPlanNameTxtBx, rows[0].Floor_Plan_Name + randNm)
         await sendKeys(await this.floorPlanSqrFootTxtBx, rows[0].Floor_Plan_SF)
         await waitAndClick(await this.aSaveBtn, "Save button")
 
@@ -1500,7 +1502,7 @@ class CommunityMgmt extends BasePage {
         await waitForDisappear(await this.LoadingGif)
 
         const randNum = this.randomNum(10000); /// for three digit num
-
+        await sendKeys(await commLocators.homesiteUnitTxtbx, rows[0].Unit, "homesiteUnit") ///lu23 4 char allowed
         await sendKeys(await this.homesiteAddTxtbx, rows[0].Homesite_Address + ' ' + randNum, 'Homesite_Address')
         await sendKeys(await this.homesiteAdd2Txtbx, rows[0].Address2, 'Homesite_Address2')
         await sendKeys(await this.homesiteLotNoTxtbx, rows[0].Lot_No + randNum, 'Lot_Number')  /// LRN683
@@ -1860,12 +1862,20 @@ class CommunityMgmt extends BasePage {
     async clickCreateQuoteBtn(cwQuote = false) {
         try {
             //console.log(await browser.sharedStore.get('roomValuesComputedTotal'))
-            await waitAndClick(await homeLocators.btnCreateQuote, "CreateQuote button");
-            await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
-            if (!cwQuote)
-                await expectToHaveTitle("Flooring Selector - HDS");
-            else
-                await expectToHaveTitle("Counter & Wall Scenario Editor - HDS");
+            if (await (await homeLocators.btnCreateQuote).isDisplayed()) {
+                await waitAndClick(await homeLocators.btnCreateQuote, "CreateQuote button");
+                await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
+
+                if (!cwQuote)
+                    await expectToHaveTitle("Flooring Selector - HDS");
+                else
+                    await expectToHaveTitle("Counter & Wall Scenario Editor - HDS");
+
+            } else if (await (await commLocators.btnQuotability).isDisplayed()) {
+                await waitAndClick(await commLocators.btnQuotability, "Show Quotability Status button");
+            } else {
+                await markTestFailed('CreateQuoteBtn or btnQuotability not displayed')
+            }
 
         } catch (error) {
             console.log(error);

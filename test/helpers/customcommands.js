@@ -488,7 +488,7 @@ module.exports = {
         }
     },
 
-    expectToBeDisplayed: async function (element, elementLabel) {
+    expectToBeDisplayed: async function (element, elementLabel = '') {
         try {
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
             await expect(element).toBeDisplayed();

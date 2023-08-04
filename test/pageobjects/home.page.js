@@ -2669,7 +2669,7 @@ class HomePage extends BasePage {
 
   async clickingOnCatalogs() {
     await waitAndClick(await this.catalogs, "Catalogs");
-  } 
+  }
 
   async clickingOnEditButtonInCatalogList() {
     await waitAndClick(await this.editButton2, "Edit button");
@@ -2999,7 +2999,6 @@ class HomePage extends BasePage {
   }
 
   async clickingOnHomesiteSetupDC() {
-    await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await this.homesiteSetupDC, "homesite Setup DC");
   }
 
@@ -4497,59 +4496,26 @@ class HomePage extends BasePage {
 
   async addgroutandProduct(dt) {
     try {
-      if (await isElmDisplayed(await commLocator.quotabilityMessageRed)) {
-        if (await (await commLocator.GatheringKitchenLink).isDisplayed())
-          await waitAndClick(await commLocator.GatheringKitchenLink, "GatheringKitchenLink")
+      if (await (await commLocator.quotabilityMessageRed).isDisplayed()) {
 
-        if (await (await commLocator.KitchenBacksplashStd).isDisplayed())
+        if (await (await commLocator.GatheringKitchenLink).isDisplayed()) {
+          await waitAndClick(await commLocator.GatheringKitchenLink, "GatheringKitchenLink")
+          await this.groutColorApplication('GatheringKitchenLink');
+        }
+
+        if (await (await commLocator.KitchenBacksplashStd).isDisplayed()) {
           await waitAndClick(await commLocator.KitchenBacksplashStd, "KitchenBacksplash Std link")
 
-        await pauseBrowser(1000)
-        await waitForDisappear(await homeLocators.LoadingGif)
-        await waitAndClick(await commLocator.searchTrimBtn, "searchTrim button");
+          await this.groutColorApplication('KitchenBacksplashStd');
+        }
 
-        await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
-        //await pauseBrowser(2000) // reqd
-        await waitForDisappear(await commLocator.searchLoadingDiv)
-        if (await (await commLocator.product2RdBtn).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 2 }))
-          await waitAndClick(await commLocator.product2RdBtn, "select product in Modal");
+        if (await (await commLocator.Bath2TubSurroundsto7AFF).isDisplayed()) {
+          await waitAndClick(await commLocator.Bath2TubSurroundsto7AFF, "Bath2TubSurroundsto7AFF Std link")
 
-        if (await isElmDisplayed(await commLocator.buttonApplySearch))
-          await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch")
-
-        await waitAndClick(await commLocator.searchZoneBtn, "searchTrim button");
-
-        await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
-        await waitForDisappear(await commLocator.searchLoadingDiv)
-
-        await pauseBrowser(1000)
-        await waitForDisappear(await commLocator.searchLoadingDiv)
-        if (await (await commLocator.product7RdBtn).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 2 }))
-          await waitAndClick(await commLocator.product7RdBtn, "select product in Modal");
-
-        if ((await commLocator.buttonApplySearch).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 4 }))
-          await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch")
-
-        await waitAndClick(await commLocator.selectGroutBtn, "selectGrout button")
-        await waitAndClick(await commLocator.groutSearchButton, "search Grout button in Modal")
-        await waitForDisappear(await commLocator.searchLoadingDiv)
-        await waitAndClick(await commLocator.GroutSelection, "select second Grout color")
-
-        if (await (await commLocator.trimInchesTxt).isDisplayed())
-          await sendKeys(await commLocator.trimInchesTxt, "6", "trimInches value")
-        else
-          await sendKeys(await commLocator.trimInches2Txt, "12", "trimInches value")
-
-        await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
-
-        await waitAndClick(await commLocator.SC_overviewLink, "SC_Overview link")
-        await pauseBrowser(1000);
-        await waitForDisappear(await homeLocators.LoadingGif)
-
-        await this.storeCWScerioValues();
+          await this.groutColorBath2Tub('Bath2TubSurroundsto7AFF');
+        }
 
         console.log('CWScenrioName', await browser.sharedStore.get('CWScenrioName'))
-
         await markTestPassed("CW scenario")
 
       } else {
@@ -4558,6 +4524,83 @@ class HomePage extends BasePage {
     } catch (error) {
       console.error(error);
     }
+  }
+
+  async groutColorBath2Tub() {
+    await pauseBrowser(1000);
+    await waitForDisappear(await homeLocators.LoadingGif);
+    await selectBytheIndex(await commLocator.prodZone01dd, 1)
+    // select color for ZONE 01
+    await this.selectGroutColor()
+
+    await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
+
+    await waitAndClick(await commLocator.SC_overviewLink, "SC_Overview link")
+    await pauseBrowser(1000);
+    await waitForDisappear(await homeLocators.LoadingGif)
+
+    await this.storeCWScerioValues();
+  }
+
+  async groutColorApplication(application) {
+
+    await pauseBrowser(1000);
+    await waitForDisappear(await homeLocators.LoadingGif);
+    await waitAndClick(await commLocator.searchTrimBtn, "searchTrim button");
+
+    await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
+    await waitForDisappear(await commLocator.searchLoadingDiv);
+    await pauseBrowser(1000) // reqd
+
+    if (await (await commLocator.product2RdBtn).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 4 })) {
+      await waitAndClick(await commLocator.product2RdBtn, "select product in Modal");
+      // await pauseBrowser(2000);
+      // consoleLog("productColor7dd displayed: " + await (await commLocator.productColor9dd).isDisplayed())
+
+      await selectBytheIndex(await commLocator.productColor9dd, 1)
+    }
+    if (await isElmDisplayed(await commLocator.buttonApplySearch))
+      await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch");
+
+    if (await (await commLocator.prodColorDD).isDisplayed())
+      await selectBytheIndex((await commLocator.prodColorDD), 1)
+
+    await waitAndClick(await commLocator.searchZoneBtn, "searchTrim button");
+
+    await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
+    await waitForDisappear(await commLocator.searchLoadingDiv);
+
+    await pauseBrowser(1000);
+    await waitForDisappear(await commLocator.searchLoadingDiv);
+    if (await (await commLocator.product7RdBtn).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 4 }))
+      await waitAndClick(await commLocator.product7RdBtn, "select product in Modal");
+
+    if ((await commLocator.buttonApplySearch).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 4 }))
+      await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch");
+
+    await this.selectGroutColor();
+
+    if (await (await commLocator.trimInchesTxt).isDisplayed())
+      await sendKeys(await commLocator.trimInchesTxt, "6", "trimInches value");
+
+    else
+      await sendKeys(await commLocator.trimInches2Txt, "12", "trimInches value");
+
+    await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
+
+    await waitAndClick(await commLocator.SC_overviewLink, "SC_Overview link")
+    await pauseBrowser(1000);
+    await waitForDisappear(await homeLocators.LoadingGif)
+
+    await this.storeCWScerioValues();
+
+  }
+
+  async selectGroutColor() {
+    await waitAndClick(await commLocator.selectGroutBtn, "selectGrout button");
+    await waitAndClick(await commLocator.groutSearchButton, "search Grout button in Modal");
+    await waitForDisappear(await commLocator.searchLoadingDiv);
+    await waitAndClick(await commLocator.GroutSelection, "select second Grout color");
   }
 
   async storeCWScerioValues() {

@@ -83,8 +83,8 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes in datatable
-			| Homesite_Address | Address2             | City          | Lot_No | Lot_No_Suffix |
-			| site_add         | Sector 36, add2 line | Holly Springs | LOT123 | sfx           |
+			| Unit | Homesite_Address | Address2               | City          | Lot_No | Lot_No_Suffix |
+			| LU23 | site_add         | Sector 77, Victor add2 | Holly Springs | LOT00  | sfx           |
 		Examples:
 			| dummy_Community_Id |
 			| 3912               |
@@ -95,11 +95,12 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with given attributes in datatable
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName              | BaseHomePrice | BuyerType  | CompleteByDate |
-			| Autocopy   | Byr       | Keelea Krear | --             | AutoCommunity_Source_ | 480000        | Home Buyer | 10/11/2023     |
+			| Auto       | Byr       | Keelea Krear | --             | AutoCommunity_Source_ | 480000        | Home Buyer | 10/11/2023     |
+
 
 	#CREATE Flooring_Design_Scenario
 	@E2E @EEC @copyAction @bvt
-	Scenario Outline: EEC_12_Create_Flooring_Design_Scenario_And_Quote
+	Scenario Outline: EEC_12_Create_Flooring_Design_Scenario
 		Given Flooring Design Scenario page is open for the Buyer
 		When a new flooring design scenario is created with given attributes in datatable
 			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio | createOptionalRooms |
@@ -119,6 +120,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| bathroom  | bathroomArea |
 			| bedroom   | bedroom1Area |
 			| kitchen   | kitchenArea  |
+
 		When The create quote button is clicked in the Scenario overview page
 		Then verify the amount for the rooms are correct in the calculator breakdown
 

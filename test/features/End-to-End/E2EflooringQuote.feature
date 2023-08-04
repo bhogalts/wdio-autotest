@@ -36,7 +36,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| Pad          | 1.50          |
 		#When EdgeType_Tab is clicked and 1-4inch Round edge_type option is selected
 		Then Save the Standard Products to the community
-		When Community Flooring Group Setup Page under Communities is opened and Saved
+		Then Community Flooring Group Setup Page under Communities is opened and Saved
 		Examples:
 			| community_name        |
 			| apitest_CRN2023062819 |
@@ -48,7 +48,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When New floor plan for the community is created and Save with the given attributes in datatable
 			| Floor_Plan_No | Floor_Plan_Name | Floor_Plan_SF |
-			| 1111          | FLPlan_11       | 2400          |
+			| 2023          | FP_             | 2400          |
 		When Rooms button is clicked and given attributes in datatable are added to the floor plan
 			| Rooom_Name | Sqr_Footage |
 			| Bedroom    | 500         |
@@ -126,8 +126,8 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes in datatable
-			| Homesite_Address | Address2               | City          | Lot_No | Lot_No_Suffix |
-			| site_add         | Sector 32, Nector Add2 | Holly Springs | LRN    | sfx           |
+			| Unit | Homesite_Address | Address2               | City          | Lot_No | Lot_No_Suffix |
+			| LU23 | site_add         | Sector 32, Nector Add2 | Holly Springs | LRN    | su           |
 		Examples:
 			| dummy_Community_Id |
 			| 4507               |
@@ -142,6 +142,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Examples:
 			| dummy_Community_Id |
 			| 3854               |
+
 	#CREATE Design_scenrio
 	@E2E @EE09 @bvt
 	Scenario Outline: EE10_Create_New_Floring_Design_Scenario_For_The_Buyer

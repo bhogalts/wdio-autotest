@@ -207,7 +207,7 @@ export default {
     },
     get flooringTakeOffLnk() {
         return $("#_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff")
-       // return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff']")
+        // return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff']")
     },
     get flooringTakeOffStr() {
         return ("//a[@id='_ctl0_body_lvData_ctrlxx_lnkFlooringTakeOff']")
@@ -701,9 +701,13 @@ export default {
     get btnQuotability() { return $("#btnQuotability") },
     get GatheringKitchenLink() { return $("//span[@data-bind='text: Name'][normalize-space()='GatheringKitchen']") },
     get KitchenBacksplashStd() { return $("//span[normalize-space()='Kitchen Backsplash (standard)']") },
+    get Bath2TubSurroundsto7AFF() { return $("//span[@data-bind='text: Name'][normalize-space()='Bath 2 Tub Surrounds to 7 AFF']") },
 
     get quotabilityMessageRed() { return $("//div[@class='row grayed']//ul[@class='quotability-message']//li[1]") },
+    get prodColorDD() { return $("(//select[@class='form-control-inline input-sm'])[1]") },
 
+
+    get prodZone01dd() { return $("(//select[contains(@data-bind,'')])[6]") },
 
     get selectGroutBtn() { return $("//button[normalize-space()='Select Grout']") },
     get groutSearchButton() { return $("#grout-search-button") },
@@ -714,6 +718,7 @@ export default {
     get searchZoneBtn() { return $("(//button[@title='Search'])[2]") },
     get searchProductsBtn() { return $("a[id='tabSearchProducts'] span[class='glyphicon glyphicon-search']") }, // Q search btn, click
     get product2RdBtn() { return $("(//input[@name='optSearchRadio'])[7]") },  /// [2]
+    get productColor9dd() { return $("(//select[@class='form-control-inline input-sm'])[9]") },
     get product7RdBtn() { return $("(//input[@name='optSearchRadio'])[3]") },
     get searchLoadingDiv() { return $("div[id='modalDetailSearch'] div[class='search-loading']") },
     get buttonApplySearch() { return $("//button[@id='buttonApplySearch']//span[@class='glyphicon glyphicon-ok']") },
