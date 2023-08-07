@@ -3545,7 +3545,7 @@ class HomePage extends BasePage {
 
     if (!(await urlContainStr("dm__standard_product_editor"))) {
 
-     consoleLog('setValueToCommunities(): ' + await getSharedStore("commTitleSmall"));
+      consoleLog('setValueToCommunities(): ' + await getSharedStore("commTitleSmall"));
       let strComm = await getSharedStore("commTitleSmall");
 
       if (strComm) {
@@ -5006,12 +5006,22 @@ class HomePage extends BasePage {
     await pauseBrowser(500);
     await waitForDisappear(await this.loadingTakeOffs);
 
-    await waitExtraAndClick(await this.copyCWArea, "Copy CW area in CW structure", EXTRA_WAIT_FOR_TIMEOUT);
+    await setSharedStore("isCWareaCcopyBtnEnabled", await (await $("(//button[@title='Copy Counter & Wall Area'])[1]").isEnabled()))
+    if (await (await $("(//button[@title='Copy Counter & Wall Area'])[1]").isEnabled()))
+      await waitExtraAndClick(await this.copyCWArea, "Copy CW area in CW structure", EXTRA_WAIT_FOR_TIMEOUT);
+    else {
+      //consoleLog("disbled: true")
+      markTestFailed("Copy CW area in CW structure is disabled")
+    }
 
   }
 
   async validateCopyAreaModalIsDisplayed() {
-    await expectToBeDisplayed(await this.copyAreaModal, "copy Area Modal");
+    if (await getSharedStore("isCWareaCcopyBtnEnabled"))
+      await expectToBeDisplayed(await this.copyAreaModal, "copy Area Modal");
+    else {
+      consoleLog("isCWareaCcopyBtnEnabled is false -  CopyModalNotClicked")
+    }
   }
 
   async validateAllTheRoomsAreExpanded() {
@@ -5361,7 +5371,7 @@ class HomePage extends BasePage {
         HDS_product_name = await getTextOfElement(elm, tan_teakPrdName + " Product label")
 
         if (HDS_product_name != 'element_not_existing') {
-          
+
           elm = await getWebElement(homeLocators.tan_teakPrdRd, product)
           await setSharedStore("HDS_product_name", HDS_product_name)
 

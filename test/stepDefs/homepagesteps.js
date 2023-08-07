@@ -1,5 +1,5 @@
 import { Given, When, Then } from "@cucumber/cucumber";
-import { pauseBrowser, expectToHaveTitle, urlContainStr } from "../helpers/customcommands";
+import { pauseBrowser, expectToHaveTitle, urlContainStr, consoleLog, getSharedStore } from "../helpers/customcommands";
 import buyersPage from "../pageobjects/buyers.page";
 import buyersReportsPage from "../pageobjects/buyers.reports.page";
 import HomePage from "../pageobjects/home.page";
@@ -71,7 +71,11 @@ Then(/^Edge Types Edit Modal displayed$/, async function () {
 })
 
 Then(/^Close (.+) Modal$/, async function (modal) {
-    await HomePage.CloseTheModal(modal);
+    if (await getSharedStore("isCWareaCcopyBtnEnabled"))
+        await HomePage.CloseTheModal(modal);
+    else {
+        consoleLog("isCWareaCcopyBtnEnabled is false -  CloseTheModalNotPerformed")
+    }
 })
 
 Then(/^Close (.+) modal pop-up$/, async function (modal) {
