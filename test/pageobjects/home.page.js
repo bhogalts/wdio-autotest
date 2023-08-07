@@ -3541,25 +3541,28 @@ class HomePage extends BasePage {
     }
   }
 
-
   async searchAndOpenCommunity(communityName) {
 
     if (!(await urlContainStr("dm__standard_product_editor"))) {
 
-      let strComm = await getSharedStore("commTitleSmall")
-      //consoleLog('setValueToCommunitiesSearchBox(): ' + strComm);
-      if (strComm)
+     consoleLog('setValueToCommunities(): ' + await getSharedStore("commTitleSmall"));
+      let strComm = await getSharedStore("commTitleSmall");
+
+      if (strComm) {
         await sendKeys(await this.searchBox, strComm, strComm);
+      }
       else {
         let dayMonth = getDateMonth()  // get the community created today using copyUtility
         await sendKeys(await this.searchBox, dayMonth, dayMonth);
       }
+
       await waitAndClick(await this.searchGo, "search go");
+
       if (await (await homeLocators.openButton2west).isDisplayed())
         await waitAndClick(await homeLocators.openButton2west, "open button");
       else {
-        await sendKeysSetValue(await this.searchBox, getReqdMonthShort());
-        await waitAndClick(await this.searchGo, "search go");
+        // await sendKeysSetValue(await this.searchBox, getReqdMonthShort());
+        // await waitAndClick(await this.searchGo, "search go");
         const elmObj = await this.openButtonRandomly();
         await waitAndClick(elmObj.webElm, "open button " + elmObj.randInt);
       }
@@ -5254,16 +5257,16 @@ class HomePage extends BasePage {
 
   async addstandardProductToCW(product) {
 
-    try {
-      product = product.replace(/^"(.+(?="$))"$/, '$1')
-      await this.searchAndAddProduct(false, product);  // false for CW
-      await pauseBrowser(2000)
-      await (await homeLocators.CW_productColorRd).waitForDisplayed({ timeout: 5000 })
-      await waitAndClick(await homeLocators.CW_productColorRd, "productColor radio button")
-      await this.clickSaveStandardsBtn();
-    } catch (error) {
-      await markTestFailed(error)
-    }
+    //try {
+    product = product.replace(/^"(.+(?="$))"$/, '$1')
+    await this.searchAndAddProduct(false, product);  // false for CW
+    await pauseBrowser(2000)
+    await (await homeLocators.CW_productColorRd).waitForDisplayed({ timeout: 5000 })
+    await waitAndClick(await homeLocators.CW_productColorRd, "productColor radio button")
+    await this.clickSaveStandardsBtn();
+    // } catch (error) {
+    //  await markTestFailed(error)
+    // }
   }
 
   async addStandardProductToFlooring(product) {
@@ -5298,11 +5301,10 @@ class HomePage extends BasePage {
   }
 
   async clickSaveStandardsBtn(isFlr = false) {
+
     await this.saveBtnGreenXclick();
 
-    console.log("clickSaveStandardsBtn", await getSharedStore("HDS_product_name"));
-
-    // await pauseBrowser(55555)
+    console.log("clickSaveStandardsBtn()", await getSharedStore("HDS_product_name"));
 
     if (await getSharedStore("HDS_product_name")) {
       let elm;
@@ -5311,11 +5313,12 @@ class HomePage extends BasePage {
       } else {
         elm = await getWebElement("(//*[contains(text(),'xx')])[2]", await getSharedStore("HDS_product_name"))
       }
+
+      consoleLog("elm---" + await elm.isDisplayed())
+
       await expectToBeDisplayed(await elm, await getSharedStore("HDS_product_name"))
     }
   }
-
-
 
   async saveBtnGreenXclick() {
     await waitAndClick(await homeLocators.saveStandardsBtn, "saveStandardsBtn");
@@ -5341,8 +5344,13 @@ class HomePage extends BasePage {
       //await pauseBrowser(1000);
       await waitAndClick(await homeLocators.modalSearchBtn, "modalSearch button");
       await waitForDisappear(await homeLocators.searchLoading);
+      //// productStyleNameTxt
+
 
       const tan_teakPrdName = await getSharedStore("HDS_product_name")
+
+      consoleLog("productStyleNameTxt--: " + await getSharedStore("productStyleNameTxt"));
+
       console.log(isFlooring + " isFlooring | searchAndAddProduct() tan_teakPrdName", tan_teakPrdName);
       /// //span[contains(text(),'xx')]/preceding-sibling::input
       let elm;
@@ -5353,8 +5361,10 @@ class HomePage extends BasePage {
         HDS_product_name = await getTextOfElement(elm, tan_teakPrdName + " Product label")
 
         if (HDS_product_name != 'element_not_existing') {
+          
           elm = await getWebElement(homeLocators.tan_teakPrdRd, product)
           await setSharedStore("HDS_product_name", HDS_product_name)
+
         } else {
           console.log(tan_teakPrdName + " searchAndAddProduct() tan_teakPrdName HDS_product_name ", HDS_product_name);
         }
@@ -5413,7 +5423,7 @@ class HomePage extends BasePage {
     //   await waitAndClick(await homeLocators.modalSearchBtn, "Search Products modal Search button")
     //   await waitForDisappear(await homeLocators.searchingloading)
     // }
-    console.log("showNoItemsFoundLbl---: " + await (await homeLocators.showNoItemsFoundLbl).isDisplayed() + "str----- " + str, str.length)
+    console.log("showNoItemsFoundLbl---: " + await (await homeLocators.showNoItemsFoundLbl).isDisplayed() + " | str----- " + str, str.length)
 
     if (await (await homeLocators.showNoItemsFoundLbl).isDisplayed()) {
       if (totalOptions >= selectProductIndex + 1)

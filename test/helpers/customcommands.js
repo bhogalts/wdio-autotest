@@ -490,7 +490,7 @@ module.exports = {
 
     expectToBeDisplayed: async function (element, elementLabel = '') {
         try {
-            await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
+            await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT / 2 })
             await expect(element).toBeDisplayed();
             allureReporter.addStep(elementLabel + ' is displayed', await getScreenshot(), 'passed');
         } catch (Error) {
