@@ -71,11 +71,7 @@ Then(/^Edge Types Edit Modal displayed$/, async function () {
 })
 
 Then(/^Close (.+) Modal$/, async function (modal) {
-    if (await getSharedStore("isCWareaCcopyBtnEnabled"))
-        await HomePage.CloseTheModal(modal);
-    else {
-        consoleLog("isCWareaCcopyBtnEnabled is false -  CloseTheModalNotPerformed")
-    }
+    await HomePage.CloseTheModal(modal);
 })
 
 Then(/^Close (.+) modal pop-up$/, async function (modal) {
