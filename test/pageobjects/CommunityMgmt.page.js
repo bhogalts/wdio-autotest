@@ -1574,14 +1574,14 @@ class CommunityMgmt extends BasePage {
             let rows = dt.hashes();
             const randTxt = this.randText();
             //await waitForDisappear(await this.LoadingGif);
-            const desgName = rows[0].Design_Scenario_Name + '_' + randTxt;
+            const desgName = rows[0].Design_Scenario_Name + '_' + randTxt + ' ' +  getDateCurrent();
 
             await sendKeys(await this.desgScnNameTxtbx, desgName, "DesignScenario Name")
 
             if (rows[0].Set_Active_Scenerio)
                 await waitAndClick(await this.activeScenarioChk, "Use as Active Scenario Checkbox")
 
-            await sendKeys(await this.desgScnNotesTxtarea, rows[0].Design_Scenario_Comments + ' ' + randTxt, "designScenario Comments")
+            await sendKeys(await this.desgScnNotesTxtarea, desgName + " " + rows[0].Design_Scenario_Comments + ' ' + randTxt, "designScenario Comments")
             // next button
             await waitAndClick(await this.desgScnNextFinishBtn, "designScenario Next Button")
 

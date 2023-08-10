@@ -104,15 +104,15 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Given Flooring Design Scenario page is open for the Buyer
 		When a new flooring design scenario is created with given attributes in datatable
 			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio | createOptionalRooms |
-			| AutoTstReactivateQt | autotest DScnrio     | ds notes testing comments 122 | true                | false               |
+			| AutoTstReactivateQt | Flr_DS               | ds notes testing comments 122 | true                | false               |
 
 	#CREATE Counter_&_Wall_Design_Scenario
 	@E2E @EEC @copyAction @bvt
 	Scenario Outline: EEC_13_Create_New_Counter_&_Wall_Design_Scenario
 		When Counter & Wall link under Design Center is open for a new Scenario
 		Then New Counter & Wall Design scenario is created with the following attributes in datatable
-			| scenario_Name  | designer_name | effective_Date | is_Active_Scenario |
-			| CW_DS_CopyComm | Keelea Krear  | current date   | true               |
+			| scenario_Name | designer_name | effective_Date | is_Active_Scenario |
+			| CW_DS         | Keelea Krear  | current date   | true               |
 		When the Show Quotability Status button is clicked in the CW Scenario Overview page
 		Then A grout product and products for all required takeOffs are added and saved in the details page for each of the WT areas listed in datatable
 			# not used iin the test step

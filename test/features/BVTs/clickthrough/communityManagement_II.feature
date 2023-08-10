@@ -12,7 +12,7 @@ Feature: HDS Community_Management_II Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the 'New' button is clicked in the Floor Plan List page
 		Then the Community Floor Plan Editor page is loaded
 		Examples:
@@ -25,7 +25,7 @@ Feature: HDS Community_Management_II Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the 'Edit' button is clicked for the first plan listed in the Floor Plan List page
 		Then the Community Floor Plan Editor page is loaded
 		Examples:
@@ -39,7 +39,7 @@ Feature: HDS Community_Management_II Test-Suite
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the 'Edit' button is clicked for the first plan listed in the Floor Plan List page
 		And the 'Upload New' link is clicked in the Community Floor Plan Editor page
 		Then A new window for uploading new tracer diagram to the community floor plan editor page is displayed
@@ -54,7 +54,7 @@ Feature: HDS Community_Management_II Test-Suite
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the 'Edit' button is clicked for the first plan listed in the Floor Plan List page
 		And the 'Update Image' link is clicked for the first diagram listed in the Community Floor Plan Editor page
 		Then A new window for uploading new tracer diagram to the community floor plan editor page is displayed
@@ -69,7 +69,7 @@ Feature: HDS Community_Management_II Test-Suite
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the 'Edit' button is clicked for the first plan listed in the Floor Plan List page
 		And the 'Import Diagrams' link is clicked in the Community Floor Plan Editor page
 		Then A new window for importing tracer diagrams to the community floor plan editor page is displayed
@@ -84,7 +84,7 @@ Feature: HDS Community_Management_II Test-Suite
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the 'Edit' button is clicked for the first plan listed in the Floor Plan List page
 		And the 'Edit' link is clicked for the first diagram listed in the Community Floor Plan Editor page
 		Then A Tracer diagram editor window is displayed for the floor plan
@@ -98,7 +98,7 @@ Feature: HDS Community_Management_II Test-Suite
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the 'Edit' button is clicked for the first plan listed in the Floor Plan List page
 		And the 'Create Diagram' link is clicked for the first background Image listed in the Community Floor Plan Editor page
 		Then A Tracer diagram editor window is displayed for the floor plan
@@ -112,7 +112,7 @@ Feature: HDS Community_Management_II Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the Copy button is clicked in the Community Floor Plan list page
 		Then the Floor Plan Copy page for the community is loaded
 		Examples:
@@ -125,7 +125,7 @@ Feature: HDS Community_Management_II Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the 'Rooms' button is clicked for the first plan listed in the Floor Plan List page
 		Then the room editor page for the Community floor plan is loaded
 		Examples:
@@ -138,7 +138,7 @@ Feature: HDS Community_Management_II Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the 'Rooms' button is clicked for the first plan listed in the Floor Plan List page
 		And the Add New Room button is clicked in the Room editor page for the community floor plan
 		Then A new row is added in the Room editor page of the community floor plan
@@ -152,7 +152,7 @@ Feature: HDS Community_Management_II Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
 		Then the takeoff page for the community floor plan is loaded
 		Examples:
@@ -165,7 +165,7 @@ Feature: HDS Community_Management_II Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
 		And the 'Allowance Comparison' button is clicked in the commpunity floorplan Takeoffs page
 		Then the Allowance Comparison modal is displayed in the Community floorplan Takeoffs page
@@ -180,7 +180,7 @@ Feature: HDS Community_Management_II Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
 		And the edit rule button is clicked for a randomly selected room in the community floorplan takeoff page
 		Then the Edit Takeoff Extra Rule modal is displayed in the community floorplan takeoff page
@@ -195,7 +195,7 @@ Feature: HDS Community_Management_II Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
 		And the Add Takeoff button is clicked in the community flooring takeoff page
 		Then a new row is added to the takeoff table of the community flooring takeoff page
@@ -204,13 +204,13 @@ Feature: HDS Community_Management_II Test-Suite
 			| Westford 3s PH 2 |
 
 	# CM - Open - Floor Plans  -  - Flooring Take off - Alternate room configuration page
-	#19
+	#19 
 	@tc:2229 @clickthrough @bvt @communityManagement
 	Scenario Outline: CM_II_15_Verify_Community_FloorPlan_FlooringTakeOffs_Alternate_Room_Configuration_page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
 		And the 'Alternate Room Configuration' button is clicked in the Community floor plan take off page
 		Then The Alternate Room Configuration page of the community floor plan is loaded
@@ -225,7 +225,7 @@ Feature: HDS Community_Management_II Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the Control option in the Flooring drop down of the first floor plan listed is clicked
 		Then Product control By Area page of the selected Community floor plan is loaded
 		Examples:
@@ -239,7 +239,7 @@ Feature: HDS Community_Management_II Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the Import Template option in the Window Treatments drop down of the first floor plan listed is clicked
 		Then the Import Window Treatement Template modal is displayed in the Community floorplan list page
 		Then Close "ImportWindowTreatementTemplate" Modal
@@ -254,7 +254,7 @@ Feature: HDS Community_Management_II Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
 		Then the community Counter and Wall structure page for the floor plan is loaded
 		Examples:

@@ -1185,7 +1185,7 @@ When(/^the (.+) is clicked in the Community standard setup page$/, async functio
 Then(/^(.+) are displayed in the Community standard setup page$/, async function (Categories) {
     await HomePage.validateCatgryCommunityStandardSetupPageIsDisplayed(Categories);
 })
-When(/^User clicks on Floor Plan Link under Community Management$/, async function () {
+When(/^User clicks on Floor Plan link under Community Management$/, async function () {
     await HomePage.clickingOnFloorPlansCM();
 })
 Then(/^the Community Floor Plan list page is loaded$/, async function () {

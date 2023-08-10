@@ -486,12 +486,20 @@ class AxiosAPI {
       // }
 
       //consoleLog(api + " apiResponseStatus: " + await getSharedStore('apiResponseStatus') + " | step completed")
-
    }
 
+   async expectedAPIResponseStatus(api, status = 200) {
+
+      status = parseInt(status);
+      if (await getSharedStore('apiResponseStatus') == status) {
+         await expectStatusToBeOK(await getSharedStore('apiResponseStatus'), status)  // 200 OK
+      }
+      else
+         await markAPITestFailed(api + " response status " + await getSharedStore('apiResponseStatus'))
+   }
+
+  
    jsonReader(filePath, cback) {
-
-
 
       fs.readFile(filePath, 'utf-8', (err, fileData) => {
          if (err) {

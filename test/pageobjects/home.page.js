@@ -59,6 +59,7 @@ import {
   consoleLog,
   markAPITestFailed,
   getDateMonth,
+  getDateCurrent,
 
 } from "../helpers/customcommands";
 
@@ -4388,7 +4389,7 @@ class HomePage extends BasePage {
 
     try {
       let row = dt.hashes();
-      const scenarioName = row[0].scenario_Name + "_" + randomText();
+      const scenarioName = row[0].scenario_Name + "_" + randomText() + " " + getDateCurrent();
 
       await waitAndClick(await homeLocators.cmdNewCwDesignBtn, "New CW Scenario Design button");
       await sendKeys(await homeLocators.txtScenarioName, scenarioName, "CW_Scenario name")
@@ -5000,13 +5001,14 @@ class HomePage extends BasePage {
   }
 
   async clickingOnCopyBtnAreaInCWStructre() {
-    await waitForDisappear(await homeLocators.LoadingGif)
-    //await pauseBrowser(45000);  /// reqd 
+    //await waitForDisappear(await homeLocators.LoadingGif)
+    await pauseBrowser(4000);  /// reqd 
     await waitForDisappear(await this.isProcessingdiv);
     await pauseBrowser(500);
     await waitForDisappear(await this.loadingTakeOffs);
 
     await setSharedStore("isCWareaCcopyBtnEnabled", await (await $("(//button[@title='Copy Counter & Wall Area'])[1]").isEnabled()))
+
     if (await (await $("(//button[@title='Copy Counter & Wall Area'])[1]").isEnabled()))
       await waitExtraAndClick(await this.copyCWArea, "Copy CW area in CW structure", EXTRA_WAIT_FOR_TIMEOUT);
     else {
@@ -5017,9 +5019,12 @@ class HomePage extends BasePage {
   }
 
   async validateCopyAreaModalIsDisplayed() {
-    if (await getSharedStore("isCWareaCcopyBtnEnabled"))
-      await expectToBeDisplayed(await this.copyAreaModal, "copy Area Modal");
+    if (await getSharedStore("isCWareaCcopyBtnEnabled")) {
+      await expectToBeDisplayed(await this.copyAreaModal, "Copy Area modal");
+      await this.CloseTheModal("CopyingArea")  
+    }
     else {
+      await markTestFailed('CWarea_Ccopy_button_is_disabled')
       consoleLog("isCWareaCcopyBtnEnabled is false -  CopyModalNotClicked")
     }
   }

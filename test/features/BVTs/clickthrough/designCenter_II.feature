@@ -180,7 +180,7 @@ Feature: HDS Design_Center_II Test-Suite
 			| Flooring         | Pending      | Westford 3s PH 2 |
 			| Counter & Wall   | Pending      | Westford 3s PH 2 |
 	#  #143
-	@tc:2164 @clickthrough @bvt @designCenter22
+	@tc:2164 @clickthrough @bvt @designCenter
 	Scenario Outline: DC_II_02_Verify_DC_Buyers_Open_CW_overviewPage_Copy_modal
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked

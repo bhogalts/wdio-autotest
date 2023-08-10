@@ -76,7 +76,7 @@
 #     # Given HDS Home page is displayed
 #     # When Communities page link under Community Management Menu is clicked
 #     # Then open new apiTest community created using hds-api
-#     # And User clicks on Floor Plan Link under Community Management
+#     # And User clicks on Floor Plan link under Community Management
 #     # Then open the floor plan details page
 
 #     @api @floorPlan @wip1
@@ -89,7 +89,7 @@
 #         Given HDS Home page is displayed
 #         When Communities page link under Community Management Menu is clicked
 #         Then open new apiTest community created using hds-api
-#         And User clicks on Floor Plan Link under Community Management
+#         And User clicks on Floor Plan link under Community Management
 
 #     @api @floorPlan @wip1
 #     Scenario Outline: API_08_Add a new BRN to an existing floorplan
@@ -101,7 +101,7 @@
 #         Given HDS Home page is displayed
 #         When Communities page link under Community Management Menu is clicked
 #         Then open new apiTest community created using hds-api
-#         And User clicks on Floor Plan Link under Community Management
+#         And User clicks on Floor Plan link under Community Management
 
 #     # closed communitName: apiTest TanComm_2023040333 edt_88
 #     @api @floorPlan @wip1
@@ -115,7 +115,7 @@
 #     # Given HDS Home page is displayed
 #     # When Communities page link under Community Management Menu is clicked
 #     # Then open new apiTest community created using hds-api
-#     # And User clicks on Floor Plan Link under Community Management
+#     # And User clicks on Floor Plan link under Community Management
 
 #     #Endpoint is run with incorrect community BRN
 #     @api @floorPlan @wip1
