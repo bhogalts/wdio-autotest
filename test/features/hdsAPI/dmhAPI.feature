@@ -1,5 +1,5 @@
 @test
-Feature: HDS API: Test Suite for the DMH
+Feature: HDS API Test Suite for the DMH
     Feature Description "HDS API test scenarios DMH"
 
     #auth TOKEN expire after 30 min on production and QA, run this before any other test
@@ -197,7 +197,7 @@ Feature: HDS API: Test Suite for the DMH
             | 222612   | 427306   | 2                 |
         Then the quote-QuotabilityValidation api returns a response status-200
 
-    @api @dmh @wip1
+    @api @dmh
     #Quote/ServiceOfferings
     Scenario Outline: DMHAPI_15_API_to_return_allowed_service_offerings_for_a_buyer_for_which_quote_can_be_created
         Given Quote_ServiceOfferings api is called to receive service offerings for lot_grid <LOT_GRID> of a buyer for which quote can be created
@@ -207,7 +207,6 @@ Feature: HDS API: Test Suite for the DMH
             | L000416  | 200            |
             | L222876  | 400            |
             | 222663   | 200            |
-
 
 
     #CWDesign/create
@@ -278,7 +277,7 @@ Feature: HDS API: Test Suite for the DMH
             | 93448        |
 
     @api @dmh
-    Scenario Outline: DMHAPI_21_CWArea/OptionalZones Get DTOs - Alternate area DTOs DTOs
+    Scenario Outline: DMHAPI_21_CWArea/OptionalZones Get DTOs - Alternate area DTOs
         Given CWDesign-OptionalZones api is called to get a list of mix of active and inactive DTOs for the area <designAreaId>
         Then the CWDesign-OptionalZones api returns a response status-200
         Examples:
@@ -296,13 +295,23 @@ Feature: HDS API: Test Suite for the DMH
     # {{url}}CWDesign/AddOptionalArea endpoint
     # Precondition: Have a CW design which has at least one optional area available to add.
     ##| 1107385 | 95994 -- +ve case, others -ve cases
-    @api @dmh
+    @api @dmh @wip1
     Scenario Outline: DMHAPI_23_Add_an_optional_area_to_a_CW_design
         Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
         Then the CWDesign-AddOptionalArea api returns a response status-<responseStatus>
         Examples:
             | areaID    | designId | responseStatus |
             | 1107385   | 95994    | 200            |
+            
+    # {{url}}CWDesign/AddOptionalArea endpoint
+    # Precondition: Have a CW design which has at least one optional area available to add.
+    ##| 1107385 | 95994 -- +ve case, others -ve cases
+    @api @dmh @wip1
+    Scenario Outline: DMHAPI_23.1_Add_Non_xisting_optional_area_to_a_CW_design
+        Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
+        Then the CWDesign-AddOptionalArea api returns a response status-<responseStatus>
+        Examples:
+            | areaID    | designId | responseStatus |
             | 1107385   | 9599400  | 400            |
             | 110738500 | 95994    | 400            |
 

@@ -41,7 +41,7 @@ Feature: HDS Reports Test Suite
 		And User navigates to the report configuration page for Preliminary Design summary report
 		And User selects <Service_offering> in the Service offering dropdown of the Configuration page for Preliminary Design summary report
 		When User clicks recalculate button to generate a report
-		Then A Preliminary design summary report is successfully generated for <Service_offering>
+		Then a Preliminary design summary report is successfully generated for <Service_offering>
 		Examples:
 			| Service_offering  | Buyer_Name | Community_Name   |
 			| Flooring          | byr       | Westford 3s PH 2 |
@@ -92,7 +92,7 @@ Feature: HDS Reports Test Suite
 		And User navigates to the report configuration page for Design Summary Buyer - Quote Report
 		And User selects <Service_offering> in the Service offering dropdown of the Configuration page for Design Summary Buyer - Quote Report
 		When User clicks recalculate button to generate a report
-		Then A Design Summary Buyer Quote Report for <Service_offering> is successfully generated
+		Then a Design Summary Buyer Quote Report for <Service_offering> is successfully generated
 		Examples:
 			| Service_offering      | Buyer_Name | Community_Name   |
 			| All Service Offerings | byr       | Westford 3s PH 2 |

@@ -1375,7 +1375,9 @@ Given(/^clicked Expand All Rooms button in the community CW structure page$/, as
 Given(/^clicked Kitchen room expand button in the community CW structure page$/, async function () {
     await HomePage.clickOnKitchenRoomExpandBtn();
 })
-
+Given(/^clicked Entry room expand button in the community CW structure page$/, async function () {
+    await HomePage.clickOnRoomExpandBtn();
+})
 When(/^the copy button for the area displayed is clicked in the community CW structure page$/, async function () {
     await HomePage.clickingOnCopyBtnAreaInCWStructre();
 })

@@ -160,14 +160,14 @@
 # 		And User navigates to the report configuration page for Design Summary Buyer - Quote Report
 # 	    And User selects Flooring in the Service offering Drop down of the Configuration page for Design Summary Buyer - Quote Report
 # 	When User clicks recalculate button in Configuration page for Design Summary Buyer - Quote Report
-#     Then A Design Summary Buyer Quote Report for Flooring is successfully generated
+#     Then a Design Summary Buyer Quote Report for Flooring is successfully generated
 	
 # 	Given User Navigates to The Buyer's Report page 
 # 		And User navigates to the report configuration page for Preliminary Design summary report
 # 		#And User elects to group by Category with room list for Preliminary Design summary report
 # 		And User selects Flooring in the Service offering Drop down of the Configuration page for Preliminary Design summary report
 # 	When User clicks recalculate button in Configuration page for Preliminary Design summery report
-#     Then A Preliminary design summary report is successfully generated for Flooring 
+#     Then a Preliminary design summary report is successfully generated for Flooring 
 
 # 	Given New Counter and Wall Design scenario is created with the following attributes
 # 		 | attributes         | values           |
@@ -187,21 +187,21 @@
 # 	 | kitchen   | kitchenArea   |
 	 
 # 	#And navigate to adjustment button on the CW Scenario Details page & add a new adjustment
-#     #Given The create quote button is clicked in the Scenario overview page
-# 	When The create quote button is clicked in the Scenario overview page
+#     #Given the create quote button is clicked in the Scenario overview page
+# 	When the create quote button is clicked in the Scenario overview page
 
 # 	Given User Navigates to The Buyer's Report page
 # 	And User navigates to the report configuration page for Design Summary Buyer - Quote Report
 #     And User selects Counter and Wall in the Service offering Drop down of the Configuration page for Design Summary Buyer - Quote Report
 # 	When User clicks recalculate button in Configuration page for Design Summary Buyer - Quote Report
-#     Then A Design Summary Buyer Quote Report for Counter and Wall is successfully generated
+#     Then a Design Summary Buyer Quote Report for Counter and Wall is successfully generated
 	
 # 	Given User Navigates to The Buyer's Report page 
 # 		And User navigates to the report configuration page for Preliminary Design summary report
 # 		#And User elects to group by Category with room list for Preliminary Design summary report
 # 		And User selects Counter and Wall in the Service offering Drop down of the Configuration page for Preliminary Design summary report
 # 	When User clicks recalculate button in Configuration page for Preliminary Design summery report
-#     Then A Preliminary design summary report is successfully generated for Counter and Wall 
+#     Then a Preliminary design summary report is successfully generated for Counter and Wall 
 # #=========================================================================================================================================================
 # Scenario: 1.11 standard only use for working on test scenario.
 # 	Given HDS Home page is displayed
@@ -454,14 +454,14 @@
 # 		And User navigates to the report configuration page for Design Summary Buyer - Quote Report
 # 	    And User selects Flooring in the Service offering Drop down of the Configuration page for Design Summary Buyer - Quote Report
 # 	When User clicks recalculate button in Configuration page for Design Summary Buyer - Quote Report
-#     Then A Design Summary Buyer Quote Report for Flooring is successfully generated
+#     Then a Design Summary Buyer Quote Report for Flooring is successfully generated
 	
 # 	Given User Navigates to The Buyer's Report page 
 # 		And User navigates to the report configuration page for Preliminary Design summary report
 # 		#And User elects to group by Category with room list for Preliminary Design summary report
 # 		And User selects Flooring in the Service offering Drop down of the Configuration page for Preliminary Design summary report
 # 	When User clicks recalculate button in Configuration page for Preliminary Design summery report
-#     Then A Preliminary design summary report is successfully generated for Flooring 
+#     Then a Preliminary design summary report is successfully generated for Flooring 
 
 #   # NOTES: 
 # 	# dependent on disabling of built-in browser pdf viewer (only implemented for chrome browser)
@@ -589,7 +589,7 @@
 # 	 | bathroom   | bathroomArea   |
 # 	 #2testCWScen Auto
 
-#     When The create quote button is clicked in the Scenario overview page
+#     When the create quote button is clicked in the Scenario overview page
 # 	## need to revisit this. 
 # 	#Then Counter and Wall Quote is created: confirmation message of successful quote creation displays AND Quote report is generated
 
@@ -597,14 +597,14 @@
 # 	And User navigates to the report configuration page for Design Summary Buyer - Quote Report
 #     And User selects Counter and Wall in the Service offering Drop down of the Configuration page for Design Summary Buyer - Quote Report
 # 	When User clicks recalculate button in Configuration page for Design Summary Buyer - Quote Report
-#     Then A Design Summary Buyer Quote Report for Counter and Wall is successfully generated
+#     Then a Design Summary Buyer Quote Report for Counter and Wall is successfully generated
 	
 # 	Given User Navigates to The Buyer's Report page 
 # 		And User navigates to the report configuration page for Preliminary Design summary report
 # 		And User elects to group by Category with room list for Preliminary Design summary report
 # 		And User selects Counter and Wall in the Service offering Drop down of the Configuration page for Preliminary Design summary report
 # 	When User clicks recalculate button in Configuration page for Preliminary Design summery report
-#     Then A Preliminary design summary report is successfully generated for Counter and Wall 
+#     Then a Preliminary design summary report is successfully generated for Counter and Wall 
 
 # #=========================================================================================================================================================
 # #=========================================================================================================================================================
@@ -668,14 +668,14 @@
 # 		And User navigates to the report configuration page for Design Summary Buyer - Quote Report
 # 	    And User selects LifeStyle Options in the Service offering Drop down of the Configuration page for Design Summary Buyer - Quote Report
 # 	When User clicks recalculate button in Configuration page for Design Summary Buyer - Quote Report
-#     Then A Design Summary Buyer Quote Report for LifeStyle Options is successfully generated
+#     Then a Design Summary Buyer Quote Report for LifeStyle Options is successfully generated
 	
 # 	Given User Navigates to The Buyer's Report page 
 # 		And User navigates to the report configuration page for Preliminary Design summary report
 # 		And User elects to group by Category with room list for Preliminary Design summary report
 # 		And User selects LifeStyle Options in the Service offering Drop down of the Configuration page for Preliminary Design summary report
 # 	When User clicks recalculate button in Configuration page for Preliminary Design summery report
-#     Then A Preliminary design summary report is successfully generated for LifeStyle Options 
+#     Then a Preliminary design summary report is successfully generated for LifeStyle Options 
 
 # #=========================================================================================================================================================
 # #=========================================================================================================================================================

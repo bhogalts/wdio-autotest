@@ -1559,7 +1559,7 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleError("err.res " + (error.response.statusText) + "\n" + stringify(error.response.data) + "\n" + stringify(error.response))
+         consoleError("err.res " + (error.response.statusText) + "\n" + stringify(error.response.data) ) //+ "\n" + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
       }
@@ -1597,7 +1597,6 @@ class AxiosAPI {
       }
 
    }
-
 
    async flooringdesign_ProductCategories(url = 'flooringdesign/ProductCategories') {
       try {

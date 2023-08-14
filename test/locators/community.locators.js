@@ -680,6 +680,8 @@ export default {
     get flrPlnCnWbtn() { return $("div[id='_ctl0_body_lvData_ctrl0_grpCW'] button[type='button']") },
     get CWStructurebtn() { return $("(//a[contains(text(),'Structure')])[1]") },
     get CWStructureKitchenbtn() { return $("(//span[@class='glyphicon glyphicon-chevron-right'])[3]") },
+    get CWStructure2ndbtn() { return $("(//span[@class='glyphicon glyphicon-chevron-right'])[2]") },
+    
     get CWstructureAreaName() { return ("(//input[@placeholder='Name'])[xx]") }, // no $
     get CWstructureAreaName3() { return $("(//input[@placeholder='Name'])[3]") },  // last kitchen area
 

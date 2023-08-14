@@ -18,7 +18,7 @@ When(/^User clicks recalculate button to generate a pdf report$/, async function
     await buyersReportsPage.calculateAndViewPDFReport();
 })
 
-Then(/^A Preliminary design summary report is successfully generated for (.+)$/, async function (svcOffering) {
+Then(/^a Preliminary design summary report is successfully generated for (.+)$/, async function (svcOffering) {
     await buyersReportsPage.validateReportViewer(svcOffering, 'Preliminary' );
 })
 
@@ -60,7 +60,7 @@ Given(/^User selects (.+) in the Service offering dropdown of the Configuration 
     }
 })
 
-Then(/^A Design Summary Buyer Quote Report for (.+) is successfully generated$/, async function (svcOffering) {
+Then(/^a Design Summary Buyer Quote Report for (.+) is successfully generated$/, async function (svcOffering) {
     await buyersReportsPage.validateReportViewer(svcOffering, 'Quote');
 })
 

@@ -1883,7 +1883,7 @@ class CommunityMgmt extends BasePage {
     }
 
     async validateDownloadedQuoteValues(CWquote = false) {
-        try {
+       // try {
             let pdfData = '';
 
             let str = await getTheURL()
@@ -1905,9 +1905,9 @@ class CommunityMgmt extends BasePage {
             str = (str.substring(str.indexOf("jobID=")))
             this.jobID = str.substring(str.indexOf("=") + 1, str.indexOf("&")) // jobid = byr_id)
 
-        } catch (error) {
-            console.error(error)
-        }
+        // } catch (error) {
+        //     console.error(error)
+        // }
     }
 
     async convertPDFtoText(quoteID = 0) {

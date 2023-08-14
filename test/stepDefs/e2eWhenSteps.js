@@ -120,7 +120,7 @@ When(/^Counter & Wall link under Design Center is open for a new Scenario$/, asy
 When(/^the Show Quotability Status button is clicked in the CW Scenario Overview page$/, async function () {
   await homePage.clickshowQuotabilityStatusButton();
 })
-When(/^The create quote button is clicked in the Scenario overview page$/, async function () {
+When(/^the create quote button is clicked in the Scenario overview page$/, async function () {
   await communityMgmtPage.clickCreateQuoteBtn(true);
 })
 When(/^fill in the required values in the product info fields for the datatable$/, async function (dt) {

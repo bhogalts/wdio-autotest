@@ -4999,7 +4999,11 @@ class HomePage extends BasePage {
     await waitAndClick(await commLocator.CWStructureKitchenbtn, "CWStructureKitchenbtn")
     await waitForDisappear(await commLocator.LoadingGif);
   }
-
+  async clickOnRoomExpandBtn() {
+    await waitAndClick(await commLocator.CWStructure2ndbtn, "CWStructureEntryRoombtn")
+    await waitForDisappear(await commLocator.LoadingGif);
+  }
+  
   async clickingOnCopyBtnAreaInCWStructre() {
     //await waitForDisappear(await homeLocators.LoadingGif)
     await pauseBrowser(4000);  /// reqd 
@@ -5012,7 +5016,6 @@ class HomePage extends BasePage {
     if (await (await $("(//button[@title='Copy Counter & Wall Area'])[1]").isEnabled()))
       await waitExtraAndClick(await this.copyCWArea, "Copy CW area in CW structure", EXTRA_WAIT_FOR_TIMEOUT);
     else {
-      //consoleLog("disbled: true")
       markTestFailed("Copy CW area in CW structure is disabled")
     }
 
@@ -5021,7 +5024,7 @@ class HomePage extends BasePage {
   async validateCopyAreaModalIsDisplayed() {
     if (await getSharedStore("isCWareaCcopyBtnEnabled")) {
       await expectToBeDisplayed(await this.copyAreaModal, "Copy Area modal");
-      await this.CloseTheModal("CopyingArea")  
+      //await this.CloseTheModal("CopyingArea")  
     }
     else {
       await markTestFailed('CWarea_Ccopy_button_is_disabled')
