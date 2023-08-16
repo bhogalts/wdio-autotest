@@ -1,6 +1,6 @@
 @test
-Feature: HDS API Test Suite for the DMH
-    Feature Description "HDS API test scenarios DMH"
+Feature: HDS API Test Suite for DMH 
+    Feature Description "HDS API scenarios for DMH"
 
     #auth TOKEN expire after 30 min on production and QA, run this before any other test
     @api @dmh @wip @wip1
@@ -24,7 +24,7 @@ Feature: HDS API Test Suite for the DMH
     #     Then open new apitest community created using hds-api
     #     Then Builder HDS name field is Disabled
     #     Then validate Community Ready for Buyers Status is set to Not Ready
-    #     Then set community Ready for Buyers Status yes
+    #     Then set community Ready for Buyers Status yes and save 
     #     When Contact Setup tab is opened, Keelea Krear Designer and Project Manager are selected
     #     When Service Offerings page is opened, set 'Counter & Wall' service to 'Required'
     #     Then Save button is clicked and verify new community_name in sub-heading

@@ -150,6 +150,7 @@ class AxiosAPI {
             communityName = await getSharedStore("communityNamefp") + ' edt_' + randomNum(100)
          }
 
+         consoleLog("new communityName: " + communityName)
          await setSharedStore("commTitleSmall", communityName)
 
          let builderReferenceNumber = rows[0].builderReferenceNumber // Taylor Morrison
@@ -161,6 +162,7 @@ class AxiosAPI {
             builderRegionReference = builderRegionReference + "AA";
 
          let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber;
+
          if (await getSharedStore("communityRefNum")) {
             builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
          }
@@ -498,7 +500,7 @@ class AxiosAPI {
          await markAPITestFailed(api + " response status " + await getSharedStore('apiResponseStatus'))
    }
 
-  
+
    jsonReader(filePath, cback) {
 
       fs.readFile(filePath, 'utf-8', (err, fileData) => {
@@ -903,7 +905,7 @@ class AxiosAPI {
    async buyerActionDT(url = "buyer", dt, isEdit = false, cancelProject = '') {
       try {
          const rows = dt.hashes();
-         consoleLog("buyerAction -- isEdit: " + isEdit)
+         consoleLog("buyerActionDT() -- isEdit: " + isEdit)
          let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber,
             builderLotReferenceNumber = rows[0].builderLotReferenceNumber, // "LRN040401"
             builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber,
@@ -928,7 +930,7 @@ class AxiosAPI {
                builderBuyerReferenceNumber = 'BYR' + getDateCurrent() + randomNum(100);
          }
 
-         await this.buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, addStreet, isEdit, buyerType, "buyerAction");
+         await this.buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, addStreet, isEdit, buyerType, "buyerActionDT");
 
       } catch (error) {
          consoleError(error)
@@ -1559,7 +1561,7 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleError("err.res " + (error.response.statusText) + "\n" + stringify(error.response.data) ) //+ "\n" + stringify(error.response))
+         consoleError("err.res " + (error.response.statusText) + "\n" + stringify(error.response.data)) //+ "\n" + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
       }

@@ -1,6 +1,6 @@
 # @test
 # Feature: HDS API Test-Suite
-#     Feature Description "HDS API test scenarios"
+#     Feature Description "HDS API's scenarios"
 #     # #auth TOKEN expire after 30 min on production and QA, run this before any other test
 
 #     #Background: common community params
@@ -27,7 +27,7 @@
 #         Then open new apiTest community created using hds-api
 #         Then Builder HDS name field is Disabled
 #         Then validate Community Ready for Buyers Status is set to Not Ready
-#         Then set community Ready for Buyers Status yes
+#         Then set community Ready for Buyers Status yes and save
 
 #     #When HDS QA site is opened
 #     @api @updateCommunity @wip1

@@ -32,16 +32,13 @@ Given(/^create a new community using hds-api$/, async function (dt) {
 
 //update community existing community name api request
 Given(/^update community name in ([^"].+) community$/, async function (existingComm, dt) {
-    // try {
+ 
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.updateCommunity("communities", dt, existingComm)
     else
         await apiPage.updateCommunity("community", dt, existingComm)
 
     await markAPITestPassed("update " + existingComm + " community")
-    // } catch (error) {
-    //     consoleError(error)
-    // }
 
 })
 
