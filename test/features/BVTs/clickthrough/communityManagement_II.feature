@@ -9,7 +9,7 @@ Feature: HDS Community_Management_II Test-Suite
 	#CM - Open - Floor Plans - New
 	@tc:2215 @clickthrough @bvt @communityManagement
 	Scenario Outline: CM_II_01_Verify_Community_FloorPlan_New
-		#Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management

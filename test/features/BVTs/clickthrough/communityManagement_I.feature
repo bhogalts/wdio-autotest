@@ -220,7 +220,7 @@ Feature: HDS Community_Management_I Test-Suite
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
-		And User clicks on Floor Plan Link under Community Management
+		And User clicks on Floor Plan link under Community Management
 		Then the Community Floor Plan list page is loaded
 		Examples:
 			| Community_Name   |

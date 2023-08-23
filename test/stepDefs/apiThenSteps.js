@@ -2,12 +2,16 @@ import { Then } from "@cucumber/cucumber";
 import apiPage from "../pageobjects/hds.api";
 
 
-Then(/^the (.+) api returns a response status (.+) for (.+)$/, async function (api, status, grid) {
+Then(/^the (.+) api responded with a status of (.+) for (.+)$/, async function (api, status, grid) {
   await apiPage.expectedAPIResponseStatus(api, status, grid)
 })
 
-Then(/^the (.+) api returns a response status-(.+)$/, async function (api, status) {
+Then(/^the (.+) api returns a response status (.+)$/, async function (api, status) {
   await apiPage.validateApiResponseStatus(api, status)
+})
+
+Then(/^validate the design (.+) having groupHistoryId (.+) is set to (.+)$/, async function (designId, groupHistoryId, isSelected) {
+  await apiPage.selectAltArea(designId, groupHistoryId, isSelected)
 })
 
 Then(/^initialize common params for api tests$/, async function (dt) {

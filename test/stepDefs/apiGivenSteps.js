@@ -321,3 +321,14 @@ Given(/^HDS flooringdesign-ProductCategories API called to get Additional Items$
     await apiPage.flooringdesign_ProductCategories('flooringdesign/ProductCategories')
 
 })
+
+Given(/^CWDesign-AltAreas-update API called to select Alternate area to the design$/, async function (dt) {
+
+    await apiPage.CW_DesignAltAreasUpdate('CWDesign/AltAreas/update', dt)
+
+})
+Given(/^CWDesign-AltAreas-update API called to unselect Alternate area from the design$/, async function (dt) {
+
+    await apiPage.CW_DesignAltAreasUpdate('CWDesign/AltAreas/update', dt)
+
+})

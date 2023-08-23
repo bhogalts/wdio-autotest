@@ -4554,9 +4554,10 @@ class HomePage extends BasePage {
 
     await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
     await waitForDisappear(await commLocator.searchLoadingDiv);
-    await pauseBrowser(1000) // reqd
+    
+    await pauseBrowser(2500) // reqd
 
-    if (await (await commLocator.product2RdBtn).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 4 })) {
+    if (await (await commLocator.product2RdBtn).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 5 })) {
       await waitAndClick(await commLocator.product2RdBtn, "select product in Modal");
       // await pauseBrowser(2000);
       // consoleLog("productColor7dd displayed: " + await (await commLocator.productColor9dd).isDisplayed())

@@ -863,7 +863,7 @@
 # 	Given HDS Home page is displayed
 # 		And Communities list page is opened
 # 		And User opens community named <Community_Name>
-# 		And User clicks on Floor Plan Link under Community Management
+# 		And User clicks on Floor Plan link under Community Management
 # 		And User navigates to the Community CW structure page for floor plan named <floor_planName>
 # 		And User copies area <copy_src_areaName> from room named <copy_Source_RoomName> to room named <target_RoomName> in the Comm CW strucutre page
 # 	#When the room <target_RoomName> is expanded in the Community CW strucutre page
@@ -880,7 +880,7 @@
 # 	Given HDS Home page is displayed
 # 		And Communities list page is opened
 # 		And User opens community named M29_2021_101_11
-# 		And User clicks on Floor Plan Link under Community Management
+# 		And User clicks on Floor Plan link under Community Management
 # 		And User navigates to the Community CW structure page for floor plan named testPlan1
 # 		And testPlan1 is noted as source floor plan 
 
@@ -913,7 +913,7 @@
 # 	Given HDS Home page is displayed
 # 		And Communities list page is opened
 # 		And User opens community named M29_2021_101_11 
-# 		And User clicks on Floor Plan Link under Community Management
+# 		And User clicks on Floor Plan link under Community Management
 # 		And User navigates to the Community CW structure page for floor plan named testPlan1
 # 		And testPlan1 is noted as source floor plan 
 # 		And all the rooms are expanded in the community CW structure page
@@ -923,7 +923,7 @@
 # 		And user navigates to the Community CW Details page for floor plan named testPlan1
 # 		And all area information for area kitchenArea in room kitchen are noted in community CW Details page
 
-# 		And User clicks on Floor Plan Link under Community Management
+# 		And User clicks on Floor Plan link under Community Management
 
 # 		And A new floor plan for a community is created with the following attributes
 # 		 | attributes      | value             |
