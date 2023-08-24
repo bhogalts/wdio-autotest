@@ -10,7 +10,7 @@ const response = pactum.response;
 require('dotenv').config()
 import data from "./test/utility/appData"
 
-const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results', './projDocs/flrQuote', './projDocs/cwQuote', './test/logs']
+const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results', './projDocs/flrQuote', './projDocs/cwQuote', './logs']
 
 let baseUrl = 'https://qa.homedesignsystems.com/';
 let v2apiEndPoint = 'https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/';
@@ -50,7 +50,7 @@ exports.config = {
     ],
     maxInstances: 3,  // wdio will spawn 9 processes:  3 times (browser cababilities)
     logLevel: 'debug',  /// Options: trace | debug | info | warn | error | silent
-    outputDir: path.join(__dirname, './test/logs'),
+    outputDir: path.join(__dirname, './logs'),
     bail: 0,
     baseUrl: baseUrl,
     v2apiEndPoint: v2apiEndPoint,
@@ -70,30 +70,30 @@ exports.config = {
         ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
     ],
     capabilities: [
-        {
-            browserName: 'chrome',
-            maxInstances: 6,
-            //    port: 5555,   // when selenium standalone service used
-            acceptInsecureCerts: true,
-            'goog:chromeOptions': {
-                prefs: {
-                    'directory_upgrade': true,
-                    'prompt_for_download': false,
-                    'download.default_directory': global.downloadDir
-                },
-                //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
+        // {
+        //     browserName: 'chrome',
+        //     maxInstances: 6,
+        //     //    port: 5555,   // when selenium standalone service used
+        //     acceptInsecureCerts: true,
+        //     'goog:chromeOptions': {
+        //         prefs: {
+        //             'directory_upgrade': true,
+        //             'prompt_for_download': false,
+        //             'download.default_directory': global.downloadDir
+        //         },
+        //         //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
 
-                args: [
-                    '--disable-infobars',
-                    '--window-size=1920,1080',
-                    '--headless',
-                    '--no-sandbox',
-                    '--disable-gpu',
-                    '--disable-setuid-sandbox',
-                    '--disable-dev-shm-usage',
-                ],
-            }
-        },
+        //         args: [
+        //             '--disable-infobars',
+        //             '--window-size=1920,1080',
+        //             '--headless',
+        //             '--no-sandbox',
+        //             '--disable-gpu',
+        //             '--disable-setuid-sandbox',
+        //             '--disable-dev-shm-usage',
+        //         ],
+        //     }
+        // },
         // //    ],capabilities: [
         // {
         //     browserName: 'firefox',
@@ -119,28 +119,28 @@ exports.config = {
         //         ],
         //     }
         // },
-        // //],capabilities: [
-        // {
-        //     browserName: 'MicrosoftEdge',
-        //     maxInstances: 6,
-        //     acceptInsecureCerts: true,
-        //     "ms:edgeOptions": {
-        //         prefs: {
-        //             'directory_upgrade': true,
-        //             'prompt_for_download': false,
-        //             'download.default_directory': global.downloadDir
-        //         },
-        //         args: [
-        //             '--disable-infobars',
-        //             '--window-size=1920,1080',
-        //             //'--headless',
-        //             '--no-sandbox',
-        //             '--disable-gpu',
-        //             '--disable-setuid-sandbox',
-        //             '--disable-dev-shm-usage',
-        //         ],
-        //     }
-        // }
+        //],        capabilities: [
+        {
+            browserName: 'MicrosoftEdge',
+            maxInstances: 6,
+            acceptInsecureCerts: true,
+            "ms:edgeOptions": {
+                prefs: {
+                    'directory_upgrade': true,
+                    'prompt_for_download': false,
+                    'download.default_directory': global.downloadDir
+                },
+                args: [
+                    '--disable-infobars',
+                    '--window-size=1920,1080',
+                    '--headless',
+                    '--no-sandbox',
+                    '--disable-gpu',
+                    '--disable-setuid-sandbox',
+                    '--disable-dev-shm-usage',
+                ],
+            }
+        }
     ],
 
     framework: 'cucumber',
