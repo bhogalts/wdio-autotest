@@ -1502,7 +1502,7 @@ class CommunityMgmt extends BasePage {
         await waitForDisappear(await this.LoadingGif)
 
         const randNum = this.randomNum(10000); /// for three digit num
-        await sendKeys(await commLocators.homesiteUnitTxtbx, rows[0].Unit, "homesiteUnit") ///lu23 4 char allowed
+        await sendKeys(await commLocators.homesiteUnitTxtbx, rows[0].Unit + randomIntFromInterval(10, 99), "homesiteUnit") ///luXY 4 char allowed
         await sendKeys(await this.homesiteAddTxtbx, rows[0].Homesite_Address + ' ' + randNum, 'Homesite_Address')
         await sendKeys(await this.homesiteAdd2Txtbx, rows[0].Address2, 'Homesite_Address2')
         await sendKeys(await this.homesiteLotNoTxtbx, rows[0].Lot_No + randNum, 'Lot_Number')  /// LRN683
@@ -1574,7 +1574,7 @@ class CommunityMgmt extends BasePage {
             let rows = dt.hashes();
             const randTxt = this.randText();
             //await waitForDisappear(await this.LoadingGif);
-            const desgName = rows[0].Design_Scenario_Name + '_' + randTxt + ' ' +  getDateCurrent();
+            const desgName = rows[0].Design_Scenario_Name + '_' + randTxt + ' ' + getDateCurrent();
 
             await sendKeys(await this.desgScnNameTxtbx, desgName, "DesignScenario Name")
 
@@ -1883,27 +1883,27 @@ class CommunityMgmt extends BasePage {
     }
 
     async validateDownloadedQuoteValues(CWquote = false) {
-       // try {
-            let pdfData = '';
+        // try {
+        let pdfData = '';
 
-            let str = await getTheURL()
-            //let url = "https://qa.homedesignsystems.com/BuyerReport.aspx?&quoteID=601293&jobID=187594&created=true&offeringID=4"
-            //console.log("validateDownloadedQuoteValues() str ----------- " + str)
-            str = (str.substring(str.indexOf("quoteID=")))
-            this.quoteID = str.substring(str.indexOf("=") + 1, str.indexOf("&")) // quoteID convertPDFtoText(601284)
+        let str = await getTheURL()
+        //let url = "https://qa.homedesignsystems.com/BuyerReport.aspx?&quoteID=601293&jobID=187594&created=true&offeringID=4"
+        //console.log("validateDownloadedQuoteValues() str ----------- " + str)
+        str = (str.substring(str.indexOf("quoteID=")))
+        this.quoteID = str.substring(str.indexOf("=") + 1, str.indexOf("&")) // quoteID convertPDFtoText(601284)
 
-            if (parseInt(await this.quoteID) > 0) {
-                await browser.sharedStore.set('quoteID', await this.quoteID)
-                console.log("quoteID --------- " + await browser.sharedStore.get('quoteID'), "CWquote " + CWquote);
-                if (!CWquote)
-                    pdfData = await this.convertPDFtoText(await this.quoteID);
-                else
-                    pdfData = await this.comparePDFQuoteText(await this.quoteID);
-            }
+        if (parseInt(await this.quoteID) > 0) {
+            await browser.sharedStore.set('quoteID', await this.quoteID)
+            console.log("quoteID --------- " + await browser.sharedStore.get('quoteID'), "CWquote " + CWquote);
+            if (!CWquote)
+                pdfData = await this.convertPDFtoText(await this.quoteID);
+            else
+                pdfData = await this.comparePDFQuoteText(await this.quoteID);
+        }
 
-            /// JOB ID not shown on the quote
-            str = (str.substring(str.indexOf("jobID=")))
-            this.jobID = str.substring(str.indexOf("=") + 1, str.indexOf("&")) // jobid = byr_id)
+        /// JOB ID not shown on the quote
+        str = (str.substring(str.indexOf("jobID=")))
+        this.jobID = str.substring(str.indexOf("=") + 1, str.indexOf("&")) // jobid = byr_id)
 
         // } catch (error) {
         //     console.error(error)

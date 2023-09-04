@@ -32,7 +32,7 @@ Given(/^create a new community using hds-api$/, async function (dt) {
 
 //update community existing community name api request
 Given(/^update community name in ([^"].+) community$/, async function (existingComm, dt) {
- 
+
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.updateCommunity("communities", dt, existingComm)
     else
@@ -321,14 +321,14 @@ Given(/^HDS flooringdesign-ProductCategories API called to get Additional Items$
     await apiPage.flooringdesign_ProductCategories('flooringdesign/ProductCategories')
 
 })
+Given(/^CWDesign-AltAreas-update API called to select (.+) Alternate area (.+) to the design (.+)$/, async function (isSelected, groupHistoryId, designId) {
 
-Given(/^CWDesign-AltAreas-update API called to select Alternate area to the design$/, async function (dt) {
-
-    await apiPage.CW_DesignAltAreasUpdate('CWDesign/AltAreas/update', dt)
+    await apiPage.CW_DesignAltAreasUpdate('CWDesign/AltAreas/update', isSelected, groupHistoryId, designId)
 
 })
-Given(/^CWDesign-AltAreas-update API called to unselect Alternate area from the design$/, async function (dt) {
 
-    await apiPage.CW_DesignAltAreasUpdate('CWDesign/AltAreas/update', dt)
+Given(/^Floorplan-reversible is called to get floorplan reversible status for a floorplan (.+) which is (.+)$/, async function (floorGRID, isReversival) {
+
+    await apiPage.floorplan_reversible('Floorplan/reversible', floorGRID, isReversival)
 
 })

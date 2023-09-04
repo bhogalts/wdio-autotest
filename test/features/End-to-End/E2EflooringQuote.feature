@@ -127,7 +127,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes in datatable
 			| Unit | Homesite_Address | Address2               | City          | Lot_No | Lot_No_Suffix |
-			| LU23 | site_add         | Sector 32, Nector Add2 | Holly Springs | LRN    | su           |
+			| LU   | site_add         | Sector 32, Nector Add2 | Holly Springs | LRN    | tan           |
 		Examples:
 			| dummy_Community_Id |
 			| 4507               |

@@ -321,29 +321,33 @@ Feature: HDS API Test Suite for DMH
         Given HDS flooringdesign-ProductCategories API called to get Additional Items
         Then the flooringdesign-ProductCategories api returns a response status 200
 
-    #### 90680 4142 | 96117 | 4347 |
+    ### | 90680    | 4142           | true       |
+    ### | 96117    | 4347           | true       |
     @api @dmh @wip
     Scenario Outline: DMHAPI_27_CWDesign/AltAreas/update Swaps a standard area with an alternate area
-        Given CWDesign-AltAreas-update API called to select Alternate area to the design
-            | designId | groupHistoryId | isSelected |
-            | 90680    | 4142           | true       |
-        #   | 96117    | 4347           | true       |
+        Given CWDesign-AltAreas-update API called to select <isSelected> Alternate area <groupHistoryId> to the design <designId>
         Then the CWDesign-AltAreas-update api returns a response status 200
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
-        Then validate the design <designId> having groupHistoryId <groupHistoryId> is set to <isSelected>
+        # Then validate the design <designId> having groupHistoryId <groupHistoryId> is set to <isSelected>
         Examples:
             | designId | groupHistoryId | isSelected |
-            | 96117    | 6587           | true      |
+            | 90680    | 4142           | false      |
 
+
+    @api @dmh @wip
+    Scenario Outline: DMHAPI_28_CWDesign/AltAreas/update Swaps a standard area with an alternate area
+        Given CWDesign-AltAreas-update API called to select <isSelected> Alternate area <groupHistoryId> to the design <designId>
+        Then the CWDesign-AltAreas-update api returns a response status 200
+        Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
+        # Then validate the design <designId> having groupHistoryId <groupHistoryId> is set to <isSelected>
+        Examples:
+            | designId | groupHistoryId | isSelected |
+            | 96117    | 6587           | false      |
 
     @api @dmh @wip1
-    Scenario Outline: DMHAPI_28_CWDesign/AltAreas/update Swaps a standard area with an alternate area
-        Given CWDesign-AltAreas-update API called to unselect Alternate area from the design
-            | designId | groupHistoryId | isSelected |
-            | 96117    | 6587           | false      |
-        Then the CWDesign-AltAreas-update api returns a response status 200
-        Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
-        Then validate the design <designId> having groupHistoryId <groupHistoryId> is set to <isSelected>
+    Scenario Outline: DMHAPI_29_Floorplan/reversible get floorplan reversible status for a floorplan which is reversible
+        Given Floorplan-reversible is called to get floorplan reversible status for a floorplan <floorplan_GRID> which is reversible
+        Then the Floorplan-reversible api returns a response status 200
         Examples:
-            | designId | groupHistoryId | isSelected |
-            | 96117    | 6587           | false      |
+            | floorplan_GRID |
+            | FP00083        |

@@ -36,7 +36,7 @@ Feature: HDS APIs Test Suite
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
     @api @uatapi @buyer @buyerOneFpBRN @wip1
-    Scenario Outline: API_03_Create a buyer on a floorplan using one Floorplan BRN
+    Scenario Outline: API_03_Create a buyer on a Floorplan-BRN
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
