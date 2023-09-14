@@ -382,6 +382,7 @@ module.exports = {
         }
 
     },
+
     elmIsChecked: async function (element, elementLabel) {
         try {
             if (await element.isSelected()) {
@@ -404,6 +405,7 @@ module.exports = {
             else {
                 return false
             }
+
         } catch (error) {
             console.error(error);
             return false
@@ -627,10 +629,17 @@ module.exports = {
             chaiExpect(boolVal).to.true;
             allureReporter.addStep(boolVal + ' validated \'true\'', "", 'passed');
         } catch (error) {
-            allureReporter.addStep('error.message: ' + error.message, await getScreenshot(), 'failed');
+            allureReporter.addStep(boolVal + ' | error.message: ' + error.message, await getScreenshot(), 'failed');
         }
     },
-
+    expectToBeFalse: async function (boolVal) {
+        try {
+            chaiExpect(boolVal).to.false;
+            allureReporter.addStep(boolVal + ' validated \'false\'', "", 'passed');
+        } catch (error) {
+            allureReporter.addStep(boolVal + ' | error.message: ' + error.message, await getScreenshot(), 'failed');
+        }
+    },
 
     /// expectToContainText with no screenshot or text
     expectToContainTextFF: async function (title, text) {
@@ -639,15 +648,6 @@ module.exports = {
             allureReporter.addStep(text + " is dispalyed", "", 'passed');
         } catch (error) {
             allureReporter.addStep('expectToContainText, error.message: ' + error.message, '', 'failed');
-        }
-    },
-
-    expectElmChecked: async function (element) {
-        try {
-            chaiExpect(element).to.be.
-                allureReporter.addStep(text + " is dispalyed", "", 'passed');
-        } catch (error) {
-            allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
         }
     },
 

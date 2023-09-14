@@ -1,5 +1,5 @@
 import { Given, When, Then } from "@cucumber/cucumber";
-import { pauseBrowser, expectToHaveTitle, urlContainStr, consoleLog, getSharedStore } from "../helpers/customcommands";
+import { pauseBrowser, urlContainStr, } from "../helpers/customcommands";
 import buyersPage from "../pageobjects/buyers.page";
 import buyersReportsPage from "../pageobjects/buyers.reports.page";
 import HomePage from "../pageobjects/home.page";
@@ -16,6 +16,16 @@ Given(/^HDS Home page is displayed$/, async function () {
         await HomePage.open('/')
     await HomePage.expectPageTitle('- HDS');
 })
+
+When(/^Buyer details page with job_Id (.+) is opened$/, async function (job_Id) {
+    await HomePage.openURL('dc__buyer_editor.aspx?Job__iJobID=' + job_Id)
+    await HomePage.expectPageTitle("HDS (QA) - Buyer Information - HDS")
+})
+
+When(/^validate the reverse plan flag is turned (.+) for the buyer with job_Id (.+)$/, async function (reversePlanFlag, job_Id) {
+    await HomePage.validateReversPlan(reversePlanFlag)
+})
+
 
 When(/^Manage User link under Security Menu is clicked$/, async function () {
     await HomePage.getManageUsers();

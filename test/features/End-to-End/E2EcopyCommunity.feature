@@ -83,7 +83,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes in datatable
-			| Unit | Homesite_Address | Address2               | City          | Lot_No | Lot_No_Suffix |
+			| Unit | Homesite_Address | Address2                | City          | Lot_No | Lot_No_Suffix |
 			| LU23 | site_add         | Sector 77, Victor River | Holly Springs | LOT00  | tan           |
 		Examples:
 			| dummy_Community_Id |

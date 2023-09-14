@@ -60,6 +60,9 @@ import {
   markAPITestFailed,
   getDateMonth,
   getDateCurrent,
+  expectToBeEnabled,
+  expectElmChecked,
+  expectToBeFalse,
 
 } from "../helpers/customcommands";
 
@@ -1625,8 +1628,8 @@ class HomePage extends BasePage {
 
   async CloseTheModal(modal) {
 
-    modal = modal.trim().replace(/^"(.+(?="$))"$/, '$1');  // leading and ending double qoutes removed
-    //console.log('modal qoutes removed ----------- ' + modal)
+    modal = modal.trim().replace(/^"(.+(?="$))"$/, '$1');  // leading and ending double quotes removed
+    //console.log('modal quotes removed ----------- ' + modal)
     switch (modal) {
 
       case 'CopyingArea':
@@ -1797,8 +1800,8 @@ class HomePage extends BasePage {
     }
   }
   async CloseModalWindow(modal) {
-    modal = modal.replace(/^"(.+(?="$))"$/, '$1');  // leading and ending double qoutes removed
-    //console.log('modal qoutes removed ----------- ' + modal)
+    modal = modal.replace(/^"(.+(?="$))"$/, '$1');  // leading and ending double quotes removed
+    //console.log('modal quotes removed ----------- ' + modal)
     switch (modal) {
       case 'CW_Copy':
         await scrollIntoViewfn(await this.closeCommonModalBtn)
@@ -4519,6 +4522,7 @@ class HomePage extends BasePage {
           await this.groutColorBath2Tub('Bath2TubSurroundsto7AFF');
         }
 
+
         console.log('CWScenrioName', await browser.sharedStore.get('CWScenrioName'))
         await markTestPassed("CW scenario")
 
@@ -4530,10 +4534,17 @@ class HomePage extends BasePage {
     }
   }
 
-  async groutColorBath2Tub() {
+  async groutColorBath2Tub(application) {
     await pauseBrowser(1000);
     await waitForDisappear(await homeLocators.LoadingGif);
-    await selectBytheIndex(await commLocator.prodZone01dd, 1)
+    // consoleLog("prodZone01dd: " + await (await commLocator.prodZone01dd).isDisplayed())
+    //consoleLog("prodZone03dd: " + await (await commLocator.prodZone03dd).isDisplayed())
+
+    if (await (await commLocator.prodZone01dd).isDisplayed())
+      await selectBytheIndex(await commLocator.prodZone01dd, 1)
+
+    if (await (await commLocator.prodZone03dd).isDisplayed())
+      await selectBytheIndex(await commLocator.prodZone03dd, 1)
     // select color for ZONE 01
     await this.selectGroutColor()
 
@@ -4554,7 +4565,7 @@ class HomePage extends BasePage {
 
     await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
     await waitForDisappear(await commLocator.searchLoadingDiv);
-    
+
     await pauseBrowser(2500) // reqd
 
     if (await (await commLocator.product2RdBtn).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 5 })) {
@@ -5004,7 +5015,7 @@ class HomePage extends BasePage {
     await waitAndClick(await commLocator.CWStructure2ndbtn, "CWStructureEntryRoombtn")
     await waitForDisappear(await commLocator.LoadingGif);
   }
-  
+
   async clickingOnCopyBtnAreaInCWStructre() {
     //await waitForDisappear(await homeLocators.LoadingGif)
     await pauseBrowser(4000);  /// reqd 
@@ -5550,6 +5561,15 @@ class HomePage extends BasePage {
   async validateIfDisabled() {
     await expectToBeDisabled(await homeLocators.cboBuilder, "Builder HDS Name field")
 
+  }
+
+  async validateReversPlan(flagBool) {
+
+    if (flagBool == 'true')
+      await expectToBeTrue(await isElmSelected(await homeLocators.reversePlanChkBox))
+
+    else
+      await expectToBeFalse(await isElmSelected(await homeLocators.reversePlanChkBox))
   }
 
   getData() {

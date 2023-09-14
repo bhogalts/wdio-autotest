@@ -710,7 +710,8 @@ export default {
 
 
     get prodZone01dd() { return $("(//select[contains(@data-bind,'')])[6]") },
-
+    get prodZone03dd() { return $("(//select[contains(@data-bind,'')])[3]") },
+    
     get selectGroutBtn() { return $("//button[normalize-space()='Select Grout']") },
     get groutSearchButton() { return $("#grout-search-button") },
     get GroutSelection() { return $("div[id='modalGroutSelection'] div[class='modal-body'] button:nth-child(1)") },  // click second grout colour   

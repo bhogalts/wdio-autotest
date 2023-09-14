@@ -922,7 +922,7 @@ export default {
     get btnLSOCreateQuote() {
         return $("#_ctl0__ctl0_body_body_btnCreateQuote")
     },
-    
+
     get answerYes() {
         return $("#answerYes")
     },
@@ -1777,8 +1777,11 @@ export default {
         return $(`#cboBuilder`)
     },
 
+    get reversePlanChkBox() {
+        return $(`(//input[@type='checkbox'])[1]`)
+    },
 
     //  get cw_tab() {
-    //     return $(`xxxxspan`)
+    //     return $(`ccccccc`)
     // },
 }

@@ -1,5 +1,5 @@
 import { Given } from "@cucumber/cucumber";
-import { markAPITestPassed, consoleLog, consoleError } from "../helpers/customcommands";
+import { markAPITestPassed, consoleLog } from "../helpers/customcommands";
 import apiPage from "../pageobjects/hds.api";
 
 
@@ -12,22 +12,24 @@ Given(/^create a community using hds-api$/, async function (dt) {
     else
         await apiPage.createCommunity("community", dt);
 
-    await markAPITestPassed("create community api completed")
+})
 
+Given(/^create a community using hds-api for Taylor Morrison - NC subscriber$/, async function (dt) {
+
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.createCommunity("communities", dt);
+    else
+        await apiPage.createCommunity("community", dt);
 })
 
 
 Given(/^create a new community using hds-api$/, async function (dt) {
-    // try {
+
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.newCommunity("communities", dt);
     else
         await apiPage.newCommunity("community", dt);
 
-    await markAPITestPassed("create community api completed")
-    // } catch (error) {
-    //     consoleError("community api - error: " + error)
-    //    }
 })
 
 //update community existing community name api request
@@ -43,16 +45,13 @@ Given(/^update community name in ([^"].+) community$/, async function (existingC
 })
 
 Given(/^update ([^"].+) builder ([^"].+) for a community$/, async function (existingComm, nameRegion, dt) {
-    //try {
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.updateCommunity("communities", dt, existingComm, nameRegion)
     else
         await apiPage.updateCommunity("community", dt, existingComm, nameRegion)
 
     await markAPITestPassed("update  " + existingComm + " + community with region " + nameRegion)
-    // } catch (error) {
-    //     consoleError("update community - error: " + error)
-    // }
+
 })
 
 Given(/^create a floorplan for ([^"].+) community using hds-api$/, async function (commStatus, dt) {
@@ -66,14 +65,10 @@ Given(/^create a floorplan for ([^"].+) community using hds-api$/, async functio
 })
 
 Given(/^update floorplan name and Square Footage of a floor plan$/, async function (dt) {
-    // try {
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.updateFloorplan('floorplan', dt)
 
     await markAPITestPassed("update floorplan completed")
-    // } catch (error) {
-    //     consoleError("update floorplan - error: " + stringify(error))
-    // }
 })
 
 Given(/^Add a new builderFloorplanReferenceNumber BRN to an existing floorplan$/, async function (dt) {
@@ -86,7 +81,6 @@ Given(/^Add a new builderFloorplanReferenceNumber BRN to an existing floorplan$/
 })
 
 Given(/^update builderRefNumber of a floor plan$/, async function () {
-    //try {
     const buildRefName = true
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.updateFloorplan('floorplan', buildRefName)
@@ -94,17 +88,12 @@ Given(/^update builderRefNumber of a floor plan$/, async function () {
         await apiPage.updateFloorplan('floorplans', buildRefName)
 
     await markAPITestPassed("update floorplan completed")
-    // } catch (error) {
-    //     consoleError("update floorplan BRN - error" + stringify(error))
-    // }
 })
 
 Given(/^validate and create access token with Token api$/, async function () {
     await apiPage.validateToken()
     await new Promise(resolve => setTimeout(resolve, 7000))  /// delay for 7 sec for token api to complete
-    // } catch (error) {
-    //     consoleError(stringify(error))
-    // }
+
 })
 
 Given(/^create a lot for the community with given attributes using api$/, async function (dt) {
@@ -242,19 +231,19 @@ Given(/^Create quote for a buyer having both (.+) service offerings with the giv
 
 })
 
-Given(/^Create quote for a buyer having non-qoutable service offerings for (.+)$/, async function (service, dt) {
+Given(/^Create quote for a buyer having non-quotable service offerings for (.+)$/, async function (service, dt) {
 
     await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
 
-Given(/^Create quote for a buyer having quotable Flooring and non-qoutable CW service offerings for (.+)$/, async function (service, dt) {
+Given(/^Create quote for a buyer having quotable Flooring and non-quotable CW service offerings for (.+)$/, async function (service, dt) {
 
     await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
 
-Given(/^Create quote for a buyer having quotable CW and non-qoutable Flooring service offerings for (.+)$/, async function (service, dt) {
+Given(/^Create quote for a buyer having quotable CW and non-quotable Flooring service offerings for (.+)$/, async function (service, dt) {
 
     await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
@@ -327,8 +316,39 @@ Given(/^CWDesign-AltAreas-update API called to select (.+) Alternate area (.+) t
 
 })
 
-Given(/^Floorplan-reversible is called to get floorplan reversible status for a floorplan (.+) which is (.+)$/, async function (floorGRID, isReversival) {
+Given(/^Floorplan-reversible api is called to get reversible status for a floorplan (.+) which is "([^"]*)?"$/, async function (floorGRID, isReversible) {
 
-    await apiPage.floorplan_reversible('Floorplan/reversible', floorGRID, isReversival)
+    await apiPage.floorplan_reversible('Floorplan/reversible', floorGRID, isReversible)
 
 })
+
+Given(/^buyer-reverse-plan API is called to turn the Reverse-Plan flag (.+) for the buyer with lot_grid (.+)$/, async function (reversePlanFlag, lotGrid) {
+
+    await apiPage.buyer_reversePlan('buyer/reverse-plan', lotGrid, reversePlanFlag)
+
+})
+
+Given(/^cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id (.+)$/, async function (designId) {
+
+    await apiPage.cwdesign_applyCrossrounding('cwdesign/applycrossrounding', designId)
+
+})
+
+Given(/^cwdesign-applycrossrounding api to apply crossrounding for a design (.+) which has "([^"]*)?" cross-roundable areas$/, async function (designId, areas) {
+
+    await apiPage.cwdesign_applyCrossrounding('cwdesign/applycrossrounding', designId, areas)
+
+})
+
+Given(/^cwdesign-undocrossrounding api to apply crossrounding for a design (.+)$/, async function (designId) {
+
+    await apiPage.cwdesign_undoCrossrounding('cwdesign/undocrossrounding', designId)
+
+})
+
+Given(/^journal api returns all the journal entries for the job_id (.+)$/, async function (jobId) {
+
+    await apiPage.getJournal('journal', jobId)
+
+})
+

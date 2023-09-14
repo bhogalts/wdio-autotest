@@ -218,12 +218,10 @@ Feature: HDS Administration Menu Test-Suite
 			| Counter & Wall  |
 			| Flooring        |
 
-
-
 	#Design Extras - Open - Product Search
 	#67
-	@tc:2020 @clickthrough @bvt
-	Scenario Outline: AM21.0_Verify_Admin_Design_Extras_Open_Spaces_Tree_for_Flooring_and_CW(2)
+	@tc:2020 @clickthrough @bvt @admin
+	Scenario Outline: AM21_Verify_Admin_Design_Extras_Open_Spaces_Tree_for_Flooring_and_CW(2)
 		#Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		When Open button is clicked for a randomly selected design Extra in <ServiceOffering> Design Extras list page

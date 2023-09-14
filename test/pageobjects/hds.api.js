@@ -380,8 +380,7 @@ class AxiosAPI {
       // .catch(function (error) {
       //    console.error((error))
       // });
-      //      consoleLog(" response data: " + JSON.JSON.stringify(response.data));
-      // consoleLog("tokenEXTApi response: " + (response.data.access_token))
+
       await setSharedStore("apiResponseStatus", response.status)
 
       await markAPITestPassed("SSOURL ACCESS TOKEN API Response")
@@ -410,7 +409,6 @@ class AxiosAPI {
          await setSharedStore("apiResponseStatus", response.status)
 
          await markAPITestPassed(url + " API success response")
-         //consoleLog("createtoken api response data: " + JSON.JSON.stringify(response.data));
 
          if (parseInt(response.status) == 200) {
             this.jsonDocfn(response);
@@ -1201,7 +1199,7 @@ class AxiosAPI {
             callConfig
          )
 
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -1265,7 +1263,7 @@ class AxiosAPI {
          },
             callConfig
          )
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data.errorMessage))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -1324,7 +1322,7 @@ class AxiosAPI {
          },
             callConfig
          )
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -1375,7 +1373,7 @@ class AxiosAPI {
          },
             callConfig
          )
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -1417,7 +1415,7 @@ class AxiosAPI {
          },
             callConfig
          )
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -1453,7 +1451,7 @@ class AxiosAPI {
          },
             callConfig
          )
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data.errorMessage))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -1493,7 +1491,7 @@ class AxiosAPI {
          },
             callConfig
          )
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data.errorMessage))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
 
          if (parseInt(response.status) == 200) {
             const altAreasUpdateJSON = JSON.stringify(response.data)
@@ -1527,11 +1525,13 @@ class AxiosAPI {
             callConfig
          )
 
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data.errorMessage))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
             expectToContainTextFF(JSON.stringify(response.data), "scenarioName")
+
+            await setSharedStore("apiResponseJson", JSON.stringify(response.data))
 
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
 
@@ -1561,7 +1561,7 @@ class AxiosAPI {
             callConfig
          )
 
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data.errorMessage))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -1598,7 +1598,7 @@ class AxiosAPI {
          )
 
          consoleError(url + " api errorMessage response.config: " + JSON.stringify(response.config))
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data.errorMessage))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -1631,7 +1631,7 @@ class AxiosAPI {
             callConfig
          )
 
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -1663,7 +1663,7 @@ class AxiosAPI {
             callConfig
          )
 
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -1680,10 +1680,13 @@ class AxiosAPI {
       }
    }
 
-   async selectAltArea() {
+   async selectAltArea(grpId, isSelected) {
 
+      expectToContainTextFF(await getSharedStore("apiResponseJson"),
+         `"spaceAssociationGroupHistoryId_DAAGV": ${grpId}`)
    }
-   async floorplan_reversible(url = 'Floorplan/reversible', floorGrid, isReversival) {
+
+   async floorplan_reversible(url = 'Floorplan/reversible', floorGrid, isReversible) {
       try {
 
          const callConfig = {
@@ -1691,19 +1694,25 @@ class AxiosAPI {
                Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
             }
          };
-         consoleLog("api endpoint: " + url + ' isReversival: ' + isReversival)
+
+         consoleLog("api endpoint: " + url + ' isReversible: ' + isReversible)
 
          const response = await axios.get(config.v2apiEndPoint + url + "?Floorplan_GRID=" + floorGrid,
             callConfig
          )
 
-         https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/Floorplan/reversibleFloorplan/reversible?Floorplan_GRID=FP00083
+         //         https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/Floorplan/reversibleFloorplan/reversible?Floorplan_GRID=FP00083
 
-         consoleError(url + " api errorMessage response: " + JSON.stringify(response.data.errorMessage))
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
-            // expectToContainTextFF(JSON.stringify(response.data), "optionalZones")
+
+            if (isReversible == "isReversible")
+               expectToContainTextFF(JSON.stringify(response.data), `"allDiagramsReversible":true`)
+            else
+               expectToContainTextFF(JSON.stringify(response.data), `"allDiagramsReversible":false`)
+
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
@@ -1716,6 +1725,162 @@ class AxiosAPI {
       }
 
    }
+
+
+   async buyer_reversePlan(url = 'buyer/reverse-plan', lotGrid, reversePlanFlag) {
+      try {
+         // const rows = dt.hashes();
+
+         const callConfig = {
+            headers: {
+               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+            }
+         };
+         consoleLog("api endpoint: " + url)
+
+         const response = await axios.post(config.v2apiEndPoint + url, {
+
+            "lotGRID": lotGrid, //Trina Test-CW1
+            "reversePlanFlag": reversePlanFlag
+
+         },
+            callConfig
+         )
+
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
+
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+            //expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea")
+            await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
+         }
+
+      } catch (error) {
+         consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data)) //+ "\n" + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+      }
+
+   }
+
+   async cwdesign_applyCrossrounding(url = 'cwdesign/applycrossrounding', designId, areasCount) {
+      try {
+         // const rows = dt.hashes();
+
+         const callConfig = {
+            headers: {
+               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+            }
+         };
+         consoleLog("api endpoint: " + url + " |  crossRounding_areas: " + areasCount)
+
+         const response = await axios.post(config.v2apiEndPoint + url, {
+            "designId": designId,
+         },
+            callConfig
+         )
+
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
+
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+            //expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea")
+            await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
+         }
+
+      } catch (error) {
+         consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data)) //+ "\n" + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+      }
+
+   }
+
+   async getJournal(url = "journal", jobId) {
+      try {
+
+         const callConfig = {
+            headers: {
+               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+            }
+         };
+
+         consoleLog("api endpoint: " + url)
+
+         const response = await axios.get(config.v2apiEndPoint + url + "?jobId=" + jobId,
+            callConfig
+         )
+
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
+
+         await this.assertGetResponse(response, url, 'journalEntryId');
+
+      } catch (error) {
+         consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data) + "\n" + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+      }
+
+   }
+
+   async assertGetResponse(response, url, resText) {
+
+      if (parseInt(response.status) == 200) {
+         await setSharedStore("apiResponseStatus", response.status);
+         expectToContainTextFF(JSON.stringify(response.data), resText);
+         await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
+
+      } else {
+         await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
+      }
+   }
+
+   async cwdesign_undoCrossrounding(url = 'cwdesign/undocrossrounding', designId) {
+      try {
+         // const rows = dt.hashes();
+
+         const callConfig = {
+            headers: {
+               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+            }
+         };
+         consoleLog("api endpoint: " + url)
+
+         const response = await axios.post(config.v2apiEndPoint + url, {
+
+            "designId": designId,
+
+         },
+            callConfig
+         )
+
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
+
+         await this.assertPostResponse(response, url);
+
+      } catch (error) {
+         consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data)) //+ "\n" + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+      }
+
+   }
+
+   async asserPostResponse(response, url) {
+      if (parseInt(response.status) == 200) {
+         await setSharedStore("apiResponseStatus", response.status);
+         //expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea")
+         await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
+      } else {
+         await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
+      }
+   }
+
+
 
    /// end of the class
 }
