@@ -318,7 +318,7 @@ Given(/^CWDesign-AltAreas-update API called to select (.+) Alternate area (.+) t
 
 Given(/^Floorplan-reversible api is called to get reversible status for a floorplan (.+) which is "([^"]*)?"$/, async function (floorGRID, isReversible) {
 
-    await apiPage.floorplan_reversible('Floorplan/reversible', floorGRID, isReversible)
+    await apiPage.floorplan_reversible('floorplan/reversible', floorGRID, isReversible)
 
 })
 
@@ -330,9 +330,15 @@ Given(/^buyer-reverse-plan API is called to turn the Reverse-Plan flag (.+) for 
 
 Given(/^cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id (.+)$/, async function (designId) {
 
-    await apiPage.cwdesign_applyCrossrounding('cwdesign/applycrossrounding', designId)
+    await apiPage.cwdesign_getCrossrounding('cwdesign/crossrounding', designId)
 
 })
+Given(/^cwdesign-crossrounding get the list of areas and their crossrounding state for the design_id (.+)$/, async function (designId) {
+    await apiPage.cwdesign_undoCrossrounding('cwdesign/undocrossrounding', designId)
+    await apiPage.cwdesign_getCrossrounding('cwdesign/crossrounding', designId)
+
+})
+
 
 Given(/^cwdesign-applycrossrounding api to apply crossrounding for a design (.+) which has "([^"]*)?" cross-roundable areas$/, async function (designId, areas) {
 

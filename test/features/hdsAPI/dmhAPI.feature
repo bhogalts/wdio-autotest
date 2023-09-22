@@ -100,13 +100,15 @@ Feature: HDS-API Test Suite for DMH
     ##  | 222610    | Finalized  | 427307       |
     # DMH_Status: Singned
     #"LOT_GRID":"L000806",
-    ##Quote/statusupdate
-    @api @dmh @wip
-    Scenario Outline: API_04_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
-        Given Create quote for a buyer having 'Flooring' service offering with the given attributes
-            | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
-            | 222610   | Singned    | 427307   | 4                 | 2023-07-18 |               |
-        Then the quote_statusupdate api returns a response status 200
+
+    # ##Quote/statusupdate
+    # @api @dmh @wip
+    # Scenario Outline: API_04_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
+    #     Given Create quote for a buyer having 'Flooring' service offering with the given attributes
+    #         | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
+    #         | 222610   | Singned    | 427307   | 4                 | 2023-07-18 |               |
+    #     Then the quote_statusupdate api returns a response status 200
+
     ##Quote/statusupdate
     @api @dmh @wip
     Scenario Outline: API_05_Quote/statusupdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
@@ -260,6 +262,7 @@ Feature: HDS-API Test Suite for DMH
             | 93441        |
             | 93445        |
 
+    # CWArea/OptionalZones
     @api @dmh
     Scenario Outline: API_20_CWArea/OptionalZones_api_Get_DTOs-Optional_Area_DTOs_and_Mix_of_Available_and_Unavailable_DTOs
         Given CWDesign-OptionalZones api is called to get a list of all DTOs for the area <designAreaId>
@@ -268,6 +271,7 @@ Feature: HDS-API Test Suite for DMH
             | designAreaId |
             | 93523        |
 
+    # CWArea/OptionalZones
     @api @dmh
     Scenario Outline: API_21_CWArea/OptionalZones_Get_DTOs-Alternate_Area_DTOs
         Given CWDesign-OptionalZones api is called to get a list of Alternate area DTOs for the area <designAreaId>
@@ -276,15 +280,17 @@ Feature: HDS-API Test Suite for DMH
             | designAreaId |
             | 93448        |
 
+    # CWArea/OptionalZones
     @api @dmh
-    Scenario Outline: API_22_CWArea/OptionalZones_Get_DTOs-Mix_of_Active_and_Inactive_Alternate_Area_DTOs	
+    Scenario Outline: API_22_CWArea/OptionalZones_Get_DTOs-Mix_of_Active_and_Inactive_Alternate_Area_DTOs
         Given CWDesign-OptionalZones api is called to get a list of mix of active and inactive DTOs for the area <designAreaId>
         Then the CWDesign-OptionalZones api returns a response status 200
         Examples:
             | designAreaId |
             | 93445        |
 
-    @api @dmh
+    # CWArea/OptionalZones
+    @api @dmh1
     Scenario Outline: API_23_CWArea/OptionalZones_Get_DTOs-Run_for_an_Area_With_No_DTOs
         Given CWDesign-OptionalZones api is called to validate no DTO is retured for the area <designAreaId>
         Then the CWDesign-OptionalZones api returns a response status 200
@@ -295,7 +301,7 @@ Feature: HDS-API Test Suite for DMH
     # {{url}}CWDesign/AddOptionalArea endpoint
     # Precondition: Have a CW design which has at least one optional area available to add.
     ##| 1107385 | 95994 -- +ve case, others -ve cases
-    @api @dmh @wip
+    @api @dmh1 @wip
     Scenario Outline: API_24_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
         Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
         Then the CWDesign-AddOptionalArea api returns a response status <responseStatus>
@@ -306,7 +312,7 @@ Feature: HDS-API Test Suite for DMH
     # {{url}}CWDesign/AddOptionalArea endpoint
     # Precondition: Have a CW design which has at least one optional area available to add.
     ##| 1107385 | 95994 -- +ve case, others -ve cases
-    @api @dmh @wip
+    @api @dmh1 @wip
     Scenario Outline: API_25_Add_Non_Existing_Optional_Area_to_a_CW_Design
         Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
         Then the CWDesign-AddOptionalArea api responded with a status of <responseStatus> for <areaID>
@@ -315,25 +321,32 @@ Feature: HDS-API Test Suite for DMH
             | 1107385   | 9599400  | 400            |
             | 110738500 | 95994    | 400            |
 
-    @api @dmh
+    # flooringdesign/ProductCategories
+    @api @dmh1
     Scenario Outline: API_26_flooringdesign/ProductCategories_HDS_Product_Category_API_for_Additional_Item
         Given HDS flooringdesign-ProductCategories API called to get Additional Items
         Then the flooringdesign-ProductCategories api returns a response status 200
 
 
     ### | 90680    | 4142           | true       |
-    ### | 96117    | 4347           | true       |
-    @api @dmh @wip
+    ### | 96117    | 4347           | true       | ScenarioID=97819
+    # floorplan/reversible
+    @api @dmh1 @wip
     Scenario Outline: API_27_CWDesign/AltAreas/update_Swaps_a_Standard_Area_with_an_Alternate_Area
+        # Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Given CWDesign-AltAreas-update API called to select <isSelected> Alternate area <groupHistoryId> to the design <designId>
         Then the CWDesign-AltAreas-update api returns a response status 200
-        Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
+        Then CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         # Then validate the design <designId> having groupHistoryId <groupHistoryId> is set to <isSelected>
         Examples:
-            | designId | groupHistoryId | isSelected |
-            | 90680    | 4142           | true       |
+            | designId | groupHistoryId | isSelected | areaName                         |
+            #| 90680    | 4142           | false       ||
+            | 97819    | 4756           | false      | Gourmet Kitchen Backsplash       |
+            | 97819    | 4610           | false      | Owners Bath Shower w/ Ledge & TP |
+    #| 97819    | 4757           | false       | Gourmet Kitchen Backsplash w/ Above Range to Ceiling |
 
-    @api @dmh @wip
+    # floorplan/reversible
+    @api @dmh1 @wip
     Scenario Outline: API_28_CWDesign/AltAreas/update_api-Swaps_a_Standard_Area_With_an_Alternate_Area
         Given CWDesign-AltAreas-update API called to select <isSelected> Alternate area <groupHistoryId> to the design <designId>
         Then the CWDesign-AltAreas-update api returns a response status 200
@@ -343,7 +356,8 @@ Feature: HDS-API Test Suite for DMH
             | designId | groupHistoryId | isSelected |
             | 96117    | 6587           | false      |
 
-    @api @dmh @wip
+    # floorplan/reversible
+    @api @dmh1 @wip
     Scenario Outline: API_29_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "reversible"
         Then the Floorplan-reversible api returns a response status 200
@@ -351,7 +365,8 @@ Feature: HDS-API Test Suite for DMH
             | floorplan_GRID |
             | FP00083        |
 
-    @api @dmh @wip
+    # floorplan/reversible
+    @api @dmh1 @wip
     Scenario Outline: API_30_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Non_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
         Then the Floorplan-reversible api returns a response status 200
@@ -359,16 +374,17 @@ Feature: HDS-API Test Suite for DMH
             | floorplan_GRID |
             | FP00073        |
 
-    @api @dmh @wip
+    # floorplan/reversible
+    @api @dmh1 @wip
     Scenario Outline: API_31_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Non-Existing_Floorplan
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
-        Then the Floorplan-reversible api returns a response status 200
+        Then the Floorplan-reversible api returns a response status 500
         Examples:
             | floorplan_GRID |
             | 11001100       |
 
-
-    @api @dmh @wip
+    # buyer/reverse-plan
+    @api @dmh1 @wip
     Scenario Outline: API_32_buyer/reverse-plan_api_To_Turn_the_"Reverse_Plan"_Flag_for_a_Buyer
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 200 for lot_grid <lotGRID>
@@ -382,7 +398,8 @@ Feature: HDS-API Test Suite for DMH
     #| 115776 | true           | 96950 |
     #| 115777 | true           | 96951 |
 
-    @api @dmh @wip
+    # buyer/reverse-plan
+    @api @dmh1 @wip
     Scenario Outline: API_33_buyer/reverse-plan_api_to_Turn_The_"Reverse_Plan"_Flag_Off_for_a_Buyer
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 200 for lot_grid <lotGRID>
@@ -394,7 +411,8 @@ Feature: HDS-API Test Suite for DMH
             | lotGRID | reversePlanFlag | jobId  |
             | L000481 | false           | 201843 |
 
-    @api @dmh @wip
+    # # buyer/reverse-plan
+    @api @dmh1 @wip
     Scenario Outline: API_34_buyer/reverse-plan_api_to_Turn_the_"Reverse_Plan"_Flag_for_a_buyer_with_a_Non-Reversible_Floorplan
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 500 for lot_grid <lotGRID>
@@ -402,61 +420,72 @@ Feature: HDS-API Test Suite for DMH
             | lotGRID | reversePlanFlag | jobId  |
             | 135276  | true            | 117710 |
 
-    # {{apiURL}}cwdesign/crossrounding?designId=99215
-    @api @dmh @wip
-    Scenario Outline: API_35_cwdesign/crossrounding_api_Get_The_List_of_Areas_and_Their_State_in_regards_to_crossrounding
+    # {{apiURL}}cwdesign/crossrounding?designId=99215  95186 101923
+    @api @dmh1 @wip
+    Scenario Outline: API_35_cwdesign/crossrounding_api_Get_The_List_of_Areas_and_Their_State_in_Regards_To_Crossrounding
         Given cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id <designId>
-        Then the cwdesign-crossrounding api returns a response status 200
+        Then the cwdesign-crossrounding api responded with a status of 200 for designId <designId>
         Examples:
             | designId |
-            | 96139    |
+            | 101923   |
+    # | 95186    |
+    # | 101923   |
 
     # {  "designID": 96139}
     # cwdesign/applycrossrounding
-    @api @dmh @wip
+    #The endpoint does not error, however, no areas should be crossrounded after it's run
+    @api @dmh1 @wip1
     Scenario Outline: API_36_cwdesign/applycrossrounding_api_Run_for_a_Design_which_has_No_Cross-Roundable_Areas
+        Given cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "no" cross-roundable areas
         Then the cwdesign-applycrossrounding api returns a response status 200
+        Then validate areas are not crossrounded for the design_id <designId>
         Examples:
             | designId |
-            | 96139    |
+            | 95186    |
+
     # cwdesign/applycrossrounding
-    @api @dmh @wip
+    @api @dmh1 @wip
     Scenario Outline: API_37_cwdesign/applycrossrounding_api-Run_for_a_Design_Having_Two_Cross-Roundable_Areas
+        Given cwdesign-crossrounding get the list of areas and their crossrounding state for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "two" cross-roundable areas
         Then the cwdesign-applycrossrounding api returns a response status 200
+        Then validate crossrounding is applied for the design_id <designId>
         Examples:
             | designId |
-            | 96139    |
+            | 101922   |
+
     # cwdesign/applycrossrounding
-    @api @dmh @wip
+    @api @dmh1 @wip
     Scenario Outline: API_38_cwdesign/applycrossrounding_api_Run_for_a_Design_Having_Multiple_Cross-Roundable_Areas
+        Given cwdesign-crossrounding get the list of areas and their crossrounding state for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "multiple" cross-roundable areas
         Then the cwdesign-applycrossrounding api returns a response status 200
+        Then validate crossrounding is applied for the design_id <designId>
         Examples:
             | designId |
-            | 99215    |
+            | 101923   |
 
     # journal api
-    @api @dmh @wip
+    @api @dmh1 @wip
     Scenario Outline: API_39_cwdesign/undoCrossRounding_api-Run_for_a_Design_to_Undo_Cross_Rounding
         Given cwdesign-undocrossrounding api to apply crossrounding for a design <designId>
         Then the cwdesign-undocrossrounding api returns a response status 200
         Examples:
             | designId |
-            | 99215    |
+            | 101922   |
 
     # | 99215  |
     # | 234234 | -- non existing job_id
-    @api @dmh @wip1
+    @api @dmh1 @wip1
     Scenario Outline: API_40_journal_api-Get_All_Journal_Entries_for_the_job_Id_(3)
         Given journal api returns all the journal entries for the job_id <jobId>
-        Then the journal api returns a response status <jobId>
+        Then the journal api responded with a status of <responseStatus> for <jobId>
         Examples:
-            | jobId  |
-            | 99215  |
-            | 234234 |
-            | 96139  |
+            | jobId  | responseStatus |
+            | 99215  | 200            |
+            | 234234 | 200            |
+            | 96139  | 200            |
 
 
 

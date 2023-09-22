@@ -124,8 +124,8 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Then verify the amount for the rooms are correct in the calculator breakdown
 
 	##notIndependent
-	@E2E @EEC11 @copyAction
-	Scenario Outline: EEC_14_Design_Summary_Buyer_Quote_Report
+	@E2E @EEC11 @copyAction @buyerReport
+	Scenario Outline: EEC_14_Buyer_Reports-Design_Summary_Buyer_Quote_Report
 		Given User clicks to The Buyer's Report page link
 		When User navigates to the report configuration page for Design Summary Buyer - Quote Report
 		And User selects <Service_offering> in the Service offering dropdown of the Configuration page for Design Summary Buyer - Quote Report
@@ -136,8 +136,8 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Counter & Wall   | byr        | Westford 3s PH 2 |
 
 	##not-Independent
-	@E2E @EEC11 @copyAction
-	Scenario Outline: EEC_15_Preliminary_Design_Summary_Report
+	@E2E @EEC11 @copyAction @buyerReport
+	Scenario Outline: EEC_15_Buyer_Reports-Preliminary_Design_Summary_Report
 		Given User clicks to The Buyer's Report page link
 		And User navigates to the report configuration page for Preliminary Design summary report
 		And User selects <Service_offering> in the Service offering dropdown of the Configuration page for Preliminary Design summary report

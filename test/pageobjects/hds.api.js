@@ -1,5 +1,5 @@
 import { config } from '../../wdio.conf';
-import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, pauseBrowser, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToContainText, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, pauseBrowser, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
@@ -1786,7 +1786,7 @@ class AxiosAPI {
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
-            //expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea")
+
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
@@ -1800,6 +1800,40 @@ class AxiosAPI {
 
    }
 
+   async cwdesign_getCrossrounding(url = "cwdesign/crossrounding", designId) {
+      try {
+
+         const callConfig = {
+            headers: {
+               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+            }
+         };
+
+         consoleLog("api endpoint: " + url)
+
+         const response = await axios.get(config.v2apiEndPoint + url + "?designId=" + designId,
+            callConfig
+         )
+
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
+
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+            // expectToContainTextFF(JSON.stringify(response.data), 'canApplyCrossRounding');
+            await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
+            return JSON.stringify(response.data);
+
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
+         }
+
+      } catch (error) {
+         consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data) + "\n" + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+      }
+
+   }
    async getJournal(url = "journal", jobId) {
       try {
 
@@ -1870,7 +1904,7 @@ class AxiosAPI {
 
    }
 
-   async asserPostResponse(response, url) {
+   async assertPostResponse(response, url) {
       if (parseInt(response.status) == 200) {
          await setSharedStore("apiResponseStatus", response.status);
          //expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea")
@@ -1878,6 +1912,12 @@ class AxiosAPI {
       } else {
          await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
       }
+   }
+
+   async validateResData(crossroundStr, str) {
+
+     await expectToContainTextFF(crossroundStr, str)
+      //await expectToContainTextFF(crossroundStr, `"isCrossRoundingApplied":true`)  /// `"isCrossRoundingApplied":true`
    }
 
 

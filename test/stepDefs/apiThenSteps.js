@@ -25,3 +25,19 @@ Then(/^the buyer api returns an error message$/, async function () {
 Then(/^the buyer api returns an error message for Community Not Ready for Buyers$/, async function () {
   await apiPage.validateApiErrorResponse("NOT READY for users")
 })
+
+Then(/^validate areas are not crossrounded for the design_id (.+)$/, async function (designId) {
+
+  const crossroundStr = await apiPage.cwdesign_getCrossrounding('cwdesign/crossrounding', designId)
+
+  await apiPage.validateResData(crossroundStr, `"canApplyCrossRounding":false`)
+
+})
+
+Then(/^validate crossrounding is applied for the design_id (.+)$/, async function (designId) {
+
+  const crossroundStr = await apiPage.cwdesign_getCrossrounding('cwdesign/crossrounding', designId)
+
+  await apiPage.validateResData(crossroundStr, `"canApplyCrossRounding":false`)
+
+})
