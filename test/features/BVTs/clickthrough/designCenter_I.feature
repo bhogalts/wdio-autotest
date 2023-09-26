@@ -167,6 +167,22 @@ Feature: HDS Design_Center_I Test-Suite
 			| Counter & Wall    | Pending      | Westford 3s PH 2 |
 			| Lifestyle Options | Pending      | Westford 3s PH 2 |
 
+	# #Buyers - Open - Flooring -
+	# #  Buyers - Open - CW
+	# #  Buyers - Open - Lifestyle Options
+	@tc:2146 @clickthrough @bvt @designCenter
+	Scenario Outline: DC_I_16_Verify_DC_Buyers_Open_ServiceOffering(3)_Page
+		# Given HDS Home page is displayed
+		Given Buyers page link under Design Center Menu is clicked
+		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
+		And the link for the <Service_Offering> scenario list or Options selector page is clicked
+		Then the <Service_Offering> scenario list or Options selector page loaded
+		Examples:
+			| Service_Offering  | Buyer_Status | Community_Name   |
+			| Flooring          | Pending      | Westford 3s PH 2 |
+			| Counter & Wall    | Pending      | Westford 3s PH 2 |
+			| Lifestyle Options | Pending      | Westford 3s PH 2 |
+
 # #Buyers - Open - View Quote (flooring)
 # #Buyers - Open - View Quote (CW)
 # #Buyers - Open - View Quote (LSO)
