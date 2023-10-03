@@ -27,7 +27,6 @@ import {
   acceptTheAlert,
   sendKeyStroke,
   isAlertPresent,
-  switchCloseWindow,
   closePageWindowUrl,
   waitExtraAndClick,
   expectToContainText,
@@ -54,15 +53,11 @@ import {
   expectToBeEmpty,
   sendKeysSetValue,
   getSharedStore,
-  getReqdMonthShort,
-  isChecked,
   consoleLog,
   markAPITestFailed,
   getDateMonth,
   getDateCurrent,
-  expectToBeEnabled,
-  expectElmChecked,
-  expectToBeFalse,
+  expectToBeFalse
 
 } from "../helpers/customcommands";
 
@@ -73,7 +68,7 @@ const allureReporter = require("@wdio/allure-reporter").default;
 const assert = require("assert");
 const CATALOG_DATA_FILE_NAME = "catalog";
 const EXTRA_WAIT_FOR_TIMEOUT = config.waitforTimeout;
-
+import data from "../../test/utility/appData";
 
 class HomePage extends BasePage {
 
@@ -789,6 +784,10 @@ class HomePage extends BasePage {
   get firstTracerDiagram() {
     return $("(//a[normalize-space()='First Floor'])[1]");
     //return $("//a[@id='_ctl0_body_repTracerDiagrams__ctl0_lnkEditTracing']");
+  }
+
+  get firstTracerDiagram1() {
+    return $("(//a[normalize-space()='1st Floor'])[1]");
   }
   get CWQuoteLink() {
     return $("//a[@id='_ctl0_MS_hypCounterWallQuote']");
@@ -2304,9 +2303,9 @@ class HomePage extends BasePage {
   }
 
   async clickingOnPatternAvailability() {
-    await waitForDisplay(await homeLocators.LoadingGif, "LoadingGif")
+    //await waitForDisplay(await homeLocators.LoadingGif, "LoadingGif")
 
-    await waitForDisappear(await homeLocators.LoadingGif, "LoadingGif");
+    //await waitForDisappear(await homeLocators.LoadingGif, "LoadingGif");
     await waitAndClick(await this.patternAvailability, "pattern availability");
     await waitForDisappear(await homeLocators.LoadingGif);
   }
@@ -2699,6 +2698,9 @@ class HomePage extends BasePage {
     await waitAndClick(await this.productsList, "Products List");
   }
 
+  async clickSearchGoBtn() {
+    await waitAndClick(await homeLocators.searchGo, "search Go btn");
+  }
   async clickingOnImportButtonInProductList() {
     await waitAndClick(await this.importButton, "Import button");
   }
@@ -2710,15 +2712,19 @@ class HomePage extends BasePage {
   async clickingOnOpenButtonInProductList() {
 
     const openButtons = (await homeLocators.openProdBtnCount).length
-    const randInt = randomIntFromInterval(1, openButtons) // 1 to openButtons
-    // console.log(openButtons, randInt);
+    if (openButtons > 0) {
+      const randInt = randomIntFromInterval(1, openButtons) // 1 to openButtons
+      // console.log(openButtons, randInt);
 
-    const webElm = await getWebElement(homeLocators.openProdBtnLoc, randInt)
-    //console.log(openButtons, await webElm.isDisplayed());
+      const webElm = await getWebElement(homeLocators.openProdBtnLoc, randInt)
+      //console.log(openButtons, await webElm.isDisplayed());
 
-    await waitAndClick(await webElm, "Open button " + randInt + '/' + openButtons);
-    //await waitAndClick(await homeLocators.openProdBtn, "Open button");
-    await waitForDisappear(await homeLocators.LoadingGif);
+      await waitAndClick(await webElm, "Open button " + randInt + '/' + openButtons);
+      //await waitAndClick(await homeLocators.openProdBtn, "Open button");
+      await waitForDisappear(await homeLocators.LoadingGif);
+    } else {
+      markAPITestFailed("No_Open_Button_Found")
+    }
   }
 
   async validateDataOnSummaryTable() {
@@ -3057,6 +3063,10 @@ class HomePage extends BasePage {
   }
 
   async setStatusValueToBuyers(communityName, buyerStatus) {
+
+    // if ((process.env.ENV).trim() == "DMH")
+    //   communityName = "Westford"
+
     await this.searchPendingCommunity(buyerStatus, communityName);
 
     //await waitAndClick(await $`(//td[text()='${communityName}'])[1]/preceding-sibling::td/a`, "open button");  
@@ -3064,12 +3074,11 @@ class HomePage extends BasePage {
     //~ this.CWstructureAreaName = await getTextOfElement(await $(`${loc}`))
 
     let loc = homeLocators.openButton3.replace('Westford 3s PH 2', communityName)
-
     //await (await homeLocators.nextPageButton).waitForDisplayed()
 
     if (await (await $(`${loc}`)).isDisplayed()) {
       await waitAndClick(await $(`${loc}`), "open button");
-    } else {// go to next page
+    } else if (await (await homeLocators.nextPageButton).isDisplayed()) {// go to next page
       await waitAndClick(await homeLocators.nextPageButton, "nextPageButton")
       if (await (await $(`${loc}`)).isDisplayed()) {
         await waitAndClick(await $(`${loc}`), "open button");
@@ -3079,8 +3088,10 @@ class HomePage extends BasePage {
 
 
   async searchPendingCommunity(buyerStatus, communityName) {
+
     await selectByTxt(await this.buyerStatusDD, buyerStatus, "Status dropdown");
     await pauseBrowser(250); // 
+
     await sendKeys(await this.searchBox, communityName, "search Box Buyers");
 
     await waitAndClick(await this.searchGo, "Search Go");
@@ -3135,7 +3146,13 @@ class HomePage extends BasePage {
   }
 
   async clickingOnFirstTracerDiagram() {
-    await waitAndClick(await this.firstTracerDiagram, "first tracer diagram");
+
+    if (await (await this.firstTracerDiagram).isDisplayed())
+      await waitAndClick(await this.firstTracerDiagram, "first tracer diagram");
+    else
+      await waitAndClick(await this.firstTracerDiagram1, "!st tracer diagram");
+
+
     //switchToNewWindow("/dc__floorplan_viewer.aspx?subscriberID=75&quoteid=502463&roomGraphID=152429");
     // await this.closeTracerDiagrm();
   }
@@ -3228,7 +3245,10 @@ class HomePage extends BasePage {
   }
 
   async clickingOnFirstTracerDiagramForBuyers() {
-    await waitAndClick(await this.firstTracerDiagram, "first tracer diagram link");
+    if (await (await this.firstTracerDiagram).isDisplayed())
+      await waitAndClick(await this.firstTracerDiagram, "first tracer diagram link");
+    else
+      await waitAndClick(await this.firstTracerDiagram1, "1st tracer diagram link");
     //await pauseBrowser(2000);
   }
 
@@ -3581,13 +3601,9 @@ class HomePage extends BasePage {
 
     if (!(await urlContainStr("dm__standard_product_editor"))) {
 
-      //const strComm = await getSharedStore("commTitleSmall")
+      // if ((process.env.ENV).trim() == "DMH")
+      //   communityName = "Westford"
 
-      // consoleLog('commTitleSmall: ' + strComm);
-
-      // if (strComm)
-      //   await sendKeys(await this.searchBox, strComm, strComm);
-      // else {
       await sendKeys(await this.searchBox, communityName, "communityName");
 
     }
@@ -3623,6 +3639,8 @@ class HomePage extends BasePage {
       if (strComm)
         await sendKeys(await this.searchBox, strComm, "communityName");
       else {
+        if ((process.env.ENV).trim() == "DMH")
+          communityName = "Westford"
         await sendKeys(await this.searchBox, communityName, "communityName");
       }
 
@@ -4766,9 +4784,17 @@ class HomePage extends BasePage {
   }
 
   async expectPageTitle(title) {
-
+    /// HDS (QA) - Product List - HDS
     if (await (await homeLocators.LoadingGif).isDisplayed())
       await waitForDisappear(await homeLocators.LoadingGif)
+
+
+    if (((process.env.ENV).trim() == "DMH")) {
+      const pageTitle = new data().getPageTitle()
+
+      title = title.replace("HDS (QA)", JSON.parse(JSON.stringify(pageTitle)))
+
+    }
 
     await expectToHaveTitle(title);
   }
