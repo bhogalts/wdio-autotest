@@ -11,7 +11,7 @@ Feature: HDS-API Test Suite for DMH
     # ## lifestyle/options 1- Endpoint does not return error 2- Lifestyle options are displayed on the HDS page
     # ## Have a new buyer who does not have any lifestyle options- # ## 2. Run the endpoint lifestyle\options # ## 3. Verify that the LSO are displayed # ## 4. Create a LSO quote"
     # ##lifestyle\options
-    # @community @wip
+    # @community @wip @LSO
     # Scenario Outline: API_02_lifestyle/options_api-Send_Lifestyle_Options_To_A_New_Buyer
     #     #     ##Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
     #     Given create a community using hds-api
@@ -47,19 +47,19 @@ Feature: HDS-API Test Suite for DMH
     #     # Given I am logged in to HDS as a Admin
     #     Given HDS Home page is displayed
     #     When Buyers page link under Design Center Menu is clicked
-    #  When search the buyer using 'Comm DMHapi' community dropdown list
-    #  Then Open the Buyer page to validate the details
+    #     When search the buyer using 'Comm DMHapi' community dropdown list
+    #     Then Open the Buyer page to validate the details
 
-    ###CRN2023062727 LOT_GRID: 222547, 180505
-    #lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
+    ##CRN2023062727 LOT_GRID: 222547, 180505
+    ##lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
     # Given Create a lifestyle option for the buyer using api
-    #     | LOT_GRID | quantity | itemNumber | itemName                           | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
-    #     | 180505   | 1        | DMHITFC999 | TanChrome Finish - Omega Woodhurst | 2023-06-12 16:12:05 | 0.0     | 0          | 0.0            | Plumbing     | Bath Faucets      | null | 109      | false     | TanCat        |
+    #     | LOT_GRID | quantity | itemNumber | itemName                                                                                                                                                                                       | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
+    #     | L223686   | 1        | DMHITFC999 | TanChrome Finish - Omega Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, remembered for his farces. Tailleur pour dames (Ladies tailor)161 | 2023-06-12 16:12:05 | 0.0     | 0          | 0.0            | Plumbing     | Bath Faucets      | null | 109      | false     | TanCat        |
     # Then the lifestyle_options api returns a response status 200
     # Given I am logged in to HDS as a Admin
     # Given HDS Home page is displayed
     # When Buyers page link under Design Center Menu is clicked
-    # When search the buyer using 'CRN2023062727' community dropdown list
+    # When search the buyer using 'CRN2023092660' community dropdown list
     # When Open the Buyer page to validate the details
     # When Lifestyle Options Link under Buyers in Design Center is clicked
     # Then LS option details are visible on Option Selector page
@@ -67,27 +67,28 @@ Feature: HDS-API Test Suite for DMH
     # Then A quote should be successfully created for Lifestyle Options
     # Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
 
-    # # "1. Use buyer from line2.
+    # # "1. Use above buyer
     # # 2. Run the endpoint with updated cost and quantity for the exiting option
     # # 3. Verify in the UI that a red bar message is displayed upon opening the buyer (message indicates that new LSO are added)
     # # 4. Verify that the esisting LSO are updated"
-
-    # Scenario Outline: API_03_lifestyle/options_api-Send_and_Update_Lifestyle_Options
-    #     #modify Lifestyle options of new buyer
-    #     Given Create a lifestyle option for the buyer using api
-    #         | LOT_GRID | quantity | itemNumber | itemName                          | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
-    #         | 222547    | 2        | DMHITFC888 | TanChrome Finish - Gama Woodhurst | 2023-06-12 16:12:05 | 0.0     | 2          | 0.0            | Plumbing     | Sink Faucets      | null | 109      | false     | TanCat        |
-    #     Then the lifestyle_options api returns a response status 200
-    #     Given I am logged in to HDS as a Admin
-    #     Given HDS Home page is displayed
-    #     When Buyers page link under Design Center Menu is clicked
-    #     When search the buyer using 'CRN2023062727' community dropdown list
-    #     When Open the Buyer page to validate the details
-    #     When Lifestyle Options Link under Buyers in Design Center is clicked
-    #     Then LS option details are visible on Option Selector page
-    #     When Create Quote button is clicked in Options List page
-    #     Then A quote should be successfully created for Lifestyle Options
-    #     Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
+    @wip @LSO
+    ##222547
+    Scenario Outline: API_03_lifestyle/options_api-Send_and_Update_Lifestyle_Options
+        #modify Lifestyle options of new buyer
+        Given Create a lifestyle option for the buyer using api
+            | LOT_GRID | quantity | itemNumber | itemName                                                                                                                                                                                         | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
+            | L223686  | 2        | DMHITFC909 | TanChrome Finish - Edit Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, remembered for his farces. Tailleur pour dames ('Ladies' tailor')161 | 2023-06-12 16:12:05 | 0.0     | 2          | 0.0            | Plumbing     | Sink Faucets      | null | 109      | false     | TanCat        |
+        Then the lifestyle_options api returns a response status 200
+        Given I am logged in to HDS as a Admin
+        Given HDS Home page is displayed
+        When Buyers page link under Design Center Menu is clicked
+        When search the buyer using 'CRN2023092660' community dropdown list
+        When Open the Buyer page to validate the details
+        When Lifestyle Options Link under Buyers in Design Center is clicked
+        Then LS option details are visible on Option Selector page
+        When Create Quote button is clicked in Options List page
+        Then A quote should be successfully created for Lifestyle Options
+        Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
 
 
     ##Quote/statusupdate
@@ -101,16 +102,16 @@ Feature: HDS-API Test Suite for DMH
     # DMH_Status: Singned
     #"LOT_GRID":"L000806",
 
-    # ##Quote/statusupdate
-    # @api @dmh @wip
-    # Scenario Outline: API_04_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
-    #     Given Create quote for a buyer having 'Flooring' service offering with the given attributes
-    #         | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
-    #         | 222610   | Singned    | 427307   | 4                 | 2023-07-18 |               |
-    #     Then the quote_statusupdate api returns a response status 200
-
     ##Quote/statusupdate
-    @api @dmh @wip
+    @api @dmh @wip1
+    Scenario Outline: API_04_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
+        Given Create quote for a buyer having 'Flooring' service offering with the given attributes
+            | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
+            | 222610   | Singned    | 427307   | 4                 | 2023-07-18 |               |
+        Then the quote_statusupdate api returns a response status 200
+
+    ##Quote/statusupdate  -- 427343
+    @api @dmh @wip1
     Scenario Outline: API_05_Quote/statusupdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
@@ -119,7 +120,7 @@ Feature: HDS-API Test Suite for DMH
 
     ##| 222611    | Finalized  | 101796       |
     ##Quote/statusupdate
-    @api @dmh @wip
+    @api @dmh @wip1
     Scenario Outline: API_06_Quote/statusupdate_api-Create_Quote_for_CW_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'CW' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
@@ -434,7 +435,7 @@ Feature: HDS-API Test Suite for DMH
     # {  "designID": 96139}
     # cwdesign/applycrossrounding
     #The endpoint does not error, however, no areas should be crossrounded after it's run
-    @api @dmh1 @wip1
+    @api @dmh1 @wip
     Scenario Outline: API_36_cwdesign/applycrossrounding_api_Run_for_a_Design_which_has_No_Cross-Roundable_Areas
         Given cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "no" cross-roundable areas
@@ -477,7 +478,7 @@ Feature: HDS-API Test Suite for DMH
 
     # | 99215  |
     # | 234234 | -- non existing job_id
-    @api @dmh1 @wip1
+    @api @dmh1 @wip
     Scenario Outline: API_40_journal_api-Get_All_Journal_Entries_for_the_job_Id_(3)
         Given journal api returns all the journal entries for the job_id <jobId>
         Then the journal api responded with a status of <responseStatus> for <jobId>

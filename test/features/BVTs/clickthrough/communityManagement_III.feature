@@ -6,6 +6,121 @@ Feature: HDS Community_Management_III Test-Suite
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
+
+	#CM - Open - Floor Plans  -  - Flooring Take off
+	@tc:2225 @clickthrough @communityManagement
+	Scenario Outline: CM_II_11_Verify_Community_FloorPlan_Flooring_TakeOffs_page
+		#Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Floor Plan link under Community Management
+		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
+		Then the takeoff page for the community floor plan is loaded
+		Examples:
+			| Community_Name   |
+			| Westford 3s PH 2 |
+
+	#CM - Open - Floor Plans  -  - Flooring Take off - Allowance Comparison
+	@tc:2226 @clickthrough @bvt @communityManagement
+	Scenario Outline: CM_II_12_Verify_Community_FloorPlan_FlooringTakeOffs_AllowanceComparison
+		#Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Floor Plan link under Community Management
+		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
+		And the 'Allowance Comparison' button is clicked in the commpunity floorplan Takeoffs page
+		Then the Allowance Comparison modal is displayed in the Community floorplan Takeoffs page
+		Then Close "AllowanceComparison" Modal
+		Examples:
+			| Community_Name   |
+			| Westford 3s PH 2 |
+
+	#CM - Open - Floor Plans  -  - Flooring Take off - Edit Rule
+	@tc:2227 @clickthrough @communityManagement
+	Scenario Outline: CM_II_13_Verify_Community_FloorPlan_FlooringTakeOffs_editRule
+		#Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Floor Plan link under Community Management
+		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
+		And the edit rule button is clicked for a randomly selected room in the community floorplan takeoff page
+		Then the Edit Takeoff Extra Rule modal is displayed in the community floorplan takeoff page
+		And Close "EditTakeoffExtraRule" Modal
+		Examples:
+			| Community_Name   |
+			| Westford 3s PH 2 |
+
+	#CM - Open - Floor Plans  -  - Flooring Take off - Add Takeoff
+	@tc:2228 @clickthrough @communityManagement
+	Scenario Outline: CM_II_14_Verify_Community_FloorPlan_FlooringTakeOffs_Add_TakeOff
+		#Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Floor Plan link under Community Management
+		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
+		And the Add Takeoff button is clicked in the community flooring takeoff page
+		Then a new row is added to the takeoff table of the community flooring takeoff page
+		Examples:
+			| Community_Name   |
+			| Westford 3s PH 2 |
+
+	# CM - Open - Floor Plans  -  - Flooring Take off - Alternate room configuration page
+	#19
+	@tc:2229 @clickthrough @bvt @communityManagement
+	Scenario Outline: CM_II_15_Verify_Community_FloorPlan_FlooringTakeOffs_Alternate_Room_Configuration_page
+		#Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Floor Plan link under Community Management
+		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
+		And the 'Alternate Room Configuration' button is clicked in the Community floor plan take off page
+		Then The Alternate Room Configuration page of the community floor plan is loaded
+		Examples:
+			| Community_Name   |
+			| Westford 3s PH 2 |
+	#CM - Open - Floor Plans  -  - Flooring Control
+	#159
+	@tc:2230 @clickthrough @communityManagement
+	Scenario Outline: CM_II_16_Verify_Community_FloorPlan_Flooring_Control
+		#Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Floor Plan link under Community Management
+		And the Control option in the Flooring drop down of the first floor plan listed is clicked
+		Then Product control By Area page of the selected Community floor plan is loaded
+		Examples:
+			| Community_Name   |
+			| Westford 3s PH 2 |
+
+	#CM - Open - Floor Plans  -  - Window Treatmnt - import temlate
+	#165
+	@tc:2232 @clickthrough @communityManagement
+	Scenario Outline: CM_II_17_Verify_Community_FloorPlan_Window_Treatment_ImportTemplate
+		#Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Floor Plan link under Community Management
+		And the Import Template option in the Window Treatments drop down of the first floor plan listed is clicked
+		Then the Import Window Treatement Template modal is displayed in the Community floorplan list page
+		Then Close "ImportWindowTreatementTemplate" Modal
+		Examples:
+			| Community_Name   |
+			| Westford 3s PH 2 |
+
+	#CM - Open - Floor Plans - CW Structure
+	#161
+	@tc:2233 @clickthrough @communityManagement
+	Scenario Outline: CM_II_18_Verify_Community_FloorPlan_CW_Strucutre_Page
+		#Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Floor Plan link under Community Management
+		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+		Then the community Counter and Wall structure page for the floor plan is loaded
+		Examples:
+			| Community_Name   |
+			| Westford 3s PH 2 |
+
 	#CM - Open - Floor Plans  -  - CW Structure - Copy Area
 	#152
 	@tc:2234 @clickthrough @communityManagement1
@@ -21,12 +136,12 @@ Feature: HDS Community_Management_III Test-Suite
 		When clicked Entry room expand button in the community CW structure page
 		And the copy button for the area displayed is clicked in the community CW structure page
 		Then the modal for copying area is displayed in the community CW structure page
-		 Then Close "CopyingArea" Modal
+		Then Close "CopyingArea" Modal
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-@tc:2234 @clickthrough @communityManagement1
+	@tc:2234 @clickthrough @communityManagement1
 	Scenario Outline: CM_III_19.1_Verify_Community_FloorPlan_CW_Strucutre_Page_CopyAreaModal_for_Kitchen
 		# Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -38,7 +153,7 @@ Feature: HDS Community_Management_III Test-Suite
 		When clicked Kitchen room expand button in the community CW structure page
 		And the copy button for the area displayed is clicked in the community CW structure page
 		Then the modal for copying area is displayed in the community CW structure page
-		 Then Close "CopyingArea" Modal
+		Then Close "CopyingArea" Modal
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |

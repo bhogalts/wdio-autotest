@@ -1,4 +1,3 @@
-@test
 Feature: HDS Design_Center_I Test-Suite
 
 	Feature Description "This Feature validates the critical functionalities in Design Center section"
@@ -127,7 +126,7 @@ Feature: HDS Design_Center_I Test-Suite
 	#Buyers - Open - View Quote (flooring)
 	#Buyers - Open - View Quote (CW)
 	#Buyers - Open - View Quote (LSO)
-	@tc:2143 @clickthrough @designCenter
+	@tc:2143 @clickthrough @designCenter @wip1
 	Scenario Outline: DC_I_13_Verify_DC_BuyerInfo_ViewQuote_For_Service_Offerings(3)
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -140,7 +139,7 @@ Feature: HDS Design_Center_I Test-Suite
 			| Counter & Wall    | Pending      | Westford 3s PH 2 |
 			| Lifestyle Options | Pending      | Westford 3s PH 2 |
 
-	@tc:2144 @clickthrough @bvt @designCenter
+	@tc:2144 @clickthrough @bvt @designCenter 
 	Scenario Outline: DC_I_14_Verify_DC_Buyers_Open_viewQuote_flooring_Tracer_Diagram_Link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -153,7 +152,7 @@ Feature: HDS Design_Center_I Test-Suite
 			| Pending      | Westford 3s PH 2 |
 
 
-	@tc:2168 @clickthrough @bvt @designCenter
+	@tc:2168 @clickthrough @bvt @designCenter @wip1
 	Scenario Outline: DC_I_15_Verify_DC_Buyers_Open_ServiceOffering(3)_ViewQtHistory_View_Link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -182,179 +181,4 @@ Feature: HDS Design_Center_I Test-Suite
 			| Flooring          | Pending      | Westford 3s PH 2 |
 			| Counter & Wall    | Pending      | Westford 3s PH 2 |
 			| Lifestyle Options | Pending      | Westford 3s PH 2 |
-
-# #Buyers - Open - View Quote (flooring)
-# #Buyers - Open - View Quote (CW)
-# #Buyers - Open - View Quote (LSO)
-# @tc:2143 @clickthrough @designCenter
-# Scenario Outline: DC_I_13_Verify_DC_BuyerInfo_ViewQuote_For_Service_Offerings(3)
-# 	# Given HDS Home page is displayed
-# 	Given Buyers page link under Design Center Menu is clicked
-# 	When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
-# 	And the view Quote Button is clicked for <Service_Offering> service offering in the buyer info page
-# 	Then The Buyers Report page is loaded for <Service_Offering>
-# 	Examples:
-# 		| Service_Offering  | Buyer_Status | Community_Name   |
-# 		| Flooring          | Pending      | Westford 3s PH 2 |
-# 		| Counter & Wall    | Pending      | Westford 3s PH 2 |
-# 		| Lifestyle Options | Pending      | Westford 3s PH 2 |
-
-# @tc:2144 @clickthrough @bvt @designCenter
-# Scenario Outline: DC_I_14_Verify_DC_Buyers_Open_viewQoute_flooring_Tracer_Diagram_Link
-# 	# Given HDS Home page is displayed
-# 	Given Buyers page link under Design Center Menu is clicked
-# 	When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
-# 	And the view Quote Button is clicked for Flooring service offering in the buyer info page
-# 	And the link for the first tracer diagram listed is clicked in the Buyer Report page
-# 	Then A new window for displaying tracer diagram selected from Buyer Report page is loaded
-# 	Examples:
-# 		| Buyer_Status | Community_Name   |
-# 		| Pending      | Westford 3s PH 2 |
-
-# #Buyers - Open - (Current Quote) - [Flooring] 200
-# #Buyers - Open - (Current Quote) - CW  137
-# #Buyers - Open - (Current Quote) - LSO  170
-# @tc:2145 @clickthrough @designCenter
-# Scenario Outline: DC_I_15_Verify_DC_BuyerInfo_CurrentQuotes_For_ServiceOfferings(3)
-# 	# Given HDS Home page is displayed
-# 	Given Buyers page link under Design Center Menu is clicked
-# 	When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
-# 	And the Current Quote link for <Service_Offering> service offering is clicked in the buyer info page
-# 	Then The Buyers Report page is loaded for <Service_Offering>
-# 	Examples:
-# 		| Service_Offering  | Buyer_Status | Community_Name   |
-# 		| Flooring          | Pending      | Westford 3s PH 2 |
-# 		| Counter & Wall    | Pending      | Westford 3s PH 2 |
-# 		| Lifestyle Options | Pending      | Westford 3s PH 2 |
-
-# # #Buyers - Open - Flooring -
-# # #  Buyers - Open - CW
-# # #  Buyers - Open - Lifestyle Options
-# @tc:2146 @clickthrough @bvt @designCenter
-# Scenario Outline: DC_I_16_Verify_DC_Buyers_Open_ServiceOffering(3)_Page
-# 	# Given HDS Home page is displayed
-# 	Given Buyers page link under Design Center Menu is clicked
-# 	When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
-# 	And the link for the <Service_Offering> scenario list or Options selector page is clicked
-# 	Then the <Service_Offering> scenario list or Options selector page loaded
-# 	Examples:
-# 		| Service_Offering  | Buyer_Status | Community_Name   |
-# 		| Flooring          | Pending      | Westford 3s PH 2 |
-# 		| Counter & Wall    | Pending      | Westford 3s PH 2 |
-# 		| Lifestyle Options | Pending      | Westford 3s PH 2 |
-
-# #Buyers - Open - Flooring - New
-# #207
-# @tc:2147 @clickthrough @bvt @designCenter
-# Scenario Outline: DC_I_17_Verify_DC_Buyers_Open_Flooring_New
-# 	# Given HDS Home page is displayed
-# 	Given Buyers page link under Design Center Menu is clicked
-# 	When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
-# 	And the link for the <Service_Offering> scenario list or Options selector page is clicked
-# 	And the 'New' button is clicked in the Flooring scenario list page
-# 	Then the flooring selector page is displayed
-# 	Examples:
-# 		| Service_Offering | Buyer_Status | Community_Name   |
-# 		| Flooring         | Pending      | Westford 3s PH 2 |
-
-# @tc:2148 @clickthrough @bvt @designCenter
-# Scenario Outline: DC_I_18_Verify_DC_Buyers_Open_Flooring_selection_link
-# 	# Given HDS Home page is displayed
-# 	Given Buyers page link under Design Center Menu is clicked
-# 	When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
-# 	And the link for the <Service_Offering> scenario list or Options selector page is clicked
-# 	And The active <Service_Offering> design scenario is opened
-# 	And User Navigates to The Buyer's Report page in Design Center
-# 	And user clicks on the Selections link under the Flooring link in the Design Center Menu
-# 	Then the flooring selector page is displayed in the design center
-# 	Examples:
-# 		| Service_Offering | Buyer_Status | Community_Name   |
-# 		| Flooring         | Pending      | Westford 3s PH 2 |
-
-# #  Buyers - Open - Flooring - Open -  Print prelim Quote
-# #215
-# #  Buyers - Open - CW - Open -  Print prelim Quote
-# #  Buyers - Open - LifestyleOptions -  Print prelim Quote
-# @tc:2149 @clickthrough @designCenter
-# Scenario Outline: DC_I_19_Verify_DC_Buyers_Open_ServiceOffering(3)_Page_PrintPrelim
-# 	# Given HDS Home page is displayed
-# 	Given Buyers page link under Design Center Menu is clicked
-# 	When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
-# 	And the link for the <Service_Offering> scenario list or Options selector page is clicked
-# 	And The active <Service_Offering> design scenario is opened
-# 	When the Print preliminary Quote button in the design scenario or option selector page is clicked for <Service_Offering>
-# 	Then The Buyers Report page is loaded for <Service_Offering>
-# 	Examples:
-# 		| Service_Offering  | Buyer_Status | Community_Name   |
-# 		| Flooring          | Pending      | Westford 3s PH 2 |
-# 		| Counter & Wall    | Pending      | Westford 3s PH 2 |
-# 		| Lifestyle Options | Pending      | Westford 3s PH 2 |
-
-
-# #Buyers - Open - Flooring - Open - Print
-# #209
-# @tc:2150 @clickthrough @bvt @designCenter
-# Scenario Outline: DC_I_20_Verify_DC_Buyers_Flooring_Open_CW_CalcBreakdownReport
-# 	# Given HDS Home page is displayed
-# 	Given Buyers page link under Design Center Menu is clicked
-# 	When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
-# 	And the link for the <Service_Offering> scenario list or Options selector page is clicked
-# 	# And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
-# 	And The active <Service_Offering> design scenario is opened
-# 	And the Calculator Breakdown Report button is clicked in the Buyer's flooring selector page for Flooring
-# 	#  Then the <Service_Offering> Selector Reports page is loaded
-# 	Examples:
-# 		| Service_Offering | Buyer_Status | Community_Name   |
-# 		| Flooring         | Pending      | Westford 3s PH 2 |
-
-# # #Buyers - Open - Flooring - Open - Print - calc. brkdn rprt
-# #212
-# @tc:2151 @clickthrough @bvt @designCenter
-# Scenario Outline: DC_I_21_Verify_DC_Buyers_Flooring_Open_CalcBreakddownReport_link
-# 	# Given HDS Home page is displayed
-# 	Given Buyers page link under Design Center Menu is clicked
-# 	When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
-# 	And the link for the <Service_Offering> scenario list or Options selector page is clicked
-# 	# And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
-# 	And The active <Service_Offering> design scenario is opened
-# 	And the Calculator Breakdown Report button is clicked in the Buyer's flooring selector page for Flooring
-# 	#  Then User Clicks on the Calculator Breakdown Report Link for <Service_Offering>
-# 	Examples:
-# 		| Service_Offering | Buyer_Status | Community_Name   |
-# 		| Flooring         | Pending      | Westford 3s PH 2 |
-
-
-# #Buyers - Open - Flooring - Open - Print - room by room selctor report
-# #210
-# # @tc:2152 @clickthrough @bvt @designCenter
-
-# # Scenario Outline: DC_I_22_Verify_DC_Buyers_Open_CW_Open_Print_room by room Slctr report
-# # 	# Given HDS Home page is displayed
-# # 		And Buyers page link under Design Center Menu is clicked
-# # 	When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
-# # 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
-# # 		And The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
-# # 		And the Calculator Breakdown Report button is clicked in the Buyer's flooring selector page
-# # When User Clicks on the Room by Room Selector Report link
-# # Then the Report Viewer page of the buyer is loaded
-# # Examples:
-# # 	| Service_Offering | Buyer_Status | Community_Name   |
-# # 	| Counter          | Pending  | Westford 3s PH 2 |
-
-# @tc:2153 @clickthrough @bvt @designCenter
-# Scenario Outline: DC_I_23_Verify_DC_Buyers_Flooring_Open_TracerDiagram_link
-# 	# Given HDS Home page is displayed
-# 	Given Buyers page link under Design Center Menu is clicked
-# 	When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
-# 	And the link for the Flooring scenario list or Options selector page is clicked
-# 	#And The active Flooring design scenario is opened if Svc Offering is Flooring or CW
-# 	And The active Flooring design scenario is opened
-# 	And the link for the first diagram listed is clicked in the Buyer's flooring selector page
-# 	Then A new window for displaying tracer diagram selected from Buyer's flooring selector page: <Page_Title> is loaded
-# 	#	And Close <Page_Title> window
-# 	Examples:
-# 		| Service_Offering | Buyer_Status | Community_Name   | Page_Title                |
-# 		| Flooring         | Pending      | Westford 3s PH 2 | Floor Plan Diagram Tracer |
-
-
 
