@@ -5,6 +5,9 @@ import buyersReportsPage from "../pageobjects/buyers.reports.page";
 import HomePage from "../pageobjects/home.page";
 import quotePage from '../pageobjects/quote.page'
 
+import data from "../../test/utility/appData";
+
+
 Then(/^The appropriate settings pertaining to the (.+) should be validated$/, async function (subscriber) {
     //console.log("subscriber is" + subscriber)
     await HomePage.navigateToProductListPage()
@@ -537,8 +540,9 @@ Then(/^Set Cut Off Dates page is loaded$/, async function () {
 When(/^Commission Forms page link under Accounting Menu is clicked$/, async function () {
     await HomePage.clickingOnCommissionForms();
 })
+
 Then(/^the Commission Forms list page under Accounting menu is loaded$/, async function () {
-    await HomePage.expectPageTitle('HDS (QA) - Commission Forms - HDS')
+    await HomePage.expectPageTitle( 'HDS (QA) - Commission Forms - HDS')
 })
 When(/^the Open button for the first Commission form listed in the commission forms list page is clicked$/, async function () {
     await HomePage.clickingOnOpenButtonInCommissionForms();
@@ -572,6 +576,8 @@ Then(/^the catalog drop down field is displayed$/, async function () {
 })
 When(/^Product List page link under Product Management Menu is clicked$/, async function () {
     await HomePage.clickingOnProductsList();
+    await HomePage.clickSearchGoBtn(); // to list the products
+    //
 })
 When(/^the Import button in the Product list page is clicked$/, async function () {
     await HomePage.clickingOnImportButtonInProductList();
