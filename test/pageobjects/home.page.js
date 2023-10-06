@@ -3640,7 +3640,7 @@ class HomePage extends BasePage {
         await sendKeys(await this.searchBox, strComm, "communityName");
       else {
         if ((process.env.ENV).trim() == "DMH")
-          communityName = "Westford"
+          communityName = "Westford 3s PH 2"
         await sendKeys(await this.searchBox, communityName, "communityName");
       }
 
@@ -4309,13 +4309,17 @@ class HomePage extends BasePage {
   }
 
   async storeEdgeTypeValues() {
-    try {
+    // try {
+
+    if (await (await commLocator.defaultEdgeRad).isDisplayed()) {
+
       this.defaultEdgeRad = await isElmSelected(await commLocator.defaultEdgeRad)
       //console.log(`defaultEdgeRad -------- `, this.defaultEdgeRad)
       await setSharedStore(`defaultEdgeRad`, this.defaultEdgeRad);
-    } catch (error) {
-      console.error(error);
     }
+    // } catch (error) {
+    //   console.error(error);
+    // }
 
   }
 
@@ -4652,6 +4656,7 @@ class HomePage extends BasePage {
   }
 
   async clickCWScenarioLink() {
+    //await pauseBrowser(33333)
     await waitAndClick(await homeLocators.scenarioListCW, "scenario list counter & wall");
   }
 
@@ -4775,8 +4780,12 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.openButtonBCW, "homesite edit button");
   }
   async validateHomesitePageDetails() {
+
+    await waitForDisappear(await homeLocators.LoadingGif)
+
     await scrollIntoViewfn(await homeLocators.editHomesiteTitle)
-    await expectToBeDisplayed(await getTextOfElement(await homeLocators.editHomesiteTitle));
+    await expectToBeTrue(await getTextOfElement(await homeLocators.editHomesiteTitle))
+    //await expectToBeDisplayed(await getTextOfElement(await homeLocators.editHomesiteTitle));
     await markTestPassed("lot details")
   }
   async clickingOnEditButtonInHomesiteSetupPageCM() {
@@ -5580,8 +5589,8 @@ class HomePage extends BasePage {
   }
 
   async radioButtonChecked() {
-    const isElm = await isElmSelected(await homeLocators.readyforBuyersRadioButton2)
-    await expectToBeTrue(isElm, 'ReadyforBuyers radio button')
+    const isElSlcted = await isElmSelected(await homeLocators.readyforBuyersRadioButton2)
+    await expectToBeTrue(isElSlcted, 'ReadyforBuyers radio button')
   }
 
   async validateIfDisabled() {

@@ -5,6 +5,7 @@ const fs = require('fs')
 const path = require('path')
 import authConfig from '../data/api/hdsAPI.json';
 import extAuthConfig from '../data/api/hdsExtAPI.json';
+import dmhUATAuthConfig from '../data/api/dmhUATAPI.json';
 const { parse, stringify, toJSON, fromJSON } = require('flatted');
 
 import data from "../../test/utility/appData";
@@ -34,14 +35,15 @@ class AxiosAPI {
       let jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
 
       if ((process.env.ENV).trim() == "UAT") {
-         consoleLog("validateToken env: " + process.env.ENV)
+         consoleLog("validateToken process.env.ENV: " + process.env.ENV)
          jsonDoc = path.join(__dirname, '../data/api/hdsExtAPI.json');
          //consoleLog("authConfig.authToken 00: " + (authConfig.authToken).slice(-10));
       } else if ((process.env.ENV).trim() == "DMH") {
-         consoleLog("validateToken env: " + process.env.ENV)
+         consoleLog("validateToken process.env.ENV: " + process.env.ENV)
          jsonDoc = path.join(__dirname, '../data/api/dmhUATAPI.json');
          //consoleLog("authConfig.authToken 00: " + (authConfig.authToken).slice(-10));
       }
+
       return this.jsonReader(jsonDoc, async (err, fileData) => {
 
          let currentime = parseInt(new Date().getTime() / 1000);
@@ -64,7 +66,7 @@ class AxiosAPI {
                }
             } else if ((process.env.ENV).trim() == "UAT") {
 
-               consoleLog("parseInt(fileData.tokenGenetrateTime): " + (parseInt(fileData.tokenGenetrateTime)))
+               consoleLog("UAT parseInt(fileData.tokenGenetrateTime): " + (parseInt(fileData.tokenGenetrateTime)))
 
                if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
                   return await this.createTokenExt()
@@ -73,20 +75,18 @@ class AxiosAPI {
                   await markAPITestPassed("access_token_is_valid");
                   return await setSharedStore("apiResponseStatus", 199)
                }
-            }
-            else if ((process.env.ENV).trim() == "DMH") {
-
-               consoleLog("parseInt(fileData.tokenGenetrateTime): " + (parseInt(fileData.tokenGenetrateTime)))
+            } else if ((process.env.ENV).trim() == "DMH") {
+               // let authTokenExpirationTime = 7140 ///119*60  //29*60 1740;  // 29 min- 30min - - 1 min
+               // in sec // 1679402757
 
                if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
-                  return await this.createTokenExt()
+                  return await this.createTokenDMH('auth/token', "token_expired")
                } else {
-                  consoleLog("access_token_Not_Expired");
-                  await markAPITestPassed("access_token_is_valid");
-                  return await setSharedStore("apiResponseStatus", 199)
+                  consoleLog("token_Not_Expired");
+                  await markAPITestPassed("auth_token_is_valid");
+                  return await setSharedStore("apiResponseStatus", 199)   /// 199 dummy status
                }
             }
-
          }
       })
    }
@@ -109,58 +109,80 @@ class AxiosAPI {
 
    ///////// community api = commuities 
    async createCommunity(url = "community", dt) {
-      try {
-         const rows = dt.hashes();
+      // try {
+      const rows = dt.hashes();
 
-         const callConfig = {
-            headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
-            }
-         };
+      consoleLog("this.getauthorizeToken(): " + this.getauthorizeToken())
 
-         const commRefNum = rows[0].builderCommunityReferenceNumber + getDateCurrent() + randomNum(100)
-         const rndText = randomText(3)
-         const commName = ((process.env.ENV).trim() == "UAT") ? rndText + rows[0].communityName + '_ext_' + commRefNum : rndText + rows[0].communityName + '_' + commRefNum  // TanComm APIext_CRN2343423
-
-         consoleLog("api endpoint: " + url + " CommunityName: " + commName)
-         //consoleLog("authConfig.authToken saved: " + (authConfig.authToken).slice(-12))
-
-         const response = await axios.post(config.v2apiEndPoint + url, {
-            "builderReferenceNumber": rows[0].builderReferenceNumber, /// "Taylor Morrison",
-            "builderRegionReference": rows[0].builderRegionReference,
-            "communityName": commName,  // apiTest TanComm_20230328_989
-            "builderCommunityReferenceNumber": commRefNum
-         },
-            callConfig
-         )
-
-         consoleError(url + " response : " + JSON.stringify(response.data))
-
-         if (response.status == 200) {
-            await setSharedStore("commTitleSmall", commName)
-            await setSharedStore("communityNamefp", commName)
-            await setSharedStore("communityRefNum", commRefNum)
-            await setSharedStore("apiResponseStatus", response.status)
-
-            markAPITestPassed(url + " API success response - builderCommunityRefNum: " + commRefNum + " - response-data: " + JSON.stringify(response.data.errorMessage))
-
-         } else {
-            await markAPITestFailed(url + " api errorMessage: " + (response.error.data) + " - Status: " + response.status);
+      const callConfig = {
+         headers: {
+            //
+            Authorization: this.getauthorizeToken()
+            //((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
          }
+      };
 
-         consoleLog(url + " completed - CRN: " + await getSharedStore("communityRefNum") + " - statusText: " + JSON.stringify(response.data.errorMessage))
+      const commRefNum = rows[0].builderCommunityReferenceNumber + getDateCurrent() + randomNum(100)
+      const rndText = randomText(3)
+      const commName = ((process.env.ENV).trim() == "UAT") ? rndText + rows[0].communityName + '_ext_' + commRefNum : rndText + rows[0].communityName + '_' + commRefNum  // TanComm APIext_CRN2343423
 
-         //return response.status;
+      const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
 
-      } catch (error) {
-         consoleError("(error.res.data): " + stringify(error.response.data))
-         consoleError("(error.res): " + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiResponseStatus", error.response.status);
+      consoleLog("api endpoint: " + url + " CommunityName: " + commName)
+      //consoleLog("authConfig.authToken saved: " + (authConfig.authToken).slice(-12))
 
-         throw new APIException(error.response.status);
+      const response = await axios.post(config.v2apiEndPoint + url, {
+         "builderReferenceNumber": builderReferenceNumber, // rows[0].builderReferenceNumber, /// "Taylor Morrison",
+         "builderRegionReference": rows[0].builderRegionReference,
+         "communityName": commName,  // apiTest TanComm_20230328_989
+         "builderCommunityReferenceNumber": commRefNum
+      },
+         callConfig
+      )
 
+      consoleError(url + " response.status: " + response.status)
+      consoleError(url + " response.data: " + JSON.stringify(response.data))
+
+      consoleError(url + " response : " + stringify(response))
+
+      if (response.status == 200) {
+         await setSharedStore("commTitleSmall", commName)
+         await setSharedStore("communityNamefp", commName)
+         await setSharedStore("communityRefNum", commRefNum)
+         await setSharedStore("apiResponseStatus", response.status)
+
+         markAPITestPassed(url + " API success response - builderCommunityRefNum: " + commRefNum + " - response-data: " + JSON.stringify(response.data.errorMessage))
+
+      } else {
+         await markAPITestFailed(url + " api errorMessage: " + (response.error.data) + " - Status: " + response.status);
       }
+
+      consoleLog(url + " completed - CRN: " + await getSharedStore("communityRefNum") + " - statusText: " + JSON.stringify(response.data.errorMessage))
+
+      //return response.status;
+
+      // } catch (error) {
+      //    consoleError("(error.res.data): " + stringify(error.response))
+      //    consoleError("error.res: " + stringify(error.response))
+      //    await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+      //    await setSharedStore("apiResponseStatus", error.response.status);
+
+      //    throw new APIException(error);
+
+      // }
+   }
+
+   getauthorizeToken() {
+      let authorization = '';
+
+      if ((process.env.ENV).trim() == "UAT")
+         authorization = 'Bearer ' + extAuthConfig.authToken;
+      else if ((process.env.ENV).trim() == "DMH")
+         authorization = 'Bearer ' + dmhUATAuthConfig.authToken;
+      else {
+         authorization = authConfig.authToken;
+      }
+      return authorization;
    }
 
    async updateCommunity(url = 'community', dt, existingComm, nameOrRegion = '') {
@@ -178,7 +200,8 @@ class AxiosAPI {
          consoleLog("new communityName: " + communityName)
          await setSharedStore("commTitleSmall", communityName)
 
-         let builderReferenceNumber = rows[0].builderReferenceNumber // Taylor Morrison
+         let builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
+
          let builderRegionReference = rows[0].builderRegionReference // NC
 
          if (existingComm == "nonexisting" && nameOrRegion == "Name")
@@ -205,10 +228,11 @@ class AxiosAPI {
 
       consoleLog("api endpoint: " + url + " CommunityName: " + communityName)
 
+
       try {
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          const response = await axios.post(config.v2apiEndPoint + url, {
@@ -267,14 +291,15 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
 
          consoleLog("api endpoint: " + url + " | update floorplan")
+         const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
 
          const response = await axios.post(config.v2apiEndPoint + url, {
-            "builderReferenceNumber": rows[0].builderReferenceNumber, /// "Taylor Morrison",
+            "builderReferenceNumber": builderReferenceNumber, /// "Taylor Morrison",
             "builderRegionReference": rows[0].builderRegionReference,
             "builderFloorplanReferenceNumber": builderFloorplanReferenceNumber,
             "planNumber": planNumber,
@@ -337,7 +362,7 @@ class AxiosAPI {
          //consoleError("(error.res.stText): " + (error.response.statusText))
          consoleError("error.res.data: " + JSON.stringify(error.response.data))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiResponseStatus", error.response.status); 
+         await setSharedStore("apiResponseStatus", error.response.status);
          throw new APIException(error.response.status);
       }
    }
@@ -347,13 +372,15 @@ class AxiosAPI {
       try {
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
 
+         const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
+
          consoleError('api endpoint: ' + url);
          const response = await axios.post(config.v2apiEndPoint + url, {
-            "builderReferenceNumber": rows[0].builderReferenceNumber,
+            "builderReferenceNumber": builderReferenceNumber,
             "builderRegionReference": rows[0].builderRegionReference,
             "builderFloorplanReferenceNumber": builderFloorplanReferenceNumber,
             "planNumber": planNumber,
@@ -426,6 +453,42 @@ class AxiosAPI {
       }
    }
 
+
+   async createTokenDMH(url = "auth/token", token) {
+      try {
+
+         const apiToken = require('../data/api/dmhUATAPI.json');
+         consoleError("api endpoint: " + url + " | " + token + " process.env.ENV:  " + process.env.ENV);
+
+         let response = await axios.post(config.v2apiEndPoint + url, {
+            grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
+            assertion: apiToken.assertion
+         },
+            //callConfig
+         )
+         consoleLog("tokenApi response.status: " + response.status)
+
+         await setSharedStore("apiResponseStatus", response.status)
+
+         await markAPITestPassed(url + " API success response")
+
+         if (parseInt(response.status) == 200) {
+            this.jsonDocfn(response);
+         } else {
+            return response.status; /// non-200 
+         }
+
+      } catch (error) {
+         consoleError(stringify(error))
+
+         consoleError("(error): " + JSON.stringify(error.response.message))
+         await markAPITestFailed(url + " API status: " + (error.response.status) + " - response message" + (error.response.message) + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+
+         throw new APIException(error.response.status);
+      }
+   }
+
    async createToken(url = "auth/token", token) {
       try {
 
@@ -467,6 +530,9 @@ class AxiosAPI {
 
       if ((process.env.ENV).trim() == "UAT")
          jsonDoc = path.join(__dirname, '../data/api/hdsExtAPI.json');
+
+      if ((process.env.ENV).trim() == "DMH")
+         jsonDoc = path.join(__dirname, '../data/api/dmhUATAPI.json');
       //consoleLog('jsondoc', jsonDoc);
       this.jsonReader(jsonDoc, (err, fileData) => {
          if (err) {
@@ -574,13 +640,14 @@ class AxiosAPI {
          }
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
+         const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
 
          consoleError('api endpoint: ' + url)
          const response = await axios.post(config.v2apiEndPoint + url, {
-            "builderReferenceNumber": rows[0].builderReferenceNumber, /// "Taylor Morrison",
+            "builderReferenceNumber": builderReferenceNumber, /// "Taylor Morrison",
             "builderRegionReference": rows[0].builderRegionReference, //"NC"
             "builderCommunityReferenceNumber": builderCommunityReferenceNumber, // "2023040499",
             "lotNumber": lotNumber, // "LN2023040511",
@@ -1025,111 +1092,113 @@ class AxiosAPI {
 
    async buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, street, isEdit = false, buyerType = '', buyerMethod = 'buyer') {
 
-      try {
-         let rndNum = randomNum(10000)
+      // try {
+      let rndNum = randomNum(10000)
 
-         const callConfig = {
-            headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
-            }
-         };
-
-         consoleError("api endpoint: " + url + " Scenario: " + buyerMethod);
-
-         const response = await axios.post(config.v2apiEndPoint + url, {
-
-            "builderReferenceNumber": rows[0].builderReferenceNumber,
-            "builderRegionReference": rows[0].builderRegionReference,
-            "builderCommunityReferenceNumber": builderCommunityReferenceNumber,
-            "builderLotReferenceNumber": builderLotReferenceNumber,
-            "builderFloorplanReferenceNumber": builderFloorplanReferenceNumber,
-            "builderBuyerReferenceNumber": builderBuyerReferenceNumber,
-            "address": {
-               "street": street,
-               "street2": "Middle Street",
-               "city": "Leavesden City",
-               "state": "CA",
-               "zipCode": "95088"
-            },
-            "firstName": firstName,
-            "lastName": lastName,
-            "active": rows[0].active,
-            "designCompleteByDate": rows[0].designCompleteByDate,
-            "salesContractDate": rows[0].salesContractDate,
-            "type": buyerType,
-            "basePrice": 500000.00,
-            "designer": '',
-            "homePhone": "425-222-" + rndNum,
-            "workPhone": "425-333-" + rndNum,
-            "otherPhone": "425-444-" + rndNum
-
-         },
-            callConfig
-         );
-
-
-         consoleError("buyer() response: " + JSON.stringify(response.data))
-
-         if (parseInt(response.status) == 200) {
-
-            await expectStatusToBeOK(response.status, 200)
-
-            await setSharedStore("apiResponseStatus", response.status);
-
-            await setSharedStore("communityRefNum", builderCommunityReferenceNumber)
-            await setSharedStore("builderFpRefNum", builderFloorplanReferenceNumber)
-            await setSharedStore("builderLotRefNum", builderLotReferenceNumber)
-
-
-            if (!response.data.errorMessage) { //response.data.errorMessage is null
-               await setSharedStore("builderBuyerReferenceNumber", builderBuyerReferenceNumber);
-               consoleLog("buyer: " + builderBuyerReferenceNumber + " buyerMethod: " + buyerMethod)
-            }
-            else {
-               consoleError("buyer() response.data.errorMessage: " + (response.data.errorMessage))
-               consoleError("Buyer not created");
-            }
-            // consoleError("buyer() response: " + stringify(response))
-            //consoleError("buyer() response.statusText: " + JSON.stringify(response.statusText)) /// response.config : post data body
-
-            await setSharedStore("apiErrorResponse", JSON.stringify(response.statusText) + ' - ' + response.data.errorMessage);
-
-            if (isEdit)
-               await markAPITestPassed(url + " API success BuyerRN: " + builderBuyerReferenceNumber + " - errorMassage: " + response.data.errorMessage + ", active: " + rows[0].active + ", update " + isEdit + " buyerMethod: " + buyerMethod);
-            else
-               await markAPITestPassed(url + " API success response BuyerRN:" + builderBuyerReferenceNumber + " - errorMassage: " + response.data.errorMessage + " buyerMethod: " + buyerMethod);
-
-            consoleLog("CommunityRefNum: " + builderCommunityReferenceNumber)
-            consoleLog("FloorplanRefNum: " + builderFloorplanReferenceNumber)
-            consoleLog("LotRefNum: " + builderLotReferenceNumber)
-            consoleError("Buyer() completed-----");
-
-         } else {
-            //consoleError("buyer() response: " + stringify(response))
-            // consoleError("buyer() response.message: " + JSON.stringify(response.statusText))
-            consoleError("Buyer not created");
-            await markAPITestFailed(url + " api response: " + response.status + " - " + JSON.stringify(response.errorMessage) + " buyer_action: " + buyerMethod);
-
-            consoleLog("CommunityRefNum: " + builderCommunityReferenceNumber)
-            consoleLog("FloorplanRefNum: " + builderFloorplanReferenceNumber)
-            consoleLog("LotRefNum: " + builderLotReferenceNumber)
-            consoleLog("BuyerRefNum: " + builderBuyerReferenceNumber);
-            //consoleLog("response.data.errorMessage: " + response.data.errorMessage);
-            consoleError("Buyer not created | buyer() completed------------------------------");
+      const callConfig = {
+         headers: {
+            Authorization: this.getauthorizeToken()
          }
+      };
 
-      } catch (error) {
-         consoleError("error.response.status: " + (error.response.status))
-         consoleError("(error.res.data): " + JSON.stringify(error.response.data))
-         consoleError("(error.res.data): " + JSON.stringify(error.response.config))
-         consoleError("(error.res): " + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiErrorResponse", error.response.statusText + " - " + JSON.stringify(error.response.data));
-         await setSharedStore("apiResponseStatus", error.response.status);
+      consoleError("api endpoint: " + url + " Scenario: " + buyerMethod);
+      const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
 
-         throw new APIException(error.response.status);
+      const response = await axios.post(config.v2apiEndPoint + url, {
 
+         "builderReferenceNumber": builderReferenceNumber,
+         "builderRegionReference": rows[0].builderRegionReference,
+         "builderCommunityReferenceNumber": builderCommunityReferenceNumber,
+         "builderLotReferenceNumber": builderLotReferenceNumber,
+         "builderFloorplanReferenceNumber": builderFloorplanReferenceNumber,
+         "builderBuyerReferenceNumber": builderBuyerReferenceNumber,
+         "address": {
+            "street": street,
+            "street2": "Middle Street",
+            "city": "Leavesden City",
+            "state": "CA",
+            "zipCode": "95088"
+         },
+         "firstName": firstName,
+         "lastName": lastName,
+         "active": rows[0].active,
+         "designCompleteByDate": rows[0].designCompleteByDate,
+         "salesContractDate": rows[0].salesContractDate,
+         "type": buyerType,
+         "basePrice": 500000.00,
+         "designer": '',
+         "homePhone": "425-222-" + rndNum,
+         "workPhone": "425-333-" + rndNum,
+         "otherPhone": "425-444-" + rndNum
+
+      },
+         callConfig
+      );
+
+
+      consoleError("buyer() response: " + JSON.stringify(response.data))
+
+      if (parseInt(response.status) == 200) {
+
+         await expectStatusToBeOK(response.status, 200)
+
+         await setSharedStore("apiResponseStatus", response.status);
+
+         await setSharedStore("communityRefNum", builderCommunityReferenceNumber)
+         await setSharedStore("builderFpRefNum", builderFloorplanReferenceNumber)
+         await setSharedStore("builderLotRefNum", builderLotReferenceNumber)
+
+
+         if (!response.data.errorMessage) { //response.data.errorMessage is null
+            await setSharedStore("builderBuyerReferenceNumber", builderBuyerReferenceNumber);
+            consoleLog("buyer: " + builderBuyerReferenceNumber + " buyerMethod: " + buyerMethod)
+         }
+         else {
+            consoleError("buyer() response.data.errorMessage: " + (response.data.errorMessage))
+            consoleError("Buyer not created");
+         }
+         // consoleError("buyer() response: " + stringify(response))
+         //consoleError("buyer() response.statusText: " + JSON.stringify(response.statusText)) /// response.config : post data body
+
+         await setSharedStore("apiErrorResponse", JSON.stringify(response.statusText) + ' - ' + response.data.errorMessage);
+
+         if (isEdit)
+            await markAPITestPassed(url + " API success BuyerRN: " + builderBuyerReferenceNumber + " - errorMassage: " + response.data.errorMessage + ", active: " + rows[0].active + ", update " + isEdit + " buyerMethod: " + buyerMethod);
+         else
+            await markAPITestPassed(url + " API success response BuyerRN:" + builderBuyerReferenceNumber + " - errorMassage: " + response.data.errorMessage + " buyerMethod: " + buyerMethod);
+
+         consoleLog("CommunityRefNum: " + builderCommunityReferenceNumber)
+         consoleLog("FloorplanRefNum: " + builderFloorplanReferenceNumber)
+         consoleLog("LotRefNum: " + builderLotReferenceNumber)
+         consoleError("Buyer() completed-----");
+
+      } else {
+         //consoleError("buyer() response: " + stringify(response))
+         // consoleError("buyer() response.message: " + JSON.stringify(response.statusText))
+         consoleError("Buyer not created");
+         await markAPITestFailed(url + " api response: " + response.status + " - " + JSON.stringify(response.errorMessage) + " buyer_action: " + buyerMethod);
+
+         consoleLog("CommunityRefNum: " + builderCommunityReferenceNumber)
+         consoleLog("FloorplanRefNum: " + builderFloorplanReferenceNumber)
+         consoleLog("LotRefNum: " + builderLotReferenceNumber)
+         consoleLog("BuyerRefNum: " + builderBuyerReferenceNumber);
+         //consoleLog("response.data.errorMessage: " + response.data.errorMessage);
+         consoleError("Buyer not created | buyer() completed------------------------------");
       }
+
+      // } catch (error) {
+      //    consoleError("error.response.status: " + (error.response.status))
+      //    consoleError("(error.res.data): " + JSON.stringify(error.response.data))
+      //    // consoleError("(error.res.data): " + JSON.stringify(error.response.config))
+      //    consoleError("(error.res): " + stringify(error.response))
+
+      //    await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+      //    await setSharedStore("apiErrorResponse", error.response.statusText + " - " + JSON.stringify(error.response.data));
+      //    await setSharedStore("apiResponseStatus", error.response.status);
+
+      //    throw new APIException(error.response.status);
+
+      // }
    }
 
    async buyerSelections(url, dt) {
@@ -1139,6 +1208,9 @@ class AxiosAPI {
 
          // const lod = ((process.env.ENV).trim() == "UAT") ? rows[0].UAT_LOD : rows[0].lod
          const lod = rows[0].UAT_LOD
+
+         //const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
+
          const response = await axios.get(config.v2apiEndPoint + url, {
             params: {
                "builderReferenceNumber": rows[0].builderReferenceNumber,
@@ -1149,9 +1221,11 @@ class AxiosAPI {
                "partialSelections": rows[0].partialSelections
             },
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          });
+
+         consoleLog(url + " api response " + stringify(response))
 
          consoleLog(url + " api response " + JSON.stringify(response.data) + " CRN: " + await getSharedStore("communityRefNum"));
 
@@ -1178,7 +1252,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
 
@@ -1257,8 +1331,8 @@ class AxiosAPI {
       } catch (error) {
          consoleError("(error.res): " + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiResponseStatus", error.response.status); 
-         
+         await setSharedStore("apiResponseStatus", error.response.status);
+
          throw new APIException(error.response.status);
       }
 
@@ -1272,7 +1346,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          let designId = rows[0].designId_CW;
@@ -1319,8 +1393,8 @@ class AxiosAPI {
       } catch (error) {
          consoleError("(error.res): " + stringify(error))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiResponseStatus", error.response.status); 
-         
+         await setSharedStore("apiResponseStatus", error.response.status);
+
          throw new APIException(error.response.status);
       }
    }
@@ -1334,7 +1408,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          let designId = rows[0].designId_CW;
@@ -1381,7 +1455,7 @@ class AxiosAPI {
          consoleError("(error.res): " + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
-         
+
          throw new APIException(error.response.status);
       }
    }
@@ -1395,7 +1469,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          let designId = rows[0].designId;
@@ -1421,8 +1495,9 @@ class AxiosAPI {
          },
             callConfig
          )
-         consoleError(url + " api | errMsg: " + JSON.stringify(response.data))
-         consoleError(url + " api | errMsg: " + stringify(response))
+         consoleError(url + " api | response.data: " + JSON.stringify(response.data))
+         consoleError(url + " api | response: " + stringify(response))
+
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
@@ -1433,7 +1508,7 @@ class AxiosAPI {
       } catch (error) {
          consoleError("(error.res): " + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiResponseStatus", error.response.status); 
+         await setSharedStore("apiResponseStatus", error.response.status);
 
          throw new APIException(error.response.status)
       }
@@ -1449,7 +1524,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          let designId = rows[0].designId;
@@ -1493,7 +1568,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1531,7 +1606,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1575,7 +1650,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1614,7 +1689,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1650,7 +1725,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1690,7 +1765,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
 
@@ -1725,7 +1800,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1765,7 +1840,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
 
@@ -1796,7 +1871,7 @@ class AxiosAPI {
          consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data) + "\n" + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
-         
+
          throw new APIException(error.response.status);
 
       }
@@ -1810,7 +1885,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1838,7 +1913,7 @@ class AxiosAPI {
          consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data)) //+ "\n" + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
-         
+
          throw new APIException(error.response.status);
       }
 
@@ -1850,7 +1925,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url + " |  crossRounding_areas: " + areasCount)
@@ -1885,7 +1960,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
 
@@ -1921,7 +1996,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
 
@@ -1963,7 +2038,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+               Authorization: this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)

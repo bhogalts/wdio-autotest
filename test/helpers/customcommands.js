@@ -127,10 +127,8 @@ module.exports = {
             await element.click();
             allureReporter.addStep("Webelement clicked: " + elementLabel, "", 'passed');
         } catch (error) {
-
             try {
-
-                console.log(error);
+                console.log("error00: " + error);
                 await browser.keys("Escape");
                 await browser.refresh();
                 await browser.acceptAlert();
@@ -181,6 +179,7 @@ module.exports = {
         }
         catch (error) {
             allureReporter.addStep("scrollIntoView - error.message: " + error.message, "", 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
         }
     },
 
@@ -311,6 +310,8 @@ module.exports = {
             await browser.dismissAlert()
         } catch (err) {
             allureReporter.addStep('Alert not dismissed, - error: ' + err.name, await getScreenshot(), 'failed');
+            // throw new ElementNotFoundError('error: ' + err.message)
+
         }
     },
 
@@ -333,8 +334,9 @@ module.exports = {
             //chaiExpect(await browser.getUrl()).to.include(str)
 
             allureReporter.addStep('Verified that ' + expectedText + ' successfully ', await getScreenshot(), 'passed');
-        } catch (Error) {
+        } catch (error) {
             allureReporter.addStep(expectedText + ' not present ', await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
         }
     },
 
@@ -364,6 +366,7 @@ module.exports = {
         } catch (error) {
             allureReporter.addStep('selectByIndex dropdown - error.message -' + error.message, await getScreenshot(), 'failed');
             ASSERT(element, 'Unable to set value to webelement ' + elementLabel + ' as the element is not enabled');
+
         }
 
     },
@@ -400,11 +403,12 @@ module.exports = {
     isElmSelected: async function (element) {
         try {
 
-            if (await element.isSelected())
-                return true
-            else {
-                return false
-            }
+            return (await element.isSelected()) ? true : false
+            // if (await element.isSelected())
+            //     return true
+            // else {
+            //     return false
+            // }
 
         } catch (error) {
             console.error(error);
@@ -435,6 +439,7 @@ module.exports = {
             }
         } catch (error) {
             allureReporter.addStep("isChecked() -- error.message: " + error.message, await getScreenshot(), 'failed');
+
         }
     },
 
@@ -485,8 +490,9 @@ module.exports = {
         try {
             await expect(element).toBeDisabled();
             allureReporter.addStep(elementLabel + ' is disabled', "", 'passed');
-        } catch (Error) {
+        } catch (error) {
             allureReporter.addStep(elementLabel + ' is not disabled', await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
         }
     },
 
@@ -495,8 +501,10 @@ module.exports = {
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT / 2 })
             await expect(element).toBeDisplayed();
             allureReporter.addStep(elementLabel + ' is displayed', await getScreenshot(), 'passed');
-        } catch (Error) {
+        } catch (error) {
             allureReporter.addStep(elementLabel + ' is not displayed', await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
     expectToBeEmpty: async function (element, elementLabel) {
@@ -505,8 +513,10 @@ module.exports = {
             chaiExpect(element).to.be.empty
 
             allureReporter.addStep(elementLabel + ' is empty', await getScreenshot(), 'passed');
-        } catch (Error) {
-            allureReporter.addStep(elementLabel + ' is not empty - error: ' + Error, await getScreenshot(), 'failed');
+        } catch (error) {
+            allureReporter.addStep(elementLabel + ' is not empty - error: ' + error, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
     markTestPassed: async function (elementLabel = '', isScreenshot = true) {
@@ -517,8 +527,9 @@ module.exports = {
             else
                 allureReporter.addStep(elementLabel + ' displayed', '', 'passed');
 
-        } catch (Error) {
+        } catch (error) {
             allureReporter.addStep(elementLabel + ' not displayed', await getScreenshot(), 'failed');
+
         }
     },
 
@@ -528,8 +539,10 @@ module.exports = {
             if (isScreenshot)
                 allureReporter.addStep(elementLabel, await getScreenshot(), 'failed');
             allureReporter.addStep(elementLabel, '', 'failed');
-        } catch (Error) {
-            allureReporter.addStep("error: " + Error.message, await getScreenshot(), 'failed');
+        } catch (error) {
+            allureReporter.addStep("error: " + error.message, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
     markAPITestPassed: async function (elementLabel = '') {
@@ -537,8 +550,9 @@ module.exports = {
             chaiExpect(true).to.be.true;
             allureReporter.addStep(elementLabel, '', 'passed');
 
-        } catch (Error) {
+        } catch (error) {
             allureReporter.addStep(elementLabel, "", 'failed');
+
         }
     },
 
@@ -547,17 +561,19 @@ module.exports = {
             chaiExpect(true).to.be.true;
             allureReporter.addStep(elementLabel, '', 'failed');
 
-        } catch (Error) {
+        } catch (error) {
             allureReporter.addStep(elementLabel + " error: " + Error, "", 'failed');
+
         }
     },
     expectNotToBeDisplayed: async function (element, elementLabel) {
         try {
             await expect(element).not.toBeDisplayed();
             allureReporter.addStep(elementLabel + ' not displayed as expected', await getScreenshot(), 'passed');
-        } catch (Error) {
+        } catch (error) {
             allureReporter.addStep(elementLabel + ' is present', await getScreenshot(), 'failed');
-            // throw new ElementNotFoundError(elementLabel + ' Element Is Present ');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
 
@@ -575,6 +591,8 @@ module.exports = {
 
         } catch (error) {
             allureReporter.addStep('Expected page ' + title + ' is not displayed error: ' + error.message, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
 
@@ -584,6 +602,8 @@ module.exports = {
             allureReporter.addStep(text + " is displayed", await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
 
@@ -593,6 +613,8 @@ module.exports = {
             allureReporter.addStep(text + " is not displayed as expected", await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep('expectToNotToContainText, error.message: ' + error, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
     expectStatusToBeOK: async function (title, str) {
@@ -601,6 +623,7 @@ module.exports = {
             allureReporter.addStep('response Status: ' + title, "", 'passed');
         } catch (error) {
             allureReporter.addStep('expectStatusToBeOK, error.message: ' + error.message, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
         }
     },
 
@@ -611,6 +634,8 @@ module.exports = {
             allureReporter.addStep(str + ' validated', "", 'passed');
         } catch (error) {
             allureReporter.addStep('expectStatusToContain, error.message: ' + error.message, getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
 
@@ -621,6 +646,8 @@ module.exports = {
             allureReporter.addStep(title + '=' + str + ' validated', "", 'passed');
         } catch (error) {
             allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
 
@@ -630,6 +657,8 @@ module.exports = {
             allureReporter.addStep(boolVal + ' validated \'true\'', "", 'passed');
         } catch (error) {
             allureReporter.addStep(boolVal + ' | error.message: ' + error.message, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
     expectToBeFalse: async function (boolVal) {
@@ -638,6 +667,8 @@ module.exports = {
             allureReporter.addStep(boolVal + ' validated \'false\'', "", 'passed');
         } catch (error) {
             allureReporter.addStep(boolVal + ' | error.message: ' + error.message, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
 
@@ -648,6 +679,8 @@ module.exports = {
             allureReporter.addStep(text + " is dispalyed", "", 'passed');
         } catch (error) {
             allureReporter.addStep('expectToContainText, error.message: ' + error.message, '', 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
 
@@ -657,6 +690,8 @@ module.exports = {
             allureReporter.addStep('Text displayed: ' + text, 'passed');
         } catch (error) {
             allureReporter.addStep('text not faund, error.message: ' + error.message, 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
 
@@ -666,6 +701,8 @@ module.exports = {
             allureReporter.addStep('displayed: ' + status, 'passed');
         } catch (error) {
             allureReporter.addStep('text not faund, error.message: ' + error.message, 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
 
@@ -686,6 +723,7 @@ module.exports = {
 
         } catch (error) {
             allureReporter.addStep('Expected text: ' + title + ' | Displayed text: ' + await browser.getTitle() + " | error: " + error.message, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
 
         }
     },
@@ -697,6 +735,8 @@ module.exports = {
             allureReporter.addStep('URL contains: ' + str, "", 'passed');
         } catch (error) {
             allureReporter.addStep('error.message ' + error.message, "", 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
 
@@ -720,7 +760,7 @@ module.exports = {
                 return "-elementNotExisting-";
         } catch (error) {
             console.error(error)
-            //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
+            //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');        
         }
     },
     ///Get the text content from a DOM-element
@@ -758,6 +798,7 @@ module.exports = {
                 return await $(`${loc}`);
         } catch (error) {
             console.error('getWebElement error: ' + error);
+
         }
     },
 
@@ -787,8 +828,10 @@ module.exports = {
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
             allureReporter.addStep(elementLabel + ' displayed', "", 'passed');
             return true
-        } catch (Error) {
+        } catch (error) {
             allureReporter.addStep(elementLabel + ' element NOT displayed', await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
 
     },
@@ -797,8 +840,10 @@ module.exports = {
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
             allureReporter.addStep(elementLabel + '  displayed', "", 'passed');
             return true
-        } catch (Error) {
+        } catch (error) {
             allureReporter.addStep(elementLabel + ' is NOT displayed', await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
 
     },
@@ -808,8 +853,10 @@ module.exports = {
             await (element).waitForExist({ timeout: 1500 }) // required
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE, reverse: true })
             //allureReporter.addStep(elementLabel +' is Displayed',"", 'passed');
-        } catch (err) {
-            allureReporter.addStep(elementLabel + " waitForDisappear error: " + err, "", 'failed');
+        } catch (error) {
+            allureReporter.addStep(elementLabel + " waitForDisappear error: " + error, "", 'failed');
+            //  throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
 
@@ -825,7 +872,7 @@ module.exports = {
 
         } catch (error) {
             allureReporter.addStep('Element does not exist - error: ' + error.message, await getScreenshot(), 'failed');
-            return false
+
         }
     },
 
@@ -836,6 +883,7 @@ module.exports = {
             allureReporter.addStep('clicked on element ' + elementLabel, "", 'passed');
         } catch (error) {
             allureReporter.addStep('Element is not clickable - error: ' + error.name, await getScreenshot(), 'failed');
+
         }
     },
 
@@ -901,7 +949,6 @@ module.exports = {
         }
         catch (error) {
             allureReporter.addStep('isElmDisplayed - error: ' + error.message, await getScreenshot(), 'failed');
-            return false;
         }
 
     },
@@ -922,7 +969,8 @@ module.exports = {
         } catch (error) {
             allureReporter.addStep("waitUntilElementIsDisplayedTime - Error.message: " + error.message + '| elm not enabled after ' + WAIT_TIMEOUT, await getScreenshot(), 'failed');
             ASSERT(elementLabel, 'the element is not enabled');
-            return false;
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
 
     },
@@ -954,6 +1002,7 @@ module.exports = {
 
         } catch (err) {
             allureReporter.addStep('Element is still displayed after ' + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE / 1000 + "s error.message: " + err.message, await getScreenshot(), 'failed');
+
         }
 
     },
@@ -967,7 +1016,7 @@ module.exports = {
             }
             )
             allureReporter.addStep("successfully downloaded the fileName " + fileName, await getScreenshot(), 'passed')
-        } catch (Error) {
+        } catch (error) {
             allureReporter.addStep(fileName + " not downloaded within " + WAIT_UNTIL_FILE_DOWNLOAD / 1000 + " seconds", await getScreenshot(), 'failed')
         }
     },
@@ -977,6 +1026,8 @@ module.exports = {
             allureReporter.addStep(actual + ' and ' + expected + ' are equal', await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep(actual + ' and ' + expected + ' are Not equal - error: ' + error.message, "failed");
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
     },
 

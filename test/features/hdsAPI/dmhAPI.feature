@@ -71,7 +71,7 @@ Feature: HDS-API Test Suite for DMH
     # # 2. Run the endpoint with updated cost and quantity for the exiting option
     # # 3. Verify in the UI that a red bar message is displayed upon opening the buyer (message indicates that new LSO are added)
     # # 4. Verify that the esisting LSO are updated"
-    @wip @LSO
+    @wip @LSO @wip1
     ##222547
     Scenario Outline: API_03_lifestyle/options_api-Send_and_Update_Lifestyle_Options
         #modify Lifestyle options of new buyer
@@ -99,7 +99,7 @@ Feature: HDS-API Test Suite for DMH
     ###"Scenario_Ids":[427305, 101793]
     ##The service offering IDs are as follows: Flooring=4; CW=2; Lifestyle Options=1
     ##  | 222610    | Finalized  | 427307       |
-    # DMH_Status: Singned
+    # DMH_Status: Signed
     #"LOT_GRID":"L000806",
 
     ##Quote/statusupdate
@@ -107,7 +107,7 @@ Feature: HDS-API Test Suite for DMH
     Scenario Outline: API_04_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
-            | 222610   | Singned    | 427307   | 4                 | 2023-07-18 |               |
+            | 222610   | Signed     | 427307   | 4                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate  -- 427343
@@ -115,12 +115,12 @@ Feature: HDS-API Test Suite for DMH
     Scenario Outline: API_05_Quote/statusupdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
-            | 222610   | Finalized  | 427307   | 4                 | 2023-07-18 |               |
+            | 222610   | Finalized   | 427307   | 4                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
 
     ##| 222611    | Finalized  | 101796       |
     ##Quote/statusupdate
-    @api @dmh @wip1
+    @api @dmh @wip
     Scenario Outline: API_06_Quote/statusupdate_api-Create_Quote_for_CW_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'CW' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
