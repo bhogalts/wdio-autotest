@@ -15,16 +15,10 @@ const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-r
 let baseUrl = 'https://qa.homedesignsystems.com/';
 let v2apiEndPoint = 'https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/';
 
-const urlEnv = new data().getUrl()
+const appUrl = new data().getUrl()
 
-
-if (process.env.ENV.trim() === 'UAT') {
-    baseUrl = (urlEnv).hdsBaseUrl;
-    v2apiEndPoint = (urlEnv).apiBaseUrl;
-} else if (process.env.ENV.trim() === 'DMH') {
-    baseUrl = (urlEnv).hdsBaseUrl;
-    v2apiEndPoint = (urlEnv).apiBaseUrl;
-}
+baseUrl = appUrl.hdsBaseUrl;
+v2apiEndPoint = appUrl.apiBaseUrl;
 
 commands.consoleLog("HDS-url: " + baseUrl + " | API-url: " + v2apiEndPoint)
 

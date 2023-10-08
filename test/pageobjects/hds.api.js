@@ -35,11 +35,11 @@ class AxiosAPI {
       let jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
 
       if ((process.env.ENV).trim() == "UAT") {
-         consoleLog("validateToken process.env.ENV: " + process.env.ENV)
+         consoleLog("validateToken-UAT process.env.ENV: " + process.env.ENV)
          jsonDoc = path.join(__dirname, '../data/api/hdsExtAPI.json');
          //consoleLog("authConfig.authToken 00: " + (authConfig.authToken).slice(-10));
       } else if ((process.env.ENV).trim() == "DMH") {
-         consoleLog("validateToken process.env.ENV: " + process.env.ENV)
+         consoleLog("validateToken-DMH process.env.ENV: " + process.env.ENV)
          jsonDoc = path.join(__dirname, '../data/api/dmhUATAPI.json');
          //consoleLog("authConfig.authToken 00: " + (authConfig.authToken).slice(-10));
       }
@@ -60,7 +60,16 @@ class AxiosAPI {
                if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
                   return await this.createToken('auth/token', "token_expired")
                } else {
-                  consoleLog("token_Not_Expired");
+                  consoleLog("QA_token_Not_Expired");
+                  await markAPITestPassed("auth_token_is_valid");
+                  return await setSharedStore("apiResponseStatus", 199)   /// 199 dummy status
+               }
+
+            } else if ((process.env.ENV).trim() == "DMH") {
+               if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
+                  return await this.createTokenDMH('auth/token', "DMH_token_expired")
+               } else {
+                  consoleLog("DMH_token_Not_Expired");
                   await markAPITestPassed("auth_token_is_valid");
                   return await setSharedStore("apiResponseStatus", 199)   /// 199 dummy status
                }
@@ -71,20 +80,9 @@ class AxiosAPI {
                if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
                   return await this.createTokenExt()
                } else {
-                  consoleLog("access_token_Not_Expired");
+                  consoleLog("UAT_Token_Not_Expired");
                   await markAPITestPassed("access_token_is_valid");
                   return await setSharedStore("apiResponseStatus", 199)
-               }
-            } else if ((process.env.ENV).trim() == "DMH") {
-               // let authTokenExpirationTime = 7140 ///119*60  //29*60 1740;  // 29 min- 30min - - 1 min
-               // in sec // 1679402757
-
-               if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
-                  return await this.createTokenDMH('auth/token', "token_expired")
-               } else {
-                  consoleLog("token_Not_Expired");
-                  await markAPITestPassed("auth_token_is_valid");
-                  return await setSharedStore("apiResponseStatus", 199)   /// 199 dummy status
                }
             }
          }
@@ -109,80 +107,83 @@ class AxiosAPI {
 
    ///////// community api = commuities 
    async createCommunity(url = "community", dt) {
-      // try {
-      const rows = dt.hashes();
+      try {
+         const rows = dt.hashes();
 
-      consoleLog("this.getauthorizeToken(): " + this.getauthorizeToken())
+         consoleLog("getauthorizeToken(): " + this.getauthorizeToken())
 
-      const callConfig = {
-         headers: {
-            //
-            Authorization: this.getauthorizeToken()
-            //((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+         const callConfig = {
+            headers: {
+               //
+               Authorization: this.getauthorizeToken()
+               //((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+            }
+         };
+
+         const commRefNum = rows[0].builderCommunityReferenceNumber + getDateCurrent() + randomNum(100)
+         const rndText = randomText(3)
+         const commName = ((process.env.ENV).trim() == "UAT") ? rndText + rows[0].communityName + '_ext_' + commRefNum : rndText + rows[0].communityName + '_' + commRefNum  // TanComm APIext_CRN2343423
+
+         const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
+
+         consoleLog("api endpoint: " + url + " CommunityName: " + commName)
+         //consoleLog("authConfig.authToken saved: " + (authConfig.authToken).slice(-12))
+
+         const response = await axios.post(config.v2apiEndPoint + url, {
+            "builderReferenceNumber": builderReferenceNumber, // rows[0].builderReferenceNumber, /// "Taylor Morrison",
+            "builderRegionReference": rows[0].builderRegionReference,
+            "communityName": commName,  // apiTest TanComm_20230328_989
+            "builderCommunityReferenceNumber": commRefNum
+         },
+            callConfig
+         )
+
+         consoleError(url + " response.status: " + response.status)
+         consoleError(url + " response.data: " + JSON.stringify(response.data))
+
+         consoleError(url + " response : " + stringify(response))
+
+         if (response.status == 200) {
+            await setSharedStore("commTitleSmall", commName)
+            await setSharedStore("communityNamefp", commName)
+            await setSharedStore("communityRefNum", commRefNum)
+            await setSharedStore("apiResponseStatus", response.status)
+
+            markAPITestPassed(url + " API success response - builderCommunityRefNum: " + commRefNum + " - response-data: " + JSON.stringify(response.data.errorMessage))
+
+         } else {
+            await markAPITestFailed(url + " api errorMessage: " + (response.error.data) + " - Status: " + response.status);
          }
-      };
 
-      const commRefNum = rows[0].builderCommunityReferenceNumber + getDateCurrent() + randomNum(100)
-      const rndText = randomText(3)
-      const commName = ((process.env.ENV).trim() == "UAT") ? rndText + rows[0].communityName + '_ext_' + commRefNum : rndText + rows[0].communityName + '_' + commRefNum  // TanComm APIext_CRN2343423
+         consoleLog(url + " completed - CRN: " + await getSharedStore("communityRefNum") + " - statusText: " + JSON.stringify(response.data.errorMessage))
 
-      const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
+         //return response.status;
 
-      consoleLog("api endpoint: " + url + " CommunityName: " + commName)
-      //consoleLog("authConfig.authToken saved: " + (authConfig.authToken).slice(-12))
+      } catch (error) {
+         consoleError("(error.res.data): " + stringify(error.response))
+         consoleError("error.res: " + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
 
-      const response = await axios.post(config.v2apiEndPoint + url, {
-         "builderReferenceNumber": builderReferenceNumber, // rows[0].builderReferenceNumber, /// "Taylor Morrison",
-         "builderRegionReference": rows[0].builderRegionReference,
-         "communityName": commName,  // apiTest TanComm_20230328_989
-         "builderCommunityReferenceNumber": commRefNum
-      },
-         callConfig
-      )
+         throw new APIException(error);
 
-      consoleError(url + " response.status: " + response.status)
-      consoleError(url + " response.data: " + JSON.stringify(response.data))
-
-      consoleError(url + " response : " + stringify(response))
-
-      if (response.status == 200) {
-         await setSharedStore("commTitleSmall", commName)
-         await setSharedStore("communityNamefp", commName)
-         await setSharedStore("communityRefNum", commRefNum)
-         await setSharedStore("apiResponseStatus", response.status)
-
-         markAPITestPassed(url + " API success response - builderCommunityRefNum: " + commRefNum + " - response-data: " + JSON.stringify(response.data.errorMessage))
-
-      } else {
-         await markAPITestFailed(url + " api errorMessage: " + (response.error.data) + " - Status: " + response.status);
       }
-
-      consoleLog(url + " completed - CRN: " + await getSharedStore("communityRefNum") + " - statusText: " + JSON.stringify(response.data.errorMessage))
-
-      //return response.status;
-
-      // } catch (error) {
-      //    consoleError("(error.res.data): " + stringify(error.response))
-      //    consoleError("error.res: " + stringify(error.response))
-      //    await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-      //    await setSharedStore("apiResponseStatus", error.response.status);
-
-      //    throw new APIException(error);
-
-      // }
    }
 
    getauthorizeToken() {
-      let authorization = '';
+
+      ///      Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
+
+      let authorizationToken = '';
 
       if ((process.env.ENV).trim() == "UAT")
-         authorization = 'Bearer ' + extAuthConfig.authToken;
+         authorizationToken = 'Bearer ' + extAuthConfig.authToken;
       else if ((process.env.ENV).trim() == "DMH")
-         authorization = 'Bearer ' + dmhUATAuthConfig.authToken;
+         authorizationToken = 'Bearer ' + dmhUATAuthConfig.authToken;
       else {
-         authorization = authConfig.authToken;
+         authorizationToken = 'Bearer ' + authConfig.authToken;
       }
-      return authorization;
+      return authorizationToken;
    }
 
    async updateCommunity(url = 'community', dt, existingComm, nameOrRegion = '') {
@@ -458,7 +459,7 @@ class AxiosAPI {
       try {
 
          const apiToken = require('../data/api/dmhUATAPI.json');
-         consoleError("api endpoint: " + url + " | " + token + " process.env.ENV:  " + process.env.ENV);
+         consoleError(url + " endpoint " + " | " + token + " process.env.ENV:  " + process.env.ENV);
 
          let response = await axios.post(config.v2apiEndPoint + url, {
             grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
@@ -466,7 +467,7 @@ class AxiosAPI {
          },
             //callConfig
          )
-         consoleLog("tokenApi response.status: " + response.status)
+         consoleLog(url + " api response.status: " + response.status)
 
          await setSharedStore("apiResponseStatus", response.status)
 
@@ -525,8 +526,10 @@ class AxiosAPI {
    }
 
    jsonDocfn(response) {
+      let jsonDoc;
 
-      let jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
+      if ((process.env.ENV).trim() == "QA")
+         jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
 
       if ((process.env.ENV).trim() == "UAT")
          jsonDoc = path.join(__dirname, '../data/api/hdsExtAPI.json');
@@ -544,12 +547,14 @@ class AxiosAPI {
             if (response.data.token) {
                fileData.authToken = response.data.token;
                authConfig.authToken = response.data.token; /// required 
+
                consoleLog("authConfig.slice(-12) : " + (authConfig.authToken).slice(-12));
             }
             if (response.data.access_token) {
                fileData.authToken = response.data.access_token;
                fileData.expires_in = response.data.expires_in;
                extAuthConfig.authToken = response.data.access_token;
+
                consoleLog("extAuthConfig.slice(-12) : " + (extAuthConfig.authToken).slice(-12));
             }
 
@@ -1349,7 +1354,7 @@ class AxiosAPI {
                Authorization: this.getauthorizeToken()
             }
          };
-         let designId = rows[0].designId_CW;
+         //let designId = rows[0].designId_CW;
 
 
          let signedOn = new Date().toISOString().slice(0, 10);

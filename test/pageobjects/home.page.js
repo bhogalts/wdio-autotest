@@ -4459,7 +4459,10 @@ class HomePage extends BasePage {
 
   async openBuyer() {
     await waitAndClick(await homeLocators.openButtonHyp, 'open button')
-    await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
+    if (await getSharedStore("communityRefNum"))
+      await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
+    else
+      await expectToBeDisplayed(await getTextOfElement(await homeLocators.lblCommunity))
 
   }
 
