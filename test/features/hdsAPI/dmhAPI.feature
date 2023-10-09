@@ -1,77 +1,85 @@
 @test
 Feature: HDS-API Test Suite for DMH
-    Feature Description "HDS API scenarios"
+    Feature Description "HDS API scenarios for DMH"
 
-    #auth TOKEN expire after 30 min on production and QA, run this before any other test
-    @api @dmh @wip @wip1
+    ###auth TOKEN expire after 30 min on production and 120 mins 60 mins QA, run this before any other test
+    @api @dmh @wip @wip10
     Scenario Outline: API_01_Token-api_get_autorization_token_from_hds-api
-        Given validate and create access token with Token api
+        Given a pause is given to get token_api call completed
+        Given validate and create access token with auth-token api
         Then the token api returns a response status 200
 
-    # ## lifestyle/options 1- Endpoint does not return error 2- Lifestyle options are displayed on the HDS page
-    # ## Have a new buyer who does not have any lifestyle options- # ## 2. Run the endpoint lifestyle\options # ## 3. Verify that the LSO are displayed # ## 4. Create a LSO quote"
-    # ##lifestyle\options
-    # @community @wip @LSO
-    # Scenario Outline: API_02_lifestyle/options_api-Send_Lifestyle_Options_To_A_New_Buyer
-    #     #     ##Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    #     Given create a community using hds-api
-    #         | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-    #         | Taylor Morrison        | NC                     | Comm DMHapi   | CRN                             |
-    #     Then the community api returns a response status 200
-    #     Given I am logged in to HDS as a Admin
-    #     Given HDS Home page is displayed
-    #     When Communities page link under Community Management Menu is clicked
-    #     Then open new apitest community created using hds-api
-    #     Then Builder HDS name field is Disabled
-    #     Then validate Community Ready for Buyers Status is set to Not Ready
-    #     Then set community Ready for Buyers Status yes and save
-    #     When Contact Setup tab is opened, Keelea Krear Designer and Project Manager are selected
-    #     When Service Offerings page is opened, set 'Counter & Wall' service to 'Required'
-    #     Then Save button is clicked and verify new community_name in sub-heading
+@api @uatapi @Community @Community @wip10
+    Scenario Outline: API_02.0_Create a community using hds-api
+        Given create a community using hds-api
+            | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
+            | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+        Then the community api returns a response status 200
 
-    #     #create a floorplan
-    #     Given create a floorplan for OPEN community using hds-api
-    #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-    #         | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
-    #     Then the floorplan api returns a response status 200
-    #     # create a lot
-    #     Given create a lot for the community with given attributes using api
-    #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
-    #         | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
-    #     Then the lot api returns a response status 200
-    #     # create a buyer
-    #     Given create a buyer on a floorplan BRN with given attributes
-    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-    #         | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
-    #     Then the buyer api returns a response status 200
-    #     # Given I am logged in to HDS as a Admin
-    #     Given HDS Home page is displayed
-    #     When Buyers page link under Design Center Menu is clicked
-    #     When search the buyer using 'Comm DMHapi' community dropdown list
-    #     Then Open the Buyer page to validate the details
+        # ## lifestyle/options 1- Endpoint does not return error 2- Lifestyle options are displayed on the HDS page
+        # ## Have a new buyer who does not have any lifestyle options- # ## 2. Run the endpoint lifestyle\options # ## 3. Verify that the LSO are displayed # ## 4. Create a LSO quote"
+        # ##lifestyle\options
+         @community @wip @LSO @wip1
+         Scenario Outline: API_02_lifestyle/options_api-Send_Lifestyle_Options_To_A_New_Buyer
+        #     #  s1 ##Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
+        #     Given create a community using hds-api
+        #         | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
+        #         | Taylor Morrison        | NC                     | Comm DMHapi   | CRN                             |
+        #     Then the community api returns a response status 200
+        #     Given I am logged in to HDS as a Admin
+        #     Given HDS Home page is displayed
+        #     When Communities page link under Community Management Menu is clicked
+        #     Then open new apitest community created using hds-api
+        #     Then Builder HDS name field is Disabled
+        #     Then validate Community Ready for Buyers Status is set to Not Ready
+        #     Then set community Ready for Buyers Status yes and save
+        #     When Contact Setup tab is opened, Keelea Krear Designer and Project Manager are selected
+        #     When Service Offerings page is opened, set 'Counter & Wall' service to 'Required'
+        #     Then Save button is clicked and verify new community_name in sub-heading
 
-    ##CRN2023062727 LOT_GRID: 222547, 180505
-    ##lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
-    # Given Create a lifestyle option for the buyer using api
-    #     | LOT_GRID | quantity | itemNumber | itemName                                                                                                                                                                                       | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
-    #     | L223686   | 1        | DMHITFC999 | TanChrome Finish - Omega Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, remembered for his farces. Tailleur pour dames (Ladies tailor)161 | 2023-06-12 16:12:05 | 0.0     | 0          | 0.0            | Plumbing     | Bath Faucets      | null | 109      | false     | TanCat        |
-    # Then the lifestyle_options api returns a response status 200
-    # Given I am logged in to HDS as a Admin
-    # Given HDS Home page is displayed
-    # When Buyers page link under Design Center Menu is clicked
-    # When search the buyer using 'CRN2023092660' community dropdown list
-    # When Open the Buyer page to validate the details
-    # When Lifestyle Options Link under Buyers in Design Center is clicked
-    # Then LS option details are visible on Option Selector page
-    # When Create Quote button is clicked in Options List page
-    # Then A quote should be successfully created for Lifestyle Options
-    # Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
+        #     ## s2 create a floorplan
+        #     Given create a floorplan for OPEN community using hds-api
+        #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
+        #         | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+        #     Then the floorplan api returns a response status 200
+        #     ## s3 create a lot
+        #     Given create a lot for the community with given attributes using api
+        #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
+        #         | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
+        #     Then the lot api returns a response status 200
+        #     ## s4 create a buyer
+        #     Given create a buyer on a floorplan BRN with given attributes
+        #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
+        #         | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
+        #     Then the buyer api returns a response status 200
+        #     # Given I am logged in to HDS as a Admin
+        #     Given HDS Home page is displayed
+        #     When Buyers page link under Design Center Menu is clicked
+        #     When search the buyer using 'Comm DMHapi' community dropdown list
+        #     Then Open the Buyer page to validate the details
+
+        ##CRN2023062727 LOT_GRID: 222547, 180505
+        # s5 lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
+        Given Create a lifestyle option for the buyer using api
+            | LOT_GRID | quantity | itemNumber | itemName                                                                                                                                                                                       | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
+            | L223686  | 1        | DMHITFC999 | TanChrome Finish ? 0910 02 - Omega Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, farces. Tailleur pour dames (Ladies tailor)161 | 2023-06-12 16:12:05 | 0.0     | 0          | 0.0            | Plumbing     | Bath Faucets      | null | 109      | false     | TanCat        |
+        Then the lifestyle_options api returns a response status 200
+        Given I am logged in to HDS as a Admin
+        Given HDS Home page is displayed
+        When Buyers page link under Design Center Menu is clicked
+        When search the buyer using 'CRN2023092660' community dropdown list
+        When Open the Buyer page to validate the details
+        When Lifestyle Options Link under Buyers in Design Center is clicked
+        Then LS option details are visible on Option Selector page
+        When Create Quote button is clicked in Options List page
+        Then A quote should be successfully created for Lifestyle Options
+        Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
 
     # # "1. Use above buyer
     # # 2. Run the endpoint with updated cost and quantity for the exiting option
     # # 3. Verify in the UI that a red bar message is displayed upon opening the buyer (message indicates that new LSO are added)
     # # 4. Verify that the esisting LSO are updated"
-    @wip @LSO @wip1
+    @wip @LSO @wip
     ##222547
     Scenario Outline: API_03_lifestyle/options_api-Send_and_Update_Lifestyle_Options
         #modify Lifestyle options of new buyer
@@ -111,11 +119,11 @@ Feature: HDS-API Test Suite for DMH
         Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate  -- 427343
-    @api @dmh @wip1
+    @api @dmh @wip
     Scenario Outline: API_05_Quote/statusupdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
-            | 222610   | Finalized   | 427307   | 4                 | 2023-07-18 |               |
+            | 222610   | Finalized  | 427307   | 4                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
 
     ##| 222611    | Finalized  | 101796       |

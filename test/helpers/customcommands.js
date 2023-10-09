@@ -519,6 +519,18 @@ module.exports = {
 
         }
     },
+    expectToBeNotEmpty: async function (element, elementLabel) {
+        try {
+
+            chaiExpect(element).to.not.empty
+
+            allureReporter.addStep(elementLabel + ' is not empty', await getScreenshot(), 'passed');
+        } catch (error) {
+            allureReporter.addStep(elementLabel + ' is empty - error: ' + error, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
+        }
+    },
     markTestPassed: async function (elementLabel = '', isScreenshot = true) {
         try {
             chaiExpect(true).to.be.true;

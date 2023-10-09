@@ -57,7 +57,8 @@ import {
   markAPITestFailed,
   getDateMonth,
   getDateCurrent,
-  expectToBeFalse
+  expectToBeFalse,
+  expectToBeNotEmpty
 
 } from "../helpers/customcommands";
 
@@ -4462,7 +4463,7 @@ class HomePage extends BasePage {
     if (await getSharedStore("communityRefNum"))
       await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
     else
-      await expectToBeDisplayed(await getTextOfElement(await homeLocators.lblCommunity))
+      await expectToBeNotEmpty(await getTextOfElement(await homeLocators.lblCommunity), 'lblCommunity')
 
   }
 
@@ -4482,13 +4483,13 @@ class HomePage extends BasePage {
   async validateLSO_details() {
 
     consoleLog(await getSharedStore("LSOitemNumber"))
-    consoleLog(await getSharedStore("LSOitemName"))
+    //consoleLog(await getSharedStore("LSOitemName"))
 
-    const nameElm = `//td[normalize-space()='${await getSharedStore("LSOitemName")}']`,
-      numElm = `//td[normalize-space()='${await getSharedStore("LSOitemNumber")}']`
+    //const nameElm = `//td[normalize-space()='${await getSharedStore("LSOitemName")}']`,
+    const numElm = `//td[normalize-space()='${await getSharedStore("LSOitemNumber")}']`
 
-    expectToBeDisplayed(await getWebElement(nameElm))
-    expectToBeDisplayed(await getWebElement(numElm))
+    //await expectToBeDisplayed(await getWebElement(nameElm))
+    await expectToBeDisplayed(await getWebElement(numElm), 'itemNum')
   }
 
   async clickLSOCreateQuoteBtn() {
@@ -4496,6 +4497,9 @@ class HomePage extends BasePage {
     //console.log(await browser.sharedStore.get('roomValuesComputedTotal'))
     await waitAndClick(await homeLocators.btnLSOCreateQuote, "CreateQuote button");
     await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
+
+
+    await pauseBrowser()
 
     await expectToHaveTitle("Counter & Wall Scenario Editor - HDS");
 

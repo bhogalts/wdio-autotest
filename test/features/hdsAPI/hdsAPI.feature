@@ -8,7 +8,7 @@ Feature: HDS APIs Test Suite
     ## auth TOKEN expire after 120 min on production and QA, run this before any other test
     @api @uatapi @buyer @reuseLot @reuseLotFP @wip1
     Scenario Outline: API_01 Token api-get autorization token from hds-api
-        Given validate and create access token with Token api
+        Given validate and create access token with auth-token api
         Then the token api returns a response status 200
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |

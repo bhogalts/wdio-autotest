@@ -2,16 +2,23 @@ Feature: HDS APIs Test Suite
     Feature Description "HDS API test scenarios for community, floorplan, lot, buyer APIs"
 
     # #auth TOKEN expire after 120 min on production and QA, run this before any other test
-    @api @uatapi @buyer @reuseLot @reuseLotFP @wip1
+    @api @uatapi @buyer @reuseLot @reuseLotFP @wip10
     Scenario Outline: API_01 Token api-get autorization token from hds-api
-        Given validate and create access token with Token api
+        Given validate and create access token with auth-token api
         Then the token api returns a response status 200
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN                             | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
 
+@api @uatapi @Community @Community @wip
+    Scenario Outline: API_02.0_Create a community using hds-api
+        Given create a community using hds-api
+            | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
+            | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+        Then the community api returns a response status 200
+
     @api @uatapi @Community @updateCommunity
-    Scenario Outline: API_02_Modify a community using hds-api - Community name is changed
+    Scenario Outline: API_02_Create and Modify a community using hds-api - Community name is changed
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -34,12 +41,13 @@ Feature: HDS APIs Test Suite
         Then open new apitest community created using hds-api
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03_Create a buyer on a Floorplan-BRN
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
         Then the community api returns a response status 200
+       
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
@@ -363,7 +371,7 @@ Feature: HDS APIs Test Suite
     #NON existing CRN used
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing community
-    @api @uatapi @buyer @wip
+    @api @uatapi @buyer @wip10
     Scenario Outline: API_12_Create a buyer on a floorplan with Non-existing Community
         Given call buyer api to create a buyer on a non-existing community
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -512,13 +520,12 @@ Feature: HDS APIs Test Suite
         Then click on Print Preliminary Quote button
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
-    @api @uatapi @floorPlan @wip
+    @api @uatapi @floorPlan @wip10
     Scenario Outline: API_27_Attempt to create a floorplan to a closed community
         Given create a floorplan for CLOSED community using hds-api
             | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | BFP                             | PNm      | PNo        | 1600          | 2023040333                      |
         Then the floorplan api returns a response status 200
-
 
     # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
     # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);

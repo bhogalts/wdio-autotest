@@ -5,13 +5,13 @@ Feature: HDS APIs Test Suite for Toll Brothers
     # #auth TOKEN expire after 120 min on production and QA, run this before any other test
     @api @uatapi @buyer @reuseLot @reuseLotFP @wip1
     Scenario Outline: API_01 Token api-get autorization token from hds-api
-        Given validate and create access token with Token api
+        Given validate and create access token with auth-token api
         Then the token api returns a response status 200
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | Toll Brothers          | NVR                    | apiTest TanComm_2023040499 edt_12 | CRN                             | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
 
-    @api @uatapi @Community @updateCommunity
+    @api @uatapi @Community @updateCommunity 
     Scenario Outline: API_02_Modify a community using hds-api - Community name is changed
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -35,7 +35,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then open new apitest community created using hds-api
 
     ## Create a community in Taylor Morrison - NC subscriber - Expected 403 Forbiddon error
-    @api @uatapi @community @wip1
+    @api @uatapi @community @wip
     Scenario Outline: API_02.1_Create a community for Taylor Morrison - NC subscriber
         Given create a community using hds-api for Taylor Morrison - NC subscriber
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -43,7 +43,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then the community api returns a response status 403
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03_Create a buyer on a Floorplan-BRN
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -217,7 +217,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then the buyer api returns a response status 200
 
 
-    @api @uatapi @buyer @reuseLot @wip
+    @api @uatapi @buyer @reuseLot @wip1
     Scenario Outline: API_08_Update buyer info created on a reused lot (same floorplan) and use the lot from the cancelled job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |

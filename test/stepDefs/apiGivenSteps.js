@@ -90,11 +90,17 @@ Given(/^update builderRefNumber of a floor plan$/, async function () {
     await markAPITestPassed("update floorplan completed")
 })
 
-Given(/^validate and create access token with Token api$/, async function () {
+Given(/^validate and create access token with auth-token api$/, async function () {
     await apiPage.validateToken()
     await new Promise(resolve => setTimeout(resolve, 7000))  /// delay for 7 sec for token api to complete
 
 })
+
+
+Given(/^a pause is given to get token_api call completed$/, async function () {
+    await new Promise(resolve => setTimeout(resolve, 7000)) /// delay for 7 sec given for avoid cuncurrent call
+})
+
 
 Given(/^create a lot for the community with given attributes using api$/, async function (dt) {
     if ((process.env.ENV).trim() == "UAT")

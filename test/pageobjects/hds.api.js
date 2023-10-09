@@ -32,14 +32,19 @@ class AxiosAPI {
 
    async validateToken() {
 
-      let jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
+      let jsonDoc = "";
+
+      if ((process.env.ENV).trim() == "QA") {
+         consoleLog("validateToken-env: " + (process.env.ENV).trim())
+         jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
+      }
 
       if ((process.env.ENV).trim() == "UAT") {
-         consoleLog("validateToken-UAT process.env.ENV: " + process.env.ENV)
+         consoleLog("validateToken-env : " + process.env.ENV)
          jsonDoc = path.join(__dirname, '../data/api/hdsExtAPI.json');
          //consoleLog("authConfig.authToken 00: " + (authConfig.authToken).slice(-10));
       } else if ((process.env.ENV).trim() == "DMH") {
-         consoleLog("validateToken-DMH process.env.ENV: " + process.env.ENV)
+         consoleLog("validateToken-env: " + process.env.ENV)
          jsonDoc = path.join(__dirname, '../data/api/dmhUATAPI.json');
          //consoleLog("authConfig.authToken 00: " + (authConfig.authToken).slice(-10));
       }
@@ -58,10 +63,10 @@ class AxiosAPI {
                // in sec // 1679402757
 
                if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
-                  return await this.createToken('auth/token', "token_expired")
+                  return await this.createToken('auth/token', "QA_token_expired")
                } else {
                   consoleLog("QA_token_Not_Expired");
-                  await markAPITestPassed("auth_token_is_valid");
+                  await markAPITestPassed("QA_auth_token_is_valid");
                   return await setSharedStore("apiResponseStatus", 199)   /// 199 dummy status
                }
 
@@ -70,7 +75,7 @@ class AxiosAPI {
                   return await this.createTokenDMH('auth/token', "DMH_token_expired")
                } else {
                   consoleLog("DMH_token_Not_Expired");
-                  await markAPITestPassed("auth_token_is_valid");
+                  await markAPITestPassed("DMH_auth_token_is_valid");
                   return await setSharedStore("apiResponseStatus", 199)   /// 199 dummy status
                }
             } else if ((process.env.ENV).trim() == "UAT") {
@@ -81,7 +86,7 @@ class AxiosAPI {
                   return await this.createTokenExt()
                } else {
                   consoleLog("UAT_Token_Not_Expired");
-                  await markAPITestPassed("access_token_is_valid");
+                  await markAPITestPassed("UAT_access_token_is_valid");
                   return await setSharedStore("apiResponseStatus", 199)
                }
             }
@@ -110,7 +115,7 @@ class AxiosAPI {
       try {
          const rows = dt.hashes();
 
-         consoleLog("getauthorizeToken(): " + this.getauthorizeToken())
+         //consoleLog("getauthorizeToken(): " + this.getauthorizeToken().slice(-12))
 
          const callConfig = {
             headers: {
@@ -141,7 +146,7 @@ class AxiosAPI {
          consoleError(url + " response.status: " + response.status)
          consoleError(url + " response.data: " + JSON.stringify(response.data))
 
-         consoleError(url + " response : " + stringify(response))
+         //consoleError(url + " response : " + stringify(response))
 
          if (response.status == 200) {
             await setSharedStore("commTitleSmall", commName)
@@ -176,13 +181,20 @@ class AxiosAPI {
 
       let authorizationToken = '';
 
-      if ((process.env.ENV).trim() == "UAT")
+      if ((process.env.ENV).trim() == "UAT") {
+         consoleLog('get extAuthConfig.authToken.slice(-12): ' + (extAuthConfig.authToken).slice(-12))
+
          authorizationToken = 'Bearer ' + extAuthConfig.authToken;
-      else if ((process.env.ENV).trim() == "DMH")
-         authorizationToken = 'Bearer ' + dmhUATAuthConfig.authToken;
-      else {
-         authorizationToken = 'Bearer ' + authConfig.authToken;
+
+      } else if ((process.env.ENV).trim() == "DMH") {
+         consoleLog('get dmhUATAuthConfig.authToken.slice(-12): ' + (dmhUATAuthConfig.authToken).slice(-12))
+         authorizationToken = dmhUATAuthConfig.authToken;
       }
+      else {
+         consoleLog('get authConfig.authToken.slice(-12): ' + (authConfig.authToken).slice(-12))
+         authorizationToken = authConfig.authToken;
+      }
+
       return authorizationToken;
    }
 
@@ -445,7 +457,7 @@ class AxiosAPI {
 
       await setSharedStore("apiResponseStatus", response.status)
 
-      await markAPITestPassed("SSOURL ACCESS TOKEN API Response")
+      await markAPITestPassed("AUTH-TOKEN API Success Response")
 
       if (parseInt(response.status) == 200) {
          this.jsonDocfn(response)
@@ -459,7 +471,7 @@ class AxiosAPI {
       try {
 
          const apiToken = require('../data/api/dmhUATAPI.json');
-         consoleError(url + " endpoint " + " | " + token + " process.env.ENV:  " + process.env.ENV);
+         consoleError(url + " endpoint" + " | " + token + " process.env.ENV: " + process.env.ENV);
 
          let response = await axios.post(config.v2apiEndPoint + url, {
             grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
@@ -471,7 +483,7 @@ class AxiosAPI {
 
          await setSharedStore("apiResponseStatus", response.status)
 
-         await markAPITestPassed(url + " API success response")
+         await markAPITestPassed(url + " API success response-env: " + process.env.ENV)
 
          if (parseInt(response.status) == 200) {
             this.jsonDocfn(response);
@@ -502,11 +514,13 @@ class AxiosAPI {
          },
             //callConfig
          )
+
+
          consoleLog("tokenApi response.status: " + response.status)
 
          await setSharedStore("apiResponseStatus", response.status)
 
-         await markAPITestPassed(url + " API success response")
+         await markAPITestPassed(url + " API success response-env:" + process.env.ENV)
 
          if (parseInt(response.status) == 200) {
             this.jsonDocfn(response);
@@ -526,6 +540,9 @@ class AxiosAPI {
    }
 
    jsonDocfn(response) {
+
+      //consoleLog("jsonDocfn(response): " + JSON.stringify(response.status.))
+
       let jsonDoc;
 
       if ((process.env.ENV).trim() == "QA")
@@ -536,7 +553,9 @@ class AxiosAPI {
 
       if ((process.env.ENV).trim() == "DMH")
          jsonDoc = path.join(__dirname, '../data/api/dmhUATAPI.json');
-      //consoleLog('jsondoc', jsonDoc);
+
+      consoleLog('jsondoc-env: ' + jsonDoc);
+
       this.jsonReader(jsonDoc, (err, fileData) => {
          if (err) {
             consoleError(err);
@@ -549,6 +568,7 @@ class AxiosAPI {
                authConfig.authToken = response.data.token; /// required 
 
                consoleLog("authConfig.slice(-12) : " + (authConfig.authToken).slice(-12));
+               consoleLog("response.data.token.slice(-12) : " + (response.data.token).slice(-12));
             }
             if (response.data.access_token) {
                fileData.authToken = response.data.access_token;
@@ -564,7 +584,7 @@ class AxiosAPI {
                if (err)
                   consoleError(err);
                else {
-                  consoleLog('writeFile done');
+                  consoleLog('writeFile done - env: ' + (process.env.ENV).trim());
                   return response.status;
                }
             });
@@ -1319,7 +1339,7 @@ class AxiosAPI {
             callConfig
          )
 
-         consoleError(url + " api | errMsg: " + stringify(response))
+         //consoleError(url + " api | errMsg: " + stringify(response))
          consoleError(url + " api | errMsg: " + JSON.stringify(response.data))
 
          if (parseInt(response.status) == 200) {
