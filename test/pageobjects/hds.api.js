@@ -61,7 +61,6 @@ class AxiosAPI {
             if ((process.env.ENV).trim() == "QA") {
                // let authTokenExpirationTime = 7140 ///119*60  //29*60 1740;  // 29 min- 30min - - 1 min
                // in sec // 1679402757
-
                if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
                   return await this.createToken('auth/token', "QA_token_expired")
                } else {
@@ -116,11 +115,12 @@ class AxiosAPI {
          const rows = dt.hashes();
 
          //consoleLog("getauthorizeToken(): " + this.getauthorizeToken().slice(-12))
+        consoleLog("getSharedStore(authToken)120--: " + await getSharedStore("auth_token"))
 
          const callConfig = {
             headers: {
                //
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
                //((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
             }
          };
@@ -175,26 +175,39 @@ class AxiosAPI {
       }
    }
 
-   getauthorizeToken() {
+   async getauthorizeToken() {
 
       ///      Authorization: ((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
 
       let authorizationToken = '';
 
+      //consoleLog("getSharedStore(auth_token): " + await getSharedStore("auth_token"))
+
       if ((process.env.ENV).trim() == "UAT") {
          consoleLog('get extAuthConfig.authToken.slice(-12): ' + (extAuthConfig.authToken).slice(-12))
 
-         authorizationToken = 'Bearer ' + extAuthConfig.authToken;
+         if (await getSharedStore("auth_access_Token"))
+            authorizationToken = await getSharedStore("auth_access_Token")
+         else
+            authorizationToken = 'Bearer ' + extAuthConfig.authToken;
 
       } else if ((process.env.ENV).trim() == "DMH") {
          consoleLog('get dmhUATAuthConfig.authToken.slice(-12): ' + (dmhUATAuthConfig.authToken).slice(-12))
-         authorizationToken = dmhUATAuthConfig.authToken;
+
+         if (await getSharedStore("auth_token"))
+            authorizationToken = await getSharedStore("auth_token")
+         else
+            authorizationToken = dmhUATAuthConfig.authToken;
       }
       else {
          consoleLog('get authConfig.authToken.slice(-12): ' + (authConfig.authToken).slice(-12))
-         authorizationToken = authConfig.authToken;
-      }
 
+         if (await getSharedStore("auth_token"))
+            authorizationToken = await getSharedStore("auth_token")
+         else
+            authorizationToken = authConfig.authToken;
+      }
+      // consoleLog("authorizationToken retrn: " + authorizationToken)
       return authorizationToken;
    }
 
@@ -245,7 +258,7 @@ class AxiosAPI {
       try {
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          const response = await axios.post(config.v2apiEndPoint + url, {
@@ -304,7 +317,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
 
@@ -385,7 +398,7 @@ class AxiosAPI {
       try {
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
 
@@ -567,13 +580,17 @@ class AxiosAPI {
                fileData.authToken = response.data.token;
                authConfig.authToken = response.data.token; /// required 
 
-               consoleLog("authConfig.slice(-12) : " + (authConfig.authToken).slice(-12));
-               consoleLog("response.data.token.slice(-12) : " + (response.data.token).slice(-12));
+               setSharedStore("auth_token", authConfig.authToken)
+
+               consoleLog("jsonDocfn authConfig.slice(-12) : " + (authConfig.authToken).slice(-12));
+               consoleLog("jsonDocfn response.data.token.slice(-12) : " + (response.data.token).slice(-12));
             }
             if (response.data.access_token) {
                fileData.authToken = response.data.access_token;
                fileData.expires_in = response.data.expires_in;
                extAuthConfig.authToken = response.data.access_token;
+
+               setSharedStore("auth_access_token", authConfig.authToken)
 
                consoleLog("extAuthConfig.slice(-12) : " + (extAuthConfig.authToken).slice(-12));
             }
@@ -665,7 +682,7 @@ class AxiosAPI {
          }
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
@@ -1122,7 +1139,7 @@ class AxiosAPI {
 
       const callConfig = {
          headers: {
-            Authorization: this.getauthorizeToken()
+            Authorization: await this.getauthorizeToken()
          }
       };
 
@@ -1246,7 +1263,7 @@ class AxiosAPI {
                "partialSelections": rows[0].partialSelections
             },
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          });
 
@@ -1277,7 +1294,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
 
@@ -1371,7 +1388,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          //let designId = rows[0].designId_CW;
@@ -1433,7 +1450,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          let designId = rows[0].designId_CW;
@@ -1494,7 +1511,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          let designId = rows[0].designId;
@@ -1549,7 +1566,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          let designId = rows[0].designId;
@@ -1593,7 +1610,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1631,7 +1648,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1675,7 +1692,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1714,7 +1731,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1750,7 +1767,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1790,7 +1807,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
 
@@ -1825,7 +1842,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1865,7 +1882,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
 
@@ -1910,7 +1927,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
@@ -1950,7 +1967,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url + " |  crossRounding_areas: " + areasCount)
@@ -1985,7 +2002,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
 
@@ -2021,7 +2038,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
 
@@ -2063,7 +2080,7 @@ class AxiosAPI {
 
          const callConfig = {
             headers: {
-               Authorization: this.getauthorizeToken()
+               Authorization: await this.getauthorizeToken()
             }
          };
          consoleLog("api endpoint: " + url)
