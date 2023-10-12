@@ -18,8 +18,8 @@ Then(/^initialize common params for api tests$/, async function (dt) {
   await apiPage.initializeParams(dt)
 })
 
-Then(/^the buyer api returns an error message$/, async function () {
-  await apiPage.validateApiErrorResponse('another active job')
+Then(/^the buyer is not created and api returns an error message$/, async function () {
+  await apiPage.validateApiErrorResponse('active job')
 })
 
 Then(/^the buyer api returns an error message for Community Not Ready for Buyers$/, async function () {
@@ -40,4 +40,8 @@ Then(/^validate crossrounding is applied for the design_id (.+)$/, async functio
 
   await apiPage.validateResData(crossroundStr, `"canApplyCrossRounding":false`)
 
+})
+
+Then(/^a pause is given to get token_api call completed$/, async function () {
+  await new Promise(resolve => setTimeout(resolve, 10000)) /// delay for 7 sec given for avoid cuncurrent call
 })

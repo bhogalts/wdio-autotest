@@ -115,7 +115,7 @@ class AxiosAPI {
          const rows = dt.hashes();
 
          //consoleLog("getauthorizeToken(): " + this.getauthorizeToken().slice(-12))
-        consoleLog("getSharedStore(authToken)120--: " + await getSharedStore("auth_token"))
+         //consoleLog("getSharedStore(authToken)120--: " + await getSharedStore("auth_token"))
 
          const callConfig = {
             headers: {
@@ -192,7 +192,7 @@ class AxiosAPI {
             authorizationToken = 'Bearer ' + extAuthConfig.authToken;
 
       } else if ((process.env.ENV).trim() == "DMH") {
-         consoleLog('get dmhUATAuthConfig.authToken.slice(-12): ' + (dmhUATAuthConfig.authToken).slice(-12))
+         //         consoleLog('get dmhUATAuthConfig.authToken.slice(-12): ' + (dmhUATAuthConfig.authToken).slice(-12))
 
          if (await getSharedStore("auth_token"))
             authorizationToken = await getSharedStore("auth_token")
@@ -207,7 +207,9 @@ class AxiosAPI {
          else
             authorizationToken = authConfig.authToken;
       }
-      // consoleLog("authorizationToken retrn: " + authorizationToken)
+
+      consoleLog("authorizationToken returned: " + authorizationToken.slice(-12))
+
       return authorizationToken;
    }
 
@@ -610,8 +612,11 @@ class AxiosAPI {
    }
 
    async validateApiErrorResponse(text) {
-
-      await expectToContainTextFF(await getSharedStore('apiErrorResponse'), text)
+      if (await getSharedStore('apiErrorResponse'))
+         await expectToContainTextFF(await getSharedStore('apiErrorResponse'), text)
+      else{
+         await markAPITestFailed('error message not found')
+      }
 
    }
 
@@ -1202,7 +1207,9 @@ class AxiosAPI {
          // consoleError("buyer() response: " + stringify(response))
          //consoleError("buyer() response.statusText: " + JSON.stringify(response.statusText)) /// response.config : post data body
 
-         await setSharedStore("apiErrorResponse", JSON.stringify(response.statusText) + ' - ' + response.data.errorMessage);
+         await setSharedStore("apiErrorResponse", JSON.stringify(response.statusText) + ' -- ' + JSON.stringify(response.data.errorMessage));
+
+         consoleLog("apiErrorResponse: ------------" + await getSharedStore("apiErrorResponse"))
 
          if (isEdit)
             await markAPITestPassed(url + " API success BuyerRN: " + builderBuyerReferenceNumber + " - errorMassage: " + response.data.errorMessage + ", active: " + rows[0].active + ", update " + isEdit + " buyerMethod: " + buyerMethod);
@@ -1244,6 +1251,7 @@ class AxiosAPI {
    }
 
    async buyerSelections(url, dt) {
+
       try {
          const rows = dt.hashes();
          consoleError("api endpoint: " + url);
@@ -1251,11 +1259,11 @@ class AxiosAPI {
          // const lod = ((process.env.ENV).trim() == "UAT") ? rows[0].UAT_LOD : rows[0].lod
          const lod = rows[0].UAT_LOD
 
-         //const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
+         const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
 
          const response = await axios.get(config.v2apiEndPoint + url, {
             params: {
-               "builderReferenceNumber": rows[0].builderReferenceNumber,
+               "builderReferenceNumber": builderReferenceNumber,
                "builderRegionReference": rows[0].builderRegionReference,
                "builderCommunityReferenceNumber": rows[0].builderCommunityReferenceNumber,
                "builderLotReferenceNumber": rows[0].builderLotReferenceNumber,
@@ -1281,13 +1289,15 @@ class AxiosAPI {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
          }
       } catch (error) {
-         consoleError("error - " + stringify(error))
+         consoleError("error - " + JSON.stringify(error))
          // consoleError("error.message - " + stringify(error.message))
          // await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText))
          //  await setSharedStore("apiResponseStatus", error.response.status);         
          throw new APIException(error.response.status);
       }
+
    }
+
    async lifestyleOptions(url = 'lifestyle/options', dt) {
       try {
          const rows = dt.hashes();
@@ -1537,8 +1547,8 @@ class AxiosAPI {
          },
             callConfig
          )
-         consoleError(url + " api | response.data: " + JSON.stringify(response.data))
-         consoleError(url + " api | response: " + stringify(response))
+         consoleError(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data))
+        // consoleError(url + " api | response: " + stringify(response))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);

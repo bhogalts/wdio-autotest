@@ -2,7 +2,7 @@
 Feature: HDS-API Test Suite for DMH
     Feature Description "HDS API scenarios for DMH"
     # #auth TOKEN expire after 120 min on production and QA, run this before any other test
-    @api @uatapi @buyer @reuseLot @reuseLotFP @wip10
+    @api @uatapi @buyer @reuseLot @reuseLotFP @wip1
     Scenario Outline: API_01 Token api-get autorization token from hds-api
         Given validate and create access token with auth-token api
         Then the token api returns a response status 200
@@ -11,20 +11,20 @@ Feature: HDS-API Test Suite for DMH
             | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN                             | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
 
     # ###auth TOKEN expire after 30 min on production and 120 mins 60 mins QA, run this before any other test
-    # @api @dmh @wip @wip1
+    # @api @dmh @wip @wip
     # Scenario Outline: API_01_Token-api_get_autorization_token_from_hds-api
     #     Then a pause is given to get token_api call completed
     # # Given validate and create access token with auth-token api
     # # Then the token api returns a response status 200
 
-    @api @uatapi @Community @Community @wip10
+    @api @uatapi @Community @Community @wip
     Scenario Outline: API_02.0_Create a community using hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
         Then the community api returns a response status 200
 
-    @api @uatapi @Community @updateCommunity @wip10
+    @api @uatapi @Community @updateCommunity @wip
     Scenario Outline: API_02_Create and Modify a community using hds-api - Community name is changed
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -344,7 +344,7 @@ Feature: HDS-API Test Suite for DMH
         Given create a new buyer on a lot assigned to an active job
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns an error message
+        Then the buyer is not created and api returns an error message
 
     @api @uatapi @buyer @buyerNotReady @wip
     Scenario Outline: API_11_Attempt to create a buyer on community not ready for buyers
@@ -527,7 +527,7 @@ Feature: HDS-API Test Suite for DMH
         Then click on Print Preliminary Quote button
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
-    @api @uatapi @floorPlan @wip1
+    @api @uatapi @floorPlan
     Scenario Outline: API_27_Attempt to create a floorplan to a closed community
         Given create a floorplan for CLOSED community using hds-api
             | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
@@ -538,24 +538,25 @@ Feature: HDS-API Test Suite for DMH
     # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
     ### | Taylor Morrison           | NC                     | Westford3sPH2                   | TMR-WF3-010192
     ### | Pulte Homes            | GA                     | 999111                          | lot1990
-    @api @uatapi @selections
-    Scenario Outline: API_19_get buyer selections data returned for the selected LOD and amounts
+    @api @uatapi @selections @wip
+    Scenario Outline: API_19_get buyer selections data returned for the selected LOD:1 and amounts with FULL_SUMMARY
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
             | Pulte Homes            | GA                     | 999111                          | lot1990                   | 1   | true              | FULL_SUMMARY |
+        #               | 1   | true              | FULL_SUMMARY |
         Then the selections api returns a response status 200
     # Then validate all upgrade amounts matching
 
     ###| Pulte Homes            | GA                     | 999111                          | lot1990
     @api @uatapi @selections @wip
-    Scenario Outline: API_20_get buyer selections data returned for the selected LOD and amounts
+    Scenario Outline: API_20_get buyer selections data returned for the selected LOD:2 and amounts with SUMMARY_BY_TYPE
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
             | Pulte Homes            | GA                     | 999111                          | lot1990                   | 2   | true              | SUMMARY_BY_TYPE |
         Then the selections api returns a response status 200
 
     @api @uatapi @selections @wip
-    Scenario Outline: API_21_get buyer selections data returned for the selected LOD and amounts
+    Scenario Outline: API_21_get buyer selections data returned for the selected LOD:3 and amounts
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
             | Pulte Homes            | GA                     | 999111                          | lot1990                   | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
@@ -563,14 +564,14 @@ Feature: HDS-API Test Suite for DMH
 
     ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
     @api @uatapi @selections @wip
-    Scenario Outline: API_22_get buyer selections data returned for the selected LOD and amounts
+    Scenario Outline: API_22_get buyer selections data returned for the selected LOD:4 and amounts with PRODUCT_DETAIL
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
             | Pulte Homes            | GA                     | 999111                          | lot1990                   | 4   | true              | PRODUCT_DETAIL |
         Then the selections api returns a response status 200
     ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
     @api @uatapi @selections @wip
-    Scenario Outline: API_23_get buyer selections data returned for the selected LOD and amounts
+    Scenario Outline: API_23_get buyer selections data returned for the selected LOD:5 and amounts with ROOM_INFO
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
             | Pulte Homes            | GA                     | 999111                          | lot1990                   | 5   | true              | ROOM_INFO |
@@ -580,7 +581,7 @@ Feature: HDS-API Test Suite for DMH
     # ## lifestyle/options 1- Endpoint does not return error 2- Lifestyle options are displayed on the HDS page
     # ## Have a new buyer who does not have any lifestyle options- # ## 2. Run the endpoint lifestyle\options # ## 3. Verify that the LSO are displayed # ## 4. Create a LSO quote"
     # ##lifestyle\options
-    @community @wip @LSO @wip1
+    @community @wip @LSO @wip
     Scenario Outline: APIDMH_02_lifestyle/options_api-Send_Lifestyle_Options_To_A_New_Buyer
         #     #  s1 ##Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
         #     Given create a community using hds-api
@@ -667,7 +668,7 @@ Feature: HDS-API Test Suite for DMH
     # # Test Steps: Run the endpoint and verify that a flooring quote is created
     ###"Scenario_Ids":[427305, 101793]
     ##The service offering IDs are as follows: Flooring=4; CW=2; Lifestyle Options=1
-    ##  | 222610    | Finalized  | 427307       |
+    ##  | L222610    | Finalized  | 427307       |
     # DMH_Status: Signed
     #"LOT_GRID":"L000806",
 
@@ -676,20 +677,20 @@ Feature: HDS-API Test Suite for DMH
     Scenario Outline: APIDMH_04_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
-            | 222610   | Signed     | 427307   | 4                 | 2023-07-18 |               |
+            | L222610   | Signed     | 427307   | 4                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate  -- 427343
-    @api @dmh @wip
+    @api @dmh @wip1
     Scenario Outline: APIDMH_05_Quote/statusupdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
-            | 222610   | Finalized  | 427307   | 4                 | 2023-07-18 |               |
+            | L222610   | Finalized  | 427307   | 4                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
 
     ##| 222611    | Finalized  | 101796       |
     ##Quote/statusupdate
-    @api @dmh @wip
+    @api @dmh @wip1
     Scenario Outline: APIDMH_06_Quote/statusupdate_api-Create_Quote_for_CW_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'CW' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |

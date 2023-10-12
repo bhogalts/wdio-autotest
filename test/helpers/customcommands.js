@@ -402,13 +402,11 @@ module.exports = {
 
     isElmSelected: async function (element) {
         try {
-
-            return (await element.isSelected()) ? true : false
-            // if (await element.isSelected())
-            //     return true
-            // else {
-            //     return false
-            // }
+            if (await element.isSelected())
+                return true
+            else {
+                return false
+            }
 
         } catch (error) {
             console.error(error);

@@ -4477,7 +4477,7 @@ class HomePage extends BasePage {
 
     await waitAndClick(await homeLocators.lifestyleOptionsByr, 'Buyer Lifestyle Option link')
 
-    await expectNotToBeDisplayed(await homeLocators.lifestyleOptionQuoteMsg)
+    await expectNotToBeDisplayed(await homeLocators.lifestyleOptionQuoteMsg, "New Lifestyle Option selections text")
   }
 
   async validateLSO_details() {
@@ -4501,7 +4501,7 @@ class HomePage extends BasePage {
 
     await pauseBrowser()
 
-    await expectToHaveTitle("Counter & Wall Scenario Editor - HDS");
+    await expectToHaveTitle("Buyer Report - HDS");
 
   }
 
@@ -4791,7 +4791,7 @@ class HomePage extends BasePage {
     await waitForDisappear(await homeLocators.LoadingGif)
 
     await scrollIntoViewfn(await homeLocators.editHomesiteTitle)
-    await expectToBeTrue(await getTextOfElement(await homeLocators.editHomesiteTitle))
+    await expectToBeNotEmpty(await getTextOfElement(await homeLocators.editHomesiteTitle))
     //await expectToBeDisplayed(await getTextOfElement(await homeLocators.editHomesiteTitle));
     await markTestPassed("lot details")
   }
@@ -5247,7 +5247,7 @@ class HomePage extends BasePage {
     }
   }
 
-  async clickOpenButton(el) {
+  async clickOpenButton(el = '') {
 
     await (await homeLocators.grdData).waitForDisplayed({ timeout: 10000 })
 
@@ -5596,8 +5596,11 @@ class HomePage extends BasePage {
   }
 
   async radioButtonChecked() {
+
+    await scrollIntoViewfn(await homeLocators.readyforBuyersRadioButton2)
+
     const isElSlcted = await isElmSelected(await homeLocators.readyforBuyersRadioButton2)
-    await expectToBeTrue(isElSlcted, 'ReadyforBuyers radio button')
+    await expectToBeTrue(isElSlcted, 'radio button')
   }
 
   async validateIfDisabled() {
