@@ -621,7 +621,7 @@ Then(/^Communities page of the Community Management Menu is loaded$/, async func
 Then(/^clicking on the Back button opens Details tab$/, async function () {
     await HomePage.clickBackButton();
     await HomePage.expectPageTitle('HDS (QA) - Product Editor - HDS');
-    await HomePage.letLoadingDisappear()
+    //await HomePage.letLoadingDisappear()
 })
 
 When(/^the 'Any Open Buyer Scenarios' link is clicked in the Details tab in Product Editor page$/, async function () {

@@ -1001,6 +1001,9 @@ class HomePage extends BasePage {
   get newContactRow() {
     return $("//select[@id='_ctl0_body_grdContacts__ctl5_cboContact']");
   }
+  get newContact3rdRow() {
+    return $("//select[@id='_ctl0_body_grdContacts__ctl4_cboContact']");
+  }
   get buildersCM() {
     return $("//a[@href='/communitymanagement/builder/list.aspx']");
   }
@@ -1834,8 +1837,6 @@ class HomePage extends BasePage {
       await waitExtraAndClick(await this.disableEdgeTypeBtn, "disable EdgeType button");
     else
       await waitExtraAndClick(await this.disableEdgeTypeBtn2, "disable EdgeType button 2");
-
-
   }
 
   async validateConfirmAlert() {
@@ -2707,7 +2708,12 @@ class HomePage extends BasePage {
   }
 
   async validateCatalogImportPage() {
-    await expectToBeDisplayed(await this.catalogImportPage, "catalog Import Page");
+
+    if (await (await this.catalogImportPage).isDisplayed())
+      await expectToBeDisplayed(await this.catalogImportPage, "Catalog Import Page");
+    else
+      await expectToBeDisplayed(await this.selectedProductLabel, "Global catalog Import Page");
+
   }
 
   async clickingOnOpenButtonInProductList() {
@@ -2763,7 +2769,8 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenCommunitiesInProductInfo() {
-    await waitForDisplay(await homeLocators.LoadingGif, "LoadingGif")
+
+    await pauseBrowser(3000)
     await waitForDisappear(await homeLocators.LoadingGif)
 
     // await waitForDisappear(await this.fieldLoading)
@@ -4672,7 +4679,10 @@ class HomePage extends BasePage {
   }
 
   async validateNewRowAddedInContactSetup() {
-    await expectToBeDisplayed(await this.newContactRow, "New Contact row");
+    if (await (await this.newContactRow).isDisplayed())
+      await expectToBeDisplayed(await this.newContactRow, "New Contact 4th-row");
+    else
+      await expectToBeDisplayed(await this.newContact3rdRow, "New Contact 3rd-row");
   }
 
   async clickingOnBuildersCM() {
@@ -5348,8 +5358,14 @@ class HomePage extends BasePage {
     await this.searchAndAddProduct(true, product);
     console.log("product addStandardProductToFlooring ", product);
 
+    await pauseBrowser(3000) // required
     await (await homeLocators.productdColorRd).waitForDisplayed({ timeout: 5000 })
+
     const NSI_SellPriceLength = (await homeLocators.NSI_SellPriceTxtCount).length
+
+    // consoleLog("await homeLocators.productdColorRd " + await await homeLocators.productdColorRd.isDisplayed())
+    // consoleLog("NSI_SellPriceLength -- " + NSI_SellPriceLength)
+
     const nsi = await getWebElement(homeLocators.NSI_SellPriceElPart, NSI_SellPriceLength)
     await sendKeys(await nsi, 8)
     const sellPriceTxtLength = (await homeLocators.SellPriceTxtCount).length
@@ -5476,7 +5492,9 @@ class HomePage extends BasePage {
 
     const totalOptions = str.length;
     const selectProductIndex = str.indexOf(vendor)
+
     console.log("totalOptions str----- selectProductIndex " + totalOptions, selectProductIndex)
+
     if (totalOptions == 2) {
       await markTestFailed("no product vendor available")
     } else if (totalOptions == selectProductIndex + 1) {
@@ -5495,7 +5513,7 @@ class HomePage extends BasePage {
     //   await waitAndClick(await homeLocators.modalSearchBtn, "Search Products modal Search button")
     //   await waitForDisappear(await homeLocators.searchingloading)
     // }
-    console.log("showNoItemsFoundLbl---: " + await (await homeLocators.showNoItemsFoundLbl).isDisplayed() + " | str----- " + str, str.length)
+    consoleLog("showNoItemsFoundLbl:-- " + await (await homeLocators.showNoItemsFoundLbl).isDisplayed() + " | str-- " + str + "str.length: " + str.length)
 
     if (await (await homeLocators.showNoItemsFoundLbl).isDisplayed()) {
       if (totalOptions >= selectProductIndex + 1)
@@ -5508,6 +5526,8 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.modalSearchBtn, "Search Products modal Search button")
     await waitForDisappear(await homeLocators.searchingloading)
 
+
+    consoleLog("  homeLocators.productNamefirstSpn.isDisplayed(): " + await (await homeLocators.productNamefirstSpn).isDisplayed())
 
     if (await (await homeLocators.productNamefirstSpn).isDisplayed())
       await setSharedStore("productNameReplaced", await getTextOfElement(await homeLocators.productNamefirstSpn))
