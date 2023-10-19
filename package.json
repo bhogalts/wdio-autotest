@@ -34,9 +34,9 @@
     "test:E2EProdMgmt": "npx wdio run wdio.conf.js --spec .\\test\\features\\End-to-End\\E2EproductManagement.feature",
     "test:E2E": "npx wdio run wdio.conf.js --cucumberOpts.tagExpression='@E2E'",
     "test:TOLLAPI": "npx wdio run wdio.conf.js --spec .\\test\\features\\hdsAPI\\externalAPI.feature",
-    "test:HDSAPI": "npx wdio run wdio.conf.js --spec .\\test\\features\\hdsAPI\\buyerAPI.feature",
+    "test:HDSAPI_QA": "npx wdio run wdio.conf.js --spec .\\test\\features\\hdsAPI\\hdsAPI.feature",
     "test:API": "npx wdio run wdio.conf.js --spec .\\test\\features\\hdsAPI\\buyerAPI.feature .\\test\\features\\hdsAPI\\dmhAPI.feature",
-    "test:DMHAPI": "npx wdio run wdio.conf.js --spec .\\test\\features\\hdsAPI\\dmhAPI.feature",
+    "test:HDSAPI_DMH": "npx wdio run wdio.conf.js --spec .\\test\\features\\hdsAPI\\hdsAPI_DMH.feature",
     "test:HDS": "npx wdio run wdio.conf.js --spec .\\test\\features\\End-to-End\\E2EcopyCommunity.feature  .\\test\\features\\BVTs\\clickthrough\\administrationMenu_I.feature .\\test\\features\\BVTs\\clickthrough\\administrationMenu_II.feature .\\test\\features\\BVTs\\clickthrough\\siteAdministrationMenu_I.feature    .\\test\\features\\BVTs\\clickthrough\\siteAdministrationMenu_II.feature .\\test\\features\\BVTs\\checkReports.feature  .\\test\\features\\BVTs\\clickthrough\\productManagement_I.feature   .\\test\\features\\BVTs\\clickthrough\\designCenter_I.feature      .\\test\\features\\BVTs\\clickthrough\\productManagement_II.feature   .\\test\\features\\BVTs\\clickthrough\\designCenter_II.feature .\\test\\features\\BVTs\\clickthrough\\designCenter_III.feature .\\test\\features\\BVTs\\clickthrough\\accounting.feature  .\\test\\features\\BVTs\\clickthrough\\designCenter_IV.feature .\\test\\features\\End-to-End\\E2EflooringQuote.feature  .\\test\\features\\BVTs\\clickthrough\\communityManagement_I.feature  .\\test\\features\\End-to-End\\E2EproductManagement.feature  .\\test\\features\\BVTs\\clickthrough\\communityManagement_II.feature .\\test\\features\\BVTs\\clickthrough\\siteAdministrationMenu_III.feature   .\\test\\features\\BVTs\\clickthrough\\communityManagement_III.feature",
     "generatetestresults": "allure serve"
   },
