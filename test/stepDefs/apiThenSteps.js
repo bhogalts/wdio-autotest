@@ -18,6 +18,11 @@ Then(/^initialize common params for api tests$/, async function (dt) {
   await apiPage.initializeParams(dt)
 })
 
+Then(/^the buyer api returns an error message$/, async function () {
+  await apiPage.validateApiErrorResponse('active job')
+})
+
+
 Then(/^the buyer is not created and api returns an error message$/, async function () {
   await apiPage.validateApiErrorResponse('active job')
 })

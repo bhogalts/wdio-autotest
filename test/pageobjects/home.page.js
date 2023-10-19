@@ -4533,7 +4533,7 @@ class HomePage extends BasePage {
   async clickPrintPreliminaryQuoteBtn() {
 
     await waitAndClick(await homeLocators.btnPrintPrelim, 'Print Preliminary Quote button')
-    await pauseBrowser(10000)
+    await pauseBrowser(5000)
     await markTestPassed("Print Preliminary Quote")
   }
 

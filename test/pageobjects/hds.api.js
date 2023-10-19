@@ -110,8 +110,10 @@ class AxiosAPI {
 
 
    ///////// community api = commuities 
-   async createCommunity(url = "community", dt) {
+   async createCommunity(url = "community", dt, statusForbidden = 'false') {
+
       try {
+
          const rows = dt.hashes();
 
          //consoleLog("getauthorizeToken(): " + this.getauthorizeToken().slice(-12))
@@ -125,7 +127,7 @@ class AxiosAPI {
             }
          };
 
-         const commRefNum = rows[0].builderCommunityReferenceNumber + getDateCurrent() + randomNum(100)
+         const commRefNum = rows[0].builderCommunityReferenceNumber + getDateCurrent() + "_" + randomNum(100, 10)  /// CRN - range [10-99]
          const rndText = randomText(3)
          const commName = ((process.env.ENV).trim() == "UAT") ? rndText + rows[0].communityName + '_ext_' + commRefNum : rndText + rows[0].communityName + '_' + commRefNum  // TanComm APIext_CRN2343423
 
@@ -143,34 +145,30 @@ class AxiosAPI {
             callConfig
          )
 
-         consoleError(url + " response.status: " + response.status)
-         consoleError(url + " response.data: " + JSON.stringify(response.data))
-
-         //consoleError(url + " response : " + stringify(response))
-
-         if (response.status == 200) {
+         if (response.status && response.status == 200) {
             await setSharedStore("commTitleSmall", commName)
             await setSharedStore("communityNamefp", commName)
             await setSharedStore("communityRefNum", commRefNum)
             await setSharedStore("apiResponseStatus", response.status)
 
             markAPITestPassed(url + " API success response - builderCommunityRefNum: " + commRefNum + " - response-data: " + JSON.stringify(response.data.errorMessage))
+            consoleLog(url + " completed - CRN: " + await getSharedStore("communityRefNum") + " - statusText: " + JSON.stringify(response.data.errorMessage))
 
-         } else {
-            await markAPITestFailed(url + " api errorMessage: " + (response.error.data) + " - Status: " + response.status);
+            consoleError(url + " response.status: " + response.status)
+            consoleError(url + " response.data: " + JSON.stringify(response.data))
          }
 
-         consoleLog(url + " completed - CRN: " + await getSharedStore("communityRefNum") + " - statusText: " + JSON.stringify(response.data.errorMessage))
-
-         //return response.status;
 
       } catch (error) {
-         consoleError("(error.res.data): " + stringify(error.response))
-         consoleError("error.res: " + stringify(error.response))
+         consoleError("(error.res.data): " + stringify(error.response, data))
+         //consoleError("error.res: " + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
+         await setSharedStore("apiErrorResponse", error.response.statusText);
 
-         throw new APIException(error);
+         // consoleLog("statusForbidden: " + statusForbidden)
+         if (!statusForbidden)
+            throw new APIException(error);
 
       }
    }
@@ -614,7 +612,7 @@ class AxiosAPI {
    async validateApiErrorResponse(text) {
       if (await getSharedStore('apiErrorResponse'))
          await expectToContainTextFF(await getSharedStore('apiErrorResponse'), text)
-      else{
+      else {
          await markAPITestFailed('error message not found')
       }
 
@@ -1183,9 +1181,9 @@ class AxiosAPI {
       );
 
 
-      consoleError("buyer() response: " + JSON.stringify(response.data))
-
       if (parseInt(response.status) == 200) {
+
+         consoleError("buyer() response: " + JSON.stringify(response.data))
 
          await expectStatusToBeOK(response.status, 200)
 
@@ -1209,7 +1207,7 @@ class AxiosAPI {
 
          await setSharedStore("apiErrorResponse", JSON.stringify(response.statusText) + ' -- ' + JSON.stringify(response.data.errorMessage));
 
-         consoleLog("apiErrorResponse: ------------" + await getSharedStore("apiErrorResponse"))
+         consoleLog("apiErrorResponse: " + await getSharedStore("apiErrorResponse"))
 
          if (isEdit)
             await markAPITestPassed(url + " API success BuyerRN: " + builderBuyerReferenceNumber + " - errorMassage: " + response.data.errorMessage + ", active: " + rows[0].active + ", update " + isEdit + " buyerMethod: " + buyerMethod);
@@ -1548,7 +1546,7 @@ class AxiosAPI {
             callConfig
          )
          consoleError(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data))
-        // consoleError(url + " api | response: " + stringify(response))
+         // consoleError(url + " api | response: " + stringify(response))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);

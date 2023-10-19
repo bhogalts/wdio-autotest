@@ -16,8 +16,10 @@ Given(/^create a community using hds-api$/, async function (dt) {
 
 Given(/^create a community using hds-api for Taylor Morrison - NC subscriber$/, async function (dt) {
 
+    const statusFORBIDDEN = true;
+
     if ((process.env.ENV).trim() == "UAT")
-        await apiPage.createCommunity("communities", dt);
+        await apiPage.createCommunity("communities", dt, statusFORBIDDEN);
     else
         await apiPage.createCommunity("community", dt);
 })
@@ -94,11 +96,6 @@ Given(/^validate and create access token with auth-token api$/, async function (
     await apiPage.validateToken()
     await new Promise(resolve => setTimeout(resolve, 7000))  /// delay for 7 sec for token api to complete
 
-})
-
-
-Given(/^a pause is given to get token_api call completed$/, async function () {
-    await new Promise(resolve => setTimeout(resolve, 7000)) /// delay for 7 sec given for avoid cuncurrent call
 })
 
 

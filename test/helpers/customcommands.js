@@ -329,7 +329,7 @@ module.exports = {
 
     assertTextPresentOnElement: async function (element, expectedText) {
         try {
-            await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
+            await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT / 3 })
             await expect(element).toHaveTextContaining(expectedText)
             //chaiExpect(await browser.getUrl()).to.include(str)
 
@@ -816,9 +816,10 @@ module.exports = {
         return Math.floor(Math.random() * (max - min + 1) + min)
     },
 
-    randomNum(num = 1000) {
+    randomNum(max = 1000, min = 0) {
         // default : returns 3 digit 
-        return Math.floor(Math.random() * num);
+        return Math.floor(Math.random() * (max - min + 1) + min)
+        // return Math.floor(Math.random() * num);
     },
 
     randomText: function (chars = 4) {
@@ -906,8 +907,7 @@ module.exports = {
 
         if (dd < 10) dd = '0' + dd;
         if (mm < 10) mm = '0' + mm;
-
-        return yyyy + mm + dd;  //20230328
+        return yyyy + "" + mm + "" + dd;  //20230328
     },
 
     getDateMonth() {

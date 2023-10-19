@@ -217,7 +217,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then the buyer api returns a response status 200
 
 
-    @api @uatapi @buyer @reuseLot @wip1
+    @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_08_Update buyer info created on a reused lot (same floorplan) and use the lot from the cancelled job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -307,7 +307,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         When search the buyer using 'Comm apitest' community dropdown list
         Then Open the Buyer details page and floorplan BRN
 
-    @api @uatapi @buyer @buyerOnActiveLot
+    @api @uatapi @buyer @buyerOnActiveLot @wip1
     Scenario Outline: API_10_Attempt to create a new buyer on a lot assigned to an active job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -339,7 +339,9 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Given create a new buyer on a lot assigned to an active job
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Toll Brothers          | NVR                    | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns an error message
+        Then the buyer api returns an error message for Community Not Ready for Buyers
+
+
     # Nvr toll brothers
     @api @uatapi @buyer @buyerNotReady @wip
     Scenario Outline: API_11_Attempt to create a buyer on community not ready for buyers
