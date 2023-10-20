@@ -515,7 +515,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     Scenario Outline: API_26_Change buyer floorplan with buyer having a design or quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
-            | Taylor Morrison        | NC                     | CRN20231017-100                 | LRN2023101731             | BFP20231017207                  | BYR2023101739               | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
+            | Taylor Morrison        | NC                     | CRN20231020_27                  | LRN2023102093             | BFP2023102024                   | BYR2023102066               | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -578,58 +578,60 @@ Feature: HDS-API Test Suite on UAT-DMH
     #     Then the selections api returns a response status 200
 
 
-    # ## lifestyle/options 1- Endpoint does not return error 2- Lifestyle options are displayed on the HDS page
-    # ## Have a new buyer who does not have any lifestyle options- # ## 2. Run the endpoint lifestyle\options # ## 3. Verify that the LSO are displayed # ## 4. Create a LSO quote"
-    # ##lifestyle\options
-    @community @wip @LSO @wip1
-    Scenario Outline: APIDMH_02_lifestyle/options_api-Send_Lifestyle_Options_To_A_New_Buyer
-        #     #  s1 ##Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-        #     Given create a community using hds-api
-        #         | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-        #         | Taylor Morrison        | NC                     | Comm DMHapi   | CRN                             |
-        #     Then the community api returns a response status 200
-        #     Given I am logged in to HDS as a Admin
-        #     Given HDS Home page is displayed
-        #     When Communities page link under Community Management Menu is clicked
-        #     Then open new apitest community created using hds-api
-        #     Then Builder HDS name field is Disabled
-        #     Then validate Community Ready for Buyers Status is set to Not Ready
-        #     Then set community Ready for Buyers Status yes and save
-        #     When Contact Setup tab is opened, Keelea Krear Designer and Project Manager are selected
-        #     When Service Offerings page is opened, set 'Counter & Wall' service to 'Required'
-        #     Then Save button is clicked and verify new community_name in sub-heading
+    # # ## lifestyle/options 1- Endpoint does not return error 2- Lifestyle options are displayed on the HDS page
+    # # ## Have a new buyer who does not have any lifestyle options- # ## 2. Run the endpoint lifestyle\options # ## 3. Verify that the LSO are displayed # ## 4. Create a LSO quote"
+    # # ##lifestyle\options
+    # @community @wip @LSO @wip
+    # Scenario Outline: API_28_lifestyle/options_api-Send_Lifestyle_Options_To_A_New_Buyer
+    #     #  s1 ##Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
+    #     Given create a community using hds-api
+    #         | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
+    #         | Taylor Morrison        | NC                     | Comm DMHapi   | CRN                             |
+    #     Then the community api returns a response status 200
+    #     Given I am logged in to HDS as a Admin
+    #     Given HDS Home page is displayed
+    #     When Communities page link under Community Management Menu is clicked
+    #     Then open new apitest community created using hds-api
+    #     Then Builder HDS name field is Disabled
+    #     Then validate Community Ready for Buyers Status is set to Not Ready
+    #     Then set community Ready for Buyers Status yes and save
+    #     When Contact Setup tab is opened, Keelea Krear Designer and Project Manager are selected
+    #     When Service Offerings page is opened, set 'Counter & Wall' service to 'Required'
+    #     Then Save button is clicked and verify new community_name in sub-heading
 
-        #     ## s2 create a floorplan
-        #     Given create a floorplan for OPEN community using hds-api
-        #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-        #         | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
-        #     Then the floorplan api returns a response status 200
-        #     ## s3 create a lot
-        #     Given create a lot for the community with given attributes using api
-        #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
-        #         | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
-        #     Then the lot api returns a response status 200
-        #     ## s4 create a buyer
-        #     Given create a buyer on a floorplan BRN with given attributes
-        #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-        #         | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
-        #     Then the buyer api returns a response status 200
-        #     # Given I am logged in to HDS as a Admin
-        #     Given HDS Home page is displayed
-        #     When Buyers page link under Design Center Menu is clicked
-        #     When search the buyer using 'Comm DMHapi' community dropdown list
-        #     Then Open the Buyer page to validate the details
+    #     ## s2 create a floorplan
+    #     Given create a floorplan for OPEN community using hds-api
+    #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
+    #         | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+    #     Then the floorplan api returns a response status 200
+    #     ## s3 create a lot
+    #     Given create a lot for the community with given attributes using api
+    #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
+    #         | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
+    #     Then the lot api returns a response status 200
+    #     ## s4 create a buyer
+    #     Given create a buyer on a floorplan BRN with given attributes
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
+    #         | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
+    #     Then the buyer api returns a response status 200
+    #     # Given I am logged in to HDS as a Admin
+    #     Given HDS Home page is displayed
+    #     When Buyers page link under Design Center Menu is clicked
+    #     When search the buyer using 'Comm DMHapi' community dropdown list
+    #     Then Open the Buyer page to validate the details
 
-        ##CRN2023062727 LOT_GRID: 222547, 180505
-        # s5 lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
+    ##CRN2023062727 LOT_GRID: 222547, 180505
+    # s5 lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
+    @LSO @wip
+    Scenario Outline: API_29_lifestyle/options_api-Send_Lifestyle_Options_To_AN_Existing_Buyer
         Given Create a lifestyle option for the buyer using api
             | LOT_GRID | quantity | itemNumber  | itemName                                                                                                                                                                              | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
-            | L000460  | 1        | LSO_Item_07 | TanChrome Finish ? 0910 02 - Omega Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, farces. Tailleur pour dames (Ladies tailor)161 | 2023-06-12 16:12:05 | 0.0     | 0          | 0.0            | Plumbing     | Bath Faucets      | null | 109      | false     | TanCat        |
+            | L216438  | 1        | LSO_Item_07 | TanChrome Finish ? 0910 02 - Omega Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, farces. Tailleur pour dames (Ladies tailor)161 | 2023-06-12 16:12:05 | 0.0     | 0          | 0.0            | Plumbing     | Bath Faucets      | null | 109      | false     | TanCat        |
         Then the lifestyle_options api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'CRN2023092660' community dropdown list
+        When search the buyer using 'CRN20231020_27' community dropdown list
         When Open the Buyer page to validate the details
         When Lifestyle Options Link under Buyers in Design Center is clicked
         Then LS option details are visible on Option Selector page
@@ -641,24 +643,24 @@ Feature: HDS-API Test Suite on UAT-DMH
     # # 2. Run the endpoint with updated cost and quantity for the exiting option
     # # 3. Verify in the UI that a red bar message is displayed upon opening the buyer (message indicates that new LSO are added)
     # # 4. Verify that the esisting LSO are updated"
-    @wip @LSO @wip
-    ##222547
-    Scenario Outline: APIDMH_03_lifestyle/options_api-Send_and_Update_Lifestyle_Options
-        #modify Lifestyle options of new buyer
-        Given Create a lifestyle option for the buyer using api
-            | LOT_GRID | quantity | itemNumber | itemName                                                                                                                                                                                         | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
-            | L223686  | 2        | DMHITFC909 | TanChrome Finish - Edit Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, remembered for his farces. Tailleur pour dames ('Ladies' tailor')161 | 2023-06-12 16:12:05 | 0.0     | 2          | 0.0            | Plumbing     | Sink Faucets      | null | 109      | false     | TanCat        |
-        Then the lifestyle_options api returns a response status 200
-        Given I am logged in to HDS as a Admin
-        Given HDS Home page is displayed
-        When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'CRN2023092660' community dropdown list
-        When Open the Buyer page to validate the details
-        When Lifestyle Options Link under Buyers in Design Center is clicked
-        Then LS option details are visible on Option Selector page
-        When Create Quote button is clicked in Options List page
-        Then A quote should be successfully created for Lifestyle Options
-        Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
+    # @wip @LSO @wip
+    # ##222547
+    # Scenario Outline: API_30_lifestyle/options_api-Send_and_Update_Lifestyle_Options
+    #     #modify Lifestyle options of new buyer
+    #     Given Create a lifestyle option for the buyer using api
+    #         | LOT_GRID | quantity | itemNumber | itemName                                                                                                                                                                                         | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
+    #         | L216313  | 2        | DMHITFC909 | TanChrome Finish - Edit Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, remembered for his farces. Tailleur pour dames ('Ladies' tailor')161 | 2023-06-12 16:12:05 | 0.0     | 2          | 0.0            | Plumbing     | Sink Faucets      | null | 109      | false     | TanCat        |
+    #     Then the lifestyle_options api returns a response status 200
+    #     Given I am logged in to HDS as a Admin
+    #     Given HDS Home page is displayed
+    #     When Buyers page link under Design Center Menu is clicked
+    #     When search the buyer using 'CRN2023092660' community dropdown list
+    #     When Open the Buyer page to validate the details
+    #     When Lifestyle Options Link under Buyers in Design Center is clicked
+    #     Then LS option details are visible on Option Selector page
+    #     When Create Quote button is clicked in Options List page
+    #     Then A quote should be successfully created for Lifestyle Options
+    #     Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
 
 
     ##Quote/statusupdate
@@ -674,7 +676,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     ##Quote/statusupdate
     @api @dmh @wip
-    Scenario Outline: APIDMH_04_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
+    Scenario Outline: API_31_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | L000463  | Signed     | 415908   | 4                 | 2023-07-18 |               |
@@ -682,7 +684,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     ##Quote/statusupdate  -- 427343
     @api @dmh @wip
-    Scenario Outline: APIDMH_05_Quote/statusupdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
+    Scenario Outline: API_32_Quote/statusupdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | L001609  | Finalized  | 416816   | 4                 | 2023-07-18 |               |
@@ -691,7 +693,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     ##| 222611    | Finalized  | 101796       |
     ##Quote/statusupdate
     @api @dmh @wip
-    Scenario Outline: APIDMH_06_Quote/statusupdate_api-Create_Quote_for_CW_Service_Offering_Set_QuoteStatus_Finalized
+    Scenario Outline: API_33_Quote/statusupdate_api-Create_Quote_for_CW_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'CW' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | L001394  | Finalized  | 104226   | 2                 | 2023-07-18 |               |
@@ -701,16 +703,16 @@ Feature: HDS-API Test Suite on UAT-DMH
     ##| 222612    | Finalized  | 427305, 101793 |
     ##Quote/statusupdate
     @api @dmh @wip
-    Scenario Outline: APIDMH_07_Quote/statusupdate_api-Create_Quote_for_CW_And_Flooring_Service_Offerings_Set_QuoteStatus_Finalized
+    Scenario Outline: API_34_Quote/statusupdate_api-Create_Quote_for_CW_And_Flooring_Service_Offerings_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having both 'CW_and_Flooring' service offerings with the given attributes
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
-            | L000480  | Finalized  | 103829      | 427305      | 2                 | 2023-07-18 |               |
+            | L000480  | Finalized  | 103829      | 416816      | 2                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
 
     # Lifestyle Options=1, designId of flooring is assigned for LSO
     ##Quote/statusupdate
     @api @dmh @wip
-    Scenario Outline: APIDMH_08_Quote/statusupdate_api-Create_Quote_for_Lifestyle_Service_Offering
+    Scenario Outline: API_35_Quote/statusupdate_api-Create_Quote_for_Lifestyle_Service_Offering
         Given Create quote for a buyer having 'Lifestyle' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | L000460  | Finalized  | 414612   | 1                 | 2023-07-18 |               |
@@ -719,16 +721,16 @@ Feature: HDS-API Test Suite on UAT-DMH
     ##Quote/statusupdate
     #Create quote for two quotable service offerings
     @api @dmh
-    Scenario Outline: APIDMH_09_Quote/statusupdate_Create_Quote_for_CW_Flooring_And_Lifestyle_Options_Service_Offerings
+    Scenario Outline: API_36_Quote/statusupdate_Create_Quote_for_CW_Flooring_And_Lifestyle_Options_Service_Offerings
         Given Create quote for a buyer having CW_Flooring_LSO service offerings with the given attributes
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
-            | 222612   | Finalized  | 101793      | 406424      | 2                 | 2023-07-18 |               |
+            | L001394  | Finalized  | 104226      | 406424      | 2                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
 
     ##Create quote for two non-quotable service offerings
     ##Quote/statusupdate
     @api @dmh
-    Scenario Outline: APIDMH_10_Quote/statusupdate_api-Create_Quote_for_Non_Quotable_CW_and_Flooring_Service_Offerings
+    Scenario Outline: API_37_Quote/statusupdate_api-Create_Quote_for_Non_Quotable_CW_and_Flooring_Service_Offerings
         Given Create quote for a buyer having non-quotable service offerings for 'CW_and_Flooring'
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | 222612   | Finalized  | 101794      | 427306      | 2                 | 2023-07-18 |               |
@@ -739,7 +741,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # Run the endpoint for flooring 1 and cw2.
     # Verify that the endpoint returns all errors for CW and does not return errors for flooring
     @api @dmh
-    Scenario Outline: APIDMH_11_Quote/statusupdate_api_Create_quote_for_quotable_Flooring_and_non_quotable_CW_service_offerings
+    Scenario Outline: API_38_Quote/statusupdate_api_Create_quote_for_quotable_Flooring_and_non_quotable_CW_service_offerings
         Given Create quote for a buyer having quotable Flooring and non-quotable CW service offerings for 'CW_and_Flooring'
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | 222612   | Finalized  | 101793      | 427305      | 2                 | 2023-07-18 |               |
@@ -747,7 +749,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     ##Quote/statusupdate
     @api @dmh
-    Scenario Outline: APIDMH_12_Quote/statusupdate_api-Create_quote_for_quotable_CW_and_non_quotable_Flooring_Service_Offerings
+    Scenario Outline: API_39_Quote/statusupdate_api-Create_quote_for_quotable_CW_and_non_quotable_Flooring_Service_Offerings
         Given Create quote for a buyer having quotable CW and non-quotable Flooring service offerings for 'CW_and_Flooring'
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | 222612   | Finalized  | 101793      | 427306      | 2                 | 2023-07-18 |               |
@@ -755,7 +757,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     @api @dmh
     #quote/QuotabilityValidation
-    Scenario Outline: APIDMH_13_quote/QuotabilityValidation_api-Valdate_Flooring_Scenario_Quotability_Status
+    Scenario Outline: API_40_quote/QuotabilityValidation_api-Valdate_Flooring_Scenario_Quotability_Status
         Given validate quotatbility status for Flooring scenario with given attributes
             | LOT_GRID | designId | serviceOfferingId |
             | 222612   | 101793   | 2                 |
@@ -763,7 +765,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     @api @dmh
     #quote/QuotabilityValidation
-    Scenario Outline: APIDMH_14_quote/QuotabilityValidation_api-Valdate_CW_Scenario_Quotability_Status
+    Scenario Outline: API_41_quote/QuotabilityValidation_api-Valdate_CW_Scenario_Quotability_Status
         Given validate quotatbility status for CW scenario with given attributes
             | LOT_GRID | designId | serviceOfferingId |
             | 222612   | 427306   | 2                 |
@@ -771,7 +773,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     @api @dmh
     #Quote/ServiceOfferings
-    Scenario Outline: APIDMH_15_Quote/ServiceOfferings_api-Returns_Allowed_Service_Offerings_for_a_Buyer_for_Which_Quote_Can_Be_Created
+    Scenario Outline: API_42_Quote/ServiceOfferings_api-Returns_Allowed_Service_Offerings_for_a_Buyer_for_Which_Quote_Can_Be_Created
         Given Quote_ServiceOfferings api is called to receive service offerings for lot_grid <LOT_GRID> of a buyer for which quote can be created
         Then the Quote-ServiceOfferings api responded with a status of <responseStatus> for <LOT_GRID>
         Examples:
@@ -783,7 +785,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     #CWDesign/create
     @api @dmh
-    Scenario Outline: APIDMH_16_Creates_a_New_CW_design_for_An_Existing_Buyer
+    Scenario Outline: API_43_Creates_a_New_CW_design_for_An_Existing_Buyer
         Given Creates a new CW design for an existing buyer using hds api with the given attributes
             | buyerBuilderReferenceNumber | DesignName   |
             | BRN222313                   | CW DSJul1601 |
@@ -794,7 +796,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     ##designId: 101810 , 96117, 90680
     #{{url}}CWDesign/AreaDetails?designId=96117
     @api @dmh
-    Scenario Outline: APIDMH_17_CWDesign/AreaDetails_api_Returns_a_List_of_All_Areas_Within_a_CW_Design
+    Scenario Outline: API_44_CWDesign/AreaDetails_api_Returns_a_List_of_All_Areas_Within_a_CW_Design
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Then the CWDesign-AreaDetails api responded with a status of 200 for <designId>
         Examples:
@@ -808,7 +810,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     ##designId: 101810 , 96117
     #{{url}}CWDesign/AreaDetails?designId=96117
     @api @dm
-    Scenario Outline: APIDMH_18_CWDesign/AreaDetails_api-Returns_Error_for_Non-Existing_CW_Design
+    Scenario Outline: API_45_CWDesign/AreaDetails_api-Returns_Error_for_Non-Existing_CW_Design
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Then the CWDesign-AreaDetails api returns a response status 400
         Examples:
@@ -824,7 +826,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     ##{{url}}CWDesign/OptionalZones/?DesignAreaID=93444
     ## Precondition: Have a CW design which has at least one area with DTOs
     @api @dmh @wip
-    Scenario Outline: APIDMH_19_CWArea/OptionalZones_api-Get_DTOs-Run_for_an_Area_With_Valid_DTOs
+    Scenario Outline: API_46_CWArea/OptionalZones_api-Get_DTOs-Run_for_an_Area_With_Valid_DTOs
         Given CWDesign-OptionalZones api is called to get a list of all DTOs for the area <designAreaId>
         Then the CWDesign-OptionalZones api responded with a status of 200 for <designAreaId>
         Examples:
@@ -835,7 +837,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # CWArea/OptionalZones
     @api @dmh
-    Scenario Outline: APIDMH_20_CWArea/OptionalZones_api_Get_DTOs-Optional_Area_DTOs_and_Mix_of_Available_and_Unavailable_DTOs
+    Scenario Outline: API_47_CWArea/OptionalZones_api_Get_DTOs-Optional_Area_DTOs_and_Mix_of_Available_and_Unavailable_DTOs
         Given CWDesign-OptionalZones api is called to get a list of all DTOs for the area <designAreaId>
         Then the CWDesign-OptionalZones api returns a response status 200
         Examples:
@@ -844,7 +846,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # CWArea/OptionalZones
     @api @dmh
-    Scenario Outline: APIDMH_21_CWArea/OptionalZones_Get_DTOs-Alternate_Area_DTOs
+    Scenario Outline: API_48_CWArea/OptionalZones_Get_DTOs-Alternate_Area_DTOs
         Given CWDesign-OptionalZones api is called to get a list of Alternate area DTOs for the area <designAreaId>
         Then the CWDesign-OptionalZones api returns a response status 200
         Examples:
@@ -853,7 +855,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # CWArea/OptionalZones
     @api @dmh
-    Scenario Outline: APIDMH_22_CWArea/OptionalZones_Get_DTOs-Mix_of_Active_and_Inactive_Alternate_Area_DTOs
+    Scenario Outline: API_49_CWArea/OptionalZones_Get_DTOs-Mix_of_Active_and_Inactive_Alternate_Area_DTOs
         Given CWDesign-OptionalZones api is called to get a list of mix of active and inactive DTOs for the area <designAreaId>
         Then the CWDesign-OptionalZones api returns a response status 200
         Examples:
@@ -862,7 +864,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # CWArea/OptionalZones
     @api @dmh1
-    Scenario Outline: APIDMH_23_CWArea/OptionalZones_Get_DTOs-Run_for_an_Area_With_No_DTOs
+    Scenario Outline: API_50_CWArea/OptionalZones_Get_DTOs-Run_for_an_Area_With_No_DTOs
         Given CWDesign-OptionalZones api is called to validate no DTO is retured for the area <designAreaId>
         Then the CWDesign-OptionalZones api returns a response status 200
         Examples:
@@ -873,7 +875,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # Precondition: Have a CW design which has at least one optional area available to add.
     ##| 1107385 | 95994 -- +ve case, others -ve cases
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_24_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
+    Scenario Outline: API_51_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
         Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
         Then the CWDesign-AddOptionalArea api returns a response status <responseStatus>
         Examples:
@@ -884,7 +886,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # Precondition: Have a CW design which has at least one optional area available to add.
     ##| 1107385 | 95994 -- +ve case, others -ve cases
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_25_Add_Non_Existing_Optional_Area_to_a_CW_Design
+    Scenario Outline: API_52_Add_Non_Existing_Optional_Area_to_a_CW_Design
         Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
         Then the CWDesign-AddOptionalArea api responded with a status of <responseStatus> for <areaID>
         Examples:
@@ -894,16 +896,15 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # flooringdesign/ProductCategories
     @api @dmh1
-    Scenario Outline: APIDMH_26_flooringdesign/ProductCategories_HDS_Product_Category_API_for_Additional_Item
+    Scenario Outline: API_53_flooringdesign/ProductCategories_HDS_Product_Category_API_for_Additional_Item
         Given HDS flooringdesign-ProductCategories API called to get Additional Items
         Then the flooringdesign-ProductCategories api returns a response status 200
-
-
     ### | 90680    | 4142           | true       |
     ### | 96117    | 4347           | true       | ScenarioID=97819
+
     # floorplan/reversible
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_27_CWDesign/AltAreas/update_Swaps_a_Standard_Area_with_an_Alternate_Area
+    Scenario Outline: API_54_CWDesign/AltAreas/update_Swaps_a_Standard_Area_with_an_Alternate_Area
         # Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Given CWDesign-AltAreas-update API called to select <isSelected> Alternate area <groupHistoryId> to the design <designId>
         Then the CWDesign-AltAreas-update api returns a response status 200
@@ -918,7 +919,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # floorplan/reversible
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_28_CWDesign/AltAreas/update_api-Swaps_a_Standard_Area_With_an_Alternate_Area
+    Scenario Outline: API_55_CWDesign/AltAreas/update_api-Swaps_a_Standard_Area_With_an_Alternate_Area
         Given CWDesign-AltAreas-update API called to select <isSelected> Alternate area <groupHistoryId> to the design <designId>
         Then the CWDesign-AltAreas-update api returns a response status 200
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
@@ -929,7 +930,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # floorplan/reversible
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_29_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Reversible
+    Scenario Outline: API_56_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "reversible"
         Then the Floorplan-reversible api returns a response status 200
         Examples:
@@ -938,7 +939,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # floorplan/reversible
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_30_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Non_Reversible
+    Scenario Outline: API_57_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Non_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
         Then the Floorplan-reversible api returns a response status 200
         Examples:
@@ -947,7 +948,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # floorplan/reversible
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_31_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Non-Existing_Floorplan
+    Scenario Outline: API_58_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Non-Existing_Floorplan
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
         Then the Floorplan-reversible api returns a response status 500
         Examples:
@@ -956,7 +957,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # buyer/reverse-plan
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_32_buyer/reverse-plan_api_To_Turn_the_"Reverse_Plan"_Flag_for_a_Buyer
+    Scenario Outline: API_59_buyer/reverse-plan_api_To_Turn_the_"Reverse_Plan"_Flag_for_a_Buyer
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 200 for lot_grid <lotGRID>
         Given I am logged in to HDS as a Admin
@@ -971,7 +972,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # buyer/reverse-plan
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_33_buyer/reverse-plan_api_to_Turn_The_"Reverse_Plan"_Flag_Off_for_a_Buyer
+    Scenario Outline: API_60_buyer/reverse-plan_api_to_Turn_The_"Reverse_Plan"_Flag_Off_for_a_Buyer
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 200 for lot_grid <lotGRID>
         Given I am logged in to HDS as a Admin
@@ -984,7 +985,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # # buyer/reverse-plan
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_34_buyer/reverse-plan_api_to_Turn_the_"Reverse_Plan"_Flag_for_a_buyer_with_a_Non-Reversible_Floorplan
+    Scenario Outline: API_61_buyer/reverse-plan_api_to_Turn_the_"Reverse_Plan"_Flag_for_a_buyer_with_a_Non-Reversible_Floorplan
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 500 for lot_grid <lotGRID>
         Examples:
@@ -993,7 +994,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # {{apiURL}}cwdesign/crossrounding?designId=99215  95186 101923
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_35_cwdesign/crossrounding_api_Get_The_List_of_Areas_and_Their_State_in_Regards_To_Crossrounding
+    Scenario Outline: API_62_cwdesign/crossrounding_api_Get_The_List_of_Areas_and_Their_State_in_Regards_To_Crossrounding
         Given cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id <designId>
         Then the cwdesign-crossrounding api responded with a status of 200 for designId <designId>
         Examples:
@@ -1006,7 +1007,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # cwdesign/applycrossrounding
     #The endpoint does not error, however, no areas should be crossrounded after it's run
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_36_cwdesign/applycrossrounding_api_Run_for_a_Design_which_has_No_Cross-Roundable_Areas
+    Scenario Outline: API_63_cwdesign/applycrossrounding_api_Run_for_a_Design_which_has_No_Cross-Roundable_Areas
         Given cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "no" cross-roundable areas
         Then the cwdesign-applycrossrounding api returns a response status 200
@@ -1017,7 +1018,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # cwdesign/applycrossrounding
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_37_cwdesign/applycrossrounding_api-Run_for_a_Design_Having_Two_Cross-Roundable_Areas
+    Scenario Outline: API_64_cwdesign/applycrossrounding_api-Run_for_a_Design_Having_Two_Cross-Roundable_Areas
         Given cwdesign-crossrounding get the list of areas and their crossrounding state for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "two" cross-roundable areas
         Then the cwdesign-applycrossrounding api returns a response status 200
@@ -1028,7 +1029,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # cwdesign/applycrossrounding
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_38_cwdesign/applycrossrounding_api_Run_for_a_Design_Having_Multiple_Cross-Roundable_Areas
+    Scenario Outline: API_65_cwdesign/applycrossrounding_api_Run_for_a_Design_Having_Multiple_Cross-Roundable_Areas
         Given cwdesign-crossrounding get the list of areas and their crossrounding state for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "multiple" cross-roundable areas
         Then the cwdesign-applycrossrounding api returns a response status 200
@@ -1039,7 +1040,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # journal api
     @api @dmh1 @wip
-    Scenario Outline: APIDMH_39_cwdesign/undoCrossRounding_api-Run_for_a_Design_to_Undo_Cross_Rounding
+    Scenario Outline: API_66_cwdesign/undoCrossRounding_api-Run_for_a_Design_to_Undo_Cross_Rounding
         Given cwdesign-undocrossrounding api to apply crossrounding for a design <designId>
         Then the cwdesign-undocrossrounding api returns a response status 200
         Examples:
@@ -1048,15 +1049,16 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # | 99215  |
     # | 234234 | -- non existing job_id
-    @api @dmh1 @wip
-    Scenario Outline: APIDMH_40_journal_api-Get_All_Journal_Entries_for_the_job_Id_(3)
+    @api @dmh1 @wip1
+    Scenario Outline: API_67_journal_api-Get_All_Journal_Entries_for_the_job_Id_(3)
         Given journal api returns all the journal entries for the job_id <jobId>
         Then the journal api responded with a status of <responseStatus> for <jobId>
         Examples:
             | jobId  | responseStatus |
-            | 99215  | 200            |
+            | 199360 | 200            |
+            | 199169 | 200            |
             | 234234 | 200            |
-            | 96139  | 200            |
+
 
 
 
