@@ -579,7 +579,7 @@ module.exports = {
     expectNotToBeDisplayed: async function (element, elementLabel) {
         try {
             await expect(element).not.toBeDisplayed();
-            allureReporter.addStep(elementLabel + ' not displayed as expected', await getScreenshot(), 'passed');
+            allureReporter.addStep(elementLabel + ' - not displayed as expected', await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep(elementLabel + ' is present', await getScreenshot(), 'failed');
             throw new ElementNotFoundError('error: ' + error.message)
@@ -951,7 +951,7 @@ module.exports = {
     async isElmDisplayed(elm, elementLabel = '') {
         try {
             if (await elm.isDisplayed()) {
-                allureReporter.addStep(elementLabel + ' element is displayed', await getScreenshot(), 'passed');
+                allureReporter.addStep(elementLabel + ' - element is displayed', await getScreenshot(), 'passed');
                 return true;
             }
             else

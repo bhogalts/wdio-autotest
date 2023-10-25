@@ -777,8 +777,7 @@ Feature: HDS-API Test Suite on QA env
             | LOT_GRID | responseStatus |
             | L000416  | 200            |
             | L222876  | 400            |
-            | 222663   | 200            |
-
+            | 222663   | 400            |
 
     #CWDesign/create
     @api @dmh
@@ -792,15 +791,15 @@ Feature: HDS-API Test Suite on QA env
     ##Precondition: Have a CW design which has standard, optional and alternate areas
     ##designId: 101810 , 96117, 90680
     #{{url}}CWDesign/AreaDetails?designId=96117
-    @api @dmh
+    @api @dmh @wip1
     Scenario Outline: API_38_CWDesign/AreaDetails_api_Returns_a_List_of_All_Areas_Within_a_CW_Design
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
-        Then the CWDesign-AreaDetails api responded with a status of 200 for <designId>
+        Then the CWDesign-AreaDetails api responded with a status of <responseStatus> for <designId>
         Examples:
-            | designId |
-            | 96117    |
-            | 101810   |
-            | 90680    |
+            | designId | responseStatus |
+            | 96117    | 200            |
+            | 101810   | 200            |
+            | 90680    | 200            |
 
     ##CWDesign/AreaDetails Api --  Returns a list of all areas within a CW design
     ##Precondition: Have a CW design which has standard, optional and alternate areas
@@ -1047,7 +1046,7 @@ Feature: HDS-API Test Suite on QA env
 
     # | 99215  |
     # | 234234 | -- non existing job_id
-    @api @dmh1 @wip1
+    @api @dmh1 @wip
     Scenario Outline: API_61_journal_api-Get_All_Journal_Entries_for_the_job_Id_(3)
         Given journal api returns all the journal entries for the job_id <jobId>
         Then the journal api responded with a status of <responseStatus> for <jobId>

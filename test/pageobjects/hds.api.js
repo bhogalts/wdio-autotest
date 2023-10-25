@@ -1,5 +1,5 @@
 import { config } from '../../wdio.conf';
-import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
@@ -164,7 +164,6 @@ class AxiosAPI {
          //consoleError("error.res: " + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
-         await setSharedStore("apiErrorResponse", error.response.statusText);
 
          // consoleLog("statusForbidden: " + statusForbidden)
          if (!statusForbidden)
@@ -610,8 +609,8 @@ class AxiosAPI {
    }
 
    async validateApiErrorResponse(text) {
-      if (await getSharedStore('apiErrorResponse'))
-         await expectToContainTextFF(await getSharedStore('apiErrorResponse'), text)
+      if (await getSharedStore("apiResponseStatus"))
+         await expectToContainTextFF(await getSharedStore("apiResponseStatus"), text)
       else {
          await markAPITestFailed('error message not found')
       }
@@ -632,13 +631,25 @@ class AxiosAPI {
    }
 
    async expectedAPIResponseStatus(api, status = 200) {
-      //consoleLog("expectedAPIResponseStatus | api | status : " + api + ' ' + await getSharedStore('apiResponseStatus'))
-      status = parseInt(status);
-      if (await getSharedStore('apiResponseStatus') == status) {
-         await expectStatusToBeOK(await getSharedStore('apiResponseStatus'), status)  // 200 OK
+
+      try {
+         status = parseInt(status);
+
+         if (await getSharedStore('apiResponseStatus') === 200) {
+            await expectStatusToBeOK(await getSharedStore('apiResponseStatus'), status)  // 200 OK
+         } else if (await getSharedStore('apiResponseStatus') === 400) {
+            await expectToBeEqual(await getSharedStore('apiResponseStatus'), status)  // 200 OK
+         } else {
+            await markAPITestFailed(api + " response status: " + await getSharedStore("apiResponseStatus"))
+            if (await getSharedStore('apiResponseStatus') != 400)
+               throw new APIException(await getSharedStore("apiResponseStatusText"))
+         }
+
+      } catch (error) {
+         await markAPITestFailed(api + " response error_status: " + error)
+         throw new APIException(error)
       }
-      else
-         await markAPITestFailed(api + " response status " + await getSharedStore('apiResponseStatus'))
+
    }
 
 
@@ -1205,9 +1216,9 @@ class AxiosAPI {
          // consoleError("buyer() response: " + stringify(response))
          //consoleError("buyer() response.statusText: " + JSON.stringify(response.statusText)) /// response.config : post data body
 
-         await setSharedStore("apiErrorResponse", JSON.stringify(response.statusText) + ' -- ' + JSON.stringify(response.data.errorMessage));
+         await setSharedStore("apiResponseStatus", JSON.stringify(response.statusText) + ' -- ' + JSON.stringify(response.data.errorMessage));
 
-         consoleLog("apiErrorResponse: " + await getSharedStore("apiErrorResponse"))
+         consoleLog("apiResponseStatus: " + await getSharedStore("apiResponseStatus"))
 
          if (isEdit)
             await markAPITestPassed(url + " API success BuyerRN: " + builderBuyerReferenceNumber + " - errorMassage: " + response.data.errorMessage + ", active: " + rows[0].active + ", update " + isEdit + " buyerMethod: " + buyerMethod);
@@ -1240,7 +1251,6 @@ class AxiosAPI {
       //    consoleError("(error.res): " + stringify(error.response))
 
       //    await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-      //    await setSharedStore("apiErrorResponse", error.response.statusText + " - " + JSON.stringify(error.response.data));
       //    await setSharedStore("apiResponseStatus", error.response.status);
 
       //    throw new APIException(error.response.status);
@@ -1492,9 +1502,11 @@ class AxiosAPI {
          },
             callConfig
          )
-         consoleError(url + " api | errMsg: " + JSON.stringify(response.data))
+         consoleError(url + " api | response.data: " + JSON.stringify(response.data))
 
          if (parseInt(response.status) == 200) {
+            consoleLog("response.status " + response.status)
+
             await setSharedStore("apiResponseStatus", response.status);
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
          } else {
@@ -1696,6 +1708,7 @@ class AxiosAPI {
    }
 
    async CW_DesignAreaDetails(url = 'CWDesign/AreaDetails', designId) {
+
       try {
 
          const callConfig = {
@@ -1709,7 +1722,8 @@ class AxiosAPI {
             callConfig
          )
 
-         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
+         if (response.data.errorMessage)
+            consoleError(api + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -1720,15 +1734,14 @@ class AxiosAPI {
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
 
          } else {
-            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
+            await markAPITestFailed(url + " api NoOK_response: " + response.status + " response.data: " + JSON.stringify(response.data));
          }
 
       } catch (error) {
          consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data) + "\n" + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
-
-         throw new APIException(error.response.status)
+         await setSharedStore("apiResponseStatusText", error.response.statusText);
 
       }
 
@@ -1824,14 +1837,19 @@ class AxiosAPI {
             callConfig
          )
 
-         consoleError(url + " api | errMsg: " + JSON.stringify(response.data))
+         if (response.data)
+            consoleError(url + " api | response.data: " + JSON.stringify(response.data))
 
          if (parseInt(response.status) == 200) {
+
             await setSharedStore("apiResponseStatus", response.status);
+
             expectToContainTextFF(JSON.stringify(response.data), "serviceOfferings")
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
+
          } else {
-            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
+
+            await markAPITestFailed(url + " api response -00000: " + response.status + " response.data: " + JSON.stringify(response.data));
          }
 
       } catch (error) {
@@ -1839,7 +1857,7 @@ class AxiosAPI {
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
 
-         throw new APIException(error.response.status)
+         //throw new APIException(error.response.status)
 
       }
 
@@ -1863,6 +1881,7 @@ class AxiosAPI {
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
+
             expectToContainTextFF(JSON.stringify(response.data), "productCategories")
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
          } else {

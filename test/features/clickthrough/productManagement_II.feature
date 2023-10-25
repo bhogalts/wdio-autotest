@@ -1,0 +1,272 @@
+@test
+Feature: HDS Product_Management_II Test-Suite
+
+	Feature Description "This feature validates the Business Functionality of the HDS Product Management, continued from..I"
+
+	# ### All scenerios pass -- Tanvir
+	Background: Pre Login as HDS Admin
+		Given I am logged in to HDS as a Admin
+
+	#### Catalog Search
+
+	@tc:2112 @clickthrough @productManagement
+	# 86 Global HDS Catalog Search - HDS
+	Scenario: PM_II_01_Verify_Global_HDS_Catalog_Search
+		# Given HDS Home page is displayed
+		When Global HDS Catalog Search List page link under Product Management Menu is clicked
+		Then Global HDS Catalog Search List page is loaded
+
+	# Scenario: PM_II_02_Verify_Global_HDS_Catalog_Search_for_SAPNumber
+	# 	# Given HDS Home page is displayed
+	# 	When Global HDS Catalog Search List page link under Product Management Menu is clicked
+	# 	Then Global HDS Catalog Search List page is loaded
+	# 	   And Write * on SAP Number textbox and Searched
+	# 	   And verify the search filter products according to the given keyword
+	# 	   And click on Export Button to export the product to the spreadsheet
+
+	### tested all pass above Tan
+	# 	#05EE
+	@tc:2113 @clickthrough @productManagement
+	Scenario: PM_II_03_Verify_Global_HDS_Catalog_Search_for_Style_Number
+		# Given HDS Home page is displayed
+		When Global HDS Catalog Search List page link under Product Management Menu is clicked
+		Then Global HDS Catalog Search List page is loaded
+		And Write F70ACCE on Style Number textbox and Searched
+		And verify the search filter products according to the given keyword for Style Number
+
+	#F70ACCE
+	@tc:2114 @clickthrough @bvt @productManagement
+	Scenario: PM_II_04_Verify_Global_HDS_Catalog_Search_for_Style_Type
+		Given HDS Home page is displayed
+		When Global HDS Catalog Search List page link under Product Management Menu is clicked
+		Then Global HDS Catalog Search List page is loaded
+		And Write COMMERCIAL LEVEL CUT LOOP on Style Type textbox and Searched
+		And verify the search filter products according to the given keyword for Style Type
+
+	# Scenario: PM_II_05_Verify_Global_HDS_Catalog_Search_for_Sales_Description
+	# 	# Given HDS Home page is displayed
+	# 	When Global HDS Catalog Search List page link under Product Management Menu is clicked
+	# 	Then Global HDS Catalog Search List page is loaded
+	# 	And Write THRESHOLD  on Sales Description textbox and Searched
+
+	# 	#THRESHOLD
+	@tc:2115 @clickthrough @productManagement
+	Scenario: PM_II_06_Verify_Global_HDS_Catalog_Search_for_Style_Name
+		# Given HDS Home page is displayed
+		When Global HDS Catalog Search List page link under Product Management Menu is clicked
+		Then Global HDS Catalog Search List page is loaded
+		And Write ante on Style Name textbox and Searched
+		And verify the search filter products according to the given keyword for Style Name
+
+	@tc:2116 @clickthrough @bvt @productManagement
+	Scenario: PM_II_07_Verify_Global_HDS_Catalog_Search_for_Vendor
+		# Given HDS Home page is displayed
+		When Global HDS Catalog Search List page link under Product Management Menu is clicked
+		Then Global HDS Catalog Search List page is loaded
+		And Write ARIZONA TILE LLC 11067 on Vendor textbox and Searched
+		And verify the search filter products according to the given keyword for vendor
+
+	@tc:2117 @clickthrough @productManagement
+	Scenario: PM_II_08_Verify_Global_HDS_Catalog_Search_for_ILG_Number
+		# Given HDS Home page is displayed
+		When Global HDS Catalog Search List page link under Product Management Menu is clicked
+		Then Global HDS Catalog Search List page is loaded
+		And Write ILG-1001-10040 on ILG Number textbox and Searched
+		And verify the search filter products according to the given keyword for ILG Number
+
+
+	@tc:2118 @clickthrough @productManagement
+	Scenario: PM_II_09_Verify_Global_HDS_Catalog_Search_for_Product_Category
+		# Given HDS Home page is displayed
+		When Global HDS Catalog Search List page link under Product Management Menu is clicked
+		Then Global HDS Catalog Search List page is loaded
+		And Write hardwood on Product Category textbox and Searched
+		And verify the search filter products according to the given keyword for Product Category
+
+	@tc:2119 @clickthrough @bvt @productManagement
+	Scenario: PM_II_10_Verify_Global_HDS_Catalog_Search_for_Color_Name
+		# Given HDS Home page is displayed
+		When Global HDS Catalog Search List page link under Product Management Menu is clicked
+		Then Global HDS Catalog Search List page is loaded
+		And Write TOUR  on Color Name textbox and Searched
+		And verify the search filter products according to the given keyword for Color Name
+
+	#Product Report
+	#88
+	@tc:21200 @clickthrough  @productManagement
+	Scenario: PM_II_11_Verify_Prod_Mgmt_Product_Types_List_page
+		# Given HDS Home page is displayed
+		When Product Reports page link under Product Management Menu is clicked
+		Then Product Reports page is loaded
+
+	#Product Report
+	#88
+	@tc:21201 @clickthrough @bvt @productManagement
+	Scenario: PM_II_12_Verify_Prod_Mgmt_Product_Types_List_page
+		# Given HDS Home page is displayed
+		Given Product Reports page link under Product Management Menu is clicked
+		And Product Reports page is loaded
+		When enter date and click on download button
+		Then an excel product report downloaded
+
+	#Product Type
+	#88
+	@tc:2120 @clickthrough @productManagement
+	Scenario: PM_II_13_Verify_Prod_Mgmt_Product_Types_List_page
+		# Given HDS Home page is displayed
+		When Product Types page link under Product Management Menu is clicked
+		Then Product Types  page is loaded
+
+	#Product Type - Open
+	#89
+	@tc:2121 @clickthrough @productManagement
+	Scenario: PM_II_14_Verify_Prod_Mgmt_Product_Types_Editor_page
+		# Given HDS Home page is displayed
+		Given Product Types page link under Product Management Menu is clicked
+		When the Open button for the first product type in the product types list page is clicked
+		Then Product Types Editor page is loaded
+
+	@tc:21210 @clickthrough @bvt @productManagement
+	Scenario: PM_II_15_Verify_Prod_Mgmt_Product_Types_Editor_page
+		# Given HDS Home page is displayed
+		Given Product Types page link under Product Management Menu is clicked
+		And the Open button for the first product type in the product types list page is clicked
+		And Product Types Editor page is loaded
+		When the product View History button is clicked
+		Then flooring labor history pop over to the right
+
+
+	#Install Methods - Open
+	#93
+
+	#Install Methods - New
+	#94
+
+	#Install Methods - Open -  View history
+	#96
+
+	##Product Type - New
+	#90
+	@tc:2122 @clickthrough  @productManagement
+	Scenario: PM_II_16_Verify_Prod_Mgmt_Product_Types_List_page_New
+		# Given HDS Home page is displayed
+		Given Product Types page link under Product Management Menu is clicked
+		When the New button in the Product Type list page is clicked
+		Then Product Types Editor page is loaded
+
+	@tc:2123 @clickthrough  @productManagement
+	Scenario: PM_II_17_Verify_Prod_Mgmt_Install_Methods_page
+		# Given HDS Home page is displayed
+		When Install Methods page link under Product Management Menu is clicked
+		Then Install Methods list page is loaded
+
+
+	@tc:2124 @clickthrough @bvt @productManagement
+	#Install Methods - Open
+	#93
+	Scenario: PM_II_18_Verify_Prod_Mgmt_Install_Methods_Editor_Page
+		# Given HDS Home page is displayed
+		Given Install Methods page link under Product Management Menu is clicked
+		When the Open button for the first Install method is clicked in the Install methods page
+		Then the install Methods Editor page is loaded
+
+	#Install Methods - New
+	#94
+	@tc:2125 @clickthrough  @productManagement
+	Scenario: PM_II_19_Verify_Prod_Mgmt_Install_Methods_page_New
+		# Given HDS Home page is displayed
+		Given Install Methods page link under Product Management Menu is clicked
+		When the New button is clicked in the Install Methods list page
+		Then the install Methods Editor page is loaded
+
+	#Install Methods - New
+	#94
+	@tc:21250 @clickthrough1 @productManagement
+	Scenario: PM_II_20_Verify_Prod_Mgmt_Install_Methods_page_Import_Export_XLS
+		# Given HDS Home page is displayed
+		Given Install Methods page link under Product Management Menu is clicked
+		When Import or Export XLS button is clicked in the Product Install Methods list page
+		Then Import Install Methods modal displayed
+		Then Close "ImportInstall" Modal
+
+	#Install Methods - New
+	#94
+	@tc:21251 @clickthrough @bvt @productManagement
+	Scenario: PM_II_21_Verify_Prod_Mgmt_Install_Methods_page_Export_To_XLS
+		# Given HDS Home page is displayed
+		Given Install Methods page link under Product Management Menu is clicked
+		When Export XLS button is clicked in the Product Install Methods list page
+		Then an excel product report downloaded
+
+	#Install Methods - Open -  View history
+	#96
+	@tc:2126 @clickthrough @productManagement
+	Scenario: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Editor_ViewHistory
+		# Given HDS Home page is displayed
+		Given Install Methods page link under Product Management Menu is clicked
+		And the Open button for the first Install method is clicked in the Install methods page
+		When the View button is clicked in the Install Method Editor page
+		Then the Install Method History page is loaded
+
+	@tc:2127 @clickthrough @bvt @productManagement
+	Scenario Outline: PM_II_21_Verify_Prod_Mgmt_Install_Methods_Group_pages(2)
+		# Given HDS Home page is displayed
+		When the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
+		Then the <ServiceOffering> Install Methods Group page is loaded
+		Examples:
+			| ServiceOffering |
+			| Counter & Wall  |
+			| Flooring        |
+
+	@tc:2128 @clickthrough @bvt @productManagement
+	Scenario Outline: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Group_Page_Edit_Button_Flooring
+		# Given HDS Home page is displayed
+		Given the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
+		When the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring
+		Then the selected install method group displays in edit mode in the in the Install Method group page
+		Examples:
+			| ServiceOffering |
+			| Flooring        |
+
+	@tc:2129 @clickthrough @productManagement
+	Scenario Outline: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Group_Page_Edit_Button
+		# Given HDS Home page is displayed
+		Given the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
+		When the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for CW
+		Then the selected install method group displays in edit mode in the in the Install Method group page
+		Examples:
+			| ServiceOffering |
+			| Counter & Wall  |
+
+	@tc:2130 @clickthrough @productManagement
+	Scenario Outline: PM_II_23_Verify_Prod_Mgmt_Install_Methods_Group_Page_Delete_Button_CW
+		# Given HDS Home page is displayed
+		Given the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
+		When the Delete button is clicked for a randomly selected Install Method Group in the Install Method group page for CW
+		Then a confirmation dialog or alert is displayed in the Install Method group page
+		Examples:
+			| ServiceOffering |
+			| Counter & Wall  |
+
+	@tc:2131 @clickthrough @productManagement
+	Scenario Outline: PM_II_24_Verify_Prod_Mgmt_Install_Methods_Group_Page_delete_Button_Flooring
+		# Given HDS Home page is displayed
+		Given the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
+		When the Delete button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring
+		Then a confirmation dialog or alert is displayed in the Install Method group page
+		Examples:
+			| ServiceOffering |
+			| Flooring        |
+			
+	# Edit the HDS only product
+	# Product > New > Open an HDS only product
+	# Edit a key element >
+	# Change the ILG#. > First attempt - enter the same ILG# (logic should prevent it)
+	# > Second attempt - enter a new ILG#
+	# #can reverse the test order
+	@E2EP @productManagement @wip
+	Scenario: PM_III_06_Edit_The_Product_With_The_Same_ILG_Product_No
+		Given Open the HDS only Product list using search "tan_teak"
+		When a product key, Product Line attribute is clicked an alert should appear and accepting alert, the ILG Product No value should be cleared
+		Then saving the same ILG_Product_No should throw a validation
+
