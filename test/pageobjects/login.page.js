@@ -25,7 +25,7 @@ class LoginPage extends BasePage {
             await sendKeys(await this.hdsPasswordtxt, pass, 'Password');
             await waitAndClick(await this.ssoBtnSubmit, "Submit button");
         } else {
-            markTestFailed("-LoginPageNotOpened-")
+           await markTestFailed("-LoginPageNotOpened-")
         }
 
         

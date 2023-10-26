@@ -2668,7 +2668,7 @@ class HomePage extends BasePage {
     if (await (await homeLocators.openProdBtn).isDisplayed())
       await waitAndClick(await homeLocators.openProdBtn, "open button");
     else
-      markTestFailed("Commision form Open button not found")
+      await markTestFailed("Commision form Open button not found")
 
   }
 
@@ -4814,12 +4814,9 @@ class HomePage extends BasePage {
     if (await (await homeLocators.LoadingGif).isDisplayed())
       await waitForDisappear(await homeLocators.LoadingGif)
 
-
     if (((process.env.ENV).trim() == "DMH")) {
       const pageTitle = new data().getPageTitle()
-
       title = title.replace("HDS (QA)", JSON.parse(JSON.stringify(pageTitle)))
-
     }
 
     await expectToHaveTitle(title);
@@ -5080,7 +5077,7 @@ class HomePage extends BasePage {
     if (await (await $("(//button[@title='Copy Counter & Wall Area'])[1]").isEnabled()))
       await waitExtraAndClick(await this.copyCWArea, "Copy CW area in CW structure", EXTRA_WAIT_FOR_TIMEOUT);
     else {
-      markTestFailed("Copy CW area in CW structure is disabled")
+      await markTestFailed("Copy CW area in CW structure is disabled")
     }
 
   }
