@@ -533,19 +533,19 @@ Feature: HDS-API Test Suite on UAT-DMH
             | Taylor Morrison        | NC                     | BFP                             | PNm      | PNo        | 1600          | 2023040333                      |
         Then the floorplan api returns a response status 200
 
-    # # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
-    # # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
-    # ### | Taylor Morrison           | NC                     | Westford3sPH2                   | TMR-WF3-010192
-    # ### | Pulte Homes            | GA                     | 999111                          | lot1990
-    # # selections endpoint
-    # @api @uatapi @selections @wip
+    # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
+    # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
+    ### | Taylor Morrison           | NC                     | Westford3sPH2                   | TMR-WF3-010192
+    ### | Pulte Homes            | GA                     | 999111                          | lot1990
+    # selections endpoint
+    # @api @uatapi @selections @wip1
     # Scenario Outline: API_19_get buyer selections data returned for the selected LOD:1 and amounts with FULL_SUMMARY
     #     Given get buyer selections data returned for the selected LOD
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
-    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 1   | true              | FULL_SUMMARY |
+    #         # | Pulte Homes            | GA                     | 999111                          | lot1990                   | 1   | true              | FULL_SUMMARY |
     #     #               | 1   | true              | FULL_SUMMARY |
     #     Then the selections api returns a response status 200
-    # # Then validate all upgrade amounts matching
+    # Then validate all upgrade amounts matching
 
     # ###| Pulte Homes            | GA                     | 999111                          | lot1990
     # @api @uatapi @selections @wip
@@ -636,7 +636,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         When Lifestyle Options Link under Buyers in Design Center is clicked
         Then LS option details are visible on Option Selector page
         When Create Quote button is clicked in Options List page
-        Then A quote should be successfully created for Lifestyle Options
+        Then a quote should be successfully created for Lifestyle Options
         Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
 
     # # "1. Use above buyer
@@ -659,7 +659,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     #     When Lifestyle Options Link under Buyers in Design Center is clicked
     #     Then LS option details are visible on Option Selector page
     #     When Create Quote button is clicked in Options List page
-    #     Then A quote should be successfully created for Lifestyle Options
+    #     Then a quote should be successfully created for Lifestyle Options
     #     Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
 
 
@@ -1049,7 +1049,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # | 99215  |
     # | 234234 | -- non existing job_id
-    @api @dmh1 @wip1
+    @api @dmh1 @wip
     Scenario Outline: API_67_journal_api-Get_All_Journal_Entries_for_the_job_Id_(3)
         Given journal api returns all the journal entries for the job_id <jobId>
         Then the journal api responded with a status of <responseStatus> for <jobId>

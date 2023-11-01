@@ -1,7 +1,7 @@
 import { Given } from "@cucumber/cucumber";
 import { markAPITestPassed, consoleLog } from "../helpers/customcommands";
 import apiPage from "../pageobjects/hds.api";
-
+import jApiPage from "../pageobjects/hdsJava.api"
 
 //let jsonData = require('../data/api/getToken.json')
 
@@ -95,6 +95,12 @@ Given(/^update builderRefNumber of a floor plan$/, async function () {
 Given(/^validate and create access token with auth-token api$/, async function () {
     await apiPage.validateToken()
     await new Promise(resolve => setTimeout(resolve, 7000))  /// delay for 7 sec for token api to complete
+
+})
+
+Given(/^validate and create access token with auth-token java_api$/, async function () {
+    await jApiPage.validateJAPIToken()
+    await new Promise(resolve => setTimeout(resolve, 7000))
 
 })
 
@@ -265,7 +271,6 @@ Given(/^validate quotatbility status for (.+) scenario with given attributes$/, 
 })
 
 Given(/^Quote_ServiceOfferings api is called to receive service offerings for lot_grid (.+) of a buyer for which quote can be created$/, async function (Lot_GRID) {
-
 
     await apiPage.getQuoteServiceOfferings('quote/ServiceOfferings', Lot_GRID)
 })

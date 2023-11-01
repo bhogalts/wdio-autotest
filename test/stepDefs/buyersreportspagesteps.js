@@ -5,6 +5,9 @@ const { default: buyersReportsPage } = require("../pageobjects/buyers.reports.pa
 Given(/^User navigates to the report configuration page for Preliminary Design summary report$/, async function () {
     await buyersReportsPage.navigateToPreliminaryDesignSummaryBuyer()
 })
+Given(/^User navigates to the report configuration page for Preliminary Design summary report for (.+)$/, async function (service) {
+    await buyersReportsPage.navigateToPreliminaryDesignSummaryBuyer()
+})
 
 Given(/^User selects (.+) in the Service offering dropdown of the Configuration page for Preliminary Design summary report$/, async function (svcOffering) {
     await buyersReportsPage.setServiceOfferingToViewReport(svcOffering);
@@ -13,6 +16,11 @@ Given(/^User selects (.+) in the Service offering dropdown of the Configuration 
 When(/^User clicks recalculate button to generate a report$/, async function () {
     await buyersReportsPage.calculateAndViewReport();
 })
+
+When(/^User clicks recalculate button to generate a report for (.+)$/, async function (service) {
+    await buyersReportsPage.calculateAndViewReport();
+})
+
 
 When(/^User clicks recalculate button to generate a pdf report$/, async function () {
     await buyersReportsPage.calculateAndViewPDFReport();

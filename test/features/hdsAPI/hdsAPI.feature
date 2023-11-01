@@ -88,7 +88,7 @@ Feature: HDS-API Test Suite on QA env
     Scenario Outline: API_04_buyer api to update a buyer name, address and buyer_type
         Given call buyer api to update a buyer name, address and buyer_type
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
-            | Taylor Morrison        | NC                     | CRN2023041914                   | LRN2023041986             | BFP20230419950                  | BYR2023041919               | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
+            | Taylor Morrison        | NC                     | CRN20231027_30                  | LRN2023102757             | BFP20231027698                  | BYR2023102742               | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -262,7 +262,7 @@ Feature: HDS-API Test Suite on QA env
             | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
 
-    @api @uatapi @buyer @reuseLotFP @wip
+    @api @uatapi @buyer @reuseLotFP @wip1
     Scenario Outline: API_09_Update buyer info created on a reused lot (different floorplan) assert the newly created floorplan
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -633,7 +633,7 @@ Feature: HDS-API Test Suite on QA env
         When Lifestyle Options Link under Buyers in Design Center is clicked
         Then LS option details are visible on Option Selector page
         When Create Quote button is clicked in Options List page
-        Then A quote should be successfully created for Lifestyle Options
+        Then a quote should be successfully created for Lifestyle Options
         Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
 
     # # "1. Use above buyer
@@ -656,7 +656,7 @@ Feature: HDS-API Test Suite on QA env
         When Lifestyle Options Link under Buyers in Design Center is clicked
         Then LS option details are visible on Option Selector page
         When Create Quote button is clicked in Options List page
-        Then A quote should be successfully created for Lifestyle Options
+        Then a quote should be successfully created for Lifestyle Options
         Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
 
 
@@ -791,7 +791,7 @@ Feature: HDS-API Test Suite on QA env
     ##Precondition: Have a CW design which has standard, optional and alternate areas
     ##designId: 101810 , 96117, 90680
     #{{url}}CWDesign/AreaDetails?designId=96117
-    @api @dmh @wip1
+    @api @dmh @wip
     Scenario Outline: API_38_CWDesign/AreaDetails_api_Returns_a_List_of_All_Areas_Within_a_CW_Design
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Then the CWDesign-AreaDetails api responded with a status of <responseStatus> for <designId>

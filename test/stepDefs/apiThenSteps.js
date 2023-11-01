@@ -28,7 +28,7 @@ Then(/^the buyer is not created and api returns an error message$/, async functi
 })
 
 Then(/^the buyer api returns an error message for Community Not Ready for Buyers$/, async function () {
-  await apiPage.validateApiErrorResponse("active job")
+  await apiPage.validateApiErrorResponse("NOT READY")
 })
 
 Then(/^validate areas are not crossrounded for the design_id (.+)$/, async function (designId) {

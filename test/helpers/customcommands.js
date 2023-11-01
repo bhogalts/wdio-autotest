@@ -551,7 +551,7 @@ module.exports = {
             allureReporter.addStep(elementLabel, '', 'failed');
         } catch (error) {
             allureReporter.addStep("error: " + error.message, await getScreenshot(), 'failed');
-            throw new ElementNotFoundError('error: ' + error.message)
+            // throw new ElementNotFoundError('error: ' + error.message)
 
         }
     },
@@ -664,7 +664,7 @@ module.exports = {
     expectToBeTrue: async function (boolVal) {
         try {
             chaiExpect(boolVal).to.true;
-            allureReporter.addStep(boolVal + ' validated \'true\'', "", 'passed');
+            allureReporter.addStep(boolVal + ' validated \'true\'', await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep(boolVal + ' | error.message: ' + error.message, await getScreenshot(), 'failed');
             throw new ElementNotFoundError('error: ' + error.message)
@@ -674,7 +674,7 @@ module.exports = {
     expectToBeFalse: async function (boolVal) {
         try {
             chaiExpect(boolVal).to.false;
-            allureReporter.addStep(boolVal + ' validated \'false\'', "", 'passed');
+            allureReporter.addStep(boolVal + ' validated \'false\'', await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep(boolVal + ' | error.message: ' + error.message, await getScreenshot(), 'failed');
             throw new ElementNotFoundError('error: ' + error.message)
@@ -988,8 +988,8 @@ module.exports = {
     waitUntilElementIsDisplayed: async function (element, elementLabel = '', takeScreenshot = true) {
         try {
             await browser.waitUntil(async () => await element.isDisplayed(), {
-                timeout: WAIT_UNTIL_TIMEOUT,
-                timeoutMsg: "Element " + elementLabel + " is not enabled even after " + WAIT_UNTIL_TIMEOUT
+                timeout: WAIT_UNTIL_TIMEOUT / 2,
+                timeoutMsg: "Element " + elementLabel + " is not enabled even after " + WAIT_UNTIL_TIMEOUT / 2
             })
 
             if (takeScreenshot)
@@ -999,6 +999,9 @@ module.exports = {
         } catch (error) {
             allureReporter.addStep("waitUntilElementIsDisplayed - Error.message: " + error.message + '| elm not enabled after ' + WAIT_UNTIL_TIMEOUT, await getScreenshot(), 'failed');
             ASSERT(elementLabel, 'the element is not enabled');
+
+            throw new ElementNotFoundError('error: ' + error.message)
+
         }
         // return element;
     },

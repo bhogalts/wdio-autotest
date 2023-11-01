@@ -1,4 +1,3 @@
-@test
 Feature: HDS APIs Test Suite for Toll Brothers
     Feature Description "HDS API test scenarios for communities, floorplans, lots, buyers APIs"
 
@@ -11,7 +10,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | Toll Brothers          | NVR                    | apiTest TanComm_2023040499 edt_12 | CRN                             | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
 
-    @api @uatapi @Community @updateCommunity 
+    @api @uatapi @Community @updateCommunity
     Scenario Outline: API_02_Modify a community using hds-api - Community name is changed
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -307,7 +306,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         When search the buyer using 'Comm apitest' community dropdown list
         Then Open the Buyer details page and floorplan BRN
 
-    @api @uatapi @buyer @buyerOnActiveLot @wip1
+    @api @uatapi @buyer @buyerOnActiveLot @wip
     Scenario Outline: API_10_Attempt to create a new buyer on a lot assigned to an active job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -493,47 +492,51 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then click the Homesite edit button to validate lot details
 
 
-    # # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
-    # # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
-    # ### | Toll Brothers           | NVR                     | Westford3sPH2                   | TMR-WF3-010192
-    # ### | Pulte Homes            | GA                     | 999111                          | lot1990
-    # @api @uatapi @selections @wip
-    # Scenario Outline: API_19_get buyer selections data returned for the selected LOD and amounts
-    #     Given get buyer selections data returned for the selected LOD
-    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
-    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 1   | true              | FULL_SUMMARY |
-    #     Then the selections api returns a response status 200
-    # # Then validate all upgrade amounts matching
+    # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
+    # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
+    ### | Toll Brothers           | NVR                     | Westford3sPH2                   | TMR-WF3-010192
+    ### | Pulte Homes            | GA                     | 999111                          | lot1990
+    @api @uatapi @selections @wip
+    Scenario Outline: API_19_get buyer selections data returned for the selected LOD and amounts
+        Given get buyer selections data returned for the selected LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
+            | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 1   | true              | FULL_SUMMARY |
+        Then the selections api returns a response status 200
+    # Then validate all upgrade amounts matching
 
-    # ###| Pulte Homes            | GA                     | 999111                          | lot1990
-    # @api @uatapi @selections @wip
-    # Scenario Outline: API_20_get buyer selections data returned for the selected LOD and amounts
-    #     Given get buyer selections data returned for the selected LOD
-    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
-    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 2   | true              | SUMMARY_BY_TYPE |
-    #     Then the selections api returns a response status 200
+    ###| Pulte Homes            | GA                     | 999111                          | lot1990
+    @api @uatapi @selections @wip
+    Scenario Outline: API_20_get buyer selections data returned for the selected LOD and amounts
+        Given get buyer selections data returned for the selected LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
+            | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 2   | true              | SUMMARY_BY_TYPE |
+        Then the selections api returns a response status 200
 
-    # @api @uatapi @selections @wip
-    # Scenario Outline: API_21_get buyer selections data returned for the selected LOD and amounts
-    #     Given get buyer selections data returned for the selected LOD
-    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
-    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
-    #     Then the selections api returns a response status 200
+    @api @uatapi @selections @wip
+    Scenario Outline: API_21_get buyer selections data returned for the selected LOD and amounts
+        Given get buyer selections data returned for the selected LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
+            | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
 
-    # ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
-    # @api @uatapi @selections @wip
-    # Scenario Outline: API_22_get buyer selections data returned for the selected LOD and amounts
-    #     Given get buyer selections data returned for the selected LOD
-    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
-    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 4   | true              | PRODUCT_DETAIL |
-    #     Then the selections api returns a response status 200
-    # ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
-    # @api @uatapi @selections @wip
-    # Scenario Outline: API_23_get buyer selections data returned for the selected LOD and amounts
-    #     Given get buyer selections data returned for the selected LOD
-    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
-    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 5   | true              | ROOM_INFO |
-    #     Then the selections api returns a response status 200
+        # | Pulte Homes            | GA                     | 999111                          | lot1990                   | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
+        Then the selections api returns a response status 200
+
+    ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
+    @api @uatapi @selections @wip
+    Scenario Outline: API_22_get buyer selections data returned for the selected LOD and amounts
+        Given get buyer selections data returned for the selected LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
+            | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
+
+        Then the selections api returns a response status 200
+    ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
+    @api @uatapi @selections @wip
+    Scenario Outline: API_23_get buyer selections data returned for the selected LOD and amounts
+        Given get buyer selections data returned for the selected LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
+            | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 5   | true              | ROOM_INFO |
+
+        Then the selections api returns a response status 200
 
     @api @uatapi @communityUpdate @wip
     Scenario Outline: API_24_Update a community with non-existing Subscriber

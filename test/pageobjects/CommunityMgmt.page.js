@@ -1173,6 +1173,7 @@ class CommunityMgmt extends BasePage {
     }
 
     async communityReady() {
+
         await waitAndClick(await commLocators.commReadyRdBtn, "CommunityReady Radio Btn");
     }
 
@@ -1748,7 +1749,9 @@ class CommunityMgmt extends BasePage {
 
     async cmdSave() {
         await waitAndClick(await commLocators.cmdSaveAnc, "Save button");
+        await scrollIntoViewfn(await homeLocators.cboBuilder)
         await waitUntilElementIsDisplayed(await commLocators.greeSuccessMsgAlert, "GreenSuccessAlert")
+
         await waitAndClick(await commLocators.greenDismissX, "Cross button");
     }
 

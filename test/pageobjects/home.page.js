@@ -5614,7 +5614,7 @@ class HomePage extends BasePage {
 
   async radioButtonChecked() {
 
-    await scrollIntoViewfn(await homeLocators.readyforBuyersRadioButton2)
+    await scrollIntoViewfn(await homeLocators.cboBuilder)
 
     const isElSlcted = await isElmSelected(await homeLocators.readyforBuyersRadioButton2)
     await expectToBeTrue(isElSlcted, 'radio button')

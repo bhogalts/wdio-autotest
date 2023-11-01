@@ -9,7 +9,11 @@ When(/^The create quote button is clicked in the Buyer Report page$/, async func
     await quotePage.createQuote();
 })
 
-Then(/^A quote should be successfully created for (.+)$/, async function (svcOffering) {
+When(/^The create quote button is clicked in the Buyer Report page for (.+)$/, async function (service) {
+    await quotePage.createQuote();
+})
+
+Then(/^a quote should be successfully created for (.+)$/, async function (svcOffering) {
     await quotePage.validateQuoteIsCreated(svcOffering);
 })
 
