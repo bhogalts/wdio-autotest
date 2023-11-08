@@ -5305,9 +5305,14 @@ class HomePage extends BasePage {
     const rndText = randomText()
 
     let productLineTxt = await getValueOfElement(await homeLocators.productLineTxt);
-    await sendKeysSetValue(await homeLocators.productLineTxt, 'Z-' + rndNum + ' ' + productLineTxt);
-    /// "Z" added for sorting to place the produst last
-    let productPvtLabelStyleName = "Z-" + getDateMonth() + ' ' + (await getValueOfElement(await homeLocators.privateLabelStyleNameTxt));
+    //await sendKeysSetValue(await homeLocators.productLineTxt, 'Z-' + rndNum + ' ' + productLineTxt);
+
+    const editStr = 'Tan_teak' + "_Z" + rndText + rndNum
+    await sendKeysSetValue(await homeLocators.productLineTxt, rndText + '_Tan_teak' + "_" + rndNum);
+
+    // let productPvtLabelStyleName = "Z-" + getDateMonth() + ' ' + (await getValueOfElement(await homeLocators.privateLabelStyleNameTxt));
+    let productPvtLabelStyleName = editStr + ' ' + getDateMonth();
+
     const ILG_product_no = "ILG-1122-3304-55" + rndNum;
     await sendKeys(await homeLocators.ILGProductNumberTxt, ILG_product_no);
     await sendKeysSetValue(await homeLocators.privateLabelStyleNameTxt, productPvtLabelStyleName);

@@ -104,6 +104,11 @@ Given(/^validate and create access token with auth-token java_api$/, async funct
 
 })
 
+Given(/^call auth-check api to validate access_token$/, async function () {
+    await jApiPage.checkJaccessToken("auth/check")
+
+})
+
 
 Given(/^create a lot for the community with given attributes using api$/, async function (dt) {
     if ((process.env.ENV).trim() == "UAT")
@@ -366,3 +371,32 @@ Given(/^journal api returns all the journal entries for the job_id (.+)$/, async
 
 })
 
+Given(/^make a call to CW_AddDesign api to add a CW design to a buyer with the given attributes$/, async function (dt) {
+
+    await jApiPage.CW_addDesign('cw/design', dt)
+
+})
+
+Given(/^get metadata of cw_design_sourceDesignId (.+)$/, async function (sourceDesignId) {
+
+    await jApiPage.CW_getDesignMetadata('cw/design', sourceDesignId)
+
+})
+
+Given(/^get a CW design details for a cw design_id (.+)$/, async function (designId) {
+
+    await jApiPage.CW_getDesign('cw/design', designId)
+
+})
+
+Given(/^make a call to CW_UpdateDesign api to update a CW design (.+) with designRoomId (.+)$/, async function (design_id, designRoomId, areaUpgradeAmount='') {
+    ////{{HDS_API_URL}}/hds/api/v1/cw/design/{{designId}}
+    await jApiPage.CW_updateDesign('cw/design', design_id, designRoomId, areaUpgradeAmount)
+
+})
+
+Given(/^make a call to scenario_prospect api with given attributes$/, async function (dt) {
+
+    await jApiPage.scenarioProspect('scenario/prospect', dt)
+
+})

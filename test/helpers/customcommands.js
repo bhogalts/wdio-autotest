@@ -989,7 +989,7 @@ module.exports = {
         try {
             await browser.waitUntil(async () => await element.isDisplayed(), {
                 timeout: WAIT_UNTIL_TIMEOUT / 2,
-                timeoutMsg: "Element " + elementLabel + " is not enabled even after " + WAIT_UNTIL_TIMEOUT / 2
+                timeoutMsg: "Element " + elementLabel + " is not enabled in " + WAIT_UNTIL_TIMEOUT / 2
             })
 
             if (takeScreenshot)
@@ -997,7 +997,7 @@ module.exports = {
             else
                 allureReporter.addStep(elementLabel + ' element is displayed', "", 'passed');
         } catch (error) {
-            allureReporter.addStep("waitUntilElementIsDisplayed - Error.message: " + error.message + '| elm not enabled after ' + WAIT_UNTIL_TIMEOUT, await getScreenshot(), 'failed');
+            allureReporter.addStep("waitUntilElementIsDisplayed - Error.message: " + error + ' | elm not displayed in ' + WAIT_UNTIL_TIMEOUT / 2, await getScreenshot(), 'failed');
             ASSERT(elementLabel, 'the element is not enabled');
 
             throw new ElementNotFoundError('error: ' + error.message)

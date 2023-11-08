@@ -1,6 +1,6 @@
 import { Then } from "@cucumber/cucumber";
 import apiPage from "../pageobjects/hds.api";
-
+import jApiPage from "../pageobjects/hdsJava.api"
 
 Then(/^the (.+) api responded with a status of (.+) for (.+)$/, async function (api, status, grid) {
   await apiPage.expectedAPIResponseStatus(api, status, grid)
@@ -50,3 +50,12 @@ Then(/^validate crossrounding is applied for the design_id (.+)$/, async functio
 Then(/^a pause is given to get token_api call completed$/, async function () {
   await new Promise(resolve => setTimeout(resolve, 10000)) /// delay for 7 sec given for avoid cuncurrent call
 })
+
+Then(/^validate CW design details for the cw design_id (.+)$/, async function (design_id) {
+  await jApiPage.CW_getDesign('cw/design', design_id)
+})
+
+Then(/^validate CW design details for the cw design_id (.+) having areaUpgradeAmount (.+)$/, async function (design_id, areaUpgradeAmount) {
+  await jApiPage.CW_getDesign('cw/design', design_id, areaUpgradeAmount)
+})
+
