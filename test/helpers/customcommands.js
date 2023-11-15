@@ -661,10 +661,10 @@ module.exports = {
         }
     },
 
-    expectToBeTrue: async function (boolVal) {
+    expectToBeTrue: async function (boolVal, elmLabel = '') {
         try {
             chaiExpect(boolVal).to.true;
-            allureReporter.addStep(boolVal + ' validated \'true\'', await getScreenshot(), 'passed');
+            allureReporter.addStep(boolVal + ' ' + elmLabel +' validated to \'true\'', await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep(boolVal + ' | error.message: ' + error.message, await getScreenshot(), 'failed');
             throw new ElementNotFoundError('error: ' + error.message)

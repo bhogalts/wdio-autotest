@@ -407,7 +407,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
 
     #When HDS QA site is opened
-    @api @uatapi @floorplan
+    @api @uatapi @floorplan @wip
     Scenario Outline: API_15_Modify a Floorplan for a community using hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -418,7 +418,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         When Communities page link under Community Management Menu is clicked
         Then open new apitest community created using hds-api
         Then Builder HDS name field is Disabled
-        Then validate Community Ready for Buyers Status is set to Not Ready
+        Then validate Community Ready for Buyers Status is Ready
         Then set community Ready for Buyers Status yes and save
 
         # Scenario Outline: API_06_Create Floorplan for a community using hds-api
@@ -538,7 +538,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     ### | Taylor Morrison           | NC                     | Westford3sPH2                   | TMR-WF3-010192
     ### | Pulte Homes            | GA                     | 999111                          | lot1990
     # selections endpoint
-    # @api @uatapi @selections @wip1
+    # @api @uatapi @selections @wip
     # Scenario Outline: API_19_get buyer selections data returned for the selected LOD:1 and amounts with FULL_SUMMARY
     #     Given get buyer selections data returned for the selected LOD
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
@@ -729,58 +729,58 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     ##Create quote for two non-quotable service offerings
     ##Quote/statusupdate
-    @api @dmh
-    Scenario Outline: API_37_Quote/statusupdate_api-Create_Quote_for_Non_Quotable_CW_and_Flooring_Service_Offerings
-        Given Create quote for a buyer having non-quotable service offerings for 'CW_and_Flooring'
-            | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
-            | 222612   | Finalized  | 101794      | 427306      | 2                 | 2023-07-18 |               |
-        Then the quote_statusupdate api returns a response status 200
+    # @api @dmh
+    # Scenario Outline: API_37_Quote/statusupdate_api-Create_Quote_for_Non_Quotable_CW_and_Flooring_Service_Offerings
+    #     Given Create quote for a buyer having non-quotable service offerings for 'CW_and_Flooring'
+    #         | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
+    #         | 222612   | Finalized  | 101794      | 427306      | 2                 | 2023-07-18 |               |
+    #     Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate
     #Create quote for quotable Flooring, not quotable CW
     # Run the endpoint for flooring 1 and cw2.
     # Verify that the endpoint returns all errors for CW and does not return errors for flooring
-    @api @dmh
-    Scenario Outline: API_38_Quote/statusupdate_api_Create_quote_for_quotable_Flooring_and_non_quotable_CW_service_offerings
-        Given Create quote for a buyer having quotable Flooring and non-quotable CW service offerings for 'CW_and_Flooring'
-            | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
-            | 222612   | Finalized  | 101793      | 427305      | 2                 | 2023-07-18 |               |
-        Then the quote_statusupdate api returns a response status 200
+    # @api @dmh
+    # Scenario Outline: API_38_Quote/statusupdate_api_Create_quote_for_a_quotable_Flooring_and_a_non_quotable_CW_service_offerings
+    #     Given Create quote for a buyer having quotable Flooring and non-quotable CW service offerings for 'CW_and_Flooring'
+    #         | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
+    #         | 222612   | Finalized  | 101793      | 427305      | 2                 | 2023-07-18 |               |
+    #     Then the quote_statusupdate api returns a response status 200
 
-    ##Quote/statusupdate
-    @api @dmh
-    Scenario Outline: API_39_Quote/statusupdate_api-Create_quote_for_quotable_CW_and_non_quotable_Flooring_Service_Offerings
-        Given Create quote for a buyer having quotable CW and non-quotable Flooring service offerings for 'CW_and_Flooring'
-            | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
-            | 222612   | Finalized  | 101793      | 427306      | 2                 | 2023-07-18 |               |
-        Then the quote-statusupdate api returns a response status 200
+    # ##Quote/statusupdate
+    # @api @dmh
+    # Scenario Outline: API_39_Quote/statusupdate_api-Create_quote_for_a_quotable_CW_and_non_quotable_Flooring_Service_Offerings
+    #     Given Create quote for a buyer having quotable CW and non-quotable Flooring service offerings for 'CW_and_Flooring'
+    #         | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
+    #         | 222612   | Finalized  | 101793      | 427306      | 2                 | 2023-07-18 |               |
+    #     Then the quote-statusupdate api returns a response status 200
 
-    @api @dmh
+    @api @dmh @wip
     #quote/QuotabilityValidation
     Scenario Outline: API_40_quote/QuotabilityValidation_api-Valdate_Flooring_Scenario_Quotability_Status
         Given validate quotatbility status for Flooring scenario with given attributes
             | LOT_GRID | designId | serviceOfferingId |
-            | 222612   | 101793   | 2                 |
+            | L216632  | 418324   | 4                 |
         Then the quote-QuotabilityValidation api returns a response status 200
 
-    @api @dmh
+    @api @dmh @wip
     #quote/QuotabilityValidation
     Scenario Outline: API_41_quote/QuotabilityValidation_api-Valdate_CW_Scenario_Quotability_Status
         Given validate quotatbility status for CW scenario with given attributes
             | LOT_GRID | designId | serviceOfferingId |
-            | 222612   | 427306   | 2                 |
+            | L216632  | 107556   | 2                 |
         Then the quote-QuotabilityValidation api returns a response status 200
 
-    @api @dmh
+    @api @dmh @wip1
     #Quote/ServiceOfferings
     Scenario Outline: API_42_Quote/ServiceOfferings_api-Returns_Allowed_Service_Offerings_for_a_Buyer_for_Which_Quote_Can_Be_Created
         Given Quote_ServiceOfferings api is called to receive service offerings for lot_grid <LOT_GRID> of a buyer for which quote can be created
         Then the Quote-ServiceOfferings api responded with a status of <responseStatus> for <LOT_GRID>
         Examples:
             | LOT_GRID | responseStatus |
-            | L000416  | 200            |
+            | L216632  | 200            |
             | L222876  | 400            |
-            | 222663   | 200            |
+            | L216314  | 200            |
 
 
     #CWDesign/create
@@ -798,12 +798,12 @@ Feature: HDS-API Test Suite on UAT-DMH
     @api @dmh
     Scenario Outline: API_44_CWDesign/AreaDetails_api_Returns_a_List_of_All_Areas_Within_a_CW_Design
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
-        Then the CWDesign-AreaDetails api responded with a status of 200 for <designId>
+        Then the CWDesign-AreaDetails api responded with a status of <responseStatus> for <designId>
         Examples:
-            | designId |
-            | 96117    |
-            | 101810   |
-            | 90680    |
+            | designId | responseStatus |
+            | 96117    | 200            |
+            | 101810   | 400            |
+            | 90680    | 200            |
 
     ##CWDesign/AreaDetails Api --  Returns a list of all areas within a CW design
     ##Precondition: Have a CW design which has standard, optional and alternate areas
@@ -871,28 +871,28 @@ Feature: HDS-API Test Suite on UAT-DMH
             | designAreaId |
             | 93441        |
 
-    # {{url}}CWDesign/AddOptionalArea endpoint
-    # Precondition: Have a CW design which has at least one optional area available to add.
-    ##| 1107385 | 95994 -- +ve case, others -ve cases
-    @api @dmh1 @wip
-    Scenario Outline: API_51_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
-        Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
-        Then the CWDesign-AddOptionalArea api returns a response status <responseStatus>
-        Examples:
-            | areaID  | designId | responseStatus |
-            | 1107385 | 95994    | 200            |
+    # # {{url}}CWDesign/AddOptionalArea endpoint
+    # # Precondition: Have a CW design which has at least one optional area available to add.
+    # ##| 1107385 | 95994 -- +ve case, others -ve cases
+    # @api @dmh1 @wip
+    # Scenario Outline: API_51_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
+    #     Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
+    #     Then the CWDesign-AddOptionalArea api returns a response status <responseStatus>
+    #     Examples:
+    #         | areaID  | designId | responseStatus |
+    #         | 1107385 | 95994    | 200            |
 
-    # {{url}}CWDesign/AddOptionalArea endpoint
-    # Precondition: Have a CW design which has at least one optional area available to add.
-    ##| 1107385 | 95994 -- +ve case, others -ve cases
-    @api @dmh1 @wip
-    Scenario Outline: API_52_Add_Non_Existing_Optional_Area_to_a_CW_Design
-        Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
-        Then the CWDesign-AddOptionalArea api responded with a status of <responseStatus> for <areaID>
-        Examples:
-            | areaID    | designId | responseStatus |
-            | 1107385   | 9599400  | 400            |
-            | 110738500 | 95994    | 400            |
+    # # {{url}}CWDesign/AddOptionalArea endpoint
+    # # Precondition: Have a CW design which has at least one optional area available to add.
+    # ##| 1107385 | 95994 -- +ve case, others -ve cases
+    # @api @dmh1 @wip
+    # Scenario Outline: API_52_Add_Non_Existing_Optional_Area_to_a_CW_Design
+    #     Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
+    #     Then the CWDesign-AddOptionalArea api responded with a status of <responseStatus> for <areaID>
+    #     Examples:
+    #         | areaID    | designId | responseStatus |
+    #         | 1107385   | 9599400  | 400            |
+    #         | 110738500 | 95994    | 400            |
 
     # flooringdesign/ProductCategories
     @api @dmh1

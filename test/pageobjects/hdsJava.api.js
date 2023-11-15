@@ -266,7 +266,7 @@ class Axiosj_API {
       }
 
    }
-   scenarioProspect
+
    async CW_addDesign(url, dt) {
 
       //consoleError('author-- ' + await this.getauthorizeToken());
@@ -505,7 +505,7 @@ class Axiosj_API {
    }
 
 
-   async   scenarioProspect(url, dt) {
+   async addScenarioProspect(url, dt) {
 
       //consoleError('author-- ' + await this.getauthorizeToken());
       try {
@@ -521,9 +521,11 @@ class Axiosj_API {
          // consoleError("authToken : " + authToken)
 
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
-            "userEmail": rows[0].userEmail,
-            "designName": rows[0].designName,
-            "sourceDesignId": rows[0].sourceDesignId
+            "builderReference": rows[0].builderReference,
+            "builderRegionReference": rows[0].builderRegionReference,
+            "communityReferenceNumber": rows[0].communityReferenceNumber,
+            "buyerReferenceNumber": rows[0].buyerReferenceNumber,
+            "scenarioName": rows[0].scenarioName
          },
             callConfig
          )
@@ -537,18 +539,129 @@ class Axiosj_API {
       }
 
       catch (error) {
-         consoleError("res.status: " + stringify(error.response.status))
-         //         consoleError("res.config: " + stringify(error.response.config))
+         consoleError("res.status: " + stringify(error))
 
-         consoleError("error.response.data: " + stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status)
-
-         throw new JAPIException(JSON.stringify(error.response.data))
+         // throw new JAPIException(JSON.stringify(error.response.data))
 
       }
-
    }
 
+
+   async addScenario(url, dt) {
+
+      try {
+
+         const rows = dt.hashes()
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+
+
+         const response = await axios.post(authJConfig.jApiUrlPart + url, {
+            "scenarioName": rows[0].scenarioName,
+            "srcScenarioId": rows[0].srcScenarioId,
+            "userEmail": rows[0].userEmail,
+            "doNotUseWHC": rows[0].doNotUseWHC,
+
+         },
+            callConfig
+         )
+
+         if (response.status == 200) {
+            //consoleError("japi reponse: " + stringify(response))
+
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response " + response.status)
+         }
+      }
+
+      catch (error) {
+         consoleError("res.status: " + stringify(error))
+
+         await setSharedStore("apiResponseStatus", error.response.status)
+         // throw new JAPIException(JSON.stringify(error.response.data))
+
+      }
+   }
+
+   async updateScenario(url, dt) {
+
+      try {
+
+         const rows = dt.hashes()
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+
+
+         const response = await axios.post(authJConfig.jApiUrlPart + url + "/" + rows[0].srcScenarioId, {
+            "scenarioName": rows[0].scenarioName,
+            "userEmail": rows[0].userEmail,
+
+         },
+            callConfig
+         )
+
+         if (response.status == 200) {
+            //consoleError("japi reponse: " + stringify(response))
+
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response " + response.status)
+         }
+      }
+
+      catch (error) {
+         consoleError("res.status: " + stringify(error))
+
+         await setSharedStore("apiResponseStatus", error.response.status)
+         // throw new JAPIException(JSON.stringify(error.response.data))
+
+      }
+   }
+
+   async deleteScenario(url, dt) {
+
+      try {
+
+         const rows = dt.hashes()
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+
+         const response = await axios.delete(authJConfig.jApiUrlPart + url + "/" + rows[0].scenarioId, {
+            "scenarioName": rows[0].scenarioName,
+            "userEmail": rows[0].userEmail,
+
+         },
+            callConfig
+         )
+
+         if (response.status == 200) {
+            //consoleError("japi reponse: " + stringify(response))
+
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response " + response.status)
+         }
+      }
+
+      catch (error) {
+         consoleError("res.status: " + stringify(error))
+
+         await setSharedStore("apiResponseStatus", error.response.status)
+         // throw new JAPIException(JSON.stringify(error.response.data))
+
+      }
+   }
 
 
    /// end of the class

@@ -1770,9 +1770,13 @@ export default {
     get vendorProductLoc() {
         return (`(//span[@data-bind='text: VendorName'][normalize-space()='xx'])[1]`)  // xx to be replaced
     },
-    get readyforBuyersRadioButton2() {
+    get notReadyforBuyersRadioButton2() {
         return $(`#_ctl0_body_ReadyforBuyersRadioButton2`)
     },
+    get readyforBuyersRadioButton1() {
+        return $(`#_ctl0_body_ReadyforBuyersRadioButton1`)
+    },
+
     get cboBuilder() {
         return $(`#cboBuilder`)
     },

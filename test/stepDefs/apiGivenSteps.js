@@ -395,8 +395,27 @@ Given(/^make a call to CW_UpdateDesign api to update a CW design (.+) with desig
 
 })
 
-Given(/^make a call to scenario_prospect api with given attributes$/, async function (dt) {
+Given(/^make a call to flooring-scenario_prospect api with given attributes$/, async function (dt) {
 
-    await jApiPage.scenarioProspect('scenario/prospect', dt)
+    await jApiPage.addScenarioProspect('flooring-scenario/prospect', dt)
 
 })
+
+Given(/^make a call to scenario api with given attributes to add a scenario$/, async function (dt) {
+
+    await jApiPage.addScenario('scenario', dt)
+
+})
+
+Given(/^make a call to scenario api modify a scenario with given attributes$/, async function (dt) {
+
+    await jApiPage.updateScenario('scenario', dt)
+
+})
+
+Given(/^make a call to scenario api to Delete a scenario$/, async function (dt) {
+
+    await jApiPage.deleteScenario('scenario', dt)
+
+})
+

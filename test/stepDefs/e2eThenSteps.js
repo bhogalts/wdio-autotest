@@ -249,6 +249,10 @@ Then(/^validate Community Ready for Buyers Status is set to Not Ready$/, async (
   await homePage.radioButtonChecked()
 })
 
+Then(/^validate Community Ready for Buyers Status is Ready$/, async () => {
+  await homePage.BuyerReadyRdBtnChecked()
+})
+
 Then(/^Builder HDS name field is Disabled$/, async () => {
   await homePage.validateIfDisabled()
 })

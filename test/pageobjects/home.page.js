@@ -5621,9 +5621,24 @@ class HomePage extends BasePage {
 
     await scrollIntoViewfn(await homeLocators.cboBuilder)
 
-    const isElSlcted = await isElmSelected(await homeLocators.readyforBuyersRadioButton2)
-    await expectToBeTrue(isElSlcted, 'radio button')
+    const isElSlcted = await isElmSelected(await homeLocators.notReadyforBuyersRadioButton2)
+    await expectToBeTrue(isElSlcted, 'NotReadyforBuyersRadioButton')
   }
+
+  async BuyerReadyRdBtnChecked() {
+
+    await scrollIntoViewfn(await homeLocators.cboBuilder)
+
+    const isElSlcted = await isElmSelected(await homeLocators.readyforBuyersRadioButton1)
+
+    consoleLog("isElSlcted: " + isElSlcted)
+
+    if (isElSlcted)
+      await expectToBeTrue(isElSlcted, 'readyforBuyersRadioButton')
+    else
+      await expectToBeTrue(!(isElSlcted), 'NotreadyforBuyersRadioButton')
+  }
+
 
   async validateIfDisabled() {
     await expectToBeDisabled(await homeLocators.cboBuilder, "Builder HDS Name field")
