@@ -47,7 +47,7 @@ Feature: HDS-API Test Suite on QA env
         Then open new apitest community created using hds-api
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03_Create a buyer on a Floorplan-BRN
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -780,11 +780,11 @@ Feature: HDS-API Test Suite on QA env
             | 222663   | 400            |
 
     #CWDesign/create
-    @api @dmh
+    @api @dmh @wip1
     Scenario Outline: API_37_Creates_a_New_CW_design_for_An_Existing_Buyer
-        Given Creates a new CW design for an existing buyer using hds api with the given attributes
-            | buyerBuilderReferenceNumber | DesignName   |
-            | BRN222313                   | CW DSJul1601 |
+        Given create a new CW design for an existing buyer using hds api with the given attributes
+            | buyerBuilderReferenceNumber | DesignName             |
+            | BRN222313                   | CW_DSJul1601_BRN222313 |
         Then the CWDesign-create api returns a response status 200
 
     ##CWDesign/AreaDetails Api --  Returns a list of all areas within a CW design
@@ -850,7 +850,7 @@ Feature: HDS-API Test Suite on QA env
             | 93448        |
 
     # CWArea/OptionalZones
-    @api @dmh
+    @api @dmh @wip
     Scenario Outline: API_43_CWArea/OptionalZones_Get_DTOs-Mix_of_Active_and_Inactive_Alternate_Area_DTOs
         Given CWDesign-OptionalZones api is called to get a list of mix of active and inactive DTOs for the area <designAreaId>
         Then the CWDesign-OptionalZones api returns a response status 200
@@ -1053,8 +1053,7 @@ Feature: HDS-API Test Suite on QA env
         Examples:
             | jobId  | responseStatus |
             | 99215  | 200            |
-            | 234234 | 400            |
             | 96139  | 200            |
-
+            | 234234 | 400            |
 
 

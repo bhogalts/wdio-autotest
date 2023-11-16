@@ -771,7 +771,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | L216632  | 107556   | 2                 |
         Then the quote-QuotabilityValidation api returns a response status 200
 
-    @api @dmh @wip1
+    @api @dmh @wip
     #Quote/ServiceOfferings
     Scenario Outline: API_42_Quote/ServiceOfferings_api-Returns_Allowed_Service_Offerings_for_a_Buyer_for_Which_Quote_Can_Be_Created
         Given Quote_ServiceOfferings api is called to receive service offerings for lot_grid <LOT_GRID> of a buyer for which quote can be created
@@ -782,13 +782,13 @@ Feature: HDS-API Test Suite on UAT-DMH
             | L222876  | 400            |
             | L216314  | 200            |
 
-
+    # buyerBuilderReferenceNumber is same builderBuyerReferenceNumber
     #CWDesign/create
-    @api @dmh
+    @api @dmh @wip
     Scenario Outline: API_43_Creates_a_New_CW_design_for_An_Existing_Buyer
-        Given Creates a new CW design for an existing buyer using hds api with the given attributes
+        Given create a new CW design for an existing buyer using hds api with the given attributes
             | buyerBuilderReferenceNumber | DesignName   |
-            | BRN222313                   | CW DSJul1601 |
+            | BYR2023111619               | CW DSJul1601 | 
         Then the CWDesign-create api returns a response status 200
 
     ##CWDesign/AreaDetails Api --  Returns a list of all areas within a CW design
@@ -929,7 +929,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | 96117    | 6587           | false      |
 
     # floorplan/reversible
-    @api @dmh1 @wip
+    @api @dmh1 @wip1
     Scenario Outline: API_56_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "reversible"
         Then the Floorplan-reversible api returns a response status 200
@@ -938,16 +938,16 @@ Feature: HDS-API Test Suite on UAT-DMH
             | FP00083        |
 
     # floorplan/reversible
-    @api @dmh1 @wip
+    @api @dmh1 @wip1
     Scenario Outline: API_57_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Non_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
         Then the Floorplan-reversible api returns a response status 200
         Examples:
             | floorplan_GRID |
-            | FP00073        |
+            | FP00001        |
 
     # floorplan/reversible
-    @api @dmh1 @wip
+    @api @dmh1 @wip1
     Scenario Outline: API_58_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Non-Existing_Floorplan
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
         Then the Floorplan-reversible api returns a response status 500

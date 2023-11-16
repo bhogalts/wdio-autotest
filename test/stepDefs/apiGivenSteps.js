@@ -312,7 +312,7 @@ Given(/^CWDesign-AddOptionalArea api is called to Add Optional Area Id (.+) to a
 
 })
 
-Given(/^Creates a new CW design for an existing buyer using hds api with the given attributes$/, async function (dt) {
+Given(/^create a new CW design for an existing buyer using hds api with the given attributes$/, async function (dt) {
 
     await apiPage.CW_DesignCreate('CWDesign/create', dt)
 
