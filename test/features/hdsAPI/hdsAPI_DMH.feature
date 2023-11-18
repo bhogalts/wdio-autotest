@@ -788,7 +788,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     Scenario Outline: API_43_Creates_a_New_CW_design_for_An_Existing_Buyer
         Given create a new CW design for an existing buyer using hds api with the given attributes
             | buyerBuilderReferenceNumber | DesignName   |
-            | BYR2023111619               | CW DSJul1601 | 
+            | BYR2023111619               | CW DSJul1601 |
         Then the CWDesign-create api returns a response status 200
 
     ##CWDesign/AreaDetails Api --  Returns a list of all areas within a CW design
@@ -929,7 +929,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | 96117    | 6587           | false      |
 
     # floorplan/reversible
-    @api @dmh1 @wip1
+    @api @dmh1 @wip
     Scenario Outline: API_56_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "reversible"
         Then the Floorplan-reversible api returns a response status 200
@@ -938,7 +938,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | FP00083        |
 
     # floorplan/reversible
-    @api @dmh1 @wip1
+    @api @dmh1 @wip
     Scenario Outline: API_57_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Non_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
         Then the Floorplan-reversible api returns a response status 200
@@ -947,7 +947,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | FP00001        |
 
     # floorplan/reversible
-    @api @dmh1 @wip1
+    @api @dmh1 @wip
     Scenario Outline: API_58_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Non-Existing_Floorplan
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
         Then the Floorplan-reversible api returns a response status 500
@@ -966,9 +966,9 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then validate the reverse plan flag is turned <reversePlanFlag> for the buyer with job_Id <jobId>
         Examples:
             | lotGRID | reversePlanFlag | jobId  |
-            | L000481 | true            | 201843 |
-    #| 115776 | true           | 96950 |
-    #| 115777 | true           | 96951 |
+            | L209478 | true            | 193122 |
+    # | L204846 | true            | 193122 |
+
 
     # buyer/reverse-plan
     @api @dmh1 @wip
@@ -981,16 +981,18 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then validate the reverse plan flag is turned <reversePlanFlag> for the buyer with job_Id <jobId>
         Examples:
             | lotGRID | reversePlanFlag | jobId  |
-            | L000481 | false           | 201843 |
+            | L209478 | false           | 193122 |
 
     # # buyer/reverse-plan
-    @api @dmh1 @wip
+    # 199559 L002343
+    # 199572   L002332
+    @api @dmh1 @wip1
     Scenario Outline: API_61_buyer/reverse-plan_api_to_Turn_the_"Reverse_Plan"_Flag_for_a_buyer_with_a_Non-Reversible_Floorplan
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 500 for lot_grid <lotGRID>
         Examples:
             | lotGRID | reversePlanFlag | jobId  |
-            | 135276  | true            | 117710 |
+            | L002335 | true            | 199562 |
 
     # {{apiURL}}cwdesign/crossrounding?designId=99215  95186 101923
     @api @dmh1 @wip

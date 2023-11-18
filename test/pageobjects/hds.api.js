@@ -628,7 +628,6 @@ class AxiosAPI {
       else
          await markAPITestFailed("api response status: " + status + ' | ' + await getSharedStore('apiResponseStatus'))
 
-
    }
 
    async expectedAPIResponseStatus(api, status = 200) {
@@ -1950,7 +1949,7 @@ class AxiosAPI {
    }
 
 
-   async buyer_reversePlan(url = 'buyer/reverse-plan', lotGrid, reversePlanFlag) {
+   async buyer_reversePlan(url = 'buyer/reverse-plan', lotGrid, reversePlanFlag, expectedError = false) {
       try {
          // const rows = dt.hashes();
 
@@ -1985,7 +1984,8 @@ class AxiosAPI {
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
 
-         throw new APIException(error.response.status);
+         if (!expectedError)  // not to be executed if expected status is 500
+            throw new APIException(error.response.status);
       }
 
    }

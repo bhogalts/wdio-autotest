@@ -336,8 +336,8 @@ Given(/^Floorplan-reversible api is called to get reversible status for a floorp
 })
 
 Given(/^buyer-reverse-plan API is called to turn the Reverse-Plan flag (.+) for the buyer with lot_grid (.+)$/, async function (reversePlanFlag, lotGrid) {
-
-    await apiPage.buyer_reversePlan('buyer/reverse-plan', lotGrid, reversePlanFlag)
+    const expectedError = true;
+    await apiPage.buyer_reversePlan('buyer/reverse-plan', lotGrid, reversePlanFlag, expectedError)
 
 })
 

@@ -780,7 +780,7 @@ Feature: HDS-API Test Suite on QA env
             | 222663   | 400            |
 
     #CWDesign/create
-    @api @dmh @wip1
+    @api @dmh @wip
     Scenario Outline: API_37_Creates_a_New_CW_design_for_An_Existing_Buyer
         Given create a new CW design for an existing buyer using hds api with the given attributes
             | buyerBuilderReferenceNumber | DesignName             |
@@ -981,13 +981,14 @@ Feature: HDS-API Test Suite on QA env
             | L000481 | false           | 201843 |
 
     # # buyer/reverse-plan
-    @api @dmh1 @wip
+    @api @dmh1 @wip1
     Scenario Outline: API_55_buyer/reverse-plan_api_to_Turn_the_"Reverse_Plan"_Flag_for_a_buyer_with_a_Non-Reversible_Floorplan
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 500 for lot_grid <lotGRID>
         Examples:
             | lotGRID | reversePlanFlag | jobId  |
-            | L135276 | true            | 117710 |
+            | L223685 | true            | 207148 |
+    # |L223680 |true | 207146|
 
     # {{apiURL}}cwdesign/crossrounding?designId=99215  95186 101923
     @api @dmh1 @wip
