@@ -1,5 +1,5 @@
 import { config } from '../../wdio.conf';
-import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeNotEmpty, expectToBeTrue, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
@@ -238,7 +238,7 @@ class Axiosj_API {
 
    async CW_getDesign(url, designId, areaUpgradeAmount = '') {
 
-      //const rows = dt.dashes()
+      //const rows = dt.hashes()
       //   {{HDS_API_URL}}/hds/api/v1/cw/design/{{designId}}
       try {
          const response = await axios.get(authJConfig.jApiUrlPart + url + "/" + designId, {
@@ -291,7 +291,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            //consoleError("japi reponse: " + stringify(response))
+            //consoleError("japi response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status)
@@ -452,7 +452,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            //consoleError("japi reponse: " + stringify(response))
+            //consoleError("japi response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status)
@@ -531,7 +531,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            //consoleError("japi reponse: " + stringify(response))
+            //consoleError("japi response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status)
@@ -572,7 +572,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            //consoleError("japi reponse: " + stringify(response))
+            //consoleError("japi response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status)
@@ -610,7 +610,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            //consoleError("japi reponse: " + stringify(response))
+            //consoleError("japi response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status)
@@ -626,7 +626,302 @@ class Axiosj_API {
       }
    }
 
-   async deleteScenario(url, dt) {
+   async createLot(url = "lot", dt) {
+
+      try {
+
+         const rows = dt.hashes()
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+
+         const lotNum = getDateCurrent() + randomNum(10000, 1000)
+         const builderReferenceNumber = rows[0].builderReferenceNumber + lotNum;
+
+         const response = await axios.post(authJConfig.jApiUrlPart + url, {
+
+            "address": {
+               "streetAddress": "23 Sierra Nevada Road",
+               "city": "Mammoth Lakes",
+               "state": "CA",
+               "zipCode": "93546",
+               "country": "USA"
+            },
+            "lotNumber": lotNum, // 1700479988
+            "builderReferenceNumber": builderReferenceNumber, // WBPEUP01700479988
+            "communityLotTypeID": 6,
+            "builderCommunityReferenceNumber": "64690000",
+            "globalBuilderReference": "Toll Brothers",
+            "globalBuilderRegion": "NVR"
+
+         },
+            callConfig
+         )
+
+         consoleError(url + " response: " + JSON.stringify(response.data))
+
+         if (response.status === 200) {
+            await setSharedStore("lotBuilderRefNumber", builderReferenceNumber)
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber)
+         }
+         else
+            await markAPITestFailed(url + " api success response " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber)
+      }
+
+      catch (error) {
+         //consoleError(url + " res.data: " + stringify(error))
+         error = JSON.parse(JSON.stringify(error))
+
+         await setSharedStore("apiResponseStatus", error.status)
+         throw new JAPIException(JSON.stringify(error.message))
+
+      }
+   }
+
+   async createBuyer(url = 'user', dt) {
+
+      try {
+
+         consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
+         const rows = dt.hashes()
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+         const randnum = randomNum();
+         const buyerEmailID = randnum + "autotestan@sogetthis.com"
+
+         const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderRefNumber;
+
+         const response = await axios.post(authJConfig.jApiUrlPart + url, {
+
+            "firstName": "Home",
+            "lastName": "Buyerr4",
+            "email": buyerEmailID,
+            "login": buyerEmailID,
+            "phoneNumber": "919-801-4" + randnum,
+            "address": {
+               "streetAddress": randnum + " Sierra Nevada Road",
+               "city": "Mammoth Lakes",
+               "state": "California",
+               "zipCode": "93546"
+            },
+            "userType": rows[0].userType, //"HomeBuyer",
+            "applications": [
+               "Apollo"
+            ],
+            "role": rows[0].userType, //"HomeBuyer",
+            "buyerInfo": {
+               "builderGRID": "Toll Brothers",
+               "builderRegion": "NVR",
+               "designerEmail": "",
+               "floorPlanNumber": "32Y44",
+               "buyerInfoType": "Home Buyer",
+               "designCompletionDate": rows[0].designCompletionDate,
+               "price": "4567890",
+               "communityNumber": rows[0].communityNumber, //"64690000",
+               "lotBuilderRefNumber": lotRefNo //"WBPEUP01700151803"
+            },
+            "active": true,
+            "reactivateBuyer": false
+         },
+            callConfig
+         )
+         consoleError(url + " api response: " + stringify(response))
+
+         //consoleError(url + " response: " + (response.status))
+
+         if (response.status === 200) {
+            consoleError(url + " reponse.data: " + JSON.stringify(response.data))
+            await setSharedStore("buyerEmailID", buyerEmailID)
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response " + response.status + " | hdsJobId: " + (response.data).hdsJobId + " | buyerEmailID: " + buyerEmailID)
+         }
+         else {
+            await markAPITestFailed(url + " api success response " + response.status + " | hdsJobId: " + (response.data).hdsJobId + " | buyerEmailID: " + buyerEmailID)
+         }
+      }
+
+      catch (error) {
+         consoleError("error.res: " + JSON.stringify(error))
+         consoleError("error.code: " + error["message"])
+
+         error = JSON.parse(JSON.stringify(error))
+
+         await markAPITestFailed(url + " api " + JSON.stringify(error.message) + " | " + (error["code"]))
+
+         await setSharedStore("apiResponseStatus", JSON.stringify(error["status"]))
+
+         // throw new JAPIException(JSON.stringify(error.message))
+
+      }
+   }
+
+   async createFlooringScenario(url = 'user/flooring-scenario', dt) {
+
+      try {
+
+         consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
+
+         const rows = dt.hashes()
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+         const randnum = randomNum();
+
+         const buyerEmailID = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : randnum + "autotestan@sogetthis.com";
+
+         const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderRefNumber;
+
+         const response = await axios.post(authJConfig.jApiUrlPart + url, {
+
+            "email": buyerEmailID,//"viswanath.palutla+home.buyerr4@ilginc.com",
+
+            "buyerInfo": {
+               "builderGRID": "Toll Brothers",
+               "builderRegion": "NVR",
+               "designerEmail": "",
+               "floorPlanNumber": "32Y44",
+               "buyerInfoType": "Home Buyer",
+               "designCompletionDate": rows[0].designCompletionDate,
+               "price": "4567890",
+               "communityNumber": rows[0].communityNumber, //"64690000",
+               "lotBuilderRefNumber": lotRefNo //"WBPEUP01700151803"
+            },
+            "designScenario": {
+               "flooringScenario": {
+                  "designerEmail": "",
+                  "comment": "",
+                  "scenarioName": "autoTestScenario " + randnum,
+                  "effectiveDate": "2023-10-06T14:14:00",
+                  "effectiveDateType": "custom",
+                  "alternateRoomSelections": [
+                     "189441",
+                     "189443"
+                  ],
+                  "optionalRoomSelections": [
+                     "928979",
+                     "928978"
+                  ]
+               }
+            }
+         },
+            callConfig
+         )
+         //consoleError(url + " response: " + stringify(response))
+
+         consoleError(url + " response: " + (response.status))
+
+         if (response.status === 200) {
+            consoleError(url + " reponse.data: " + JSON.stringify(response.data))
+            await setSharedStore("scenarioId", JSON.stringify(response.data).scenarioId)
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response " + response.status + " | scenarioId: " + (response.data).scenarioId + " | buyerEmailID: " + buyerEmailID)
+
+         }
+         else {
+            await markAPITestFailed(url + " api success response " + response.status + " | scenarioId: " + (response.data).scenarioId + " | buyerEmailID: " + buyerEmailID)
+         }
+
+      }
+      catch (error) {
+
+         error = JSON.parse(JSON.stringify(error))
+         await markAPITestFailed(url + " api " + JSON.stringify(error.message) + " | " + error["code"])
+
+         await setSharedStore("apiResponseStatus", 500)
+
+         throw new JAPIException(JSON.stringify(error.message))
+      }
+   }
+
+   async createCWScenario(url = 'user/cw-design-scenario', dt) {
+
+      try {
+
+         consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
+
+         const rows = dt.hashes()
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+         const randnum = randomNum();
+
+         const buyerEmailID = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : randnum + "autotestan@sogetthis.com";
+
+         const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderRefNumber;
+
+         const response = await axios.post(authJConfig.jApiUrlPart + url, {
+
+            "email": buyerEmailID,//"viswanath.palutla+home.buyerr4@ilginc.com",
+
+            "buyerInfo": {
+               "builderGRID": "Toll Brothers",
+               "builderRegion": "NVR",
+               "designerEmail": "",
+               "floorPlanNumber": "32Y44",
+               "buyerInfoType": "Home Buyer",
+               "designCompletionDate": rows[0].designCompletionDate,
+               "price": "4567890",
+               "communityNumber": rows[0].communityNumber, //"64690000",
+               "lotBuilderRefNumber": lotRefNo //"WBPEUP01700151803"
+            },
+
+            "designScenario": {
+               "flooringScenario": {
+                  "designerEmail": "",
+                  "comment": "",
+                  "scenarioName": "autoTestScenario " + randnum,
+                  "effectiveDate": "2023-11-21T14:14:00",
+                  "effectiveDateType": "custom"
+               }
+            }
+         },
+            callConfig
+         )
+         //consoleError(url + " response: " + stringify(response))
+
+         consoleError(url + " response: " + (response.status))
+
+         if (response.status === 200) {
+            consoleError(url + " reponse.data: " + JSON.stringify(response.data))
+            await setSharedStore("scenarioId", JSON.stringify(response.data).scenarioId)
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response " + response.status + "  | scenarioId: " + (response.data).scenarioId + " | buyerEmailID: " + buyerEmailID)
+
+         }
+         else {
+            await markAPITestFailed(url + " api success response " + response.status + " | scenarioId: " + (response.data).scenarioId)
+         }
+
+      }
+      catch (error) {
+         error = JSON.parse(JSON.stringify(error))
+
+         consoleError("error.res: " + JSON.stringify(error))
+         consoleError("error.code: " + error["message"])
+         await markAPITestFailed(url + " api " + JSON.stringify(error.message) + " | " + error["code"])
+
+         await setSharedStore("apiResponseStatus", error.status)
+
+         throw new JAPIException(JSON.stringify(error.message))
+      }
+   }
+
+
+   async deleteScenario(url = "scenario", dt) {
 
       try {
 
@@ -647,7 +942,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            //consoleError("japi reponse: " + stringify(response))
+            //consoleError("japi response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status)
@@ -657,10 +952,49 @@ class Axiosj_API {
       catch (error) {
          consoleError("res.status: " + stringify(error))
 
-         await setSharedStore("apiResponseStatus", error.response.status)
+         await setSharedStore("apiResponseStatus", error.status)
          // throw new JAPIException(JSON.stringify(error.response.data))
 
       }
+   }
+
+   async userDesignScenario(url, dt) {
+
+      const rows = dt.hashes()
+
+      try {
+         const response = await axios.get(authJConfig.jApiUrlPart + rows[0].buyerEmail + "/" + url, {
+            params: {
+
+               "lotBuilderReferenceNumber": rows[0].lotBuilderReferenceNumber,
+               "communityBuilderReferenceNumber": rows[0].communityBuilderReferenceNumber,//"WBPEUP0000",
+               "builderRegion": "NVR",
+               "builderReference": "Toll Brothers"
+
+            },
+         }, {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+
+            if (areaUpgradeAmount) {
+               consoleLog("areaUpgradeAmount: " + areaUpgradeAmount)
+               // await expectToContainTextFF(JSON.stringify(response.data), areaUpgradeAmount)
+            }
+         }
+      }
+
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         throw new JAPIException(JSON.stringify(error))
+
+      }
+
    }
 
 

@@ -550,9 +550,8 @@ module.exports = {
                 allureReporter.addStep(elementLabel, await getScreenshot(), 'failed');
             allureReporter.addStep(elementLabel, '', 'failed');
         } catch (error) {
-            allureReporter.addStep("error: " + error.message, await getScreenshot(), 'failed');
+            allureReporter.addStep(elementLabel + " | error: " + error.message, await getScreenshot(), 'failed');
             // throw new ElementNotFoundError('error: ' + error.message)
-
         }
     },
     markAPITestPassed: async function (elementLabel = '') {
@@ -664,7 +663,7 @@ module.exports = {
     expectToBeTrue: async function (boolVal, elmLabel = '') {
         try {
             chaiExpect(boolVal).to.true;
-            allureReporter.addStep(boolVal + ' ' + elmLabel +' validated to \'true\'', await getScreenshot(), 'passed');
+            allureReporter.addStep(boolVal + ' ' + elmLabel + ' validated to \'true\'', await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep(boolVal + ' | error.message: ' + error.message, await getScreenshot(), 'failed');
             throw new ElementNotFoundError('error: ' + error.message)

@@ -5,7 +5,7 @@ import buyersReportsPage from "../pageobjects/buyers.reports.page";
 import HomePage from "../pageobjects/home.page";
 import quotePage from '../pageobjects/quote.page'
 
-import data from "../../test/utility/appData";
+//import data from "../../test/utility/appData";
 
 
 Then(/^The appropriate settings pertaining to the (.+) should be validated$/, async function (subscriber) {
@@ -542,7 +542,7 @@ When(/^Commission Forms page link under Accounting Menu is clicked$/, async func
 })
 
 Then(/^the Commission Forms list page under Accounting menu is loaded$/, async function () {
-    await HomePage.expectPageTitle( 'HDS (QA) - Commission Forms - HDS')
+    await HomePage.expectPageTitle('HDS (QA) - Commission Forms - HDS')
 })
 When(/^the Open button for the first Commission form listed in the commission forms list page is clicked$/, async function () {
     await HomePage.clickingOnOpenButtonInCommissionForms();
@@ -1391,6 +1391,11 @@ Given(/^clicked Expand All Rooms button in the community CW structure page$/, as
 Given(/^clicked Kitchen room expand button in the community CW structure page$/, async function () {
     await HomePage.clickOnKitchenRoomExpandBtn();
 })
+
+Given(/^clicked bath room expand button in the community CW structure page$/, async function () {
+    await HomePage.clickOnBathRoomExpandBtn();
+})
+
 Given(/^clicked Entry room expand button in the community CW structure page$/, async function () {
     await HomePage.clickOnRoomExpandBtn();
 })

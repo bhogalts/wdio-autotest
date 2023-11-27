@@ -681,7 +681,9 @@ export default {
     get CWStructurebtn() { return $("(//a[contains(text(),'Structure')])[1]") },
     get CWStructureKitchenbtn() { return $("(//span[@class='glyphicon glyphicon-chevron-right'])[3]") },
     get CWStructure2ndbtn() { return $("(//span[@class='glyphicon glyphicon-chevron-right'])[2]") },
-    
+    get CWStructureBathBtn() { return $("(//span[@class='glyphicon glyphicon-chevron-right'])[9]") },
+
+
     get CWstructureAreaName() { return ("(//input[@placeholder='Name'])[xx]") }, // no $
     get CWstructureAreaName3() { return $("(//input[@placeholder='Name'])[3]") },  // last kitchen area
 
@@ -711,7 +713,7 @@ export default {
 
     get prodZone01dd() { return $("(//select[contains(@data-bind,'')])[6]") },
     get prodZone03dd() { return $("(//select[contains(@data-bind,'')])[3]") },
-    
+
     get selectGroutBtn() { return $("//button[normalize-space()='Select Grout']") },
     get groutSearchButton() { return $("#grout-search-button") },
     get GroutSelection() { return $("div[id='modalGroutSelection'] div[class='modal-body'] button:nth-child(1)") },  // click second grout colour   

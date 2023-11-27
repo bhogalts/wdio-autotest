@@ -2842,7 +2842,7 @@ class HomePage extends BasePage {
   }
 
   async validateSearchFilterProductsIsDisplayedForStyleName() {
-    await assertTextPresentOnElement(await this.styleNameCoumnInTable, (await this.getData())["stylename"])
+    await assertTextPresentOnElement((await this.styleNameCoumnInTable).toLowerCase(), (await this.getData())["stylename"])
   }
 
   async setValueToVendorTextBox() {
@@ -3916,7 +3916,7 @@ class HomePage extends BasePage {
     await waitAndClick(await commLocator.CWStructureKitchenbtn, "CWStructure Kitchenbtn");
     await waitForDisappear(await commLocator.LoadingGif);
 
-    if (await waitExtraForDisplay(await commLocator.CWstructureAreaName3, 'CWstructureAreaName', EXTRA_WAIT_FOR_TIMEOUT)) {
+    if (await waitExtraForDisplay(await commLocator.CWstructureAreaName3, 'CWstructureAreaName', EXTRA_WAIT_FOR_TIMEOUT / 2)) {
       await setSharedStore("CWstructureAreaName", (commLocator.CWstructureAreaName).length);  /// 4
       await setSharedStore("CW_Takeofftypedescription", (await commLocator.CW_Takeofftypedescription).length);
       for (let i = 1; i <= 3; i++) {
@@ -3928,8 +3928,8 @@ class HomePage extends BasePage {
       await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
       await acceptTheAlert();
     } else {
-      await markTestFailed(`'CWStructure page not loded in (ms) 2 * ${EXTRA_WAIT_FOR_TIMEOUT}`)
-      console.log('CWStructure page not loded in (ms)', 2 * EXTRA_WAIT_FOR_TIMEOUT);
+      await markTestFailed(`'CWStructure page not loded in (ms) ${EXTRA_WAIT_FOR_TIMEOUT}`)
+      //console.log('CWStructure page not loded in (ms)', EXTRA_WAIT_FOR_TIMEOUT);
     }
 
   }
@@ -3943,7 +3943,7 @@ class HomePage extends BasePage {
     await waitAndClick(await commLocator.CWStructureKitchenbtn, "CWStructureKitchenbtn")
     await waitForDisappear(await commLocator.LoadingGif);
 
-    if (await waitExtraForDisplay(await commLocator.CWstructureAreaName3, 'CWstructureAreaName', EXTRA_WAIT_FOR_TIMEOUT)) {
+    if (await waitExtraForDisplay(await commLocator.CWstructureAreaName3, 'CWstructureAreaName', EXTRA_WAIT_FOR_TIMEOUT / 2)) {
 
       await expectToBeEqual((await commLocator.CWstructureAreaName).length, await browser.sharedStore.get('CWstructureAreaName'))
       await expectToBeEqual((await commLocator.CW_Takeofftypedescription).length, await browser.sharedStore.get('CW_Takeofftypedescription'))
@@ -3958,8 +3958,8 @@ class HomePage extends BasePage {
       await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
       await acceptTheAlert();
     } else {
-      await markTestFailed(`'CWStructure page not loded in (ms) 2 * ${EXTRA_WAIT_FOR_TIMEOUT}`)
-      console.log('CWStructure page not loded in (ms)', 2 * EXTRA_WAIT_FOR_TIMEOUT);
+      await markTestFailed(`'CWStructure page not loded in (ms) ${EXTRA_WAIT_FOR_TIMEOUT}`)
+      console.log('CWStructure page not loded in (ms)', EXTRA_WAIT_FOR_TIMEOUT);
     }
 
   }
@@ -5065,17 +5065,22 @@ class HomePage extends BasePage {
     await waitForDisappear(await commLocator.LoadingGif);
   }
 
+  async clickOnBathRoomExpandBtn() {
+    await waitAndClick(await commLocator.CWStructureBathBtn, "CWStructureBathBtn")
+    await waitForDisappear(await commLocator.LoadingGif);
+  }
+
   async clickingOnCopyBtnAreaInCWStructre() {
     //await waitForDisappear(await homeLocators.LoadingGif)
     await pauseBrowser(4000);  /// reqd 
     await waitForDisappear(await this.isProcessingdiv);
-    await pauseBrowser(500);
+    await pauseBrowser(1000);
     await waitForDisappear(await this.loadingTakeOffs);
 
-    await setSharedStore("isCWareaCcopyBtnEnabled", await (await $("(//button[@title='Copy Counter & Wall Area'])[1]").isEnabled()))
+    await setSharedStore("isCWareaCcopyBtnEnabled", (await (await $("(//button[@title='Copy Counter & Wall Area'])[1]").isEnabled())))
 
     if (await (await $("(//button[@title='Copy Counter & Wall Area'])[1]").isEnabled()))
-      await waitExtraAndClick(await this.copyCWArea, "Copy CW area in CW structure", EXTRA_WAIT_FOR_TIMEOUT);
+      await waitExtraAndClick(await this.copyCWArea, "Copy CW area in CW structure", EXTRA_WAIT_FOR_TIMEOUT / 2);
     else {
       await markTestFailed("Copy CW area in CW structure is disabled")
     }
@@ -5083,6 +5088,7 @@ class HomePage extends BasePage {
   }
 
   async validateCopyAreaModalIsDisplayed() {
+    //consoleLog("isCWareaCcopyBtnEnabled is false -  CopyModalNotClicked : " + await getSharedStore("isCWareaCcopyBtnEnabled"))
     if (await getSharedStore("isCWareaCcopyBtnEnabled")) {
       await expectToBeDisplayed(await this.copyAreaModal, "Copy Area modal");
       //await this.CloseTheModal("CopyingArea")  

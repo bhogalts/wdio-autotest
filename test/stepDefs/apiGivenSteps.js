@@ -389,7 +389,7 @@ Given(/^get a CW design details for a cw design_id (.+)$/, async function (desig
 
 })
 
-Given(/^make a call to CW_UpdateDesign api to update a CW design (.+) with designRoomId (.+)$/, async function (design_id, designRoomId, areaUpgradeAmount='') {
+Given(/^make a call to CW_UpdateDesign api to update a CW design (.+) with designRoomId (.+)$/, async function (design_id, designRoomId, areaUpgradeAmount = '') {
     ////{{HDS_API_URL}}/hds/api/v1/cw/design/{{designId}}
     await jApiPage.CW_updateDesign('cw/design', design_id, designRoomId, areaUpgradeAmount)
 
@@ -418,4 +418,31 @@ Given(/^make a call to scenario api to Delete a scenario$/, async function (dt) 
     await jApiPage.deleteScenario('scenario', dt)
 
 })
+Given(/^make a request to Lot api to create a new lot for a community$/, async function (dt) {
 
+    await jApiPage.createLot('lot', dt)
+
+})
+Given(/^make a request to User api to create a new buyer on the lot$/, async function (dt) {
+
+    await jApiPage.createBuyer('user', dt)
+
+})
+
+Given(/^make a request to flooring-scenario api to create a new flooring-scenario for the buyer$/, async function (dt) {
+
+    await jApiPage.createFlooringScenario('user/flooring-scenario', dt)
+
+})
+
+Given(/^make a request to cw-design-scenario api to create a new flooring-scenario for the buyer$/, async function (dt) {
+
+    await jApiPage.createCWScenario('user/cw-design-scenario', dt)
+
+})
+
+Given(/^make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer$/, async function (dt) {
+
+    await jApiPage.userDesignScenario('design-scenario', dt)
+
+})
