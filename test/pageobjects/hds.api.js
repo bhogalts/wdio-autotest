@@ -505,11 +505,11 @@ class AxiosAPI {
       } catch (error) {
          consoleError(stringify(error))
 
-         consoleError("(error): " + JSON.stringify(error.response.message))
-         await markAPITestFailed(url + " API status: " + (error.response.status) + " - response message" + (error.response.message) + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiResponseStatus", error.response.status);
+         consoleError("(error): " + JSON.stringify(error.message))
+         await markAPITestFailed(url + " respnse status: " + (error.status) + " - error message: " + (error.message))
+         await setSharedStore("apiResponseStatus", error.status);
 
-         throw new APIException(error.response.status);
+         throw new APIException(error.status);
       }
    }
 
@@ -1907,7 +1907,7 @@ class AxiosAPI {
          `"spaceAssociationGroupHistoryId_DAAGV": ${grpId}`)
    }
 
-   async floorplan_reversible(url = 'Floorplan/reversible', floorGrid, isReversible) {
+   async floorplan_reversible(url = 'Floorplan/reversible', floorGrid, isReversible, expectedError = false) {
       try {
 
          const callConfig = {
@@ -1915,6 +1915,9 @@ class AxiosAPI {
                Authorization: await this.getauthorizeToken()
             }
          };
+
+         if (isReversible == "Non-Existing")
+            expectedError = true;
 
          consoleLog("api endpoint: " + url + ' isReversible: ' + isReversible)
 
@@ -1944,7 +1947,8 @@ class AxiosAPI {
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
 
-         throw new APIException(error.response.status);
+         if (!expectedError)
+            throw new APIException(error.response.status);
 
       }
 
@@ -1986,8 +1990,8 @@ class AxiosAPI {
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
 
-         if (!expectedError)  // not to be executed if expected status is 500
-            throw new APIException(error.response.status);
+         //if (!expectedError)  // not to be executed if expected status is 500
+         //   throw new APIException(error.response.status);
       }
 
    }

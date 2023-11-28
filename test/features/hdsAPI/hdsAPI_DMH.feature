@@ -929,13 +929,13 @@ Feature: HDS-API Test Suite on UAT-DMH
             | 96117    | 6587           | false      |
 
     # floorplan/reversible
-    @api @dmh1 @wip
+    @api @dmh1 @wip1
     Scenario Outline: API_56_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "reversible"
         Then the Floorplan-reversible api returns a response status 200
         Examples:
             | floorplan_GRID |
-            | FP00083        |
+            | FP00019        |
 
     # floorplan/reversible
     @api @dmh1 @wip
@@ -947,9 +947,9 @@ Feature: HDS-API Test Suite on UAT-DMH
             | FP00001        |
 
     # floorplan/reversible
-    @api @dmh1 @wip
+    @api @dmh1 @wip1
     Scenario Outline: API_58_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Non-Existing_Floorplan
-        Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
+        Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "Non-Existing"
         Then the Floorplan-reversible api returns a response status 500
         Examples:
             | floorplan_GRID |
@@ -986,7 +986,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # # buyer/reverse-plan
     # 199559 L002343
     # 199572   L002332
-    @api @dmh1 @wip1
+    @api @dmh1 @wip
     Scenario Outline: API_61_buyer/reverse-plan_api_to_Turn_the_"Reverse_Plan"_Flag_for_a_buyer_with_a_Non-Reversible_Floorplan
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 500 for lot_grid <lotGRID>

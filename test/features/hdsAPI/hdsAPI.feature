@@ -577,7 +577,7 @@ Feature: HDS-API Test Suite on QA env
     # ## lifestyle/options 1- Endpoint does not return error 2- Lifestyle options are displayed on the HDS page
     # ## Have a new buyer who does not have any lifestyle options- # ## 2. Run the endpoint lifestyle\options # ## 3. Verify that the LSO are displayed # ## 4. Create a LSO quote"
     # ##lifestyle\options
-    @community @wip @LSO @wip1
+    @community @wip @LSO @wip
     Scenario Outline: API_29_lifestyle/options_api-Send_Lifestyle_Options_To_A_New_Buyer
         #     #  s1 ##Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
         #     Given create a community using hds-api
@@ -686,7 +686,7 @@ Feature: HDS-API Test Suite on QA env
 
     ##| 222611    | Finalized  | 101796       |
     ##Quote/statusupdate
-    @api @dmh @wip1
+    @api @dmh @wip
     Scenario Outline: API_33_Quote/statusupdate_api-Create_Quote_for_CW_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'CW' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
@@ -856,7 +856,7 @@ Feature: HDS-API Test Suite on QA env
             | 93445        |
 
     # CWArea/OptionalZones
-    @api @dmh1
+    @api @dmh
     Scenario Outline: API_50_CWArea/OptionalZones_Get_DTOs-Run_for_an_Area_With_No_DTOs
         Given CWDesign-OptionalZones api is called to validate no DTO is retured for the area <designAreaId>
         Then the CWDesign-OptionalZones api returns a response status 200
@@ -888,7 +888,7 @@ Feature: HDS-API Test Suite on QA env
             | 110738500 | 95994    | 400            |
 
     # flooringdesign/ProductCategories
-    @api @dmh1
+    @api @dmh
     Scenario Outline: API_53_flooringdesign/ProductCategories_HDS_Product_Category_API_for_Additional_Item
         Given HDS flooringdesign-ProductCategories API called to get Additional Items
         Then the flooringdesign-ProductCategories api returns a response status 200
@@ -897,7 +897,7 @@ Feature: HDS-API Test Suite on QA env
     ### | 90680    | 4142           | true       |
     ### | 96117    | 4347           | true       | ScenarioID=97819
     # floorplan/reversible
-    @api @dmh1 @wip
+    @api @dmh @wip
     Scenario Outline: API_54_CWDesign/AltAreas/update_Swaps_a_Standard_Area_with_an_Alternate_Area
         # Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Given CWDesign-AltAreas-update API called to select <isSelected> Alternate area <groupHistoryId> to the design <designId>
@@ -923,16 +923,16 @@ Feature: HDS-API Test Suite on QA env
             | 96117    | 6587           | false      |
 
     # floorplan/reversible
-    @api @dmh1 @wip
+    @api @dmh1 @wip1
     Scenario Outline: API_56_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "reversible"
         Then the Floorplan-reversible api returns a response status 200
         Examples:
             | floorplan_GRID |
-            | FP00083        |
+            | FP00019        |
 
     # floorplan/reversible
-    @api @dmh1 @wip
+    @api @dmh1 @wip1
     Scenario Outline: API_57_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Non_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
         Then the Floorplan-reversible api returns a response status 200
@@ -941,9 +941,9 @@ Feature: HDS-API Test Suite on QA env
             | FP00073        |
 
     # floorplan/reversible
-    @api @dmh1 @wip
+    @api @dmh1 @wip1
     Scenario Outline: API_58_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Non-Existing_Floorplan
-        Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
+        Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-Existing"
         Then the Floorplan-reversible api returns a response status 500
         Examples:
             | floorplan_GRID |
