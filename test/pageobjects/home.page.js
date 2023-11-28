@@ -4465,6 +4465,12 @@ class HomePage extends BasePage {
 
   }
 
+  async selectCommunityText(comm) {
+
+    await this.searchCommunity(comm)
+
+  }
+
   async openBuyer() {
     await waitAndClick(await homeLocators.openButtonHyp, 'open button')
     if (await getSharedStore("communityRefNum"))

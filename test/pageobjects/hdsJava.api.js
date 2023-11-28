@@ -1,5 +1,5 @@
 import { config } from '../../wdio.conf';
-import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeNotEmpty, expectToBeTrue, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeNotEmpty, expectToBeTrue, expectToContainText, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
@@ -768,7 +768,7 @@ class Axiosj_API {
       try {
 
          consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
-
+         consoleLog("buyerEmail: " + await getSharedStore("buyerEmailID"))
          const rows = dt.hashes()
 
          const callConfig = {
@@ -899,6 +899,8 @@ class Axiosj_API {
             consoleError(url + " reponse.data: " + JSON.stringify(response.data))
             await setSharedStore("scenarioId", JSON.stringify(response.data).scenarioId)
             await setSharedStore("apiResponseStatus", response.status)
+            await setSharedStore("communityNummber", communityNumber)
+            await setSharedStore("buyerEmailID", buyerEmailID)
             await markAPITestPassed(url + " api success response " + response.status + "  | scenarioId: " + (response.data).scenarioId + " | buyerEmailID: " + buyerEmailID)
 
          }
@@ -958,41 +960,51 @@ class Axiosj_API {
       }
    }
 
-   async userDesignScenario(url, dt) {
-
+   async getUserDesignScenario(url, dt) {
+      //// {{HDS_API_URL}}/hds/api/v1/user/119autotestan@sogetthis.com/design-scenario
       const rows = dt.hashes()
+      let buyerEmail;
+
+      if (await getSharedStore("buyerEmailID")) {
+         buyerEmail = await getSharedStore("buyerEmailID")
+      } else
+         buyerEmail = rows[0].buyerEmail;
+      // throw new JAPIException("buyerEmailID-Not-Found")
+
+      lotBuilderReferenceNumber = await getSharedStore("lotBuilderRefNumber") ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
+      communityBuilderReferenceNumber = await getSharedStore("communityBuilderRefNum") ? await getSharedStore("communityNumber") : rows[0].communityBuilderReferenceNumber
+
+      const callConfig = {
+         data: {
+            "lotBuilderReferenceNumber": lotBuilderReferenceNumber,
+            "communityBuilderReferenceNumber": communityBuilderReferenceNumber,//"WBPEUP0000",
+            "builderRegion": rows[0].builderRegion, // "NVR",
+            "builderReference": rows[0].builderReference //"Toll Brothers"
+         },
+         headers: {
+            Authorization: await this.getauthorizeToken()
+         }
+      }
 
       try {
-         const response = await axios.get(authJConfig.jApiUrlPart + rows[0].buyerEmail + "/" + url, {
-            params: {
-
-               "lotBuilderReferenceNumber": rows[0].lotBuilderReferenceNumber,
-               "communityBuilderReferenceNumber": rows[0].communityBuilderReferenceNumber,//"WBPEUP0000",
-               "builderRegion": "NVR",
-               "builderReference": "Toll Brothers"
-
-            },
-         }, {
-            headers: {
-               Authorization: await this.getauthorizeToken()
-            }
-         })
+         const response = await axios.get(authJConfig.jApiUrlPart + "user/" + buyerEmail + "/" + url,
+            callConfig
+         )
 
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
 
-            if (areaUpgradeAmount) {
-               consoleLog("areaUpgradeAmount: " + areaUpgradeAmount)
-               // await expectToContainTextFF(JSON.stringify(response.data), areaUpgradeAmount)
-            }
+            expectToContainText(JSON.stringify(response.data), "flooringScenario")
+
          }
       }
 
       catch (error) {
-         consoleError(url + " res: " + stringify(error.response))
-         throw new JAPIException(JSON.stringify(error))
+         consoleError(url + " res: " + stringify(error))
+         await setSharedStore("apiResponseStatus", error.status)
 
+         //throw new JAPIException(JSON.stringify(error))
       }
 
    }

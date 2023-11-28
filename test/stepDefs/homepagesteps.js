@@ -818,6 +818,11 @@ When(/^Buyers page link under Design Center Menu is clicked$/, async function ()
 When(/^search the buyer using (.+) community dropdown list$/, async function (comStr) {
     await HomePage.selectCommunity(comStr.replace(/['"]+/g, ''));
 })
+
+When(/^search the buyer using (.+) community$/, async function (comStr) {
+    await HomePage.selectCommunityText(comStr.replace(/['"]+/g, ''));
+})
+
 When(/^Open the Buyer page to validate the details$/, async function () {
     await HomePage.openBuyer();
 })

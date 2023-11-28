@@ -59,3 +59,7 @@ Then(/^validate CW design details for the cw design_id (.+) having areaUpgradeAm
   await jApiPage.CW_getDesign('cw/design', design_id, areaUpgradeAmount)
 })
 
+Then(/^make a request to user_buyerEmail_design-scenario api to get details of the design-scenario$/, async function (dt) {
+  await jApiPage.getUserDesignScenario('design-scenario', dt)
+
+})

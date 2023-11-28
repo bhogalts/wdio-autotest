@@ -126,7 +126,7 @@ class AxiosAPI {
             }
          };
 
-         const commRefNum = rows[0].builderCommunityReferenceNumber + getDateCurrent() + "_" + randomNum(100, 10)  /// CRN - range [10-99]
+         const commRefNum = rows[0].builderCommunityReferenceNumber + getDateCurrent() + "_" + randomNum(1000, 100)  /// CRN - range [10-99]
          const rndText = randomText(3)
          const commName = ((process.env.ENV).trim() == "UAT") ? rndText + rows[0].communityName + '_ext_' + commRefNum : rndText + rows[0].communityName + '_' + commRefNum  // TanComm APIext_CRN2343423
 
@@ -615,7 +615,9 @@ class AxiosAPI {
       }
    }
 
-   async validateApiResponseStatus(api, status = '200') {
+   async validateApiResponseStatus(api, status = "200") {
+
+      consoleError(api + " response status " + await getSharedStore('apiResponseStatus'))
 
       status = parseInt(status);
 

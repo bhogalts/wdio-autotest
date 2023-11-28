@@ -441,8 +441,8 @@ Given(/^make a request to cw-design-scenario api to create a new flooring-scenar
 
 })
 
-Given(/^make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer$/, async function (dt) {
+Given(/^make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer$/, async function (dt = '') {
 
-    await jApiPage.userDesignScenario('design-scenario', dt)
+    await jApiPage.getUserDesignScenario('design-scenario', dt)
 
 })
