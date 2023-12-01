@@ -220,8 +220,8 @@ class Axiosj_API {
 
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api success response data " + response.data)
-            consoleLog(url + "res.data: " + response.data)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+            consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
 
@@ -521,10 +521,10 @@ class Axiosj_API {
          // consoleError("authToken : " + authToken)
 
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
-            "builderReference": rows[0].builderReference,
-            "builderRegionReference": rows[0].builderRegionReference,
+            "builderReference": rows[0].builderReference, // Toll Brohers
+            "builderRegionReference": rows[0].builderRegionReference, // NVR
             "communityReferenceNumber": rows[0].communityReferenceNumber,
-            "buyerReferenceNumber": rows[0].buyerReferenceNumber,
+            "buyerReferenceNumber": rows[0].buyerReferenceNumber,  // 
             "scenarioName": rows[0].scenarioName
          },
             callConfig
@@ -910,6 +910,9 @@ class Axiosj_API {
 
       }
       catch (error) {
+
+         consoleError("err000- : " + stringify(error))
+
          error = JSON.parse(JSON.stringify(error))
 
          consoleError("error.res: " + JSON.stringify(error))
@@ -971,8 +974,8 @@ class Axiosj_API {
          buyerEmail = rows[0].buyerEmail;
       // throw new JAPIException("buyerEmailID-Not-Found")
 
-      lotBuilderReferenceNumber = await getSharedStore("lotBuilderRefNumber") ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
-      communityBuilderReferenceNumber = await getSharedStore("communityBuilderRefNum") ? await getSharedStore("communityNumber") : rows[0].communityBuilderReferenceNumber
+      const lotBuilderReferenceNumber = await getSharedStore("lotBuilderRefNumber") ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
+      const communityBuilderReferenceNumber = await getSharedStore("communityBuilderRefNum") ? await getSharedStore("communityNumber") : rows[0].communityBuilderReferenceNumber
 
       const callConfig = {
          data: {
@@ -1005,6 +1008,174 @@ class Axiosj_API {
          await setSharedStore("apiResponseStatus", error.status)
 
          //throw new JAPIException(JSON.stringify(error))
+      }
+
+   }
+
+   async geScenarioPrice(url, scenarioId) {
+      // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price
+      try {
+         const response = await axios.get(authJConfig.jApiUrlPart + "scenario/" + scenarioId + "/" + url, {
+
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+         }
+      }
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError("error.response.data: " + stringify(error.response.data))
+
+         throw new JAPIException(JSON.stringify(error.response.data))
+
+      }
+
+   }
+
+   async getScenarioInstallMethods(url, scenarioId) {
+      // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
+      try {
+         const response = await axios.get(authJConfig.jApiUrlPart + "scenario/" + scenarioId + "/" + url, {
+
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+         }
+      }
+
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError("error.data: " + stringify(error.response.data))
+
+         throw new JAPIException(JSON.stringify(error.response.data))
+
+      }
+
+   }
+
+   async getScenarioRooms(url, scenarioId) {
+      // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
+      try {
+         const response = await axios.get(authJConfig.jApiUrlPart + "scenario/" + scenarioId + "/" + url, {
+
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+         }
+      }
+
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError("error.data: " + stringify(error.response.data))
+
+         throw new JAPIException(JSON.stringify(error.response.data))
+
+      }
+
+   }
+
+   async getScenarioDiagrams(url, scenarioId) {
+      // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
+      try {
+         const response = await axios.get(authJConfig.jApiUrlPart + "scenario/" + scenarioId + "/" + url, {
+
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+         }
+      }
+
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError("error.data: " + stringify(error.response.data))
+
+         throw new JAPIException(JSON.stringify(error.response.data))
+
+      }
+
+   }
+
+   async getCommunity(url = 'community', commGrid) {
+      // # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}} 
+      try {
+         const response = await axios.get(authJConfig.jApiUrlPart + url + "/" + commGrid, {
+
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+         }
+      }
+
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError("error.data: " + stringify(error.response.data))
+
+         throw new JAPIException(JSON.stringify(error.response.data))
+
+      }
+
+   }
+
+
+   async getFloorplan(url = 'floorplan', flrGrid) {
+      // # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}} 
+      try {
+         const response = await axios.get(authJConfig.jApiUrlPart + url + "/" + flrGrid, {
+
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+         }
+      }
+
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError("error.data: " + stringify(error.response.data))
+
+         throw new JAPIException(JSON.stringify(error.response.data))
+
       }
 
    }

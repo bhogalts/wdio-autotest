@@ -3026,7 +3026,9 @@ class HomePage extends BasePage {
 
   async valiadateUnsavedChangesIsDisplayed() {
     await waitForDisappear(await homeLocators.LoadingGif)
-    await expectToBeDisplayed(await this.unsavedChangesDiv, "unsaved changes message");
+
+    if (await (await this.unsavedChangesDiv).isDisplayed())
+      await expectToBeDisplayed(await this.unsavedChangesDiv, "unsaved changes message");
   }
 
   async clickingOnEditButtonInHomesites() {

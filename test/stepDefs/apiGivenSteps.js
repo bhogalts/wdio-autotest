@@ -383,6 +383,20 @@ Given(/^get metadata of cw_design_sourceDesignId (.+)$/, async function (sourceD
 
 })
 
+
+Given(/^get the details of a community (.+)$/, async function (commGrid) {
+
+    await jApiPage.getCommunity('community', commGrid)
+
+})
+
+Given(/^get the details of a floorplan (.+)$/, async function (flrGrid) {
+
+    await jApiPage.getFloorplan('floorplan', flrGrid)
+
+})
+
+
 Given(/^get a CW design details for a cw design_id (.+)$/, async function (designId) {
 
     await jApiPage.CW_getDesign('cw/design', designId)
@@ -441,8 +455,33 @@ Given(/^make a request to cw-design-scenario api to create a new flooring-scenar
 
 })
 
-Given(/^make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer$/, async function (dt = '') {
+Given(/^make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer$/, async function (dt) {
 
     await jApiPage.getUserDesignScenario('design-scenario', dt)
 
 })
+
+Given(/^get Scenario Price of scenarioId (.+)$/, async function (scenarioId) {
+
+    await jApiPage.geScenarioPrice('price', scenarioId)
+
+})
+
+Given(/^get scenario-install-methods of scenarioId (.+)$/, async function (scenarioId) {
+
+    await jApiPage.getScenarioInstallMethods('install-methods', scenarioId)
+
+})
+
+Given(/^get Scenario Rooms of scenarioId (.+)$/, async function (scenarioId) {
+
+    await jApiPage.getScenarioRooms('rooms', scenarioId)
+
+})
+
+Given(/^get Scenario diagrams of scenarioId (.+)$/, async function (scenarioId) {
+
+    await jApiPage.getScenarioDiagrams('diagrams', scenarioId)
+
+})
+

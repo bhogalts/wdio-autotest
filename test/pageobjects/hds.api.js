@@ -1943,13 +1943,13 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data) + "\n" + stringify(error.response))
+         consoleError("err.text " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data))
+         //consoleError("err.res " + stringify.(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
 
          if (!expectedError)
             throw new APIException(error.response.status);
-
       }
 
    }
