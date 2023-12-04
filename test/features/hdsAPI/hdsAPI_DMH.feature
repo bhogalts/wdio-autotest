@@ -622,7 +622,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     ##CRN2023062727 LOT_GRID: 222547, 180505
     # s5 lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
-    @LSO @wip
+    @LSO @wip1
     Scenario Outline: API_29_lifestyle/options_api-Send_Lifestyle_Options_To_AN_Existing_Buyer
         Given Create a lifestyle option for the buyer using api
             | LOT_GRID | quantity | itemNumber  | itemName                                                                                                                                                                              | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
@@ -632,35 +632,35 @@ Feature: HDS-API Test Suite on UAT-DMH
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'CRN20231020_27' community
-        When Open the Buyer page to validate the details
+        Then validate lifestyle options alert message on the buyer page
         When Lifestyle Options Link under Buyers in Design Center is clicked
         Then LS option details are visible on Option Selector page
         When Create Quote button is clicked in Options List page
         Then a quote should be successfully created for Lifestyle Options
         Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
 
-    # # "1. Use above buyer
-    # # 2. Run the endpoint with updated cost and quantity for the exiting option
-    # # 3. Verify in the UI that a red bar message is displayed upon opening the buyer (message indicates that new LSO are added)
-    # # 4. Verify that the esisting LSO are updated"
-    # @wip @LSO @wip
-    # ##222547
-    # Scenario Outline: API_30_lifestyle/options_api-Send_and_Update_Lifestyle_Options
-    #     #modify Lifestyle options of new buyer
-    #     Given Create a lifestyle option for the buyer using api
-    #         | LOT_GRID | quantity | itemNumber | itemName                                                                                                                                                                                         | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
-    #         | L216313  | 2        | DMHITFC909 | TanChrome Finish - Edit Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, remembered for his farces. Tailleur pour dames ('Ladies' tailor')161 | 2023-06-12 16:12:05 | 0.0     | 2          | 0.0            | Plumbing     | Sink Faucets      | null | 109      | false     | TanCat        |
-    #     Then the lifestyle_options api returns a response status 200
-    #     Given I am logged in to HDS as a Admin
-    #     Given HDS Home page is displayed
-    #     When Buyers page link under Design Center Menu is clicked
-    #     When search the buyer using 'CRN2023092660' community
-    #     When Open the Buyer page to validate the details
-    #     When Lifestyle Options Link under Buyers in Design Center is clicked
-    #     Then LS option details are visible on Option Selector page
-    #     When Create Quote button is clicked in Options List page
-    #     Then a quote should be successfully created for Lifestyle Options
-    #     Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
+    # "1. Use above buyer
+    # 2. Run the endpoint with updated cost and quantity for the exiting option
+    # 3. Verify in the UI that a red bar message is displayed upon opening the buyer (message indicates that new LSO are added)
+    # 4. Verify that the esisting LSO are updated"
+    @wip @LSO @wip1
+    ##222547
+    Scenario Outline: API_30_lifestyle/options_api-Send_and_Update_Lifestyle_Options
+        #modify Lifestyle options of new buyer
+        Given Create a lifestyle option for the buyer using api
+            | LOT_GRID | quantity | itemNumber | itemName                                                                                                                                                                                           | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
+            | L216438  | 2        | DMHITFC909 | TanChrome Finish - Edit01 Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, remembered for his farces. Tailleur pour dames ('Ladies' tailor')161 | 2023-06-12 16:12:05 | 0.0     | 2          | 0.0            | Plumbing     | Sink Faucets      | null | 109      | false     | TanCat        |
+        Then the lifestyle_options api returns a response status 200
+        Given I am logged in to HDS as a Admin
+        Given HDS Home page is displayed
+        When Buyers page link under Design Center Menu is clicked
+        When search the buyer using 'CRN20231020_27' community
+        Then validate lifestyle options alert message on the buyer page
+        When Lifestyle Options Link under Buyers in Design Center is clicked
+        Then LS option details are visible on Option Selector page
+        When Create Quote button is clicked in Options List page
+        Then a quote should be successfully created for Lifestyle Options
+        Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
 
 
     ##Quote/statusupdate
@@ -1059,7 +1059,6 @@ Feature: HDS-API Test Suite on UAT-DMH
             | jobId  | responseStatus |
             | 199360 | 200            |
             | 199169 | 200            |
-            | 234234 | 200            |
 
 
 

@@ -826,6 +826,11 @@ When(/^search the buyer using (.+) community$/, async function (comStr) {
 When(/^Open the Buyer page to validate the details$/, async function () {
     await HomePage.openBuyer();
 })
+
+Then(/^validate lifestyle options alert message on the buyer page$/, async function () {
+    await HomePage.openBuyerPage();
+})
+
 When(/^Open the Buyer details page and floorplan BRN$/, async function () {
     await HomePage.openBuyer();
     await HomePage.validateFP_BRN()

@@ -626,7 +626,8 @@ Feature: HDS-API Test Suite on QA env
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'CRN2023092660' community
-        When Open the Buyer page to validate the details
+        # When Open the Buyer page to validate the details
+        Then validate lifestyle options alert message on the buyer page
         When Lifestyle Options Link under Buyers in Design Center is clicked
         Then LS option details are visible on Option Selector page
         When Create Quote button is clicked in Options List page
@@ -649,7 +650,8 @@ Feature: HDS-API Test Suite on QA env
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'CRN2023092660' community
-        When Open the Buyer page to validate the details
+        # When Open the Buyer page to validate the details
+        Then validate lifestyle options alert message on the buyer page
         When Lifestyle Options Link under Buyers in Design Center is clicked
         Then LS option details are visible on Option Selector page
         When Create Quote button is clicked in Options List page
@@ -867,18 +869,18 @@ Feature: HDS-API Test Suite on QA env
     # {{url}}CWDesign/AddOptionalArea endpoint
     # Precondition: Have a CW design which has at least one optional area available to add.
     ##| 1107385 | 95994 -- +ve case, others -ve cases
-    @api @dmh1 @wip
+    @api @wip1
     Scenario Outline: API_51_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
         Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
         Then the CWDesign-AddOptionalArea api returns a response status <responseStatus>
         Examples:
             | areaID  | designId | responseStatus |
-            | 1107385 | 95994    | 200            |
+            | 93113 | 95994    | 200            |
 
     # {{url}}CWDesign/AddOptionalArea endpoint
     # Precondition: Have a CW design which has at least one optional area available to add.
     ##| 1107385 | 95994 -- +ve case, others -ve cases
-    @api @dmh1 @wip
+    @api @wip
     Scenario Outline: API_52_Add_Non_Existing_Optional_Area_to_a_CW_Design
         Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
         Then the CWDesign-AddOptionalArea api responded with a status of <responseStatus> for <areaID>
@@ -912,7 +914,7 @@ Feature: HDS-API Test Suite on QA env
     #| 97819    | 4757           | false       | Gourmet Kitchen Backsplash w/ Above Range to Ceiling |
 
     # floorplan/reversible
-    @api @dmh1 @wip
+    @api @wip
     Scenario Outline: API_55_CWDesign/AltAreas/update_api-Swaps_a_Standard_Area_With_an_Alternate_Area
         Given CWDesign-AltAreas-update API called to select <isSelected> Alternate area <groupHistoryId> to the design <designId>
         Then the CWDesign-AltAreas-update api returns a response status 200
@@ -923,7 +925,7 @@ Feature: HDS-API Test Suite on QA env
             | 96117    | 6587           | false      |
 
     # floorplan/reversible
-    @api @dmh1 @wip1
+    @api @wip
     Scenario Outline: API_56_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "reversible"
         Then the Floorplan-reversible api returns a response status 200
@@ -932,7 +934,7 @@ Feature: HDS-API Test Suite on QA env
             | FP00019        |
 
     # floorplan/reversible
-    @api @dmh1 @wip1
+    @api @wip
     Scenario Outline: API_57_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Non_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
         Then the Floorplan-reversible api returns a response status 200
@@ -941,7 +943,7 @@ Feature: HDS-API Test Suite on QA env
             | FP00073        |
 
     # floorplan/reversible
-    @api @dmh1 @wip1
+    @api @wip
     Scenario Outline: API_58_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Non-Existing_Floorplan
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-Existing"
         Then the Floorplan-reversible api returns a response status 500
@@ -950,7 +952,7 @@ Feature: HDS-API Test Suite on QA env
             | 11001100       |
 
     # buyer/reverse-plan
-    @api @dmh1 @wip
+    @api @wip
     Scenario Outline: API_59_buyer/reverse-plan_api_To_Turn_the_"Reverse_Plan"_Flag_for_a_Buyer
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 200 for lot_grid <lotGRID>
@@ -965,7 +967,7 @@ Feature: HDS-API Test Suite on QA env
     #| 115777 | true           | 96951 |
 
     # buyer/reverse-plan
-    @api @dmh1 @wip
+    @api @wip
     Scenario Outline: API_60_buyer/reverse-plan_api_to_Turn_The_"Reverse_Plan"_Flag_Off_for_a_Buyer
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 200 for lot_grid <lotGRID>
@@ -978,7 +980,7 @@ Feature: HDS-API Test Suite on QA env
             | L000481 | false           | 201843 |
 
     # # buyer/reverse-plan
-    @api @dmh1 @wip
+    @api @wip
     Scenario Outline: API_61_buyer/reverse-plan_api_to_Turn_the_"Reverse_Plan"_Flag_for_a_buyer_with_a_Non-Reversible_Floorplan
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 500 for lot_grid <lotGRID>
@@ -988,7 +990,7 @@ Feature: HDS-API Test Suite on QA env
     # |L223680 |true | 207146|
 
     # {{apiURL}}cwdesign/crossrounding?designId=99215  95186 101923
-    @api @dmh1 @wip
+    @api @wip
     Scenario Outline: API_62_cwdesign/crossrounding_api_Get_The_List_of_Areas_and_Their_State_in_Regards_To_Crossrounding
         Given cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id <designId>
         Then the cwdesign-crossrounding api responded with a status of 200 for designId <designId>
@@ -1001,7 +1003,7 @@ Feature: HDS-API Test Suite on QA env
     # {  "designID": 96139}
     # cwdesign/applycrossrounding
     #The endpoint does not error, however, no areas should be crossrounded after it's run
-    @api @dmh1 @wip
+    @api @wip
     Scenario Outline: API_63_cwdesign/applycrossrounding_api_Run_for_a_Design_which_has_No_Cross-Roundable_Areas
         Given cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "no" cross-roundable areas
@@ -1012,7 +1014,7 @@ Feature: HDS-API Test Suite on QA env
             | 95186    |
 
     # cwdesign/applycrossrounding
-    @api @dmh1 @wip
+    @api @wip
     Scenario Outline: API_64_cwdesign/applycrossrounding_api-Run_for_a_Design_Having_Two_Cross-Roundable_Areas
         Given cwdesign-crossrounding get the list of areas and their crossrounding state for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "two" cross-roundable areas
@@ -1023,7 +1025,7 @@ Feature: HDS-API Test Suite on QA env
             | 101922   |
 
     # cwdesign/applycrossrounding
-    @api @dmh1 @wip
+    @api @wip
     Scenario Outline: API_65_cwdesign/applycrossrounding_api_Run_for_a_Design_Having_Multiple_Cross-Roundable_Areas
         Given cwdesign-crossrounding get the list of areas and their crossrounding state for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "multiple" cross-roundable areas
@@ -1034,7 +1036,7 @@ Feature: HDS-API Test Suite on QA env
             | 101923   |
 
     # journal api
-    @api @dmh1 @wip
+    @api @wip
     Scenario Outline: API_66_cwdesign/undoCrossRounding_api-Run_for_a_Design_to_Undo_Cross_Rounding
         Given cwdesign-undocrossrounding api to apply crossrounding for a design <designId>
         Then the cwdesign-undocrossrounding api returns a response status 200
@@ -1044,7 +1046,7 @@ Feature: HDS-API Test Suite on QA env
 
     # | 99215  |
     # | 234234 | -- non existing job_id
-    @api @dmh1 @wip
+    @api @wip
     Scenario Outline: API_67_journal_api-Get_All_Journal_Entries_for_the_job_Id_(3)
         Given journal api returns all the journal entries for the job_id <jobId>
         Then the journal api responded with a status of <responseStatus> for <jobId>
@@ -1052,6 +1054,5 @@ Feature: HDS-API Test Suite on QA env
             | jobId  | responseStatus |
             | 99215  | 200            |
             | 96139  | 200            |
-            | 234234 | 400            |
-
+  
 

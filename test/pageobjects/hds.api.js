@@ -1320,7 +1320,9 @@ class AxiosAPI {
          };
 
          let today = new Date().toISOString().slice(0, 10)
+
          consoleError("api endpoint: " + url)
+
          const response = await axios.post(config.v2apiEndPoint + url, {
             "Lot_GRID": rows[0].LOT_GRID,  // "204203_test1", //Trina Test-CW1//// this is manually 
             "Options": [
@@ -1916,7 +1918,7 @@ class AxiosAPI {
             }
          };
 
-         if (isReversible == "Non-Existing")
+         if (isReversible != "reversible")
             expectedError = true;
 
          consoleLog("api endpoint: " + url + ' isReversible: ' + isReversible)
@@ -1925,7 +1927,7 @@ class AxiosAPI {
             callConfig
          )
 
-         //         https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/Floorplan/reversibleFloorplan/reversible?Floorplan_GRID=FP00083
+         //https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/Floorplan/reversibleFloorplan/reversible?Floorplan_GRID=FP00083
 
          consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
 
@@ -1947,6 +1949,10 @@ class AxiosAPI {
          //consoleError("err.res " + stringify.(error.response))
          await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
+
+         if (expectedError)
+            expectToContainTextFF(JSON.stringify(error.response.data), `"allDiagramsReversible":false`)
+
 
          if (!expectedError)
             throw new APIException(error.response.status);

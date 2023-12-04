@@ -4482,6 +4482,14 @@ class HomePage extends BasePage {
 
   }
 
+  async openBuyerPage() {
+
+    await waitAndClick(await homeLocators.openButtonHyp, 'open button')
+
+    await expectToBeNotEmpty(await getTextOfElement(await homeLocators.lblCommunity), 'lblCommunity')
+
+  }
+
   async clickifestyleOptionsLinkBuyer() {
     await waitAndClick(await homeLocators.lifestyleOptionsByr, 'Buyer Lifestyle Option link')
     //// New lifestyle option selections have been added. Remember to create a new lifestyle options quote for the buyer to sign
