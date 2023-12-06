@@ -547,7 +547,6 @@ class Axiosj_API {
       }
    }
 
-
    async addScenario(url, dt) {
 
       try {
@@ -559,12 +558,12 @@ class Axiosj_API {
                Authorization: await this.getauthorizeToken()
             }
          };
-
+         const userEmail = randomNum() + rows[0].userEmail
 
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
             "scenarioName": rows[0].scenarioName,
             "srcScenarioId": rows[0].srcScenarioId,
-            "userEmail": rows[0].userEmail,
+            "userEmail": userEmail,
             "doNotUseWHC": rows[0].doNotUseWHC,
 
          },
@@ -572,10 +571,13 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            //consoleError("japi response: " + stringify(response))
+            consoleError("japi response:scenr " + (response.data)["scenarioId"])
 
+
+            await setSharedStore("buyerEmailID", userEmail)
+            await setSharedStore("scenarioId", (response.data)["scenarioId"])
             await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api success response " + response.status)
+            await markAPITestPassed(url + " api success response " + response.status + " " + (JSON.stringify(response.data)))
          }
       }
 
@@ -600,11 +602,12 @@ class Axiosj_API {
             }
          };
 
+         const scenarioId = await getSharedStore("scenarioId") ? await getSharedStore("scenarioId") : rows[0].scenarioId;
+         const userEmail = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : rows[0].userEmail;
 
-         const response = await axios.post(authJConfig.jApiUrlPart + url + "/" + rows[0].srcScenarioId, {
+         const response = await axios.put(authJConfig.jApiUrlPart + url + "/" + scenarioId, {
             "scenarioName": rows[0].scenarioName,
-            "userEmail": rows[0].userEmail,
-
+            "userEmail": userEmail,
          },
             callConfig
          )
@@ -932,23 +935,19 @@ class Axiosj_API {
 
          const rows = dt.hashes()
 
-         const callConfig = {
+         const scenarioId = await getSharedStore("scenarioId") ? await getSharedStore("scenarioId") : rows[0].scenarioId;
+
+         const response = await axios.delete(authJConfig.jApiUrlPart + url + "/" + scenarioId, {
             headers: {
                Authorization: await this.getauthorizeToken()
+            },
+            data: {
+               "userEmail": rows[0].userEmail,
             }
-         };
-
-         const response = await axios.delete(authJConfig.jApiUrlPart + url + "/" + rows[0].scenarioId, {
-            "scenarioName": rows[0].scenarioName,
-            "userEmail": rows[0].userEmail,
-
-         },
-            callConfig
-         )
+         })
 
          if (response.status == 200) {
             //consoleError("japi response: " + stringify(response))
-
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status)
          }
@@ -956,10 +955,8 @@ class Axiosj_API {
 
       catch (error) {
          consoleError("res.status: " + stringify(error))
-
          await setSharedStore("apiResponseStatus", error.status)
          // throw new JAPIException(JSON.stringify(error.response.data))
-
       }
    }
 
@@ -1150,7 +1147,6 @@ class Axiosj_API {
       }
 
    }
-
 
    async getFloorplan(url = 'floorplan', flrGrid) {
       // # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}} 

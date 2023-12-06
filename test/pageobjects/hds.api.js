@@ -628,7 +628,7 @@ class AxiosAPI {
       else if (await getSharedStore('apiResponseStatus') >= 400)
          await markAPITestFailed(api + " response status " + await getSharedStore('apiResponseStatus'))
       else
-         await markAPITestFailed("api response status: " + status + ' | ' + await getSharedStore('apiResponseStatus'))
+         await markAPITestFailed(api + " response status: " + await getSharedStore('apiResponseStatus'))
 
    }
 

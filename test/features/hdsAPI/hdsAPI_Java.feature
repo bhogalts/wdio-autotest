@@ -16,7 +16,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/community/{{comGrid}}
     # ("comGrid", "COM00002")
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_03 get details of a community
         Given get the details of a community <communityGrid>
         Then the get-community api returns a response status 200
@@ -26,7 +26,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}}
     # ("flpGrid", "FP00011")
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_04 get floorplan details
         Given get the details of a floorplan <floorplanGrid>
         Then the get-floorplan api returns a response status 200
@@ -129,29 +129,30 @@ Feature: HDS Java-APIs Test Suite
             | Toll Brothers    | NVR                    | 64690000                 | 976autotestan@sogetthis.com | auto scenario01 |
         Then the scenario_prospect api returns a response status 200
 
+    ## {{HDS_API_URL}}/hds/api/v1/scenario
     ## scenario api
     @japi @jv @wip
     Scenario Outline: JAPI_15_Add_Scenario_using_japi
         Given make a call to scenario api with given attributes to add a scenario
-            | scenarioName  | srcScenarioId | userEmail              | doNotUseWHC |
-            | autotest12321 | 12321         | autotest@gogetthis.com | true        |
+            | scenarioName    | srcScenarioId | userEmail                                 | doNotUseWHC |
+            | autotest_410803 | 410803        | viswanath.palutla+home.buyerr6@ilginc.com | true        |
         Then the scenario api returns a response status 200
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     ## scenario api
     @japi @wip
-    Scenario Outline: JAPI_16_Update_Scenario_name
+    Scenario Outline: JAPI_16_Update_a_Scenario_Name
         Given make a call to scenario api modify a scenario with given attributes
-            | scenarioName      | srcScenarioId | userEmail              | doNotUseWHC |
-            | autotest12321 edt | 12321         | autotest@gogetthis.com | true        |
+            | scenarioName         | scenarioId | userEmail                                 | doNotUseWHC |
+            | autotest_410803 edtd | 410804     | viswanath.palutla+home.buyerr6@ilginc.com | true        |
         Then the scenario api returns a response status 200
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     @japi @wip
     Scenario Outline: JAPI_17_Delete_a_Scenario_using_japi
         Given make a call to scenario api to Delete a scenario
-            | scenarioId | userEmail              |
-            | 410609     | autotest@gogetthis.com |
+            | scenarioId | userEmail                                 |
+            | 410804     | viswanath.palutla+home.buyerr6@ilginc.com |
         Then the scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price
@@ -198,6 +199,6 @@ Feature: HDS Java-APIs Test Suite
     @japi @wip
     Scenario Outline: JAPI_21_Update the Scenario Rooms
         Given make a call to scenario api modify a scenario with given attributes
-            | scenarioName      | srcScenarioId | userEmail              | doNotUseWHC |
-            | autotest12321 edt | 12321         | autotest@gogetthis.com | true        |
+            | scenarioName        | srcScenarioId | userEmail              | doNotUseWHC |
+            | autotest_410803 edt | 410803        | autotest@gogetthis.com | true        |
         Then the scenario api returns a response status 200
