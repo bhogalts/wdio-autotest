@@ -294,13 +294,13 @@ class Axiosj_API {
             //consoleError("japi response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api success response " + response.status)
+            await markAPITestPassed(url + " api success response " + response.status + " " + JSON.stringify(response.data))
          }
       }
 
       catch (error) {
          consoleError("res.status: " + stringify(error.response.status))
-         //         consoleError("res.config: " + stringify(error.response.config))
+         // consoleError("res.config: " + stringify(error.response.config))
 
          consoleError("error.response.data: " + stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status)
@@ -736,7 +736,7 @@ class Axiosj_API {
          },
             callConfig
          )
-         consoleError(url + " api response: " + stringify(response))
+         consoleError(url + " api response: " + JSON.stringify(response.data))
 
          //consoleError(url + " response: " + (response.status))
 
@@ -771,6 +771,7 @@ class Axiosj_API {
       try {
 
          consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
+
          consoleLog("buyerEmail: " + await getSharedStore("buyerEmailID"))
          const rows = dt.hashes()
 
@@ -782,7 +783,6 @@ class Axiosj_API {
          const randnum = randomNum();
 
          const buyerEmailID = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : randnum + "autotestan@sogetthis.com";
-
          const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderRefNumber;
 
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
@@ -851,8 +851,8 @@ class Axiosj_API {
 
       try {
 
-         consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
-
+         consoleLog(url + " call lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
+         consoleLog(url + " call buyerEmailID: " + await getSharedStore("buyerEmailID"))
          const rows = dt.hashes()
 
          const callConfig = {
@@ -863,9 +863,8 @@ class Axiosj_API {
          const randnum = randomNum();
 
          const buyerEmailID = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : randnum + "autotestan@sogetthis.com";
-
          const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderRefNumber;
-
+         const communityNumber = rows[0].communityNumber
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
 
             "email": buyerEmailID,//"viswanath.palutla+home.buyerr4@ilginc.com",
@@ -878,7 +877,7 @@ class Axiosj_API {
                "buyerInfoType": "Home Buyer",
                "designCompletionDate": rows[0].designCompletionDate,
                "price": "4567890",
-               "communityNumber": rows[0].communityNumber, //"64690000",
+               "communityNumber": communityNumber, //"64690000",
                "lotBuilderRefNumber": lotRefNo //"WBPEUP01700151803"
             },
 
@@ -914,17 +913,16 @@ class Axiosj_API {
       }
       catch (error) {
 
-         consoleError("err000- : " + stringify(error))
+         // consoleError("err000- : " + stringify(error))
 
          error = JSON.parse(JSON.stringify(error))
 
          consoleError("error.res: " + JSON.stringify(error))
-         consoleError("error.code: " + error["message"])
-         await markAPITestFailed(url + " api " + JSON.stringify(error.message) + " | " + error["code"])
 
+         await markAPITestFailed(url + " api error " + error.status + " " + JSON.stringify(error.message) + " | error-code: " + error["code"])
          await setSharedStore("apiResponseStatus", error.status)
 
-         throw new JAPIException(JSON.stringify(error.message))
+         throw new JAPIException(JSON.stringify(error))
       }
    }
 

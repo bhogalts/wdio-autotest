@@ -3,7 +3,7 @@ Feature: HDS Java-APIs Test Suite
     Feature Description "HDS Java-APIs test scenarios"
 
     #auth/token
-    @japi @wip1 @jv
+    @japi @jv @wip @wip1
     Scenario Outline: JAPI_01 Token api-get autorization token from HDS Java-Apis
         Given validate and create access token with auth-token java_api
         Then the token api returns a response status 200
@@ -34,27 +34,9 @@ Feature: HDS Java-APIs Test Suite
             | floorplanGrid |
             | FP00011       |
 
-
-    # {{HDS_API_URL}}/hds/api/v1/lot
-    @japi @jv @wip
-    Scenario Outline: JAPI_05_create a new lot
-        Given make a request to Lot api to create a new lot for a community
-            | lotNumber | builderReferenceNumber |
-            | LOT       | LBRN                   |
-        Then the Lot api returns a response status 200
-
-    # {{HDS_API_URL}}/hds/api/v1/user
-    @japi @jv @wip
-    Scenario Outline: JAPI_06_create a new home Buyer on a lot
-        Given make a request to User api to create a new buyer on the lot
-            | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
-            | HomeBuyer | 2024-12-13 00:00:00  | LBRN202311222244    | 64690000        |
-        Then the User api returns a response status 200
-
-
     # cw/design/{{sourceDesignId}}/metadata?designExternalId=toll
     @japi @wip
-    Scenario Outline: JAPI_07 get metadata of cw/design_sourceDesignId
+    Scenario Outline: JAPI_05 get metadata of cw/design_sourceDesignId
         Given get metadata of cw_design_sourceDesignId <sourceDesignId>
         Then the metadata api returns a response status 200
         Examples:
@@ -63,7 +45,7 @@ Feature: HDS Java-APIs Test Suite
 
     # cw/AddDesign
     @japi @wip
-    Scenario Outline: JAPI_08_CW_AddDesign_using_japi
+    Scenario Outline: JAPI_06_CW_AddDesign_using_japi
         Given make a call to CW_AddDesign api to add a CW design to a buyer with the given attributes
             | userEmail             | designName          | sourceDesignId |
             | buyer1@esprittest.com | CWDesignPostmanTest | 88015          |
@@ -71,7 +53,7 @@ Feature: HDS Java-APIs Test Suite
 
     # cw/design/{{designId}} 99741, 99756
     @japi @wip
-    Scenario Outline: JAPI_09_CW_Design_api_get_design_detais
+    Scenario Outline: JAPI_07_CW_Design_api_get_design_detais
         Given get a CW design details for a cw design_id <designId>
         Then the CW_AddDesign api returns a response status 200
         Examples:
@@ -84,7 +66,7 @@ Feature: HDS Java-APIs Test Suite
     ## | 99757    | 465586       |
     ## | 99756 | RM000535 |
     @japi @wip
-    Scenario Outline: JAPI_10_CW_Update Design_using_japi
+    Scenario Outline: JAPI_08_CW_Update Design_using_japi
         Given get a CW design details for a cw design_id <designId>
         Given make a call to CW_UpdateDesign api to update a CW design <designId> with designRoomId <designRoomId>
         Then the cw_design api returns a response status 200
@@ -94,10 +76,25 @@ Feature: HDS Java-APIs Test Suite
             | designId | designRoomId | areaUpgradeAmount |
             | 99756    | RM000535     | 789.55            |
 
+    # {{HDS_API_URL}}/hds/api/v1/lot
+    @japi @jv @wip1
+    Scenario Outline: JAPI_09_create a new lot
+        Given make a request to Lot api to create a new lot for a community
+            | lotNumber | builderReferenceNumber |
+            | LOT       | LBRN                   |
+        Then the Lot api returns a response status 200
+
+    # {{HDS_API_URL}}/hds/api/v1/user
+    @japi @jv @wip1
+    Scenario Outline: JAPI_10_create a new home Buyer on a lot
+        Given make a request to User api to create a new buyer on the lot
+            | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
+            | HomeBuyer | 2024-12-13 00:00:00  | LBRN202311222244    | 64690000        |
+        Then the User api returns a response status 200
 
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario
-    @japi @jv @wip
+    @japi @jv @wip1
     Scenario Outline: JAPI_11_create a new flooring-scenario for the buyer
         Given make a request to flooring-scenario api to create a new flooring-scenario for the buyer
             | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
@@ -105,11 +102,11 @@ Feature: HDS Java-APIs Test Suite
         Then the flooring-scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/cw-design-scenario
-    @japi @jv @wip
+    @japi @jv @wip1
     Scenario Outline: JAPI_12_create a new cw-design-scenario for the buyer
         Given make a request to cw-design-scenario api to create a new flooring-scenario for the buyer
             | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
-            | HomeBuyer | 2024-12-13 00:00:00  | LBRN202311239626    | 64690000        |
+            | HomeBuyer | 2024-12-13 00:00:00  | LBRN202312065062    | 64690000        |
         Then the cw-design-scenario api returns a response status 200
 
     # communityBuilderReferenceNumber ==communityNumber
@@ -186,7 +183,7 @@ Feature: HDS Java-APIs Test Suite
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/diagrams
 
     @japi @wip
-    Scenario Outline: JAPI_19 get Scenario Rooms of a scenario
+    Scenario Outline: JAPI_21 get Scenario Rooms of a scenario
         Given get Scenario diagrams of scenarioId <scenarioId>
         Then the Scenario diagrams api returns a response status 200
         Examples:
@@ -197,7 +194,7 @@ Feature: HDS Java-APIs Test Suite
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     # UpdateScenarioRooms
     @japi @wip
-    Scenario Outline: JAPI_21_Update the Scenario Rooms
+    Scenario Outline: JAPI_22_Update a Scenario Room
         Given make a call to scenario api modify a scenario with given attributes
             | scenarioName        | srcScenarioId | userEmail              | doNotUseWHC |
             | autotest_410803 edt | 410803        | autotest@gogetthis.com | true        |
