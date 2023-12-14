@@ -77,7 +77,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Then validate CW Details page areas from the source community
 		Then compare Flooring Extras Rules List from the source community
 
-	#Create_Homesite for copied community
+	## Create Homesite for copied community
 	@E2E @EEC @copyAction @bvt
 	Scenario Outline: EEC_10_Create_Homesite_For_The_Community
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
@@ -89,7 +89,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| dummy_Community_Id |
 			| 3912               |
 
-	#CREATE BUYER
+	## CREATE BUYER
 	@E2E @EEC @copyAction @bvt
 	Scenario Outline: EEC_11_Create_New_Buyer
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
@@ -98,7 +98,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Auto       | Byr       | Keelea Krear | --             | AutoCommunity_Source_ | 480000        | Home Buyer | 10/11/2023     |
 
 
-	#CREATE Flooring_Design_Scenario
+	## CREATE Flooring_Design_Scenario
 	@E2E @EEC @copyAction @bvt
 	Scenario Outline: EEC_12_Create_Flooring_Design_Scenario
 		Given Flooring Design Scenario page is open for the Buyer
@@ -106,7 +106,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio | createOptionalRooms |
 			| AutoTstReactivateQt | Flr_DS               | ds notes testing comments 122 | true                | false               |
 
-	#CREATE Counter_&_Wall_Design_Scenario
+	## CREATE CW Design Scenario 
 	@E2E @EEC @copyAction @bvt
 	Scenario Outline: EEC_13_Create_New_Counter_&_Wall_Design_Scenario
 		When Counter & Wall link under Design Center is open for a new Scenario
@@ -123,7 +123,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		When the create quote button is clicked in the Scenario overview page
 		Then verify the amount for the rooms are correct in the calculator breakdown
 
-	##notIndependent
+	## non-Independent
 	@E2E @EEC11 @copyAction @buyerReport
 	Scenario Outline: EEC_14_Buyer_Reports-Design_Summary_Buyer_Quote_Report
 		Given User clicks to The Buyer's Report page link
@@ -135,7 +135,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Service_offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | byr        | Westford 3s PH 2 |
 
-	##not-Independent
+	## non-Independent
 	@E2E @EEC11 @copyAction @buyerReport
 	Scenario Outline: EEC_15_Buyer_Reports-Preliminary_Design_Summary_Report
 		Given User clicks to The Buyer's Report page link

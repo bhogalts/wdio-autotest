@@ -2842,7 +2842,11 @@ class HomePage extends BasePage {
   }
 
   async validateSearchFilterProductsIsDisplayedForStyleName() {
-    await assertTextPresentOnElement((await this.styleNameCoumnInTable).toLowerCase(), (await this.getData())["stylename"])
+    if (this.styleNameCoumnInTable)
+      await assertTextPresentOnElement((await this.styleNameCoumnInTable).toLowerCase(), (await this.getData())["stylename"])
+    else {
+      await markAPITestFailed("styleNameCoumnInTable - not present")
+    }
   }
 
   async setValueToVendorTextBox() {
@@ -5457,7 +5461,6 @@ class HomePage extends BasePage {
       await waitAndClick(await homeLocators.modalSearchBtn, "modalSearch button");
       await waitForDisappear(await homeLocators.searchLoading);
       //// productStyleNameTxt
-
 
       const tan_teakPrdName = await getSharedStore("HDS_product_name")
 

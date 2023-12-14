@@ -816,9 +816,7 @@ module.exports = {
     },
 
     randomNum(max = 1000, min = 0) {
-        // default : returns 3 digit 
         return Math.floor(Math.random() * (max - min + 1) + min)
-        // return Math.floor(Math.random() * num);
     },
 
     randomText: function (chars = 4) {
@@ -897,7 +895,6 @@ module.exports = {
         }
     },
 
-
     getDateCurrent() {
         const today = new Date();
         const yyyy = today.getFullYear();
@@ -906,8 +903,9 @@ module.exports = {
 
         if (dd < 10) dd = '0' + dd;
         if (mm < 10) mm = '0' + mm;
-        return yyyy + "" + mm + "" + dd;  //20230328
+        return (yyyy % 2000) + "" + mm + "" + dd;  //230328
     },
+
 
     getDateMonth() {
         const date = new Date(Date.now());
@@ -925,6 +923,7 @@ module.exports = {
     getTimeStamp() {
         return new Date().getTime();
     },
+
     getReqdMonthShort() {
         let date = new Date(Date.now());
         // date.getMonth()

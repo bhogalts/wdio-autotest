@@ -5,8 +5,9 @@ Feature: HDS Flooring End-to-End Test-Suite
 	Background: Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
+	## Create Community
 	@E2E @EE01 @bvt
-	Scenario Outline: EE01_Create_New_Community_Setup_Page
+	Scenario Outline: EE01_Create_a_New_Community
 		Given Open Community_Home_Page by clicking Communities link under Community Management menu
 		When New button clicked to create new community and community information page
 		When create community with <community_name>, <community_id>, a Builder HDS Name
@@ -23,6 +24,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| community_name    | community_id | builder_name   | designer_name |
 			| E2Efloor autotest | CID_         | Tan_builders01 | Keelea Krear  |
 
+	### Add Flooring Standard Products
 	@E2E @EE02 @bvt @wip
 	Scenario Outline: EE02_Add_Flooring_Standard_Products_To_Community
 		Given <community_name> community info page is opened and Standard Setups menu link is clicked
@@ -41,8 +43,8 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| community_name        |
 			| apitest_CRN2023062819 |
 
+	# CREATE FLOORPLAN and CREATE ROOMS : Community Management > Floor Plans
 	@E2E @EE03 @bvt
-	#CREATE FLOOR PLAN and CREATE ROOMS : Community Management > Floor Plans
 	Scenario Outline: EE03_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms
 		# Given Communities page is opened and Standard Setups menu link is clicked
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
@@ -62,6 +64,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| dummy_Community_Id |
 			| 3836               |
 
+	## Create Flooring TakeOffs
 	@E2E @EE04 @bvt @wip
 	Scenario Outline: EE04_Create_Flooring_TakeOffs_Add_Alternate_rooms
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
@@ -89,6 +92,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Examples:
 			| dummy_Community_Id |
 			| 3876               |
+
 	## CW not a part of this test- Tarina
 	# @E2E @EE06
 	# Scenario Outline: EE06_Floor_Plan_With_CW_Structure_Specifications
@@ -120,7 +124,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 	# 		| dummy_Community_Id |
 	# 		| 3874               |
 
-	#create homesite
+	## create homesite create lot
 	@E2E @EE08 @bvt
 	Scenario Outline: EE08_Create_Homesite_For_The_Community
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
@@ -132,7 +136,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| dummy_Community_Id |
 			| 4507               |
 
-	#CREATE BUYER
+	## CREATE BUYER
 	@E2E @EE09 @bvt
 	Scenario Outline: EE09_Create_New_Buyer_For_The_Lot
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
@@ -143,7 +147,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| dummy_Community_Id |
 			| 3854               |
 
-	#CREATE Design_scenrio
+	## CREATE Flooring Design scenrio
 	@E2E @EE09 @bvt
 	Scenario Outline: EE10_Create_New_Floring_Design_Scenario_For_The_Buyer
 		Given Flooring Design Scenario page is open for the Buyer

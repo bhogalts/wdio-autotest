@@ -58,13 +58,19 @@ Given(/^update ([^"].+) builder ([^"].+) for a community$/, async function (exis
 
 Given(/^create a floorplan for ([^"].+) community using hds-api$/, async function (commStatus, dt) {
     if ((process.env.ENV).trim() == "UAT")
-        await apiPage.createFloorPlanForCommunity('floorplans', dt, commStatus)
+        await apiPage.createFloorplanForCommunity('floorplans', dt, commStatus)
     else
-        await apiPage.createFloorPlanForCommunity('floorplan', dt, commStatus)
+        await apiPage.createFloorplanForCommunity('floorplan', dt, commStatus)
+})
 
-    await markAPITestPassed("create floorplan for " + commStatus + " community completed")
+Given(/^create a new floorplan for a community with given attributes$/, async function (dt) {
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.createFloorplan('floorplans', dt)
+    else
+        await apiPage.createFloorplan('floorplan', dt)
 
 })
+
 
 Given(/^update floorplan name and Square Footage of a floor plan$/, async function (dt) {
     if ((process.env.ENV).trim() == "UAT")
@@ -116,9 +122,19 @@ Given(/^create a lot for the community with given attributes using api$/, async 
     else
         await apiPage.createLot('lot', dt)
 
-    await markAPITestPassed("LOT api completed")
+    // await markAPITestPassed("LOT api completed")
 
 })
+Given(/^a lot is created for a community with given attributes$/, async function (dt) {
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.createLot('lots', dt)
+    else
+        await apiPage.createLot('lot', dt)
+
+    // await markAPITestPassed("LOT api completed")
+
+})
+
 
 Given(/^make a request to lot api to modify ([^"].+) of the lot with given attributes$/, async function (modifyCase, dt) {
     consoleLog("modifyCase " + modifyCase)
@@ -144,6 +160,23 @@ Given(/^create a buyer on a floorplan BRN with given attributes$/, async functio
         await apiPage.buyerActionLot('buyers', dt)
     else
         await apiPage.buyerActionLot('buyer', dt)
+
+})
+Given(/^create a buyer on the floorplan and lot with given attributes$/, async function (dt) {
+
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.buyerActionLot('buyers', dt)
+    else
+        await apiPage.buyerActionLot('buyer', dt)
+
+})
+
+Given(/^update a buyer with a same lot and different floorplan with given attributes$/, async function (dt) {
+
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.updateBuyer('buyers', dt)
+    else
+        await apiPage.updateBuyer('buyer', dt)
 
 })
 
@@ -424,6 +457,12 @@ Given(/^make a call to scenario api with given attributes to add a scenario$/, a
 Given(/^make a call to scenario api modify a scenario with given attributes$/, async function (dt) {
 
     await jApiPage.updateScenario('scenario', dt)
+
+})
+
+Given(/^make a call to scenario-rooms api to modify scenario rooms with given attributes$/, async function (dt) {
+
+    await jApiPage.updateScenarioRooms('scenario', dt)
 
 })
 

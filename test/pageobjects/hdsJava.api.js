@@ -317,7 +317,6 @@ class Axiosj_API {
       try {
 
          // const rows = dt.hashes()
-
          const callConfig = {
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -328,6 +327,7 @@ class Axiosj_API {
          const response = await axios.put(authJConfig.jApiUrlPart + url + "/" + designId,
             {
                "designID": designId,
+
                "rooms": [
                   {
                      "roomID": designRoomId,
@@ -558,7 +558,7 @@ class Axiosj_API {
                Authorization: await this.getauthorizeToken()
             }
          };
-         const userEmail = randomNum() + rows[0].userEmail
+         const userEmail = rows[0].userEmail
 
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
             "scenarioName": rows[0].scenarioName,
@@ -571,8 +571,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            consoleError("japi response:scenr " + (response.data)["scenarioId"])
-
+            consoleError("japi response - scenarioId : " + (response.data)["scenarioId"])
 
             await setSharedStore("buyerEmailID", userEmail)
             await setSharedStore("scenarioId", (response.data)["scenarioId"])
@@ -585,7 +584,7 @@ class Axiosj_API {
          consoleError("res.status: " + stringify(error))
 
          await setSharedStore("apiResponseStatus", error.response.status)
-         // throw new JAPIException(JSON.stringify(error.response.data))
+         throw new JAPIException(stringify(error))
 
       }
    }
@@ -616,7 +615,7 @@ class Axiosj_API {
             //consoleError("japi response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api success response " + response.status)
+            await markAPITestPassed(url + " api response data: " + response.data)
          }
       }
 
@@ -624,10 +623,54 @@ class Axiosj_API {
          consoleError("res.status: " + stringify(error))
 
          await setSharedStore("apiResponseStatus", error.response.status)
-         // throw new JAPIException(JSON.stringify(error.response.data))
+         throw new JAPIException(JSON.stringify(error.response.data))
 
       }
    }
+   async updateScenarioRooms(url, dt) {
+
+      try {
+
+         const rows = dt.hashes()
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+
+         const response = await axios.put(authJConfig.jApiUrlPart + url + "/" + rows[0].scenarioId + "/rooms",
+            [
+               {
+                  "roomId": rows[0].roomId,
+                  "installMethods": ["PIM00097"],
+                  "selectedPadProductId": "C93CF269-399E-EB11-AFCB-0050568014E3",
+                  "selectedGroutProductId": null,
+                  "comment": "MyComment abbccc",
+                  "productId": "5129C868-399E-EB11-AFCB-0050568014E3"
+               }
+            ]
+            ,
+            callConfig
+         )
+
+         if (response.status == 200) {
+            //consoleError("japi response: " + stringify(response))
+
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response " + response.status)
+         }
+      }
+
+      catch (error) {
+         consoleError("res.status: " + JSON.stringify(error))
+
+         await setSharedStore("apiResponseStatus", error.status)
+         throw new JAPIException(JSON.stringify(error.message))
+
+      }
+   }
+
 
    async createLot(url = "lot", dt) {
 
@@ -1173,6 +1216,9 @@ class Axiosj_API {
       }
 
    }
+
+
+   //{{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
 
 
    /// end of the class

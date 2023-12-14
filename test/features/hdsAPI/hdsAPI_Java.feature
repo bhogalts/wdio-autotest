@@ -77,7 +77,7 @@ Feature: HDS Java-APIs Test Suite
             | 99756    | RM000535     | 789.55            |
 
     # {{HDS_API_URL}}/hds/api/v1/lot
-    @japi @jv @wip1
+    @japi @jv @wip
     Scenario Outline: JAPI_09_create a new lot
         Given make a request to Lot api to create a new lot for a community
             | lotNumber | builderReferenceNumber |
@@ -85,7 +85,7 @@ Feature: HDS Java-APIs Test Suite
         Then the Lot api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user
-    @japi @jv @wip1
+    @japi @jv @wip
     Scenario Outline: JAPI_10_create a new home Buyer on a lot
         Given make a request to User api to create a new buyer on the lot
             | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
@@ -94,7 +94,7 @@ Feature: HDS Java-APIs Test Suite
 
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario
-    @japi @jv @wip1
+    @japi @jv @wip
     Scenario Outline: JAPI_11_create a new flooring-scenario for the buyer
         Given make a request to flooring-scenario api to create a new flooring-scenario for the buyer
             | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
@@ -102,7 +102,7 @@ Feature: HDS Java-APIs Test Suite
         Then the flooring-scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/cw-design-scenario
-    @japi @jv @wip1
+    @japi @jv @wip
     Scenario Outline: JAPI_12_create a new cw-design-scenario for the buyer
         Given make a request to cw-design-scenario api to create a new flooring-scenario for the buyer
             | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
@@ -128,7 +128,7 @@ Feature: HDS Java-APIs Test Suite
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario
     ## scenario api
-    @japi @jv @wip
+    @japi @jv @wip1
     Scenario Outline: JAPI_15_Add_Scenario_using_japi
         Given make a call to scenario api with given attributes to add a scenario
             | scenarioName    | srcScenarioId | userEmail                                 | doNotUseWHC |
@@ -137,7 +137,7 @@ Feature: HDS Java-APIs Test Suite
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     ## scenario api
-    @japi @wip
+    @japi @wip1
     Scenario Outline: JAPI_16_Update_a_Scenario_Name
         Given make a call to scenario api modify a scenario with given attributes
             | scenarioName         | scenarioId | userEmail                                 | doNotUseWHC |
@@ -193,9 +193,9 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     # UpdateScenarioRooms
-    @japi @wip
+    @japi @wip1
     Scenario Outline: JAPI_22_Update a Scenario Room
-        Given make a call to scenario api modify a scenario with given attributes
-            | scenarioName        | srcScenarioId | userEmail              | doNotUseWHC |
-            | autotest_410803 edt | 410803        | autotest@gogetthis.com | true        |
-        Then the scenario api returns a response status 200
+        Given make a call to scenario-rooms api to modify scenario rooms with given attributes
+            | scenarioId | roomId  |
+            | 410609     | 8208746 |
+        Then the scenario-rooms api returns a response status 200
