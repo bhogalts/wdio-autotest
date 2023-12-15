@@ -115,7 +115,6 @@ Given(/^call auth-check api to validate access_token$/, async function () {
 
 })
 
-
 Given(/^create a lot for the community with given attributes using api$/, async function (dt) {
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.createLot('lots', dt)
@@ -125,16 +124,16 @@ Given(/^create a lot for the community with given attributes using api$/, async 
     // await markAPITestPassed("LOT api completed")
 
 })
+
 Given(/^a lot is created for a community with given attributes$/, async function (dt) {
     if ((process.env.ENV).trim() == "UAT")
-        await apiPage.createLot('lots', dt)
+        await apiPage.createLotSA('lots', dt)
     else
-        await apiPage.createLot('lot', dt)
+        await apiPage.createLotSA('lot', dt)
 
     // await markAPITestPassed("LOT api completed")
 
 })
-
 
 Given(/^make a request to lot api to modify ([^"].+) of the lot with given attributes$/, async function (modifyCase, dt) {
     consoleLog("modifyCase " + modifyCase)

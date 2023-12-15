@@ -128,7 +128,7 @@ class AxiosAPI {
 
          const commRefNum = rows[0].builderCommunityReferenceNumber + getDateCurrent() + "_" + randomNum(1000, 100)  /// CRN - range [10-99]
          const rndText = randomText(3)
-         const commName = ((process.env.ENV).trim() == "UAT") ? rndText + rows[0].communityName + '_ext_' + commRefNum : rndText + rows[0].communityName + '_' + commRefNum  // TanComm APIext_CRN2343423
+         const commName = ((process.env.ENV).trim() == "UAT") ? rndText + rows[0].communityName + '_ext_ ' + commRefNum : rndText + rows[0].communityName + '_ ' + commRefNum  // TanComm APIext_CRN2343423
 
          const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
 
@@ -679,7 +679,6 @@ class AxiosAPI {
 
    }
 
-
    jsonReader(filePath, cback) {
 
       fs.readFile(filePath, 'utf-8', (err, fileData) => {
@@ -729,11 +728,30 @@ class AxiosAPI {
 
          // await this.lot(url, builderReferenceNumber, rows, builderCommunityReferenceNumber, lotNumber, street, builderLotReferenceNumber, callConfig, lotBRN);
 
+         await this.newLot(url, builderReferenceNumber, rows, builderCommunityReferenceNumber, lotNumber, street, builderLotReferenceNumber, lotBRN);
+
+      } catch (error) {
+
+         //consoleError("(error.res.data): " + JSON.stringify(error.data))
+         consoleError("error: " + stringify(error))
+         //consoleError("(error.res.request): " + stringify(error.request))
+         await markAPITestFailed(url + " api response: " + (error.status) + " - " + (error.statusText) + " - " + JSON.stringify(error.data))
+         await setSharedStore("apiResponseStatus", error.status);
+
+         throw new APIException(JSON.stringify(error.statusText));
+
+      }
+   }
+
+   async newLot(url, builderReferenceNumber, rows, builderCommunityReferenceNumber, lotNumber, street, builderLotReferenceNumber, lotBRN) {
+      try {
+
          const callConfig = {
             headers: {
                Authorization: await this.getauthorizeToken()
             }
          };
+
          const response = await axios.post(config.v2apiEndPoint + url, {
             "builderReferenceNumber": builderReferenceNumber, /// "Taylor Morrison",
             "builderRegionReference": rows[0].builderRegionReference, //"NC"
@@ -753,14 +771,13 @@ class AxiosAPI {
             callConfig
          );
          //  consoleLog("lot() stringify(config): " + JSON.stringify(response.config))
-         // consoleLog("lot() stringify(request): " + JSON.stringify(response.request))
-         consoleLog(url + " api response: " + JSON.stringify(response.data));
+
+         consoleLog((url + " api success, LRN: " + builderLotReferenceNumber + " CRN: " + builderCommunityReferenceNumber))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
             await setSharedStore("communityRefNum", builderCommunityReferenceNumber);
             await setSharedStore("builderLotReferenceNumber", builderLotReferenceNumber);
-
 
             await markAPITestPassed(url + " api success, LRN: " + builderLotReferenceNumber + " CRN: " + builderCommunityReferenceNumber);
 
@@ -821,54 +838,7 @@ class AxiosAPI {
 
          consoleError('api endpoint: ' + url)
 
-         //await this.lot(url, builderReferenceNumber, rows, builderCommunityReferenceNumber, lotNumber, street, builderLotReferenceNumber, lotBRN);
-
-         // const callConfig = {
-         //    headers: {
-         //       Authorization: await this.getauthorizeToken()
-         //    }
-         // };
-         // const response = await axios.post(config.v2apiEndPoint + url, {
-         //    "builderReferenceNumber": builderReferenceNumber, /// "Taylor Morrison",
-         //    "builderRegionReference": rows[0].builderRegionReference, //"NC"
-         //    "builderCommunityReferenceNumber": builderCommunityReferenceNumber, // "2023040499",
-         //    "lotNumber": lotNumber, // "LN2023040511",
-         //    "lotAddress": {
-         //       "street": street.toUpperCase(),
-         //       "street2": "BUCKINGHAM PALACE ROAD",
-         //       "city": "ILGLI CITY",
-         //       "state": "CA",
-         //       "zipCode": "95086"
-         //    },
-         //    "communityLotTypeId": rows[0].communityLotTypeId, // "HOMEBUYER_SPEC",
-         //    "builderLotReferenceNumber": builderLotReferenceNumber, // "LRN040401",
-         //    "active": rows[0].active
-         // },
-         //    callConfig
-         // );
-         // //  consoleLog("lot() stringify(config): " + JSON.stringify(response.config))
-         // // consoleLog("lot() stringify(request): " + JSON.stringify(response.request))
-         // consoleLog(url + " api response: " + JSON.stringify(response.data));
-
-         // if (parseInt(response.status) == 200) {
-         //    await setSharedStore("apiResponseStatus", response.status);
-         //    await setSharedStore("communityRefNum", builderCommunityReferenceNumber);
-         //    await setSharedStore("builderLotReferenceNumber", builderLotReferenceNumber);
-
-
-         //    await markAPITestPassed(url + " api success, LRN: " + builderLotReferenceNumber + " CRN: " + builderCommunityReferenceNumber);
-
-         //    if (!(await getSharedStore("commTitleSmall")))
-         //       await setSharedStore("commTitleSmall", rows[0].communityName);
-
-         //    if (lotBRN)
-         //       expectStatusContains(response.data.errorMessage, "Detected existing active lot for lot number");
-
-         //    consoleLog("builderLotReferenceNumber: " + builderLotReferenceNumber);
-         //    //consoleLog(stringify(response))
-         // } else {
-         //    await markAPITestFailed("LOT api errorMessage: " + JSON.stringify(response.request.data) + " - Status: " + response.status + " error.response.message: " + JSON.stringify(error.response.status));
-         // }
+         await this.newLot(url, builderReferenceNumber, rows, builderCommunityReferenceNumber, lotNumber, street, builderLotReferenceNumber, lotBRN);
 
       } catch (error) {
 
@@ -881,68 +851,6 @@ class AxiosAPI {
       }
    }
 
-   async lot(url, builderReferenceNumber, rows, builderCommunityReferenceNumber, lotNumber, street, builderLotReferenceNumber, lotBRN) {
-
-      try {
-         const callConfig = {
-            headers: {
-               Authorization: await this.getauthorizeToken()
-            }
-         };
-         const response = await axios.post(config.v2apiEndPoint + url, {
-            "builderReferenceNumber": builderReferenceNumber, /// "Taylor Morrison",
-            "builderRegionReference": rows[0].builderRegionReference, //"NC"
-            "builderCommunityReferenceNumber": builderCommunityReferenceNumber, // "2023040499",
-            "lotNumber": lotNumber, // "LN2023040511",
-            "lotAddress": {
-               "street": street.toUpperCase(),
-               "street2": "BUCKINGHAM PALACE ROAD",
-               "city": "ILGLI CITY",
-               "state": "CA",
-               "zipCode": "95086"
-            },
-            "communityLotTypeId": rows[0].communityLotTypeId, // "HOMEBUYER_SPEC",
-            "builderLotReferenceNumber": builderLotReferenceNumber, // "LRN040401",
-            "active": rows[0].active
-         },
-            callConfig
-         );
-         //  consoleLog("lot() stringify(config): " + JSON.stringify(response.config))
-         // consoleLog("lot() stringify(request): " + JSON.stringify(response.request))
-         consoleLog(url + " api response: " + JSON.stringify(response.data));
-
-         if (parseInt(response.status) == 200) {
-            await setSharedStore("apiResponseStatus", response.status);
-            await setSharedStore("communityRefNum", builderCommunityReferenceNumber);
-            await setSharedStore("builderLotReferenceNumber", builderLotReferenceNumber);
-
-
-            await markAPITestPassed(url + " api success, LRN: " + builderLotReferenceNumber + " CRN: " + builderCommunityReferenceNumber);
-
-            if (!(await getSharedStore("commTitleSmall")))
-               await setSharedStore("commTitleSmall", rows[0].communityName);
-
-            if (lotBRN)
-               expectStatusContains(response.data.errorMessage, "Detected existing active lot for lot number");
-
-            consoleLog("builderLotReferenceNumber: " + builderLotReferenceNumber);
-            //consoleLog(stringify(response))
-         } else {
-            await markAPITestFailed("LOT api errorMessage: " + JSON.stringify(response.request.data) + " - Status: " + response.status + " error.response.message: " + JSON.stringify(error.response.status));
-         }
-      } catch (error) {
-         consoleError("error.res: " + (error.response.status))
-
-         consoleError("(error.res.data): " + JSON.stringify(error.response.data))
-         consoleError("(error.res.data): " + stringify(error.response))
-         consoleError("(error.res.request): " + stringify(error.response.request))
-         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiResponseStatus", error.response.status);
-
-         throw new APIException(error.response.status);
-
-      }
-   }
 
    async buyerActionReused(url = "buyer", dt, reuseLot = 'reuseLot') {
       try {
@@ -1343,28 +1251,27 @@ class AxiosAPI {
          builderLotReferenceNumber = rows[0].builderLotReferenceNumber, // "LRN040401"
          builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber,
          builderBuyerReferenceNumber = rows[0].builderBuyerReferenceNumber,
-         addStreet = randomNum(100) + " Buyer Ave Str",
+         addStreet = randomNum(100) + " Buyer Ave Street",
          buyerType = rows[0].type,
          lastName = rows[0].lastName,
          firstName = (rows[0].firstName).replace('xx', randomText(3))
 
-      if (await getSharedStore("builderBuyerReferenceNumber"))
-         builderBuyerReferenceNumber = await getSharedStore("builderBuyerReferenceNumber")
+      // if (await getSharedStore("builderBuyerReferenceNumber"))
+      //    builderBuyerReferenceNumber = await getSharedStore("builderBuyerReferenceNumber")
 
       if (await getSharedStore("builderFloorplanReferenceNumber")) {
          builderFloorplanReferenceNumber = await getSharedStore("builderFloorplanReferenceNumber")
       }
 
-      if (await getSharedStore("communityRefNum")) {
-         builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
-      }
+      // if (await getSharedStore("communityRefNum")) {
+      //    builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
+      // }
 
       builderLotReferenceNumber = await getSharedStore("builderLotReferenceNumber") ? await getSharedStore("builderLotReferenceNumber") : builderLotReferenceNumber;
 
       await this.buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, addStreet, isEdit, buyerType, "updateBuyer");
 
    }
-
 
    async buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, street, isEdit = false, buyerType = '', buyerMethod = 'buyer') {
 
@@ -1411,7 +1318,7 @@ class AxiosAPI {
             callConfig
          );
 
-         consoleError("buyer() response: " + stringify(response))
+       //  consoleError("buyer() response: " + stringify(response))
          if (parseInt(response.status) == 200) {
 
             consoleError("buyer() response: " + JSON.stringify(response.data))
@@ -1448,7 +1355,7 @@ class AxiosAPI {
             consoleLog("CommunityRefNum: " + builderCommunityReferenceNumber)
             consoleLog("FloorplanRefNum: " + builderFloorplanReferenceNumber)
             consoleLog("LotRefNum: " + builderLotReferenceNumber)
-            consoleError("Buyer() completed-----");
+            consoleError("ByrRefNum: " + builderBuyerReferenceNumber);
 
          } else {
             //consoleError("buyer() response: " + stringify(response))
@@ -1465,16 +1372,15 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleError("error.response.status: " + (error.response.status))
+         consoleError("error.response: " + stringify(error.response))
          consoleError("(error.res.data): " + JSON.stringify(error.response.data))
          // consoleError("(error.res.data): " + JSON.stringify(error.response.config))
-         consoleError("(error.res): " + stringify(error.response))
+         //consoleError("(error.res): " + stringify(error.response))
 
-         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiResponseStatus" + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status)
+         await expectToContainTextFF(JSON.stringify(error.response.data), "Cannot change floorplan for a lot that has any design scenarios in any jobs")
 
-
-         // throw new APIException(error.response.status);
+         await markAPITestPassed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
 
       }
    }

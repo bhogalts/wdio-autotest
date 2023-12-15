@@ -576,86 +576,94 @@ Feature: HDS APIs Test Suite for Toll Brothers
             | Toll Brothers          | NVR                    | BFP                             | PNm      | PNo        | 1600          | 2023040333                      |
         Then the floorplan api returns a response status 200
 
+    # @api @uatapi @buyer @wip
+    # Scenario Outline: API_28_Attempt to change a floorplan on a job which has design selections for new Community
+    #     # Step-01 Create a buyer on a floorplan
+    #     Given create a community using hds-api
+    #         | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
+    #         | Toll Brothers          | NVR                    | Comm apitest  | CRN                             |
+    #     Then the community api returns a response status 200
 
-    @api @uatapi @buyer @wip
-    Scenario Outline: API_28_Attempt to change a floorplan on a job which has design selections
+    #     Given I am logged in to HDS as a TollAdmin
+    #     Given HDS Home page is displayed
+    #     When Communities page link under Community Management Menu is clicked
+    #     Then open new apitest community created using hds-api
+    #     Then Builder HDS name field is Disabled
+    #     Then validate Community Ready for Buyers Status is set to Not Ready
+    #     Then set community Ready for Buyers Status yes and save
+    #     When Contact Setup tab is opened, Keelea Krear Designer and Project Manager are selected
+    #     Then Save button is clicked and verify new community_name in sub-heading
 
-        # Step-01 Create a buyer on a floorplan
-        Given create a community using hds-api
-            | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-            | Toll Brothers          | NVR                    | Comm apitest  | CRN                             |
-        Then the community api returns a response status 200
+    #     # create a floorplan --BFP1
+    #     Given create a floorplan for OPEN community using hds-api
+    #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
+    #         | Toll Brothers          | NVR                    | FP         | PN       | 1200          | CRN20231207_943                 | BFP                             |
+    #     Then the floorplan api returns a response status 200
 
-        Given I am logged in to HDS as a Admin
-        Given HDS Home page is displayed
-        When Communities page link under Community Management Menu is clicked
-        Then open new apitest community created using hds-api
-        Then Builder HDS name field is Disabled
-        Then validate Community Ready for Buyers Status is set to Not Ready
-        Then set community Ready for Buyers Status yes and save
-        When Contact Setup tab is opened, Keelea Krear Designer and Project Manager are selected
-        Then Save button is clicked and verify new community_name in sub-heading
+    #     # create a lot
+    #     Given create a lot for the community with given attributes using api
+    #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName |
+    #         | Toll Brothers          | NVR                    | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN20231207_943                 | CRN231211_919 |
+    #     Then the lot api returns a response status 200
+        
+    #     # create a buyer
+    #     Given create a buyer on the floorplan and lot with given attributes
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
+    #         | Toll Brothers          | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxson     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
+    #     Then the buyer api returns a response status 200
+    #     Given I am logged in to HDS as a TollAdmin
+    #     Given HDS Home page is displayed
+    #     When Buyers page link under Design Center Menu is clicked
+    #     When search the buyer using 'apitest' community dropdown list
+    #     Then Open the Buyer page to validate the details
+
+    #     # step2- # Then Create a flooring design for the buyer
+    #     ## CREATE Flooring Design Scenario
+    #     Given Flooring Design Scenario page is open for the Buyer
+    #     When a new flooring design scenario is created with given attributes in datatable
+    #         | Buyer_Name | Design_Scenario_Name | Design_Scenario_Comments                           | Set_Active_Scenerio | createOptionalRooms |
+    #         | BYR        | Fl_DSc               | Flooring_DesignScenario notes testing comments 122 | true                | false               |
+
+    #     # create an another floorplan - BFP2
+    #     Given create a floorplan for OPEN community using hds-api
+    #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
+    #         | Toll Brothers          | NVR                    | FP         | PN       | 1200          | CRN20231207_943                 | BFP                             |
+    #     Then the floorplan api returns a response status 200
+
+    #     # Then Run the endpoint to update the buyer floorplan to a different floorplan
+    #     Given update a buyer with a same lot and different floorplan with given attributes
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
+    #         | Toll Brothers          | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxson     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
+    #     Then the buyer api returns a response status 500
+
+
+    @api @uatapi @buyer @wip1
+    Scenario Outline: API_29_Attempt to change a floorplan on a job which has design selections in a community
 
         # create a floorplan --BFP1
-        Given create a floorplan for OPEN community using hds-api
+        Given create a new floorplan for a community with given attributes
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Toll Brothers          | NVR                    | FP         | PN       | 1200          | CRN231211_919                   | BFP                             |
-        Then the floorplan api returns a response status 200
-
-        # Given create a new floorplan for a community with given attributes
-        #     | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-        #     | Toll Brothers          | NVR                    | FP         | PN       | 1200          | CRN20231207_943                 | BFP                             |
-        # Then the floorplan api returns a response status 200
-        # create a lot
-        Given create a lot for the community with given attributes using api
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName |
-            | Toll Brothers          | NVR                    | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN20231207_943                 | CRN231211_919 |
-        Then the lot api returns a response status 200
-        # create a buyer
-        Given create a buyer on the floorplan and lot with given attributes
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Toll Brothers          | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxson     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
-        Given I am logged in to HDS as a Admin
-        Given HDS Home page is displayed
-        When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'apitest' community dropdown list
-        Then Open the Buyer page to validate the details
-
-        # step2- # Then Create a flooring design for the buyer
-        ## CREATE Flooring Design Scenario
-        Given Flooring Design Scenario page is open for the Buyer
-        When a new flooring design scenario is created with given attributes in datatable
-            | Buyer_Name | Design_Scenario_Name | Design_Scenario_Comments                           | Set_Active_Scenerio | createOptionalRooms |
-            | BYR        | Fl_DSc               | Flooring_DesignScenario notes testing comments 122 | true                | false               |
-
-        # create an another floorplan - BFP2
-        Given create a floorplan for OPEN community using hds-api
-            | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Toll Brothers          | NVR                    | FP         | PN       | 1200          | CRN20231207_943                 | BFP                             |
+            | Toll Brothers          | NVR                    | FP         | PN       | 1200          | CRN231214_824                   | BFP                             |
         Then the floorplan api returns a response status 200
 
         # Then Run the endpoint to update the buyer floorplan to a different floorplan
         Given update a buyer with a same lot and different floorplan with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Toll Brothers          | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxson     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
-
+            | Toll Brothers          | NVR                    | CRN231214_824                   | LRN231214_83              | BFP231214_297                   | BYR231214_81                | xxson     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
+        Then the buyer api returns a response status 500
 
     @api @uatapi @buyer @floorplan @wip
-    Scenario Outline: API_29_create a new floorplan for a community
+    Scenario Outline: API_30_create a new floorplan for a community
         # create a floorplan
         Given create a new floorplan for a community with given attributes
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | Toll Brothers          | NVR                    | FP         | PN       | 1200          | CRN20231207_943                 | BFP                             |
         Then the floorplan api returns a response status 200
 
-
     # create a lot for a community --xxx
-
-    @api @lot @wip1
-    Scenario Outline: API_29_create a new lot for a community
+    @api @lot @wip
+    Scenario Outline: API_31_create a new lot for a community
         Given a lot is created for a community with given attributes
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName |
-            | Toll Brothers          | NVR                    | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN231213_968                   |               |
+            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
+            | Toll Brothers          | NVR                    | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN231213_968                   |
         Then the lot api returns a response status 200

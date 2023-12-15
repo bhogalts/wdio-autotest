@@ -622,7 +622,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     ##CRN2023062727 LOT_GRID: 222547, 180505
     # s5 lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
-    @LSO @wip1
+    @LSO @wip
     Scenario Outline: API_29_lifestyle/options_api-Send_Lifestyle_Options_To_AN_Existing_Buyer
         Given Create a lifestyle option for the buyer using api
             | LOT_GRID | quantity | itemNumber  | itemName                                                                                                                                                                              | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
@@ -643,7 +643,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # 2. Run the endpoint with updated cost and quantity for the exiting option
     # 3. Verify in the UI that a red bar message is displayed upon opening the buyer (message indicates that new LSO are added)
     # 4. Verify that the esisting LSO are updated"
-    @wip @LSO @wip1
+    @wip @LSO @wip
     ##222547
     Scenario Outline: API_30_lifestyle/options_api-Send_and_Update_Lifestyle_Options
         #modify Lifestyle options of new buyer
@@ -929,7 +929,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | 96117    | 6587           | false      |
 
     # floorplan/reversible
-    @api @dmh1 @wip1
+    @api @dmh1 @wip
     Scenario Outline: API_56_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "reversible"
         Then the Floorplan-reversible api returns a response status 200
@@ -947,7 +947,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | FP00001        |
 
     # floorplan/reversible
-    @api @dmh1 @wip1
+    @api @dmh1 @wip
     Scenario Outline: API_58_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Non-Existing_Floorplan
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "Non-Existing"
         Then the Floorplan-reversible api returns a response status 500
@@ -995,13 +995,13 @@ Feature: HDS-API Test Suite on UAT-DMH
             | L002335 | true            | 199562 |
 
     # {{apiURL}}cwdesign/crossrounding?designId=99215  95186 101923
-    @api @dmh1 @wip
+    @api @dmh1 @wip1
     Scenario Outline: API_62_cwdesign/crossrounding_api_Get_The_List_of_Areas_and_Their_State_in_Regards_To_Crossrounding
         Given cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id <designId>
         Then the cwdesign-crossrounding api responded with a status of 200 for designId <designId>
         Examples:
             | designId |
-            | 101923   |
+            | 97577   |
     # | 95186    |
     # | 101923   |
 
