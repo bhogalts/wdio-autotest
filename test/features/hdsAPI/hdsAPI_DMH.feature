@@ -47,7 +47,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then open new apitest community created using hds-api
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip
+    @api @uatapi @buyer @buyerOneFpBRN @wip1
     Scenario Outline: API_03_Create a buyer on a Floorplan-BRN
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -64,7 +64,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+            | Taylor Morrison        | NC                     | FP        | PN      | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with given attributes using api
@@ -114,13 +114,13 @@ Feature: HDS-API Test Suite on UAT-DMH
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+            | Taylor Morrison        | NC                     | FP        | PN      | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
 
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+            | Taylor Morrison        | NC                     | FP        | PN      | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with given attributes using api
@@ -130,7 +130,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+            | Taylor Morrison        | NC                     | FP        | PN      | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
@@ -161,7 +161,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         # create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+            | Taylor Morrison        | NC                     | FP        | PN      | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with given attributes using api
@@ -197,7 +197,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         # create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+            | Taylor Morrison        | NC                     | FP        | PN      | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with given attributes using api
@@ -238,7 +238,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         # create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+            | Taylor Morrison        | NC                     | FP        | PN      | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with given attributes using api
@@ -278,7 +278,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN2023050235                   | BFP                             |
+            | Taylor Morrison        | NC                     | FP        | PN      | 1200          | CRN2023050235                   | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with given attributes using api
@@ -298,7 +298,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+            | Taylor Morrison        | NC                     | FP        | PN      | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a buyer
         Given call buyer api to create a buyer on a floorplan reuse_floorplan
@@ -327,7 +327,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+            | Taylor Morrison        | NC                     | FP        | PN      | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with given attributes using api
@@ -361,7 +361,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+            | Taylor Morrison        | NC                     | FP        | PN      | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with given attributes using api
@@ -407,7 +407,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
 
     #When HDS QA site is opened
-    @api @uatapi @floorplan @wip
+    @api @uatapi @floorplan @wip1
     Scenario Outline: API_15_Modify a Floorplan for a community using hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -424,7 +424,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         # Scenario Outline: API_06_Create Floorplan for a community using hds-api
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN2023050235                   | BFP                             |
+            | Taylor Morrison        | NC                     | FP        | PN      | 1200          | CRN2023050235                   | BFP                             |
         Then the floorplan api returns a response status 200
 
         # Scenario Outline: API_07_Modify a Floorplan for a community using hds-api
@@ -454,7 +454,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         # Scenario Outline: API_06_Create Floorplan for a community using hds-api
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN2023050235                   | BFP                             |
+            | Taylor Morrison        | NC                     | PN        | PN      | 1200          | CRN2023050235                   | BFP                             |
         Then the floorplan api returns a response status 200
 
         # Scenario Outline: API_08_Add a new BRN to an existing floorplan
@@ -530,7 +530,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     Scenario Outline: API_27_Attempt to create a floorplan to a closed community
         Given create a floorplan for CLOSED community using hds-api
             | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | BFP                             | PNm      | PNo        | 1600          | 2023040333                      |
+            | Taylor Morrison        | NC                     | BFP                             | PN      | PN        | 1600          | 2023040333                      |
         Then the floorplan api returns a response status 200
 
     # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
@@ -602,7 +602,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     #     ## s2 create a floorplan
     #     Given create a floorplan for OPEN community using hds-api
     #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-    #         | Taylor Morrison        | NC                     | PNo        | PNm      | 1200          | CRN                             | BFP                             |
+    #         | Taylor Morrison        | NC                     | PN        | PN      | 1200          | CRN                             | BFP                             |
     #     Then the floorplan api returns a response status 200
     #     ## s3 create a lot
     #     Given create a lot for the community with given attributes using api

@@ -360,6 +360,7 @@ class AxiosAPI {
          let rows = dt.hashes();
 
          const randNum = randomNum();
+
          const
             planNumber = rows[0].planNumber + getDateCurrent() + "_" + randNum, // "2023032701",
             planName = rows[0].planName + getDateCurrent() + "_" + randNum, //"apitest Plan2023032701",
@@ -1318,7 +1319,7 @@ class AxiosAPI {
             callConfig
          );
 
-       //  consoleError("buyer() response: " + stringify(response))
+         //  consoleError("buyer() response: " + stringify(response))
          if (parseInt(response.status) == 200) {
 
             consoleError("buyer() response: " + JSON.stringify(response.data))
@@ -1856,7 +1857,7 @@ class AxiosAPI {
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
-            expectToContainTextFF(JSON.stringify(response.data), "scenarioName")
+            await expectToContainTextFF(JSON.stringify(response.data), "scenarioName")
 
             await setSharedStore("apiResponseJson", JSON.stringify(response.data))
 
@@ -1894,7 +1895,7 @@ class AxiosAPI {
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
-            expectToContainTextFF(JSON.stringify(response.data), "optionalZones")
+            await expectToContainTextFF(JSON.stringify(response.data), "optionalZones")
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
@@ -1934,7 +1935,7 @@ class AxiosAPI {
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
-            expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea")
+            await expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea")
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
@@ -1973,7 +1974,7 @@ class AxiosAPI {
 
             await setSharedStore("apiResponseStatus", response.status);
 
-            expectToContainTextFF(JSON.stringify(response.data), "serviceOfferings")
+            await expectToContainTextFF(JSON.stringify(response.data), "serviceOfferings")
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
 
          } else {
@@ -2011,7 +2012,7 @@ class AxiosAPI {
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
 
-            expectToContainTextFF(JSON.stringify(response.data), "productCategories")
+            await expectToContainTextFF(JSON.stringify(response.data), "productCategories")
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
@@ -2029,8 +2030,7 @@ class AxiosAPI {
 
    async selectAltArea(grpId, isSelected) {
 
-      expectToContainTextFF(await getSharedStore("apiResponseJson"),
-         `"spaceAssociationGroupHistoryId_DAAGV": ${grpId}`)
+      await expectToContainTextFF(await getSharedStore("apiResponseJson"), `"spaceAssociationGroupHistoryId_DAAGV": ${grpId}`)
    }
 
    async floorplan_reversible(url = 'Floorplan/reversible', floorGrid, isReversible, expectedError = false) {
@@ -2059,9 +2059,9 @@ class AxiosAPI {
             await setSharedStore("apiResponseStatus", response.status);
 
             if (isReversible == "reversible")
-               expectToContainTextFF(JSON.stringify(response.data), `"allDiagramsReversible":true`)
+               await expectToContainTextFF(JSON.stringify(response.data), `"allDiagramsReversible":true`)
             else
-               expectToContainTextFF(JSON.stringify(response.data), `"allDiagramsReversible":false`)
+               await expectToContainTextFF(JSON.stringify(response.data), `"allDiagramsReversible":false`)
 
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
          } else {
@@ -2075,7 +2075,7 @@ class AxiosAPI {
          await setSharedStore("apiResponseStatus", error.response.status);
 
          if (expectedError)
-            expectToContainTextFF(JSON.stringify(error.response.data), `"allDiagramsReversible":false`)
+            await expectToContainTextFF(JSON.stringify(error.response.data), `"allDiagramsReversible":false`)
 
 
          if (!expectedError)
@@ -2109,7 +2109,7 @@ class AxiosAPI {
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
-            //expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea")
+            //await expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea")
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
@@ -2181,7 +2181,7 @@ class AxiosAPI {
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
-            // expectToContainTextFF(JSON.stringify(response.data), 'canApplyCrossRounding');
+            //await expectToContainTextFF(JSON.stringify(response.data), 'canApplyCrossRounding');
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
             return JSON.stringify(response.data);
 
@@ -2280,7 +2280,7 @@ class AxiosAPI {
    async assertPostResponse(response, url) {
       if (parseInt(response.status) == 200) {
          await setSharedStore("apiResponseStatus", response.status);
-         //expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea")
+         //await expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea")
          await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
       } else {
          await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
