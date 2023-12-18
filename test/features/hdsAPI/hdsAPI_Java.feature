@@ -63,18 +63,20 @@ Feature: HDS Java-APIs Test Suite
     # {{HDS_API_URL}}/hds/api/v1/cw/design/{{designId}}
     # this is non dynamic the input json is fixed for the designid
     # cw/AddDesign
-    ## | 99757    | 465586       |
-    ## | 99756 | RM000535 |
-    @japi @wip
-    Scenario Outline: JAPI_08_CW_Update Design_using_japi
+    # | 99920    | 927417       | PIM00010        |  
+    # | 99920    | 927417       | PIM00033        |
+
+    @japi @wip1
+    Scenario Outline: JAPI_08_CW_Update_Design_with_a_installMethod_using_japi
         Given get a CW design details for a cw design_id <designId>
-        Given make a call to CW_UpdateDesign api to update a CW design <designId> with designRoomId <designRoomId>
+        Given make a call to CW_UpdateDesign api to update a CW design <designId> with designRoomId <designRoomId> and installedMethod <installedMethod>
         Then the cw_design api returns a response status 200
         Then validate CW design details for the cw design_id <designId>
         # Then validate CW design details for the cw design_id <designId> having areaUpgradeAmount <areaUpgradeAmount>
         Examples:
-            | designId | designRoomId | areaUpgradeAmount |
-            | 99756    | RM000535     | 789.55            |
+            | designId | designRoomId | installedMethod |
+            | 99920    | 927417       | PIM00010        |
+    # | 99920    | 927417       | PIM00033        |
 
     # {{HDS_API_URL}}/hds/api/v1/lot
     @japi @jv @wip
@@ -128,7 +130,7 @@ Feature: HDS Java-APIs Test Suite
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario
     ## scenario api
-    @japi @jv @wip1
+    @japi @jv @wip
     Scenario Outline: JAPI_15_Add_Scenario_using_japi
         Given make a call to scenario api with given attributes to add a scenario
             | scenarioName    | srcScenarioId | userEmail                                 | doNotUseWHC |
@@ -137,7 +139,7 @@ Feature: HDS Java-APIs Test Suite
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     ## scenario api
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_16_Update_a_Scenario_Name
         Given make a call to scenario api modify a scenario with given attributes
             | scenarioName         | scenarioId | userEmail                                 | doNotUseWHC |
@@ -193,7 +195,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     # UpdateScenarioRooms
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_22_Update a Scenario Room
         Given make a call to scenario-rooms api to modify scenario rooms with given attributes
             | scenarioId | roomId  |

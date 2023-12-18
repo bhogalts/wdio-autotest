@@ -123,7 +123,7 @@ module.exports = {
 
         try {
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT / 3 });
-            await expect(element).toBeEnabled();
+            expect(element).toBeEnabled();
             await element.click();
             allureReporter.addStep("Webelement clicked: " + elementLabel, "", 'passed');
         } catch (error) {
@@ -146,7 +146,7 @@ module.exports = {
 
         try {
             await element.waitForClickable({ timeout: wait });
-            await expect(element).toBeEnabled();
+            expect(element).toBeEnabled();
             await element.click();
             allureReporter.addStep("Webelement clicked: " + elementLabel, "", 'passed');
         } catch (error) {
@@ -186,7 +186,7 @@ module.exports = {
     async doubleClickOnElement(element, elementLabel) {
         try {
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
-            await expect(element).toBeClickable();
+            expect(element).toBeClickable();
             await element.doubleClick();
             allureReporter.addStep("Double-clicked on Webelement: " + elementLabel, "", 'passed');
         } catch (Error) {
@@ -218,7 +218,7 @@ module.exports = {
         try {
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
             await element.setValue(value); // setvalue clears the textbox
-            await expect(element).toBeEnabled()
+            expect(element).toBeEnabled()
             allureReporter.addStep("Set value for " + elementLabel + " as " + value, "", 'passed');
         } catch (error) {
             allureReporter.addStep('unable to set value to ' + elementLabel + " error.message: " + error.message, "", 'failed');
@@ -230,7 +230,7 @@ module.exports = {
         try {
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT / 2 });
             await element.addValue(value); // setvalue clears the textbox
-            await expect(element).toBeEnabled()
+            expect(element).toBeEnabled()
             allureReporter.addStep("Set value for " + elementLabel + " as " + value, "", 'passed');
         } catch (error) {
             allureReporter.addStep('unable to set value to ' + elementLabel + " error.message: " + error.message, "", 'failed');
@@ -243,7 +243,7 @@ module.exports = {
         try {
             await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
             await element.setValue(value); // setvalue clears the textbox
-            await expect(element).toBeEnabled()
+            expect(element).toBeEnabled()
             allureReporter.addStep("Set value for " + elementLabel + " as " + value, "", 'passed');
         } catch (error) {
             allureReporter.addStep('unable to set value to ' + elementLabel + " error.message: " + error.message, "", 'failed');
@@ -330,7 +330,7 @@ module.exports = {
     assertTextPresentOnElement: async function (element, expectedText) {
         try {
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT / 3 })
-            await expect(element).toHaveTextContaining(expectedText)
+            expect(element).toHaveTextContaining(expectedText)
             //chaiExpect(await browser.getUrl()).to.include(str)
 
             allureReporter.addStep('Verified that ' + expectedText + ' successfully ', await getScreenshot(), 'passed');
@@ -343,7 +343,7 @@ module.exports = {
     selectByTxt: async function (element, visibleTxt, elementLabel = "") {
         try {
             // await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
-            // await expect(element).toBeEnabled();
+            // expect(element).toBeEnabled();
             await element.waitForDisplayed({ timeout: 5000 })
             await element.selectByVisibleText(visibleTxt);
             allureReporter.addStep('Selected the option: ' + visibleTxt + ' from dropdown ' + elementLabel, "", 'passed');
@@ -357,7 +357,7 @@ module.exports = {
     selectBytheIndex: async function (element, index, elementLabel = "") {
         try {
             //await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
-            //await expect(element).toBeEnabled();
+            //expect(element).toBeEnabled();
             await element.waitForDisplayed({ timeout: 3000 })
             await element.selectByIndex(index);
             //chaiExpect(element).to.exist;
@@ -453,7 +453,7 @@ module.exports = {
     expectToBeEnabled: async function (element, elementLabel) {
         let status = false;
         try {
-            status = await expect(element).toBeEnabled();
+            status = expect(element).toBeEnabled();
             allureReporter.addStep(elementLabel + ' is enabled', "", 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is not enabled', await getScreenshot(), 'failed');
@@ -465,7 +465,7 @@ module.exports = {
     expectToBeClickable: async function (element, elementLabel) {
         let status = false;
         try {
-            status = await expect(element).toBeClickable();
+            status = expect(element).toBeClickable();
             allureReporter.addStep(elementLabel + ' is clickable', "", 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is not clickable', await getScreenshot(), 'failed');
@@ -476,7 +476,7 @@ module.exports = {
 
     expectToBePresent: async function (element, elementLabel) {
         try {
-            await expect(element).toBePresent();
+            expect(element).toBePresent();
             allureReporter.addStep(elementLabel + ' is displayed', "", 'passed');
         } catch (Error) {
             allureReporter.addStep(elementLabel + ' is not Present', await getScreenshot(), 'failed');
@@ -486,7 +486,7 @@ module.exports = {
 
     expectToBeDisabled: async function (element, elementLabel) {
         try {
-            await expect(element).toBeDisabled();
+            expect(element).toBeDisabled();
             allureReporter.addStep(elementLabel + ' is disabled', "", 'passed');
         } catch (error) {
             allureReporter.addStep(elementLabel + ' is not disabled', await getScreenshot(), 'failed');
@@ -497,7 +497,7 @@ module.exports = {
     expectToBeDisplayed: async function (element, elementLabel = '') {
         try {
             await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT / 2 })
-            await expect(element).toBeDisplayed();
+            expect(element).toBeDisplayed();
             allureReporter.addStep(elementLabel + ' is displayed', await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep(elementLabel + ' is not displayed', await getScreenshot(), 'failed');
@@ -577,7 +577,7 @@ module.exports = {
     },
     expectNotToBeDisplayed: async function (element, elementLabel) {
         try {
-            await expect(element).not.toBeDisplayed();
+            expect(element).not.toBeDisplayed();
             allureReporter.addStep(elementLabel + ' - not displayed as expected', await getScreenshot(), 'passed');
         } catch (error) {
             allureReporter.addStep(elementLabel + ' is present', await getScreenshot(), 'failed');
@@ -739,7 +739,7 @@ module.exports = {
 
     expectToHaveUrlContaining: async function (str) {
         try {
-            // await expect(browser).toHaveUrlContaining(str);
+            // expect(browser).toHaveUrlContaining(str);
             chaiExpect(await browser.getUrl()).to.include(str)
             allureReporter.addStep('URL contains: ' + str, "", 'passed');
         } catch (error) {

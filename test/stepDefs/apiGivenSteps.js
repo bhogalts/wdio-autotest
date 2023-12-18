@@ -182,9 +182,9 @@ Given(/^update a buyer with a same lot and different floorplan with given attrib
 Given(/^create a buyer on a floorplan BRN with Community Not Ready for Buyers$/, async function (dt) {
 
     if ((process.env.ENV).trim() == "UAT")
-        await apiPage.newBuyer('buyers', dt)
+        await apiPage.newBuyerSA('buyers', dt)
     else
-        await apiPage.newBuyer('buyer', dt)
+        await apiPage.newBuyerSA('buyer', dt)
 
 })
 
@@ -435,9 +435,9 @@ Given(/^get a CW design details for a cw design_id (.+)$/, async function (desig
 
 })
 
-Given(/^make a call to CW_UpdateDesign api to update a CW design (.+) with designRoomId (.+)$/, async function (design_id, designRoomId, areaUpgradeAmount = '') {
+Given(/^make a call to CW_UpdateDesign api to update a CW design (.+) with designRoomId (.+) and installedMethod (.+)$/, async function (design_id, designRoomId, installedMethod) {
     ////{{HDS_API_URL}}/hds/api/v1/cw/design/{{designId}}
-    await jApiPage.CW_updateDesign('cw/design', design_id, designRoomId, areaUpgradeAmount)
+    await jApiPage.CW_updateDesign('cw/design', design_id, designRoomId, installedMethod)
 
 })
 

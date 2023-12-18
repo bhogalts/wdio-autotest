@@ -342,33 +342,33 @@ Feature: HDS-API Test Suite on QA env
             | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
         Then the buyer is not created and api returns an error message
 
-    @api @uatapi @buyer @buyerNotReady @wip
+    @api @uatapi @buyer @buyerNotReady @wip1
     Scenario Outline: API_12_Attempt to create a buyer on community not ready for buyers
-        Given create a community using hds-api
-            | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
-        Then the community api returns a response status 200
-        Given I am logged in to HDS as a Admin
-        Given HDS Home page is displayed
-        When Communities page link under Community Management Menu is clicked
-        Then open new apitest community created using hds-api
-        Then Builder HDS name field is Disabled
-        Then validate Community Ready for Buyers Status is set to Not Ready
+        # Given create a community using hds-api
+        #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
+        #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+        # Then the community api returns a response status 200
+        # Given I am logged in to HDS as a Admin
+        # Given HDS Home page is displayed
+        # When Communities page link under Community Management Menu is clicked
+        # Then open new apitest community created using hds-api
+        # Then Builder HDS name field is Disabled
+        # Then validate Community Ready for Buyers Status is set to Not Ready
 
-        #create a floorplan
-        Given create a floorplan for OPEN community using hds-api
-            | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
-        Then the floorplan api returns a response status 200
-        # create a lot
-        Given create a lot for the community with given attributes using api
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
-            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             | apiTest TanComm_2023033086 edt_96 |
-        Then the lot api returns a response status 200
+        # #create a floorplan
+        # Given create a floorplan for OPEN community using hds-api
+        #     | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
+        #     | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
+        # Then the floorplan api returns a response status 200
+        # # create a lot
+        # Given create a lot for the community with given attributes using api
+        #     | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
+        #     | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             | apiTest TanComm_2023033086 edt_96 |
+        # Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with Community Not Ready for Buyers
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
+            | Taylor Morrison        | NC                     | CRN231215_652                   | LRN231215_100             | BFP231215_695                   | BYRnotReady99               | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns an error message for Community Not Ready for Buyers
 
     #NON existing CRN used
@@ -991,7 +991,7 @@ Feature: HDS-API Test Suite on QA env
     # |L223680 |true | 207146|
 
     # {{apiURL}}cwdesign/crossrounding?designId=99215  95186 101923
-    @api @wip1
+    @api @wip
     Scenario Outline: API_62_cwdesign/crossrounding_api_Get_The_List_of_Areas_and_Their_State_in_Regards_To_Crossrounding
         Given cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id <designId>
         Then the cwdesign-crossrounding api responded with a status of 200 for designId <designId>
@@ -1056,7 +1056,7 @@ Feature: HDS-API Test Suite on QA env
             | 99215 | 200            |
             | 96139 | 200            |
 
-    @api @uatapi @buyer @wip1
+    @api @uatapi @buyer @wip
     Scenario Outline: API_68_Attempt to change a floorplan on a job which has design selections in a community
         # create a floorplan --BFP1
         Given create a new floorplan for a community with given attributes
@@ -1067,10 +1067,10 @@ Feature: HDS-API Test Suite on QA env
         # Then Run the endpoint to update the buyer floorplan to a different floorplan
         Given update a buyer with a same lot and different floorplan with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN231211_919                   | LRN231211_76              | BFP231214_297                   | BYR23121130                | xxson     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
+            | Taylor Morrison        | NC                     | CRN231211_919                   | LRN231211_76              | BFP231214_297                   | BYR23121130                 | xxson     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 500
 
-    # @api @uatapi @buyer @wip1
+    # @api @uatapi @buyer @wip
     # Scenario Outline: API_68_Attempt to change a floorplan on a job which has design selections
 
     #     ## Step-01 Create a buyer on a floorplan

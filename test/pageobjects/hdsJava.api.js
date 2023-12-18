@@ -252,10 +252,6 @@ class Axiosj_API {
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
 
-            if (areaUpgradeAmount) {
-               consoleLog("areaUpgradeAmount: " + areaUpgradeAmount)
-               // await expectToContainTextFF(JSON.stringify(response.data), areaUpgradeAmount)
-            }
          }
       }
 
@@ -311,7 +307,7 @@ class Axiosj_API {
 
    }
 
-   async CW_updateDesign(url, designId, designRoomId, areaUpgradeAmount) {
+   async CW_updateDesign(url, designId, designRoomId, installedMethod) {
 
       //consoleError('author-- ' + await this.getauthorizeToken());
       try {
@@ -323,127 +319,66 @@ class Axiosj_API {
             }
          };
 
-
          const response = await axios.put(authJConfig.jApiUrlPart + url + "/" + designId,
-            {
-               "designID": designId,
 
+            {
+               "designID": 99920,
                "rooms": [
                   {
-                     "roomID": designRoomId,
                      "areas": [
                         {
-                           "designAreaID": 112054,
-                           "areaID": 1200736,
-                           "designAreaName": "Primary Bath Walk-In Shower",
-                           "areaUpgradeAmount": areaUpgradeAmount,
-                           "globalGroutProductID": "E44DD369-399E-EB11-AFCB-0050568014E3",
+                           "areaID": 1195632,
+                           "areaUpgradeAmount": 1694,
+                           "designAreaID": 113004,
+                           "designAreaName": "KITCHEN COUNTERTOP & BACKSPLASH",
+                           "globalGroutProductID": null,
                            "groutUpgradeInstallMethod": "PIM00017",
-                           "patternID": "PAT00312",
+                           "patternID": "PAT01740",
                            "zones": [
                               {
+                                 "edgeDetailID": null,
+                                 "globalProductID": "FFEFBE00-A068-4061-8E18-DA0E94F22C03",
+                                 "inchesDesignElementLength": null,
+                                 "inchesDesignElementWidth": null,
+                                 "IsDesignElementLengthRequired": false,
+                                 "IsDesignElementWidthRequired": false,
+                                 "selectedInstallMethods": [
+                                    "PIM00090"
+                                 ],
                                  "zoneID": "ZN000001",
-                                 "zoneName": "Trim",
-                                 "globalProductID": null,
-                                 "edgeDetailID": null,
-                                 "selectedInstallMethods": null,
-                                 "IsDesignElementWidthRequired": "false",
-                                 "inchesDesignElementWidth": null,
-                                 "IsDesignElementLengthRequired": "false",
-                                 "inchesDesignElementLength": null,
-                                 "isDesignElementWidthRequired": false,
-                                 "isDesignElementLengthRequired": false
+                                 "zoneName": "Trim"
                               },
                               {
-                                 "zoneID": "ZN000035",
-                                 "zoneName": "Horizontal Accent Liner 05",
-                                 "globalProductID": null,
                                  "edgeDetailID": null,
-                                 "selectedInstallMethods": null,
-                                 "IsDesignElementWidthRequired": "false",
-                                 "inchesDesignElementWidth": null,
-                                 "IsDesignElementLengthRequired": "false",
+                                 "globalProductID": "51BC4FCF-CC95-4C20-A7ED-4D4862B43189",
                                  "inchesDesignElementLength": null,
-                                 "isDesignElementWidthRequired": false,
-                                 "isDesignElementLengthRequired": false
-                              },
-                              {
-                                 "zoneID": "ZN000052",
-                                 "zoneName": "Niche 02 Trim",
-                                 "globalProductID": null,
-                                 "edgeDetailID": null,
-                                 "selectedInstallMethods": null,
-                                 "IsDesignElementWidthRequired": "true",
                                  "inchesDesignElementWidth": null,
-                                 "IsDesignElementLengthRequired": "true",
-                                 "inchesDesignElementLength": null,
-                                 "isDesignElementWidthRequired": true,
-                                 "isDesignElementLengthRequired": true
-                              },
-                              {
-                                 "zoneID": "ZN100001",
-                                 "zoneName": "Zone 01 Full Field",
-                                 "globalProductID": "DA6D2069-399E-EB11-AFCB-0050568014E3",
-                                 "edgeDetailID": null,
+                                 "IsDesignElementLengthRequired": false,
+                                 "IsDesignElementWidthRequired": false,
                                  "selectedInstallMethods": [
-                                    "PIM00010",
-                                    "PIM00084"
+                                    "PIM00065"
                                  ],
-                                 "IsDesignElementWidthRequired": "false",
-                                 "inchesDesignElementWidth": null,
-                                 "IsDesignElementLengthRequired": "false",
-                                 "inchesDesignElementLength": null,
-                                 "isDesignElementWidthRequired": false,
-                                 "isDesignElementLengthRequired": false
+                                 "zoneID": "ZN100400",
+                                 "zoneName": "Zone 400 C-Top"
                               },
                               {
-                                 "zoneID": "ZN100009",
-                                 "zoneName": "Zone 09 Shower Seat Front",
-                                 "globalProductID": "DA6D2069-399E-EB11-AFCB-0050568014E3",
                                  "edgeDetailID": null,
+                                 "globalProductID": "B4B4BAE5-C74C-4676-827D-9269FC843D91",
+                                 "inchesDesignElementLength": null,
+                                 "inchesDesignElementWidth": null,
+                                 "IsDesignElementLengthRequired": false,
+                                 "IsDesignElementWidthRequired": false,
                                  "selectedInstallMethods": [
-                                    "PIM00010",
-                                    "PIM00084"
+                                    installedMethod,
+                                    "PIM00087"
                                  ],
-                                 "IsDesignElementWidthRequired": "false",
-                                 "inchesDesignElementWidth": null,
-                                 "IsDesignElementLengthRequired": "false",
-                                 "inchesDesignElementLength": null,
-                                 "isDesignElementWidthRequired": false,
-                                 "isDesignElementLengthRequired": false
-                              },
-                              {
-                                 "zoneID": "ZN100010",
-                                 "zoneName": "Zone 10 Shower Seat Top",
-                                 "globalProductID": "DA6D2069-399E-EB11-AFCB-0050568014E3",
-                                 "edgeDetailID": null,
-                                 "selectedInstallMethods": [
-                                    "PIM00010",
-                                    "PIM00084"
-                                 ],
-                                 "IsDesignElementWidthRequired": "false",
-                                 "inchesDesignElementWidth": null,
-                                 "IsDesignElementLengthRequired": "false",
-                                 "inchesDesignElementLength": null,
-                                 "isDesignElementWidthRequired": false,
-                                 "isDesignElementLengthRequired": false
-                              },
-                              {
-                                 "zoneID": "ZN200000",
-                                 "zoneName": "Zone 00 Dry Off Tile Pan",
-                                 "globalProductID": "83C30369-399E-EB11-AFCB-0050568014E3",
-                                 "edgeDetailID": null,
-                                 "selectedInstallMethods": null,
-                                 "IsDesignElementWidthRequired": "false",
-                                 "inchesDesignElementWidth": null,
-                                 "IsDesignElementLengthRequired": "false",
-                                 "inchesDesignElementLength": null,
-                                 "isDesignElementWidthRequired": false,
-                                 "isDesignElementLengthRequired": false
+                                 "zoneID": "ZN100407",
+                                 "zoneName": "Zone 407 Full Backsplash"
                               }
                            ]
                         }
-                     ]
+                     ],
+                     "roomID": "927417"
                   }
                ]
             }

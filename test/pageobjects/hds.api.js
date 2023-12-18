@@ -128,7 +128,7 @@ class AxiosAPI {
 
          const commRefNum = rows[0].builderCommunityReferenceNumber + getDateCurrent() + "_" + randomNum(1000, 100)  /// CRN - range [10-99]
          const rndText = randomText(3)
-         const commName = ((process.env.ENV).trim() == "UAT") ? rndText + rows[0].communityName + '_ext_ ' + commRefNum : rndText + rows[0].communityName + '_ ' + commRefNum  // TanComm APIext_CRN2343423
+         const commName = ((process.env.ENV).trim() == "UAT") ? rndText + rows[0].communityName + '_ext ' + commRefNum : rndText + rows[0].communityName + ' ' + commRefNum  // xxxComm apitest CRN2343423
 
          const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
 
@@ -920,6 +920,27 @@ class AxiosAPI {
       }
    }
 
+   async newBuyerSA(url = "buyer", dt) {
+      try {
+         const rows = dt.hashes();
+         consoleLog("newBuyer")
+         let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber,
+            builderLotReferenceNumber = rows[0].builderLotReferenceNumber, // "LRN040401"
+            builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber,
+
+            builderBuyerReferenceNumber = rows[0].builderBuyerReferenceNumber,
+
+            addStreet = randomNum(100) + " Standalone Buyer Enclave",
+            buyerType = rows[0].type,
+            lastName = rows[0].lastName,
+            firstName = (rows[0].firstName).replace('xx', randomText(3))
+       
+         await this.buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, addStreet, false, buyerType, "newBuyerSA");
+
+      } catch (error) {
+         consoleError(error)
+      }
+   }
 
    async buyerStored(url = "buyer", dt, isEdit = false, cancelProject = '') {
       try {
@@ -1319,7 +1340,7 @@ class AxiosAPI {
             callConfig
          );
 
-         //  consoleError("buyer() response: " + stringify(response))
+           consoleError("buyer() response: " + stringify(response))
          if (parseInt(response.status) == 200) {
 
             consoleError("buyer() response: " + JSON.stringify(response.data))
