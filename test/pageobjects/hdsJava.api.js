@@ -410,7 +410,7 @@ class Axiosj_API {
 
       let authorizationToken = '';
 
-      consoleLog('get authConfig.authToken.slice(-12): ' + (authJConfig.authToken).slice(-12))
+      //consoleLog('get authConfig.authToken.slice(-12): ' + (authJConfig.authToken).slice(-12))
 
       if (await getSharedStore("auth_Jtoken"))
          authorizationToken = await getSharedStore("auth_Jtoken")
@@ -1096,6 +1096,74 @@ class Axiosj_API {
 
    }
 
+   async getSubscribers(url = 'subscribers', param) {
+      try {
+         // {{HDS_API_URL}}/hds/api/v1/community/subscribers?region=NVR
+         const response = await axios.get(authJConfig.jApiUrlPart + "community/" + url + "?region=" + param, {
+
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+         }
+      }
+
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError("error.data: " + stringify(error.response.data))
+
+         throw new JAPIException(JSON.stringify(error.response.data))
+
+      }
+
+   }
+
+   async searchCommunity(url = 'search', param1, param2, checkChars = false) {
+      try {
+         ////{{HDS_API_URL}}/hds/api/v1/community/search?communityName=Crest&subscriberName=Meritage
+         const response = await axios.get(authJConfig.jApiUrlPart + "community/" + url + "?communityName=" + param1 + "&subscriberName=" + param2, {
+
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+            consoleLog(url + " response.data: " + JSON.stringify(response.data))
+         }
+      }
+
+      catch (error) {
+
+
+
+         consoleError(url + " res: " + error)
+
+         error = JSON.parse(JSON.stringify(error))
+
+         //consoleError("res.config: " + stringify(error.response.config))
+         //  consoleError("error.data: " + stringify(error.data))
+
+         await setSharedStore("apiResponseStatus", error.status)
+
+         if (checkChars)
+            await markAPITestPassed(url + " api response data " + error.status + ' | ' + error.code)
+
+         if (!checkChars)
+            throw new JAPIException(JSON.stringify(error))
+
+      }
+
+   }
+
    async getCommunity(url = 'community', commGrid) {
       // # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}} 
       try {
@@ -1119,6 +1187,33 @@ class Axiosj_API {
          consoleError("error.data: " + stringify(error.response.data))
 
          throw new JAPIException(JSON.stringify(error.response.data))
+
+      }
+
+   }
+
+   async getRegions(url = 'regions') {
+      try {
+         const response = await axios.get(authJConfig.jApiUrlPart + "community/" + url, {
+
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+         }
+      }
+
+      catch (error) {
+         consoleError(url + " res: " + stringify(error))
+         consoleError("error.data: " + stringify(error.data))
+         await setSharedStore("apiResponseStatus", error.status)
+
+         throw new JAPIException(JSON.stringify(error.data))
 
       }
 

@@ -4,30 +4,75 @@ Feature: HDS Java-APIs Test Suite
 
     #auth/token
     @japi @jv @wip @wip1
-    Scenario Outline: JAPI_01 Token api-get autorization token from HDS Java-Apis
+    Scenario Outline: JAPI_01_Token_api-get_autorization_token_from_HDS_Java-Apis
         Given validate and create access token with auth-token java_api
         Then the token api returns a response status 200
 
     # auth/check
     @japi @wip
-    Scenario Outline: JAPI_02 check access token using auth_check japi
+    Scenario Outline: JAPI_02_check_access_token_using_auth_check_japi
         Given call auth-check api to validate access_token
         Then the auth_check api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/community/{{comGrid}}
     # ("comGrid", "COM00002")
-    @japi @wip
-    Scenario Outline: JAPI_03 get details of a community
+    @japi @wip1
+    Scenario Outline: JAPI_03_get_details_of_a_community
         Given get the details of a community <communityGrid>
         Then the get-community api returns a response status 200
         Examples:
             | communityGrid |
             | COM00002      |
 
+
+    # {{HDS_API_URL}}/hds/api/v1/community/regions
+    @japi @wip1
+    Scenario Outline: JAPI_04_get_list_of_the_regions
+        Given get the list of the regions
+        Then the community-regions api returns a response status 200
+
+    # {{HDS_API_URL}}/hds/api/v1/community/subscribers?region=NVR
+    @japi @wip1
+    Scenario Outline: JAPI_05_get_subscriber_of_a_region
+        Given get subscriber of a region <region>
+        Then the community-subscribers api responded with a status of 200 for <region>
+        Examples:
+            | region            |
+            | LV                |
+            | Pacific Northwest |
+            | NVR               |
+
+    @japi @wip1
+    Scenario Outline: JAPI_06_get_subscriber_of_an_non-existing_region
+        Given get subscriber of a region <region>
+        Then the community-subscribers api responded with a status of 200 for <region>
+        Examples:
+            | region |
+            | NN     |
+            | 11     |
+            | aa     |
+
+    #["AZ","CA","LV","NorCal","NVL","NVR","Pacific Northwest"]
+    @japi @wip11
+    Scenario Outline: JAPI_07_get_details_of_a_community_for_a_subscriber
+        Given get details of a community <communityName> in a subscriber <subscriber>
+        Then the community-search api returns a response status 200
+        Examples:
+            | communityName  | subscriber             |
+            | Tatooine - DMH | Innovative Homes - DMH |
+
+    @japi @wip1
+    Scenario Outline: JAPI_08_attempt_to_get_details_of_a_community_for_a_subscriber_with_less_than_3_characters
+        Given attempt to get details of a community <communityName> with less than 3 charactors in the communityName for a subscriber <subscriber>
+        Then the community-search api returns a response status 400
+        Examples:
+            | communityName | subscriber |
+            | DM            | yy         |
+
     # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}}
     # ("flpGrid", "FP00011")
     @japi @wip
-    Scenario Outline: JAPI_04 get floorplan details
+    Scenario Outline: JAPI_09_get_the_details_of_a_floorplan
         Given get the details of a floorplan <floorplanGrid>
         Then the get-floorplan api returns a response status 200
         Examples:
@@ -36,7 +81,7 @@ Feature: HDS Java-APIs Test Suite
 
     # cw/design/{{sourceDesignId}}/metadata?designExternalId=toll
     @japi @wip
-    Scenario Outline: JAPI_05 get metadata of cw/design_sourceDesignId
+    Scenario Outline: JAPI_10_get_metadata_of_cw/design_sourceDesignId
         Given get metadata of cw_design_sourceDesignId <sourceDesignId>
         Then the metadata api returns a response status 200
         Examples:
@@ -45,7 +90,7 @@ Feature: HDS Java-APIs Test Suite
 
     # cw/AddDesign
     @japi @wip
-    Scenario Outline: JAPI_06_CW_AddDesign_using_japi
+    Scenario Outline: JAPI_11_CW_AddDesign_using_japi
         Given make a call to CW_AddDesign api to add a CW design to a buyer with the given attributes
             | userEmail             | designName          | sourceDesignId |
             | buyer1@esprittest.com | CWDesignPostmanTest | 88015          |
@@ -53,7 +98,7 @@ Feature: HDS Java-APIs Test Suite
 
     # cw/design/{{designId}} 99741, 99756
     @japi @wip
-    Scenario Outline: JAPI_07_CW_Design_api_get_design_detais
+    Scenario Outline: JAPI_12_CW_Design_api_get_design_detais
         Given get a CW design details for a cw design_id <designId>
         Then the CW_AddDesign api returns a response status 200
         Examples:
@@ -63,11 +108,11 @@ Feature: HDS Java-APIs Test Suite
     # {{HDS_API_URL}}/hds/api/v1/cw/design/{{designId}}
     # this is non dynamic the input json is fixed for the designid
     # cw/AddDesign
-    # | 99920    | 927417       | PIM00010        |  
+    # | 99920    | 927417       | PIM00010        |
     # | 99920    | 927417       | PIM00033        |
 
-    @japi @wip1
-    Scenario Outline: JAPI_08_CW_Update_Design_with_a_installMethod_using_japi
+    @japi @wip
+    Scenario Outline: JAPI_13_CW_Update_Design_with_a_installMethod_using_japi
         Given get a CW design details for a cw design_id <designId>
         Given make a call to CW_UpdateDesign api to update a CW design <designId> with designRoomId <designRoomId> and installedMethod <installedMethod>
         Then the cw_design api returns a response status 200
@@ -80,7 +125,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/lot
     @japi @jv @wip
-    Scenario Outline: JAPI_09_create a new lot
+    Scenario Outline: JAPI_14_create_a_new_lot_for_a_community
         Given make a request to Lot api to create a new lot for a community
             | lotNumber | builderReferenceNumber |
             | LOT       | LBRN                   |
@@ -88,7 +133,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/user
     @japi @jv @wip
-    Scenario Outline: JAPI_10_create a new home Buyer on a lot
+    Scenario Outline: JAPI_15_create_a_new_home_Buyer_on_a_lot
         Given make a request to User api to create a new buyer on the lot
             | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
             | HomeBuyer | 2024-12-13 00:00:00  | LBRN202311222244    | 64690000        |
@@ -97,7 +142,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario
     @japi @jv @wip
-    Scenario Outline: JAPI_11_create a new flooring-scenario for the buyer
+    Scenario Outline: JAPI_16_create_a_new_flooring-scenario_for_the_buyer
         Given make a request to flooring-scenario api to create a new flooring-scenario for the buyer
             | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
             | HomeBuyer | 2024-12-13 00:00:00  | LBRN202311221756    | 64690000        |
@@ -105,7 +150,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/user/cw-design-scenario
     @japi @jv @wip
-    Scenario Outline: JAPI_12_create a new cw-design-scenario for the buyer
+    Scenario Outline: JAPI_17_create_a_new_cw-design-scenario_for_the_buyer
         Given make a request to cw-design-scenario api to create a new flooring-scenario for the buyer
             | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
             | HomeBuyer | 2024-12-13 00:00:00  | LBRN202312065062    | 64690000        |
@@ -114,7 +159,7 @@ Feature: HDS Java-APIs Test Suite
     # communityBuilderReferenceNumber ==communityNumber
     # {{HDS_API_URL}}/hds/api/v1/user/{{buyerEmail}}/design-scenario
     @japi @jv @wip
-    Scenario Outline: JAPI_13_get the details of a design-scenario of a buyer
+    Scenario Outline: JAPI_18_get_the_details_of_a_design-scenario_of_a_buyer
         Given make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer
             | lotBuilderReferenceNumber | communityBuilderReferenceNumber | builderRegion | builderReference | buyerEmail                  |
             | LBRN202311276106          | 64690000                        | NVR           | Toll Brothers    | 119autotestan@sogetthis.com |
@@ -122,7 +167,7 @@ Feature: HDS Java-APIs Test Suite
 
     # scenario/prospect
     @japi @jv @wip
-    Scenario Outline: JAPI_14_AddScenarioProspect_using_japi
+    Scenario Outline: JAPI_19_AddScenarioProspect_using_japi
         Given make a call to flooring-scenario_prospect api with given attributes
             | builderReference | builderRegionReference | communityReferenceNumber | buyerReferenceNumber        | scenarioName    |
             | Toll Brothers    | NVR                    | 64690000                 | 976autotestan@sogetthis.com | auto scenario01 |
@@ -131,7 +176,7 @@ Feature: HDS Java-APIs Test Suite
     ## {{HDS_API_URL}}/hds/api/v1/scenario
     ## scenario api
     @japi @jv @wip
-    Scenario Outline: JAPI_15_Add_Scenario_using_japi
+    Scenario Outline: JAPI_20_Add_Scenario_using_japi
         Given make a call to scenario api with given attributes to add a scenario
             | scenarioName    | srcScenarioId | userEmail                                 | doNotUseWHC |
             | autotest_410803 | 410803        | viswanath.palutla+home.buyerr6@ilginc.com | true        |
@@ -140,7 +185,7 @@ Feature: HDS Java-APIs Test Suite
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     ## scenario api
     @japi @wip
-    Scenario Outline: JAPI_16_Update_a_Scenario_Name
+    Scenario Outline: JAPI_21_Update_a_Scenario_Name
         Given make a call to scenario api modify a scenario with given attributes
             | scenarioName         | scenarioId | userEmail                                 | doNotUseWHC |
             | autotest_410803 edtd | 410804     | viswanath.palutla+home.buyerr6@ilginc.com | true        |
@@ -148,7 +193,7 @@ Feature: HDS Java-APIs Test Suite
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     @japi @wip
-    Scenario Outline: JAPI_17_Delete_a_Scenario_using_japi
+    Scenario Outline: JAPI_22_Delete_a_Scenario_using_japi
         Given make a call to scenario api to Delete a scenario
             | scenarioId | userEmail                                 |
             | 410804     | viswanath.palutla+home.buyerr6@ilginc.com |
@@ -156,7 +201,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price
     @japi @wip
-    Scenario Outline: JAPI_18 get Scenario Price of a scenario
+    Scenario Outline: JAPI_23_get_Scenario_Price_of_a_scenario
         Given get Scenario Price of scenarioId <scenarioId>
         Then the scenario-price api returns a response status 200
         Examples:
@@ -165,7 +210,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
     @japi @wip
-    Scenario Outline: JAPI_19 get scenario-install-methods
+    Scenario Outline: JAPI_24_get_scenario-install-methods
         Given get scenario-install-methods of scenarioId <scenarioId>
         Then the scenario-install-methods api returns a response status 200
         Examples:
@@ -175,7 +220,7 @@ Feature: HDS Java-APIs Test Suite
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
 
     @japi @wip
-    Scenario Outline: JAPI_20 get Scenario Rooms of a scenario
+    Scenario Outline: JAPI_25_get_Scenario_Rooms_of_a_scenario
         Given get Scenario Rooms of scenarioId <scenarioId>
         Then the Scenario Rooms api returns a response status 200
         Examples:
@@ -185,7 +230,7 @@ Feature: HDS Java-APIs Test Suite
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/diagrams
 
     @japi @wip
-    Scenario Outline: JAPI_21 get Scenario Rooms of a scenario
+    Scenario Outline: JAPI_26_get_Scenario_Rooms_of_a_scenario
         Given get Scenario diagrams of scenarioId <scenarioId>
         Then the Scenario diagrams api returns a response status 200
         Examples:
@@ -196,7 +241,7 @@ Feature: HDS Java-APIs Test Suite
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     # UpdateScenarioRooms
     @japi @wip
-    Scenario Outline: JAPI_22_Update a Scenario Room
+    Scenario Outline: JAPI_27_Update_a_Scenario_Room
         Given make a call to scenario-rooms api to modify scenario rooms with given attributes
             | scenarioId | roomId  |
             | 410609     | 8208746 |

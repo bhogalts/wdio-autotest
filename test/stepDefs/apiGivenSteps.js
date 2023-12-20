@@ -422,12 +422,35 @@ Given(/^get the details of a community (.+)$/, async function (commGrid) {
 
 })
 
+Given(/^get subscriber of a region (.+)$/, async function (param) {
+
+    await jApiPage.getSubscribers('subscribers', param)
+
+})
+
+Given(/^get details of a community (.+) in a subscriber (.+)$/, async function (communityName, subscriberName) {
+
+    await jApiPage.searchCommunity('search', communityName, subscriberName)
+
+})
+
+Given(/^attempt to get details of a community (.+) with less than 3 charactors in the communityName for a subscriber (.+)$/, async function (communityName, subscriberName) {
+    const checkChars = true
+    await jApiPage.searchCommunity('search', communityName, subscriberName, checkChars)
+
+})
+
+Given(/^get the list of the regions$/, async function () {
+
+    await jApiPage.getRegions('regions')
+
+})
+
 Given(/^get the details of a floorplan (.+)$/, async function (flrGrid) {
 
     await jApiPage.getFloorplan('floorplan', flrGrid)
 
 })
-
 
 Given(/^get a CW design details for a cw design_id (.+)$/, async function (designId) {
 
