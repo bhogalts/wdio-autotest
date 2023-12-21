@@ -3583,7 +3583,7 @@ class HomePage extends BasePage {
 
     if (!(await urlContainStr("dm__standard_product_editor"))) {
 
-      consoleLog('setValueToCommunities(): ' + await getSharedStore("commTitleSmall"));
+      consoleLog('searchAndOpenCommunity() getSharedStore("commTitleSmall"): ' + await getSharedStore("commTitleSmall"));
       let strComm = await getSharedStore("commTitleSmall");
 
       if (strComm) {
@@ -5405,15 +5405,19 @@ class HomePage extends BasePage {
 
   }
   async clickNoProductChosen(srv = 'Flooring') {
+
+    await (await homeLocators.LoadingGif)
+
     if (srv == "Flooring") {
-      await (await homeLocators.noProductsChosenLbl).waitForDisplayed({ timeout: 5000 })
-      if (await (await homeLocators.noProductsChosenLbl).isDisplayed())
-        await waitAndClick(await homeLocators.chkShowNoProductsChosen_flr);
+      // await (await homeLocators.noProductsChosenLbl).waitForDisplayed({ timeout: 5000 })
+      // if (await (await homeLocators.noProductsChosenLbl).isDisplayed())
+      await waitAndClick(await homeLocators.chkShowNoProductsChosen_flr, "chkShowNoProductsChosen_flr");
     } else {
-      await (await homeLocators.noProductsChosenLbl).waitForDisplayed({ timeout: 5000 })
-      if (await (await homeLocators.noProductsChosenLbl).isDisplayed())
-        await waitAndClick(await homeLocators.chkShowNoProductsChosen_CW)
+      //await (await homeLocators.noProductsChosenLbl).waitForDisplayed({ timeout: 5000 })
+      //if (await (await homeLocators.noProductsChosenLbl).isDisplayed())
+      await waitAndClick(await homeLocators.chkShowNoProductsChosen_CW, "chkShowNoProductsChosen_CW")
     }
+
   }
 
   async clickSaveStandardsBtn(isFlr = false) {
