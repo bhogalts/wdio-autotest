@@ -1,4 +1,4 @@
-import { selectByTxt, sendKeys, waitAndClick, isElmDisplayed, quitBrowser, markTestFailed, consoleError, consoleLog } from "../helpers/customcommands";
+import { selectByTxt, sendKeys, waitAndClick, isElmDisplayed, quitBrowser, markTestFailed, consoleError, consoleLog, urlContainStr } from "../helpers/customcommands";
 import BasePage from "./base.page";
 let CREDENTIALS_FILE_NAME = 'credentials';
 
@@ -25,10 +25,10 @@ class LoginPage extends BasePage {
             await sendKeys(await this.hdsPasswordtxt, pass, 'Password');
             await waitAndClick(await this.ssoBtnSubmit, "Submit button");
         } else {
-           await markTestFailed("-LoginPageNotOpened-")
+            await markTestFailed("-LoginPageNotOpened-")
         }
 
-        
+
         if (await isElmDisplayed(await this.loginFailedDiv))
             await quitBrowser("loginFailed");
         else {
@@ -50,7 +50,14 @@ class LoginPage extends BasePage {
         try {
             console.count('Scenario');
             consoleLog()
-            return await isElmDisplayed(await this.signoutLink, "User logged-in, signOutLink");
+
+            if (!await urlContainStr("other_ErrorPage.aspx"))
+                return await isElmDisplayed(await this.signoutLink, "User logged-in, sign Out");
+            else {
+                await waitAndClick(await this.signoutLink, 'Sign Out link')
+                return false;
+            }
+
         } catch (error) {
             consoleError(error);
         }
