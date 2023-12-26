@@ -346,8 +346,8 @@ Then(/^Subscriber Settings page is loaded$/, async function () {
 //await HomePage.clickingOnSubscriberSettingsPageTab2(Service_Offering);
 //})
 
-When(/^the Global Settings Tab is clicked$/, async function () {
-    await HomePage.clicikingSubscriberSettingsGlobal();
+When(/^the Global Settings Tab is clicked for (.+)$/, async function (service) {
+    await HomePage.clicikingSubscriberSettingsGlobal(service);
 })
 When(/^the ERP Settings Tab is clicked$/, async function () {
     await HomePage.clicikingSubscriberSettingsERP();
@@ -376,8 +376,8 @@ When(/^ERP Available branches model popped up ErpImportMessageDialogOpen$/, asyn
 When(/^drop down install for (.+) clicked$/, async function (Service_Offering) {
     await HomePage.clickOnFlrgInstallWasteFactor2(Service_Offering);
 })
-Then(/^drop down for showing max install Method waste factor is displayed$/, async function () {
-    await HomePage.valiadteInstallWasteFactorTablePanelIsDisplayed();
+Then(/^drop down for showing max install Method waste factor is displayed for (.+)$/, async function (service) {
+    await HomePage.valiadteInstallWasteFactorTablePanelIsDisplayed(service);
 })
 When(/^the (.+) tab is clicked in the Subscriber Settings page$/, async function (SubscriberSettingsPageTab) {
     await HomePage.clickingOnSubscriberSettingsPageTab(SubscriberSettingsPageTab);
@@ -654,7 +654,7 @@ Then(/^Write COMMERCIAL LEVEL CUT LOOP on Style Type textbox and Searched$/, asy
 Then(/^verify the search filter products according to the given keyword for Style Type$/, async function () {
     await HomePage.validateSearchFilterProductsIsDisplayedForST();
 })
-Then(/^Write ante on Style Name textbox and Searched$/, async function () {
+Then(/^Write (.+) on Style Name textbox and click Search button$/, async function (cat) {
     await HomePage.setValueToStyleNameTextBox();
 })
 Then(/^verify the search filter products according to the given keyword for Style Name$/, async function () {

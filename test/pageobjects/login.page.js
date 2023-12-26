@@ -52,7 +52,7 @@ class LoginPage extends BasePage {
             consoleLog()
 
             if (!await urlContainStr("other_ErrorPage.aspx"))
-                return await isElmDisplayed(await this.signoutLink, "User logged-in, sign Out");
+                return await isElmDisplayed(await this.signoutLink, "User logged-in, Sign Out");
             else {
                 await waitAndClick(await this.signoutLink, 'Sign Out link')
                 return false;

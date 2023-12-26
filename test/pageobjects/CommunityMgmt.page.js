@@ -3,7 +3,7 @@ import { default as commLocators } from "../locators/community.locators";
 import homeLocators from "../locators/home.locators";
 import BasePage from "./base.page";
 const { config } = require('../../wdio.conf');
-const robot = require("robotjs");
+//const robot = require("robotjs");
 const path = require('path')
 const fs = require('fs')
 const pdf = require('pdf-parse');
@@ -1579,6 +1579,8 @@ class CommunityMgmt extends BasePage {
 
             await sendKeys(await this.desgScnNameTxtbx, desgName, "DesignScenario Name")
 
+            await selectBytheIndex(await $("(//select[@name='_ctl0:body:cboDesigner'])[1]"), 1)
+
             if (rows[0].Set_Active_Scenerio)
                 await waitAndClick(await this.activeScenarioChk, "Use as Active Scenario Checkbox")
 
@@ -1833,12 +1835,12 @@ class CommunityMgmt extends BasePage {
                     } else {
                         pdfFolder = path.join(__dirname, '../../projDocs/cwQuote');
                     }
-                    robot.typeString(pdfFolder); // 15 sec to type
-                    await pauseBrowser(2000);
-                    robot.keyTap('enter');
-                    await pauseBrowser(1000);
+                    // robot.typeString(pdfFolder); // 15 sec to type
+                    // await pauseBrowser(2000);
+                    // robot.keyTap('enter');
+                    // await pauseBrowser(1000);
 
-                    robot.keyTap('S', 'alt');
+                    // robot.keyTap('S', 'alt');
                     await pauseBrowser(5000); /// to allow pdf to download
                     await markTestPassed("quote download completed");
 

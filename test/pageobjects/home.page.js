@@ -2281,11 +2281,9 @@ class HomePage extends BasePage {
     if (Service_Offering == "Counter & Wall") {
       await (await this.cwInstallWasteFactor).scrollIntoView();
       await waitAndClick(await this.cwInstallWasteFactor, "subscriber settings page tab");
-      ;
     } else if (Service_Offering == "Flooring") {
       await (await this.flrgInstallWasteFactor).scrollIntoView();
       await waitAndClick(await this.flrgInstallWasteFactor, "subscriber settings page tab");
-      ;
     }
   }
 
@@ -2530,9 +2528,13 @@ class HomePage extends BasePage {
     await expectToBeDisplayed(await this.DEeditorPanel, "Design Extras Editor Panel");
   }
 
-  async valiadteInstallWasteFactorTablePanelIsDisplayed() {
+  async valiadteInstallWasteFactorTablePanelIsDisplayed(service) {
     await waitForDisappear(await homeLocators.LoadingGif);
-    await expectToBeDisabled(await this.validateFWasteFactorTable);
+
+    if (service == 'Flooring')
+      await expectToBeDisplayed(await this.validateFWasteFactorTable, "Flooring_WasteFactorTable");
+    else
+      await expectToBeDisplayed(await this.validateCWWasteFactorTable, "CW_WasteFactorTable");
   }
 
   async clickingOnNewButtonInDECounterWall() {
@@ -2842,8 +2844,9 @@ class HomePage extends BasePage {
   }
 
   async validateSearchFilterProductsIsDisplayedForStyleName() {
-    if (this.styleNameCoumnInTable)
-      await assertTextPresentOnElement((await this.styleNameCoumnInTable).toLowerCase(), (await this.getData())["stylename"])
+
+    if (await this.styleNameCoumnInTable)
+      await assertTextPresentOnElement(((await this.styleNameCoumnInTable)), (await this.getData())["stylename"])
     else {
       await markAPITestFailed("styleNameCoumnInTable - not present")
     }

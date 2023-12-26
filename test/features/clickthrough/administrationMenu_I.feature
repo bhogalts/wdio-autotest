@@ -5,21 +5,21 @@ Feature: HDS Administration Menu Test-Suite_I
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@tc:200 @clickthrough @admin
+	@tc:200 @clickthrough @admin @wip1
 	Scenario: AM01_Verify_Admin_Subscriber_Settings_page
-		# Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Subscriber Settings page link under Administration Menu is clicked
 		Then Subscriber Settings page is loaded
 
-	@tc:201 @clickthrough @admin
+	@tc:201 @clickthrough @admin @wip1
 	# #Subscriber Settings - Company setup - Flooring DD (max IM wast factore)
 	# #Subscriber Settings - Company setup - CW DD (max IM wast factore)
 	Scenario Outline: AM02_Verify_Admin_Subscriber_Settings_page_MaxIM_waste_factor_dropdown_button
 		# Given HDS Home page is displayed
 		Given Subscriber Settings page link under Administration Menu is clicked
-		And the Global Settings Tab is clicked
+		And the Global Settings Tab is clicked for <Service_Offering>
 		When drop down install for <Service_Offering> clicked
-		#Then drop down for showing max install Method waste factor is displayed
+		Then drop down for showing max install Method waste factor is displayed for <Service_Offering>
 		Examples:
 			| Service_Offering |
 			| Flooring         |
