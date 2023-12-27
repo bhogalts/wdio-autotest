@@ -2,7 +2,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     Feature Description "HDS API Scenarios"
     # #auth TOKEN expire after 120 min on production and QA, run this before any other test
     @api @uatapi @buyer @reuseLot @reuseLotFP @wip1
-    Scenario Outline: API_01 Token api-get autorization token from hds-api
+    Scenario Outline: API_01_Token_api-get_autorization_token_from_hds-api
         Given validate and create access token with auth-token api
         Then the token api returns a response status 200
         Then initialize common params for api tests
@@ -16,15 +16,15 @@ Feature: HDS-API Test Suite on UAT-DMH
     # # Given validate and create access token with auth-token api
     # # Then the token api returns a response status 200
 
-    @api @uatapi @Community @Community @wip
-    Scenario Outline: API_02.0_Create a community using hds-api
+    @api @uatapi @Community @wip1
+    Scenario Outline: API_02.0_Create_a_community_using_hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
         Then the community api returns a response status 200
 
-    @api @uatapi @Community @updateCommunity @wip
-    Scenario Outline: API_02_Create and Modify a community using hds-api - Community name is changed
+    @api @uatapi @Community @updateCommunity @wip1
+    Scenario Outline: API_02_Create_a_community_and_Modify_Community_name
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -39,7 +39,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
         Given update community name in existing community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | Comm apitest  | CRN2023052423                   |
+            | Taylor Morrison        | NC                     | shared_namen  | CRN                             |
         Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -48,7 +48,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
     @api @uatapi @buyer @buyerOneFpBRN @wip
-    Scenario Outline: API_03_Create a buyer on a Floorplan-BRN
+    Scenario Outline: API_03_Create_a_buyer_on_a_Floorplan-BRN
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -85,7 +85,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     ### "Precondition: new buyer who has no design or quote created
     ### Updates buyer name and address, buyer type
     @api @uatapi @buyer @wip
-    Scenario Outline: API_04_buyer api to update a buyer name, address and buyer_type
+    Scenario Outline: API_04_buyer_api_to_update_a_buyer_name_address_and_buyer_type
         Given call buyer api to update a buyer name, address and buyer_type
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | Taylor Morrison        | NC                     | CRN2023041914                   | LRN2023041986             | BFP20230419950                  | BYR2023041919               | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
@@ -99,7 +99,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # # Create a buyer on a floorplan having multiple BRN Floorplan BRN expected: New buyer is created
     # # bug hds-175 - 'Comm apitest_xxxxxxx' community
     @api @uatapi @buyer @buyermultipleFpBRN @wip
-    Scenario Outline: API_05_Create a buyer on a floorplan using multiple Floorplan BRNs
+    Scenario Outline: API_05_Create_a_buyer_on_a_floorplan_using_multiple_Floorplan_BRNs
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -145,7 +145,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # #Precondition: The lot has a floorplan assigned, as it has been used by a job which was cancelled.
     @api @uatapi @buyer @reuseLot @wip
-    Scenario Outline: API_06_Remove a floorplan from the lot
+    Scenario Outline: API_06_Remove_a_floorplan_from_the_lot
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -179,9 +179,8 @@ Feature: HDS-API Test Suite on UAT-DMH
             | Taylor Morrison        | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
 
-
     @api @uatapi @buyer @reuseLot @wip
-    Scenario Outline: API_07_Create a new buyer on a lot that was assigned to a cancelled job
+    Scenario Outline: API_07_Create_a_new_buyer_on_a_lot_that_was_assigned_to_a_cancelled_job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -222,7 +221,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
 
     @api @uatapi @buyer @reuseLot @wip
-    Scenario Outline: API_08_Update buyer info created on a reused lot (same floorplan) and use the lot from the cancelled job
+    Scenario Outline: API_08_Update_buyer_info_created_on_a_reused_lot_(same_floorplan)_and_use_the_lot_from_the_cancelled_job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -263,7 +262,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then the buyer api returns a response status 200
 
     @api @uatapi @buyer @reuseLotFP @wip
-    Scenario Outline: API_09_Update buyer info created on a reused lot (different floorplan) assert the newly created floorplan
+    Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_(same_floorplan)_and_use_the_lot_from_the_cancelled_job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -312,7 +311,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then Open the Buyer details page and floorplan BRN
 
     @api @uatapi @buyer @buyerOnActiveLot @wip
-    Scenario Outline: API_10_Attempt to create a new buyer on a lot assigned to an active job
+    Scenario Outline: API_10_Attempt_to_create_a_new_buyer_on_a_lot_assigned_to_an_active_job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -345,8 +344,8 @@ Feature: HDS-API Test Suite on UAT-DMH
             | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
         Then the buyer is not created and api returns an error message
 
-    @api @uatapi @buyer @buyerNotReady @wip1
-    Scenario Outline: API_11_Attempt to create a buyer on community not ready for buyers
+    @api @uatapi @buyer @buyerNotReady @wip
+    Scenario Outline: API_11_Attempt_to_create_a_buyer_on_community_not_ready_for_buyers
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -379,7 +378,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing community
     @api @uatapi @buyer
-    Scenario Outline: API_12_Create a buyer on a floorplan with Non-existing Community
+    Scenario Outline: API_12_Create_a_buyer_on_a_floorplan_with_Non-existing_Community
         Given call buyer api to create a buyer on a non-existing community
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Taylor Morrison        | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
@@ -390,7 +389,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing lot
     @api @uatapi @buyer
-    Scenario Outline: API_13_Create a buyer on a floorplan with Non-existing Lot
+    Scenario Outline: API_13_Create_a_buyer_on_a_floorplan_with_Non-existing_Lot
         Given call buyer api to create a buyer on a non-existing Lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Taylor Morrison        | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
@@ -400,7 +399,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing Floorplan
     @api @uatapi @buyer
-    Scenario Outline: API_14_Create a buyer on a floorplan with Non-existing floorplan
+    Scenario Outline: API_14_Create_a_buyer_on_a_floorplan_with_Non-existing_floorplan
         Given call buyer api to create a buyer on a non-existing floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Taylor Morrison        | NC                     | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
@@ -409,7 +408,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     #When HDS QA site is opened
     @api @uatapi @floorplan @wip
-    Scenario Outline: API_15_Modify a Floorplan for a community using hds-api
+    Scenario Outline: API_15_Modify_a_Floorplan_for_a_community_using_hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -439,7 +438,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         And User clicks on Floor Plan link under Community Management
 
     @api @uatapi @floorplan @wip
-    Scenario Outline: API_16_Add a new BRN to an existing floorplan
+    Scenario Outline: API_16_Add_a_new_BRN_to_an_existing_floorplan
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -472,10 +471,9 @@ Feature: HDS-API Test Suite on UAT-DMH
     # Verify buyer selections	Data returned for the selected LOD. All upgrade amounts matching
     # Precondition: The job has selections for Flooring, CW and LSO Endpoint is run for each of the 5 LODs
 
-
     #Create a lot #lotNumber: LNxx : xx will be replaced dynamically LN23040402`
     @api @uatapi @lot @apiCreate
-    Scenario Outline: API_17_create a homesite Lot
+    Scenario Outline: API_17_Create_a_homesite_Lot_for_the_community
         Given create a lot for the community with given attributes using api
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
@@ -483,7 +481,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     #edit a lot address # LRNxx + Date + randomNo = LRN2023041376
     @api @uatapi @lot
-    Scenario Outline: API_18_modify address of a homesite Lot
+    Scenario Outline: API_18_modify_address_of_a_homesite_Lot
         Given make a request to lot api to modify address of the lot with given attributes
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName              |
             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | 2023033039                      | apiTest TanComm_2023033039 |
@@ -497,14 +495,14 @@ Feature: HDS-API Test Suite on UAT-DMH
 
 
     @api @uatapi @communityUpdate @wip
-    Scenario Outline: API_24_Update a community with non-existing Subscriber
+    Scenario Outline: API_24_Update_a_community_with_non-existing_Subscriber
         Given update nonexisting builder Name for a community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | 20230413001                     |
         Then the community api returns a response status 200
 
     @api @uatapi @communityUpdate @wip
-    Scenario Outline: API_25_Update a community with non-existing builder Region (NCAA) of Subscriber
+    Scenario Outline: API_25_Update_a_community_with_non-existing_builder_Region_(NCAA)_of_Subscriber
         Given update nonexisting builder Region for a community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | 20230413001                     |
@@ -513,7 +511,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # CRN2023042512     # LRN2023042570    # BYR2023042592    # BFP20230425281    # BFP20230425362
     # BFP20230425731 (used) CRN2023081691
     @api @uatapi @communityUpdate @wip
-    Scenario Outline: API_26_Change buyer floorplan with buyer having a design or quote
+    Scenario Outline: API_26_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | Taylor Morrison        | NC                     | CRN20231020_27                  | LRN2023102093             | BFP2023102024                   | BYR2023102066               | Fnxx      | Byrlm    | code    | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
@@ -528,7 +526,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
     @api @uatapi @floorPlan
-    Scenario Outline: API_27_Attempt to create a floorplan to a closed community
+    Scenario Outline: API_27_Attempt_to_create_a_floorplan_to_a_closed_community
         Given create a floorplan for CLOSED community using hds-api
             | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | BFP                             | PN       | PN         | 1600          | 2023040333                      |
