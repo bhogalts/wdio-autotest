@@ -9,7 +9,7 @@ Feature: HDS Product_Management_II Test-Suite
 
 	#### Catalog Search
 
-	@tc:2112 @clickthrough @productManagement
+	@tc:2112 @clickthrough @productManagement @wip
 	# 86 Global HDS Catalog Search - HDS
 	Scenario: PM_II_01_Verify_Global_HDS_Catalog_Search
 		# Given HDS Home page is displayed
@@ -26,7 +26,7 @@ Feature: HDS Product_Management_II Test-Suite
 
 	### tested all pass above Tan
 	# 	#05EE
-	@tc:2113 @clickthrough @productManagement
+	@tc:2113 @clickthrough @productManagement @wip
 	Scenario: PM_II_03_Verify_Global_HDS_Catalog_Search_for_Style_Number
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -35,7 +35,7 @@ Feature: HDS Product_Management_II Test-Suite
 		And verify the search filter products according to the given keyword for Style Number
 
 	#F70ACCE
-	@tc:2114 @clickthrough @bvt @productManagement
+	@tc:2114 @clickthrough @bvt @productManagement @wip
 	Scenario: PM_II_04_Verify_Global_HDS_Catalog_Search_for_Style_Type
 		Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -50,12 +50,12 @@ Feature: HDS Product_Management_II Test-Suite
 	# 	And Write THRESHOLD  on Sales Description textbox and Searched
 
 	# 	#THRESHOLD
-	@tc:2115 @clickthrough @productManagement
+	@tc:2115 @clickthrough @productManagement @wip1
 	Scenario: PM_II_06_Verify_Global_HDS_Catalog_Search_for_Style_Name
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
-		And Write ante on Style Name textbox and Searched
+		And Write ANTE on Style Name textbox and click Search button
 		And verify the search filter products according to the given keyword for Style Name
 
 	@tc:2116 @clickthrough @bvt @productManagement

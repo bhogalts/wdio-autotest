@@ -33,8 +33,6 @@ Given(/^create a new community using hds-api$/, async function (dt) {
         await apiPage.newCommunity("community", dt);
 
 })
-
-//update community existing community name api request
 Given(/^update community name in ([^"].+) community$/, async function (existingComm, dt) {
 
     if ((process.env.ENV).trim() == "UAT")
@@ -42,7 +40,17 @@ Given(/^update community name in ([^"].+) community$/, async function (existingC
     else
         await apiPage.updateCommunity("community", dt, existingComm)
 
-    await markAPITestPassed("update " + existingComm + " community")
+    // await markAPITestPassed("update " + existingComm + " community")
+
+})
+
+//update community existing community name api request
+Given(/^update community name of a community for a subscriber$/, async function (dt) {
+
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.updateCommunityDt("communities", dt)
+    else
+        await apiPage.updateCommunityDt("community", dt)
 
 })
 
@@ -482,9 +490,9 @@ Given(/^make a call to scenario api modify a scenario with given attributes$/, a
 
 })
 
-Given(/^make a call to scenario-rooms api to modify scenario rooms with given attributes$/, async function (dt) {
+Given(/^make a call to scenario-rooms api to modify scenario rooms for scenarioId (.+)$/, async function (scenarioId) {
 
-    await jApiPage.updateScenarioRooms('scenario', dt)
+    await jApiPage.updateScenarioRooms('scenario', scenarioId)
 
 })
 

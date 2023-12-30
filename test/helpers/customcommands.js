@@ -637,17 +637,16 @@ module.exports = {
     },
 
 
-    expectStatusContains: function (status, str) {
+    expectStatusContains: async function (status, str) {
         try {
             chaiExpect(status).contains(str);
             allureReporter.addStep(str + ' validated', "", 'passed');
         } catch (error) {
-            allureReporter.addStep('expectStatusToContain, error.message: ' + error.message, getScreenshot(), 'failed');
+            allureReporter.addStep('expectStatusToContain, error.message: ' + error.message, await getScreenshot(), 'failed');
             throw new ElementNotFoundError('error: ' + error.message)
 
         }
     },
-
 
     expectToBeEqual: async function (title, str) {
         try {

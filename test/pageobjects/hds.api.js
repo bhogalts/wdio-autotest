@@ -150,7 +150,7 @@ class AxiosAPI {
             await setSharedStore("communityRefNum", commRefNum)
             await setSharedStore("apiResponseStatus", response.status)
 
-            markAPITestPassed(url + " API success response - builderCommunityRefNum: " + commRefNum + " - response-data: " + JSON.stringify(response.data.errorMessage))
+            await markAPITestPassed(url + " API success response - builderCommunityRefNum: " + commRefNum + " - response-data: " + JSON.stringify(response.data.errorMessage))
             consoleLog(url + " completed - CRN: " + await getSharedStore("communityRefNum") + " - statusText: " + JSON.stringify(response.data.errorMessage))
 
             consoleError(url + " response.status: " + response.status)
@@ -159,10 +159,10 @@ class AxiosAPI {
 
 
       } catch (error) {
-         consoleError("error.res.data: " + stringify(error.response.data))
+         consoleError("error.res.data: " + stringify(error.data))
          //consoleError("error.res: " + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiResponseStatus", error.response.status);
+         await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.statusText) + " - " + JSON.stringify(error.data))
+         await setSharedStore("apiResponseStatus", error.status);
 
          // consoleLog("statusForbidden: " + statusForbidden)
          if (!statusForbidden)
@@ -209,7 +209,7 @@ class AxiosAPI {
       return authorizationToken;
    }
 
-   async updateCommunity(url = 'community', dt, existingComm, nameOrRegion = '') {
+   async updateCommunity(url = 'community', dt, existingComm = '', nameOrRegion = '') {
 
       consoleLog('update existing communiity: ' + existingComm)
       try {
@@ -248,10 +248,28 @@ class AxiosAPI {
       }
    }
 
+   async updateCommunityDt(url = 'community', dt) {
+
+      try {
+         const rows = dt.hashes();
+
+         const communityName = rows[0].communityName + ' edt_' + randomNum(100)
+         const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
+         const builderRegionReference = rows[0].builderRegionReference // NC
+         const builderCommunityReferenceNumber = rows[0].storedCommunityCRN;
+
+         return await this.modifyCommunity(url, builderReferenceNumber, builderRegionReference, communityName, builderCommunityReferenceNumber, 'existing');
+
+      } catch (error) {
+         consoleError("Err_response.status: " + stringify(error));
+
+         throw new APIException()
+      }
+   }
+
    async modifyCommunity(url, builderReferenceNumber, builderRegionReference, communityName, builderCommunityReferenceNumber, existingComm) {
 
       consoleLog("api endpoint: " + url + " CommunityName: " + communityName)
-
 
       try {
          const callConfig = {
@@ -269,9 +287,11 @@ class AxiosAPI {
          );
 
          await setSharedStore("apiResponseStatus", response.status);
+         await setSharedStore("commTitleSmall", communityName)
+         await setSharedStore("communityRefNum", builderCommunityReferenceNumber)
 
          if (existingComm == "nonexisting")
-            expectStatusContains(response.data.errorMessage, "Unable to find HDS Subscriber/Builder");
+            await expectStatusContains(response.data.errorMessage, "Unable to find HDS Subscriber/Builder");
 
          await markAPITestPassed(url + " API success response | message: " + response.data.errorMessage);
 
@@ -786,7 +806,7 @@ class AxiosAPI {
                await setSharedStore("commTitleSmall", rows[0].communityName);
 
             if (lotBRN)
-               expectStatusContains(response.data.errorMessage, "Detected existing active lot for lot number");
+               await expectStatusContains(response.data.errorMessage, "Detected existing active lot for lot number");
 
             consoleLog("builderLotReferenceNumber: " + builderLotReferenceNumber);
             //consoleLog(stringify(response))
@@ -934,7 +954,7 @@ class AxiosAPI {
             buyerType = rows[0].type,
             lastName = rows[0].lastName,
             firstName = (rows[0].firstName).replace('xx', randomText(3))
-       
+
          await this.buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, addStreet, false, buyerType, "newBuyerSA");
 
       } catch (error) {
@@ -1340,7 +1360,7 @@ class AxiosAPI {
             callConfig
          );
 
-           consoleError("buyer() response: " + stringify(response))
+         consoleError("buyer() response: " + stringify(response))
          if (parseInt(response.status) == 200) {
 
             consoleError("buyer() response: " + JSON.stringify(response.data))

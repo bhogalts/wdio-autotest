@@ -562,11 +562,11 @@ class Axiosj_API {
 
       }
    }
-   async updateScenarioRooms(url, dt) {
+   async updateScenarioRooms(url, scenarioId) {
 
       try {
 
-         const rows = dt.hashes()
+         //const rows = dt.hashes()
 
          const callConfig = {
             headers: {
@@ -574,15 +574,19 @@ class Axiosj_API {
             }
          };
 
-         const response = await axios.put(authJConfig.jApiUrlPart + url + "/" + rows[0].scenarioId + "/rooms",
+         const comment = "MyComment edit_" + randomNum();
+
+         const response = await axios.put(authJConfig.jApiUrlPart + url + "/" + scenarioId + "/rooms",
             [
                {
-                  "roomId": rows[0].roomId,
-                  "installMethods": ["PIM00097"],
-                  "selectedPadProductId": "C93CF269-399E-EB11-AFCB-0050568014E3",
+                  "roomId": 8214107,
+                  "installMethods": [
+                     "PIM00056"
+                  ],
+                  "selectedPadProductId": "B01BCC69-399E-EB11-AFCB-0050568014E3",
                   "selectedGroutProductId": null,
-                  "comment": "MyComment abbccc",
-                  "productId": "5129C868-399E-EB11-AFCB-0050568014E3"
+                  "comment": comment,
+                  "productId": "FD100502-47B4-49AA-AAF0-ED4657887EB3"
                }
             ]
             ,

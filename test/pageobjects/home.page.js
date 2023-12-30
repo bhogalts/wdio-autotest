@@ -3610,7 +3610,7 @@ class HomePage extends BasePage {
       if (!strComm)
         await setSharedStore("commTitleSmall", await getTextOfElement(await homeLocators.commTitleSmall))
 
-      this.CWSuppressionDeactivate()
+      await this.CWSuppressionDeactivate()
     }
   }
 
@@ -3640,7 +3640,7 @@ class HomePage extends BasePage {
     // if (!strComm)
     //   await setSharedStore("commTitleSmall", await getTextOfElement(await homeLocators.commTitleSmall))
 
-    this.CWSuppressionDeactivate()
+    await this.CWSuppressionDeactivate()
 
   }
 
@@ -3676,7 +3676,7 @@ class HomePage extends BasePage {
       if (!strComm)
         await setSharedStore("commTitleSmall", await getTextOfElement(await homeLocators.commTitleSmall))
 
-      this.CWSuppressionDeactivate()
+      await this.CWSuppressionDeactivate()
     }
   }
 
@@ -4472,6 +4472,15 @@ class HomePage extends BasePage {
       await this.searchCommunity(comm)
     }
 
+  }
+
+  async validateCommunityDetails() {
+    const strComm = await getSharedStore("commTitleSmall")
+    if (strComm)
+      await expectToBeDisplayed(await $(`//td[normalize-space()='${strComm}']`), strComm)
+    else {
+      console.log("commTitleSmall - not available")
+    }
   }
 
   async selectCommunityText(comm) {

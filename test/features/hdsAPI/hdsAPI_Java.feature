@@ -12,11 +12,11 @@ Feature: HDS Java-APIs Test Suite
     @japi @wip
     Scenario Outline: JAPI_02_check_access_token_using_auth_check_japi
         Given call auth-check api to validate access_token
-        Then the auth_check api returns a response status 200
+        Then the auth_check api returns a response status  200
 
     # {{HDS_API_URL}}/hds/api/v1/community/{{comGrid}}
     # ("comGrid", "COM00002")
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_03_get_details_of_a_community
         Given get the details of a community <communityGrid>
         Then the get-community api returns a response status 200
@@ -24,15 +24,14 @@ Feature: HDS Java-APIs Test Suite
             | communityGrid |
             | COM00002      |
 
-
     # {{HDS_API_URL}}/hds/api/v1/community/regions
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_04_get_list_of_the_regions
         Given get the list of the regions
         Then the community-regions api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/community/subscribers?region=NVR
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_05_get_subscriber_of_a_region
         Given get subscriber of a region <region>
         Then the community-subscribers api responded with a status of 200 for <region>
@@ -42,7 +41,7 @@ Feature: HDS Java-APIs Test Suite
             | Pacific Northwest |
             | NVR               |
 
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_06_get_subscriber_of_an_non-existing_region
         Given get subscriber of a region <region>
         Then the community-subscribers api responded with a status of 200 for <region>
@@ -53,7 +52,7 @@ Feature: HDS Java-APIs Test Suite
             | aa     |
 
     #["AZ","CA","LV","NorCal","NVL","NVR","Pacific Northwest"]
-    @japi @wip11
+    @japi @wip
     Scenario Outline: JAPI_07_get_details_of_a_community_for_a_subscriber
         Given get details of a community <communityName> in a subscriber <subscriber>
         Then the community-search api returns a response status 200
@@ -61,7 +60,7 @@ Feature: HDS Java-APIs Test Suite
             | communityName  | subscriber             |
             | Tatooine - DMH | Innovative Homes - DMH |
 
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_08_attempt_to_get_details_of_a_community_for_a_subscriber_with_less_than_3_characters
         Given attempt to get details of a community <communityName> with less than 3 charactors in the communityName for a subscriber <subscriber>
         Then the community-search api returns a response status 400
@@ -218,7 +217,6 @@ Feature: HDS Java-APIs Test Suite
             | 410609     |
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
-
     @japi @wip
     Scenario Outline: JAPI_25_get_Scenario_Rooms_of_a_scenario
         Given get Scenario Rooms of scenarioId <scenarioId>
@@ -237,12 +235,13 @@ Feature: HDS Java-APIs Test Suite
             | scenarioId |
             | 410609     |
 
-
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     # UpdateScenarioRooms
-    @japi @wip
-    Scenario Outline: JAPI_27_Update_a_Scenario_Room
-        Given make a call to scenario-rooms api to modify scenario rooms with given attributes
-            | scenarioId | roomId  |
-            | 410609     | 8208746 |
+    @japi @wip1
+    Scenario Outline: JAPI_27_Update_a_Room_for_a_Scenario
+        Given make a call to scenario-rooms api to modify scenario rooms for scenarioId <scenarioId>
         Then the scenario-rooms api returns a response status 200
+        Then validate scenario Rooms of scenarioId <scenarioId>
+        Examples:
+            | scenarioId | roomId  |
+            | 410878     | 8214107 |

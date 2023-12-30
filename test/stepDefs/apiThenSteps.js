@@ -63,3 +63,9 @@ Then(/^make a request to user_buyerEmail_design-scenario api to get details of t
   await jApiPage.getUserDesignScenario('design-scenario', dt)
 
 })
+
+Then(/^validate scenario Rooms of scenarioId (.+)$/, async function (scenarioId) {
+
+  await jApiPage.getScenarioRooms('rooms', scenarioId)
+
+})
