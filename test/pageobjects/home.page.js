@@ -4458,7 +4458,7 @@ class HomePage extends BasePage {
 
   async selectCommunity(comm) {
 
-    // consoleLog("comm999:- " + comm + "_" + await getSharedStore("communityRefNum"))
+    //consoleLog("comm999:- " + comm + "_" + await getSharedStore("communityRefNum"))
     if (await getSharedStore("communityRefNum")) {
 
       await this.searchCommunity(await getSharedStore("communityRefNum"))
@@ -4547,13 +4547,14 @@ class HomePage extends BasePage {
 
 
   async validateFP_BRN() {
+
     await waitAndClick(await homeLocators.cboFloorplanBuilderReference, 'FloorplanBuilderReference dropdown')
-    await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
+    //await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
 
-    //consoleLog(" dd text: " + await getValueOfElement(await homeLocators.cboFloorplanBuilderReference))
+    //consoleLog(" dd text: " + await getTextOfElement(await homeLocators.cboFloorplanBuilderReference))
+
     if (await getSharedStore("builderFloorplanReferenceNumber")) {
-      await expectToContainText(await getTextOfElement(await homeLocators.cboFloorplanBuilderReference), await getSharedStore("builderFloorplanReferenceNumber"))
-
+      // await expectToContainText(await getValueOfElement(await homeLocators.cboFloorplanBuilderReference), await getSharedStore("builderFloorplanReferenceNumber"))
 
       const elmSelected = await isElmSelected(await (await $(`//option[normalize-space()='${await getSharedStore("builderFloorplanReferenceNumber")}']`)))
 

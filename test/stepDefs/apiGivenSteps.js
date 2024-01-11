@@ -64,7 +64,7 @@ Given(/^update ([^"].+) builder ([^"].+) for a community$/, async function (exis
 
 })
 
-Given(/^create a floorplan for ([^"].+) community using hds-api$/, async function (commStatus, dt) {
+Given(/^create (.+) floorplan for ([^"].+) community using hds-api$/, async function (fpNum, commStatus, dt) {
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.createFloorplanForCommunity('floorplans', dt, commStatus)
     else
@@ -79,6 +79,14 @@ Given(/^create a new floorplan for a community with given attributes$/, async fu
 
 })
 
+Given(/^create ([^"].+) floorplan for the community with given attributes$/, async function (fpCount, dt) {
+    const multipleBRN = true
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.createFloorplanMuiltiBRN('floorplans', dt, multipleBRN)
+    else
+        await apiPage.createFloorplanMuiltiBRN('floorplan', dt, multipleBRN)
+
+})
 
 Given(/^update floorplan name and Square Footage of a floor plan$/, async function (dt) {
     if ((process.env.ENV).trim() == "UAT")
@@ -130,7 +138,6 @@ Given(/^create a lot for the community with given attributes using api$/, async 
         await apiPage.createLot('lot', dt)
 
     // await markAPITestPassed("LOT api completed")
-
 })
 
 Given(/^a lot is created for a community with given attributes$/, async function (dt) {
@@ -175,6 +182,15 @@ Given(/^create a buyer on the floorplan and lot with given attributes$/, async f
         await apiPage.buyerActionLot('buyers', dt)
     else
         await apiPage.buyerActionLot('buyer', dt)
+
+})
+
+Given(/^create a buyer on a floorplan and lot for a given community$/, async function (dt) {
+
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.buyerSA_comm('buyers', dt)
+    else
+        await apiPage.buyerSA_comm('buyer', dt)
 
 })
 
