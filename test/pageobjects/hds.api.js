@@ -121,7 +121,6 @@ class AxiosAPI {
          const callConfig = {
             headers: {
                Authorization: await this.getauthorizeToken()
-               //((process.env.ENV).trim() == "UAT") ? 'Bearer ' + extAuthConfig.authToken : authConfig.authToken
             }
          };
 
@@ -436,40 +435,6 @@ class AxiosAPI {
       }
    }
 
-
-   // async createFloorplanNew(url = 'floorplan', dt) {
-   //    try {
-
-   //       let rows = dt.hashes();
-
-   //       const
-   //          randNum = randomNum(),
-   //          planName = (rows[0].planName === "PN") ? rows[0].planName + getDateCurrent() + "_" + randNum : rows[0].planName,
-   //          squareFootage = rows[0].squareFootage,
-   //          builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber == "BFP" ? rows[0].builderFloorplanReferenceNumber + getDateCurrent() + "_" + randNum : rows[0].builderFloorplanReferenceNumber  // "TM_BuildRefNo_2023032700101 added01",
-
-   //       consoleLog("L455 createCommunityCRN | communityRefNum : " + await getSharedStore("createCommunityCRN") + " | " + await getSharedStore("communityRefNum"))
-
-   //       let builderCommunityReferenceNumber = await getSharedStore("createCommunityCRN") ? await getSharedStore("createCommunityCRN") : await getSharedStore("communityRefNum")
-   //       let planNumber = (rows[0].planNumber === "FP") ? rows[0].planNumber + getDateCurrent() + "_" + randNum : rows[0].planNumber // "FP230327_124"
-
-   //       consoleLog("00 FPNumForMultipleBRN: " + await getSharedStore("FPNumForMultipleBRN"))
-
-   //       await this.floorplan(url, rows, builderFloorplanReferenceNumber, planNumber, planName, squareFootage, builderCommunityReferenceNumber);
-
-   //    } catch (error) {
-   //       consoleError(error)
-   //       //await markAPITestFailed("FLOORPLAN api status" + error.response.data)
-
-   //       consoleError("error.res: " + (error.response.status))
-   //       //consoleError("(error.res.stText): " + (error.response.statusText))
-   //       consoleError("error.res.data: " + JSON.stringify(error.response.data))
-   //       await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-   //       await setSharedStore("apiResponseStatus", error.response.status);
-   //       throw new APIException(error.response.status);
-   //    }
-   // }
-
    async createFloorplanMuiltiBRN(url = 'floorplan', dt, multipleBRN = "false") {
       try {
          let rows = dt.hashes();
@@ -483,7 +448,6 @@ class AxiosAPI {
          consoleLog("createFloorplanMuiltiBRN() createCommunityCRN | communityRefNum : " + await getSharedStore("createCommunityCRN") + " | " + await getSharedStore("communityRefNum"))
 
          let builderCommunityReferenceNumber = '';
-         //(await getSharedStore("createCommunityCRN")) ? await getSharedStore("createCommunityCRN") : await getSharedStore("communityRefNum")
 
          let planNumber = (rows[0].planNumber === "FP") ? rows[0].planNumber + getDateCurrent() + "_" + randNum : rows[0].planNumber // "FP230327_124",
 
@@ -1311,7 +1275,7 @@ class AxiosAPI {
 
       try {
          const rows = dt.hashes();
-
+         const isEdit = false;
          let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber,
             builderLotReferenceNumber = rows[0].builderLotReferenceNumber, // "LRN040401"
             builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber,

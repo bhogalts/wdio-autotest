@@ -79,7 +79,7 @@ Feature: HDS-API Test Suite on HDS-QA
             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | createCommunityCRN              |
         Then the lot api returns a response status 200
         # create a buyer
-        Given create a buyer on a floorplan BRN with given attributes
+        Given create a buyer on the floorplan and lot with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
@@ -141,7 +141,7 @@ Feature: HDS-API Test Suite on HDS-QA
         Given create third floorplan for the community with given attributes
             | builderReferenceNumber | builderRegionReference | planNumber      | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | Taylor Morrison        | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
-
+        Then the floorplan api returns a response status 200
         # create a buyer - on third floorplan and first lot
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
