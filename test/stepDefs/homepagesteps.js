@@ -574,10 +574,9 @@ When(/^new button is clicked in the Catalog list page$/, async function () {
 Then(/^the catalog drop down field is displayed$/, async function () {
     await HomePage.validateCatalogDDIsDisplayed();
 })
-When(/^Product List page link under Product Management Menu is clicked$/, async function () {
+When(/^under Product Management Menu, Product List page is opened and search-Go button is clicked$/, async function () {
     await HomePage.clickingOnProductsList();
     await HomePage.clickSearchGoBtn(); // to list the products
-    //
 })
 When(/^the Import button in the Product list page is clicked$/, async function () {
     await HomePage.clickingOnImportButtonInProductList();

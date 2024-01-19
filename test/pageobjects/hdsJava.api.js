@@ -221,10 +221,9 @@ class Axiosj_API {
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
-            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+            //consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
-
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
          //consoleError("res.config: " + stringify(error.response.config))
@@ -251,10 +250,8 @@ class Axiosj_API {
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
-
          }
       }
-
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
          throw new JAPIException(JSON.stringify(error))
@@ -265,7 +262,6 @@ class Axiosj_API {
 
    async CW_addDesign(url, dt) {
 
-      //consoleError('author-- ' + await this.getauthorizeToken());
       try {
 
          const rows = dt.hashes()
@@ -1236,7 +1232,7 @@ class Axiosj_API {
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
-            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+            //consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
 
