@@ -17,19 +17,13 @@ Feature: HDS-API Test Suite on UAT-DMH
     # # Given validate and create access token with auth-token api
     # # Then the token api returns a response status 200
 
-    @api @uatapi @Community @wip
+    @api @uatapi @Community @wip1
     Scenario Outline: API_02.0_Create_a_community_using_hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
         Then the community api returns a response status 200
-
-    @api @uatapi @Community @updateCommunity @wip
-    Scenario Outline: API_02_Create_a_community_and_Modify_Community_name
-        Given create a community using hds-api
-            | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
-        Then the Community API returns a response status 200 to create a community
+        
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
@@ -38,10 +32,26 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then validate Community Ready for Buyers Status is set to Not Ready
         Then set community Ready for Buyers Status yes and save
 
+
+    @api @uatapi @Community @updateCommunity @wip1
+    Scenario Outline: API_02.1_Modify_a_community_the_name_of_the_Community
+        # Given create a community using hds-api
+        #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
+        #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+        # Then the Community API returns response status 200 to create a community
+
+        # Given I am logged in to HDS as a Admin
+        # Given HDS Home page is displayed
+        # When Communities page link under Community Management Menu is clicked
+        # Then open new apitest community created using hds-api
+        # Then Builder HDS name field is Disabled
+        # Then validate Community Ready for Buyers Status is set to Not Ready
+        # Then set community Ready for Buyers Status yes and save
+
         Given update community name in existing community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | shared_namen  | CRN                             |
-        Then the Community API returns a response status 200 to update a community
+        Then the Community API returns response status 200 to update a community
         # Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
@@ -379,7 +389,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
         Then the buyer is not created and api returns an error message
 
-    @api @uatapi @buyer @buyerNotReady @wip1
+    @api @uatapi @buyer @buyerNotReady @wip
     Scenario Outline: API_11_Attempt_to_create_a_buyer_on_community_not_ready_for_buyers
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -1064,3 +1074,10 @@ Feature: HDS-API Test Suite on UAT-DMH
             | jobId  | responseStatus |
             | 199360 | 200            |
             | 199169 | 200            |
+
+
+## Create a new flooring design scenario for the above buyer. may use the API which creates a new scenario. This will be the target scenario.
+## Run the API to copy selections from the source scenario, to the target scenario.
+## Have logic which verifies that selections are copied correctly - products, install methods and design extras, price adjustments, additional items, etc.
+
+# Scenario Outline: API_68_Flooring scenario copy from source to target scenario

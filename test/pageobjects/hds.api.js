@@ -96,7 +96,7 @@ class AxiosAPI {
    async initializeParams(dt) {
       const rows = dt.hashes();
 
-      //await setSharedStore("createCommunityCRN", rows[0].createCommunityCRN)
+     // await setSharedStore("communityRefNum", rows[0].communityRefNum)
       await setSharedStore("communityNameFixed", rows[0].communityNameFixed)
       await setSharedStore("builderReferenceNumber", rows[0].builderReferenceNumber)
       await setSharedStore("builderRegionReference", rows[0].builderRegionReference)
@@ -292,7 +292,7 @@ class AxiosAPI {
          if (existingComm == "nonexisting")
             await expectStatusContains(response.data.errorMessage, "Unable to find HDS Subscriber/Builder");
 
-         await markAPITestPassed(url + " API success response | message: " + response.data.errorMessage);
+         await markAPITestPassed(url + " API success | modified Community-Name: " + communityName);
 
          consoleLog("updateCommunity res.status: " + response.status);
          consoleLog("updateCommunity response.data.errorMessage: " + (response.data.errorMessage));
@@ -702,7 +702,7 @@ class AxiosAPI {
       }
    }
 
-   async validateApiResponseStatus(api, status = "200") {
+   async validateApiResponseStatus(api, status = 200) {
 
       consoleError(api + " response status " + await getSharedStore('apiResponseStatus'))
 

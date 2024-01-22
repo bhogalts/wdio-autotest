@@ -6,7 +6,7 @@ Then(/^the (.+) api responded with a status of (.+) for (.+)$/, async function (
   await apiPage.expectedAPIResponseStatus(api, status, grid)
 })
 
-Then(/^the (.+) API returns a response status 200 (.+)$/, async function (api, status) {
+Then(/^the (.+) API returns response status (.+) to (.+)$/, async function (api, status, str) {
   await apiPage.validateApiResponseStatus(api, status)
 })
 

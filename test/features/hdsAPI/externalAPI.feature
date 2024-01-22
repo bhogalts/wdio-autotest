@@ -140,7 +140,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
 
     # #Precondition: The lot has a floorplan assigned, as it has been used by a job which was cancelled.
     @api @uatapi @buyer @reuseLot @wip
-    Scenario Outline: API_06_Remove_a_floorplan_from_the_lot
+    Scenario Outline: API_06_Remove_a_floorplan_from_the_lot-Cancel_a_buyer_of_a_community
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | Toll Brothers          | NVR                    | Comm apitest  | CRN                             |
