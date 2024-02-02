@@ -27,7 +27,7 @@ Given(/^Floor Plans page in Communities menu under Community Management menu is 
   await communityMgmtPage.openFloorPlans(community_Id)
 });
 Given(/^to avoid 'No Default Standard Edge Type Has Been Set' warning, set standard for default edge type for the community$/, async function () {
- await communityMgmtPage.setDefaultEdgeType()
+  await communityMgmtPage.setDefaultEdgeType()
 
 })
 
@@ -48,6 +48,25 @@ Given(/^Flooring Design Scenario page is open for the Buyer$/, async function ()
   await homePage.clickDesignScNewbtn()
 });
 
+Given(/^New button is clicked in flooring design scenario list page the Buyer Id (.+)$/, async function (buyerId) {
+  // click on buyers link in DC
+  await homePage.clickingOnBuyersDC();
+  // open the buyerName using buyer-search
+  await homePage.openURL("dc__buyer_editor.aspx?Job__iJobID=" + buyerId)
+  // await homePage.clickCou()
+  await homePage.clickDesignScNewbtn()
+});
+
+Given(/^New button is clicked in CW design scenario list page the Buyer Id (.+)$/, async function (buyerId) {
+  // click on buyers link in DC
+  await homePage.clickingOnBuyersDC();
+  // open the buyerName using buyer-search
+  await homePage.openURL("dc__buyer_editor.aspx?Job__iJobID=" + buyerId)
+  await homePage.clickCWScenarioLink()
+  //await homePage.clickNewCwDesignBtn()
+
+});
+
 Given(/^open Product Editor page by clicking New button on Product list page$/, async function () {
   await homePage.clickingOnProductsList();
   await homePage.clickingOnNewButtonInProductList();
@@ -62,6 +81,6 @@ Given(/^Open the HDS only Product list using search (.+)$/, async function (prod
 })
 
 Given(/^Open the HDS only Product list$/, async function () {
- // await homePage.clickProductsLink();
+  // await homePage.clickProductsLink();
   await homePage.clickOpenButton('Open product button')
 })

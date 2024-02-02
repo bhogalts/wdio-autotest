@@ -58,7 +58,9 @@ import {
   getDateMonth,
   getDateCurrent,
   expectToBeFalse,
-  expectToBeNotEmpty
+  expectToBeNotEmpty,
+  getIdsfromQueryParams,
+  expectToHaveNonZero
 
 } from "../helpers/customcommands";
 
@@ -3054,9 +3056,22 @@ class HomePage extends BasePage {
     await waitAndClick(await this.DesignScNewbtn, "New Design Scenario button");
   }
 
-  async clickFlooringDesignScenario() {
+  async clickFlooringDesignScenario(service = "Flooring") {
     //await (await this.flooringScenarioListLink).scrollIntoView();
-    await waitAndClick(await this.flooringScenarioListLink, "flooring DesignScenario Link")
+    if (service == "Flooring")
+      await waitAndClick(await this.flooringScenarioListLink, "flooring DesignScenario Link")
+    else
+      await waitAndClick(await this.clickCWScenarioLink, "flooring DesignScenario Link")
+
+  }
+
+  async clickOpenButtonforActive() {
+    await waitAndClick(await homeLocators.openProduct, "open button for active statue");
+  }
+
+  async getScenarioId() {
+    await setSharedStore("targetScenerioId", await getIdsfromQueryParams(await getTheURL()))
+    consoleLog("targetScenerioId: " + await getSharedStore("targetScenerioId"))
   }
 
   async clickingOnNewButtonInBuyerListPage() {
@@ -3069,8 +3084,6 @@ class HomePage extends BasePage {
 
     let loc = homeLocators.openButton3.replace('Westford 3s PH 2', Community_Name)
     await waitAndClick(await $(`${loc}`), "open button");
-
-
   }
 
   async searchCommunity(Community_Name = "Westford 3s PH 2") {
@@ -3225,7 +3238,6 @@ class HomePage extends BasePage {
   async clickingOnOpenButtonInActiveService_OfferingDS() {
     await waitAndClick(await homeLocators.openProduct, "open button");
     await waitForDisappear(await homeLocators.LoadingGif)
-
   }
 
   async clickOpenButtonCWService_OfferingDS() {
@@ -4373,8 +4385,8 @@ class HomePage extends BasePage {
       if (CommunityTab == "Community Setup") {
         await expectToBeDisplayed(await this.getCommunityPanel(CommunityPanel), CommunityPanel);
 
-        await expectToContainTextFF(await getValueOfElement(await commLocator.txtCommunityName), await browser.sharedStore.get("txtCommunityName"))
-        await expectToContainTextFF(await getValueOfElement(await commLocator.txtDateOpened), await browser.sharedStore.get("txtDateOpened"))
+        await expectToContainTextFF(await getValueOfElement(await commLocator.txtCommunityName), await getSharedStore("txtCommunityName"))
+        await expectToContainTextFF(await getValueOfElement(await commLocator.txtDateOpened), await getSharedStore("txtDateOpened"))
 
       } else if (CommunityTab == "Report Setup") {
         await expectToBeDisplayed(await this.getCommunityPanel(CommunityPanel), CommunityPanel);
@@ -4428,14 +4440,15 @@ class HomePage extends BasePage {
   }
 
   async createCWDesignScenerio(dt) {
-
     try {
-      let row = dt.hashes();
+      await this.clickNewCwDesignBtn();
+
+      const row = dt.hashes();
       const scenarioName = row[0].scenario_Name + "_" + randomText() + " " + getDateCurrent();
 
-      await waitAndClick(await homeLocators.cmdNewCwDesignBtn, "New CW Scenario Design button");
       await sendKeys(await homeLocators.txtScenarioName, scenarioName, "CW_Scenario name")
       await selectByTxt(await homeLocators.cboDesigner, row[0].designer_name)
+
       if (!(await elmIsChecked(await homeLocators.chkActive))) {
         await waitAndClick(await homeLocators.chkActive, "check Active Scenario")
       }
@@ -4446,9 +4459,16 @@ class HomePage extends BasePage {
       await waitForDisplay(await homeLocators.h2Smallspan, "h2 SmallspanText")
       await expectToContainText(await getTextOfElement(await homeLocators.h2Smallspan), scenarioName)
 
+      await setSharedStore("CW_scenarioName", scenarioName)
+
     } catch (error) {
       console.error(error)
     }
+
+  }
+
+  async clickNewCwDesignBtn() {
+    await waitAndClick(await homeLocators.cmdNewCwDesignBtn, "New CW Scenario Design button");
 
   }
 
@@ -4703,8 +4723,8 @@ class HomePage extends BasePage {
   }
 
   async clickCWScenarioLink() {
-    //await pauseBrowser(33333)
-    await waitAndClick(await homeLocators.scenarioListCW, "scenario list counter & wall");
+    await waitAndClick(await homeLocators.scenarioListCW, "scenario list Counter & Wall");
+
   }
 
   async clickingOnAddNewContactLink() {
@@ -5691,9 +5711,41 @@ class HomePage extends BasePage {
 
     if (flagBool == 'true')
       await expectToBeTrue(await isElmSelected(await homeLocators.reversePlanChkBox))
-
     else
       await expectToBeFalse(await isElmSelected(await homeLocators.reversePlanChkBox))
+  }
+
+  async validateDesignSceAmt() {
+    try {
+      //td[normalize-space()='Flr design-Sce_btst 240125']/following-sibling::td[4]
+      const webElm = await getWebElement(`//td[normalize-space()='${await getSharedStore("flrDesignSceName")}']/following-sibling::td[4]`)
+      const amtText = await getTextOfElement(await webElm)
+
+      await expectToHaveNonZero(parseInt(await amtText.replace(/[^\d.-]+/g, '')))
+
+    } catch (error) {
+      consoleLog(error)
+    }
+
+  }
+
+  async validateCWDesignSceAmt() {
+
+    try {
+
+      await waitForDisappear(await homeLocators.LoadingGif)
+
+      consoleLog(await getSharedStore("CW_scenarioName") + " | " + "CW_scenarioName")
+
+      const webElm = await getWebElement(`//td[normalize-space()='${await getSharedStore("CW_scenarioName")}']/following-sibling::td[4]`)
+      const amtText = await getTextOfElement(await webElm)
+
+      await expectToHaveNonZero(parseInt(await amtText.replace(/[^\d.-]+/g, '')))
+
+    } catch (error) {
+      consoleLog(error)
+    }
+
   }
 
   getData() {

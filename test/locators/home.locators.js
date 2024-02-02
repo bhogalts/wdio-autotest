@@ -10,6 +10,10 @@ export default {
     get openButtonHyp() {
         return $("//td[normalize-space()='Active']/parent::tr//a[contains(@href,'dc__buyer_editor.aspx')]")   ///  $("#_ctl0_body_grdData__ctl3_hypOpen");
     },
+
+    get openButtonActive() {
+        return $("//td[normalize-space()='Active']/parent::tr//a")
+    },
     get openButtonHypId() {
         return $("#_ctl0_body_grdData__ctl3_hypOpen")
     },
@@ -1785,7 +1789,16 @@ export default {
         return $(`(//input[@type='checkbox'])[1]`)
     },
 
+
+    get designSceAmtTxt() {
+        return $(`(//input[@type='checkbox'])[1]`)
+    },
+
+    get viewDetailsBtn() {
+        return $(`(//a[normalize-space()='View Details'])[1]`)
+    },
+
     //  get cw_tab() {
-    //     return $(`ccccccc`)
+    //     return $(`(//a[normalize-space()='View Details'])[1]`)
     // },
 }

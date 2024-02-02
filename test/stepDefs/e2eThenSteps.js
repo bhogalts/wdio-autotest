@@ -243,7 +243,7 @@ Then(/^open new (.+) community created using hds-api$/, async (community) => {
 })
 Then(/^validate the details of the modified community$/, async (community = 'apitest') => {
   await homePage.setValueToCommunitiesSearchBox(community);
- // await homePage.validateCommunityDetails()
+  // await homePage.validateCommunityDetails()
 })
 
 Then(/^open the floor plan details page$/, async () => {
@@ -262,7 +262,15 @@ Then(/^Builder HDS name field is Disabled$/, async () => {
   await homePage.validateIfDisabled()
 })
 
+Then(/^save the flooring design scenerio id from url query params$/, async () => {
+  await homePage.clickFlooringDesignScenario()
+  await homePage.clickOpenButtonforActive()
+  await homePage.getScenarioId()
+})
 
+Then(/^save the CW design scenerio id from url query params$/, async () => {
+  await homePage.getScenarioId()
+})
 
 // Then(/^xxxx$/, async () => {
 //   //ZZZZ

@@ -1588,13 +1588,16 @@ class CommunityMgmt extends BasePage {
             // next button
             await waitAndClick(await this.desgScnNextFinishBtn, "designScenario Next Button")
 
-            if ((rows[0].createOptionalRooms) && (await isElmDisplayed(await this.h4WizardStep2Title, "h4WizardStep2Title"))) {
+            consoleLog(rows[0].createOptionalRooms + " | " + typeof rows[0].createOptionalRooms)
+            if ((rows[0].createOptionalRooms === "true") && (await isElmDisplayed(await this.h4WizardStep2Title, "h4WizardStep2Title"))) {
                 await waitAndClick(await this.desgScnAltRoomsCheckbx, "DesignScenario Alternate Rooms checkbox")
                 await waitAndClick(await this.desgScnOptRooms1Checkbx, "DesignScenario Optional Room 1 checkbox")
                 await waitAndClick(await this.desgScnOptRooms2Checkbx, "DesignScenario Optional Room 2 checkbox")
             }
             // finish button
             await waitAndClick(await this.desgScnNextFinishBtn, "design scenario Finish button")
+
+            await setSharedStore("flrDesignSceName", desgName);
             await this.newDesignScenario(desgName);
 
         } catch (err) {

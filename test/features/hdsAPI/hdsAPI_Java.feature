@@ -9,10 +9,10 @@ Feature: HDS Java-APIs Test Suite
         Then the token api returns a response status 200
 
     # auth/check
-    @japi @wip
+    @japi @wip1
     Scenario Outline: JAPI_02_check_access_token_using_auth_check_japi
         Given call auth-check api to validate access_token
-        Then the auth_check api returns a response status  200
+        Then the auth_check api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/community/{{comGrid}}
     # ("comGrid", "COM00002")
@@ -60,7 +60,7 @@ Feature: HDS Java-APIs Test Suite
             | communityName  | subscriber             |
             | Tatooine - DMH | Innovative Homes - DMH |
 
-    @japi @wip
+    @japi @wip1
     Scenario Outline: JAPI_08_attempt_to_get_details_of_a_community_for_a_subscriber_with_less_than_3_characters
         Given attempt to get details of a community <communityName> with less than 3 charactors in the communityName for a subscriber <subscriber>
         Then the community-search api returns a response status 400
@@ -131,7 +131,7 @@ Feature: HDS Java-APIs Test Suite
         Then the Lot api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user
-    @japi @jv @wip
+    @japi @jv @wip1
     Scenario Outline: JAPI_15_create_a_new_home_Buyer_on_a_lot
         Given make a request to User api to create a new buyer on the lot
             | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
@@ -157,7 +157,7 @@ Feature: HDS Java-APIs Test Suite
 
     # communityBuilderReferenceNumber ==communityNumber
     # {{HDS_API_URL}}/hds/api/v1/user/{{buyerEmail}}/design-scenario
-    @japi @jv @wip
+    @japi @jv @wip1
     Scenario Outline: JAPI_18_get_the_details_of_a_design-scenario_of_a_buyer
         Given make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer
             | lotBuilderReferenceNumber | communityBuilderReferenceNumber | builderRegion | builderReference | buyerEmail                  |
@@ -165,7 +165,7 @@ Feature: HDS Java-APIs Test Suite
         Then the user_buyerEmail_design-scenario api returns a response status 200
 
     # scenario/prospect
-    @japi @jv @wip
+    @japi @jv @wip1
     Scenario Outline: JAPI_19_AddScenarioProspect_using_japi
         Given make a call to flooring-scenario_prospect api with given attributes
             | builderReference | builderRegionReference | communityReferenceNumber | buyerReferenceNumber        | scenarioName    |
@@ -191,7 +191,7 @@ Feature: HDS Java-APIs Test Suite
         Then the scenario api returns a response status 200
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
-    @japi @wip
+    @japi @wip1
     Scenario Outline: JAPI_22_Delete_a_Scenario_using_japi
         Given make a call to scenario api to Delete a scenario
             | scenarioId | userEmail                                 |
@@ -237,7 +237,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     # UpdateScenarioRooms
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_27_Update_a_Room_for_a_Scenario
         Given make a call to scenario-rooms api to modify scenario rooms for scenarioId <scenarioId>
         Then the scenario-rooms api returns a response status 200

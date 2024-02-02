@@ -54,6 +54,7 @@ module.exports = {
             allureReporter.addStep("switched window - error: " + error.message, "", 'failed')
         }
     },
+
     closePageWindowUrl: async function (title = "", isClose = true) {
         const handles = await browser.getWindowHandles();
         try {
@@ -225,6 +226,7 @@ module.exports = {
             throw new ElementNotFoundError(elementLabel + ' not found error-msg: ' + error.message)
         }
     },
+
     sendKeys: async (element, value, elementLabel = '') => {
         // let eleStatus = false;
         try {
@@ -268,7 +270,6 @@ module.exports = {
         } catch (error) {
             throw new ElementNotFoundError(element + ' not found error msg: ' + error.message)
         }
-
     },
 
     sendKeyStroke: async function (value) {
@@ -305,6 +306,7 @@ module.exports = {
             allureReporter.addStep('Alert not accepted, - error: ' + err.name, await getScreenshot(), 'failed');
         }
     },
+
     dismissTheAlert: async function () {
         try {
             await browser.dismissAlert()
@@ -413,6 +415,7 @@ module.exports = {
             return false
         }
     },
+
     isElementClickable: async function (element) {
         try {
             if (await element.isClickable())
@@ -424,7 +427,6 @@ module.exports = {
             return false
         }
     },
-
 
     isChecked: async function (element, elementLabel) {
         //// Will return true or false whether or not an <option> or <input> element of type checkbox or radio is currently selected.
@@ -505,6 +507,7 @@ module.exports = {
 
         }
     },
+
     expectToBeEmpty: async function (element, elementLabel) {
         try {
 
@@ -517,6 +520,7 @@ module.exports = {
 
         }
     },
+
     expectToBeNotEmpty: async function (element, elementLabel) {
         try {
 
@@ -529,6 +533,19 @@ module.exports = {
 
         }
     },
+
+    async expectToHaveNonZero(val) {
+
+        try {
+            chaiExpect(val).to.be.above(0)
+            allureReporter.addStep(val + ' displayed', await getScreenshot(), 'passed');
+        } catch (error) {
+            allureReporter.addStep(+ error, "", 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+
+        }
+    },
+
     markTestPassed: async function (elementLabel = '', isScreenshot = true) {
         try {
             chaiExpect(true).to.be.true;
@@ -554,6 +571,7 @@ module.exports = {
             // throw new ElementNotFoundError('error: ' + error.message)
         }
     },
+
     markAPITestPassed: async function (elementLabel = '') {
         try {
             chaiExpect(true).to.be.true;
@@ -575,6 +593,7 @@ module.exports = {
 
         }
     },
+
     expectNotToBeDisplayed: async function (element, elementLabel) {
         try {
             await expect(element).not.toBeDisplayed();
@@ -626,6 +645,7 @@ module.exports = {
 
         }
     },
+
     expectStatusToBeOK: async function (title, str) {
         try {
             chaiExpect(title).to.be.equal(str);
@@ -635,7 +655,6 @@ module.exports = {
             throw new ElementNotFoundError('error: ' + error.message)
         }
     },
-
 
     expectStatusContains: async function (status, str) {
         try {
@@ -669,6 +688,7 @@ module.exports = {
 
         }
     },
+
     expectToBeFalse: async function (boolVal) {
         try {
             chaiExpect(boolVal).to.false;
@@ -747,7 +767,6 @@ module.exports = {
 
         }
     },
-
 
     getAttributeValue: async function (element, attribute) {
         try {
@@ -905,7 +924,6 @@ module.exports = {
         return (yyyy % 2000) + "" + mm + "" + dd;  //230328
     },
 
-
     getDateMonth() {
         const date = new Date(Date.now());
         return date.getDate() + date.toLocaleString('en-US', { month: 'short' }); ///24mar
@@ -930,6 +948,7 @@ module.exports = {
         // date.setMonth(date.getMonth() - 2) // for dev-local
         return date.toLocaleString('en-US', { month: 'short' }); // {month:'long'}  // Feb
     },
+
     waitUntilElementIsEnabled: async function (element, elementLabel, wait = (2 * WAIT_UNTIL_TIMEOUT)) {
         try {
             await browser.waitUntil(async () => {
@@ -1030,6 +1049,7 @@ module.exports = {
             allureReporter.addStep(fileName + " not downloaded within " + WAIT_UNTIL_FILE_DOWNLOAD / 1000 + " seconds", await getScreenshot(), 'failed')
         }
     },
+
     assertEquals: async function (actual, expected) {
         try {
             ASSERT.equal(actual, expected);
@@ -1074,6 +1094,7 @@ module.exports = {
             await browser.switchToWindow(handles[0])
         }
     },
+
     async switchToParentWindow() {
         let handles = await browser.getWindowHandles();
         try {
@@ -1099,8 +1120,8 @@ module.exports = {
             await browser.switchToWindow((await browser.getWindowHandles())[0])
             console.error(error)
         }
-
     },
+
     async switchToIframe(id) {
         try {
             await browser.switchToFrame(id)
@@ -1108,6 +1129,7 @@ module.exports = {
             console.error(err)
         }
     },
+
     async switchCloseWindow(urlText) {
         const handles = await browser.getWindowHandles();
         try {
@@ -1155,5 +1177,17 @@ module.exports = {
     getDummyName() {
         const myArray = ['apple', 'banana', 'cherry', 'date', 'elderberry', 'fig', 'grape', 'Plums', 'Sloes', 'Pomegranates', 'Tamarind', 'Sapota', 'Sitafal', 'Custard ', 'Apple', 'Figs', 'Avocados', 'Mango', 'Strawberry', 'Raspberry, ', 'Blackberry, ', 'Mulberry', 'Gooseberry', 'Lichi', 'Melons', 'Peaches', 'Sheesham', 'Mahogini'];
         return myArray[Math.floor(Math.random() * myArray.length)]
+    },
+
+    async getIdsfromQueryParams(str) {
+
+        const params = str.split('=');
+        // '420663&bResexxx'
+        const param = params[1] // str.substring(0,str.indexOf('&')) 
+        
+        if (param.indexOf('&') > 0)
+            return param.substring(0, param.indexOf('&'))
+        else
+            return param;
     }
 }

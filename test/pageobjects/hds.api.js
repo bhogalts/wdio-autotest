@@ -96,7 +96,7 @@ class AxiosAPI {
    async initializeParams(dt) {
       const rows = dt.hashes();
 
-     // await setSharedStore("communityRefNum", rows[0].communityRefNum)
+      // await setSharedStore("communityRefNum", rows[0].communityRefNum)
       await setSharedStore("communityNameFixed", rows[0].communityNameFixed)
       await setSharedStore("builderReferenceNumber", rows[0].builderReferenceNumber)
       await setSharedStore("builderRegionReference", rows[0].builderRegionReference)
@@ -158,7 +158,7 @@ class AxiosAPI {
 
 
       } catch (error) {
-         consoleError("error.res.data: " + stringify(error.data))
+         consoleError("error: " + stringify(error))
          //consoleError("error.res: " + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.statusText) + " - " + JSON.stringify(error.data))
          await setSharedStore("apiResponseStatus", error.status);
@@ -1877,9 +1877,10 @@ class AxiosAPI {
          };
          consoleLog("api endpoint: " + url)
 
+         // {{url}}CWDesign/create
          const response = await axios.post(config.v2apiEndPoint + url, {
             "buyerBuilderReferenceNumber": rows[0].buyerBuilderReferenceNumber,
-            "DesignName": rows[0].DesignName,
+            "DesignName": rows[0].DesignName + " " + getDateCurrent(),
          },
             callConfig
          )
@@ -1900,7 +1901,6 @@ class AxiosAPI {
          throw new APIException(error.response.status)
 
       }
-
    }
 
    async CW_DesignAltAreasUpdate(url = "CWDesignAltAreas/update", isSelected, groupHistoryId, designId) {
@@ -2405,6 +2405,51 @@ class AxiosAPI {
       //await expectToContainTextFF(crossroundStr, `"isCrossRoundingApplied":true`)  /// `"isCrossRoundingApplied":true`
    }
 
+   // ##POST /hds/api/v2/flooringdesign/CopyScenario
+   async flooringDesignCopyScenario(url = 'flooringdesign//CopyScenario', dt) {
+      try {
+         const rows = dt.hashes();
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+
+         consoleLog(url + " api endpoint: " + parseInt(await getSharedStore("targetScenerioId")))
+
+         const targetDesignId = parseInt(await getSharedStore("targetScenerioId")) ? await getSharedStore("targetScenerioId") : rows[0].targetDesignId;
+
+         // ##POST /hds/api/v2/flooringdesign/CopyScenario
+
+         const response = await axios.post(config.v2apiEndPoint + url,
+            {
+               "sourceDesignId": rows[0].sourceDesignId,
+               "targetDesignId": targetDesignId,
+               "doNotUseWHC": rows[0].doNotUseWHC,
+               "validateOnly": rows[0].validateOnly,
+            },
+            callConfig
+         )
+
+         consoleError(url + " api | errMsg: " + stringify(response))
+
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+
+            await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
+         }
+
+      } catch (error) {
+         consoleError("err 2446L-- " + stringify(error))
+         consoleError("err.res " + (error.message))
+         await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.message))
+         await setSharedStore("apiResponseStatus", error.status);
+         // throw new APIException(error.response.status);
+      }
+   }
 
 
    /// end of the class

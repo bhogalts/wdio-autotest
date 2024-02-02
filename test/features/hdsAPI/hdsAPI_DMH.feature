@@ -2,7 +2,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     Feature Description "HDS API Scenarios"
 
     # #auth TOKEN expire after 120 min on production and QA, run this before any other test
-    @api @uatapi @buyer @reuseLot @reuseLotFP @wip1
+    @api @uatapi @buyer @reuseLot @reuseLotFP @wip11 @wip1
     Scenario Outline: API_01_Token_api-get_autorization_token_from_hds-api
         Given validate and create access token with auth-token api
         Then the token api returns a response status 200
@@ -17,13 +17,13 @@ Feature: HDS-API Test Suite on UAT-DMH
     # # Given validate and create access token with auth-token api
     # # Then the token api returns a response status 200
 
-    @api @uatapi @Community @wip1
+    @api @uatapi @Community @wip
     Scenario Outline: API_02.0_Create_a_community_using_hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
         Then the community api returns a response status 200
-        
+
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
@@ -33,7 +33,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then set community Ready for Buyers Status yes and save
 
 
-    @api @uatapi @Community @updateCommunity @wip1
+    @api @uatapi @Community @updateCommunity @wip
     Scenario Outline: API_02.1_Modify_a_community_the_name_of_the_Community
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -264,7 +264,6 @@ Feature: HDS-API Test Suite on UAT-DMH
             | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
 
-
     @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_08_Update_buyer_info_created_on_a_reused_lot_(same_floorplan)_and_use_the_lot_from_the_cancelled_job
         Given create a community using hds-api
@@ -307,7 +306,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then the buyer api returns a response status 200
 
     @api @uatapi @buyer @reuseLotFP @wip
-    Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_(same_floorplan)_and_use_the_lot_from_the_cancelled_job
+    Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_with_new_floorplan_and_use_the_lot_from_the_cancelled_job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -796,12 +795,13 @@ Feature: HDS-API Test Suite on UAT-DMH
             | L216314  | 200            |
 
     # buyerBuilderReferenceNumber is same builderBuyerReferenceNumber
+    ##BYR2023111619
     #CWDesign/create
-    @api @dmh @wip
-    Scenario Outline: API_43_Creates_a_New_CW_design_for_An_Existing_Buyer
+    @api @dmh @wip1
+    Scenario Outline: API_43_Creates_a_New_CW_Design_for_a_Buyer
         Given create a new CW design for an existing buyer using hds api with the given attributes
             | buyerBuilderReferenceNumber | DesignName   |
-            | BYR2023111619               | CW DSJul1601 |
+            | BYR240125_56                | A1 CW_Design |
         Then the CWDesign-create api returns a response status 200
 
     ##CWDesign/AreaDetails Api --  Returns a list of all areas within a CW design
@@ -1075,9 +1075,63 @@ Feature: HDS-API Test Suite on UAT-DMH
             | 199360 | 200            |
             | 199169 | 200            |
 
+    ## Test steps:
+    ###Use data: UATDMH - ILG-ID-Boise Buyer: Douglas & Wanda Celeste Cusumano (JobID=195857) in community Bald Eagle Point
+    ### Create a new flooring design scenario for the above buyer. may use the API which creates a new scenario. This will be the target scenario.
+    ### Run the API to copy selections from the source scenario, to the target scenario.
+    ### Have logic which verifies that selections are copied correctly - products, install methods and design extras, price adjustments, additional items, etc.
+    ##POST /hds/api/v2/flooringdesign/CopyScenario
+    @copyflooringSce @wip1
+    Scenario Outline: API_68_Validate_Flooring_Design_Scenario_copy_from_source_to_target_design_scenario
+        ##create the target flr design scenario using hds-ui and save flr_scenario_id from the URL
+        Given I am logged in to HDS as a Admin
+        Given New button is clicked in flooring design scenario list page the Buyer Id 195857
+        # Given Flooring Design Scenario page is open for the Buyer
+        When a new flooring design scenario is created with given attributes in datatable
+            | Buyer_id | Buyer_Name              | Design_Scenario_Name | Design_Scenario_Comments                      | Set_Active_Scenerio | createOptionalRooms |
+            | 195857   | Douglas & Wanda Celeste | Flr design-Sce       | dmh api-copyScenario Design_Scenario_Comments | true                | false               |
+        Then save the flooring design scenerio id from url query params
 
-## Create a new flooring design scenario for the above buyer. may use the API which creates a new scenario. This will be the target scenario.
-## Run the API to copy selections from the source scenario, to the target scenario.
-## Have logic which verifies that selections are copied correctly - products, install methods and design extras, price adjustments, additional items, etc.
+        Given call flooringdesign CopyScenario api to validate-only copy a Design Scenario
+            | sourceDesignId | targetDesignId | doNotUseWHC | validateOnly |
+            | 401108         | 420663         | true        | true         |
+        Then the flooringdesign-CopyScenario API returns response status 200 to validateOnly
 
-# Scenario Outline: API_68_Flooring scenario copy from source to target scenario
+    Scenario Outline: API_69_Copy_Flooring_Design_Scenario_from_source_to_target_design_scenario
+        Given call flooringdesign CopyScenario api to copy a Flooring Design Scenario from source to target_scenario
+            | sourceDesignId | targetDesignId | doNotUseWHC | validateOnly |
+            | 401108         | 420663         | true        | false        |
+        Then the flooringdesign-CopyScenario api returns a response status 200
+        Then validate the updated amount for the flooring design scenario
+        Then validate the room details for the flooring design scenario
+
+
+    ##Test steps:
+    ##Create a new CW design scenario for the above buyer. may use the API which creates a new scenario. This will be the target scenario.
+    ##Run the API to copy selections from the source scenario, to the target scenario.
+    ##Have logic which verifies that selections are copied correctly - products, install methods and design extras, price adjustments, specialty items, DTOs, optional areas, cross-rounding;
+    ###POST /hds/api/v2/cwdesign/CopyScenario
+    @copyflooringSce @wip1
+    Scenario Outline: API_70_Validate_Copy_CW_Design_Scenario_from_source_to_target_design_scenario
+        ##create the target CW design scenario using hds-ui or API and save CW_Scenarioid from the URL
+        Given I am logged in to HDS as a Admin
+        Given New button is clicked in CW design scenario list page the Buyer Id 195857
+        Then New Counter & Wall Design scenario is created with the following attributes in datatable
+            | scenario_Name | designer_name | effective_Date | is_Active_Scenario |
+            | CW_DSce       | HDS Juliet    | current date   | true               |
+        Then save the CW design scenerio id from url query params
+
+        Given call CWdesign CopyScenario api to validate-only copy a Design Scenario
+            | sourceDesignId | targetDesignId | doNotUseWHC | validateOnly |
+            | 97360          | 109672         | true        | true         |
+        Then the cwdesign-CopyScenario API returns response status 200 to validateOnly
+
+    @copyCWSce @wip1
+    Scenario Outline: API_71_Copy_CW_Design_Scenario_from_source_to_target_design_scenario
+        Given call cwdesign CopyScenario api to copy a Flooring Design Scenario from source to target_scenario
+            | sourceDesignId | targetDesignId | doNotUseWHC | validateOnly |
+            | 97360          | 109672         | true        | false        |
+        Then the cwdesign-CopyScenario api returns a response status 200
+        # Given I am logged in to HDS as a Admin
+        Then validate the updated amount for the CW design scenario
+

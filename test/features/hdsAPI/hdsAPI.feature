@@ -10,7 +10,7 @@ Feature: HDS-API Test Suite on HDS-QA
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN                             | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
-        # Given I am logged in to HDS as a Admin
+    # Given I am logged in to HDS as a Admin
 
     @api @uatapi @Community @Community @wip
     Scenario Outline: API_02_Create_a_community_using_hds-api
@@ -186,7 +186,7 @@ Feature: HDS-API Test Suite on HDS-QA
 
     # #Precondition: The lot has a floorplan assigned, as it has been used by a job which was cancelled.
     @api @uatapi @buyer @reuseLot @wip
-    Scenario Outline: API_07_Remove_a_floorplan_from_the_lot-Cancel_a_buyer_of_a_community
+    Scenario Outline: API_07_Remove_a_floorplan_from_the_lot_Cancel_a_buyer_of_a_community
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -260,7 +260,7 @@ Feature: HDS-API Test Suite on HDS-QA
         Then the buyer api returns a response status 200
 
 
-    @api @uatapi @buyer @reuseLot @wip1
+    @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_(same_floorplan)_and_use_the_lot_from_the_cancelled_job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -302,7 +302,7 @@ Feature: HDS-API Test Suite on HDS-QA
             | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
 
-    @api @uatapi @buyer @reuseLotFP @wip1
+    @api @uatapi @buyer @reuseLotFP @wip
     Scenario Outline: API_10_Update_buyer_info_created_on_a_reused_lot_(different_floorplan)_assert_the_newly_created_floorplan
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -793,12 +793,13 @@ Feature: HDS-API Test Suite on HDS-QA
             | L222876  | 400            |
             | 222663   | 400            |
 
+    ### buyer name: Byr_paws - BRN222313
     #CWDesign/create
-    @api @dmh @wip
+    @api @dmh @wip1
     Scenario Outline: API_43_Creates_a_New_CW_design_for_An_Existing_Buyer
         Given create a new CW design for an existing buyer using hds api with the given attributes
-            | buyerBuilderReferenceNumber | DesignName             |
-            | BRN222313                   | CW_DSJul1601_BRN222313 |
+            | buyerBuilderReferenceNumber | DesignName   |
+            | BRN222313                   | A1 CW_design |
         Then the CWDesign-create api returns a response status 200
 
     ##CWDesign/AreaDetails Api --  Returns a list of all areas within a CW design

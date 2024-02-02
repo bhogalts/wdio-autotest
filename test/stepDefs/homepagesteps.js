@@ -1457,6 +1457,7 @@ Then(/^the options table is displayed in the community LSO (.+) page$/, async fu
 When(/^the history button in the community product setup product editor page is clicked$/, async function () {
     await HomePage.clickingOnHistoryBtnProductSetupProductEditorPage();
 })
+
 Then(/^the history modal for the selected Product of the community product setup is loaded$/, async function () {
     await HomePage.validateHistoryModalProductSetupPage();
 })
@@ -1464,3 +1465,20 @@ Then(/^the history modal for the selected Product of the community product setup
 Then(/^the Report Viewer is successfully generated$/, async function () {
     await buyersReportsPage.validateReportViewer();
 })
+
+Then(/^validate the updated amount for the flooring design scenario$/, async function (service) {
+    await HomePage.clickFlooringDesignScenario()
+    await HomePage.validateDesignSceAmt();
+})
+
+Then(/^validate the updated amount for the CW design scenario$/, async function () {
+    await HomePage.clickCWScenarioLink()
+    await HomePage.validateCWDesignSceAmt();
+})
+
+Then(/^validate the room details for the flooring design scenario$/, async function () {
+    await HomePage.clickOpenButtonforActive()
+    await HomePage.expectPageTitle("Flooring Selector - HDS")
+})
+
+

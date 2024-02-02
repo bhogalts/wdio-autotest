@@ -27,7 +27,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Given update community name in existing community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Toll Brothers          | NVR                    | Comm apitest  | CRN2023052423                   |
-        Then the community api returns a response status 200
+        Then the Community API returns response status 200 to update a community
         # Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
@@ -42,7 +42,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then the community api returns a response status 403
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03_Create_a_buyer_on_a_Floorplan-BRN
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -217,7 +217,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
 
 
     @api @uatapi @buyer @reuseLot @wip
-    Scenario Outline: API_08_Update_buyer_info_created_on_a_reused_lot_(same_floorplan)_and_use_the_lot_from_the_cancelled_job
+    Scenario Outline: API_08_Update_buyer_info_created_on_a_reused_lot_with_same_floorplan_and_use_the_lot_from_the_cancelled_job
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Toll Brothers          | NVR                    | Comm apitest  | CRN                             |
@@ -258,7 +258,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then the buyer api returns a response status 200
 
     @api @uatapi @buyer @reuseLotFP @wip
-    Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_(different_floorplan)_assert_the_newly_created_floorplan
+    Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_with_new_floorplan_assert_the_newly_created_floorplan
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Toll Brothers          | NVR                    | Comm apitest  | CRN                             |
