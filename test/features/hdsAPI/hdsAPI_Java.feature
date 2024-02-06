@@ -87,13 +87,23 @@ Feature: HDS Java-APIs Test Suite
             | sourceDesignId |
             | 88015          |
 
-    # cw/AddDesign
-    @japi @wip
+    # cw/design
+    @japi @wip1
     Scenario Outline: JAPI_11_CW_AddDesign_using_japi
-        Given make a call to CW_AddDesign api to add a CW design to a buyer with the given attributes
-            | userEmail             | designName          | sourceDesignId |
-            | buyer1@esprittest.com | CWDesignPostmanTest | 88015          |
+        Given make a call to CW_Design api to add a new design to a buyer with the given attributes
+            | userEmail             | designName                      | sourceDesignId |
+            | buyer1@esprittest.com | CWDesign Aliquam scelerisque'30 | 88015          |
         Then the cw_design api returns a response status 200
+        Then validate the details of the new CW-design
+
+    # cw/design with name more than 32 chars
+    @japi @wip1
+    Scenario Outline: JAPI_11_CW_AddDesign_using_japi_with_design_name_more_than_32_chars
+        Given make a call to CW_Design api to add a new design to a buyer with the given attributes
+            | userEmail             | designName                                                        | sourceDesignId |
+            | buyer1@esprittest.com | CWDesign Aliquamium @ etiam erat & velit scel>erisque in60 !4'sdf | 88015          |
+        Then the cw_design api returns a response status 200
+        Then validate the details of the new CW-design
 
     # cw/design/{{designId}} 99741, 99756
     @japi @wip

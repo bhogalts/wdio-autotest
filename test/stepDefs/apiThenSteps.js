@@ -77,3 +77,9 @@ Then(/^validate scenario Rooms of scenarioId (.+)$/, async function (scenarioId)
   await jApiPage.getScenarioRooms('rooms', scenarioId)
 
 })
+
+Then(/^validate the details of the new CW-design$/, async function () {
+
+  await jApiPage.CW_validateCWdesign('cw/design')
+  
+})

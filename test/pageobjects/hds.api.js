@@ -2406,7 +2406,7 @@ class AxiosAPI {
    }
 
    // ##POST /hds/api/v2/flooringdesign/CopyScenario
-   async flooringDesignCopyScenario(url = 'flooringdesign//CopyScenario', dt) {
+   async copyDesignScenario(url = 'flooringdesign//CopyScenario', dt) {
       try {
          const rows = dt.hashes();
 
@@ -2432,7 +2432,7 @@ class AxiosAPI {
             callConfig
          )
 
-         consoleError(url + " api | errMsg: " + stringify(response))
+         //consoleError(url + " api | errMsg: " + stringify(response))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);

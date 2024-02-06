@@ -235,7 +235,19 @@ class Axiosj_API {
 
    }
 
-   async CW_getDesign(url, designId, areaUpgradeAmount = '') {
+   async CW_validateCWdesign() {
+      try {
+         if (parseInt(await getSharedStore("newCWdesignId")))
+            await this.CW_getDesign("cw/design", await getSharedStore("newCWdesignId"))
+         else
+            consoleLog("L243 invalid CWdesignId")
+      } catch (error) {
+         consoleError(error)
+
+      }
+   }
+
+   async CW_getDesign(url = "cw/design", designId, areaUpgradeAmount = '') {
 
       //const rows = dt.hashes()
       //   {{HDS_API_URL}}/hds/api/v1/cw/design/{{designId}}
@@ -255,12 +267,10 @@ class Axiosj_API {
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
          throw new JAPIException(JSON.stringify(error))
-
       }
-
    }
 
-   async CW_addDesign(url, dt) {
+   async CW_addDesign(url = 'cw/design', dt) {
 
       try {
 
@@ -287,6 +297,8 @@ class Axiosj_API {
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status + " " + JSON.stringify(response.data))
+
+            await setSharedStore("newCWdesignId", (response.data)["designId"])
          }
       }
 

@@ -797,7 +797,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # buyerBuilderReferenceNumber is same builderBuyerReferenceNumber
     ##BYR2023111619
     #CWDesign/create
-    @api @dmh @wip1
+    @api @dmh @wip
     Scenario Outline: API_43_Creates_a_New_CW_Design_for_a_Buyer
         Given create a new CW design for an existing buyer using hds api with the given attributes
             | buyerBuilderReferenceNumber | DesignName   |
@@ -1089,14 +1089,15 @@ Feature: HDS-API Test Suite on UAT-DMH
         # Given Flooring Design Scenario page is open for the Buyer
         When a new flooring design scenario is created with given attributes in datatable
             | Buyer_id | Buyer_Name              | Design_Scenario_Name | Design_Scenario_Comments                      | Set_Active_Scenerio | createOptionalRooms |
-            | 195857   | Douglas & Wanda Celeste | Flr design-Sce       | dmh api-copyScenario Design_Scenario_Comments | true                | false               |
+            | 195857   | Douglas & Wanda Celeste | Flr design-Sce       | dmh api-copyScenario Design_Scenario_Comments | true                | true               |
         Then save the flooring design scenerio id from url query params
 
         Given call flooringdesign CopyScenario api to validate-only copy a Design Scenario
             | sourceDesignId | targetDesignId | doNotUseWHC | validateOnly |
             | 401108         | 420663         | true        | true         |
         Then the flooringdesign-CopyScenario API returns response status 200 to validateOnly
-
+        
+    @copyflooringSce @wip1
     Scenario Outline: API_69_Copy_Flooring_Design_Scenario_from_source_to_target_design_scenario
         Given call flooringdesign CopyScenario api to copy a Flooring Design Scenario from source to target_scenario
             | sourceDesignId | targetDesignId | doNotUseWHC | validateOnly |

@@ -3056,17 +3056,13 @@ class HomePage extends BasePage {
     await waitAndClick(await this.DesignScNewbtn, "New Design Scenario button");
   }
 
-  async clickFlooringDesignScenario(service = "Flooring") {
-    //await (await this.flooringScenarioListLink).scrollIntoView();
-    if (service == "Flooring")
-      await waitAndClick(await this.flooringScenarioListLink, "flooring DesignScenario Link")
-    else
-      await waitAndClick(await this.clickCWScenarioLink, "flooring DesignScenario Link")
+  async clickFlooringDesignScenario() {
 
+    await waitAndClick(await this.flooringScenarioListLink, "flooring DesignScenario Link")
   }
 
   async clickOpenButtonforActive() {
-    await waitAndClick(await homeLocators.openProduct, "open button for active statue");
+    await waitAndClick(await homeLocators.openProduct, "open button for active");
   }
 
   async getScenarioId() {

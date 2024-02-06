@@ -53,7 +53,7 @@ Given(/^New button is clicked in flooring design scenario list page the Buyer Id
   await homePage.clickingOnBuyersDC();
   // open the buyerName using buyer-search
   await homePage.openURL("dc__buyer_editor.aspx?Job__iJobID=" + buyerId)
-  // await homePage.clickCou()
+  await homePage.clickFlooringDesignScenario()
   await homePage.clickDesignScNewbtn()
 });
 

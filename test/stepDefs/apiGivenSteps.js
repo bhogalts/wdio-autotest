@@ -427,11 +427,18 @@ Given(/^journal api returns all the journal entries for the job_id (.+)$/, async
 
 })
 
-Given(/^make a call to CW_AddDesign api to add a CW design to a buyer with the given attributes$/, async function (dt) {
+Given(/^make a call to CW_Design api to add a new design to a buyer with the given attributes$/, async function (dt) {
 
     await jApiPage.CW_addDesign('cw/design', dt)
 
 })
+
+// Given(/^make a call to CW_Design api to add a CW design to a buyer with sourceDesignId (.+)$/, async function (sourceDesignId) {
+
+//     await jApiPage.CW_addDesign('cw/design', sourceDesignId)
+
+// })
+
 
 Given(/^get metadata of cw_design_sourceDesignId (.+)$/, async function (sourceDesignId) {
 
@@ -572,16 +579,16 @@ Given(/^get Scenario diagrams of scenarioId (.+)$/, async function (scenarioId) 
 
 Given(/^call (.+) CopyScenario api to copy a (.+) Design Scenario from source to target_scenario$/, async function (service, flr, dt) {
     if (service == "flooringdesign")
-        await apiPage.flooringDesignCopyScenario('flooringdesign/CopyScenario', dt)
+        await apiPage.copyDesignScenario('flooringdesign/CopyScenario', dt)
     else
-        await apiPage.flooringDesignCopyScenario('cwdesign/CopyScenario', dt)
+        await apiPage.copyDesignScenario('cwdesign/CopyScenario', dt)
 
 })
 
 Given(/^call (.+) CopyScenario api to validate-only copy a Design Scenario$/, async function (service, dt) {
     if (service == "flooringdesign")
-        await apiPage.flooringDesignCopyScenario('flooringdesign/CopyScenario', dt)
+        await apiPage.copyDesignScenario('flooringdesign/CopyScenario', dt)
     else
-        await apiPage.flooringDesignCopyScenario('cwdesign/CopyScenario', dt)
+        await apiPage.copyDesignScenario('cwdesign/CopyScenario', dt)
 
 })

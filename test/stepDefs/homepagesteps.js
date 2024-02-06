@@ -1466,7 +1466,7 @@ Then(/^the Report Viewer is successfully generated$/, async function () {
     await buyersReportsPage.validateReportViewer();
 })
 
-Then(/^validate the updated amount for the flooring design scenario$/, async function (service) {
+Then(/^validate the updated amount for the flooring design scenario$/, async function () {
     await HomePage.clickFlooringDesignScenario()
     await HomePage.validateDesignSceAmt();
 })
