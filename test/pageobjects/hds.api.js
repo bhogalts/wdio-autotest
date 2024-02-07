@@ -96,11 +96,10 @@ class AxiosAPI {
    async initializeParams(dt) {
       const rows = dt.hashes();
 
-      // await setSharedStore("communityRefNum", rows[0].communityRefNum)
+      //await setSharedStore("communityRefNum", rows[0].builderCommunityReferenceNumber)
       await setSharedStore("communityNameFixed", rows[0].communityNameFixed)
       await setSharedStore("builderReferenceNumber", rows[0].builderReferenceNumber)
       await setSharedStore("builderRegionReference", rows[0].builderRegionReference)
-      await setSharedStore("builderCommunityReferenceNumberIn", rows[0].builderCommunityReferenceNumber)
       await setSharedStore("nonExistingBuilderCommunityRefNum", rows[0].nonExistingBuilderCommunityRefNum)
       await setSharedStore("communityNameFixed", rows[0].communityNameFixed)
       await setSharedStore("closedCommunityName", rows[0].closedCommunityName)
@@ -393,6 +392,8 @@ class AxiosAPI {
          else if (builderCommunityReferenceNumber == 'BFP')
             throw new Error('communityRefNum is not found!');
 
+         consoleLog("communityRefNum: | builderCRN: " + await getSharedStore("communityRefNum") + " | " + builderCommunityReferenceNumber)
+         
          await this.floorplan(url, rows, builderFloorplanReferenceNumber, planNumber, planName, squareFootage, builderCommunityReferenceNumber);
 
       } catch (error) {
@@ -510,8 +511,8 @@ class AxiosAPI {
             await setSharedStore("FPNumForMultipleBRN", planNumber);
 
             await markAPITestPassed(url + " api success, Floorplan BRN: " + builderFloorplanReferenceNumber + " CRN: " + builderCommunityReferenceNumber + " response.data: " + JSON.stringify(response.data.errorMessage));
-            consoleLog("558CRN: " + await getSharedStore("communityRefNum"));
-            consoleLog("floorplan() completed - BFP: " + await getSharedStore("builderFloorplanReferenceNumber") + " response.data: " + JSON.stringify(response.data));
+            consoleLog("512L CRN: " + await getSharedStore("communityRefNum"));
+            consoleLog("floorplan() completed - BFP: " + await getSharedStore("builderFloorplanReferenceNumber") + "\n response.data: " + JSON.stringify(response.data));
 
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));

@@ -175,7 +175,7 @@ Feature: HDS-API Test Suite on HDS-QA
         Then the floorplan api returns a response status 200
 
         # Modify a Floorplan
-        Given update floorplan name and Square Footage of a floor plan
+        Given update floorplan name and Square Footage of a floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | planName         | planNumber | squareFootage | builderFloorplanReferenceNumber |
             | Taylor Morrison        | NC                     | CRN2023050235                   | PNm041200 edit01 | PNo0404012 | 1200          | BFP040401200                    |
         Then the floorplan api returns a response status 200

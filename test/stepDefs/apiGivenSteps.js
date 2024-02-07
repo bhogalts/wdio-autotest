@@ -88,8 +88,10 @@ Given(/^create ([^"].+) floorplan for the community with given attributes$/, asy
 
 })
 
-Given(/^update floorplan name and Square Footage of a floor plan$/, async function (dt) {
+Given(/^update floorplan name and Square Footage of a floorplan$/, async function (dt) {
     if ((process.env.ENV).trim() == "UAT")
+        await apiPage.updateFloorplan('floorplans', dt)
+    else
         await apiPage.updateFloorplan('floorplan', dt)
 
     await markAPITestPassed("update floorplan completed")
