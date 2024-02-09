@@ -26,6 +26,10 @@ export default {
         return $("//select[@name='_ctl0:body:cboFloorplanBuilderReference']");
     },
 
+    get cboBuyerType() {
+        return $("select[name='_ctl0:body:cboBuyerTypes']");
+    },
+
     get btnPrintPrelim() {
         return $("#_ctl0_body_btnPrintPrelim");
     },

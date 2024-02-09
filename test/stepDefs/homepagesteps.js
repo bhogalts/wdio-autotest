@@ -826,6 +826,10 @@ When(/^Open the Buyer page to validate the details$/, async function () {
     await HomePage.openBuyer();
 })
 
+Then(/^validate buyer type on the buyer details page$/, async function () {
+    await HomePage.validateBuyerType();
+})
+
 Then(/^validate lifestyle options alert message on the buyer page$/, async function () {
     await HomePage.openBuyerPage();
 })

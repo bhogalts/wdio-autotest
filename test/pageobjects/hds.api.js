@@ -393,7 +393,7 @@ class AxiosAPI {
             throw new Error('communityRefNum is not found!');
 
          consoleLog("communityRefNum: | builderCRN: " + await getSharedStore("communityRefNum") + " | " + builderCommunityReferenceNumber)
-         
+
          await this.floorplan(url, rows, builderFloorplanReferenceNumber, planNumber, planName, squareFootage, builderCommunityReferenceNumber);
 
       } catch (error) {
@@ -510,7 +510,7 @@ class AxiosAPI {
 
             await setSharedStore("FPNumForMultipleBRN", planNumber);
 
-            await markAPITestPassed(url + " api success, Floorplan BRN: " + builderFloorplanReferenceNumber + " CRN: " + builderCommunityReferenceNumber + " response.data: " + JSON.stringify(response.data.errorMessage));
+            await markAPITestPassed(url + " api success response, Floorplan BRN: " + builderFloorplanReferenceNumber + " CRN: " + builderCommunityReferenceNumber)
             consoleLog("512L CRN: " + await getSharedStore("communityRefNum"));
             consoleLog("floorplan() completed - BFP: " + await getSharedStore("builderFloorplanReferenceNumber") + "\n response.data: " + JSON.stringify(response.data));
 
@@ -696,6 +696,10 @@ class AxiosAPI {
    }
 
    async validateApiErrorResponse(text) {
+      //consoleLog(await getSharedStore("apiResponseData") + " apiResponseData")
+      //consoleLog(await getSharedStore("apiResponseStatus") + " responseStatue")
+
+      /// await expectToContainTextFF(JSON.stringify(error.response.data), "Cannot change floorplan for a lot that has any design scenarios in any jobs")
       if (await getSharedStore("apiResponseData"))
          await expectToContainTextFF(await getSharedStore("apiResponseData"), text)
       else {
@@ -994,6 +998,7 @@ class AxiosAPI {
             buyerType = rows[0].type,
             lastName = rows[0].lastName,
             firstName = (rows[0].firstName).replace('xx', randomText(3))
+
 
          await this.buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, addStreet, false, buyerType, "newBuyerSA");
 
@@ -1424,7 +1429,6 @@ class AxiosAPI {
             "homePhone": "425-222-" + rndNum,
             "workPhone": "425-333-" + rndNum,
             "otherPhone": "425-444-" + rndNum
-
          },
             callConfig
          );
@@ -1442,20 +1446,9 @@ class AxiosAPI {
             await setSharedStore("builderFpRefNum", builderFloorplanReferenceNumber)
             await setSharedStore("builderLotRefNum", builderLotReferenceNumber)
             await setSharedStore("builderBuyerReferenceNumber", builderBuyerReferenceNumber);
+            await setSharedStore("BuyerTypeOption", buyerType)
 
-            // await setSharedStore("createCommunityCRN", builderCommunityReferenceNumber)
 
-
-            // if (!response.data.errorMessage) { //response.data.errorMessage is null
-            //    await setSharedStore("builderBuyerReferenceNumber", builderBuyerReferenceNumber);
-            //    consoleLog("buyer: " + builderBuyerReferenceNumber + " buyerMethod: " + buyerMethod)
-            // }
-            // else {
-            //    consoleError("buyer() response.data.errorMessage: " + (response.data.errorMessage))
-            //    consoleError("Buyer not created");
-            // }
-            // consoleError("buyer() response: " + stringify(response))
-            //consoleError("buyer() response.statusText: " + JSON.stringify(response.statusText)) /// response.config : post data body
             await setSharedStore("apiResponseStatus", response.status)
             await setSharedStore("apiResponseData", response.status + ' -- ' + JSON.stringify(response.statusText) + ' -- ' + JSON.stringify(response.data.errorMessage));
 
@@ -1492,9 +1485,7 @@ class AxiosAPI {
          //consoleError("(error.res): " + stringify(error.response))
 
          await setSharedStore("apiResponseStatus", error.response.status)
-         await expectToContainTextFF(JSON.stringify(error.response.data), "Cannot change floorplan for a lot that has any design scenarios in any jobs")
-
-         await markAPITestPassed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseData", error.response.status + " | " + JSON.stringify(error.response.data) + " | " + JSON.stringify(error.response.statusText))
 
       }
    }

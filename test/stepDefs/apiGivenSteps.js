@@ -138,8 +138,13 @@ Given(/^create a lot for the community with given attributes using api$/, async 
         await apiPage.createLot('lots', dt)
     else
         await apiPage.createLot('lot', dt)
+})
 
-    // await markAPITestPassed("LOT api completed")
+Given(/^create a lot for the community with communityLotType as (.+)$/, async function (communityLotTypeId, dt) {
+    if ((process.env.ENV).trim() == "UAT")
+        await apiPage.createLot('lots', dt)
+    else
+        await apiPage.createLot('lot', dt)
 })
 
 Given(/^a lot is created for a community with given attributes$/, async function (dt) {
@@ -208,9 +213,9 @@ Given(/^update a buyer with a same lot and different floorplan with given attrib
 Given(/^create a buyer on a floorplan BRN with Community Not Ready for Buyers$/, async function (dt) {
 
     if ((process.env.ENV).trim() == "UAT")
-        await apiPage.newBuyerSA('buyers', dt)
+        await apiPage.newBuyerSA('buyers', dt, "NotReady")
     else
-        await apiPage.newBuyerSA('buyer', dt)
+        await apiPage.newBuyerSA('buyer', dt, "NotReady")
 
 })
 

@@ -78,7 +78,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
-        Given create a lot for the community with given attributes using api
+        Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
         Then the lot api returns a response status 200
@@ -136,7 +136,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then the floorplan api returns a response status 200
 
         # create a lot on second floorplan
-        Given create a lot for the community with given attributes using api
+        Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | createCommunityCRN              |
         Then the lot api returns a response status 200
@@ -209,7 +209,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
-        Given create a lot for the community with given attributes using api
+        Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
@@ -244,7 +244,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
-        Given create a lot for the community with given attributes using api
+        Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
@@ -284,7 +284,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
-        Given create a lot for the community with given attributes using api
+        Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
@@ -324,7 +324,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN2023050235                   | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
-        Given create a lot for the community with given attributes using api
+        Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
         Then the lot api returns a response status 200
@@ -373,7 +373,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
-        Given create a lot for the community with given attributes using api
+        Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             | apiTest TanComm_2023033086 edt_96 |
         Then the lot api returns a response status 200
@@ -407,7 +407,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         #     | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
         # Then the floorplan api returns a response status 200
         # # create a lot
-        # Given create a lot for the community with given attributes using api
+        # Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
         #     | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
         #     | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             | apiTest TanComm_2023033086 edt_96 |
         # Then the lot api returns a response status 200
@@ -487,7 +487,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     #Create a lot #lotNumber: LNxx : xx will be replaced dynamically LN23040402`
     @api @uatapi @lot @apiCreate
     Scenario Outline: API_17_Create_a_homesite_Lot_for_the_community
-        Given create a lot for the community with given attributes using api
+        Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
             | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
         Then the lot api returns a response status 200
@@ -617,7 +617,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     #         | Taylor Morrison        | NC                     | PN        | PN      | 1200          | CRN                             | BFP                             |
     #     Then the floorplan api returns a response status 200
     #     ## s3 create a lot
-    #     Given create a lot for the community with given attributes using api
+    #     Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
     #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
     #         | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
     #     Then the lot api returns a response status 200

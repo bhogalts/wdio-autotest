@@ -4511,7 +4511,23 @@ class HomePage extends BasePage {
       await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
     else
       await expectToBeNotEmpty(await getTextOfElement(await homeLocators.lblCommunity), 'lblCommunity')
+  }
 
+  async validateBuyerType() {
+    //await setSharedStore("storedBuyerType", "Spec Home Buyer") ///temp
+   
+    const buyerType = await getSharedStore("BuyerTypeOption")
+
+    if (buyerType) {
+
+      const elmSelected = await isElmSelected(await (await $(`//option[normalize-space()='${buyerType}']`)))
+
+      if (elmSelected)
+        await expectToBeDisplayed(await (await $(`//option[normalize-space()='${buyerType}']`)), buyerType)
+      else
+        await expectToBeTrue(elmSelected)
+
+    }
   }
 
   async openBuyerPage() {
