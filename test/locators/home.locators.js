@@ -11,6 +11,10 @@ export default {
         return $("//td[normalize-space()='Active']/parent::tr//a[contains(@href,'dc__buyer_editor.aspx')]")   ///  $("#_ctl0_body_grdData__ctl3_hypOpen");
     },
 
+    get openSpecBtnElStr() {
+        return "//td[contains(normalize-space(),'xx')]//parent::td/preceding-sibling::td/a"
+    },
+
     get openButtonActive() {
         return $("//td[normalize-space()='Active']/parent::tr//a")
     },

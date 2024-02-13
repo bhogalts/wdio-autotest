@@ -4506,7 +4506,15 @@ class HomePage extends BasePage {
   }
 
   async openBuyer() {
-    await waitAndClick(await homeLocators.openButtonHyp, 'open button')
+
+    if (await getSharedStore("buyerLastName")) {
+      const openButn = await getWebElement(await homeLocators.openSpecBtnElStr, await getSharedStore("buyerLastName"))
+
+      await waitAndClick(await openButn, 'open button')
+    }
+    else
+      await waitAndClick(await homeLocators.openButtonHyp, 'open button')
+
     if (await getSharedStore("communityRefNum"))
       await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
     else
@@ -4515,7 +4523,7 @@ class HomePage extends BasePage {
 
   async validateBuyerType() {
     //await setSharedStore("storedBuyerType", "Spec Home Buyer") ///temp
-   
+
     const buyerType = await getSharedStore("BuyerTypeOption")
 
     if (buyerType) {
@@ -4526,7 +4534,6 @@ class HomePage extends BasePage {
         await expectToBeDisplayed(await (await $(`//option[normalize-space()='${buyerType}']`)), buyerType)
       else
         await expectToBeTrue(elmSelected)
-
     }
   }
 

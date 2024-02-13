@@ -1447,7 +1447,7 @@ class AxiosAPI {
             await setSharedStore("builderLotRefNum", builderLotReferenceNumber)
             await setSharedStore("builderBuyerReferenceNumber", builderBuyerReferenceNumber);
             await setSharedStore("BuyerTypeOption", buyerType)
-
+            await setSharedStore("buyerLastName", lastName)
 
             await setSharedStore("apiResponseStatus", response.status)
             await setSharedStore("apiResponseData", response.status + ' -- ' + JSON.stringify(response.statusText) + ' -- ' + JSON.stringify(response.data.errorMessage));
