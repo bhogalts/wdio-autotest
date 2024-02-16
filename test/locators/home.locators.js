@@ -18,6 +18,10 @@ export default {
     get openButtonActive() {
         return $("//td[normalize-space()='Active']/parent::tr//a")
     },
+    get upgradeAmntLbl() {
+        return $("//td/span[text()='Active']/parent::td/preceding-sibling::td//span[@data-bind='text: TotalUpgradeAmount']")
+    },
+
     get openButtonHypId() {
         return $("#_ctl0_body_grdData__ctl3_hypOpen")
     },
@@ -1610,6 +1614,12 @@ export default {
     get MiscMaterialCostTxt() {
         return $('(//input[contains(@data-bind,"value: MiscMaterialCost")])[6]')
     },
+
+    get miscMaterialCostInput() {
+        return $("//tbody/tr[2]/td[4]/div[2]/input[1]")
+    },
+
+
     // save button #koSave
 
     // get productLineKeyTxt() {
@@ -1805,6 +1815,11 @@ export default {
     get viewDetailsBtn() {
         return $(`(//a[normalize-space()='View Details'])[1]`)
     },
+    get saveButton() {
+        return $(`//button[normalize-space()='Save']`)
+    },
+
+
 
     //  get cw_tab() {
     //     return $(`(//a[normalize-space()='View Details'])[1]`)

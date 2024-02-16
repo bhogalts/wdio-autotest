@@ -29,7 +29,6 @@ When(/^validate the reverse plan flag is turned (.+) for the buyer with job_Id (
     await HomePage.validateReversPlan(reversePlanFlag)
 })
 
-
 When(/^Manage User link under Security Menu is clicked$/, async function () {
     await HomePage.getManageUsers();
 })
@@ -249,7 +248,6 @@ Given(/^the (.+) is clicked for a randomly selected Pattern in the Patterns list
 When(/^the hide link is clicked in the modal displayed in the site-level (.+) page$/, async function (pattern) {
     await HomePage.clickingOnHideLinkInPatternModal(pattern);
 })
-
 
 Then(/^the pattern image in (.+) modal is not displayed$/, async function (pattern) {
     await HomePage.validatePatternImgIsNotDisplayed(pattern);
@@ -1485,4 +1483,24 @@ Then(/^validate the room details for the flooring design scenario$/, async funct
     await HomePage.expectPageTitle("Flooring Selector - HDS")
 })
 
+Then(/^get the current upgrade cost for the CW Design Scenario$/, async function () {
+    await HomePage.clickOpenButtonforActive()
+})
 
+When(/^the misc material cost of the product (.+) on Product Editor page is modified and Saved$/, async function (product) {
+    await HomePage.clickingOnProductsList();
+    await HomePage.searchProduct(product)
+    await HomePage.clickOpenButton('Open product button')
+    await HomePage.clickingOnCostTab()
+
+    await HomePage.modifyProductMiscPrice()
+})
+
+Given(/^validate the recalculated cost of the cw design scenario with JobId (.+)$/, async function (buyerId) {
+    // click on buyers link in DC
+    await HomePage.clickingOnBuyersDC();
+    await HomePage.openURL("dc__buyer_editor.aspx?Job__iJobID=" + buyerId)
+    await HomePage.clickCWScenarioLink()
+    await HomePage.validateCWDesignSceActiveAmt()
+  });
+  

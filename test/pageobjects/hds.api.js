@@ -107,7 +107,7 @@ class AxiosAPI {
 
    }
 
-   ///////// community api = commuities 
+   ///////// community api = communities 
    async createCommunity(url = "community", dt, statusForbidden = 'false') {
 
       try {
@@ -2440,6 +2440,45 @@ class AxiosAPI {
          await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.message))
          await setSharedStore("apiResponseStatus", error.status);
          // throw new APIException(error.response.status);
+      }
+   }
+
+   async Job_updadeCosts(url = 'job/UpdateCosts', jobId) {
+      try {
+         //const rows = dt.hashes();
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+
+         consoleLog(url + " api endpoint: ")
+
+         const response = await axios.post(config.v2apiEndPoint + url,
+            {
+               "JobId": jobId,
+               "ServiceOfferingID": 2,
+            },
+            callConfig
+         )
+
+         //consoleError(url + " api | errMsg: " + stringify(response))
+
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+
+            await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
+         }
+
+      } catch (error) {
+         consoleError("err 2446L-- " + stringify(error))
+         // consoleError("err.res " + (error.message))
+         await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.message))
+         await setSharedStore("apiResponseStatus", error.status);
+         throw new APIException(error.response.status);
       }
    }
 

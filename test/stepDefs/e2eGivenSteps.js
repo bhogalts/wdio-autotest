@@ -67,6 +67,14 @@ Given(/^New button is clicked in CW design scenario list page the Buyer Id (.+)$
 
 });
 
+Given(/^get the current upgrade cost for the CW Design Scenario of the buyer with JobId (.+)$/, async function (buyerId) {
+  // click on buyers link in DC
+  await homePage.clickingOnBuyersDC();
+  await homePage.openURL("dc__buyer_editor.aspx?Job__iJobID=" + buyerId)
+  await homePage.clickCWScenarioLink()
+  await homePage.storeCWDesignSceActiveAmt()
+});
+
 Given(/^open Product Editor page by clicking New button on Product list page$/, async function () {
   await homePage.clickingOnProductsList();
   await homePage.clickingOnNewButtonInProductList();

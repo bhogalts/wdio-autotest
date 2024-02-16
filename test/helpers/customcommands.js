@@ -678,6 +678,16 @@ module.exports = {
         }
     },
 
+    expectToNotBeEqual: async function (val1, val2) {
+        try {
+            chaiExpect(val1).to.not.equals(val2);
+            allureReporter.addStep(val1 + ',  ' + val2 + ' displayed', "", 'passed');
+        } catch (error) {
+            allureReporter.addStep(' error.message: ' + error.message, await getScreenshot(), 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+        }
+    },
+
     expectToBeTrue: async function (boolVal, elmLabel = '') {
         try {
             chaiExpect(boolVal).to.true;

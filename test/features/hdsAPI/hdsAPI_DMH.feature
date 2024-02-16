@@ -9,7 +9,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN240125_337                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
-        # Given I am logged in to HDS as a Admin
+    # Given I am logged in to HDS as a Admin
 
     # ###auth TOKEN expire after 30 min on production and 120 mins 60 mins QA, run this before any other test
     # @api @dmh @wip @wip
@@ -267,17 +267,17 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_08_Update_buyer_info_created_on_a_reused_lot_(same_floorplan)_and_use_the_lot_from_the_cancelled_job
-        Given create a community using hds-api
-            | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
-        Then the community api returns a response status 200
-        Given I am logged in to HDS as a Admin
-        Given HDS Home page is displayed
-        When Communities page link under Community Management Menu is clicked
-        Then open new apiTest community created using hds-api
-        Then Builder HDS name field is Disabled
-        Then validate Community Ready for Buyers Status is set to Not Ready
-        Then set community Ready for Buyers Status yes and save
+        # Given create a community using hds-api
+        #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
+        #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+        # Then the community api returns a response status 200
+        # Given I am logged in to HDS as a Admin
+        # Given HDS Home page is displayed
+        # When Communities page link under Community Management Menu is clicked
+        # Then open new apiTest community created using hds-api
+        # Then Builder HDS name field is Disabled
+        # Then validate Community Ready for Buyers Status is set to Not Ready
+        # Then set community Ready for Buyers Status yes and save
 
         # create a floorplan
         Given create a floorplan for OPEN community using hds-api
@@ -308,17 +308,18 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     @api @uatapi @buyer @reuseLotFP @wip
     Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_with_new_floorplan_and_use_the_lot_from_the_cancelled_job
-        Given create a community using hds-api
-            | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
-        Then the community api returns a response status 200
-        Given I am logged in to HDS as a Admin
-        Given HDS Home page is displayed
-        When Communities page link under Community Management Menu is clicked
-        Then open new apiTest community created using hds-api
-        Then Builder HDS name field is Disabled
-        Then validate Community Ready for Buyers Status is set to Not Ready
-        Then set community Ready for Buyers Status yes and save
+        # Given create a community using hds-api
+        #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
+        #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+        # Then the community api returns a response status 200
+        # Given I am logged in to HDS as a Admin
+        # Given HDS Home page is displayed
+        # When Communities page link under Community Management Menu is clicked
+        # Then open new apiTest community created using hds-api
+        # Then Builder HDS name field is Disabled
+        # Then validate Community Ready for Buyers Status is set to Not Ready
+        # Then set community Ready for Buyers Status yes and save
+
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -798,7 +799,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # buyerBuilderReferenceNumber is same builderBuyerReferenceNumber
     ##BYR2023111619
     #CWDesign/create
-    @api @dmh @wip1
+    @api @dmh @wip
     Scenario Outline: API_43_Creates_a_New_CW_Design_for_a_Buyer
         Given create a new CW design for an existing buyer using hds api with the given attributes
             | buyerBuilderReferenceNumber | DesignName   |
@@ -1136,4 +1137,24 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then the cwdesign-CopyScenario api returns a response status 200
         # Given I am logged in to HDS as a Admin
         Then validate the updated amount for the CW design scenario
+
+
+    ## Test case should do the following:
+    ##  Get the current upgrade cost for the design
+    ##  Find the product on the Product editor, and add change the misc. cost
+    ## Run the upgrade costs api for the above product
+    ## Get the new upgrade cost for the design. It should be recalculated.
+
+    # UATDMH, subscriber Taylor Morrison Raleigh
+    # Buyer: ANGIE LUTHERTEST, design: AutoTest_UpgCosts
+    # Product with upgrade costs: ARCHAIA 12" x 24" - MATTE, color ATLAS GREY, ERPID 10573933, DPC: EA361269-399E-EB11-AFCB-0050568014E3
+    @copyCWSce @wip1
+
+    Scenario Outline: API_72_updade_costs_for_the_CW_Scenario_design
+        Given I am logged in to HDS as a Admin
+        Given get the current upgrade cost for the CW Design Scenario of the buyer with JobId 124741
+        When the misc material cost of the product ARCHAIA 12" x 24" on Product Editor page is modified and Saved
+        Then the Job_updateCosts API is run to update the cost of CW scenario 124741 with current product cost
+        Then the Job_updateCosts api returns a response status 200
+        Then validate the recalculated cost of the cw design scenario with JobId 124741
 

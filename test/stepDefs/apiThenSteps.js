@@ -83,3 +83,8 @@ Then(/^validate the details of the new CW-design$/, async function () {
   await jApiPage.CW_validateCWdesign('cw/design')
   
 })
+
+Then(/^the Job_updateCosts API is run to update the cost of CW scenario (.+) with current product cost$/, async function (sceId) {
+
+  await apiPage.Job_updadeCosts("Job/updateCosts", sceId)
+})

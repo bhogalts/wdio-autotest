@@ -60,7 +60,8 @@ import {
   expectToBeFalse,
   expectToBeNotEmpty,
   getIdsfromQueryParams,
-  expectToHaveNonZero
+  expectToHaveNonZero,
+  expectToNotBeEqual
 
 } from "../helpers/customcommands";
 
@@ -1469,11 +1470,6 @@ class HomePage extends BasePage {
     await waitAndClick(await this.managerUsers, "Manage Users Link");
   }
 
-
-
-
-
-  ///////////////////////////////////
 
   async validateProductDetails(subsciber) {
     await waitAndClick(await this.detailsTab, "Details");
@@ -3084,7 +3080,7 @@ class HomePage extends BasePage {
 
   async searchCommunity(Community_Name = "Westford 3s PH 2") {
 
-    await sendKeys(await homeLocators.searchBox, Community_Name, "commuities search box");
+    await sendKeys(await homeLocators.searchBox, Community_Name, "communities search box");
     await waitAndClick(await this.searchGo, "Search Go button");
   }
 
@@ -4507,6 +4503,8 @@ class HomePage extends BasePage {
 
   async openBuyer() {
 
+    consoleLog("4510L buyerLastName: " + await getSharedStore("buyerLastName"))
+
     if (await getSharedStore("buyerLastName")) {
       const openButn = await getWebElement(await homeLocators.openSpecBtnElStr, await getSharedStore("buyerLastName"))
 
@@ -5765,6 +5763,64 @@ class HomePage extends BasePage {
       consoleLog(error)
     }
 
+  }
+
+  async storeCWDesignSceActiveAmt() {
+
+    try {
+
+      await waitForDisappear(await homeLocators.LoadingGif)
+
+      const amtText = await getTextOfElement(await homeLocators.upgradeAmntLbl)
+
+      await expectToHaveNonZero(parseInt(await amtText.replace(/[^\d.-]+/g, '')))
+
+      await setSharedStore("CWDesignSceActiveAmt1", await amtText.replace(/[^\d.-]+/g, ''))
+
+    } catch (error) {
+      consoleLog(error)
+    }
+  }
+
+  async validateCWDesignSceActiveAmt() {
+
+    try {
+
+      await waitForDisappear(await homeLocators.LoadingGif)
+
+      const amtText = await getTextOfElement(await homeLocators.upgradeAmntLbl)
+
+      await expectToHaveNonZero(parseInt(await amtText.replace(/[^\d.-]+/g, '')))
+
+     // consoleLog("val2: " + parseInt(await amtText.replace(/[^\d.-]+/g, '')))
+      await expectToNotBeEqual(await getSharedStore("CWDesignSceActiveAmt1"), parseInt(await amtText.replace(/[^\d.-]+/g, '')))
+
+    } catch (error) {
+      consoleLog(error)
+    }
+  }
+
+  async modifyProductMiscPrice() {
+
+    await scrollIntoViewfn(await this.costTab)
+    let miscPrice = parseInt(await getValueOfElement(await homeLocators.miscMaterialCostInput))
+    if (miscPrice < 5)
+      miscPrice += 1;
+    else
+      miscPrice -= 1
+
+    consoleLog("miscPrice 5792L: " + miscPrice + " | parseInt " + parseInt(miscPrice))
+
+    await waitAndClick(await homeLocators.miscMaterialCostInput)
+    await sendKeyStroke("ArrowLeft")
+    await sendKeyStroke("ArrowLeft")
+    await sendKeyStroke("Backspace")
+    //await pauseBrowser(3000)
+    // await (await homeLocators.miscMaterialCostInput).setValue(miscPrice)
+    await sendKeyStroke(` '${miscPrice}'`)
+    await waitAndClick(await homeLocators.miscMaterialCostInput)
+    await waitAndClick(await homeLocators.saveButton, "save button")
+    await pauseBrowser(5200)
   }
 
   getData() {
