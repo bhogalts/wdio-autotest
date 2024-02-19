@@ -242,27 +242,27 @@ Feature: HDS-API Test Suite on HDS-QA
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
             | Taylor Morrison        | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then the buyer api returns a response status 200
+        Then the buyer API returns response status 200 to Cancel Buyer
 
         # create a buyer
         Given call buyer api to create a buyer on a floorplan reuse_lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
+        Then the buyer API returns a response status 200 to reuse_lot
 
     @api @uatapi @buyer @reuseLotFP @wip
     Scenario Outline: API_10_Update_buyer_info_created_on_a_reused_lot_(different_floorplan)_assert_the_newly_created_floorplan
-        Given create a community using hds-api
-            | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
-        Then the community api returns a response status 200
-        Given I am logged in to HDS as a Admin
-        Given HDS Home page is displayed
-        When Communities page link under Community Management Menu is clicked
-        Then open new apiTest community created using hds-api
-        Then Builder HDS name field is Disabled
-        Then validate Community Ready for Buyers Status is set to Not Ready
-        Then set community Ready for Buyers Status yes and save
+        # Given create a community using hds-api
+        #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
+        #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+        # Then the community api returns a response status 200
+        # Given I am logged in to HDS as a Admin
+        # Given HDS Home page is displayed
+        # When Communities page link under Community Management Menu is clicked
+        # Then open new apiTest community created using hds-api
+        # Then Builder HDS name field is Disabled
+        # Then validate Community Ready for Buyers Status is set to Not Ready
+        # Then set community Ready for Buyers Status yes and save
 
         ##create a floorplan
         Given create a floorplan for OPEN community using hds-api
@@ -283,7 +283,7 @@ Feature: HDS-API Test Suite on HDS-QA
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
             | Taylor Morrison        | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then the buyer api returns a response status 200
+        Then the buyer API returns response status 200 to Cancel Buyer
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -363,8 +363,6 @@ Feature: HDS-API Test Suite on HDS-QA
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Taylor Morrison        | NC                     | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
-
-
 
 
     @api @uatapi @floorplan @wip

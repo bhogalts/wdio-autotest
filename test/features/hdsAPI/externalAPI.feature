@@ -2,7 +2,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
     Feature Description "HDS APIs: communities, floorplans, lots, buyers APIs for Toll Brothers subscriber"
 
     # #auth TOKEN expire after 120 min on production and QA, run this before any other test
-    @api @uatapi @buyer @reuseLot @reuseLotFP @wip11
+    @api @uatapi @buyer @reuseLot @reuseLotFP @wip1
     Scenario Outline: API_01_Token_api-get_autorization_token_from_hds-api
         Given validate and create access token with auth-token api
         Then the token api returns a response status 200
@@ -11,7 +11,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
             | Toll Brothers          | NVR                    | apiTest TanComm_2023040499 edt_12 | CRN240209_774                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
         Given I am logged in to HDS as a TollAdmin
 
-    @api @uatapi @Community @updateCommunity @wip11
+    @api @uatapi @Community @updateCommunity @wip
     Scenario Outline: API_02_Create_a_community_and_Modify_Community-name
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -43,7 +43,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then the community api returns a response status 403
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip11
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03.1_Create_a_Buyer_with_a_Type__Spec_Home_Buyer_on_a_Floorplan-BRN
 
         #create a floorplan
@@ -70,7 +70,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
 
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip11
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03.2_Modify_a_Buyer_From_Spec_Home_Buyer_to_Spec_Home
         # update a buyer
         Given call buyer api to update a buyer name, address and buyer_type
@@ -84,7 +84,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then Open the Buyer page to validate the details
         Then validate buyer type on the buyer details page
 
-    @api @uatapi @buyer @buyerOneFpBRN @wip11
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03.3_Modify_a_Buyer_From_Spec_Home_Buyer_to_Spec_Home
         # update a buyer
         Given call buyer api to update a buyer name, address and buyer_type
@@ -99,7 +99,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then validate buyer type on the buyer details page
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03.4_Create_a_Buyer_with_a_Type__Spec_Home_on_a_HOMEBUYER_SPEC_lot
 
         #create a floorplan
@@ -125,7 +125,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then validate buyer type on the buyer details page
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03.5_Modify_a_Buyer_from_Spec_Home_to_Spec_Home_Buyer
         # update a buyer
         Given call buyer api to update a buyer name, address and buyer_type
@@ -140,7 +140,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then validate buyer type on the buyer details page
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03.6_Modify_a_Buyer_from_Spec_Home_Buyer_to_Spec_Home
         # update a buyer
         Given call buyer api to update a buyer name, address and buyer_type
@@ -156,7 +156,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
 
     ### "Precondition: new buyer who has no design or quote created
     ### Updates buyer name and address, buyer type
-    @api @uatapi @buyer @wip1
+    @api @uatapi @buyer @wip
     Scenario Outline: API_04_buyer_api_to_update_a_buyer_name_address_and_buyer_type_to_Model_Home
         Given call buyer api to update a buyer name, address and buyer_type
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName   | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -264,7 +264,6 @@ Feature: HDS APIs Test Suite for Toll Brothers
     @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_08_Update_buyer_info_created_on_a_reused_lot_with_same_floorplan_and_use_the_lot_from_the_cancelled_job
 
-
         # create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -357,7 +356,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
 
 
     # Nvr toll brothers
-    @api @uatapi @buyer @buyerNotReady @wip1
+    @api @uatapi @buyer @buyerNotReady @wip
     Scenario Outline: API_11_Attempt_to_create_a_buyer_on_community_not_ready_for_buyers
 
         # create a buyer
@@ -396,7 +395,6 @@ Feature: HDS APIs Test Suite for Toll Brothers
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Toll Brothers          | NVR                    | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
-
 
     #When HDS QA site is opened
     @api @uatapi @floorplan @wip
@@ -518,13 +516,12 @@ Feature: HDS APIs Test Suite for Toll Brothers
     #         | Toll Brothers          | NNN                   | Comm apitest  | 20230413001                     |
     #     Then the community api returns a response status 500
 
-    # CRN2023042512     # LRN2023042570    # BYR2023042592    # BFP20230425281    # BFP20230425362
-    # BFP20230425731 (used)
-    @api @uatapi @communityUpdate
+
+    @api @uatapi @communityUpdate @wip1
     Scenario Outline: API_25_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
-            | Toll Brothers          | NVR                    | CRN2023081691                   | LRN2023081616             | BFP20230816777                  | BYR2023081685               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+            | Toll Brothers          | NVR                    | CRN240207_837                   | LRN240207_113             | BFP240207_645                   | BYR240207_8                 | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
         ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed

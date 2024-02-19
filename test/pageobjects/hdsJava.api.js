@@ -876,7 +876,7 @@ class Axiosj_API {
                   "designerEmail": "",
                   "comment": "",
                   "scenarioName": "autoTestScenario " + randnum,
-                  "effectiveDate": "2023-11-21T14:14:00",
+                  "effectiveDate": "2024-11-21T14:14:00",
                   "effectiveDateType": "custom"
                }
             }

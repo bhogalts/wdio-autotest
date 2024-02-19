@@ -337,6 +337,9 @@ When(/^the Open button is clicked for a randomly selected Category in the Catego
 Given(/^Subscriber Settings page link under Administration Menu is clicked$/, async function () {
     await HomePage.clicikingSubscriberSettings();
 })
+Given(/^Subscriber Settings page link under Administration Menu is clicked - (.+)$/, async function () {
+    await HomePage.clicikingSubscriberSettings();
+})
 Then(/^Subscriber Settings page is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Subscriber Settings - HDS');
 })
@@ -344,7 +347,7 @@ Then(/^Subscriber Settings page is loaded$/, async function () {
 //await HomePage.clickingOnSubscriberSettingsPageTab2(Service_Offering);
 //})
 
-When(/^the Global Settings Tab is clicked for (.+)$/, async function (service) {
+When(/^the Global Settings Tab is clicked - (.+)$/, async function (service) {
     await HomePage.clicikingSubscriberSettingsGlobal(service);
 })
 When(/^the ERP Settings Tab is clicked$/, async function () {
