@@ -680,8 +680,8 @@ module.exports = {
 
     expectToNotBeEqual: async function (val1, val2) {
         try {
-            chaiExpect(val1).to.not.equals(val2);
-            allureReporter.addStep(val1 + ',  ' + val2 + ' displayed', "", 'passed');
+            chaiExpect(val1).to.not.equal(val2);
+            allureReporter.addStep(val1 + ',  ' + val2 + ' not equal, as expected', "", 'passed');
         } catch (error) {
             allureReporter.addStep(' error.message: ' + error.message, await getScreenshot(), 'failed');
             throw new ElementNotFoundError('error: ' + error.message)
@@ -762,7 +762,6 @@ module.exports = {
         } catch (error) {
             allureReporter.addStep('Expected text: ' + title + ' | Displayed text: ' + await browser.getTitle() + " | error: " + error.message, await getScreenshot(), 'failed');
             throw new ElementNotFoundError('error: ' + error.message)
-
         }
     },
 
@@ -1006,7 +1005,6 @@ module.exports = {
             allureReporter.addStep("waitUntilElementIsDisplayedTime - Error.message: " + error.message + '| elm not enabled after ' + WAIT_TIMEOUT, await getScreenshot(), 'failed');
             ASSERT(elementLabel, 'the element is not enabled');
             throw new ElementNotFoundError('error: ' + error.message)
-
         }
 
     },
@@ -1027,7 +1025,6 @@ module.exports = {
             ASSERT(elementLabel, 'the element is not enabled');
 
             throw new ElementNotFoundError('error: ' + error.message)
-
         }
         // return element;
     },
@@ -1041,9 +1038,7 @@ module.exports = {
 
         } catch (err) {
             allureReporter.addStep('Element is still displayed after ' + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE / 1000 + "s error.message: " + err.message, await getScreenshot(), 'failed');
-
         }
-
     },
 
     waitForFileToDownload: async function (fileName) {
@@ -1194,7 +1189,7 @@ module.exports = {
         const params = str.split('=');
         // '420663&bResexxx'
         const param = params[1] // str.substring(0,str.indexOf('&')) 
-        
+
         if (param.indexOf('&') > 0)
             return param.substring(0, param.indexOf('&'))
         else

@@ -5792,7 +5792,7 @@ class HomePage extends BasePage {
 
       await expectToHaveNonZero(parseInt(await amtText.replace(/[^\d.-]+/g, '')))
 
-     // consoleLog("val2: " + parseInt(await amtText.replace(/[^\d.-]+/g, '')))
+      // consoleLog("val2: " + parseInt(await amtText.replace(/[^\d.-]+/g, '')))
       await expectToNotBeEqual(await getSharedStore("CWDesignSceActiveAmt1"), parseInt(await amtText.replace(/[^\d.-]+/g, '')))
 
     } catch (error) {
@@ -5804,23 +5804,28 @@ class HomePage extends BasePage {
 
     await scrollIntoViewfn(await this.costTab)
     let miscPrice = parseInt(await getValueOfElement(await homeLocators.miscMaterialCostInput))
-    if (miscPrice < 5)
-      miscPrice += 1;
+
+    if (miscPrice <= 5)
+      miscPrice = miscPrice + 1;
     else
-      miscPrice -= 1
+      miscPrice = miscPrice - 5
 
     consoleLog("miscPrice 5792L: " + miscPrice + " | parseInt " + parseInt(miscPrice))
 
-    await waitAndClick(await homeLocators.miscMaterialCostInput)
+    await waitAndClick(await homeLocators.miscMaterialCostInput, "miscMaterialCostInput: " + parseInt(miscPrice))
     await sendKeyStroke("ArrowLeft")
     await sendKeyStroke("ArrowLeft")
     await sendKeyStroke("Backspace")
     //await pauseBrowser(3000)
     // await (await homeLocators.miscMaterialCostInput).setValue(miscPrice)
-    await sendKeyStroke(` '${miscPrice}'`)
-    await waitAndClick(await homeLocators.miscMaterialCostInput)
+    if (miscPrice <= 6)
+      await sendKeyStroke(` '${miscPrice}'`)
+    else
+      await sendKeyStroke(` '${"1"}'`)
+
+    await waitAndClick(await homeLocators.miscMaterialCostInput, "miscMaterialCostInput: " + parseInt(miscPrice))
     await waitAndClick(await homeLocators.saveButton, "save button")
-    await pauseBrowser(5200)
+    await waitForDisplay(await homeLocators.greenSuccessDiv)
   }
 
   getData() {
