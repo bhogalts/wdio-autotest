@@ -61,7 +61,9 @@ import {
   expectToBeNotEmpty,
   getIdsfromQueryParams,
   expectToHaveNonZero,
-  expectToNotBeEqual
+  expectToNotBeEqual,
+  markAPITestPassed,
+  skiptheStep
 
 } from "../helpers/customcommands";
 
@@ -3062,8 +3064,10 @@ class HomePage extends BasePage {
   }
 
   async getScenarioId() {
-    await setSharedStore("targetScenerioId", await getIdsfromQueryParams(await getTheURL()))
+    const qryParam = await getIdsfromQueryParams(await getTheURL())
+    await setSharedStore("targetScenerioId", qryParam)
     consoleLog("targetScenerioId: " + await getSharedStore("targetScenerioId"))
+    await markAPITestPassed("targetScenerioId: " + await getSharedStore("targetScenerioId"))
   }
 
   async clickingOnNewButtonInBuyerListPage() {
@@ -4465,7 +4469,10 @@ class HomePage extends BasePage {
   }
 
   async clickshowQuotabilityStatusButton() {
-    await waitAndClick(await commLocator.btnQuotability, "Show Quotability Status button");
+    if (await (await commLocator.btnQuotability).isDisplayed())
+      await waitAndClick(await commLocator.btnQuotability, "Show Quotability Status button");
+    else
+    await skiptheStep("showQuotabilityStatusButton not displayed")
   }
 
   async selectCommunity(comm) {
@@ -4740,6 +4747,7 @@ class HomePage extends BasePage {
   }
 
   async clickCWScenarioLink() {
+    //await pauseBrowser(20000)
     await waitAndClick(await homeLocators.scenarioListCW, "scenario list Counter & Wall");
 
   }

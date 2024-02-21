@@ -546,6 +546,15 @@ module.exports = {
         }
     },
 
+    async skiptheStep(elementLabel) {
+        try {
+            allureReporter.addStep(elementLabel, '', 'skipped');
+
+        } catch (error) {
+            allureReporter.addStep(elementLabel, "", 'failed');
+        }
+    },
+
     markTestPassed: async function (elementLabel = '', isScreenshot = true) {
         try {
             chaiExpect(true).to.be.true;
@@ -579,7 +588,6 @@ module.exports = {
 
         } catch (error) {
             allureReporter.addStep(elementLabel, "", 'failed');
-
         }
     },
 

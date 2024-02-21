@@ -1401,10 +1401,10 @@ class AxiosAPI {
          };
 
          consoleError("api endpoint: " + url + " Scenario: " + buyerMethod);
+
          const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
 
          const response = await axios.post(config.v2apiEndPoint + url, {
-
             "builderReferenceNumber": builderReferenceNumber,
             "builderRegionReference": rows[0].builderRegionReference,
             "builderCommunityReferenceNumber": builderCommunityReferenceNumber,
@@ -2439,7 +2439,7 @@ class AxiosAPI {
          consoleError("err.res " + (error.message))
          await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.message))
          await setSharedStore("apiResponseStatus", error.status);
-         // throw new APIException(error.response.status);
+         throw new APIException(error.message);
       }
    }
 
@@ -2478,7 +2478,7 @@ class AxiosAPI {
          // consoleError("err.res " + (error.message))
          await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.message))
          await setSharedStore("apiResponseStatus", error.status);
-         throw new APIException(error.response.status);
+         throw new APIException(error.message);
       }
    }
 

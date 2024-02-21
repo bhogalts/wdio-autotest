@@ -9,7 +9,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN240125_337                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
-    # Given I am logged in to HDS as a Admin
+        # Given I am logged in to HDS as a Admin
 
     # ###auth TOKEN expire after 30 min on production and 120 mins 60 mins QA, run this before any other test
     # @api @dmh @wip @wip
@@ -802,7 +802,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # buyerBuilderReferenceNumber is same builderBuyerReferenceNumber
     ##BYR2023111619
     #CWDesign/create
-    @api @dmh @wip1
+    @api @dmh @wip
     Scenario Outline: API_43_Creates_a_New_CW_Design_for_a_Buyer
         Given create a new CW design for an existing buyer using hds api with the given attributes
             | buyerBuilderReferenceNumber | DesignName   |
@@ -832,8 +832,8 @@ Feature: HDS-API Test Suite on UAT-DMH
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Then the CWDesign-AreaDetails api returns a response status 400
         Examples:
-            | designId |
-            | 9000     |
+            | designId | status |
+            | 9000     | 400    |
 
     #     //Toll Reno, Trina Test-CW1, design Test-Alt +Opt bath (Q)
     # //93444-all DTOs
@@ -1110,13 +1110,13 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then validate the updated amount for the flooring design scenario
         Then validate the room details for the flooring design scenario
 
-
     ##Test steps:
     ##Create a new CW design scenario for the above buyer. may use the API which creates a new scenario. This will be the target scenario.
     ##Run the API to copy selections from the source scenario, to the target scenario.
-    ##Have logic which verifies that selections are copied correctly - products, install methods and design extras, price adjustments, specialty items, DTOs, optional areas, cross-rounding;
+    ##Have logic which verifies that selections are copied correctly - products, install methods and design extras,
+    ##price adjustments, specialty items, DTOs, optional areas, cross-rounding;
     ###POST /hds/api/v2/cwdesign/CopyScenario
-    @copyflooringSce @wip
+    @copyflooringSce @wip1
     Scenario Outline: API_70_Validate_Copy_CW_Design_Scenario_from_source_to_target_design_scenario
         ##create the target CW design scenario using hds-ui or API and save CW_Scenarioid from the URL
         Given I am logged in to HDS as a Admin
@@ -1140,7 +1140,6 @@ Feature: HDS-API Test Suite on UAT-DMH
         # Given I am logged in to HDS as a Admin
         Then validate the updated amount for the CW design scenario
 
-
     ## Test case should do the following:
     ##  Get the current upgrade cost for the design
     ##  Find the product on the Product editor, and add change the misc. cost
@@ -1151,7 +1150,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # Buyer: ANGIE LUTHERTEST, design: AutoTest_UpgCosts
     # Product with upgrade costs: ARCHAIA 12" x 24" - MATTE, color ATLAS GREY, ERPID 10573933, DPC: EA361269-399E-EB11-AFCB-0050568014E3
     @copyCWSce @wip
-    Scenario Outline: API_72_updade_costs_for_the_CW_Scenario_design
+    Scenario Outline: API_72_updateCosts_of_the_CW_Scenario_design
         Given I am logged in to HDS as a Admin
         Given get the current upgrade cost for the CW Design Scenario of the buyer with JobId 124741
         When the misc material cost of the product ARCHAIA 12" x 24" on Product Editor page is modified and Saved
