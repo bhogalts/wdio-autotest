@@ -1,4 +1,4 @@
-let allure = require('allure-commandline')
+const allure = require('allure-commandline')
 const fsextra = require('fs-extra')
 const path = require('path')
 const fs = require('fs')
@@ -47,7 +47,7 @@ exports.config = {
         // 'path/to/excluded/files'
     ],
     maxInstances: 3,  // wdio will spawn 9 processes:  3 times (browser cababilities)
-    logLevel: 'debug',  /// Options: trace | debug | info | warn | error | silent
+    logLevel: 'error',  /// Options: trace | debug | info | warn | error | silent
     outputDir: path.join(__dirname, './logs'),
     bail: 0,
     baseUrl: baseUrl,
@@ -65,34 +65,41 @@ exports.config = {
         //     commandPrefix: "VARIABLE=true"
         // }],
         'shared-store',
-        ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
+        // ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
+        ['chromedriver', {
+            logFileName: 'wdio-chromedriver.log', // default
+            outputDir: 'logs/driver-logs', // overwrites the config.outputDir
+            args: ['--silent']
+        }]
+
     ],
     capabilities: [
-        // {
-        //     browserName: 'chrome',
-        //     maxInstances: 6,
-        //     //    port: 5555,   // when selenium standalone service used
-        //     acceptInsecureCerts: true,
-        //     'goog:chromeOptions': {
-        //         prefs: {
-        //             'directory_upgrade': true,
-        //             'prompt_for_download': false,
-        //             'download.default_directory': global.downloadDir
-        //         },
-        //         //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
+        {
+            browserName: 'chrome',
+            maxInstances: 6,
+            //    port: 5555,   // when selenium standalone service used
+            acceptInsecureCerts: true,
+            'goog:chromeOptions': {
+                prefs: {
+                    'directory_upgrade': true,
+                    'prompt_for_download': false,
+                    'download.default_directory': global.downloadDir
+                },
+                //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
 
-        //         args: [
-        //             '--disable-infobars',
-        //             '--window-size=1920,1080',
-        //             '--headless',
-        //             '--no-sandbox',
-        //             '--disable-gpu',
-        //             '--disable-setuid-sandbox',
-        //             '--disable-dev-shm-usage',
-        //         ],
-        //     }
-        // },
-        // //    ],capabilities: [
+                args: [
+                    '--disable-infobars',
+                    '--window-size=1920,1080',
+                    // '--headless',
+                    '--no-sandbox',
+                    '--disable-gpu',
+                    '--disable-setuid-sandbox',
+                    '--disable-dev-shm-usage',
+                ],
+                //binary: ""
+            }
+        },
+        //    ],capabilities: [
         // {
         //     browserName: 'firefox',
         //     maxInstances: 6,
@@ -118,27 +125,27 @@ exports.config = {
         //     }
         // },
         //],        capabilities: [
-        {
-            browserName: 'MicrosoftEdge',
-            maxInstances: 6,
-            acceptInsecureCerts: true,
-            "ms:edgeOptions": {
-                prefs: {
-                    'directory_upgrade': true,
-                    'prompt_for_download': false,
-                    'download.default_directory': global.downloadDir
-                },
-                args: [
-                    '--disable-infobars',
-                    '--window-size=1920,1080',
-                    '--headless',
-                    '--no-sandbox',
-                    '--disable-gpu',
-                    '--disable-setuid-sandbox',
-                    '--disable-dev-shm-usage',
-                ],
-            }
-        }
+        // {
+        //     browserName: 'MicrosoftEdge',
+        //     maxInstances: 6,
+        //     acceptInsecureCerts: true,
+        //     "ms:edgeOptions": {
+        //         prefs: {
+        //             'directory_upgrade': true,
+        //             'prompt_for_download': false,
+        //             'download.default_directory': global.downloadDir
+        //         },
+        //         args: [
+        //             '--disable-infobars',
+        //             '--window-size=1920,1080',
+        //             //'--headless',
+        //             '--no-sandbox',
+        //             '--disable-gpu',
+        //             '--disable-setuid-sandbox',
+        //             '--disable-dev-shm-usage',
+        //         ],
+        //     }
+        // }
     ],
 
     framework: 'cucumber',
@@ -301,7 +308,7 @@ exports.config = {
     // ###############################          ##################################################
 
     // afterStep: async function (step, scenario, result) {
-    //     await browser.pause(3000)
+    //     await browser.pause(2000)
     // },
 
     /**
