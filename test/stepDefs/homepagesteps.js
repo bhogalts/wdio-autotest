@@ -521,11 +521,11 @@ When(/^Complete Quote\/Buyers page link under Accounting Menu is clicked$/, asyn
 When(/^the Go button is clicked in the complete quote buyer page$/, async function () {
     await HomePage.clickOnGoButton();
 })
-Then(/^Complete Quotes list for the buyers displayed$/, async function () {
+Then(/^Complete Quotes list for the Quotes displayed$/, async function () {
     await HomePage.validateCompleteQuoteIsDisplayed();
 })
 
-Then(/^click first View button in Complete Quotes list$/, async function () {
+Then(/^click first View button in Complete Quotes list for westford 3s community$/, async function () {
     await HomePage.clickOnViewButton()
 })
 

@@ -1010,7 +1010,7 @@ class Axiosj_API {
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
-            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+            //consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
       catch (error) {
@@ -1037,7 +1037,7 @@ class Axiosj_API {
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
-            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+            // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
 
@@ -1065,7 +1065,7 @@ class Axiosj_API {
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
-            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+            //consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
 
@@ -1093,7 +1093,7 @@ class Axiosj_API {
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
-            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+            // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
 
@@ -1189,7 +1189,7 @@ class Axiosj_API {
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
-            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+            //   consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
 
@@ -1216,7 +1216,7 @@ class Axiosj_API {
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
-            consoleLog(url + " res.data: " + JSON.stringify(response.data))
+            // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
 

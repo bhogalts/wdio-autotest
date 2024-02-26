@@ -33,6 +33,15 @@ export default {
     get commCitytxbox() {
         return $("#txtCommunityCity");
     },
+
+    get warningMissingBuilderReferenceNumber() {
+        return $("#divWarningMissingBuilderReferenceNumber");
+    },
+
+    get BuilderReferenceNumberTxtBox() {
+        return $("#txtBuilderReferenceNumber");
+    },
+
     get commSaveBtn() {
         return $("//button[@title='Save']");
     },

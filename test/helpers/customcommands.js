@@ -3,7 +3,7 @@ const allureReporter = require('@wdio/allure-reporter').default
 const WAIT_FOR_TIMEOUT = 48000;  // 45000
 const WAIT_UNTIL_TIMEOUT = 48000;
 const WAIT_UNTIL_FILE_DOWNLOAD = 30000;
-const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 45000;
+const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 30000; // 45000
 const moment = require('moment');
 const fs = require('fs');
 const chaiExpect = require('chai').use(require('chai-as-promised')).expect;
@@ -498,7 +498,7 @@ module.exports = {
 
     expectToBeDisplayed: async function (element, elementLabel = '') {
         try {
-            await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT / 2 })
+            await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT / 3 })
             await expect(element).toBeDisplayed();
             allureReporter.addStep(elementLabel + ' is displayed', await getScreenshot(), 'passed');
         } catch (error) {
@@ -835,7 +835,7 @@ module.exports = {
     async getWebElement(loc, replaceStr) {
         try {
             //loc = loc.replace('xx', replaceStr);
-            //  console.log(loc, replaceStr)
+            console.log("L838CC " + loc, replaceStr)
             if (replaceStr)
                 return await $(`${loc.replace('xx', replaceStr)}`);
             else

@@ -832,13 +832,15 @@ class CommunityMgmt extends BasePage {
         //console.log(commName + '|' + CommId)
         const randText = this.randText(3);
         this.commName = randText + '_' + commName + ' ' + getDateCurrent(); /// E2Efloor autotest oiew_20230413
-        await browser.sharedStore.set('CommunityName', this.commName)  // share-store service - added community name
+        await setSharedStor('CommunityName', this.commName)  // share-store service - added community name
 
         await selectOptionDD(await this.builderNameDD, 1);  /// first option in the dd selected
         await sendKeys(await this.commNameTxtbox, this.commName, "communityName");
         await sendKeys(await this.commIdTxtbox, CommId + randText, "commId");
         await sendKeys(await this.commCitytxbox, "Holly Springs", "commCity")
 
+        if (await (await commLocators.warningMissingBuilderReferenceNumber).isDisplayed())
+            await sendKeys(await commLocators.BuilderReferenceNumberTxtBox, "CRN_" + getDateCurrent() + "_" + randText, "warningMissingBuilderReferenceNumberText")
     }
     randText(chars = 4) {
         return Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, chars);   // abja
@@ -1173,8 +1175,11 @@ class CommunityMgmt extends BasePage {
     }
 
     async communityReady() {
-
-        await waitAndClick(await commLocators.commReadyRdBtn, "CommunityReady Radio Btn");
+        await pauseBrowser(1000)
+        if (await (await commLocators.commReadyRdBtn).isDisplayed())
+            await waitAndClick(await commLocators.commReadyRdBtn, "CommunityReady Radio Btn");
+        else
+            await markTestFailed("CommunityReady Radio Btn not visible")
     }
 
     async CWSuppressionDeactivate() {
@@ -1333,21 +1338,20 @@ class CommunityMgmt extends BasePage {
         await pauseBrowser(1000)
 
         let product = await getTextOfElement(await homeLocators.productNameLbl, "productNameLbl")
-        console.log("product", product);
-
+        consoleLog("1336L product", product);
 
         const zonesElmCount = (await homeLocators.tileRecTakeOffTypeZoneChkCount).length
         let randNo = randomIntFromInterval(1, zonesElmCount)
         let elm = await getWebElement(homeLocators.tileRecTakeOffTypeChkLoc, randNo)
 
-        console.log('clickable', (await elm.isClickable()));
+        console.log('1342L clickable', (await elm.isClickable()));
 
         if (!(await elm.isClickable())) {
 
             while (!(await elm.isClickable())) {
                 for (randNo = 2; randNo <= zonesElmCount; randNo += 1) {
                     elm = await getWebElement(homeLocators.tileRecTakeOffTypeChkLoc, randNo)
-                    console.log('while clickable' + randNo, (await elm.isClickable()));
+                    consoleLog('1349L while clickable' + randNo, (await elm.isClickable()));
                     if (await elm.isClickable())
                         break;
                 }
@@ -1371,11 +1375,12 @@ class CommunityMgmt extends BasePage {
         //await (await commLocators.searchIsLoadingDiv).waitForDisplayed({ timeout: 3000 })
         await waitForDisappear(await commLocators.searchIsLoadingDiv)
         await waitAndClick(await commLocators.cmdSaveBtn, "Save button")
+
         await expectToBeDisplayed(await homeLocators.greenSuccessAlertDiv, "green success alert")
         await waitAndClick(await homeLocators.greenXBtn, "close X button")
         //await pauseBrowser(45000)
         // await waitForDisappear(await homeLocators.LoadingGif)
-        await expectToBeDisplayed(el, "product takeOff")
+        await expectToBeDisplayed(await el, "product takeOff")
     }
 
     async expand19Bath2Area() {
@@ -1519,7 +1524,8 @@ class CommunityMgmt extends BasePage {
     }
 
     async createNewBuyer(dt) {
-
+        await pauseBrowser(20000)
+        await setSharedStore("CommunityName", "but_E2Efloor autotest 240226")
         let rows = dt.hashes();
         // const randTxt = this.randText();
         const lastname = rows[0].Last_Name + this.randText();

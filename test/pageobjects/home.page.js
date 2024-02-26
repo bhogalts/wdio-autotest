@@ -2642,6 +2642,7 @@ class HomePage extends BasePage {
 
   async clickOnViewButton() {
 
+    await scrollIntoViewfn(await commLocator.quotesViewBtn)
     await waitAndClick(await commLocator.quotesViewBtn, "view button"); ////first button for westford 3s community
 
     await switchToNewWindow("BuyerReportPopup");
@@ -4472,7 +4473,7 @@ class HomePage extends BasePage {
     if (await (await commLocator.btnQuotability).isDisplayed())
       await waitAndClick(await commLocator.btnQuotability, "Show Quotability Status button");
     else
-    await skiptheStep("showQuotabilityStatusButton not displayed")
+      await skiptheStep("showQuotabilityStatusButton not displayed")
   }
 
   async selectCommunity(comm) {
@@ -4509,13 +4510,15 @@ class HomePage extends BasePage {
   }
 
   async openBuyer() {
-
+   
     consoleLog("4510L buyerLastName: " + await getSharedStore("buyerLastName"))
 
     if (await getSharedStore("buyerLastName")) {
       const openButn = await getWebElement(await homeLocators.openSpecBtnElStr, await getSharedStore("buyerLastName"))
-
-      await waitAndClick(await openButn, 'open button')
+      if (await (await openButn).isDisplayed())
+        await waitAndClick(await openButn, 'open button')
+      else
+        await markAPITestFailed("4521L Buyer Open button not found")
     }
     else
       await waitAndClick(await homeLocators.openButtonHyp, 'open button')
@@ -4581,7 +4584,6 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.btnLSOCreateQuote, "CreateQuote button");
     await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
 
-
     await pauseBrowser()
 
     await expectToHaveTitle("Buyer Report - HDS");
@@ -4595,7 +4597,8 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.cboFloorplanBuilderReference, 'FloorplanBuilderReference dropdown')
     //await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
 
-    //consoleLog(" dd text: " + await getTextOfElement(await homeLocators.cboFloorplanBuilderReference))
+    consoleLog(" dd text: " + await getTextOfElement(await homeLocators.cboFloorplanBuilderReference))
+    consoleLog("4600L  builderFloorplanReferenceNumber" + await getSharedStore("builderFloorplanReferenceNumber"))
 
     if (await getSharedStore("builderFloorplanReferenceNumber")) {
       // await expectToContainText(await getValueOfElement(await homeLocators.cboFloorplanBuilderReference), await getSharedStore("builderFloorplanReferenceNumber"))
@@ -5392,14 +5395,14 @@ class HomePage extends BasePage {
     //await sendKeysSetValue(await homeLocators.productLineTxt, 'Z-' + rndNum + ' ' + productLineTxt);
 
     const editStr = 'Tan_teak' + "_Z" + rndText + rndNum
-    await sendKeysSetValue(await homeLocators.productLineTxt, rndText + '_Tan_teak' + "_" + rndNum);
+    await sendKeysSetValue(await homeLocators.productLineTxt, rndText + '_Tan_teak' + "_" + rndNum, "productLineTxt");
 
     // let productPvtLabelStyleName = "Z-" + getDateMonth() + ' ' + (await getValueOfElement(await homeLocators.privateLabelStyleNameTxt));
     let productPvtLabelStyleName = editStr + ' ' + getDateMonth();
 
-    const ILG_product_no = "ILG-1122-3304-55" + rndNum;
-    await sendKeys(await homeLocators.ILGProductNumberTxt, ILG_product_no);
-    await sendKeysSetValue(await homeLocators.privateLabelStyleNameTxt, productPvtLabelStyleName);
+    const ILG_product_no = "ILG-1122-3304-" + randomIntFromInterval(100000, 999999);
+    await sendKeys(await homeLocators.ILGProductNumberTxt, ILG_product_no, "ILGProductNumberTxt");
+    await sendKeysSetValue(await homeLocators.privateLabelStyleNameTxt, productPvtLabelStyleName, "privateLabelStyleNameTxt");
 
     await this.clickSaveProduct(false, ILG_product_no, productPvtLabelStyleName)
   }

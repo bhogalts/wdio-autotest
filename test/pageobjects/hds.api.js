@@ -920,7 +920,7 @@ class AxiosAPI {
    async buyerActionReused(url = "buyer", dt, reuseLot = 'reuseLot') {
       try {
          const rows = dt.hashes();
-
+         const rndTxt = randomText(3)
          let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber,  // 'crn'  
             builderLotReferenceNumber = rows[0].builderLotReferenceNumber, // 'lrn'
             builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber, // 'bpf'
@@ -929,8 +929,8 @@ class AxiosAPI {
 
             addStreet = randomNum(100) + " Buyer Ave Str",
             buyerType = rows[0].type,
-            lastName = rows[0].lastName,
-            firstName = (rows[0].firstName).replace('xx', randomText(3))
+            lastName = rndTxt + rows[0].lastName,
+            firstName = (rows[0].firstName).replace('xx', rndTxt)
 
          if (await getSharedStore("communityRefNum"))
             builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
@@ -1419,7 +1419,7 @@ class AxiosAPI {
                "zipCode": "95088"
             },
             "firstName": firstName,
-            "lastName": lastName,
+            "lastName": lastName + buyerType,
             "active": rows[0].active,
             "designCompleteByDate": rows[0].designCompleteByDate,
             "salesContractDate": rows[0].salesContractDate,
@@ -1447,7 +1447,7 @@ class AxiosAPI {
             await setSharedStore("builderLotRefNum", builderLotReferenceNumber)
             await setSharedStore("builderBuyerReferenceNumber", builderBuyerReferenceNumber);
             await setSharedStore("BuyerTypeOption", buyerType)
-            await setSharedStore("buyerLastName", lastName)
+            await setSharedStore("buyerLastName", lastName + buyerType)
 
             await setSharedStore("apiResponseStatus", response.status)
             await setSharedStore("apiResponseData", response.status + ' -- ' + JSON.stringify(response.statusText) + ' -- ' + JSON.stringify(response.data.errorMessage));
