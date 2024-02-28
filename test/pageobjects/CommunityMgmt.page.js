@@ -832,7 +832,7 @@ class CommunityMgmt extends BasePage {
         //console.log(commName + '|' + CommId)
         const randText = this.randText(3);
         this.commName = randText + '_' + commName + ' ' + getDateCurrent(); /// E2Efloor autotest oiew_20230413
-        await setSharedStor('CommunityName', this.commName)  // share-store service - added community name
+        await setSharedStore('CommunityName', this.commName)  // share-store service - added community name
 
         await selectOptionDD(await this.builderNameDD, 1);  /// first option in the dd selected
         await sendKeys(await this.commNameTxtbox, this.commName, "communityName");
@@ -1351,7 +1351,7 @@ class CommunityMgmt extends BasePage {
             while (!(await elm.isClickable())) {
                 for (randNo = 2; randNo <= zonesElmCount; randNo += 1) {
                     elm = await getWebElement(homeLocators.tileRecTakeOffTypeChkLoc, randNo)
-                    consoleLog('1349L while clickable' + randNo, (await elm.isClickable()));
+                    //consoleLog('1349L while clickable ' + randNo, (await elm.isClickable()));
                     if (await elm.isClickable())
                         break;
                 }
@@ -1524,8 +1524,8 @@ class CommunityMgmt extends BasePage {
     }
 
     async createNewBuyer(dt) {
-        await pauseBrowser(20000)
-        await setSharedStore("CommunityName", "but_E2Efloor autotest 240226")
+        // await pauseBrowser(20000)
+        // await setSharedStore("CommunityName", "but_E2Efloor autotest 240226")
         let rows = dt.hashes();
         // const randTxt = this.randText();
         const lastname = rows[0].Last_Name + this.randText();

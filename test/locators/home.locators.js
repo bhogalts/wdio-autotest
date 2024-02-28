@@ -1818,7 +1818,9 @@ export default {
     get saveButton() {
         return $(`//button[normalize-space()='Save']`)
     },
-
+    get cmdSave() {
+        return $("#cmdSave")
+    },
 
 
     //  get cw_tab() {

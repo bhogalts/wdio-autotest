@@ -6,10 +6,9 @@ Feature: HDS Community_Management_III Test-Suite
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-
 	#CM - Open - Floor Plans  -  - Flooring Take off
 	@tc:2225 @clickthrough @communityManagement
-	Scenario Outline: CM_III_1_Verify_Community_FloorPlan_Flooring_TakeOffs_page
+	Scenario Outline: CM_III_01_Verify_Community_FloorPlan_Flooring_TakeOffs_page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -22,7 +21,7 @@ Feature: HDS Community_Management_III Test-Suite
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Allowance Comparison
 	@tc:2226 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM_III_2_Verify_Community_FloorPlan_FlooringTakeOffs_AllowanceComparison
+	Scenario Outline: CM_III_02_Verify_Community_FloorPlan_FlooringTakeOffs_AllowanceComparison
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -37,7 +36,7 @@ Feature: HDS Community_Management_III Test-Suite
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Edit Rule
 	@tc:2227 @clickthrough @communityManagement
-	Scenario Outline: CM_III_3_Verify_Community_FloorPlan_FlooringTakeOffs_editRule
+	Scenario Outline: CM_III_03_Verify_Community_FloorPlan_FlooringTakeOffs_editRule
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -52,7 +51,7 @@ Feature: HDS Community_Management_III Test-Suite
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Add Takeoff
 	@tc:2228 @clickthrough @communityManagement
-	Scenario Outline: CM_III_4_Verify_Community_FloorPlan_FlooringTakeOffs_Add_TakeOff
+	Scenario Outline: CM_III_04_Verify_Community_FloorPlan_FlooringTakeOffs_Add_TakeOff
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -67,7 +66,7 @@ Feature: HDS Community_Management_III Test-Suite
 	# CM - Open - Floor Plans  -  - Flooring Take off - Alternate room configuration page
 	#19
 	@tc:2229 @clickthrough @bvt @communityManagement1
-	Scenario Outline: CM_III_5_Verify_Community_FloorPlan_FlooringTakeOffs_Alternate_Room_Configuration_page
+	Scenario Outline: CM_III_05_Verify_Community_FloorPlan_FlooringTakeOffs_Alternate_Room_Configuration_page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -81,7 +80,7 @@ Feature: HDS Community_Management_III Test-Suite
 	#CM - Open - Floor Plans  -  - Flooring Control
 	#159
 	@tc:2230 @clickthrough @communityManagement1
-	Scenario Outline: CM_III_6_Verify_Community_FloorPlan_Flooring_Control
+	Scenario Outline: CM_III_06_Verify_Community_FloorPlan_Flooring_Control
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -95,7 +94,7 @@ Feature: HDS Community_Management_III Test-Suite
 	#CM - Open - Floor Plans  -  - Window Treatmnt - import temlate
 	#165
 	@tc:2232 @clickthrough @communityManagement1
-	Scenario Outline: CM_III_7_Verify_Community_FloorPlan_Window_Treatment_ImportTemplate
+	Scenario Outline: CM_III_07_Verify_Community_FloorPlan_Window_Treatment_ImportTemplate
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -110,12 +109,12 @@ Feature: HDS Community_Management_III Test-Suite
 	#CM - Open - Floor Plans - CW Structure
 	#161
 	@tc:2233 @clickthrough @communityManagement
-	Scenario Outline: CM_III_8_Verify_Community_FloorPlan_CW_Strucutre_Page
+	Scenario Outline: CM_III_08_Verify_Community_FloorPlan_CW_Strucutre_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
-		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		Then the community Counter and Wall structure page for the floor plan is loaded
 		Examples:
 			| Community_Name   |
@@ -124,13 +123,13 @@ Feature: HDS Community_Management_III Test-Suite
 	#CM - Open - Floor Plans  -  - CW Structure - Copy Area
 	#152
 	@tc:2234 @clickthrough @communityManagement
-	Scenario Outline: CM_III_9_Verify_Community_FloorPlan_CW_Strucutre_Page_CopyAreaModal_for_Entry
+	Scenario Outline: CM_III_09_Verify_Community_FloorPlan_CW_Strucutre_Page_CopyAreaModal_for_Entry
 		# Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
 		#	And User navigates to the Community CW structure page for floor plan named testPlan2
-		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		#And clicked Expand All Rooms button in the community CW structure page
 		#When clicked Kitchen room expand button in the community CW structure page ##
 		When clicked Entry room expand button in the community CW structure page
@@ -141,14 +140,14 @@ Feature: HDS Community_Management_III Test-Suite
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-	@tc:2234 @clickthrough @communityManagement @wip1
+	@tc:2234 @clickthrough @communityManagement
 	Scenario Outline: CM_III_10_Verify_Community_FloorPlan_CW_Strucutre_Page_CopyAreaModal_for_Kitchen
 		# Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
 		#	And User navigates to the Community CW structure page for floor plan named testPlan2
-		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		#And clicked Expand All Rooms button in the community CW structure page
 		When clicked bath room expand button in the community CW structure page
 		And the copy button for the area displayed is clicked in the community CW structure page
@@ -182,7 +181,7 @@ Feature: HDS Community_Management_III Test-Suite
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
-		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		And the 'Add New Room' button is clicked in the Community CW Strucutre page
 		Then the modal for adding new room to the Community CW structure page is displayed
 		Examples:
@@ -203,17 +202,15 @@ Feature: HDS Community_Management_III Test-Suite
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-
-
 	# #CM - Open - Floor Plans  -  - CW Structure - Expand All Rooms
 	# #149
-	@tc:2236 @clickthrough @bvt @communityManagement
+	@tc:2236 @clickthrough @bvt @communityManagement @wip1
 	Scenario Outline: CM_III_13_Verify_Community_FloorPlan_CW_Strucutre_Page_ExpandAllRooms
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
-		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		And clicked Expand All Rooms button in the community CW structure page
 		Then all the rooms in the CW community strucutre page are expanded
 		Examples:
@@ -228,7 +225,7 @@ Feature: HDS Community_Management_III Test-Suite
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
-		And the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		And clicked Expand All Rooms button in the community CW structure page
 		And the Collapse All button is clicked in the CW community strucutre page
 		Then all the rooms in the CW community strucutre page are collapsed
@@ -266,5 +263,18 @@ Feature: HDS Community_Management_III Test-Suite
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-
+	@tc:2234 @clickthrough @communityManagement @wip
+	Scenario Outline: CM_III_17_Verify_Community_CW_Floorplan_Strucutre_Page_Edit_Description
+		# Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Floor Plan link under Community Management
+		#	And User navigates to the Community CW structure page for floor plan named testPlan2
+		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
+		When clicked Entry room expand button in the community CW structure page
+		When room description is modified with some dummy text and save the data clicking Save-All button
+		Then the success message appears and the data is successfully saved
+		Examples:
+			| Community_Name   |
+			| Westford 3s PH 2 |
 

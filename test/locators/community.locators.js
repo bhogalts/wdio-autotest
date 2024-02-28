@@ -758,6 +758,8 @@ export default {
     get quotesViewBtn() { return $("((//th[normalize-space()='Westford 3s PH 2'])[1]/parent::tr/following-sibling::tr/td/a)[1]") },
     get backButton() { return $("#backButton") },
     get searchIsLoadingDiv() { return $("div[data-bind='visible: IsLoading()']") },
+    get inputDescTxtBox() { return $("input[placeholder='Description']") },
+    
 
 
 }

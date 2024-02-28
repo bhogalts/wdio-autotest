@@ -4510,7 +4510,7 @@ class HomePage extends BasePage {
   }
 
   async openBuyer() {
-   
+
     consoleLog("4510L buyerLastName: " + await getSharedStore("buyerLastName"))
 
     if (await getSharedStore("buyerLastName")) {
@@ -5117,7 +5117,7 @@ class HomePage extends BasePage {
   async validateImportWindowTreatementTemplateModalIsDisplayed() {
     await expectToBeDisplayed(
       await this.importWindowTreatementTemplateModal,
-      "import template  modal"
+      "import template modal"
     );
   }
 
@@ -5128,7 +5128,7 @@ class HomePage extends BasePage {
 
     await waitAndClick(await this.CWDD, "CW dropdown");
     await pauseBrowser(500);
-    await waitAndClick(await this.structureOption, "structure option in CWDD");
+    await waitAndClick(await this.structureOption, "structure option in CW dropdown");
     //await pauseBrowser(500);
   }
 
@@ -5138,12 +5138,35 @@ class HomePage extends BasePage {
   }
 
   async clickOnKitchenRoomExpandBtn() {
-    await waitAndClick(await commLocator.CWStructureKitchenbtn, "CWStructureKitchenbtn")
+    await waitAndClick(await commLocator.CWStructureKitchenbtn, "CWStructureKitchen button")
     await waitForDisappear(await commLocator.LoadingGif);
   }
   async clickOnRoomExpandBtn() {
-    await waitAndClick(await commLocator.CWStructure2ndbtn, "CWStructureEntryRoombtn")
+    await waitAndClick(await commLocator.CWStructure2ndbtn, "CWStructureEntryRoom button")
     await waitForDisappear(await commLocator.LoadingGif);
+  }
+
+  async editRommDesc() {
+    //  await waitForDisappear(await homeLocators.LoadingGif);
+    await pauseBrowser(1000)
+    if (await (await commLocator.inputDescTxtBox).isDisplayed()) {
+      const descTxt = await getValueOfElement(await commLocator.inputDescTxtBox);
+
+      const chary = descTxt.indexOf("edtan")
+      //consoleLog("L5157 " + descTxt + " | " + chary)
+
+      if (chary > 0) {
+        const spltTxt = descTxt.split("edtan"); /// Any Room Custom Quote Area edit240227
+        //consoleLog(" L5155 " + spltTxt[0].trim() + " edtan" + getDateCurrent() + randomText())
+        await sendKeysSetValue(await commLocator.inputDescTxtBox, spltTxt[0].trim() + " edtan" + getDateCurrent() + randomText(), "room description textbox")
+      } else {
+        await sendKeysSetValue(await commLocator.inputDescTxtBox, descTxt + " edtan" + getDateCurrent() + randomText(), "room description textbox")
+      }
+
+    } else {
+      await markAPITestFailed("room description textbox not displayed")
+    }
+
   }
 
   async clickOnBathRoomExpandBtn() {
@@ -5349,7 +5372,6 @@ class HomePage extends BasePage {
       await waitAndClick(await homeLocators.openButtonHyp, el)
     else
       await waitAndClick(await homeLocators.openButtonHypId, el)
-
   }
 
   async clickProductsLink() {
@@ -5495,7 +5517,7 @@ class HomePage extends BasePage {
         elm = await getWebElement("(//*[contains(text(),'xx')])[2]", await getSharedStore("HDS_product_name"))
       }
 
-      consoleLog("elm---" + await elm.isDisplayed())
+      consoleLog("5509L elm---" + await elm.isDisplayed())
 
       await expectToBeDisplayed(await elm, await getSharedStore("HDS_product_name"))
     }
@@ -5512,6 +5534,18 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.greenXBtn, "close X button");
     await sendKeyStroke('Escape');
   }
+
+  async cmdSaveSuccess(elmName = "Save button") {
+
+    await waitAndClick(await homeLocators.cmdSave, elmName);
+    await waitForDisappear(await homeLocators.isProcessingdiv, "Saving div");
+
+    await (await homeLocators.greenSuccessAlertDiv).waitForDisplayed({ timeout: 5000 });
+    await expectToBeDisplayed(await homeLocators.greenSuccessAlertDiv, "green success message");
+
+  }
+
+
 
   async searchAndAddProduct(isFlooring, product) {
     try {

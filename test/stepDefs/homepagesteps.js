@@ -337,7 +337,7 @@ When(/^the Open button is clicked for a randomly selected Category in the Catego
 Given(/^Subscriber Settings page link under Administration Menu is clicked$/, async function () {
     await HomePage.clicikingSubscriberSettings();
 })
-Given(/^Subscriber Settings page link under Administration Menu is clicked - (.+)$/, async function () {
+Given(/^Subscriber Settings page link under Administration Menu is clicked - (.+)$/, async function (service) {
     await HomePage.clicikingSubscriberSettings();
 })
 Then(/^Subscriber Settings page is loaded$/, async function () {
@@ -1391,7 +1391,7 @@ When(/^the Import Template option in the Window Treatments drop down of the firs
 Then(/^the Import Window Treatement Template modal is displayed in the Community floorplan list page$/, async function () {
     await HomePage.validateImportWindowTreatementTemplateModalIsDisplayed();
 })
-When(/^the 'Structure' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked$/, async function () {
+When(/^the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked$/, async function () {
     await HomePage.clickingOnStructureOptionCWDD();
 })
 Then(/^the community Counter and Wall structure page for the floor plan is loaded$/, async function () {
@@ -1413,6 +1413,15 @@ Given(/^clicked bath room expand button in the community CW structure page$/, as
 Given(/^clicked Entry room expand button in the community CW structure page$/, async function () {
     await HomePage.clickOnRoomExpandBtn();
 })
+
+When(/^room description is modified with some dummy text and save the data clicking Save-All button$/, async function () {
+    await HomePage.editRommDesc();
+})
+
+Then(/^the success message appears and the data is successfully saved$/, async function () {
+    await HomePage.cmdSaveSuccess();
+})
+
 When(/^the copy button for the area displayed is clicked in the community CW structure page$/, async function () {
     await HomePage.clickingOnCopyBtnAreaInCWStructre();
 })
@@ -1505,5 +1514,5 @@ Given(/^validate the recalculated cost of the cw design scenario with JobId (.+)
     await HomePage.openURL("dc__buyer_editor.aspx?Job__iJobID=" + buyerId)
     await HomePage.clickCWScenarioLink()
     await HomePage.validateCWDesignSceActiveAmt()
-  });
-  
+});
+
