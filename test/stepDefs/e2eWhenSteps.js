@@ -60,7 +60,7 @@ When(/^the Configured Room from bedroom to GuestRoom named (.+)$/, async functio
   await communityMgmtPage.AltRoomConfig(altRoomTest);
 });
 
-When(/^Strucutre in Counter and Wall for floor plan is added with the given specifications in datatable$/, async function (dt) {
+When(/^Structure in Counter and Wall for floor plan is added with the given specifications in datatable$/, async function (dt) {
   await communityMgmtPage.setStructureSpecificationsCW(dt);
 });
 

@@ -85,7 +85,7 @@ module.exports = {
         try {
             return await browser.getUrl();
         } catch (err) {
-            console.errot(err)
+            console.error(err)
         }
     },
 
@@ -1202,5 +1202,17 @@ module.exports = {
             return param.substring(0, param.indexOf('&'))
         else
             return param;
+    },
+    async waituntillPageLoadCompletes() {
+        await browser.setTimeout({ script: 30000 })
+        await browser.waitUntil(
+            async () => browser.executeAsync(
+            
+            async () => document.readyState === 'complete'),
+            {
+                timeout: 1000, // 30 seconds
+                timeoutMsg: "page did not load in " + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE / 1000 + "seconds"
+            }
+        );
     }
 }

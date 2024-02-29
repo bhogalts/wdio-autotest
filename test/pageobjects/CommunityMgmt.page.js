@@ -1175,11 +1175,15 @@ class CommunityMgmt extends BasePage {
     }
 
     async communityReady() {
-        await pauseBrowser(1000)
-        if (await (await commLocators.commReadyRdBtn).isDisplayed())
-            await waitAndClick(await commLocators.commReadyRdBtn, "CommunityReady Radio Btn");
+
+        if (await (await commLocators.commReadyRdBtn).isDisplayed()) {
+            await scrollIntoViewfn(await commLocators.commReadyRdBtn)
+            await waitAndClick(await commLocators.commReadyRdBtn, "CommunityReady Radio button");
+            await waitAndClick(await commLocators.commReadyRdBtn, "CommunityReady Radio button"); /// reqd
+        }
         else
             await markTestFailed("CommunityReady Radio Btn not visible")
+
     }
 
     async CWSuppressionDeactivate() {

@@ -1428,16 +1428,16 @@ When(/^the copy button for the area displayed is clicked in the community CW str
 Then(/^the modal for copying area is displayed in the community CW structure page$/, async function () {
     await HomePage.validateCopyAreaModalIsDisplayed();
 })
-Then(/^all the rooms in the CW community strucutre page are expanded$/, async function () {
+Then(/^all the rooms in the CW community structure page are expanded$/, async function () {
     await HomePage.validateAllTheRoomsAreExpanded();
 })
-When(/^the Collapse All button is clicked in the CW community strucutre page$/, async function () {
+When(/^the Collapse All button is clicked in the CW community structure page$/, async function () {
     await HomePage.clickingOnCollapseRoomBtn();
 })
-Then(/^all the rooms in the CW community strucutre page are collapsed$/, async function () {
+Then(/^all the rooms in the CW community structure page are collapsed$/, async function () {
     await HomePage.validateAllTheRoomsAreCollapsed();
 })
-When(/^the 'Add New Room' button is clicked in the Community CW Strucutre page$/, async function () {
+When(/^the 'Add New Room' button is clicked in the Community CW Structure page$/, async function () {
     await HomePage.clickingOnAddNewRoomBtnCWStrucutrePage();
 })
 Then(/^the modal for adding new room to the Community CW structure page is displayed$/, async function () {

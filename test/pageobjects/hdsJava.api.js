@@ -828,7 +828,9 @@ class Axiosj_API {
       }
       catch (error) {
 
-         error = JSON.parse(JSON.stringify(error))
+         
+         consoleError(url + " error: " + (JSON.stringify(error)))
+
          await markAPITestFailed(url + " api " + JSON.stringify(error.message) + " | " + error["code"])
 
          await setSharedStore("apiResponseStatus", 500)
@@ -1154,9 +1156,6 @@ class Axiosj_API {
       }
 
       catch (error) {
-
-
-
          consoleError(url + " res: " + error)
 
          error = JSON.parse(JSON.stringify(error))

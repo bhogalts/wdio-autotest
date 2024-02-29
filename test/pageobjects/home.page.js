@@ -5221,7 +5221,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAddNewRoomBtnCWStrucutrePage() {
-    await waitAndClick(await this.addNewRoomBtnCW, "add New Room button in CW Strucutre page");
+    await waitAndClick(await this.addNewRoomBtnCW, "add New Room button in CW Structure page");
   }
 
   async validateAddNewRoomModalIsDisplayed() {
