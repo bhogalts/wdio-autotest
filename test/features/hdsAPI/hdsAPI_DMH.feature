@@ -9,7 +9,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN240125_337                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
-        # Given I am logged in to HDS as a Admin
+    # Given I am logged in to HDS as a Admin
 
     # ###auth TOKEN expire after 30 min on production and 120 mins 60 mins QA, run this before any other test
     # @api @dmh @wip @wip
@@ -1097,15 +1097,15 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then save the flooring design scenerio id from url query params
 
         Given call flooringdesign CopyScenario api to validate-only copy a Design Scenario
-            | sourceDesignId | targetDesignId | doNotUseWHC | validateOnly |
-            | 401108         | 420663         | true        | true         |
+            | sourceFlooringDesignId | targetFlooringDesignId | doNotUseWHC | validateOnly |
+            | 401108                 | 420663                 | true        | true         |
         Then the flooringdesign-CopyScenario API returns response status 200 to validateOnly
 
     @copyflooringSce @wip1
     Scenario Outline: API_69_Copy_Flooring_Design_Scenario_from_source_to_target_design_scenario
         Given call flooringdesign CopyScenario api to copy a Flooring Design Scenario from source to target_scenario
-            | sourceDesignId | targetDesignId | doNotUseWHC | validateOnly |
-            | 401108         | 420663         | true        | false        |
+            | sourceFlooringDesignId | targetFlooringDesignId | doNotUseWHC | validateOnly |
+            | 401108                 | 420663                 | true        | false        |
         Then the flooringdesign-CopyScenario api returns a response status 200
         Then validate the updated amount for the flooring design scenario
         Then validate the room details for the flooring design scenario
@@ -1127,15 +1127,15 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then save the CW design scenerio id from url query params
 
         Given call CWdesign CopyScenario api to validate-only copy a Design Scenario
-            | sourceDesignId | targetDesignId | doNotUseWHC | validateOnly |
-            | 97360          | 109672         | true        | true         |
+            | sourceCWDesignId | targetCWDesignId | doNotUseWHC | validateOnly |
+            | 97360            | 109672           | true        | true         |
         Then the cwdesign-CopyScenario API returns response status 200 to validateOnly
 
     @copyCWSce @wip1
     Scenario Outline: API_71_Copy_CW_Design_Scenario_from_source_to_target_design_scenario
         Given call cwdesign CopyScenario api to copy a Flooring Design Scenario from source to target_scenario
-            | sourceDesignId | targetDesignId | doNotUseWHC | validateOnly |
-            | 97360          | 109672         | true        | false        |
+            | sourceCWDesignId | targetCWDesignId | doNotUseWHC | validateOnly |
+            | 97360            | 109672           | true        | false        |
         Then the cwdesign-CopyScenario api returns a response status 200
         # Given I am logged in to HDS as a Admin
         Then validate the updated amount for the CW design scenario
