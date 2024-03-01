@@ -2398,7 +2398,7 @@ class AxiosAPI {
    }
 
    // ##POST /hds/api/v2/flooringdesign/CopyScenario
-   async copyDesignScenario(url = 'flooringdesign//CopyScenario', dt) {
+   async copyFlooringDesignScenario(url = 'flooringdesign//CopyScenario', dt) {
       try {
          const rows = dt.hashes();
 
@@ -2416,8 +2416,8 @@ class AxiosAPI {
 
          const response = await axios.post(config.v2apiEndPoint + url,
             {
-               "sourceDesignId": rows[0].sourceDesignId,
-               "targetDesignId": targetDesignId,
+               "sourceFlooringDesignId": rows[0].sourceFlooringDesignId,
+               "targetFlooringDesignId": targetDesignId,
                "doNotUseWHC": rows[0].doNotUseWHC,
                "validateOnly": rows[0].validateOnly,
             },
@@ -2442,6 +2442,52 @@ class AxiosAPI {
          throw new APIException(error.message);
       }
    }
+
+   async copyCWdesignScenario(url = 'cwdesign//CopyScenario', dt) {
+      try {
+         const rows = dt.hashes();
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+
+         consoleLog(url + " api endpoint: " + parseInt(await getSharedStore("targetScenerioId")))
+
+         const targetDesignId = parseInt(await getSharedStore("targetScenerioId")) ? await getSharedStore("targetScenerioId") : rows[0].targetCWDesignId;
+
+         // ##POST /hds/api/v2/flooringdesign/CopyScenario
+
+         const response = await axios.post(config.v2apiEndPoint + url,
+            {
+               "sourceCWDesignId": rows[0].sourceCWDesignId,
+               "targetCWDesignId": targetDesignId,
+               "doNotUseWHC": rows[0].doNotUseWHC,
+               "validateOnly": rows[0].validateOnly,
+            },
+            callConfig
+         )
+
+         //consoleError(url + " api | errMsg: " + stringify(response))
+
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+
+            await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
+         }
+
+      } catch (error) {
+         consoleError("err 2446L-- " + stringify(error))
+         consoleError("err.res " + (error.message))
+         await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.message))
+         await setSharedStore("apiResponseStatus", error.status);
+         throw new APIException(error.message);
+      }
+   }
+
 
    async Job_updadeCosts(url = 'job/UpdateCosts', jobId) {
       try {

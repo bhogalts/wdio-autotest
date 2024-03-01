@@ -586,16 +586,16 @@ Given(/^get Scenario diagrams of scenarioId (.+)$/, async function (scenarioId) 
 
 Given(/^call (.+) CopyScenario api to copy a (.+) Design Scenario from source to target_scenario$/, async function (service, flr, dt) {
     if (service == "flooringdesign")
-        await apiPage.copyDesignScenario('flooringdesign/CopyScenario', dt)
+        await apiPage.copyFlooringDesignScenario('flooringdesign/CopyScenario', dt)
     else
-        await apiPage.copyDesignScenario('cwdesign/CopyScenario', dt)
+        await apiPage.copyCWdesignScenario('cwdesign/CopyScenario', dt)
 
 })
 
 Given(/^call (.+) CopyScenario api to validate-only copy a Design Scenario$/, async function (service, dt) {
     if (service == "flooringdesign")
-        await apiPage.copyDesignScenario('flooringdesign/CopyScenario', dt)
+        await apiPage.copyFlooringDesignScenario('flooringdesign/CopyScenario', dt)
     else
-        await apiPage.copyDesignScenario('cwdesign/CopyScenario', dt)
+        await apiPage.copyCWdesignScenario('cwdesign/CopyScenario', dt)
 
 })
