@@ -3,7 +3,7 @@ import { default as commLocators } from "../locators/community.locators";
 import homeLocators from "../locators/home.locators";
 import BasePage from "./base.page";
 const { config } = require('../../wdio.conf');
-//const robot = require("robotjs");
+const robot = require("robotjs");
 const path = require('path')
 const fs = require('fs')
 const pdf = require('pdf-parse');
@@ -995,7 +995,7 @@ class CommunityMgmt extends BasePage {
             }
             else {
                 await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
-                await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span));
+                await setSharedStore('CommunityName', await getTextOfElement(await this.commContenth2span));
             }
             await this.clickFloorPlanLink();
         }
@@ -1050,13 +1050,13 @@ class CommunityMgmt extends BasePage {
     }
 
     async openCommunityEditPage(commName = "AutoTest") {
-        let comm = await browser.sharedStore.get('CommunityName');
+        let comm = await getSharedStore('CommunityName');
         //console.log("openCommunityEditPage -- com ------------- :  " + comm)
         if (comm)
             await this.searchComm(comm)
         else {
             await this.searchComm(commName)
-            comm = await browser.sharedStore.set('CommunityName', "AutoTest");
+            comm = await setSharedStore('CommunityName', "AutoTest");
         }
 
         await waitAndClick(await this.openCommBtn, "openCommunity button")
@@ -1519,8 +1519,8 @@ class CommunityMgmt extends BasePage {
         await sendKeys(await this.homesiteLotSuffixTxtbx, rows[0].Lot_No_Suffix, 'Lot_No_Suffix')
 
         await this.saveData();
-        //await browser.sharedStore.get('CommunityName')
-        //await browser.sharedStore.set('CommunityName', await getTextOfElement(await this.commContenth2span))
+        //await getSharedStore('CommunityName')
+        //await setSharedStore('CommunityName', await getTextOfElement(await this.commContenth2span))
     }
 
     randomNum(num = 1000) {
@@ -1628,7 +1628,8 @@ class CommunityMgmt extends BasePage {
             if (await isElmDisplayed(await this.dsRedColorLbl)) {
                 console.log("addDSColorGrout", 'whc')
                 await waitAndClick(await this.dsWHCLink, "Whole House Carpet link");
-                await selectByTxt(await this.selectColorDd, rows[0].color, "WHC Color dropdown"); // color :  CORNMEAL
+                //await selectByTxt(await this.selectColorDd, rows[0].color, "WHC Color dropdown"); // color :  CORNMEAL
+                await selectBytheIndex(await this.selectColorDd, rows[0].colorIndex, "WHC Color dropdown"); // color :  CORNMEAL
 
                 //await scrollIntoViewfn(await this.guestroomChk)
                 //await waitAndClick(await this.guestroomChk, 'guestroomChk')
@@ -1640,7 +1641,7 @@ class CommunityMgmt extends BasePage {
             if (await isElmDisplayed(await this.dsRedColorLbl)) {
                 console.log("addDSColorGrout", 'guestrm')
                 await waitAndClick(await this.dsGuestroomLink, "Guestroom link");
-                await selectByTxt(await this.selectColorDd, rows[1].color, "Guestroom Color dropdown"); // color: CARIBBEAN BLUE
+                await selectBytheIndex(await this.selectColorDd, rows[0].colorIndex, "Guestroom Color dropdown"); // color: CARIBBEAN BLUE
 
                 await waitAndClick(await commLocators.cmdSaveAnc, 'Save button')
 
@@ -1658,7 +1659,7 @@ class CommunityMgmt extends BasePage {
     }
     async openAddjustmentsTab() {
         this.iniWHCPrice = (await getTextOfElement(await $("tbody tr:nth-child(2) td:nth-child(5)"))).replace('$', '').replace(',', '') /// $40,724
-        await browser.sharedStore.set('iniWHCPrice', this.iniWHCPrice)
+        await setSharedStore('iniWHCPrice', this.iniWHCPrice)
         await waitAndClick(await $("(//a[normalize-space()='Whole House Carpet'])[1]"));
         await waitAndClick(await $("#imgTab__Adj"), 'Adjustments Tab');
         await expectToBeDisplayed(await $("#_ctl0_body_lnkAddNewAdjustment"), "AddNewAdjustment button")
@@ -1668,12 +1669,14 @@ class CommunityMgmt extends BasePage {
     async addAddlItems(dsTitle = "") {
 
         try {
-            console.log("url--------- " + await getTheURL())
-
+            // console.log("url--------- " + await getTheURL())
+            let guestPrice = 0;
             let iniWHCPrice = await getTextOfElement(await $("tbody tr:nth-child(2) td:nth-child(5)")) /// $40,724
-            let guestPrice = await getTextOfElement(await $("tr[class='productEven'] td:nth-child(5)")) /// 63,500
 
-            console.log("iniPrice --------guestPrice------------------- " + iniWHCPrice + " | " + guestPrice); /// $40,724
+            if (await (await $("tr[class='productEven'] td:nth-child(5)").isDisplayed()))
+                guestPrice = await getTextOfElement(await $("tr[class='productEven'] td:nth-child(5)")) /// 63,500
+
+            console.log("1677L iniPrice - guestPrice- " + iniWHCPrice + " | " + guestPrice); /// $40,724
 
             await this.openRoomEditorPage();
 
@@ -1699,26 +1702,35 @@ class CommunityMgmt extends BasePage {
 
             //  await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblHeading")), "Room Editor")
 
-            this.iniWHCPrice = (await getTextOfElement($("tr[class='productOdd'] td:nth-child(5)"))).replace(/\D/g, '');
-            await browser.sharedStore.set('iniWHCPrice', this.iniWHCPrice)
-            this.guestPrice = (await getTextOfElement($("tr[class='productEven'] td:nth-child(5)"))).replace(/\D/g, '')
-            await browser.sharedStore.set('guestPrice', this.guestPrice)
-            this.addItemPrice = (await getTextOfElement(await $("tbody tr:nth-child(7) td:nth-child(1)"))).replace(/\D/g, '')  //// 1,200
-            await browser.sharedStore.set('addItemPrice', this.addItemPrice)
+            iniWHCPrice = (await getTextOfElement(await $("tr[class='productOdd'] td:nth-child(5)"))).replace(/\D/g, '');
+            await setSharedStore('iniWHCPrice', iniWHCPrice)
+
+            if (await (await $("tr[class='productEven'] td:nth-child(5)")).isDisplayed()) {
+
+                guestPrice = (await getTextOfElement(await $("tr[class='productEven'] td:nth-child(5)"))).replace(/\D/g, '')
+
+            }
+
+            let addItemPrice = (await getTextOfElement(await $("tbody tr:nth-child(7) td:nth-child(1)"))).replace(/\D/g, '')  //// 1,200
+            await setSharedStore('addItemPrice', addItemPrice)
 
             this.addlItemSubTotalPrice = (await getTextOfElement(await $("tbody tr:nth-child(6) td:nth-child(5)"))).replace(/\D/g, '');
-            await browser.sharedStore.set('addlItemSubTotalPrice', this.addlItemSubTotalPrice)
-            this.totalPrice = (await getTextOfElement(await this.totalPriceLbl)).replace(/\D/g, '')
+            await setSharedStore('addlItemSubTotalPrice', this.addlItemSubTotalPrice)
+
+            let totalPrice = (await getTextOfElement(await this.totalPriceLbl)).replace(/\D/g, '')
 
             this.additionalItmDesc = await getTextOfElement(await $("//td[contains(text(),'AdditionalItem_Summary text ')]"));
             if (await this.additionalItmDesc != '-elmNotExixting-') {
-                await browser.sharedStore.set('additionalItmDesc', await this.additionalItmDesc)
-                console.log('sharedStrored additionalItmDesc------------ ' + await browser.sharedStore.get('additionalItmDesc'))
+                await setSharedStore('additionalItmDesc', await this.additionalItmDesc)
+                console.log('sharedStrored additionalItmDesc------------ ' + await getSharedStore('additionalItmDesc'))
             }
+            console.log("1722L sharedStrored iniWHCPrice-|-guestPrice-|-addItemPrice-|-totalPrice: " + parseInt(iniWHCPrice) + " | " + parseInt(guestPrice) + " | " + parseInt(addItemPrice) + " | " + parseInt(totalPrice));
 
-            console.log("sharedStrored iniWHCPrice-|-guestPrice-|-addItemPrice-|-totalPrice " + await browser.sharedStore.get('iniWHCPrice') + " | " + await browser.sharedStore.get('guestPrice') + " | " + await browser.sharedStore.get('addItemPrice') + " | " + await this.totalPrice);
-            //await pauseBrowser(333)
-            await assertEquals(parseInt(this.iniWHCPrice) + parseInt(this.guestPrice) + parseInt(this.addItemPrice), parseInt(this.totalPrice))
+            console.log("1722L sharedStrored iniWHCPrice-|-guestPrice-|-addItemPrice-|-totalPrice: " + await getSharedStore('iniWHCPrice') + " | " + await getSharedStore('guestPrice') + " | " + await getSharedStore('addItemPrice') + " | " + totalPrice);
+
+            const sum = parseInt(iniWHCPrice) + parseInt(guestPrice) + parseInt(addItemPrice);
+            consoleLog("1727L sum: " + sum)
+            await assertEquals(sum, parseInt(totalPrice))
 
         } catch (err) {
             console.error(err)
@@ -1728,7 +1740,7 @@ class CommunityMgmt extends BasePage {
     async addAdjustments(room = "") {
         try {
 
-            let iniWHCPrice = await browser.sharedStore.get('iniWHCPrice') /// $40,724
+            const iniWHCPrice = await getSharedStore('iniWHCPrice') /// $40,724
 
             //console.log("addAdjustments iniWHCPrice ------------- " + iniWHCPrice);
             //let guestPrice = await getTextOfElement(await $("tr[class='productEven'] td:nth-child(5)")) /// 63,500
@@ -1749,7 +1761,7 @@ class CommunityMgmt extends BasePage {
             await pauseBrowser(1000)
             await waitAndClick(await commLocators.lnkDSFlooring, "Design Scenario Flooring link")
             // await pauseBrowser(8888)
-            let adjWHCPrice = (await getTextOfElement(await $("tbody tr:nth-child(2) td:nth-child(5)"))).replace(/\D/g, '')
+            const adjWHCPrice = (await getTextOfElement(await $("tbody tr:nth-child(2) td:nth-child(5)"))).replace(/\D/g, '')
 
             await scrollIntoViewfn(await $(".active"))
 
@@ -1776,19 +1788,19 @@ class CommunityMgmt extends BasePage {
         this.designName = await getTextOfElement(await $("span[id='_ctl0_body_lblHeadingDetail'] small"))  // h2 small heading  ///autotest DScnrio_szlh
         //quoteID: // 601290  // pdf quote page
         if (await this.designName != '-elmNotExixting-') {
-            await browser.sharedStore.set('designName', await this.designName)
-            console.log('designName------------------ : ' + await browser.sharedStore.get('designName'));
+            await setSharedStore('designName', await this.designName)
+            console.log('designName------------------ : ' + await getSharedStore('designName'));
         }
         // console.log('url --------- ' + await getTheURL());
 
         this.totalPrice = (await getTextOfElement(await this.totalPriceLbl)).substring(6) // $104,774
-        await browser.sharedStore.set('totalPrice', await this.totalPrice)
+        await setSharedStore('totalPrice', await this.totalPrice)
 
         //   await scrollIntoViewfn(await $("span[class='EditorLabel'] strong")); /// NOTE text in the middle of the page
         this.additionalItmDesc = await getTextOfElement(await $("//td[contains(text(),'AdditionalItem_Summary text ')]"));
         if (await this.additionalItmDesc != '-elmNotExixting-') {
-            await browser.sharedStore.set('additionalItmDesc', await this.additionalItmDesc)
-            console.log('sharedStrored additionalItmDesc------------ ' + await browser.sharedStore.get('additionalItmDesc'))
+            await setSharedStore('additionalItmDesc', await this.additionalItmDesc)
+            console.log('sharedStrored additionalItmDesc------------ ' + await getSharedStore('additionalItmDesc'))
         }
 
     }
@@ -1848,12 +1860,12 @@ class CommunityMgmt extends BasePage {
                     } else {
                         pdfFolder = path.join(__dirname, '../../projDocs/cwQuote');
                     }
-                    // robot.typeString(pdfFolder); // 15 sec to type
-                    // await pauseBrowser(2000);
-                    // robot.keyTap('enter');
-                    // await pauseBrowser(1000);
+                    robot.typeString(pdfFolder); // 15 sec to type
+                    await pauseBrowser(2000);
+                    robot.keyTap('enter');
+                    await pauseBrowser(1000);
 
-                    // robot.keyTap('S', 'alt');
+                    robot.keyTap('S', 'alt');
                     await pauseBrowser(5000); /// to allow pdf to download
                     await markTestPassed("quote download completed");
 
@@ -1879,7 +1891,7 @@ class CommunityMgmt extends BasePage {
 
     async clickCreateQuoteBtn(cwQuote = false) {
         try {
-            //console.log(await browser.sharedStore.get('roomValuesComputedTotal'))
+            //console.log(await getSharedStore('roomValuesComputedTotal'))
             if (await (await homeLocators.btnCreateQuote).isDisplayed()) {
                 await waitAndClick(await homeLocators.btnCreateQuote, "CreateQuote button");
                 await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
@@ -1911,8 +1923,8 @@ class CommunityMgmt extends BasePage {
         this.quoteID = str.substring(str.indexOf("=") + 1, str.indexOf("&")) // quoteID convertPDFtoText(601284)
 
         if (parseInt(await this.quoteID) > 0) {
-            await browser.sharedStore.set('quoteID', await this.quoteID)
-            console.log("quoteID --------- " + await browser.sharedStore.get('quoteID'), "CWquote " + CWquote);
+            await setSharedStore('quoteID', await this.quoteID)
+            console.log("quoteID --------- " + await getSharedStore('quoteID'), "CWquote " + CWquote);
             if (!CWquote)
                 pdfData = await this.convertPDFtoText(await this.quoteID);
             else
@@ -1939,11 +1951,11 @@ class CommunityMgmt extends BasePage {
                     return pdf(dataBuffer)
                         .then(async data => {
                             const pdfText = data.text;
-                            await expectToContainText(pdfText, await browser.sharedStore.get('buyerName'));
-                            await expectToContainTextFF(pdfText, await browser.sharedStore.get('designName'))
-                            await expectToContainTextFF(pdfText, await browser.sharedStore.get('quoteID'))
-                            await expectToContainTextFF(pdfText, await browser.sharedStore.get('additionalItmDesc'))
-                            await expectToContainTextFF(pdfText, await browser.sharedStore.get('totalPrice'))
+                            await expectToContainText(pdfText, await getSharedStore('buyerName'));
+                            await expectToContainTextFF(pdfText, await getSharedStore('designName'))
+                            await expectToContainTextFF(pdfText, await getSharedStore('quoteID'))
+                            await expectToContainTextFF(pdfText, await getSharedStore('additionalItmDesc'))
+                            await expectToContainTextFF(pdfText, await getSharedStore('totalPrice'))
 
                         });
                 }
@@ -1967,8 +1979,8 @@ class CommunityMgmt extends BasePage {
                     return pdf(dataBuffer)
                         .then(async data => {
                             const pdfText = data.text;
-                            await expectToContainText(pdfText, await browser.sharedStore.get('CWScenrioName'));
-                            await expectToContainTextFF(pdfText, await browser.sharedStore.get('roomValuesComputedTotal'))
+                            await expectToContainText(pdfText, await getSharedStore('CWScenrioName'));
+                            await expectToContainTextFF(pdfText, await getSharedStore('roomValuesComputedTotal'))
 
                         });
                 }
@@ -2020,8 +2032,8 @@ class CommunityMgmt extends BasePage {
 
     async verifyCopyCommunityInfo() {
 
-        if (await browser.sharedStore.get("copyCommunityName")) {
-            await browser.sharedStore.get("copyCommunityName")
+        if (await getSharedStore("copyCommunityName")) {
+            await getSharedStore("copyCommunityName")
         }
     }
     /////

@@ -528,7 +528,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # CRN2023042512     # LRN2023042570    # BYR2023042592    # BFP20230425281    # BFP20230425362
     # BFP20230425731 (used) CRN2023081691
-    @api @uatapi @communityUpdate @wip
+    @api @uatapi @communityUpdate @wip1
     Scenario Outline: API_26_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
@@ -1085,8 +1085,8 @@ Feature: HDS-API Test Suite on UAT-DMH
     ### Run the API to copy selections from the source scenario, to the target scenario.
     ### Have logic which verifies that selections are copied correctly - products, install methods and design extras, price adjustments, additional items, etc.
     ##POST /hds/api/v2/flooringdesign/CopyScenario
-    @copyflooringSce @wip
-    Scenario Outline: API_68_Validate_Flooring_Design_Scenario_copy_from_source_to_target_design_scenario
+    @copyflooringSce @wip1
+    Scenario Outline: API_68_Flooring_Design_Scenario_copy_from_source_to_target_design_scenario_Validate_Only
         ##create the target flr design scenario using hds-ui and save flr_scenario_id from the URL
         Given I am logged in to HDS as a Admin
         Given New button is clicked in flooring design scenario list page the Buyer Id 195857
@@ -1101,7 +1101,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | 401108         | 420663         | true        | true         |
         Then the flooringdesign-CopyScenario API returns response status 200 to validateOnly
 
-    @copyflooringSce @wip
+    @copyflooringSce @wip1
     Scenario Outline: API_69_Copy_Flooring_Design_Scenario_from_source_to_target_design_scenario
         Given call flooringdesign CopyScenario api to copy a Flooring Design Scenario from source to target_scenario
             | sourceDesignId | targetDesignId | doNotUseWHC | validateOnly |
@@ -1117,7 +1117,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     ##price adjustments, specialty items, DTOs, optional areas, cross-rounding;
     ###POST /hds/api/v2/cwdesign/CopyScenario
     @copyflooringSce @wip1
-    Scenario Outline: API_70_Validate_Copy_CW_Design_Scenario_from_source_to_target_design_scenario
+    Scenario Outline: API_70_Copy_CW_Design_Scenario_from_source_to_target_design_scenario_Validate_Only
         ##create the target CW design scenario using hds-ui or API and save CW_Scenarioid from the URL
         Given I am logged in to HDS as a Admin
         Given New button is clicked in CW design scenario list page the Buyer Id 195857
@@ -1131,7 +1131,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | 97360          | 109672         | true        | true         |
         Then the cwdesign-CopyScenario API returns response status 200 to validateOnly
 
-    @copyCWSce @wip
+    @copyCWSce @wip1
     Scenario Outline: API_71_Copy_CW_Design_Scenario_from_source_to_target_design_scenario
         Given call cwdesign CopyScenario api to copy a Flooring Design Scenario from source to target_scenario
             | sourceDesignId | targetDesignId | doNotUseWHC | validateOnly |

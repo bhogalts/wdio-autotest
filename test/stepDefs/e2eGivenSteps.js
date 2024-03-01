@@ -57,6 +57,11 @@ Given(/^New button is clicked in flooring design scenario list page the Buyer Id
   await homePage.clickDesignScNewbtn()
 });
 
+Given(/^Open the buyer details page of the Buyer Id (.+)$/, async function (buyerId) {
+  await homePage.openBuyerEditor(buyerId)
+  
+});
+
 Given(/^New button is clicked in CW design scenario list page the Buyer Id (.+)$/, async function (buyerId) {
   // click on buyers link in DC
   await homePage.clickingOnBuyersDC();

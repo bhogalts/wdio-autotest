@@ -6,7 +6,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Given I am logged in to HDS as a Admin
 
 	## Create Community
-	@E2E @EE01 @bvt @wip1
+	@E2E @EE01 @bvt @wip
 	Scenario Outline: EE01_Create_a_New_Community
 		Given Open Community_Home_Page by clicking Communities link under Community Management menu
 		When New button clicked to create new community and community information page
@@ -20,9 +20,9 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Save button is clicked and verify new community_name in sub-heading
 		Examples:
 			| community_name | community_id | builder_name   | designer_name |
-			| E2Eflooring       | CID_         | Tan_builders01 | Keelea Krear  |
+			| E2Eflooring    | CID_         | Tan_builders01 | Keelea Krear  |
 
-	@E2E @EE02 @bvt @wip1
+	@E2E @EE02 @bvt @wip
 	Scenario Outline: EE02_Community_lifestyle_Options_Add_Cuttoff_Date_Information
 
 		Then Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'
@@ -143,7 +143,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	## CREATE BUYER
 	@E2E @EE09 @bvt
-	Scenario Outline: EE10_Create_New_Buyer_For_The_Lot
+	Scenario Outline: EE10_Create_New_Buyer_on_The_Lot
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with given attributes in datatable
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName | BaseHomePrice | BuyerType  | CompleteByDate |
@@ -151,18 +151,19 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Examples:
 			| dummy_Community_Id |
 			| 3854               |
-
+	#### CORNEAL | CARIBBEAN BLUE || 200658 | 208483
 	## CREATE Flooring Design scenrio
-	@E2E @EE09 @bvt
-	Scenario Outline: EE11_Create_New_Floring_Design_Scenario_For_The_Buyer
+	@E2E @EE09 @bvt @wip1
+	Scenario Outline: EE11_Create_New_Flooring_Design_Scenario_For_The_Buyer
+		# Given Open the buyer details page of the Buyer Id 200658
 		Given Flooring Design Scenario page is open for the Buyer
 		When a new flooring design scenario is created with optional and alternate rooms with given attributes in datatable
 			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio | createOptionalRooms |
-			| AutoTstReactivateQt | auto dScenario       | ds notes testing comments 122 | true                | true                |
+			| AutoTstReactivateQt | Flr dScenario        | ds notes testing comments 122 | true                | true                |
 		When Color and grout, if Tile rooms present, are added to all rooms per following in datatable
-			| Prod_Category_of_Rooms | color          | grout |
-			| WHC                    | CORNMEAL       | any   |
-			| Tile Square/Geometric  | CARIBBEAN BLUE | any   |
+			| Prod_Category_of_Rooms | color      | grout | colorIndex |
+			| WHC                    | STORM GREY | any   | 2          |
+			| Tile Square/Geometric  | STORM GREY | any   | 2          |
 		Examples:
 			| dummy_Community_Id |
 			| 3854               |
@@ -170,17 +171,17 @@ Feature: HDS Flooring End-to-End Test-Suite
 	# #if no value passed to color and grout-->they are picked randomly
 	##Given the Add New Item button is clicked in the Additional Items tab of the flooring room editor page
 	##Then the Additional Items Editor field is displayed in the flooring room editor page
-	@E2E @EE10 @bvt
+	@E2E @EE10 @bvt @wip1
 	Scenario Outline: EE12_Add_Additional_Items_And_Adjustments_Added_To_Flooring_Room_Editor_Page
 		When Additional items have been added to the flooring room editor page
 		Then Additional Items on the Design Scenario page is confirmed
 
-	@E2E @EE11 @bvt
+	@E2E @EE11 @bvt @wip1
 	Scenario Outline: EE13_Apply_Adjustments_to_The_Rooms
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
 		Then Adjustments are applied with reason to the room
 
-	@E2E @EE12 @bvt
+	@E2E @EE12 @bvt @wip1
 	Scenario Outline: EE14_Validate_View_Quote_Report_Entries_For_The_Design_Scenario
 		#Given Buyers Page link under Design Center Menu is clicked
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario

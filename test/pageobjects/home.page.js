@@ -5873,6 +5873,11 @@ class HomePage extends BasePage {
     await waitForDisplay(await homeLocators.greenSuccessDiv)
   }
 
+  async openBuyerEditor(buyerId) {
+    // click on buyers link in DC
+    await this.clickingOnBuyersDC();
+    await this.openURL("dc__buyer_editor.aspx?Job__iJobID=" + buyerId)
+  }
   getData() {
     return super.testDataJson(CATALOG_DATA_FILE_NAME);
   }
