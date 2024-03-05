@@ -89,25 +89,43 @@ Feature: HDS Java-APIs Test Suite
 
     # cw/design
     @japi @wip
-    Scenario Outline: JAPI_11_CW_AddDesign_using_japi
+    Scenario Outline: JAPI_11_CW_Design_japi_Create_a_New_CW_design
         Given make a call to CW_Design api to add a new design to a buyer with the given attributes
             | userEmail             | designName                      | sourceDesignId |
             | buyer1@esprittest.com | CWDesign Aliquam scelerisque'30 | 88015          |
         Then the cw_design api returns a response status 200
         Then validate the details of the new CW-design
 
-    # cw/design with name more than 32 chars
+    # # cw/design with name more than 32 chars
+    # @japi @wip
+    # Scenario Outline: JAPI_12_CW_Design_with_design_name_more_than_32_chars
+    #     Given make a call to CW_Design api to add a new design to a buyer with the given attributes
+    #         | userEmail             | designName                                                        | sourceDesignId |
+    #         | buyer1@esprittest.com | CWDesign Aliquamium @ etiam erat & velit scel>erisque in60 !4'sdf | 88015          |
+    #     Then the cw_design api returns a response status 200
+    #     Then validate the details of the new CW-design
+
+    # cw/design with name 255 chars, limit is 256
     @japi @wip
-    Scenario Outline: JAPI_12_CW_AddDesign_using_japi_with_design_name_more_than_32_chars
+    Scenario Outline: JAPI_12_CW_Design_with_Design_Name_of_255_Characters
         Given make a call to CW_Design api to add a new design to a buyer with the given attributes
-            | userEmail             | designName                                                        | sourceDesignId |
-            | buyer1@esprittest.com | CWDesign Aliquamium @ etiam erat & velit scel>erisque in60 !4'sdf | 88015          |
+            | userEmail             | designName                                                                                                                                                                                                                                                      | sourceDesignId |
+            | buyer1@esprittest.com | Lorem ipsum dolor s!t amet consectetur adip? iscing elit Maecenas pulvinar ut arcu id tristique Sed &c velit odio Vestibulum ante ipsum primis i_> faucibs orci luctus et ultrices posuere cubilia curae Phasellus sem nulla suscipit a augue at pharetra pe255 | 88015          |
         Then the cw_design api returns a response status 200
         Then validate the details of the new CW-design
 
+    # # cw/design with name 260 chars, limit is 256
+    # @japi @wip
+    # Scenario Outline: JAPI_12_CW_Design_with_design_name_of_More_Than_260_Characters
+    #     Given make a call to CW_Design api to add a new design to a buyer with the given attributes
+    #         | userEmail             | designName                                                                                                                                                                                                                                                           | sourceDesignId |
+    #         | buyer1@esprittest.com | Lorem ipsum dolor sit amet consectetur adipiscing elit Maecenas pu"lvinar ut arcu id tristique Sed ac velit odio Vesti'bulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae Phasellus sem nulla suscipit a augue at pharetra pel 265656 | 88015          |
+    #     Then the cw_design api returns a response status 200
+    # # Then validate the details of the new CW-design
+
     # cw/design/{{designId}} 99741, 99756
     @japi @wip
-    Scenario Outline: JAPI_13_CW_Design_api_get_design_detais
+    Scenario Outline: JAPI_13_CW_Design_api_get_CW_Design_details
         Given get a CW design details for a cw design_id <designId>
         Then the CW_AddDesign api returns a response status 200
         Examples:
@@ -147,7 +165,6 @@ Feature: HDS Java-APIs Test Suite
             | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
             | HomeBuyer | 2024-12-13 00:00:00  | LBRN202311222244    | 64690000        |
         Then the User api returns a response status 200
-
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario
     @japi @jv @wip1

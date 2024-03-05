@@ -35,7 +35,7 @@ Feature: HDS Community_Management_III Test-Suite
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Edit Rule
-	@tc:2227 @clickthrough @communityManagement
+	@tc:2227 @clickthrough @communityManagement @wip1
 	Scenario Outline: CM_III_03_Verify_Community_FloorPlan_FlooringTakeOffs_editRule
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -188,6 +188,21 @@ Feature: HDS Community_Management_III Test-Suite
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
+	@tc:2234 @clickthrough @communityManagement @wip1
+	Scenario Outline: CM_III_11.1_Verify_Community_CW_Floorplan_Structure_Page_Edit_Description_Save_All
+		# Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		When User opens community named <Community_Name>
+		And User clicks on Floor Plan link under Community Management
+		#	And User navigates to the Community CW structure page for floor plan named testPlan2
+		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
+		When clicked Entry room expand button in the community CW structure page
+		When room description is modified with some dummy text and save the data clicking Save-All button
+		Then the success message appears and the data is successfully saved
+		Examples:
+			| Community_Name   |
+			| Westford 3s PH 2 |
+
 	#CM - Open - Floor Plans  -  - CW Structure -Copy Structure/Detail
 	#163
 	@tc:2239 @clickthrough @communityManagement
@@ -219,7 +234,7 @@ Feature: HDS Community_Management_III Test-Suite
 
 	# #CM - Open - Floor Plans  -  - CW Structure - Collapse All Rooms
 	# #129
-	@tc:2237 @clickthrough @communityManagement
+	@tc:2237 @clickthrough @communityManagement @wip1
 	Scenario Outline: CM_III_14_Verify_Community_FloorPlan_CW_Structure_Page_CollapseAllRooms
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -234,7 +249,7 @@ Feature: HDS Community_Management_III Test-Suite
 			| Westford 3s PH 2 |
 	#CM - Open - Floor Plans  -  - CW Details - Expand All Rooms
 	#164
-	@tc:2240 @clickthrough @communityManagement
+	@tc:2240 @clickthrough @communityManagement @wip1
 	Scenario Outline: CM_III_15_Verify_Community_FloorPlan_CW_Details_Page_ExpandAll
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -249,7 +264,7 @@ Feature: HDS Community_Management_III Test-Suite
 
 	#CM - Open - Floor Plans  -  - CW Details - Collapse All Rooms
 	#136
-	@tc:2241 @clickthrough @bvt @communityManagement
+	@tc:2241 @clickthrough @bvt @communityManagement @wip1
 	Scenario Outline: CM_III_16_Verify_Community_FloorPlan_CW_Details_Page_Collapse_All
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -263,18 +278,5 @@ Feature: HDS Community_Management_III Test-Suite
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-	@tc:2234 @clickthrough @communityManagement @wip
-	Scenario Outline: CM_III_17_Verify_Community_CW_Floorplan_Structure_Page_Edit_Description
-		# Given HDS Home page is displayed
-		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
-		#	And User navigates to the Community CW structure page for floor plan named testPlan2
-		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
-		When clicked Entry room expand button in the community CW structure page
-		When room description is modified with some dummy text and save the data clicking Save-All button
-		Then the success message appears and the data is successfully saved
-		Examples:
-			| Community_Name   |
-			| Westford 3s PH 2 |
+
 

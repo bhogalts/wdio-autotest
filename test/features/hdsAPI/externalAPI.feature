@@ -9,15 +9,15 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | BLD0003                | NVR                    | apiTest TanComm_2023040499 edt_12 | CRN240226_421                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
-        Given I am logged in to HDS as a TollAdmin
+        # Given I am logged in to HDS as a TollAdmin
 
-    @api @uatapi @Community @updateCommunity @wip
+    @api @uatapi @Community @updateCommunity @wip1
     Scenario Outline: API_02_Create_a_community_and_Modify_Community-name
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | BLD0003                | NVR                    | Comm apitest  | CRN                             |
         Then the community api returns a response status 200
-        ##Given I am logged in to HDS as a TollAdmin
+        Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
         Then open new apitest community created using hds-api
@@ -289,7 +289,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
             | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
 
-    @api @uatapi @buyer @reuseLotFP @wip1
+    @api @uatapi @buyer @reuseLotFP @wip
     Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_with_new_floorplan_assert_the_newly_created_floorplan
 
         #create a floorplan

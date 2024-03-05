@@ -7,7 +7,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	## Create Community
 	@E2E @EE01 @bvt @wip
-	Scenario Outline: EE01_Create_a_New_Community
+	Scenario Outline: EE01_Create_a_New_Community_with_CW_and_Lifestyle_Services
 		Given Open Community_Home_Page by clicking Communities link under Community Management menu
 		When New button clicked to create new community and community information page
 		When create community with <community_name>, <community_id>, a Builder HDS Name
@@ -24,13 +24,14 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	@E2E @EE02 @bvt @wip
 	Scenario Outline: EE02_Community_lifestyle_Options_Add_Cuttoff_Date_Information
-
+		# Given <community_name> community info page is opened and Standard Setups menu link is clicked
 		Then Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'
-		Examples:
-			| community_name               |
-			| ccx_E2Efloor autotest 240229 |
+	# Examples:
+	# 	| community_name               |
+	# 	| ccx_E2Efloor autotest 240229 |
+
 	### Add Flooring Standard Products
-	@E2E @EE02 @bvt @wip
+	@E2E @EE02 @bvt @wip1
 	Scenario Outline: EE03_Add_Flooring_Standard_Products_To_Community
 		Given <community_name> community info page is opened and Standard Setups menu link is clicked
 		#Given to avoid 'No Default Standard Edge Type Has Been Set' warning, set standard for default edge type for the community
@@ -45,11 +46,11 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Save the Standard Products to the community
 		Then Community Flooring Group Setup Page under Communities is opened and Saved
 		Examples:
-			| community_name               |
-			| wma_E2Efloor autotest 240228 |
+			| community_name         |
+			| iul_E2Eflooring 240304 |
 
 	# CREATE FLOORPLAN and CREATE ROOMS : Community Management > Floor Plans
-	@E2E @EE03 @bvt
+	@E2E @EE03 @bvt @wip1
 	Scenario Outline: EE04_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms
 		# Given Communities page is opened and Standard Setups menu link is clicked
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
@@ -153,7 +154,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| 3854               |
 	#### CORNEAL | CARIBBEAN BLUE || 200658 | 208483
 	## CREATE Flooring Design scenrio
-	@E2E @EE09 @bvt @wip1
+	@E2E @EE09 @bvt @wip
 	Scenario Outline: EE11_Create_New_Flooring_Design_Scenario_For_The_Buyer
 		# Given Open the buyer details page of the Buyer Id 200658
 		Given Flooring Design Scenario page is open for the Buyer
@@ -171,17 +172,17 @@ Feature: HDS Flooring End-to-End Test-Suite
 	# #if no value passed to color and grout-->they are picked randomly
 	##Given the Add New Item button is clicked in the Additional Items tab of the flooring room editor page
 	##Then the Additional Items Editor field is displayed in the flooring room editor page
-	@E2E @EE10 @bvt @wip1
+	@E2E @EE10 @bvt @wip
 	Scenario Outline: EE12_Add_Additional_Items_And_Adjustments_Added_To_Flooring_Room_Editor_Page
 		When Additional items have been added to the flooring room editor page
 		Then Additional Items on the Design Scenario page is confirmed
 
-	@E2E @EE11 @bvt @wip1
+	@E2E @EE11 @bvt @wip
 	Scenario Outline: EE13_Apply_Adjustments_to_The_Rooms
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
 		Then Adjustments are applied with reason to the room
 
-	@E2E @EE12 @bvt @wip1
+	@E2E @EE12 @bvt @wip
 	Scenario Outline: EE14_Validate_View_Quote_Report_Entries_For_The_Design_Scenario
 		#Given Buyers Page link under Design Center Menu is clicked
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario
