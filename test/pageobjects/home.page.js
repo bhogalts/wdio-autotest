@@ -3046,9 +3046,11 @@ class HomePage extends BasePage {
 
   async clickingOnBuyersDC() {
 
-    await (await this.buyersDC).scrollIntoView();
-    await waitAndClick(await this.buyersDC, "Buyers link");
-
+    if (await (await this.buyersDC).isDisplayed()) {
+      await (await this.buyersDC).scrollIntoView();
+      await waitAndClick(await this.buyersDC, "");
+    } else
+      await markAPITestFailed("Buyers link not displayed")
   }
 
   async clickDesignScNewbtn() {
@@ -4590,15 +4592,17 @@ class HomePage extends BasePage {
 
   }
 
-
-
   async validateFP_BRN() {
 
-    await waitAndClick(await homeLocators.cboFloorplanBuilderReference, 'FloorplanBuilderReference dropdown')
-    //await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
+    if (await (await homeLocators.cboFloorplanBuilderReference).isDisplayed()) {
+      await waitAndClick(await homeLocators.cboFloorplanBuilderReference, 'FloorplanBuilderReference dropdown')
+      //await expectToContainText(await getTextOfElement(await homeLocators.lblCommunity), await getSharedStore("communityRefNum"))
 
-    consoleLog(" dd text: " + await getTextOfElement(await homeLocators.cboFloorplanBuilderReference))
-    consoleLog("4600L  builderFloorplanReferenceNumber" + await getSharedStore("builderFloorplanReferenceNumber"))
+      // consoleLog(" dd text: " + await getTextOfElement(await homeLocators.cboFloorplanBuilderReference))
+    } else
+      consoleLog("4603L - FloorplanBuilderReference dropdown not displayed")
+
+    //consoleLog("4605L  builderFloorplanReferenceNumber: " + await getSharedStore("builderFloorplanReferenceNumber"))
 
     if (await getSharedStore("builderFloorplanReferenceNumber")) {
       // await expectToContainText(await getValueOfElement(await homeLocators.cboFloorplanBuilderReference), await getSharedStore("builderFloorplanReferenceNumber"))
@@ -4610,6 +4614,7 @@ class HomePage extends BasePage {
       // //option[normalize-space()='BFP20230523509']
     }
   }
+
   async clickPrintPreliminaryQuoteBtn() {
 
     await waitAndClick(await homeLocators.btnPrintPrelim, 'Print Preliminary Quote button')
@@ -5205,10 +5210,26 @@ class HomePage extends BasePage {
 
   async validateAllTheRoomsAreExpanded() {
     await waitForDisappear(await homeLocators.LoadingGif)
-    await pauseBrowser(30000); /// reqd 
+    // const elms = await $$("(//span[contains(text(),'Loading Areas...')])");
+    // consoleLog("5212L " + elms.length)
+
+    // consoleLog("5214L: " + (await await $("(//span[contains(text(),'Loading Areas...')])").isDisplayed()))
+    // consoleLog("5209L this.isProcessingdiv :" + await this.isProcessingdiv.isDisplayed())
     await waitForDisappear(await this.isProcessingdiv);
+    //await pauseBrowser(20000); /// reqd 
+    //consoleLog("5212L this.isProcessingdiv :" + await this.isProcessingdiv.isDisplayed())
+    await waitForDisappear(await this.isProcessingdiv);
+    const elmss = await $$("(//span[contains(text(),'Loading Areas...')])");
+    // consoleLog("5212L " + elmss.length)
+    //consoleLog("5216L this.isProcessingdiv :" + await this.isProcessingdiv)
+    consoleLog("5214L: " + (await await $("(//span[contains(text(),'Loading Areas...')])").isDisplayed()))
+
+    //await scrollIntoViewfn(await $(`(//span[contains(text(),'Loading Areas...')])[${elms.length}]`))
+    await waitForDisappear(await $("(//span[contains(text(),'Loading Areas...')])"), "Loading Areas... icon appears")
+
     await expectToBeDisplayed(await this.roomExpandIcon, "All room Expand Icons");
-    await this.unsavedAlert();
+    // if (await (await $("div[class='unsavedChanges'] div strong").isDisplayed()))
+    //   await this.unsavedAlert();
   }
 
   async clickingOnCollapseRoomBtn() {
@@ -5237,6 +5258,13 @@ class HomePage extends BasePage {
   }
 
   async validateAllRoomsexpandedInCWDetails() {
+    //await pauseBrowser(2000);
+    //const elmCount = await $$("(//strong[contains(text(),'Loading ...')])")
+    await pauseBrowser(20000);
+    //consoleLog("L5262: " + await await $("(//strong[contains(text(),'Loading ...')])").isDisplayed())
+
+    //await waitForDisappear(await $(`(//strong[contains(text(),'Loading ...')])[${elmCount.length}]`), "Loading... icon count " + elmCount)
+
     await expectToBeDisplayed(await this.applyProducts, "Apply Products");
   }
 

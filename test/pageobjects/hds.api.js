@@ -1455,14 +1455,15 @@ class AxiosAPI {
             consoleLog("apiResponseStatus: " + await getSharedStore("apiResponseStatus"))
 
             if (isEdit)
-               await markAPITestPassed(url + " api success ByrRN: " + builderBuyerReferenceNumber + " | CRN: " + builderCommunityReferenceNumber + " | LRN: " + builderLotReferenceNumber + " | FBRN: " + builderFloorplanReferenceNumber + " | errorMassage: " + response.data.errorMessage + ", active: " + rows[0].active + ", update " + isEdit + " buyerMethod: " + buyerMethod);
+               await markAPITestPassed(url + " api success ByrRN: " + builderBuyerReferenceNumber + " | CRN: " + builderCommunityReferenceNumber + " | LRN: " + builderLotReferenceNumber + " | FBRN: " + builderFloorplanReferenceNumber + " | lastName : " + lastName + buyerType + ", active: " + rows[0].active + ", update " + isEdit + " buyerMethod: " + buyerMethod);
             else {
-               await markAPITestPassed(url + " api success ByrRN: " + builderBuyerReferenceNumber + " | CRN: " + builderCommunityReferenceNumber + " | LRN: " + builderLotReferenceNumber + " | FBRN: " + builderFloorplanReferenceNumber + " | errorMassage: " + response.data.errorMessage + " buyerMethod: " + buyerMethod);
+               await markAPITestPassed(url + " api success ByrRN: " + builderBuyerReferenceNumber + " | CRN: " + builderCommunityReferenceNumber + " | LRN: " + builderLotReferenceNumber + " | FBRN: " + builderFloorplanReferenceNumber + " | lastName : " + lastName + buyerType + " buyerMethod: " + buyerMethod);
             }
             consoleLog("CRN: " + builderCommunityReferenceNumber)
             consoleLog("FBRN: " + builderFloorplanReferenceNumber)
             consoleLog("LRN: " + builderLotReferenceNumber)
             consoleLog("ByrRN: " + builderBuyerReferenceNumber);
+            consoleLog("BuyerlastName : " + lastName + buyerType)
 
          } else {
             //consoleError("buyer() response: " + stringify(response))

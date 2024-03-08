@@ -12,7 +12,7 @@ Feature: HDS-API Test Suite on HDS-QA
             | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN                             | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
     # Given I am logged in to HDS as a Admin
 
-    @api @uatapi @Community @Community @wip
+    @api @uatapi @Community @Community @wip1
     Scenario Outline: API_02_Create_a_community_using_hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -27,7 +27,7 @@ Feature: HDS-API Test Suite on HDS-QA
         Then validate Community Ready for Buyers Status is set to Not Ready
         Then set community Ready for Buyers Status yes and save
 
-    @api @uatapi @Community @updateCommunity @wip
+    @api @uatapi @Community @updateCommunity @wip1
     Scenario Outline: API_03_Update_Community_Modify_a_community_name
 
         # community name in existing community
@@ -43,7 +43,7 @@ Feature: HDS-API Test Suite on HDS-QA
         Then validate the details of the modified community
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip
+    @api @uatapi @buyer @buyerOneFpBRN @wip1
     Scenario Outline: API_04_Create_a_Buyer_with_Type__Spec_Home_Buyer_on_a_Floorplan-BRN
 
         #create a floorplan
@@ -125,7 +125,7 @@ Feature: HDS-API Test Suite on HDS-QA
 
     @api @uatapi @floorplan @wip
     Scenario Outline: API_6.1_Modify_Floorplan_name_and_Square_Footage_of_a_floorplan
-       
+
         # Create Floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -145,7 +145,7 @@ Feature: HDS-API Test Suite on HDS-QA
     # #Precondition: The lot has a floorplan assigned, as it has been used by a job which was cancelled.
     @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_07_Remove_a_floorplan_from_the_lot_Cancel_a_buyer_of_a_community
-    
+
         ## create a floorplan
         Given create a floorplan for open community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -298,11 +298,11 @@ Feature: HDS-API Test Suite on HDS-QA
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'Comm apitest' community dropdown list
-        Then Open the Buyer details page and floorplan BRN
+        Then Open the Buyer page to validate the details
 
     @api @uatapi @buyer @buyerOnActiveLot @wip
     Scenario Outline: API_11_Attempt_to_create_a_new_buyer_on_a_lot_assigned_to_an_active_job
-        
+
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -326,7 +326,7 @@ Feature: HDS-API Test Suite on HDS-QA
 
     @api @uatapi @buyer @buyerNotReady @wip
     Scenario Outline: API_12_Attempt_to_create_a_buyer_on_community_not_ready_for_buyers
-       
+
         # create a buyer
         Given create a buyer on a floorplan BRN with Community Not Ready for Buyers
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -1005,7 +1005,7 @@ Feature: HDS-API Test Suite on HDS-QA
 # Scenario Outline: API_68_Attempt to change a floorplan on a job which has design selections
 
 #     ## Step-01 Create a buyer on a floorplan
-            ### create community
+### create community
 #     Given create a community using hds-api
 #         | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
 #         | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -1026,13 +1026,13 @@ Feature: HDS-API Test Suite on HDS-QA
 #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
 #         | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN231211_919                   | BFP                             |
 #     Then the floorplan api returns a response status 200
-#     
+#
 # create a lot
 #     Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
 #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName |
 #         | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | CRN231211_919 |
 #     Then the lot api returns a response status 200
-#     
+#
 # create a buyer
 #     Given create a buyer on the floorplan and lot with given attributes
 #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |

@@ -1453,7 +1453,7 @@ When(/^the Expand All Rooms button is clicked in the CW community details page$/
     await HomePage.clickingOnExpandAllRoomsBtn();
 })
 Then(/^all the rooms in the CW community details page are expanded$/, async function () {
-    await pauseBrowser(1500);
+    
     await HomePage.validateAllRoomsexpandedInCWDetails();
 })
 When(/^the collapse All button is clicked in the CW community details page$/, async function () {

@@ -356,7 +356,7 @@ module.exports = {
         }
     },
 
-    selectBytheIndex: async function (element, index, elementLabel = "") {
+    selectBytheIndex: async function (element, index = 0, elementLabel = "") {
         try {
             //await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
             //await expect(element).toBeEnabled();
@@ -835,7 +835,7 @@ module.exports = {
     async getWebElement(loc, replaceStr) {
         try {
             //loc = loc.replace('xx', replaceStr);
-            console.log("L838CC " + loc, replaceStr)
+           // console.log("L838CC " + loc, replaceStr)
             if (replaceStr)
                 return await $(`${loc.replace('xx', replaceStr)}`);
             else
@@ -1207,8 +1207,8 @@ module.exports = {
         await browser.setTimeout({ script: 30000 })
         await browser.waitUntil(
             async () => browser.executeAsync(
-            
-            async () => document.readyState === 'complete'),
+
+                async () => document.readyState === 'complete'),
             {
                 timeout: 1000, // 30 seconds
                 timeoutMsg: "page did not load in " + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE / 1000 + "seconds"

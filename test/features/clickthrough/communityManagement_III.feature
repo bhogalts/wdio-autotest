@@ -7,7 +7,7 @@ Feature: HDS Community_Management_III Test-Suite
 		Given I am logged in to HDS as a Admin
 
 	#CM - Open - Floor Plans  -  - Flooring Take off
-	@tc:2225 @clickthrough @communityManagement @wip1
+	@tc:2225 @clickthrough @communityManagement @wip
 	Scenario Outline: CM_III_01_Verify_Community_FloorPlan_Flooring_TakeOffs_page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -35,7 +35,7 @@ Feature: HDS Community_Management_III Test-Suite
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Edit Rule
-	@tc:2227 @clickthrough @communityManagement @wip1
+	@tc:2227 @clickthrough @communityManagement @wip
 	Scenario Outline: CM_III_03_Verify_Community_FloorPlan_FlooringTakeOffs_editRule
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -188,7 +188,7 @@ Feature: HDS Community_Management_III Test-Suite
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-	@tc:2234 @clickthrough @communityManagement @wip1
+	@tc:2234 @clickthrough @communityManagement @wip
 	Scenario Outline: CM_III_11.1_Verify_Community_CW_Floorplan_Structure_Page_Edit_Description_Save_All
 		# Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -219,8 +219,8 @@ Feature: HDS Community_Management_III Test-Suite
 
 	# #CM - Open - Floor Plans  -  - CW Structure - Expand All Rooms
 	# #149
-	@tc:2236 @clickthrough @bvt @communityManagement @wip1
-	Scenario Outline: CM_III_13_Verify_Community_FloorPlan_CW_Structure_Page_ExpandAllRooms
+	@tc:2236 @clickthrough @bvt @communityManagement @wip
+	Scenario Outline: CM_III_13_Verify_Community_FloorPlan_CW_Structure_Page_ExpandAllRooms_and_CollapseAllRooms
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -228,29 +228,32 @@ Feature: HDS Community_Management_III Test-Suite
 		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		And clicked Expand All Rooms button in the community CW structure page
 		Then all the rooms in the CW community structure page are expanded
-		Examples:
-			| Community_Name   |
-			| Westford 3s PH 2 |
-
-	# #CM - Open - Floor Plans  -  - CW Structure - Collapse All Rooms
-	# #129
-	@tc:2237 @clickthrough @communityManagement @wip1
-	Scenario Outline: CM_III_14_Verify_Community_FloorPlan_CW_Structure_Page_CollapseAllRooms
-		#Given HDS Home page is displayed
-		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
-		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
-		And clicked Expand All Rooms button in the community CW structure page
 		And the Collapse All button is clicked in the CW community structure page
 		Then all the rooms in the CW community structure page are collapsed
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
+
+	# merged with CM_III_13
+	# #CM - Open - Floor Plans  -  - CW Structure - Collapse All Rooms
+	# #129
+	# @tc:2237 @clickthrough @communityManagement @wip1
+	# Scenario Outline: CM_III_14_Verify_Community_FloorPlan_CW_Structure_Page_CollapseAllRooms
+	# 	#Given HDS Home page is displayed
+	# 	Given Communities page link under Community Management Menu is clicked
+	# 	When User opens community named <Community_Name>
+	# 	And User clicks on Floor Plan link under Community Management
+	# 	And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
+	# 	And clicked Expand All Rooms button in the community CW structure page
+	# 	And the Collapse All button is clicked in the CW community structure page
+	# 	Then all the rooms in the CW community structure page are collapsed
+	# 	Examples:
+	# 		| Community_Name   |
+	# 		| Westford 3s PH 2 |
 	#CM - Open - Floor Plans  -  - CW Details - Expand All Rooms
 	#164
 	@tc:2240 @clickthrough @communityManagement @wip1
-	Scenario Outline: CM_III_15_Verify_Community_FloorPlan_CW_Details_Page_ExpandAll
+	Scenario Outline: CM_III_15_Verify_Community_FloorPlan_CW_Details_Page_ExpandAll_and_CollpseAll_Rooms
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -258,25 +261,27 @@ Feature: HDS Community_Management_III Test-Suite
 		And the 'Details' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
 		And the Expand All Rooms button is clicked in the CW community details page
 		Then all the rooms in the CW community details page are expanded
-		Examples:
-			| Community_Name   |
-			| Westford 3s PH 2 |
-
-	#CM - Open - Floor Plans  -  - CW Details - Collapse All Rooms
-	#136
-	@tc:2241 @clickthrough @bvt @communityManagement @wip1
-	Scenario Outline: CM_III_16_Verify_Community_FloorPlan_CW_Details_Page_Collapse_All
-		#Given HDS Home page is displayed
-		Given Communities page link under Community Management Menu is clicked
-		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
-		And the 'Details' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
-		And the Expand All Rooms button is clicked in the CW community details page
 		And the collapse All button is clicked in the CW community details page
 		Then all the rooms in the CW community details page are collapsed
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
+
+# #CM - Open - Floor Plans  -  - CW Details - Collapse All Rooms
+# #136
+# @tc:2241 @clickthrough @bvt @communityManagement @wip1
+# Scenario Outline: CM_III_16_Verify_Community_FloorPlan_CW_Details_Page_Collapse_All
+# 	#Given HDS Home page is displayed
+# 	Given Communities page link under Community Management Menu is clicked
+# 	When User opens community named <Community_Name>
+# 	And User clicks on Floor Plan link under Community Management
+# 	And the 'Details' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+# 	And the Expand All Rooms button is clicked in the CW community details page
+# 	And the collapse All button is clicked in the CW community details page
+# 	Then all the rooms in the CW community details page are collapsed
+# 	Examples:
+# 		| Community_Name   |
+# 		| Westford 3s PH 2 |
 
 
 

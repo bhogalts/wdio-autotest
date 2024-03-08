@@ -5,9 +5,9 @@ Feature: HDS Administration Menu Test-Suite_II
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@tc:2013 @clickthrough @admin
+	@tc:2013 @clickthrough @admin @wip1
 	Scenario Outline: AM14_Verify_Admin_Design_Extras_Pages_Links_for_Flooring_and_CW(2)
-		# Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		Then <ServiceOffering> Design Extras page is loaded
 		Examples:
@@ -19,7 +19,7 @@ Feature: HDS Administration Menu Test-Suite_II
 	#Design Extras - Open
 	# 66
 	Scenario Outline: AM15_Verify_Admin_Design_Extras_Open_button_for_Flooring_and_CW(2)
-		# Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		When Open button is clicked for a randomly selected design Extra in <ServiceOffering> Design Extras list page
 		Then the design extra editor panel is displayed in the <ServiceOffering> design extra page
@@ -32,7 +32,7 @@ Feature: HDS Administration Menu Test-Suite_II
 	#68
 	@tc:2015 @clickthrough @admin
 	Scenario Outline: AM16_Verify_Admin_Design_Extras_New_Button_for_Flooring_and_CW(2)
-		# Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		When the New button is clicked in the subscriber Design Extra list page
 		Then the design extra editor panel is displayed in the <ServiceOffering> design extra page
