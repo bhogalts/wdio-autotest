@@ -754,12 +754,18 @@ export default {
     //  get CW19Bath2Area1() { return $("(//strong[@data-bind='text: Name'])[2]") },
     // get CW19Bath2Area1() { return $("(//strong[@data-bind='text: Name'])[3]") },
     get CW19Bath2Values_xx() { return ("(//input[@type='text'])[xx]") }, //xx= 2-22, no $ second area 43-60, 84 - 102
+    
+    get CWEntryExpandIcon() { return $("//span[normalize-space()='1 Entry']/preceding-sibling::span") },
+    get CW1EntryExpandAllowancesTextbox() { return $("//tbody/tr/td[2]/div[1]/child::input") },
+    
+
     get lnkDSFlooring() { return $("#_ctl0_body_lnk_dc__flooring_selector") },
     get quotesViewBtn() { return $("((//th[normalize-space()='Westford 3s PH 2'])[1]/parent::tr/following-sibling::tr/td/a)[1]") },
     get backButton() { return $("#backButton") },
     get searchIsLoadingDiv() { return $("div[data-bind='visible: IsLoading()']") },
     get inputDescTxtBox() { return $("input[placeholder='Description']") },
     
+
 
 
 }

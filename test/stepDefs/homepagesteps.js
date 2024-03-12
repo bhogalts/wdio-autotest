@@ -1414,8 +1414,21 @@ Given(/^clicked Entry room expand button in the community CW structure page$/, a
     await HomePage.clickOnRoomExpandBtn();
 })
 
-When(/^room description is modified with some dummy text and save the data clicking Save-All button$/, async function () {
-    await HomePage.editRommDesc();
+When(/^clicked Entry room expand button in the community CW Details page$/, async function () {
+    await HomePage.clickOnFirstRoomExpandBtn();
+})
+
+
+When(/^room description is modified with some dummy text$/, async function () {
+    await HomePage.editRoomDesc();
+})
+
+When(/^Allowance value is modified for the room$/, async function () {
+    await HomePage.editRoomAllowance();
+})
+
+Then(/^click on Save-All button to save the data and a success message appears successfully$/, async function () {
+    await HomePage.cmdSaveSuccess();
 })
 
 Then(/^the success message appears and the data is successfully saved$/, async function () {
@@ -1453,7 +1466,7 @@ When(/^the Expand All Rooms button is clicked in the CW community details page$/
     await HomePage.clickingOnExpandAllRoomsBtn();
 })
 Then(/^all the rooms in the CW community details page are expanded$/, async function () {
-    
+
     await HomePage.validateAllRoomsexpandedInCWDetails();
 })
 When(/^the collapse All button is clicked in the CW community details page$/, async function () {

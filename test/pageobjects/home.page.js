@@ -5150,8 +5150,13 @@ class HomePage extends BasePage {
     await waitAndClick(await commLocator.CWStructure2ndbtn, "CWStructureEntryRoom button")
     await waitForDisappear(await commLocator.LoadingGif);
   }
+  async clickOnFirstRoomExpandBtn() {
+    await waitAndClick(await commLocator.CWEntryExpandIcon, "CWDetailsEntryRoom button")
+    await waitForDisappear(await commLocator.LoadingGif);
+  }
 
-  async editRommDesc() {
+
+  async editRoomDesc() {
     //  await waitForDisappear(await homeLocators.LoadingGif);
     await pauseBrowser(1000)
     if (await (await commLocator.inputDescTxtBox).isDisplayed()) {
@@ -5171,6 +5176,24 @@ class HomePage extends BasePage {
     } else {
       await markAPITestFailed("room description textbox not displayed")
     }
+
+  }
+
+  async editRoomAllowance() {
+
+    await await homeLocators.isProcessingdiv.isDisplayed({ timeout: 2000 })
+    await waitForDisappear(await homeLocators.isProcessingdiv)
+
+    if (await await commLocator.CW1EntryExpandAllowancesTextbox.isDisplayed()) {
+
+      let allwanceVal = await getValueOfElement(await commLocator.CW1EntryExpandAllowancesTextbox)
+      consoleLog("5191L- " + allwanceVal)
+      allwanceVal = (allwanceVal > 0) ? 0 : 1;
+      await sendKeysSetValue(await commLocator.CW1EntryExpandAllowancesTextbox, allwanceVal);
+
+    }
+    else
+      await skiptheStep("CW1EntryExpandAllowancesTextbox not displayed")
 
   }
 
