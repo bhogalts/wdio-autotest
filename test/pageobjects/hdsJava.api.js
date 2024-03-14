@@ -1,5 +1,5 @@
 import { config } from '../../wdio.conf';
-import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeNotEmpty, expectToBeTrue, expectToContainText, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeNotEmpty, expectToBeTrue, expectToContainText, expectToContainTextFF, getDateCurrent, getDummyName, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
@@ -694,8 +694,8 @@ class Axiosj_API {
 
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
 
-            "firstName": "Home",
-            "lastName": "Buyerr4",
+            "firstName": getDummyName() + randomText(),
+            "lastName": randomText() + rows[0].userType,
             "email": buyerEmailID,
             "login": buyerEmailID,
             "phoneNumber": "919-801-4" + randnum,
@@ -762,7 +762,7 @@ class Axiosj_API {
 
          consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
 
-         consoleLog("buyerEmail: " + await getSharedStore("buyerEmailID"))
+         consoleLog("L765 buyerEmail: " + await getSharedStore("buyerEmailID"))
          const rows = dt.hashes()
 
          const callConfig = {
@@ -777,7 +777,10 @@ class Axiosj_API {
 
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
 
-            "email": buyerEmailID,//"viswanath.palutla+home.buyerr4@ilginc.com",
+            "email": buyerEmailID,
+            "firstName": "Nature Cruise",
+            "lastName": "Sheesham Forest " + rows[0].userType, // optional feild
+            "userType": rows[0].userType,
 
             "buyerInfo": {
                "builderGRID": "Toll Brothers",
@@ -794,7 +797,7 @@ class Axiosj_API {
                "flooringScenario": {
                   "designerEmail": "",
                   "comment": "",
-                  "scenarioName": "autoTestScenario " + randnum,
+                  "scenarioName": "autoTest flooring Scenario " + getDateCurrent() + "-"+ randnum,
                   "effectiveDate": "2023-10-06T14:14:00",
                   "effectiveDateType": "custom",
                   "alternateRoomSelections": [
@@ -810,8 +813,8 @@ class Axiosj_API {
          },
             callConfig
          )
-         //consoleError(url + " response: " + stringify(response))
 
+         //consoleError(url + " response: " + stringify(response))
          consoleError(url + " response: " + (response.status))
 
          if (response.status === 200) {
@@ -828,7 +831,7 @@ class Axiosj_API {
       }
       catch (error) {
 
-         
+
          consoleError(url + " error: " + (JSON.stringify(error)))
 
          await markAPITestFailed(url + " api " + JSON.stringify(error.message) + " | " + error["code"])
@@ -952,32 +955,34 @@ class Axiosj_API {
 
    async getUserDesignScenario(url, dt) {
       //// {{HDS_API_URL}}/hds/api/v1/user/119autotestan@sogetthis.com/design-scenario
-      const rows = dt.hashes()
-      let buyerEmail;
-
-      if (await getSharedStore("buyerEmailID")) {
-         buyerEmail = await getSharedStore("buyerEmailID")
-      } else
-         buyerEmail = rows[0].buyerEmail;
-      // throw new JAPIException("buyerEmailID-Not-Found")
-
-      const lotBuilderReferenceNumber = await getSharedStore("lotBuilderRefNumber") ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
-      const communityBuilderReferenceNumber = await getSharedStore("communityBuilderRefNum") ? await getSharedStore("communityNumber") : rows[0].communityBuilderReferenceNumber
-
-      const callConfig = {
-         data: {
-            "lotBuilderReferenceNumber": lotBuilderReferenceNumber,
-            "communityBuilderReferenceNumber": communityBuilderReferenceNumber,//"WBPEUP0000",
-            "builderRegion": rows[0].builderRegion, // "NVR",
-            "builderReference": rows[0].builderReference //"Toll Brothers"
-         },
-         headers: {
-            Authorization: await this.getauthorizeToken()
-         }
-      }
-
       try {
-         const response = await axios.get(authJConfig.jApiUrlPart + "user/" + buyerEmail + "/" + url,
+         const rows = dt.hashes()
+         let buyerEmail;
+
+         if (await getSharedStore("buyerEmailID")) {
+            buyerEmail = await getSharedStore("buyerEmailID")
+         } else
+            buyerEmail = rows[0].buyerEmail;
+         // throw new JAPIException("buyerEmailID-Not-Found")
+
+         const lotBuilderReferenceNumber = await getSharedStore("lotBuilderRefNumber") ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
+         const communityBuilderReferenceNumber = await getSharedStore("communityBuilderRefNum") ? await getSharedStore("communityNumber") : rows[0].communityBuilderReferenceNumber
+
+         const callConfig = {
+            data: {
+               "lotBuilderReferenceNumber": lotBuilderReferenceNumber,
+               "communityBuilderReferenceNumber": communityBuilderReferenceNumber,//"WBPEUP0000",
+               "builderRegion": rows[0].builderRegion, // "NVR",
+               "builderReference": rows[0].builderReference //"Toll Brothers"
+            },
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         }
+
+         url = "user/" + buyerEmail + "/" + url;
+
+         const response = await axios.get(authJConfig.jApiUrlPart + url,
             callConfig
          )
 
@@ -994,7 +999,9 @@ class Axiosj_API {
          consoleError(url + " res: " + stringify(error))
          await setSharedStore("apiResponseStatus", error.status)
 
-         //throw new JAPIException(JSON.stringify(error))
+         await markAPITestFailed(url + " api error: " + JSON.stringify(error))
+
+         throw new JAPIException(JSON.stringify(error))
       }
 
    }

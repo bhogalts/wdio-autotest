@@ -142,6 +142,8 @@ class AxiosAPI {
          )
 
          if (response.status && response.status == 200) {
+
+           // consoleLog(url + "response: " + stringify(response))
             await setSharedStore("commTitleSmall", commName)
             await setSharedStore("communityNamefp", commName)
             await setSharedStore("communityRefNum", commRefNum)
@@ -1455,9 +1457,9 @@ class AxiosAPI {
             consoleLog("apiResponseStatus: " + await getSharedStore("apiResponseStatus"))
 
             if (isEdit)
-               await markAPITestPassed(url + " api success ByrRN: " + builderBuyerReferenceNumber + " | CRN: " + builderCommunityReferenceNumber + " | LRN: " + builderLotReferenceNumber + " | FBRN: " + builderFloorplanReferenceNumber + " | lastName : " + lastName + buyerType + ", active: " + rows[0].active + ", update " + isEdit + " buyerMethod: " + buyerMethod);
+               await markAPITestPassed(url + " api success ByrRN: " + builderBuyerReferenceNumber + " | CRN: " + builderCommunityReferenceNumber + " | LRN: " + builderLotReferenceNumber + " | FBRN: " + builderFloorplanReferenceNumber + " | lastName : " + lastName + buyerType + " | active: " + rows[0].active + ", isUpdate " + isEdit + " buyerMethod: " + buyerMethod);
             else {
-               await markAPITestPassed(url + " api success ByrRN: " + builderBuyerReferenceNumber + " | CRN: " + builderCommunityReferenceNumber + " | LRN: " + builderLotReferenceNumber + " | FBRN: " + builderFloorplanReferenceNumber + " | lastName : " + lastName + buyerType + " buyerMethod: " + buyerMethod);
+               await markAPITestPassed(url + " api success ByrRN: " + builderBuyerReferenceNumber + " | CRN: " + builderCommunityReferenceNumber + " | LRN: " + builderLotReferenceNumber + " | FBRN: " + builderFloorplanReferenceNumber + " | lastName : " + lastName + buyerType + " | buyerMethod: " + buyerMethod);
             }
             consoleLog("CRN: " + builderCommunityReferenceNumber)
             consoleLog("FBRN: " + builderFloorplanReferenceNumber)
