@@ -5406,9 +5406,13 @@ class HomePage extends BasePage {
   }
 
   async searchProduct(product) {
+
     const prodName = await getSharedStore("HDS_product_name")
+
     if (!prodName) {
       product = product.replace(/^"(.+(?="$))"$/, '$1');
+
+      consoleLog("5415L product name: " + prodName)
       await this.searchCommunity(product)
     } else {
       await this.searchCommunity(prodName)
@@ -5670,8 +5674,9 @@ class HomePage extends BasePage {
     const totalOptions = str.length;
     const selectProductIndex = str.indexOf(vendor)
 
-    console.log("totalOptions str----- selectProductIndex " + totalOptions, selectProductIndex)
-
+    consoleLog("totalOptions str----- selectProductIndex " + totalOptions, selectProductIndex)
+    ///(//a[@title='Edit'])[11]
+    
     if (totalOptions == 2) {
       await markTestFailed("no product vendor available")
     } else if (totalOptions == selectProductIndex + 1) {

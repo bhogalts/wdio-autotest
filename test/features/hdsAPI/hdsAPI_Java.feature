@@ -151,7 +151,7 @@ Feature: HDS Java-APIs Test Suite
     # | 99920    | 927417       | PIM00033        |
 
     # {{HDS_API_URL}}/hds/api/v1/lot
-    @japi @jv @buyergp @wip 
+    @japi @jv @buyergp @wip
     Scenario Outline: JAPI_15_create_a_new_lot_for_a_community
         Given make a request to Lot api to create a new lot for a community
             | lotNumber | builderReferenceNumber |
@@ -163,7 +163,7 @@ Feature: HDS Java-APIs Test Suite
     Scenario Outline: JAPI_16_create_a_new_home_Buyer_on_a_lot
         Given make a request to User api to create a new buyer on the lot
             | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
-            | HomeBuyer | 2024-12-13 00:00:00  | LBRN202311222244    | 64690000        |
+            | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403182784      | 64690000        |
         Then the User api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario
@@ -175,16 +175,16 @@ Feature: HDS Java-APIs Test Suite
         Then the flooring-scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/cw-design-scenario
-    @japi @jv @buyergp @wip
+    @japi @jv @buyergp @wip1
     Scenario Outline: JAPI_18_create_a_new_cw-design-scenario_for_the_buyer
-        Given make a request to cw-design-scenario api to create a new flooring-scenario for the buyer
+        Given make a request to cw-design-scenario api to create a new CW-scenario for the buyer
             | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
             | HomeBuyer | 2024-12-13 00:00:00  | LBRN202312065062    | 64690000        |
         Then the cw-design-scenario api returns a response status 200
 
     # communityBuilderReferenceNumber ==communityNumber
     # {{HDS_API_URL}}/hds/api/v1/user/{{buyerEmail}}/design-scenario
-    @japi @jv @wip1
+    @japi @jv @wip
     Scenario Outline: JAPI_19_get_the_details_of_a_design-scenario_of_a_buyer
         Given make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer
             | lotBuilderReferenceNumber | communityBuilderReferenceNumber | builderRegion | builderReference | buyerEmail                  |
@@ -255,7 +255,7 @@ Feature: HDS Java-APIs Test Suite
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/diagrams
 
     @japi @wip
-    Scenario Outline: JAPI_27_get_Scenario_Rooms_of_a_scenario
+    Scenario Outline: JAPI_27_get_Scenario_Diagrams_of_a_scenario
         Given get Scenario diagrams of scenarioId <scenarioId>
         Then the Scenario diagrams api returns a response status 200
         Examples:

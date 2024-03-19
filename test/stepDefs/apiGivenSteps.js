@@ -33,6 +33,7 @@ Given(/^create a new community using hds-api$/, async function (dt) {
         await apiPage.newCommunity("community", dt);
 
 })
+
 Given(/^update community name in ([^"].+) community$/, async function (existingComm, dt) {
 
     if ((process.env.ENV).trim() == "UAT")
@@ -548,7 +549,7 @@ Given(/^make a request to flooring-scenario api to create a new flooring-scenari
 
 })
 
-Given(/^make a request to cw-design-scenario api to create a new flooring-scenario for the buyer$/, async function (dt) {
+Given(/^make a request to cw-design-scenario api to create a new CW-scenario for the buyer$/, async function (dt) {
 
     await jApiPage.createCWScenario('user/cw-design-scenario', dt)
 
@@ -597,5 +598,17 @@ Given(/^call (.+) CopyScenario api to validate-only copy a Design Scenario$/, as
         await apiPage.copyFlooringDesignScenario('flooringdesign/CopyScenario', dt)
     else
         await apiPage.copyCWdesignScenario('cwdesign/CopyScenario', dt)
+
+})
+
+Given(/^CWDesign Extras api is called to get the details of a designExtraId (.+)$/, async function (designExtraId) {
+
+    await jApiPage.getCWDesignExtras('CWDesign/DesignExtras', designExtraId)
+
+})
+
+Given(/^CWDesign Extras api is called to save the details$/, async function (dt) {
+
+    await jApiPage.saveCWDesignExtras('CWDesign/DesignExtras', dt)
 
 })

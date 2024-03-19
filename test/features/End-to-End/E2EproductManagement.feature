@@ -14,7 +14,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
 
 
     # Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW )
-    @E2EP @wip
+    @E2EP @wip1
     Scenario: EEP_02_Set_Product_As_a_Standard_Product_For_Flooring
         Given Communities page link under Community Management Menu is clicked
         When User search and opens a community named <Community_Name>
@@ -27,7 +27,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
             | e2ecopy        |
 
     # Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW )
-    @E2EP @wip
+    @E2EP @wip1
     Scenario: EEP_03_Set_Product_as_a_Standard_Product_For_CW
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
@@ -39,8 +39,8 @@ Feature: HDS Product_Management End-to-End Test-Suite
             | Community_Name |
             | e2ecopy        |
 
-    @E2EP @wip
-    Scenario: EEP_04_Add_a_Product_in_TakeOff_For_Flooring
+    @E2EP @wip1
+    Scenario: EEP_04_Add_a_Product_in_TakeOff_For_Flooring 
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
         When Floor Plan link under Community Management menu is clicked and open Flooring takeOffs page
@@ -49,7 +49,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
             | Community_Name |
             | e2ecopy        |
 
-    @E2EP @wip
+    @E2EP @wip1
     Scenario: EEP_05_Add_a_Product_in_TakeOff_For_CW
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
@@ -112,7 +112,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
         And User clicks on Standards Setup link under Community Management
         When Edit button for a product in Carpet is clicked
         Then Search Product modal is opened with Suitability and Category dropdown options are locked
-        Then select a "Flooring" product Vendor from the dropdown option other than added Standard product, a non HDS product
+        Then select a non HDS product "Flooring" product Vendor from the dropdown option other than added Standard product
         Then select a product color and enter NSI and Sell prices and Save Standards
         Examples:
             | Community_Name |
@@ -135,7 +135,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
         And User clicks on Standards Setup link under Community Management
         When CW tab is clicked and Community Standard setup page opens, click Edit button for first product
         # When Edit button for a CW product is clicked
-        Then select a "CW" product Vendor from the dropdown option other than added Standard product, a non HDS product
+        Then select a non HDS product "CW" product Vendor from the dropdown option other than added Standard product
         Then select a CW product color and Save Standards
         Examples:
             | Community_Name |

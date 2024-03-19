@@ -1291,6 +1291,7 @@ class CommunityMgmt extends BasePage {
 
     async clickEditProductFlrBtn() {
 
+       await waitForDisplay(await homeLocators.editProductsFlrTakeOffBtn)
         await waitAndClick(await homeLocators.editProductsFlrTakeOffBtn, "edit Products Flooring TakeOff button")
         const tan_teakPrdName = await getSharedStore("HDS_product_name")
 

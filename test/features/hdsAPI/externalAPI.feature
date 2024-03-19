@@ -58,8 +58,8 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on the floorplan and lot with given attributes
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName         | lastName  | address | active | designCompleteByDate     | salesContractDate        | type            |
-            | BLD0003                | NVR                    | CRN240209_134                   | LRN_stored_value          | BFP_stored_value                | BYR                         | xxSpec Home Buyer | ByrSHB |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
+            | BLD0003                | NVR                    | CRN240209_134                   | LRN_stored_value          | BFP_stored_value                | BYR                         | xxbyr f24 | 24h5 SHB |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
         Then the buyer api returns a response status 200
         # ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
@@ -70,7 +70,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
 
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03.2_Modify_a_Buyer_From_Spec_Home_Buyer_to_Spec_Home
         # update a buyer
         Given call buyer api to update a buyer name, address and buyer_type
@@ -84,7 +84,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then Open the Buyer page to validate the details
         Then validate buyer type on the buyer details page
 
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03.3_Modify_a_Buyer_From_Spec_Home_Buyer_to_Spec_Home
         # update a buyer
         Given call buyer api to update a buyer name, address and buyer_type
@@ -344,12 +344,12 @@ Feature: HDS APIs Test Suite for Toll Brothers
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | BYRMH       |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | BYRMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
 
         Given create a new buyer on a lot assigned to an active job
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | ByrMH       |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer is not created and api returns an error message
 
 

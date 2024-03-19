@@ -143,7 +143,7 @@ class AxiosAPI {
 
          if (response.status && response.status == 200) {
 
-           // consoleLog(url + "response: " + stringify(response))
+            // consoleLog(url + "response: " + stringify(response))
             await setSharedStore("commTitleSmall", commName)
             await setSharedStore("communityNamefp", commName)
             await setSharedStore("communityRefNum", commRefNum)
@@ -256,7 +256,7 @@ class AxiosAPI {
          const communityName = rows[0].communityName + ' edt_' + randomNum(100)
          const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
          const builderRegionReference = rows[0].builderRegionReference // NC
-         const builderCommunityReferenceNumber = rows[0].storedCommunityCRN;
+         const builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber;
 
          return await this.modifyCommunity(url, builderReferenceNumber, builderRegionReference, communityName, builderCommunityReferenceNumber, 'existing');
 
@@ -288,7 +288,7 @@ class AxiosAPI {
 
          await setSharedStore("apiResponseStatus", response.status);
          await setSharedStore("commTitleSmall", communityName)
-         await setSharedStore("communityRefNum", builderCommunityReferenceNumber)
+        // await setSharedStore("communityRefNum", builderCommunityReferenceNumber) // not required
 
          if (existingComm == "nonexisting")
             await expectStatusContains(response.data.errorMessage, "Unable to find HDS Subscriber/Builder");

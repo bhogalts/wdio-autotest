@@ -227,7 +227,7 @@ Then(/^Search Product modal is opened with Suitability and Category dropdown opt
   await homePage.validateSuitabilitynCatIsDisabled();
 })
 
-Then(/^select a (.+) product Vendor from the dropdown option other than added Standard product, a non HDS product$/, async (product) => {
+Then(/^select a non HDS product (.+) Vendor from the dropdown option other than added Standard product$/, async (product) => {
   await homePage.selectNonHDSVendor(product)
 })
 
