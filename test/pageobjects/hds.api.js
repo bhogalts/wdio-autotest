@@ -1,5 +1,5 @@
 import { config } from '../../wdio.conf';
-import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeFalse, expectToBeTrue, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
@@ -288,7 +288,7 @@ class AxiosAPI {
 
          await setSharedStore("apiResponseStatus", response.status);
          await setSharedStore("commTitleSmall", communityName)
-        // await setSharedStore("communityRefNum", builderCommunityReferenceNumber) // not required
+         // await setSharedStore("communityRefNum", builderCommunityReferenceNumber) // not required
 
          if (existingComm == "nonexisting")
             await expectStatusContains(response.data.errorMessage, "Unable to find HDS Subscriber/Builder");
@@ -2531,9 +2531,139 @@ class AxiosAPI {
       }
    }
 
+   async getCWDesignExtras(url = 'CWDesign/DesignExtras', DesignAreaId) {
+      /// GET /hds/api/v2/CWDesign/DesignExtras?DesignAreaId=129585
+
+      try {
+
+         const response = await axios.get(config.v2apiEndPoint + url + "?DesignAreaId=" + DesignAreaId, {
+
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+
+         }
+      }
+      catch (error) {
+         consoleError(url + " res: " + stringify(error))
+         //consoleError("res.config: " + stringify(error.response.config))
+         // consoleError("error.data: " + stringify(error))
+
+         throw new APIException(JSON.stringify(error.data))
+
+      }
+
+   }
+
+   async validateGetCWDesignExtras(url = 'CWDesign/DesignExtras', DesignAreaId, dt) {
+      /// GET /hds/api/v2/CWDesign/DesignExtras?DesignAreaId=129585
+
+      // try {
+
+      const rows = dt.hashes()
+
+      const response = await axios.get(config.v2apiEndPoint + url + "?DesignAreaId=" + rows[0].DesignAreaID, {
+
+         headers: {
+            Authorization: await this.getauthorizeToken()
+         }
+      })
+
+      if (response.status == 200) {
+         await setSharedStore("apiResponseStatus", response.status)
+         await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+         consoleLog("2556L rows[0].designExtraHistoryID " + rows[0].designExtraHistoryID)
+         // Access the isSelected value for designExtraHistoryID 10032
+         await this.validateDesignAreaSelected(response, rows);
+
+      }
+      // } catch (error) {
+      //    consoleError(url + " res: " + stringify(error))
+      //    //consoleError("res.config: " + stringify(error.response.config))
+      //   // consoleError("error.data: " + stringify(error))
+
+      //    throw new APIException(JSON.stringify(error.data))
+
+      // }
+
+   }
+
+
+   async saveCWDesignExtras(url = 'CWDesign/DesignExtras', dt) {
+
+      try {
+
+         const rows = dt.hashes()
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+         let selected = false;
+         if (rows[0].isSelected === "select")
+            selected = true
+
+         const response = await axios.post(config.v2apiEndPoint + url, {
+            "designId": rows[0].scenarioID, //102022,
+            "designExtras": [{
+               "designExtraHistoryID": rows[0].designExtraHistoryID,
+               "designAreaID": rows[0].designAreaID,//,
+               "isSelected": selected //true
+            }]
+         },
+            callConfig
+         )
+         //consoleError(url + " response: " + stringify(response))
+
+         consoleError(url + " response: " + stringify(response))
+
+         if (response.status === 200) {
+            consoleError(url + " reponse.data: " + JSON.stringify(response.data))
+            await setSharedStore("scenarioId", JSON.stringify(response.data))
+
+            await markAPITestPassed(url + " api success response " + response.data)
+
+         }
+         else {
+            await markAPITestFailed(url + " api success response " + response.data)
+         }
+
+      } catch (error) {
+
+         consoleError("err000- : " + stringify(error))
+
+         //    error = JSON.parse(JSON.stringify(error))
+
+         //   // consoleError("error.res: " + JSON.stringify(error))
+
+         //   // await markAPITestFailed(url + " api error " + error.status + " " + JSON.stringify(error.message) + " | error-code: " + error["code"])
+         //    await setSharedStore("apiResponseStatus", error.status)
+
+         //    throw new APIException(JSON.stringify(error))
+      }
+   }
+
+   async validateDesignAreaSelected(response, rows) {
+      const isSelectedValue = (response.data).designExtras.find(item => item.designExtraHistoryID === parseInt(rows[0].designExtraHistoryID))?.isSelected;
+
+      consoleLog(rows[0].isSelected + " 2554L isSelectedValue: " + isSelectedValue);
+      //  consoleLog(url + " res.data: " + JSON.stringify(response.data))
+      if (rows[0].isSelected === 'select')
+         await expectToBeTrue(isSelectedValue, "isSelectedValue");
+
+      else
+         await expectToBeFalse(isSelectedValue, "isSelectedValue");
+   }
 
    /// end of the class
 }
 export default new AxiosAPI();
+
 
 

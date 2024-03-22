@@ -81,10 +81,16 @@ Then(/^validate scenario Rooms of scenarioId (.+)$/, async function (scenarioId)
 Then(/^validate the details of the new CW-design$/, async function () {
 
   await jApiPage.CW_validateCWdesign('cw/design')
-  
+
 })
 
 Then(/^the Job_updateCosts API is run to update the cost of CW scenario (.+) with current product cost$/, async function (sceId) {
 
   await apiPage.Job_updadeCosts("Job/updateCosts", sceId)
+})
+
+Then(/^CWDesign Extras api is called to validate if DesignAreaId (.+) is (.+)ed$/, async function (DesignAreaId, isSelected, dt) {
+
+  await apiPage.validateGetCWDesignExtras('CWDesign/DesignExtras', dt)
+
 })

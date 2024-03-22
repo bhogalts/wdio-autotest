@@ -7,9 +7,9 @@ Feature: HDS Community_Management_III Test-Suite
 		Given I am logged in to HDS as a Admin
 
 	#CM - Open - Floor Plans  -  - Flooring Take off
-	@tc:2225 @clickthrough @communityManagement @wip
+	@tc:2225 @clickthrough @communityManagement @wip1
 	Scenario Outline: CM_III_01_Verify_Community_FloorPlan_Flooring_TakeOffs_page
-		#Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
@@ -20,9 +20,9 @@ Feature: HDS Community_Management_III Test-Suite
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Allowance Comparison
-	@tc:2226 @clickthrough @bvt @communityManagement
+	@tc:2226 @clickthrough @bvt @communityManagement @wip1
 	Scenario Outline: CM_III_02_Verify_Community_FloorPlan_FlooringTakeOffs_AllowanceComparison
-		#Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
@@ -35,9 +35,9 @@ Feature: HDS Community_Management_III Test-Suite
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Edit Rule
-	@tc:2227 @clickthrough @communityManagement @wip
+	@tc:2227 @clickthrough @communityManagement @wip1
 	Scenario Outline: CM_III_03_Verify_Community_FloorPlan_FlooringTakeOffs_editRule
-		#Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
@@ -50,9 +50,9 @@ Feature: HDS Community_Management_III Test-Suite
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Add Takeoff
-	@tc:2228 @clickthrough @communityManagement
+	@tc:2228 @clickthrough @communityManagement @wip1
 	Scenario Outline: CM_III_04_Verify_Community_FloorPlan_FlooringTakeOffs_Add_TakeOff
-		#Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management

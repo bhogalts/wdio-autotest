@@ -3655,15 +3655,12 @@ class HomePage extends BasePage {
 
   }
 
-
   async setValueToCommunitiesSearchBox(communityName = "Westford 3s PH 2") {
 
     if (!(await urlContainStr("dm__standard_product_editor"))) {
-
       const strComm = await getSharedStore("commTitleSmall")
-
-      //consoleLog('commTitleSmall: ' + strComm);
-
+      consoleLog('3662L commTitleSmall: ' + strComm);
+      
       if (strComm)
         await sendKeys(await this.searchBox, strComm, "communityName");
       else {
@@ -3677,17 +3674,21 @@ class HomePage extends BasePage {
       if (strComm)
         await expectToBeDisplayed(await $(`//td[normalize-space()='${strComm}']`), strComm)
 
-      if (communityName != "Westford 3s PH 2") {
-        const elmObj = await this.openButtonRandomly();
-        await waitAndClick(elmObj.webElm, "open button " + elmObj.randInt);
-      } else {
-        await waitAndClick(await homeLocators.openButton2, "open button");
-      }
+      await this.clicktheOpenButton(communityName);
 
       if (!strComm)
         await setSharedStore("commTitleSmall", await getTextOfElement(await homeLocators.commTitleSmall))
 
       await this.CWSuppressionDeactivate()
+    }
+  }
+
+  async clicktheOpenButton(communityName) {
+    if (communityName != "Westford 3s PH 2") {
+      const elmObj = await this.openButtonRandomly();
+      await waitAndClick(elmObj.webElm, "open button " + elmObj.randInt);
+    } else {
+      await waitAndClick(await homeLocators.openButton2, "open button");
     }
   }
 
@@ -5101,7 +5102,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnAlterntRmconfigBtn() {
-    await waitAndClick(await this.alterntRmconfigBtn, "alter config button");
+    await waitAndClick(await this.alterntRmconfigBtn, "Alternate Room Configurations button");
   }
 
   async clickingOnControlOptionInFlooringDD() {

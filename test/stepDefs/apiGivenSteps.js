@@ -601,14 +601,14 @@ Given(/^call (.+) CopyScenario api to validate-only copy a Design Scenario$/, as
 
 })
 
-Given(/^CWDesign Extras api is called to get the details of a designExtraId (.+)$/, async function (designExtraId) {
+Given(/^CWDesign Extras api is called to get the details of a DesignAreaId (.+)$/, async function (designExtraId) {
 
-    await jApiPage.getCWDesignExtras('CWDesign/DesignExtras', designExtraId)
+    await apiPage.getCWDesignExtras('CWDesign/DesignExtras', designExtraId)
 
 })
 
-Given(/^CWDesign Extras api is called to save the details$/, async function (dt) {
+Given(/^CWDesign Extras api is called to (.+) a DesignArea for the scenarioID$/, async function (isSelected, dt) {
 
-    await jApiPage.saveCWDesignExtras('CWDesign/DesignExtras', dt)
+    await apiPage.saveCWDesignExtras('CWDesign/DesignExtras', dt)
 
 })

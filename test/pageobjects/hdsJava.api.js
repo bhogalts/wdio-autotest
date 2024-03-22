@@ -409,7 +409,7 @@ class Axiosj_API {
          consoleError("error.response.data: " + stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status)
 
-         //throw new JAPIException(JSON.stringify(error.response.data))
+         throw new JAPIException(JSON.stringify(error.response.data))
 
       }
    }
@@ -485,7 +485,7 @@ class Axiosj_API {
          consoleError("res.status: " + stringify(error))
 
          await setSharedStore("apiResponseStatus", error.response.status)
-         // throw new JAPIException(JSON.stringify(error.response.data))
+         throw new JAPIException(JSON.stringify(error.response.data))
 
       }
    }
@@ -527,7 +527,7 @@ class Axiosj_API {
          consoleError("res.status: " + stringify(error))
 
          await setSharedStore("apiResponseStatus", error.response.status)
-         throw new JAPIException(stringify(error))
+         throw new JAPIException(stringify(error.response.data))
 
       }
    }
@@ -558,7 +558,7 @@ class Axiosj_API {
             //consoleError("japi response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response data: " + response.data)
+            await markAPITestPassed(url + " api response data: " + JSON.stringify(response.data))
          }
       }
 
@@ -610,7 +610,7 @@ class Axiosj_API {
       }
 
       catch (error) {
-         consoleError("res.status: " + JSON.stringify(error))
+         consoleError("error : " + JSON.stringify(error))
 
          await setSharedStore("apiResponseStatus", error.status)
          throw new JAPIException(JSON.stringify(error.message))
@@ -646,7 +646,7 @@ class Axiosj_API {
             "lotNumber": lotNum, // 1700479988
             "builderReferenceNumber": builderReferenceNumber, // WBPEUP01700479988  // lotBuilderRefNumber
             "communityLotTypeID": 6,
-            "builderCommunityReferenceNumber": "64690000",
+            "builderCommunityReferenceNumber": rows[0].builderCommunityReferenceNumber, //"64690000",
             "globalBuilderReference": "Toll Brothers",
             "globalBuilderRegion": "NVR"
 
@@ -654,7 +654,7 @@ class Axiosj_API {
             callConfig
          )
 
-         consoleError(url + " response data: " + JSON.stringify(response.data))
+         // consoleError(url + " response data: " + JSON.stringify(response.data))
 
          if (response.status === 200) {
             await setSharedStore("lotBuilderRefNumber", builderReferenceNumber)
@@ -663,15 +663,14 @@ class Axiosj_API {
          }
          else
             await markAPITestFailed(url + " api success response " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber)
-      }
+      } catch (err) {
+         consoleError(url + " error: " + stringify(err))
+         consoleError(url + " errors: " + JSON.stringify(err.status))
 
-      catch (error) {
-         //consoleError(url + " res.data: " + stringify(error))
-         error = JSON.parse(JSON.stringify(error))
+         err = JSON.parse(JSON.stringify(err))
 
-         await setSharedStore("apiResponseStatus", error.status)
-         throw new JAPIException(JSON.stringify(error.message))
-
+         await setSharedStore("apiResponseStatus", err.status)
+         throw new JAPIException(JSON.stringify(err))
       }
    }
 
@@ -727,7 +726,7 @@ class Axiosj_API {
             callConfig
          )
 
-         consoleError(url + " api response: " + stringify(response))
+         consoleError(url + " api response: " + JSON.stringify(response.data))
 
          //consoleError(url + " response: " + (response.status))
 
@@ -738,7 +737,7 @@ class Axiosj_API {
             await markAPITestPassed(url + " api success response " + response.status + " | hdsJobId: " + (response.data).hdsJobId + " | buyerEmailID: " + buyerEmailID)
          }
          else {
-            await markAPITestFailed(url + " api success response " + response.status + " | hdsJobId: " + (response.data).hdsJobId + " | buyerEmailID: " + buyerEmailID)
+            await markAPITestFailed(url + " api response " + response.status + " | hdsJobId: " + (response.data).hdsJobId + " | buyerEmailID: " + buyerEmailID)
          }
       }
 
@@ -752,7 +751,7 @@ class Axiosj_API {
 
          await setSharedStore("apiResponseStatus", JSON.stringify(error["status"]))
 
-         // throw new JAPIException(JSON.stringify(error.message))
+         throw new JAPIException(JSON.stringify(error.data))
 
       }
    }
@@ -823,7 +822,6 @@ class Axiosj_API {
             await setSharedStore("scenarioId", JSON.stringify(response.data).scenarioId)
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status + " | scenarioId: " + (response.data).scenarioId + " | buyerEmailID: " + buyerEmailID)
-
          }
          else {
             await markAPITestFailed(url + " api success response " + response.status + " | scenarioId: " + (response.data).scenarioId + " | buyerEmailID: " + buyerEmailID)
@@ -832,14 +830,13 @@ class Axiosj_API {
       }
       catch (error) {
 
-
          consoleError(url + " error: " + (JSON.stringify(error)))
 
          await markAPITestFailed(url + " api " + JSON.stringify(error.message) + " | " + error["code"])
 
          await setSharedStore("apiResponseStatus", 500)
 
-         throw new JAPIException(JSON.stringify(error.message))
+         throw new JAPIException(JSON.stringify(error))
       }
    }
 
@@ -1268,99 +1265,6 @@ class Axiosj_API {
       }
 
    }
-
-   async getCWDesignExtras(url = 'CWDesign/DesignExtras', designExtraId) {
-      /// GET /hds/api/v2/CWDesign/DesignExtras?DesignAreaId=129585
-
-      try {
-         const response = await axios.get(authJConfig.jApiUrlPart + url + "?designExtraId=" + designExtraId, {
-
-            headers: {
-               Authorization: await this.getauthorizeToken()
-            }
-         })
-
-         if (response.status == 200) {
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
-            consoleLog(url + " res.data: " + JSON.stringify(response.data))
-         }
-      }
-
-      catch (error) {
-         consoleError(url + " res: " + stringify(error.response))
-         //consoleError("res.config: " + stringify(error.response.config))
-         consoleError("error.data: " + stringify(error.response.data))
-
-         throw new JAPIException(JSON.stringify(error.response.data))
-
-      }
-
-   }
-
-   async saveCWDesignExtras(url = 'CWDesign/DesignExtras', dt) {
-
-      try {
-
-         // consoleLog(url + " call lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
-         // consoleLog(url + " call buyerEmailID: " + await getSharedStore("buyerEmailID"))
-         const rows = dt.hashes()
-
-         const callConfig = {
-            headers: {
-               Authorization: await this.getauthorizeToken()
-            }
-         };
-         const randnum = randomNum();
-
-         const response = await axios.post(authJConfig.jApiUrlPart + url, {
-            "designId": 102022,
-            "designExtras": [{
-               "designExtraHistoryID": 10203,
-               "designAreaID": 129585,
-               "isSelected": true
-            }, {
-               "designExtraHistoryID": 10204,
-               "designAreaID": 129585,
-               "isSelected": true
-            }
-            ]
-         },
-            callConfig
-         )
-         //consoleError(url + " response: " + stringify(response))
-
-         consoleError(url + " response: " + (response.status))
-
-         if (response.status === 200) {
-            consoleError(url + " reponse.data: " + JSON.stringify(response.data))
-            await setSharedStore("scenarioId", JSON.stringify(response.data).scenarioId)
-            await setSharedStore("apiResponseStatus", response.status)
-            await setSharedStore("communityNummber", communityNumber)
-            await setSharedStore("buyerEmailID", buyerEmailID)
-            await markAPITestPassed(url + " api success response " + response.status + "  | scenarioId: " + (response.data).scenarioId + " | buyerEmailID: " + buyerEmailID)
-
-         }
-         else {
-            await markAPITestFailed(url + " api success response " + response.status + " | scenarioId: " + (response.data).scenarioId)
-         }
-
-      }
-      catch (error) {
-
-         // consoleError("err000- : " + stringify(error))
-
-         error = JSON.parse(JSON.stringify(error))
-
-         consoleError("error.res: " + JSON.stringify(error))
-
-         await markAPITestFailed(url + " api error " + error.status + " " + JSON.stringify(error.message) + " | error-code: " + error["code"])
-         await setSharedStore("apiResponseStatus", error.status)
-
-         throw new JAPIException(JSON.stringify(error))
-      }
-   }
-
 
    /// end of the class
 }
