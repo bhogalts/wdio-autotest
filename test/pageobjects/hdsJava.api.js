@@ -632,7 +632,7 @@ class Axiosj_API {
          };
 
          const lotNum = getDateCurrent() + randomNum(10000, 1000)
-         const builderReferenceNumber = rows[0].builderReferenceNumber + lotNum;
+         const lotBuilderReferenceNumber  = rows[0].lotBuilderReferenceNumber  + lotNum;
 
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
 
@@ -644,9 +644,9 @@ class Axiosj_API {
                "country": "USA"
             },
             "lotNumber": lotNum, // 1700479988
-            "builderReferenceNumber": builderReferenceNumber, // WBPEUP01700479988  // lotBuilderRefNumber
+            "lotBuilderReferenceNumber ": lotBuilderReferenceNumber , // WBPEUP01700479988  // lotBuilderRefNumber
             "communityLotTypeID": 6,
-            "builderCommunityReferenceNumber": rows[0].builderCommunityReferenceNumber, //"64690000",
+            "communityBuilderReferenceNumber ": rows[0].communityBuilderReferenceNumber , //"64690000",
             "globalBuilderReference": "Toll Brothers",
             "globalBuilderRegion": "NVR"
 
@@ -950,7 +950,7 @@ class Axiosj_API {
       catch (error) {
          consoleError("res.status: " + stringify(error))
          await setSharedStore("apiResponseStatus", error.status)
-         // throw new JAPIException(JSON.stringify(error.response.data))
+         throw new JAPIException(JSON.stringify(error.response.data))
       }
    }
 

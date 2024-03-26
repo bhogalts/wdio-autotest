@@ -154,8 +154,8 @@ Feature: HDS Java-APIs Test Suite
     @japi @jv @buyergp @wip1
     Scenario Outline: JAPI_15_create_a_new_lot_for_a_community
         Given make a request to Lot api to create a new lot for a community
-            | lotNumber | builderReferenceNumber | builderCommunityReferenceNumber |
-            | LOT       | LBRN                   | 64690000                        |
+            | lotNumber | lotBuilderReferenceNumber | communityBuilderReferenceNumber |
+            | LOT       | LBRN                      | 64690000                        |
         Then the Lot api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user

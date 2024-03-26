@@ -59,7 +59,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then open new apitest community created using hds-api
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03_Create_a_buyer_on_a_Floorplan-BRN
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -306,7 +306,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
 
-    @api @uatapi @buyer @reuseLotFP @wip1
+    @api @uatapi @buyer @reuseLotFP @wip
     Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_with_new_floorplan_and_use_the_lot_from_the_cancelled_job
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -356,7 +356,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         When search the buyer using 'Comm apitest' community dropdown list
         Then Open the Buyer page to validate the details
 
-    @api @uatapi @buyer @buyerOnActiveLot @wip1
+    @api @uatapi @buyer @buyerOnActiveLot @wip
     Scenario Outline: API_10_Attempt_to_create_a_new_buyer_on_a_lot_assigned_to_an_active_job
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -477,7 +477,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Given Add a new builderFloorplanReferenceNumber BRN to an existing floorplan
             | builderReferenceNumber | builderRegionReference | planNumber | planName  | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | Taylor Morrison        | NC                     | PNo0410014 | PNm041400 | 1400          | CRN2023050235                   | BFP050201400                    |
-        Then the floorplan api returns a response status 200
+        Then the floorplan API returns response status 200 to existing-floorplan
 
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -528,7 +528,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # CRN2023042512     # LRN2023042570    # BYR2023042592    # BFP20230425281    # BFP20230425362
     # BFP20230425731 (used) CRN2023081691
-    @api @uatapi @communityUpdate @wip1
+    @api @uatapi @communityUpdate @wip
     Scenario Outline: API_26_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
@@ -1157,4 +1157,58 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then the Job_updateCosts API is run to update the cost of CW scenario 124741 with current product cost
         Then the Job_updateCosts api returns a response status 200
         Then validate the recalculated cost of the cw design scenario with JobId 124741
+
+    ##### GET /hds/api/v2/CWDesign/DesignExtras?DesignAreaId=129585
+    @api @uatapi @buyer @floorplan @wip1
+    Scenario Outline: API_73_Get_Design_Extras_for_a_CW_Design_ScenarioID
+        Given CWDesign Extras api is called to get the details of a Design_Area <designAreaId>
+        Then the CWDesign_designExtras api returns a response status 200 to <designAreaId>
+        Examples:
+            | designAreaId |
+            | 158662       |
+
+    ###/hds/api/v2/CWDesign/DesignExtras
+    @api @uatapi @buyer @floorplan @wip1
+    Scenario Outline: API_74_select_a_DesignExtra_for_a_CW_Design_ScenarioID
+        Given CWDesign Extras api is called to <isSelected> a Design_Area for the scenarioID
+            | designAreaID | scenarioID | designExtraHistoryID |
+            | 158662       | 107663     | 10032                |
+        Then the CWDesign_designExtras API returns a response status 200 to <designAreaID>
+
+        Then CWDesign Extras api is called to validate if Design_Area <designAreaID> is <isSelected>ed
+            | designAreaID | scenarioID | designExtraHistoryID |
+            | 158662       | 107663     | 10032                |
+        Examples:
+            | designAreaID | isSelected |
+            | 158662       | select     |
+
+    ###/hds/api/v2/CWDesign/DesignExtras
+    @api @uatapi @buyer @floorplan @wip1
+    Scenario Outline: API_75_unselect_a_DesignExtra_for_a_CW_Design_ScenarioID
+        Given CWDesign Extras api is called to <isSelected> a Design_Area for the scenarioID
+            | designAreaID | scenarioID | designExtraHistoryID |
+            | 158662       | 107663     | 10032                |
+        Then the CWDesign_designExtras API returns a response status 200 to <designAreaID>
+
+        Then CWDesign Extras api is called to validate if Design_Area <designAreaID> is <isSelected>ed
+            | designAreaID | scenarioID | designExtraHistoryID |
+            | 158662       | 107663     | 10032                |
+        Examples:
+            | designAreaID | isSelected |
+            | 158662       | unselect   |
+
+    ###/hds/api/v2/CWDesign/DesignExtras
+    @api @uatapi @buyer @floorplan @wip1
+    Scenario Outline: API_76_select_two_DesignExtras_for_a_CW_Design_ScenarioID
+        Given CWDesign Extras api is called to <isSelected> Design_Areas for the scenarioID
+            | designAreaID | scenarioID | designExtraHistoryID | designExtraHistoryID_2 |
+            | 158662       | 107663     | 10032                | 10033                  |
+        Then the CWDesign_designExtras API returns a response status 200 to <designAreaID>
+
+        Then CWDesign Extras api is called to validate if Design_Area <designAreaID> is <isSelected>ed
+            | designAreaID | scenarioID | designExtraHistoryID |
+            | 158662       | 107663     | 10032                |
+        Examples:
+            | designAreaID | isSelected |
+            | 158662       | select     |
 
