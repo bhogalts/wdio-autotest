@@ -447,10 +447,8 @@ class Axiosj_API {
       return response;
    }
 
-
    async addScenarioProspect(url, dt) {
 
-      //consoleError('author-- ' + await this.getauthorizeToken());
       try {
 
          const rows = dt.hashes()
@@ -461,10 +459,8 @@ class Axiosj_API {
             }
          };
 
-         // consoleError("authToken : " + authToken)
-
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
-            "builderReference": rows[0].builderReference, // Toll Brohers
+            "builderReference": rows[0].builderReference, // Toll Brothers
             "builderRegionReference": rows[0].builderRegionReference, // NVR
             "communityReferenceNumber": rows[0].communityReferenceNumber,
             "buyerReferenceNumber": rows[0].buyerReferenceNumber,  // 
@@ -474,7 +470,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            //consoleError("japi response: " + stringify(response))
+            consoleError("japi response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status)
@@ -482,7 +478,7 @@ class Axiosj_API {
       }
 
       catch (error) {
-         consoleError("res.status: " + stringify(error))
+         consoleError(url + " error: " + stringify(error))
 
          await setSharedStore("apiResponseStatus", error.response.status)
          throw new JAPIException(JSON.stringify(error.response.data))
@@ -632,7 +628,7 @@ class Axiosj_API {
          };
 
          const lotNum = getDateCurrent() + randomNum(10000, 1000)
-         const lotBuilderReferenceNumber  = rows[0].lotBuilderReferenceNumber  + lotNum;
+         const lotBuilderReferenceNumber = rows[0].lotBuilderReferenceNumber + lotNum;
 
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
 
@@ -644,11 +640,11 @@ class Axiosj_API {
                "country": "USA"
             },
             "lotNumber": lotNum, // 1700479988
-            "lotBuilderReferenceNumber ": lotBuilderReferenceNumber , // WBPEUP01700479988  // lotBuilderRefNumber
+            "lotBuilderReferenceNumber": lotBuilderReferenceNumber, // WBPEUP01700479988
             "communityLotTypeID": 6,
-            "communityBuilderReferenceNumber ": rows[0].communityBuilderReferenceNumber , //"64690000",
-            "globalBuilderReference": "Toll Brothers",
-            "globalBuilderRegion": "NVR"
+            "communityBuilderReferenceNumber": rows[0].communityBuilderReferenceNumber, //"64690000",
+            "globalBuilderReference": rows[0].globalBuilderReference, //"Toll Brothers",
+            "globalBuilderRegion": rows[0].globalBuilderRegion //"NVR"
 
          },
             callConfig
@@ -657,7 +653,7 @@ class Axiosj_API {
          // consoleError(url + " response data: " + JSON.stringify(response.data))
 
          if (response.status === 200) {
-            await setSharedStore("lotBuilderRefNumber", builderReferenceNumber)
+            await setSharedStore("lotBuilderRefNumber", lotBuilderReferenceNumber)
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber)
          }
@@ -665,12 +661,12 @@ class Axiosj_API {
             await markAPITestFailed(url + " api success response " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber)
       } catch (err) {
          consoleError(url + " error: " + stringify(err))
-         consoleError(url + " errors: " + JSON.stringify(err.status))
+         consoleError(url + " errors message: " + JSON.stringify(err.message))
 
          err = JSON.parse(JSON.stringify(err))
 
          await setSharedStore("apiResponseStatus", err.status)
-         throw new JAPIException(JSON.stringify(err))
+         throw new JAPIException(JSON.stringify(err.message))
       }
    }
 
@@ -689,7 +685,7 @@ class Axiosj_API {
          const randnum = randomNum();
          const buyerEmailID = randnum + "autotestan@sogetthis.com"
 
-         const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderRefNumber;
+         const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
 
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
 
@@ -710,8 +706,8 @@ class Axiosj_API {
             ],
             "role": rows[0].userType, //"HomeBuyer",
             "buyerInfo": {
-               "builderGRID": "Toll Brothers",
-               "builderRegion": "NVR",
+               "builderGRID": rows[0].globalBuilderReference,  //"Toll Brothers",
+               "builderRegion": rows[0].globalBuilderRegion, //"NVR",
                "designerEmail": "",
                "floorPlanNumber": "32Y44",
                "buyerInfoType": "Home Buyer",
@@ -773,7 +769,7 @@ class Axiosj_API {
          const randnum = randomNum();
 
          const buyerEmailID = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : randnum + "autotestan@sogetthis.com";
-         const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderRefNumber;
+         const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
 
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
 
@@ -783,8 +779,8 @@ class Axiosj_API {
             // "userType": rows[0].userType,  ///optional
 
             "buyerInfo": {
-               "builderGRID": "Toll Brothers",
-               "builderRegion": "NVR",
+               "builderGRID": rows[0].globalBuilderReference,  //"Toll Brothers",
+               "builderRegion": rows[0].globalBuilderRegion, //"NVR",
                "designerEmail": "",
                "floorPlanNumber": "32Y44",
                "buyerInfoType": "Home Buyer",
@@ -856,7 +852,7 @@ class Axiosj_API {
          const randnum = randomNum();
 
          const buyerEmailID = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : randnum + "autotestan@sogetthis.com";
-         const lotRefNo = await getSharedStore("lotBuilderRefNumber") ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderRefNumber;
+         const lotRefNo = await getSharedStore("lotBuilderRefNumber") ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
          const communityNumber = rows[0].communityNumber
          const response = await axios.post(authJConfig.jApiUrlPart + url, {
 
@@ -866,8 +862,8 @@ class Axiosj_API {
             // "userType": rows[0].userType,
 
             "buyerInfo": {
-               "builderGRID": "Toll Brothers",
-               "builderRegion": "NVR",
+               "builderGRID": rows[0].globalBuilderReference,  //"Toll Brothers",
+               "builderRegion": rows[0].globalBuilderRegion, //"NVR",
                "designerEmail": "",
                "floorPlanNumber": "32Y44",
                "buyerInfoType": "Home Buyer",

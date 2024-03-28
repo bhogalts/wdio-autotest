@@ -151,35 +151,35 @@ Feature: HDS Java-APIs Test Suite
     # | 99920    | 927417       | PIM00033        |
 
     # {{HDS_API_URL}}/hds/api/v1/lot
-    @japi @jv @buyergp @wip1
+    @japi @jv @buyergp @wip
     Scenario Outline: JAPI_15_create_a_new_lot_for_a_community
         Given make a request to Lot api to create a new lot for a community
-            | lotNumber | lotBuilderReferenceNumber | communityBuilderReferenceNumber |
-            | LOT       | LBRN                      | 64690000                        |
+            | globalBuilderReference | globalBuilderRegion | lotNumber | lotBuilderReferenceNumber | communityBuilderReferenceNumber |
+            | BLD0003                | NVR                 | LOT       | LBRN                      | 64690000                        |
         Then the Lot api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user
     @japi @jv @buyergp @wip
     Scenario Outline: JAPI_16_create_a_new_home_Buyer_on_a_lot
         Given make a request to User api to create a new buyer on the lot
-            | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
-            | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403182784      | 64690000        |
+            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber |
+            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | 64690000        |
         Then the User api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario
-    @japi @jv @buyergp @wip
+    @japi @jv @buyergp @wip1
     Scenario Outline: JAPI_17_create_a_new_flooring-scenario_for_the_buyer
         Given make a request to flooring-scenario api to create a new flooring-scenario for the buyer
-            | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
-            | HomeBuyer | 2024-12-13 00:00:00  | LBRN202311221756    | 64690000        |
+            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber |
+            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | 64690000        |
         Then the flooring-scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/cw-design-scenario
-    @japi @jv @buyergp @wip
+    @japi @jv @buyergp @wip1
     Scenario Outline: JAPI_18_create_a_new_cw-design-scenario_for_the_buyer
         Given make a request to cw-design-scenario api to create a new CW-scenario for the buyer
-            | userType  | designCompletionDate | lotBuilderRefNumber | communityNumber |
-            | HomeBuyer | 2024-12-13 00:00:00  | LBRN202312065062    | 64690000        |
+            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber |
+            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN202312065062          | 64690000        |
         Then the cw-design-scenario api returns a response status 200
 
     # communityBuilderReferenceNumber ==communityNumber
@@ -188,21 +188,21 @@ Feature: HDS Java-APIs Test Suite
     Scenario Outline: JAPI_19_get_the_details_of_a_design-scenario_of_a_buyer
         Given make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer
             | lotBuilderReferenceNumber | communityBuilderReferenceNumber | builderRegion | builderReference | buyerEmail                  |
-            | LBRN202311276106          | 64690000                        | NVR           | Toll Brothers    | 119autotestan@sogetthis.com |
+            | LBRN202311276106          | 64690000                        | NVR           | BLD0003          | 119autotestan@sogetthis.com |
         Then the user_buyerEmail_design-scenario api returns a response status 200
 
     # scenario/prospect
     @japi @jv @wip
-    Scenario Outline: JAPI_20_AddScenarioProspect_using_japi
+    Scenario Outline: JAPI_20_Add_Flooring-Scenario_Prospect_using_japi
         Given make a call to flooring-scenario_prospect api with given attributes
             | builderReference | builderRegionReference | communityReferenceNumber | buyerReferenceNumber        | scenarioName    |
-            | Toll Brothers    | NVR                    | 64690000                 | 976autotestan@sogetthis.com | auto scenario01 |
+            | BLD0003          | NVR                    | 64690000                 | 976autotestan@sogetthis.com | auto scenario01 |
         Then the scenario_prospect api returns a response status 200
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario
     ## scenario api
     @japi @jv @wip
-    Scenario Outline: JAPI_21_Add_Scenario_using_japi
+    Scenario Outline: JAPI_21_Add_a_new_Scenario_using_japi
         Given make a call to scenario api with given attributes to add a scenario
             | scenarioName    | srcScenarioId | userEmail                                 | doNotUseWHC |
             | autotest_410803 | 410803        | viswanath.palutla+home.buyerr6@ilginc.com | true        |
