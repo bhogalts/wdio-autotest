@@ -167,7 +167,7 @@ Feature: HDS Java-APIs Test Suite
         Then the User api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario
-    @japi @jv @buyergp @wip1
+    @japi @jv @buyergp @wip
     Scenario Outline: JAPI_17_create_a_new_flooring-scenario_for_the_buyer
         Given make a request to flooring-scenario api to create a new flooring-scenario for the buyer
             | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber |
@@ -175,7 +175,7 @@ Feature: HDS Java-APIs Test Suite
         Then the flooring-scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/cw-design-scenario
-    @japi @jv @buyergp @wip1
+    @japi @jv @buyergp @wip
     Scenario Outline: JAPI_18_create_a_new_cw-design-scenario_for_the_buyer
         Given make a request to cw-design-scenario api to create a new CW-scenario for the buyer
             | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber |
@@ -221,8 +221,8 @@ Feature: HDS Java-APIs Test Suite
     @japi @wip
     Scenario Outline: JAPI_23_Delete_a_Scenario_using_japi
         Given make a call to scenario api to Delete a scenario
-            | scenarioId | userEmail                                 |
-            | 410804     | viswanath.palutla+home.buyerr6@ilginc.com |
+            | scenarioId | userEmail                         |
+            | 424589     | perfuser1.performance@hotmail.com |
         Then the scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price

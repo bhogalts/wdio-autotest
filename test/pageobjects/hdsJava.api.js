@@ -926,20 +926,21 @@ class Axiosj_API {
          const rows = dt.hashes()
 
          const scenarioId = await getSharedStore("scenarioId") ? await getSharedStore("scenarioId") : rows[0].scenarioId;
+         const userEmail = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : rows[0].userEmail;
 
          const response = await axios.delete(authJConfig.jApiUrlPart + url + "/" + scenarioId, {
             headers: {
                Authorization: await this.getauthorizeToken()
             },
             data: {
-               "userEmail": rows[0].userEmail,
+               "userEmail": userEmail,
             }
          })
 
          if (response.status == 200) {
             //consoleError("japi response: " + stringify(response))
             await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api success response " + response.status)
+            await markAPITestPassed(url + " api success response " + JSON.stringify(response.data))
          }
       }
 
