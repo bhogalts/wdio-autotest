@@ -138,7 +138,7 @@ Feature: HDS Java-APIs Test Suite
     # | 99920    | 927417       | PIM00010        |
     # | 99920    | 927417       | PIM00033        |
 
-    @japi @wip
+    @japi @wip1
     Scenario Outline: JAPI_14_CW_Update_Design_with_a_installMethod_using_japi
         Given get a CW design details for a cw design_id <designId>
         Given make a call to CW_UpdateDesign api to update a CW design <designId> with designRoomId <designRoomId> and installedMethod <installedMethod>
@@ -160,7 +160,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/user
     @japi @jv @buyergp @wip
-    Scenario Outline: JAPI_16_create_a_new_home_Buyer_on_a_lot
+    Scenario Outline: JAPI_16_create_a_new_User_of_HomeBuyer_type_on_a_lot
         Given make a request to User api to create a new buyer on the lot
             | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber |
             | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | 64690000        |
@@ -188,46 +188,46 @@ Feature: HDS Java-APIs Test Suite
     Scenario Outline: JAPI_19_get_the_details_of_a_design-scenario_of_a_buyer
         Given make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer
             | lotBuilderReferenceNumber | communityBuilderReferenceNumber | builderRegion | builderReference | buyerEmail                  |
-            | LBRN202311276106          | 64690000                        | NVR           | BLD0003          | 119autotestan@sogetthis.com |
+            | LBRN2403284176            | 64690000                        | NVR           | BLD0003          | 734autotestan@sogetthis.com |
         Then the user_buyerEmail_design-scenario api returns a response status 200
 
     # scenario/prospect
-    @japi @jv @wip
+    @japi @jv @buyergp @wip
     Scenario Outline: JAPI_20_Add_Flooring-Scenario_Prospect_using_japi
         Given make a call to flooring-scenario_prospect api with given attributes
-            | builderReference | builderRegionReference | communityReferenceNumber | buyerReferenceNumber        | scenarioName    |
-            | BLD0003          | NVR                    | 64690000                 | 976autotestan@sogetthis.com | auto scenario01 |
+            | builderReference | builderRegionReference | communityReferenceNumber | buyerReferenceNumber        | scenarioName                        |
+            | BLD0003          | NVR                    | 64690000                 | 734autotestan@sogetthis.com | auto activeforEnvision flrScnenario |
         Then the scenario_prospect api returns a response status 200
 
-    ## {{HDS_API_URL}}/hds/api/v1/scenario
+    ## {{HDS_API_URL}}/hds/api/v1/scenario 410803
     ## scenario api
-    @japi @jv @wip
-    Scenario Outline: JAPI_21_Add_a_new_Scenario_using_japi
+    @japi @jv @buyergp @wip
+    Scenario Outline: JAPI_21_Add_a_New_Flooring_Scenario_using_japi
         Given make a call to scenario api with given attributes to add a scenario
-            | scenarioName    | srcScenarioId | userEmail                                 | doNotUseWHC |
-            | autotest_410803 | 410803        | viswanath.palutla+home.buyerr6@ilginc.com | true        |
+            | scenarioName    | srcScenarioId | userEmail                   | doNotUseWHC |
+            | autotest_410803 | 424595        | 734autotestan@sogetthis.com | true        |
         Then the scenario api returns a response status 200
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     ## scenario api
-    @japi @wip
-    Scenario Outline: JAPI_22_Update_a_Scenario_Name
+    @japi @buyergp @wip
+    Scenario Outline: JAPI_22_Update_a_Flooring_Scenario_Name
         Given make a call to scenario api modify a scenario with given attributes
-            | scenarioName         | scenarioId | userEmail                                 | doNotUseWHC |
-            | autotest_410803 edtd | 410804     | viswanath.palutla+home.buyerr6@ilginc.com | true        |
+            | scenarioName        | scenarioId | userEmail                   | doNotUseWHC |
+            | autotest_424595 edt | 424595     | 734autotestan@sogetthis.com | true        |
         Then the scenario api returns a response status 200
-
+    #//perfuser1.performance@hotmail.com
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     @japi @wip
-    Scenario Outline: JAPI_23_Delete_a_Scenario_using_japi
+    Scenario Outline: JAPI_23_Delete_a_Flooring_Scenario
         Given make a call to scenario api to Delete a scenario
-            | scenarioId | userEmail                         |
-            | 424589     | perfuser1.performance@hotmail.com |
+            | scenarioId | userEmail                   |
+            | 424595     | 734autotestan@sogetthis.com |
         Then the scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price
     @japi @wip
-    Scenario Outline: JAPI_24_get_Scenario_Price_of_a_scenario
+    Scenario Outline: JAPI_24_get_Scenario_Price_of_a_Flooring_Scenario
         Given get Scenario Price of scenarioId <scenarioId>
         Then the scenario-price api returns a response status 200
         Examples:
@@ -236,7 +236,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
     @japi @wip
-    Scenario Outline: JAPI_25_get_scenario-install-methods
+    Scenario Outline: JAPI_25_get_the_install-methods_details_of_a_flooring_scenario
         Given get scenario-install-methods of scenarioId <scenarioId>
         Then the scenario-install-methods api returns a response status 200
         Examples:
@@ -245,17 +245,18 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     @japi @wip
-    Scenario Outline: JAPI_26_get_Scenario_Rooms_of_a_scenario
+    Scenario Outline: JAPI_26_get_Scenario_Rooms_of_a_flooring_scenario
         Given get Scenario Rooms of scenarioId <scenarioId>
         Then the Scenario Rooms api returns a response status 200
         Examples:
             | scenarioId |
-            | 410609     |
+            | 424581     |
+    # | 410609     |
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/diagrams
 
     @japi @wip
-    Scenario Outline: JAPI_27_get_Scenario_Diagrams_of_a_scenario
+    Scenario Outline: JAPI_27_get_Scenario_Diagrams_of_a_Floor9ng_scenario
         Given get Scenario diagrams of scenarioId <scenarioId>
         Then the Scenario diagrams api returns a response status 200
         Examples:
@@ -265,10 +266,12 @@ Feature: HDS Java-APIs Test Suite
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     # UpdateScenarioRooms
     @japi @wip
-    Scenario Outline: JAPI_28_Update_a_Room_for_a_Scenario
-        Given make a call to scenario-rooms api to modify scenario rooms for scenarioId <scenarioId>
+    Scenario Outline: JAPI_28_Update_a_Room_of_a_Flooring_Scenario
+        Given get Scenario Rooms of scenarioId <scenarioId>
+        Given make a call to scenario-rooms api to modify scenario room <roomId> for scenario <scenarioId>
         Then the scenario-rooms api returns a response status 200
         Then validate scenario Rooms of scenarioId <scenarioId>
         Examples:
             | scenarioId | roomId  |
-            | 410878     | 8214107 |
+            | 424581     | 8491374 |
+# | 410878     | 8214107 |

@@ -464,7 +464,7 @@ class Axiosj_API {
             "builderRegionReference": rows[0].builderRegionReference, // NVR
             "communityReferenceNumber": rows[0].communityReferenceNumber,
             "buyerReferenceNumber": rows[0].buyerReferenceNumber,  // 
-            "scenarioName": rows[0].scenarioName
+            "scenarioName": rows[0].scenarioName + randomNum()
          },
             callConfig
          )
@@ -473,7 +473,7 @@ class Axiosj_API {
             consoleError("japi response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api success response " + response.status)
+            await markAPITestPassed(url + " api success response " + response.statusText)
          }
       }
 
@@ -544,7 +544,7 @@ class Axiosj_API {
          const userEmail = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : rows[0].userEmail;
 
          const response = await axios.put(authJConfig.jApiUrlPart + url + "/" + scenarioId, {
-            "scenarioName": rows[0].scenarioName,
+            "scenarioName": rows[0].scenarioName + randomNum(),
             "userEmail": userEmail,
          },
             callConfig
@@ -566,11 +566,9 @@ class Axiosj_API {
 
       }
    }
-   async updateScenarioRooms(url, scenarioId) {
+   async updateScenarioRooms(url, roomId, scenarioId) {
 
       try {
-
-         //const rows = dt.hashes()
 
          const callConfig = {
             headers: {
@@ -583,15 +581,16 @@ class Axiosj_API {
          const response = await axios.put(authJConfig.jApiUrlPart + url + "/" + scenarioId + "/rooms",
             [
                {
-                  "roomId": 8214107,
+                  "roomId": roomId,
                   "installMethods": [
-                     "PIM00056"
+                      "PIM00028",
+                      "PIM00011"
                   ],
-                  "selectedPadProductId": "B01BCC69-399E-EB11-AFCB-0050568014E3",
+                  "selectedPadProductId": null,
                   "selectedGroutProductId": null,
-                  "comment": comment,
-                  "productId": "FD100502-47B4-49AA-AAF0-ED4657887EB3"
-               }
+                  "comment": "PIM00002 modified to PIM00028",
+                  "productId": "FE89BEC4-90C2-4851-B08C-6BD9A4B656B8"
+              }
             ]
             ,
             callConfig
@@ -955,14 +954,8 @@ class Axiosj_API {
       //// {{HDS_API_URL}}/hds/api/v1/user/119autotestan@sogetthis.com/design-scenario
       try {
          const rows = dt.hashes()
-         let buyerEmail;
 
-         if (await getSharedStore("buyerEmailID")) {
-            buyerEmail = await getSharedStore("buyerEmailID")
-         } else
-            buyerEmail = rows[0].buyerEmail;
-         // throw new JAPIException("buyerEmailID-Not-Found")
-
+         const buyerEmail = (await getSharedStore("buyerEmailID")) ? await getSharedStore("buyerEmailID") : rows[0].buyerEmail;
          const lotBuilderReferenceNumber = await getSharedStore("lotBuilderRefNumber") ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
          const communityBuilderReferenceNumber = await getSharedStore("communityBuilderRefNum") ? await getSharedStore("communityNumber") : rows[0].communityBuilderReferenceNumber
 
@@ -1098,6 +1091,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            // consoleLog("1095L: response: " + stringify(response))
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
