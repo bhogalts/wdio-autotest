@@ -216,6 +216,7 @@ Feature: HDS Java-APIs Test Suite
             | scenarioName        | scenarioId | userEmail                   | doNotUseWHC |
             | autotest_424595 edt | 424595     | 734autotestan@sogetthis.com | true        |
         Then the scenario api returns a response status 200
+   
     #//perfuser1.performance@hotmail.com
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     @japi @wip
@@ -254,9 +255,8 @@ Feature: HDS Java-APIs Test Suite
     # | 410609     |
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/diagrams
-
     @japi @wip
-    Scenario Outline: JAPI_27_get_Scenario_Diagrams_of_a_Floor9ng_scenario
+    Scenario Outline: JAPI_27_get_Scenario_Diagrams_of_a_Flooring_Scenario
         Given get Scenario diagrams of scenarioId <scenarioId>
         Then the Scenario diagrams api returns a response status 200
         Examples:

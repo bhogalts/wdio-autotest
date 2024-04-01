@@ -312,15 +312,12 @@ class Axiosj_API {
          throw new JAPIException(JSON.stringify(error.response.data))
 
       }
-
    }
 
    async CW_updateDesign(url, designId, designRoomId, installedMethod) {
 
-      //consoleError('author-- ' + await this.getauthorizeToken());
       try {
 
-         // const rows = dt.hashes()
          const callConfig = {
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -328,68 +325,63 @@ class Axiosj_API {
          };
 
          const response = await axios.put(authJConfig.jApiUrlPart + url + "/" + designId,
-
             {
-               "designID": 99920,
-               "rooms": [
-                  {
-                     "areas": [
-                        {
-                           "areaID": 1195632,
-                           "areaUpgradeAmount": 1694,
-                           "designAreaID": 113004,
-                           "designAreaName": "KITCHEN COUNTERTOP & BACKSPLASH",
-                           "globalGroutProductID": null,
-                           "groutUpgradeInstallMethod": "PIM00017",
-                           "patternID": "PAT01740",
-                           "zones": [
-                              {
-                                 "edgeDetailID": null,
-                                 "globalProductID": "FFEFBE00-A068-4061-8E18-DA0E94F22C03",
-                                 "inchesDesignElementLength": null,
-                                 "inchesDesignElementWidth": null,
-                                 "IsDesignElementLengthRequired": false,
-                                 "IsDesignElementWidthRequired": false,
-                                 "selectedInstallMethods": [
-                                    "PIM00090"
-                                 ],
-                                 "zoneID": "ZN000001",
-                                 "zoneName": "Trim"
-                              },
-                              {
-                                 "edgeDetailID": null,
-                                 "globalProductID": "51BC4FCF-CC95-4C20-A7ED-4D4862B43189",
-                                 "inchesDesignElementLength": null,
-                                 "inchesDesignElementWidth": null,
-                                 "IsDesignElementLengthRequired": false,
-                                 "IsDesignElementWidthRequired": false,
-                                 "selectedInstallMethods": [
-                                    "PIM00065"
-                                 ],
-                                 "zoneID": "ZN100400",
-                                 "zoneName": "Zone 400 C-Top"
-                              },
-                              {
-                                 "edgeDetailID": null,
-                                 "globalProductID": "B4B4BAE5-C74C-4676-827D-9269FC843D91",
-                                 "inchesDesignElementLength": null,
-                                 "inchesDesignElementWidth": null,
-                                 "IsDesignElementLengthRequired": false,
-                                 "IsDesignElementWidthRequired": false,
-                                 "selectedInstallMethods": [
-                                    installedMethod,
-                                    "PIM00087"
-                                 ],
-                                 "zoneID": "ZN100407",
-                                 "zoneName": "Zone 407 Full Backsplash"
-                              }
-                           ]
-                        }
-                     ],
-                     "roomID": "927417"
-                  }
-               ]
+               "designID": designId, //99920,
+               "rooms": [{
+                  "roomID": "927417",
+                  "areas": [{
+                     "designAreaID": 113642,
+                     "areaID": 1195632,
+                     "designAreaName": "KITCHEN COUNTERTOP & BACKSPLASH",
+                     "areaUpgradeAmount": 242,
+                     "groutUpgradeInstallMethod": "PIM00017",
+                     "patternID": "PAT01740",
+                     "zones": [{
+                        "zoneID": "ZN000001",
+                        "zoneName": "Trim",
+                        "globalProductID": null,
+                        "edgeDetailID": null,
+                        "selectedInstallMethods": null,
+                        "IsDesignElementWidthRequired": "false",
+                        "inchesDesignElementWidth": null,
+                        "IsDesignElementLengthRequired": "false",
+                        "inchesDesignElementLength": null,
+                        "isDesignElementWidthRequired": false,
+                        "isDesignElementLengthRequired": false
+                     }, {
+                        "zoneID": "ZN100400",
+                        "zoneName": "Zone 400 C-Top",
+                        "globalProductID": null,
+                        "edgeDetailID": null,
+                        "selectedInstallMethods": null,
+                        "IsDesignElementWidthRequired": "false",
+                        "inchesDesignElementWidth": null,
+                        "IsDesignElementLengthRequired": "false",
+                        "inchesDesignElementLength": null,
+                        "isDesignElementWidthRequired": false,
+                        "isDesignElementLengthRequired": false
+                     }, {
+                        "zoneID": "ZN100407",
+                        "zoneName": "Zone 407 Full Backsplash",
+                        "globalProductID": "376CAF79-D2B5-4787-BFDF-940547714B5E",
+                        "edgeDetailID": null,
+                        "selectedInstallMethods":
+                           [
+                              installedMethod, //"PIM00033",
+                              "PIM00087"
+                           ],
+                        "IsDesignElementWidthRequired": "false",
+                        "inchesDesignElementWidth": null,
+                        "IsDesignElementLengthRequired": "false",
+                        "inchesDesignElementLength": null,
+                        "isDesignElementWidthRequired": false,
+                        "isDesignElementLengthRequired": false
+                     }
+                     ]
+                  }]
+               }]
             }
+
             ,
             callConfig
          )
@@ -583,14 +575,14 @@ class Axiosj_API {
                {
                   "roomId": roomId,
                   "installMethods": [
-                      "PIM00028",
-                      "PIM00011"
+                     "PIM00002",
+                     "PIM00011"
                   ],
                   "selectedPadProductId": null,
                   "selectedGroutProductId": null,
-                  "comment": "PIM00002 modified to PIM00028",
+                  "comment": "PIM00028 modified to PIM00002 tan",
                   "productId": "FE89BEC4-90C2-4851-B08C-6BD9A4B656B8"
-              }
+               }
             ]
             ,
             callConfig

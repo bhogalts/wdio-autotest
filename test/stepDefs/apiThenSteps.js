@@ -84,9 +84,9 @@ Then(/^validate the details of the new CW-design$/, async function () {
 
 })
 
-Then(/^the Job_updateCosts API is run to update the cost of CW scenario (.+) with current product cost$/, async function (sceId) {
+Then(/^the Job_updateCosts API is run to update the cost of CW scenario (.+) with current product cost$/, async function (scneId) {
 
-  await apiPage.Job_updadeCosts("Job/updateCosts", sceId)
+  await apiPage.Job_updadeCosts("Job/updateCosts", scneId)
 })
 
 Then(/^CWDesign Extras api is called to validate if Design_Area (.+) is (.+)ed$/, async function (DesignAreaId, isSelected, dt) {
