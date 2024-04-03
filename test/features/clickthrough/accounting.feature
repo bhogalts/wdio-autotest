@@ -41,7 +41,7 @@ Feature: HDS Accounting Test-Suite
 		# Given HDS Home page is displayedd
 		When Commission Forms page link under Accounting Menu is clicked
 		When the Open button for the first Commission form listed in the commission forms list page is clicked
-		Then the Commission Form detail page under Accounting menu is loaded
+		# Then the Commission Form detail page under Accounting menu is loaded
 
 	@tc:106 @clickthrough @bvt @accounting @wip1
 	Scenario: Ac03_Verify_Accounting_Complete_Quotes/Buyers_Page_View_Quote

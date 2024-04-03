@@ -225,6 +225,13 @@ class HomePage extends BasePage {
   get isProcessingdiv() {
     return $('//div[@data-bind="visible: IsProcessing()"]');
   }
+  get isProcessingSpanxx() {
+    return ("(//span[@data-bind='visible: IsProcessing()'])[xx]");
+  }
+
+  get isProcessingSpanCnt() {
+    return $$("(//span[@data-bind='visible: IsProcessing()'])");
+  }
 
   get loadingTakeOffs() {
     return $("(//span[contains(text(),'Loading Take offs...')])[1]");
@@ -1748,7 +1755,7 @@ class HomePage extends BasePage {
 
       case 'NewPattern':
         await scrollIntoViewfn(await this.closeNewPattrenModalBtn);
-        await waitAndClick(await this.closeNewPattrenModalBtn, "close NewPattrenModal Button");
+        await waitAndClick(await this.closeNewPattrenModalBtn, "close NewPatternModal Button");
         break;
 
       case 'AddNewTakeOff':
@@ -1758,7 +1765,7 @@ class HomePage extends BasePage {
 
       case 'EditPattern':
         await scrollIntoViewfn(await this.closeEditPattrenModalBtn);
-        await waitAndClick(await this.closeEditPattrenModalBtn, "EditPattrenModal Button");
+        await waitAndClick(await this.closeEditPattrenModalBtn, "EditPatternModal Button");
         break;
 
       case 'EditTakeoffExtraRule':
@@ -2312,18 +2319,18 @@ class HomePage extends BasePage {
 
   async clickPattrenAvailabilityExpandAllBtn() {
     //await waitUntilElementIsDisplayed(await this.expandAllPattrenAvailBtn, "expandAllPattrenAvailability button");
-    await waitAndClick(await this.expandAllPattrenAvailBtn, "expandAllPattrenAvailability button"); /// take screenshot false
+    await waitAndClick(await this.expandAllPattrenAvailBtn, "expandAllPatternAvailability button"); /// take screenshot false
     await pauseBrowser(25000);
-    await waitUntilElementIsDisplayed(await this.expandAllPattrenImages, "Pattren block expanded", false); /// take screenshot: false | (Page.captureScreenshot): Unable to capture screenshot
+    await waitUntilElementIsDisplayed(await this.expandAllPattrenImages, "Pattern block expanded", false); /// take screenshot: false | (Page.captureScreenshot): Unable to capture screenshot
   }
 
   async clickPattrenAvailabilityCollapseAllBtn() {
     await waitAndClick(
       await this.collapseAllPattrenAvailBtn,
-      "collapseAllPattrenAvailBtn "
+      "collapseAllPatternAvailBtn "
     );
     //await pauseBrowser(2000)
-    await expectNotToBeDisplayed(await this.expandAllPattrenImages, "Pattren block collapsed");
+    await expectNotToBeDisplayed(await this.expandAllPattrenImages, "Pattern block collapsed");
   }
 
   async clickingOnFlooringGroups() {
@@ -3660,7 +3667,7 @@ class HomePage extends BasePage {
     if (!(await urlContainStr("dm__standard_product_editor"))) {
       const strComm = await getSharedStore("commTitleSmall")
       consoleLog('3662L commTitleSmall: ' + strComm);
-      
+
       if (strComm)
         await sendKeys(await this.searchBox, strComm, "communityName");
       else {
@@ -5240,13 +5247,23 @@ class HomePage extends BasePage {
     // consoleLog("5214L: " + (await await $("(//span[contains(text(),'Loading Areas...')])").isDisplayed()))
     // consoleLog("5209L this.isProcessingdiv :" + await this.isProcessingdiv.isDisplayed())
     await waitForDisappear(await this.isProcessingdiv);
+
+    const processingcnt = await this.isProcessingSpanCnt.length
+
+    const isProcessSpan = await getWebElement(this.isProcessingSpanxx, processingcnt);
+
+    consoleLog("5254L " + await (await isProcessSpan).isDisplayed())
+
+    if (await (await isProcessSpan).isDisplayed())
+      await waitForDisappear(await isProcessSpan);
+
     //await pauseBrowser(20000); /// reqd 
     //consoleLog("5212L this.isProcessingdiv :" + await this.isProcessingdiv.isDisplayed())
     await waitForDisappear(await this.isProcessingdiv);
     const elmss = await $$("(//span[contains(text(),'Loading Areas...')])");
     // consoleLog("5212L " + elmss.length)
     //consoleLog("5216L this.isProcessingdiv :" + await this.isProcessingdiv)
-    consoleLog("5214L: " + (await await $("(//span[contains(text(),'Loading Areas...')])").isDisplayed()))
+    consoleLog("5268L: " + (await await $("(//span[contains(text(),'Loading Areas...')])").isDisplayed()))
 
     //await scrollIntoViewfn(await $(`(//span[contains(text(),'Loading Areas...')])[${elms.length}]`))
     await waitForDisappear(await $("(//span[contains(text(),'Loading Areas...')])"), "Loading Areas... icon appears")
@@ -5677,7 +5694,7 @@ class HomePage extends BasePage {
 
     consoleLog("totalOptions str----- selectProductIndex " + totalOptions, selectProductIndex)
     ///(//a[@title='Edit'])[11]
-    
+
     if (totalOptions == 2) {
       await markTestFailed("no product vendor available")
     } else if (totalOptions == selectProductIndex + 1) {

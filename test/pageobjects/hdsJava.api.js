@@ -1,9 +1,12 @@
 import { config } from '../../wdio.conf';
-import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeNotEmpty, expectToBeTrue, expectToContainText, expectToContainTextFF, getDateCurrent, getDummyName, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeNotEmpty, expectToBeTrue, expectToContainText, expectToContainTextFF, getDateCurrent, getDummyName, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
 import authJConfig from '../data/api/hdsJ_API.json';
+import data from "../../test/utility/appData";
+const envUrl = new data().getUrl()
+
 const jwt = require('jsonwebtoken');
 const { parse, stringify, toJSON, fromJSON } = require('flatted');
 
@@ -23,7 +26,7 @@ class Axiosj_API {
    async checkJaccessToken(url = "auth/check") {
       //{{HDS_API_URL}}/hds/api/v1/auth/check
       try {
-         const response = await axios.get(authJConfig.jApiUrlPart + url, {
+         const response = await axios.get(envUrl.apiBaseUrl + url, {
 
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -39,9 +42,9 @@ class Axiosj_API {
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
          //consoleError("res.config: " + stringify(error.response.config))
-         consoleError("error.response.data: " + stringify(error.response.data))
+         consoleError("error.statusText: " + stringify(error.statusText))
 
-         throw new JAPIException(JSON.stringify(error.response.data))
+         throw new JAPIException(JSON.stringify(error.response.statusText))
 
       }
 
@@ -52,7 +55,11 @@ class Axiosj_API {
 
       let jsonDoc = "";
 
+      //if (process.env === "HDSJAVADEV")
       jsonDoc = path.join(__dirname, '../data/api/hdsJ_API.json');
+      // else
+      //    jsonDoc = path.join(__dirname, '../data/api/hdsJ_API_UAT.json');
+
 
       return this.jsonReader(jsonDoc, async (err, fileData) => {
 
@@ -87,9 +94,9 @@ class Axiosj_API {
       try {
 
          await this.createJToken()
-         consoleError("api endpoint: " + authJConfig.jApiUrlPart + url + " | jwt: " + await getSharedStore("auth_Jtoken"));
+         consoleError("api endpoint: " + envUrl.apiBaseUrl + url + " | stored_jwt: " + await getSharedStore("auth_Jtoken"));
 
-         let response = await axios.post(authJConfig.jApiUrlPart + url, {
+         let response = await axios.post(envUrl.apiBaseUrl + url, {
             //  grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
             assertion: await getSharedStore("auth_Jtoken")
          })
@@ -101,11 +108,10 @@ class Axiosj_API {
             await markAPITestPassed(url + " API success ")
          }
       } catch (error) {
-         consoleError(stringify(error))
+         consoleError("110L: " + stringify(error))
 
       }
    }
-
 
    async createJToken() {
       try {
@@ -113,11 +119,14 @@ class Axiosj_API {
          /// create JWT
          const token = this.createJWT()
 
-         // consoleError("J_token: " + token)
+         consoleError("J_token: " + token)
+         if (token) {
+            await markAPITestPassed("HDS_Java_API JWT created")
 
-         await markAPITestPassed("HDS_Java_API JWT created")
-
-         this.jsonDocfn(token)
+            this.jsonDocfn(token)
+         } else {
+            await markTestFailed("token undefined")
+         }
          // if (parseInt(response.status) == 200) {
          //    this.jsonDocfn(response);
          // } else {
@@ -135,7 +144,7 @@ class Axiosj_API {
 
       jsonDoc = path.join(__dirname, '../data/api/hdsJ_API.json');
 
-      consoleLog('jsondoc1: ' + jsonDoc);
+      consoleLog('114L jsondoc: ' + jsonDoc);
 
       this.jsonReader(jsonDoc, async (err, fileData) => {
          if (err) {
@@ -164,6 +173,7 @@ class Axiosj_API {
    }
 
    createJWT() {
+
       // JWT generation code 
       const clientId = authJConfig.clientId;
       const clientSecret = authJConfig.clientSecret;
@@ -211,7 +221,7 @@ class Axiosj_API {
    async CW_getDesignMetadata(url, srcDesignId) {
       //{{HDS_API_URL}}/hds/api/v1/cw/design/{{sourceDesignId}}/metadata?designExternalId=toll
       try {
-         const response = await axios.get(authJConfig.jApiUrlPart + url + "/" + srcDesignId + "/metadata?designExternalId=toll", {
+         const response = await axios.get(envUrl.apiBaseUrl + url + "/" + srcDesignId + "/metadata?designExternalId=toll", {
 
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -252,7 +262,7 @@ class Axiosj_API {
       //const rows = dt.hashes()
       //   {{HDS_API_URL}}/hds/api/v1/cw/design/{{designId}}
       try {
-         const response = await axios.get(authJConfig.jApiUrlPart + url + "/" + designId, {
+         const response = await axios.get(envUrl.apiBaseUrl + url + "/" + designId, {
 
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -284,7 +294,7 @@ class Axiosj_API {
 
          // consoleError("authToken : " + authToken)
 
-         const response = await axios.post(authJConfig.jApiUrlPart + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "userEmail": rows[0].userEmail,
             "designName": rows[0].designName,
             "sourceDesignId": rows[0].sourceDesignId
@@ -324,7 +334,7 @@ class Axiosj_API {
             }
          };
 
-         const response = await axios.put(authJConfig.jApiUrlPart + url + "/" + designId,
+         const response = await axios.put(envUrl.apiBaseUrl + url + "/" + designId,
             {
                "designID": designId, //99920,
                "rooms": [{
@@ -451,7 +461,7 @@ class Axiosj_API {
             }
          };
 
-         const response = await axios.post(authJConfig.jApiUrlPart + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "builderReference": rows[0].builderReference, // Toll Brothers
             "builderRegionReference": rows[0].builderRegionReference, // NVR
             "communityReferenceNumber": rows[0].communityReferenceNumber,
@@ -491,7 +501,7 @@ class Axiosj_API {
          };
          const userEmail = rows[0].userEmail
 
-         const response = await axios.post(authJConfig.jApiUrlPart + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "scenarioName": rows[0].scenarioName,
             "srcScenarioId": rows[0].srcScenarioId,
             "userEmail": userEmail,
@@ -535,7 +545,7 @@ class Axiosj_API {
          const scenarioId = await getSharedStore("scenarioId") ? await getSharedStore("scenarioId") : rows[0].scenarioId;
          const userEmail = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : rows[0].userEmail;
 
-         const response = await axios.put(authJConfig.jApiUrlPart + url + "/" + scenarioId, {
+         const response = await axios.put(envUrl.apiBaseUrl + url + "/" + scenarioId, {
             "scenarioName": rows[0].scenarioName + randomNum(),
             "userEmail": userEmail,
          },
@@ -570,7 +580,7 @@ class Axiosj_API {
 
          const comment = "MyComment edit_" + randomNum();
 
-         const response = await axios.put(authJConfig.jApiUrlPart + url + "/" + scenarioId + "/rooms",
+         const response = await axios.put(envUrl.apiBaseUrl + url + "/" + scenarioId + "/rooms",
             [
                {
                   "roomId": roomId,
@@ -621,7 +631,7 @@ class Axiosj_API {
          const lotNum = getDateCurrent() + randomNum(10000, 1000)
          const lotBuilderReferenceNumber = rows[0].lotBuilderReferenceNumber + lotNum;
 
-         const response = await axios.post(authJConfig.jApiUrlPart + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
 
             "address": {
                "streetAddress": "23 Sierra Nevada Road",
@@ -674,11 +684,11 @@ class Axiosj_API {
             }
          };
          const randnum = randomNum();
-         const buyerEmailID = randnum + "autotestan@sogetthis.com"
+         const buyerEmailID = randnum + rows[0].buyerEmailID//"autotestan@sogetthis.com"
 
          const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
 
-         const response = await axios.post(authJConfig.jApiUrlPart + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
 
             "firstName": getDummyName() + randomText(),
             "lastName": randomText() + rows[0].userType,
@@ -759,10 +769,10 @@ class Axiosj_API {
          };
          const randnum = randomNum();
 
-         const buyerEmailID = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : randnum + "autotestan@sogetthis.com";
+         const buyerEmailID = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : randnum + rows[0].buyerEmailID; //"autotestan@sogetthis.com";
          const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
 
-         const response = await axios.post(authJConfig.jApiUrlPart + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
 
             "email": buyerEmailID,
             // "firstName": "Nature Cruise", ///optional
@@ -842,10 +852,10 @@ class Axiosj_API {
          };
          const randnum = randomNum();
 
-         const buyerEmailID = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : randnum + "autotestan@sogetthis.com";
+         const buyerEmailID = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : randnum + rows[0].buyerEmail
          const lotRefNo = await getSharedStore("lotBuilderRefNumber") ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
          const communityNumber = rows[0].communityNumber
-         const response = await axios.post(authJConfig.jApiUrlPart + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
 
             "email": buyerEmailID,//"viswanath.palutla+home.buyerr4@ilginc.com",
             // "firstName": "Nature Cruise",
@@ -919,7 +929,7 @@ class Axiosj_API {
          const scenarioId = await getSharedStore("scenarioId") ? await getSharedStore("scenarioId") : rows[0].scenarioId;
          const userEmail = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : rows[0].userEmail;
 
-         const response = await axios.delete(authJConfig.jApiUrlPart + url + "/" + scenarioId, {
+         const response = await axios.delete(envUrl.apiBaseUrl + url + "/" + scenarioId, {
             headers: {
                Authorization: await this.getauthorizeToken()
             },
@@ -965,7 +975,7 @@ class Axiosj_API {
 
          url = "user/" + buyerEmail + "/" + url;
 
-         const response = await axios.get(authJConfig.jApiUrlPart + url,
+         const response = await axios.get(envUrl.apiBaseUrl + url,
             callConfig
          )
 
@@ -992,7 +1002,7 @@ class Axiosj_API {
    async geScenarioPrice(url, scenarioId) {
       // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price
       try {
-         const response = await axios.get(authJConfig.jApiUrlPart + "scenario/" + scenarioId + "/" + url, {
+         const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -1019,7 +1029,7 @@ class Axiosj_API {
    async getScenarioInstallMethods(url, scenarioId) {
       // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
       try {
-         const response = await axios.get(authJConfig.jApiUrlPart + "scenario/" + scenarioId + "/" + url, {
+         const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -1047,7 +1057,7 @@ class Axiosj_API {
    async getScenarioRooms(url, scenarioId) {
       // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
       try {
-         const response = await axios.get(authJConfig.jApiUrlPart + "scenario/" + scenarioId + "/" + url, {
+         const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -1075,7 +1085,7 @@ class Axiosj_API {
    async getScenarioDiagrams(url, scenarioId) {
       // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
       try {
-         const response = await axios.get(authJConfig.jApiUrlPart + "scenario/" + scenarioId + "/" + url, {
+         const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -1104,7 +1114,7 @@ class Axiosj_API {
    async getSubscribers(url = 'subscribers', param) {
       try {
          // {{HDS_API_URL}}/hds/api/v1/community/subscribers?region=NVR
-         const response = await axios.get(authJConfig.jApiUrlPart + "community/" + url + "?region=" + param, {
+         const response = await axios.get(envUrl.apiBaseUrl + "community/" + url + "?region=" + param, {
 
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -1132,7 +1142,7 @@ class Axiosj_API {
    async searchCommunity(url = 'search', param1, param2, checkChars = false) {
       try {
          ////{{HDS_API_URL}}/hds/api/v1/community/search?communityName=Crest&subscriberName=Meritage
-         const response = await axios.get(authJConfig.jApiUrlPart + "community/" + url + "?communityName=" + param1 + "&subscriberName=" + param2, {
+         const response = await axios.get(envUrl.apiBaseUrl + "community/" + url + "?communityName=" + param1 + "&subscriberName=" + param2, {
 
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -1169,7 +1179,7 @@ class Axiosj_API {
    async getCommunity(url = 'community', commGrid) {
       // # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}} 
       try {
-         const response = await axios.get(authJConfig.jApiUrlPart + url + "/" + commGrid, {
+         const response = await axios.get(envUrl.apiBaseUrl + url + "/" + commGrid, {
 
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -1196,7 +1206,7 @@ class Axiosj_API {
 
    async getRegions(url = 'regions') {
       try {
-         const response = await axios.get(authJConfig.jApiUrlPart + "community/" + url, {
+         const response = await axios.get(envUrl.apiBaseUrl + "community/" + url, {
 
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -1224,7 +1234,7 @@ class Axiosj_API {
    async getFloorplan(url = 'floorplan', flrGrid) {
       // # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}} 
       try {
-         const response = await axios.get(authJConfig.jApiUrlPart + url + "/" + flrGrid, {
+         const response = await axios.get(envUrl.apiBaseUrl + url + "/" + flrGrid, {
 
             headers: {
                Authorization: await this.getauthorizeToken()
