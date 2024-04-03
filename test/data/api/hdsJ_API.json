@@ -1,12 +1,13 @@
 {
   "grant_type": "",
   "assertion": "",
-  "authToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXAiOiJKV1QiLCJzdWIiOiI4Mjc3M2ZiYS0wYzQyLTMzMDgtNmQ5YS0wM2M3NzgzZjJjMzMiLCJpc3MiOiJodHRwOi8vZG1oLWRldi11cmwiLCJhdWQiOiJodHRwczovL2Rldi1oZHNhcGkuaW50ZXJpb3Jsb2dpY2dyb3VwLmNvbS8iLCJpYXQiOjE2OTkzNjYwNjQsImV4cCI6MTY5OTM2OTA2NH0.4WSNQcsGP8RqYua4jzzGlH8C9b2IuvNYZBhOpRGv2bI",
-  "tokenGenetrateTime": 1699366065,
+  "authToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXAiOiJKV1QiLCJzdWIiOiI4Mjc3M2ZiYS0wYzQyLTMzMDgtNmQ5YS0wM2M3NzgzZjJjMzMiLCJpc3MiOiJodHRwOi8vZG1oLWRldi11cmwiLCJhdWQiOiJodHRwczovL2Rldi1oZHNhcGkuaW50ZXJpb3Jsb2dpY2dyb3VwLmNvbS8iLCJpYXQiOjE3MTIxNTUxOTEsImV4cCI6MTcxMjE1ODE5MX0.YAWg__bbJKFpHUcYvKj4FJcC4MnV9d7drdfiUixdFZI",
+  "tokenGenetrateTime": 1712155191,
   "expires_in": 3000,
   "clientId": "82773fba-0c42-3308-6d9a-03c7783f2c33",
   "clientSecret": "78ce2ada-eb3e-c3d7-6edc-41fa2d34dd51",
   "issuer": "http://dmh-dev-url",
   "hdsJapiUrl": "https://dev-hdsapi.interiorlogicgroup.com/",
-  "jApiUrlPart": "https://dev-hdsapi.interiorlogicgroup.com/hds/api/v1/"
+  "jApiUrlPart": "https://dev-hdsapi.interiorlogicgroup.com/hds/api/v1/",
+  "jApiUrlPartUAT": "https://uat-hdsapi.interiorlogicgroup.com/hds/api/v1/"
 }
