@@ -11,10 +11,10 @@ export default class appData {
         else
             //// QA, UAT, DMH,HDSJAVA,HDSJAVAUAT
             // return process.env.ENV = "QA"
-           // return process.env.ENV = "DMH"
+            return process.env.ENV = "DMH"
         //return process.env.ENV = "UAT"
-       //return process.env.ENV = "HDSJAVAUAT"
-      return process.env.ENV = "HDSJAVADEV"
+        //return process.env.ENV = "HDSJAVAUAT"
+        //return process.env.ENV = "HDSJAVADEV"
 
     }
 
@@ -22,12 +22,11 @@ export default class appData {
         const env = (this.getEnv())
         let titleJsonData = JSON.parse(JSON.stringify(data.pageTitles))
 
-        if (env == 'QA') {
+        if (env === 'QA') {
             return {
                 HDS_QA_PageTitle: titleJsonData["HDS_QA_PageTitle"]
             }
-        }
-        if (env == 'DMH') {
+        } else {
             return titleJsonData["HDS_DMH_UAT_PageTitle"]
         }
     }
@@ -50,7 +49,7 @@ export default class appData {
             return {
                 HDS_DMH_UAT_Subscriber: subsJsonData["HDS_QAMAINT_Subscriber"]
             }
-        } 
+        }
         if (env === 'HDSJAVAUAT') {
             return {
                 HDS_DMH_UAT_Subscriber: subsJsonData["HDS_DMH_UAT_Subscriber"]
@@ -95,14 +94,14 @@ export default class appData {
         }
     }
 
-        getCredentials() {
-            let username, password
-            data.Admin.forEach(admin => {
-                if ((admin.ENV).includes(this.getEnv())) {
-                    username = admin.username
-                    password = admin.password
-                }
-            });
-            return { username, password }
-        }
+    getCredentials() {
+        let username, password
+        data.Admin.forEach(admin => {
+            if ((admin.ENV).includes(this.getEnv())) {
+                username = admin.username
+                password = admin.password
+            }
+        });
+        return { username, password }
     }
+}
