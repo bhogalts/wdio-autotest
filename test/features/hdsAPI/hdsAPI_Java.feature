@@ -188,7 +188,8 @@ Feature: HDS Java-APIs Test Suite
     Scenario Outline: JAPI_20_get_the_details_of_a_design-scenario_of_a_buyer
         Given make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer
             | lotBuilderReferenceNumber | communityBuilderReferenceNumber | builderRegion | builderReference | buyerEmail                  |
-            | LBRN2403284176            | 64690000                        | NVR           | BLD0003          | 345autotestan@sogetthis.com |
+            | LBRN2403284176            | 64690000                        | NVR           | BLD0003          | 734autotestan@sogetthis.com |
+        # | LBRN2403284176            | 64690000                        | NVR           | BLD0003          | 610autotestan@sogetthis.com |
         Then the user_buyerEmail_design-scenario api returns a response status 200
 
     # scenario/prospect
@@ -196,8 +197,8 @@ Feature: HDS Java-APIs Test Suite
     Scenario Outline: JAPI_21_Add_Flooring-Scenario_Prospect_using_japi
         Given make a call to flooring-scenario_prospect api with given attributes
             | builderReference | builderRegionReference | communityReferenceNumber | buyerReferenceNumber        | scenarioName                            |
-            | BLD0003          | NVR                    | 64690000                 | 345autotestan@sogetthis.com | auto activeforEnvision flrScnenario dev |
-            | BLD0003          | NVR                    | 64690000                 | 610autotestan@sogetthis.com | auto activeforEnvision flrScnenario uat |
+            | BLD0003          | NVR                    | 64690000                 | 734autotestan@sogetthis.com | auto activeforEnvision flrScnenario dev |
+        # | BLD0003          | NVR                    | 64690000                 | 610autotestan@sogetthis.com | auto activeforEnvision flrScnenario uat |
         Then the scenario_prospect api returns a response status 200
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario 410803
@@ -206,17 +207,18 @@ Feature: HDS Java-APIs Test Suite
     Scenario Outline: JAPI_22_Add_a_New_Flooring_Scenario_using_japi
         Given make a call to scenario api with given attributes to add a scenario
             | scenarioName    | srcScenarioId | userEmail                   | doNotUseWHC |
-            | autotest_410803 | 424595        | 610autotestan@sogetthis.com | true        |
+            | autotest_410803 | 424595        | 734autotestan@sogetthis.com | true        |
+        # | autotest_410803 | 424884        | 610autotestan@sogetthis.com | true        |
         Then the scenario api returns a response status 200
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     ## scenario api
     @japi @buyergp @wip
-    Scenario Outline: JAPI_22_Update_a_Flooring_Scenario_Name
+    Scenario Outline: JAPI_23_Update_a_Flooring_Scenario_Name
         Given make a call to scenario api modify a scenario with given attributes
-            | scenarioName        | scenarioId | userEmail                   | doNotUseWHC |
-            | autotest_424595 edt | 424884     | 345autotestan@sogetthis.com | true        |
-            | autotest_424595 edt | 424595     | 610autotestan@sogetthis.com | true        |
+            | scenarioName                                               | scenarioId | userEmail                   | doNotUseWHC |
+            # | autotest_424595 edt | 424595     | 734autotestan@sogetthis.com | true        |
+            | Aliq__uamium@2 eti.& velit scel>erisq<ue in60% 1!4'sdf edt | 424595     | 734autotestan@sogetthis.com | true        |
         Then the scenario api returns a response status 200
 
     #//perfuser1.performance@hotmail.com
@@ -225,8 +227,8 @@ Feature: HDS Java-APIs Test Suite
     Scenario Outline: JAPI_23_Delete_a_Flooring_Scenario
         Given make a call to scenario api to Delete a scenario
             | scenarioId | userEmail                   |
-            | 424884     | 345autotestan@sogetthis.com |
-            | 424595     | 610autotestan@sogetthis.com |
+            # | 424884     | 345autotestan@sogetthis.com |
+            | 424595     | 734autotestanautotestan@sogetthis.com |
         Then the scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price
