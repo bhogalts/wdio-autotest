@@ -51,7 +51,7 @@ Feature: HDS Java-APIs Test Suite
             | 1z1    |
 
     #["AZ","CA","LV","NorCal","NVL","NVR","Pacific Northwest"]
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_07_get_details_of_a_community_for_a_subscriber
         Given get details of a community <communityName> in a subscriber <subscriber>
         Then the community-search api returns a response status 200
@@ -162,8 +162,8 @@ Feature: HDS Java-APIs Test Suite
     @japi @jv @buyergp @wip
     Scenario Outline: JAPI_17_create_a_new_User_of_HomeBuyer_type_on_a_lot
         Given make a request to User api to create a new buyer on the lot
-            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber |
-            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | 64690000        |
+            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          |
+            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | 64690000        | autoDev@sogetthis.com |
         Then the User api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario
@@ -184,11 +184,11 @@ Feature: HDS Java-APIs Test Suite
 
     # communityBuilderReferenceNumber ==communityNumber
     # {{HDS_API_URL}}/hds/api/v1/user/{{buyerEmail}}/design-scenario
-    @japi @jv @wip
+    @japi @jv @buyergp @wip1
     Scenario Outline: JAPI_20_get_the_details_of_a_design-scenario_of_a_buyer
         Given make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer
             | lotBuilderReferenceNumber | communityBuilderReferenceNumber | builderRegion | builderReference | buyerEmail                  |
-            | LBRN2403284176            | 64690000                        | NVR           | BLD0003          | 734autotestan@sogetthis.com |
+            | LBRN2403284176            | 64690000                        | NVR           | BLD0003          | 976autotestan@sogetthis.com |
         # | LBRN2403284176            | 64690000                        | NVR           | BLD0003          | 610autotestan@sogetthis.com |
         Then the user_buyerEmail_design-scenario api returns a response status 200
 
@@ -226,7 +226,7 @@ Feature: HDS Java-APIs Test Suite
     @japi @wip
     Scenario Outline: JAPI_23_Delete_a_Flooring_Scenario
         Given make a call to scenario api to Delete a scenario
-            | scenarioId | userEmail                   |
+            | scenarioId | userEmail                             |
             # | 424884     | 345autotestan@sogetthis.com |
             | 424595     | 734autotestanautotestan@sogetthis.com |
         Then the scenario api returns a response status 200

@@ -759,7 +759,7 @@ class Axiosj_API {
 
          consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
 
-         consoleLog("L765 buyerEmail: " + await getSharedStore("buyerEmailID"))
+         consoleLog("L762 buyerEmail: " + await getSharedStore("buyerEmailID"))
          const rows = dt.hashes()
 
          const callConfig = {

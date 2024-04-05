@@ -1070,6 +1070,11 @@ class CommunityMgmt extends BasePage {
         let rows = prodtable.hashes();
 
         await this.addProductSearch(rows[0].ProdCategory);
+        // await pauseBrowser(2000)
+
+        //consoleLog("1074L: " + await await $("//div[@class='search-loading']").isDisplayed())
+
+        await waitForDisappear(await $("//div[@class='search-loading']"))
 
         await waitAndClick(await this.floorProductRdBtn, "carpetProductRadioBtn")
         await waitAndClick(await this.prodApplyBtn, "ProductApplyButton")
@@ -1083,12 +1088,15 @@ class CommunityMgmt extends BasePage {
 
         await waitAndClick(await this.floorProductRdBtn, "TileSquareProductRadioBtn")
         await waitAndClick(await this.prodApplyBtn, "ProductApplyButton")
-        await pauseBrowser(1000)
+        await pauseBrowser(3000)
+
+        // consoleLog("1092L " + await (await $("(//a[@title='Edit'])[2]")).isDisplayed())
+        await waitForDisplay(await $("(//a[@title='Edit'])[2]"), "Edit[2] button")
+
         await waitAndClick(await this.prodColorRadBtn2, "TileColorRadioBtn")
 
         await sendKeys(await this.NSISellPricetxtBox2, rows[1].NSISellPrice, "NSISellPriceTxtBox")
         await sendKeys(await this.sellPricetxtBox2, rows[1].SellPrice, "sellPriceTxtBox")
-
     }
 
     async addProductSearch(row) {
@@ -1105,6 +1113,8 @@ class CommunityMgmt extends BasePage {
         await this.addProductSearch(rows[0].ProdCategory)
 
         await waitAndClick(await this.floorProductRdBtn, "PadProductRadioBtn")
+
+
         await waitAndClick(await this.prodApplyBtn, "ProductApplyButton")
         await pauseBrowser(1000)
         await sendKeys(await this.padbackoutPriceTxtBox, rows[0].BackOut_Price)
@@ -1291,7 +1301,7 @@ class CommunityMgmt extends BasePage {
 
     async clickEditProductFlrBtn() {
 
-       await waitForDisplay(await homeLocators.editProductsFlrTakeOffBtn)
+        await waitForDisplay(await homeLocators.editProductsFlrTakeOffBtn)
         await waitAndClick(await homeLocators.editProductsFlrTakeOffBtn, "edit Products Flooring TakeOff button")
         const tan_teakPrdName = await getSharedStore("HDS_product_name")
 
