@@ -184,7 +184,7 @@ Feature: HDS Java-APIs Test Suite
 
     # communityBuilderReferenceNumber ==communityNumber
     # {{HDS_API_URL}}/hds/api/v1/user/{{buyerEmail}}/design-scenario
-    @japi @jv @buyergp @wip1
+    @japi @jv @buyergp @wip
     Scenario Outline: JAPI_20_get_the_details_of_a_design-scenario_of_a_buyer
         Given make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer
             | lotBuilderReferenceNumber | communityBuilderReferenceNumber | builderRegion | builderReference | buyerEmail                  |
@@ -225,16 +225,16 @@ Feature: HDS Java-APIs Test Suite
     #//perfuser1.performance@hotmail.com
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     @japi @wip
-    Scenario Outline: JAPI_23_Delete_a_Flooring_Scenario
+    Scenario Outline: JAPI_24_Delete_a_Flooring_Scenario
         Given make a call to scenario api to Delete a scenario
             | scenarioId | userEmail                   |
-            # | 424884     | 345autotestan@sogetthis.com |
             | 424595     | 734autotestan@sogetthis.com |
+        # | 424884     | 345autotestan@sogetthis.com |
         Then the scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price
     @japi @wip
-    Scenario Outline: JAPI_24_get_Scenario_Price_of_a_Flooring_Scenario
+    Scenario Outline: JAPI_25_get_Scenario_Price_of_a_Flooring_Scenario
         Given get Scenario Price of scenarioId <scenarioId>
         Then the scenario-price api returns a response status 200
         Examples:
@@ -243,7 +243,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
     @japi @wip
-    Scenario Outline: JAPI_25_get_the_install-methods_details_of_a_flooring_scenario
+    Scenario Outline: JAPI_26_get_the_install-methods_details_of_a_flooring_scenario
         Given get scenario-install-methods of scenarioId <scenarioId>
         Then the scenario-install-methods api returns a response status 200
         Examples:
@@ -252,7 +252,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     @japi @wip
-    Scenario Outline: JAPI_26_get_Scenario_Rooms_of_a_flooring_scenario
+    Scenario Outline: JAPI_27_get_Scenario_Rooms_of_a_flooring_scenario
         Given get Scenario Rooms of scenarioId <scenarioId>
         Then the Scenario Rooms api returns a response status 200
         Examples:
@@ -262,7 +262,7 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/diagrams
     @japi @wip
-    Scenario Outline: JAPI_27_get_Scenario_Diagrams_of_a_Flooring_Scenario
+    Scenario Outline: JAPI_28_get_Scenario_Diagrams_of_a_Flooring_Scenario
         Given get Scenario diagrams of scenarioId <scenarioId>
         Then the Scenario diagrams api returns a response status 200
         Examples:
@@ -272,12 +272,25 @@ Feature: HDS Java-APIs Test Suite
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     # UpdateScenarioRooms
     @japi @wip
-    Scenario Outline: JAPI_28_Update_a_Room_of_a_Flooring_Scenario
+    Scenario Outline: JAPI_29_Modify_installMethods_of_a_Room_of_a_Flooring_Scenario
         Given get Scenario Rooms of scenarioId <scenarioId>
-        Given make a call to scenario-rooms api to modify scenario room <roomId> for scenario <scenarioId>
+        Given make a call to scenario-rooms api to modify scenario room <roomId> for scenario <scenarioId> and installMethod <installMethod>
         Then the scenario-rooms api returns a response status 200
         Then validate scenario Rooms of scenarioId <scenarioId>
         Examples:
             | scenarioId | roomId  |
             | 424581     | 8491374 |
+
+    # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
+    # UpdateScenarioRooms
+    @japi @wip1
+    Scenario Outline: JAPI_29_Modify_installMethods_of_a_Room_of_a_Flooring_Scenario(2)
+        Given get Scenario Rooms of scenarioId <scenarioId>
+        Given make a call to scenario-rooms api to modify scenario room <roomId> for scenario <scenarioId> and installMethod <installMethod>
+        Then the scenario-rooms api returns a response status 200
+        Then validate scenario Rooms of scenarioId <scenarioId> 
+        Examples:
+            | scenarioId | roomId  | installMethod |
+            | 424581     | 8491374 | PIM00002      |
+            | 424581     | 8491374 | PIM00028      |
 # | 410878     | 8214107 |

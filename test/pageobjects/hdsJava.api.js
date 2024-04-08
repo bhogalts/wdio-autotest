@@ -568,7 +568,7 @@ class Axiosj_API {
 
       }
    }
-   async updateScenarioRooms(url, roomId, scenarioId) {
+   async updateScenarioRooms(url, roomId, scenarioId, installMethod) {
 
       try {
 
@@ -585,12 +585,12 @@ class Axiosj_API {
                {
                   "roomId": roomId,
                   "installMethods": [
-                     "PIM00002",
+                     installMethod, // "PIM00002",  PIM00028
                      "PIM00011"
                   ],
                   "selectedPadProductId": null,
                   "selectedGroutProductId": null,
-                  "comment": "PIM00028 modified to PIM00002 tan",
+                  "comment": installMethod + " modified PIM00002 tan-" + randomText(),
                   "productId": "FE89BEC4-90C2-4851-B08C-6BD9A4B656B8"
                }
             ]
