@@ -1050,6 +1050,9 @@ class CommunityMgmt extends BasePage {
     }
 
     async openCommunityEditPage(commName = "AutoTest") {
+        
+        //await setSharedStore('CommunityName', "iup_E2Eflooring 240409");  // temp .. to test only
+
         let comm = await getSharedStore('CommunityName');
         //console.log("openCommunityEditPage -- com ------------- :  " + comm)
         if (comm)
@@ -1063,7 +1066,7 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await commLocators.standardsSetupLink, "StandardsSetup link")
         const text = await getTextOfElement(await this.commContenth2)
 
-        await expectToContainText(text, comm)
+         await expectToContainText(text, comm)
     }
 
     async standardSetup(prodtable) {
