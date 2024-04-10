@@ -4,9 +4,9 @@ const path = require('path')
 const fs = require('fs')
 const commands = require('./test/helpers/customcommands.js')
 const pactum = require('pactum');
-const { clear } = require('console');
+// const { clear } = require('console');
 const request = pactum.request;
-const response = pactum.response;
+// const response = pactum.response;
 require('dotenv').config()
 import data from "./test/utility/appData"
 
@@ -65,87 +65,88 @@ exports.config = {
         //     commandPrefix: "VARIABLE=true"
         // }],
         'shared-store',
-        // ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
-        ['chromedriver', {
-            logFileName: 'wdio-chromedriver.log', // default
-            outputDir: 'logs/driver-logs', // overwrites the config.outputDir
-            args: ['--silent']
-        }]
+        ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
+        // ['chromedriver', {
+        //     logFileName: 'wdio-chromedriver.log', // default
+        //     outputDir: 'logs/driver-logs', // overwrites the config.outputDir
+        //     args: ['--silent']
+        // }]
 
     ],
+    //capabilities: [
+    // {
+    //     browserName: 'chrome',
+    //     maxInstances: 6,
+    //     //    port: 5555,   // when selenium standalone service used
+    //     acceptInsecureCerts: true,
+    //     'goog:chromeOptions': {
+    //         prefs: {
+    //             'directory_upgrade': true,
+    //             'prompt_for_download': false,
+    //             'download.default_directory': global.downloadDir
+    //         },
+    //         //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
+
+    //         args: [
+    //             '--disable-infobars',
+    //             '--window-size=1920,1080',
+    //             //'--headless',
+    //             '--no-sandbox',
+    //             '--disable-gpu',
+    //             '--disable-setuid-sandbox',
+    //             '--disable-dev-shm-usage',
+    //         ],
+    //         //binary: ""
+    //     }
+    // },
+    //    ],capabilities: [
+    // {
+    //     browserName: 'firefox',
+    //     maxInstances: 6,
+    //     acceptInsecureCerts: true,
+    //     "moz:firefoxOptions": {
+    //         prefs: {
+    //             'directory_upgrade': true,
+    //             'prompt_for_download': false,
+    //             'download.default_directory': global.downloadDir
+    //         },
+    //         "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
+    //         //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+    //         args: [
+    //             '--start-maximized',
+    //             '--disable-infobars',
+    //             '--window-size=1920,1080',
+    //             //'--headless',
+    //             '--no-sandbox',
+    //             '--disable-gpu',
+    //             '--disable-setuid-sandbox',
+    //             '--disable-dev-shm-usage',
+    //         ],
+    //     }
+    // },
+    // ],  
     capabilities: [
         {
-            browserName: 'chrome',
+            browserName: 'MicrosoftEdge',
             maxInstances: 6,
-            //    port: 5555,   // when selenium standalone service used
             acceptInsecureCerts: true,
-            'goog:chromeOptions': {
+            "ms:edgeOptions": {
                 prefs: {
                     'directory_upgrade': true,
                     'prompt_for_download': false,
                     'download.default_directory': global.downloadDir
                 },
-                //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
-
                 args: [
                     '--disable-infobars',
                     '--window-size=1920,1080',
-                    // '--headless',
+                    //'--headless',
                     '--no-sandbox',
                     '--disable-gpu',
                     '--disable-setuid-sandbox',
                     '--disable-dev-shm-usage',
                 ],
-                //binary: ""
             }
-        },
-        //    ],capabilities: [
-        // {
-        //     browserName: 'firefox',
-        //     maxInstances: 6,
-        //     acceptInsecureCerts: true,
-        //     "moz:firefoxOptions": {
-        //         prefs: {
-        //             'directory_upgrade': true,
-        //             'prompt_for_download': false,
-        //             'download.default_directory': global.downloadDir
-        //         },
-        //         "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
-        //         //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
-        //         args: [
-        //             '--start-maximized',
-        //             '--disable-infobars',
-        //             '--window-size=1920,1080',
-        //             //'--headless',
-        //             '--no-sandbox',
-        //             '--disable-gpu',
-        //             '--disable-setuid-sandbox',
-        //             '--disable-dev-shm-usage',
-        //         ],
-        //     }
-        // },
-        //],        capabilities: [
-        // {
-        //     browserName: 'MicrosoftEdge',
-        //     maxInstances: 6,
-        //     acceptInsecureCerts: true,
-        //     "ms:edgeOptions": {
-        //         prefs: {
-        //             'directory_upgrade': true,
-        //             'prompt_for_download': false,
-        //             'download.default_directory': global.downloadDir
-        //         },
-        //         args: [
-        //             '--disable-infobars',
-        //             '--window-size=1920,1080',
-        //             //'--headless',
-        //             '--no-sandbox',
-        //             '--disable-gpu',
-        //             '--disable-setuid-sandbox',
-        //             '--disable-dev-shm-usage',
-        //         ],
-        //     }
-        // }
+        }
     ],
 
     framework: 'cucumber',
@@ -308,7 +309,7 @@ exports.config = {
     // ###############################          ##################################################
 
     // afterStep: async function (step, scenario, result) {
-    //     await browser.pause(2000)
+    //     await browser.pause(5000)
     // },
 
     /**
