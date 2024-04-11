@@ -73,59 +73,56 @@ exports.config = {
         // }]
 
     ],
-    //capabilities: [
-    // {
-    //     browserName: 'chrome',
-    //     maxInstances: 6,
-    //     //    port: 5555,   // when selenium standalone service used
-    //     acceptInsecureCerts: true,
-    //     'goog:chromeOptions': {
-    //         prefs: {
-    //             'directory_upgrade': true,
-    //             'prompt_for_download': false,
-    //             'download.default_directory': global.downloadDir
-    //         },
-    //         //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
-
-    //         args: [
-    //             '--disable-infobars',
-    //             '--window-size=1920,1080',
-    //             //'--headless',
-    //             '--no-sandbox',
-    //             '--disable-gpu',
-    //             '--disable-setuid-sandbox',
-    //             '--disable-dev-shm-usage',
-    //         ],
-    //         //binary: ""
-    //     }
-    // },
-    //    ],capabilities: [
-    // {
-    //     browserName: 'firefox',
-    //     maxInstances: 6,
-    //     acceptInsecureCerts: true,
-    //     "moz:firefoxOptions": {
-    //         prefs: {
-    //             'directory_upgrade': true,
-    //             'prompt_for_download': false,
-    //             'download.default_directory': global.downloadDir
-    //         },
-    //         "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
-    //         //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
-    //         args: [
-    //             '--start-maximized',
-    //             '--disable-infobars',
-    //             '--window-size=1920,1080',
-    //             //'--headless',
-    //             '--no-sandbox',
-    //             '--disable-gpu',
-    //             '--disable-setuid-sandbox',
-    //             '--disable-dev-shm-usage',
-    //         ],
-    //     }
-    // },
-    // ],  
     capabilities: [
+        // {
+        //     browserName: 'chrome',
+        //     maxInstances: 6,
+        //     //    port: 5555,   // when selenium standalone service used
+        //     acceptInsecureCerts: true,
+        //     'goog:chromeOptions': {
+        //         prefs: {
+        //             'directory_upgrade': true,
+        //             'prompt_for_download': false,
+        //             'download.default_directory': global.downloadDir
+        //         },
+        //         //args: ['--headless', '--no-sandbox', '--start-maximized', '--window-size=1920,1080'],
+
+        //         args: [
+        //             '--disable-infobars',
+        //             '--window-size=1920,1080',
+        //             // '--headless',
+        //             '--no-sandbox',
+        //             '--disable-gpu',
+        //             '--disable-setuid-sandbox',
+        //             '--disable-dev-shm-usage',
+        //         ],
+        //         //binary: ""
+        //     }
+        // },
+        // {
+        //     browserName: 'firefox',
+        //     maxInstances: 6,
+        //     acceptInsecureCerts: true,
+        //     "moz:firefoxOptions": {
+        //         prefs: {
+        //             'directory_upgrade': true,
+        //             'prompt_for_download': false,
+        //             'download.default_directory': global.downloadDir
+        //         },
+        //         "binary": "C:\\Program Files\\Mozilla Firefox\\firefox.exe",   /// for AutomationAgent Pipeline
+        //         //"binary": "C:\\Users\\TVir\\AppData\\Local\\Mozilla Firefox\\firefox.exe",
+        //         args: [
+        //             '--start-maximized',
+        //             '--disable-infobars',
+        //             '--window-size=1920,1080',
+        //             //'--headless',
+        //             '--no-sandbox',
+        //             '--disable-gpu',
+        //             '--disable-setuid-sandbox',
+        //             '--disable-dev-shm-usage',
+        //         ],
+        //     }
+        // },
         {
             browserName: 'MicrosoftEdge',
             maxInstances: 6,
