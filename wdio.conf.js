@@ -65,12 +65,12 @@ exports.config = {
         //     commandPrefix: "VARIABLE=true"
         // }],
         'shared-store',
-        ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
-        // ['chromedriver', {
-        //     logFileName: 'wdio-chromedriver.log', // default
-        //     outputDir: 'logs/driver-logs', // overwrites the config.outputDir
-        //     args: ['--silent']
-        // }]
+       // ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
+        ['chromedriver', {
+            logFileName: 'wdio-chromedriver.log', // default
+            outputDir: 'logs/driver-logs', // overwrites the config.outputDir
+            args: ['--silent']
+        }]
 
     ],
     capabilities: [
@@ -136,7 +136,7 @@ exports.config = {
                 args: [
                     '--disable-infobars',
                     '--window-size=1920,1080',
-                    //'--headless',
+                    '--headless',
                     '--no-sandbox',
                     '--disable-gpu',
                     '--disable-setuid-sandbox',
