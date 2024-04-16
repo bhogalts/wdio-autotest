@@ -31,7 +31,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 	# 	| ccx_E2Efloor autotest 240229 |
 
 	### Add Flooring Standard Products
-	@E2E @EE02 @bvt @wip1
+	@E2E @EE02 @bvt @wip
 	Scenario Outline: EE03_Add_Flooring_Standard_Products_To_Community
 		Given <community_name> community info page is opened and Standard Setups menu link is clicked
 		#Given to avoid 'No Default Standard Edge Type Has Been Set' warning, set standard for default edge type for the community
@@ -47,10 +47,10 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Community Flooring Group Setup Page under Communities is opened and Saved
 		Examples:
 			| community_name         |
-			| iul_E2Eflooring 240304 |
+			| tem_E2Eflooring 240416 |
 
 	# CREATE FLOORPLAN and CREATE ROOMS : Community Management > Floor Plans
-	@E2E @EE03 @bvt @wip1
+	@E2E @EE03 @bvt @wip
 	Scenario Outline: EE04_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms
 		# Given Communities page is opened and Standard Setups menu link is clicked
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
@@ -68,25 +68,25 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then The Flooring Rooms page is Saved
 		Examples:
 			| dummy_Community_Id |
-			| 3836               |
+			| 5355               |
 
 	## Create Flooring TakeOffs
-	@E2E @EE04 @bvt @wip
+	@E2E @EE04 @bvt @wip1
 	Scenario Outline: EE05_Create_Flooring_TakeOffs_Add_Alternate_rooms
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		Then Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms
 			| Rooms      | Prod_Category         | Stnd_Width | takeOff_Amount |
-			| WHC        | Carpet                | 12'        | 130            |
-			| Bathroom   | Carpet                | -          | 100            |
-			| Bedroom    | Carpet                | -          | 100            |
-			| Kitchen    | Carpet                | -          | 110            |
-			| MasterBR   | Carpet                | -          | 110            |
-			| Livingroom | Tile Square/Geometric | -          | 120            |
+			| WHC        | Carpet                | 12'        | 1300           |
+			| Bathroom   | Carpet                | -          | 1000           |
+			| Bedroom    | Carpet                | -          | 1000           |
+			| Kitchen    | Carpet                | -          | 1100           |
+			| MasterBR   | Carpet                | -          | 1100           |
+			| Livingroom | Tile Square/Geometric | -          | 1200           |
 		When Alternate rooms are added to the floor plans
 		Then Product Control by Area for floor plan is saved for the TakeOffs
 		Examples:
 			| dummy_Community_Id |
-			| 3874               |
+			| 5355               |
 
 	@E2E @EE05 @bvt
 	Scenario Outline: EE06_Floor_Plan_With_Alternate_Room_Configurations

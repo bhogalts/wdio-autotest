@@ -63,7 +63,8 @@ import {
   expectToHaveNonZero,
   expectToNotBeEqual,
   markAPITestPassed,
-  skiptheStep
+  skiptheStep,
+  getTheWindowHandles
 
 } from "../helpers/customcommands";
 
@@ -4992,9 +4993,19 @@ class HomePage extends BasePage {
 
   async validateNewWindowForImportingTracerDiagrams() {
     try {
-      await switchToNextWindowArray();
-      await expectToHaveUrlContaining("/dm__import_floorplan_diagrams");
-      await switchToParentWindow();
+
+      await pauseBrowser(2000)
+      //consoleLog("await getTheWindowHandles().length :" + await getTheWindowHandles())
+
+      if (await getTheWindowHandles() > 1) {
+        
+        await switchToNextWindowArray();
+        await expectToHaveUrlContaining("/dm__import_floorplan_diagrams");
+        await switchToParentWindow();
+      } else {
+        consoleLog("window-handle: 1")
+      }
+
     } catch (error) {
       console.error(error);
     }

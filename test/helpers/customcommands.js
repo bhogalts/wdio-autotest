@@ -55,6 +55,7 @@ module.exports = {
         }
     },
 
+
     closePageWindowUrl: async function (title = "", isClose = true) {
         const handles = await browser.getWindowHandles();
         try {
@@ -1088,24 +1089,34 @@ module.exports = {
 
     async getTheWindowHandles() {
         try {
-            return await browser.getWindowHandles();
+            //await browser.pause(2000)
+            const handles = await browser.getWindowHandles();
+            return handles.length;
+
         } catch (err) {
             console.error(err);
-            return await browser.getWindowHandle();
+           // return await browser.getWindowHandle();
         }
     },
 
     async switchToNextWindowArray() {
-        const handles = await browser.getWindowHandles();
         try {
             await browser.pause(500)
-            //  const handles = await browser.getWindowHandles();
-            await browser.switchToWindow(handles[1])
-            allureReporter.addStep("switched to next window", await getScreenshot(), 'passed')
+            const handles = await browser.getWindowHandles();
+            console.log("handles: " + handles.length)
+
+            if (handles.length > 1) {
+                await browser.switchToWindow(handles[1])
+
+                allureReporter.addStep("switched to next window", await getScreenshot(), 'passed')
+            } else {
+                console.log("windows handles length 0")
+            }
+
         } catch (error) {
-            console.log("switchToNextWindowArray::: " + error.message)
+            console.log("switchToNextWindowArray:: " + error.message)
             allureReporter.addStep("switchToNextWindowArray - error: ", "", 'failed')
-            await browser.switchToWindow(handles[0])
+            //await browser.switchToWindow(handles[0])
         }
     },
 

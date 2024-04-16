@@ -1310,7 +1310,7 @@ When(/^the 'Edit' button is clicked for the first plan listed in the Floor Plan 
 When(/^the 'Upload New' link is clicked in the Community Floor Plan Editor page$/, async function () {
     await HomePage.clickingOnUploadNewLink();
 })
-Then(/^A new window for uploading new tracer diagram to the community floor plan editor page is displayed$/, async function () {
+Then(/^a new window for uploading new tracer diagram to the community floor plan editor page is displayed$/, async function () {
     await HomePage.validateNewWindowForUploadingTracerDiagramIsDisplayed();
 })
 When(/^the 'Update Image' link is clicked for the first diagram listed in the Community Floor Plan Editor page$/, async function () {
@@ -1319,13 +1319,13 @@ When(/^the 'Update Image' link is clicked for the first diagram listed in the Co
 When(/^the 'Import Diagrams' link is clicked in the Community Floor Plan Editor page$/, async function () {
     await HomePage.clickingOnImportDiagrams();
 })
-Then(/^A new window for importing tracer diagrams to the community floor plan editor page is displayed$/, async function () {
+Then(/^a new window for importing tracer diagrams to the community floor plan editor page is displayed$/, async function () {
     await HomePage.validateNewWindowForImportingTracerDiagrams();
 })
 When(/^the 'Edit' link is clicked for the first diagram listed in the Community Floor Plan Editor page$/, async function () {
     await HomePage.clickingOnEditLinkFloorPlanListpage();
 })
-Then(/^A Tracer diagram editor window is displayed for the floor plan$/, async function () {
+Then(/^a Tracer diagram editor window is displayed for the floor plan$/, async function () {
     await HomePage.validateTracerDiagramEditorWindowIsDisplayed();
 })
 When(/^the 'Create Diagram' link is clicked for the first background Image listed in the Community Floor Plan Editor page$/, async function () {
@@ -1346,7 +1346,7 @@ Then(/^the room editor page for the Community floor plan is loaded$/, async func
 When(/^the Add New Room button is clicked in the Room editor page for the community floor plan$/, async function () {
     await HomePage.clickingOnAddNewRoom();
 })
-Then(/^A new row is added in the Room editor page of the community floor plan$/, async function () {
+Then(/^a new row is added in the Room editor page of the community floor plan$/, async function () {
     await HomePage.validateNewRowIsAddedInRoomEditorPage();
 })
 When(/^the takeoff option in the Flooring drop down of the first floor plan listed is clicked$/, async function () {

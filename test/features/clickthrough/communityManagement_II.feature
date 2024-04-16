@@ -1,4 +1,3 @@
-@test
 Feature: HDS Community_Management_II Test-Suite
 
 	Feature Description "This Feature validates the critical functionalities in Community Management Module"
@@ -8,8 +7,8 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Homesites
 	@tc:2205 @clickthrough @communityManagement @wip1
-	Scenario Outline: CM_II_1_Verify_Community_Homesite_Setup_Page
-		#Given HDS Home page is displayed
+	Scenario Outline: CM_II_01_Verify_Community_Homesite_Setup_Page_Link_Click
+		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
 		And User clicks on Homesite Link under Community Management
@@ -20,7 +19,7 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Homesites   - Open
 	@tc:2206 @clickthrough @communityManagement @bvt
-	Scenario Outline: CM_II_2_Verify_Community_Homesite_Setup_Page_Edit
+	Scenario Outline: CM_II_02_Verify_Community_Homesite_Setup_Page_Edit_Button_Click
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
@@ -33,7 +32,8 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Homesites   - New
 	@tc:2207 @clickthrough @communityManagement
-	Scenario Outline: CM_II_3_Verify_Community_Homesite_Setup_Page_New
+	Scenario Outline: CM_II_03_Verify_New_Button_Click_to_Open_Commmunity_Homesite_Setup_page
+	CM_II_03_Verify_Community_Homesite_Setup_New_Button_Click
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
@@ -46,7 +46,7 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Copy Utilities
 	@tc:2208 @clickthrough @communityManagement
-	Scenario Outline: CM_II_4_Verify_Community_Copy_Utilities_Page
+	Scenario Outline: CM_II_04_Verify_Community_Copy_Utilities_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
@@ -57,7 +57,7 @@ Feature: HDS Community_Management_II Test-Suite
 			| Westford 3s PH 2 |
 	#CM - Open - Flooring Extra rules
 	@tc:2209 @clickthrough @communityManagement @bvt
-	Scenario Outline: CM_II_5_Verify_Community_Flring_Extra_Rules_Page
+	Scenario Outline: CM_II_05_Verify_Community_Flooring_Extra_Rules_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
@@ -69,7 +69,7 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Flooring Extra rules - New
 	@tc:2210 @clickthrough @communityManagement
-	Scenario Outline: CM_II_6_Verify_Community_Flring_ExtraRules_New_Page
+	Scenario Outline: CM_II_06_Verify_Community_Flooring_ExtraRules_New_Page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
@@ -82,7 +82,7 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Flooring Extra rules - Edit
 	@tc:2211 @clickthrough @communityManagement
-	Scenario Outline: CM_II_7_Verify_Community_Flooring_ExtraRules_Open
+	Scenario Outline: CM_II_07_Verify_Community_Flooring_ExtraRules_Open_Button_Click
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
@@ -95,7 +95,7 @@ Feature: HDS Community_Management_II Test-Suite
 
 	# #CM - Open - Flooring Extra rules - New - Select a Product
 	# @tc:2211 @clickthrough
-	# Scenario: CM_II_8_Verify_Community_Flring_ExtraRules_New_SelctProduct
+	# Scenario: CM_II_8_Verify_Community_Flooring_ExtraRules_New_SelctProduct
 	# 	Given HDS Home page is displayed
 	# 		And Communities list page is opened
 	# 		And User opens community named Bella Fiore-25522250000
@@ -107,7 +107,7 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Flooring Extra rules - New - Change Plans and Take offs
 	@tc:2212 @clickthrough @communityManagement
-	Scenario: CM_II_9_Verify_Community_Flring_ExtraRules_New_ChangePlansAndTakeOffs
+	Scenario: CM_II_09_Verify_Community_Flooring_ExtraRules_New_ChangePlansAndTakeOffs_Button_Click
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
@@ -122,7 +122,7 @@ Feature: HDS Community_Management_II Test-Suite
 
 	# # CM - Open - Flooring Extra rules - Edit - Change
 	# @tc:2213 @clickthrough
-	# Scenario: CM_II_10_Verify_Community_Flring_ExtraRules_Open_ChangeBttn
+	# Scenario: CM_II_10_Verify_Community_Flooring_ExtraRules_Open_ChangeBttn
 	# 	Given HDS Home page is displayed
 	# 		And Communities list page is opened
 	# 		And User opens community named Bella Fiore-25522250000
@@ -133,7 +133,7 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Flooring Extra rules - Edit - Change Plans and Take offs
 	@tc:2214 @clickthrough @communityManagement @bvt
-	Scenario Outline: CM_II_11_Verify_Community_Flooring_ExtraRules_Open_ChangePlansAndTakeOffs
+	Scenario Outline: CM_II_11_Verify_Community_Flooring_ExtraRules_Open_ChangePlansAndTakeOffs_Button_Click
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
@@ -148,7 +148,7 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Floor Plans - New
 	@tc:2215 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM_II_12_Verify_Community_FloorPlan_New
+	Scenario Outline: CM_II_12_Verify_Community_Floorplan_New_Button_Click
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -161,7 +161,7 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Floor Plans - Edit
 	@tc:2216 @clickthrough @communityManagement
-	Scenario Outline: CM_II_13_Verify_Community_FloorPlan_Edit
+	Scenario Outline: CM_II_13_Verify_Community_Floorplan_Edit_Button_Click
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -175,14 +175,14 @@ Feature: HDS Community_Management_II Test-Suite
 	#CM - Open - Floor Plans - Edit - Upload New
 	#151
 	@tc:2217 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM_II_14_Verify_Community_FloorPlan_Edit_Upload_New_TracerDiagram
+	Scenario Outline: CM_II_14_Verify_Community_Floorplan_Edit_Upload_New_TracerDiagram_Link_Click
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
 		And the 'Edit' button is clicked for the first plan listed in the Floor Plan List page
 		And the 'Upload New' link is clicked in the Community Floor Plan Editor page
-		Then A new window for uploading new tracer diagram to the community floor plan editor page is displayed
+		Then a new window for uploading new tracer diagram to the community floor plan editor page is displayed
 		Then Close 'tracerDiagram' window
 		Examples:
 			| Community_Name   |
@@ -190,14 +190,14 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Floor Plans - Edit - Upload New
 	@tc:2218 @clickthrough @communityManagement
-	Scenario Outline: CM_II_15_Verify_Community_FloorPlan_Edit_Update_Image_link
+	Scenario Outline: CM_II_15_Verify_Community_Floorplan_Edit_Update_Image_Link_Click
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
 		And the 'Edit' button is clicked for the first plan listed in the Floor Plan List page
 		And the 'Update Image' link is clicked for the first diagram listed in the Community Floor Plan Editor page
-		Then A new window for uploading new tracer diagram to the community floor plan editor page is displayed
+		Then a new window for uploading new tracer diagram to the community floor plan editor page is displayed
 		Then Close 'tracerDiagram' window
 		Examples:
 			| Community_Name   |
@@ -205,14 +205,14 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Floor Plans - Edit - Import Diagram
 	@tc:2219 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM_II_16_Verify_Community_FloorPlan_Edit_Import_TracerDiagram
+	Scenario Outline: CM_II_16_Verify_Community_Floorplan_Edit_Import_TracerDiagram_Link_Click
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
 		And the 'Edit' button is clicked for the first plan listed in the Floor Plan List page
 		And the 'Import Diagrams' link is clicked in the Community Floor Plan Editor page
-		Then A new window for importing tracer diagrams to the community floor plan editor page is displayed
+		Then a new window for importing tracer diagrams to the community floor plan editor page is displayed
 		Then Close 'tracerDiagram' window
 		Examples:
 			| Community_Name   |
@@ -220,35 +220,35 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Floor Plans - Edit - Edit Diagram
 	@tc:2220 @clickthrough @communityManagement
-	Scenario Outline: CM_II_17_Verify_Community_FloorPlan_Edit_TracerDiagram
+	Scenario Outline: CM_II_17_Verify_Community_Floorplan_Edit_TracerDiagram_Link_Click
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
 		And the 'Edit' button is clicked for the first plan listed in the Floor Plan List page
 		And the 'Edit' link is clicked for the first diagram listed in the Community Floor Plan Editor page
-		Then A Tracer diagram editor window is displayed for the floor plan
+		Then a Tracer diagram editor window is displayed for the floor plan
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans - Edit - Create Diagram
 	@tc:2221 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM_II_18_Verify_Community_FloorPlan_Edit_Create_TrcerDiagram
+	Scenario Outline: CM_II_18_Verify_Community_Floorplan_Edit_Create_TrcerDiagram_Link_Click
 		Given HDS Home page is displayed
 		And Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
 		And the 'Edit' button is clicked for the first plan listed in the Floor Plan List page
 		And the 'Create Diagram' link is clicked for the first background Image listed in the Community Floor Plan Editor page
-		Then A Tracer diagram editor window is displayed for the floor plan
+		Then a Tracer diagram editor window is displayed for the floor plan
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  - Copy
 	@tc:2222 @clickthrough @communityManagement
-	Scenario Outline: CM_II_19_Verify_Community_FloorPlan_Copy
+	Scenario Outline: CM_II_19_Verify_Community_Floorplan_Copy_Button_Click
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -261,7 +261,7 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Floor Plans  - Rooms
 	@tc:2223 @clickthrough @communityManagement
-	Scenario Outline: CM_II_20_Verify_Community_FloorPlan_Rooms
+	Scenario Outline: CM_II_20_Verify_Community_Floorplan_Rooms_Button_Click
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -273,15 +273,15 @@ Feature: HDS Community_Management_II Test-Suite
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  - Rooms - Add New Room
-	@tc:2224 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM_II_21_Verify_Community_FloorPlan_Rooms_AddNewRoom
+	@tc:2224 @clickthrough @bvt @communityManagement1
+	Scenario Outline: CM_II_21_Verify_Community_Floorplan_Rooms_AddNewRoom_Button_Click
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plan link under Community Management
 		And the 'Rooms' button is clicked for the first plan listed in the Floor Plan List page
 		And the Add New Room button is clicked in the Room editor page for the community floor plan
-		Then A new row is added in the Room editor page of the community floor plan
+		Then a new row is added in the Room editor page of the community floor plan
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
