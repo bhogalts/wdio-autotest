@@ -305,6 +305,7 @@ module.exports = {
             await browser.acceptAlert()
         } catch (err) {
             allureReporter.addStep('Alert not accepted, - error: ' + err.name, await getScreenshot(), 'failed');
+            console.error(err)
         }
     },
 
@@ -1095,7 +1096,7 @@ module.exports = {
 
         } catch (err) {
             console.error(err);
-           // return await browser.getWindowHandle();
+            // return await browser.getWindowHandle();
         }
     },
 

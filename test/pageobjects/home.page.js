@@ -2431,6 +2431,8 @@ class HomePage extends BasePage {
 
     await (await homeLocators.unitPriceDropdown).click();
     await (await homeLocators.edgeTypeddTxt).click();
+    // await sendKeyStroke("Enter")
+    await pauseBrowser(1000)
     await acceptTheAlert();
 
     await waitAndClick(await homeLocators.concreteSubfloorCarpetChk, "concrete Subfloor Carpet Chekbox");
@@ -2490,8 +2492,13 @@ class HomePage extends BasePage {
 
     await sendKeys(await homeLocators.subFloorRuleNameTxt, row[0].DesignExtraName + '_' + randomText(), "DesignExtraName");
 
+    await pauseBrowser(2000)
     await (await homeLocators.unitPriceDropdown).click();
     await (await homeLocators.edgeTypeddTxt).click();
+    await pauseBrowser(1000)
+    // await sendKeyStroke("Space"); // select first checkbox
+    // await sendKeyStroke("Enter"); // select first checkbox
+
     await acceptTheAlert();
 
     await waitAndClick(await homeLocators.areaTypesChk1, "areaTypes Chekbox 1");
@@ -4922,8 +4929,18 @@ class HomePage extends BasePage {
   }
 
   async unsavedAlert() {
+    await this.unSavedData()
+
     await this.open();
     await acceptTheAlert();
+  }
+
+  async unSavedData() {
+
+    if (await (await $("div[class='unsavedChanges'] div strong").isDisplayed())) {
+      if (await (await homeLocators.cmdSave).isDisplayed())
+        await waitAndClick(await homeLocators.cmdSave)
+    }
   }
 
   async clickingOnNewBtnInHomesiteSetupCM() {
@@ -4998,7 +5015,7 @@ class HomePage extends BasePage {
       //consoleLog("await getTheWindowHandles().length :" + await getTheWindowHandles())
 
       if (await getTheWindowHandles() > 1) {
-        
+
         await switchToNextWindowArray();
         await expectToHaveUrlContaining("/dm__import_floorplan_diagrams");
         await switchToParentWindow();
