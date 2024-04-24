@@ -738,9 +738,22 @@ When(/^the Open button for the first Install method is clicked in the Install me
 Then(/^the install Methods Editor page is loaded$/, async function () {
     await HomePage.expectPageTitle('Install Method Editor - HDS');
 })
+
+Then(/^(.+) Grid_Id is generated for the install method record$/, async function (str) {
+    await HomePage.storeInstallMethodGridId()
+    await HomePage.validateNewInstallMethodGrid()
+})
+
 When(/^the New button is clicked in the Install Methods list page$/, async function () {
     await HomePage.clickingOnNewButtonInInstallMethods();
 })
+When(/^entered the install method attributes for the (.+) product category and save the record$/, async function (productCategory, dt) {
+    await HomePage.createNewInstallMethod(productCategory, dt);
+})
+When(/^the Open button is clicked to modify the (.+) of this installMethod and Save the record$/, async function (installStr) {
+    await HomePage.modifyNewInstallMethodName(installStr);
+})
+
 When(/^the View button is clicked in the Install Method Editor page$/, async function () {
     await HomePage.clickingOnViewButtonInInstallmethodsEDitorPage();
 })

@@ -140,7 +140,7 @@ module.exports = {
             }
 
             allureReporter.addStep(elementLabel + ' webelement is not Clickable after ' + WAIT_FOR_TIMEOUT / 3000 + ' seconds, error: ' + error.message, await getScreenshot(), 'failed');
-            throw new ElementNotFoundError(elementLabel + ' element is not clicked - error: ' + error.message)
+            throw new ElementNotFoundError(elementLabel + ' element not clicked - error: ' + error.message)
         }
     },
 
@@ -358,7 +358,7 @@ module.exports = {
         }
     },
 
-    selectBytheIndex: async function (element, index = 0, elementLabel = "") {
+    selectBytheIndex: async function (element, index = 1, elementLabel = "") {
         try {
             //await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
             //await expect(element).toBeEnabled();
@@ -370,7 +370,6 @@ module.exports = {
         } catch (error) {
             allureReporter.addStep('selectByIndex dropdown - error.message -' + error.message, await getScreenshot(), 'failed');
             ASSERT(element, 'Unable to set value to webelement ' + elementLabel + ' as the element is not enabled');
-
         }
     },
 
@@ -932,7 +931,7 @@ module.exports = {
 
         }
     },
-
+    /// 240324
     getDateCurrent() {
         const today = new Date();
         const yyyy = today.getFullYear();

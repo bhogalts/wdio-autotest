@@ -90,7 +90,7 @@ exports.config = {
                 args: [
                     '--disable-infobars',
                     '--window-size=1920,1080',
-                    // '--headless',
+                    '--headless',
                     '--no-sandbox',
                     '--disable-gpu',
                     '--disable-setuid-sandbox',
@@ -135,7 +135,7 @@ exports.config = {
         //         },
         //         args: [
         //             '--disable-infobars',
-        //             // '--window-size=  1920,1080',  //1800, 2000
+        //             '--window-size=  1920,1080',  //1800, 2000
         //             '--start-maximized',
         //             // '--headless',
         //             '--no-sandbox',
@@ -367,25 +367,29 @@ exports.config = {
      */
     // onComplete: function(exitCode, config, capabilities, results) {
     // },
-    onComplete: async function () {
-        const reportError = new Error('Could not generate Allure report')
-        const generation = allure(['generate', 'allure-results', '--clean'])
-        return new Promise((resolve, reject) => {
-            const generationTimeout = setTimeout(() =>
-                reject(reportError),
-                5000)
+    onComplete: function () {
+        // try {
+        //     const reportError = new Error('Could not generate Allure report')
+        //     const generation = allure(['generate', 'allure-results', '--clean'])
+        //     return new Promise((resolve, reject) => {
+        //         const generationTimeout = setTimeout(() =>
+        //             reject(reportError),
+        //             5000)
 
-            generation.on('exit', function (exitCode) {
-                clearTimeout(generationTimeout)
+        //         generation.on('exit', function (exitCode) {
+        //             clearTimeout(generationTimeout)
 
-                if (exitCode !== 0) {
-                    return reject(reportError)
-                }
+        //             if (exitCode !== 0) {
+        //                 return reject(reportError)
+        //             }
 
-                console.log('Allure report successfully generated')
-                resolve()
-            })
-        })
+        //             console.log('Allure report successfully generated')
+        //             resolve()
+        //         })
+        //     })
+        // } catch (err) {
+        //     console.log(err)
+        // }
     }
     /**
     * Gets executed when a refresh happens.

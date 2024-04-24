@@ -1822,8 +1822,15 @@ export default {
         return $("#cmdSave")
     },
 
+    get installMethodOpenBtnStr() {
+        return ("(//td[normalize-space()='xx']/parent::tr//td/a)[1]")
+    },
+
+    get installMethodGridTxtStr() {
+        return ("(//td[normalize-space()='xx']/parent::tr//td)[12]")
+    },
 
     //  get cw_tab() {
-    //     return $(`(//a[normalize-space()='View Details'])[1]`)
+    //     return $("asdas")
     // },
 }
