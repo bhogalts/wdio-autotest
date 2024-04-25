@@ -2972,8 +2972,9 @@ class HomePage extends BasePage {
   async createNewInstallMethod(productCategory, dt) {
 
     const rows = dt.hashes();
-
-    await selectByTxt(await $("select[name='_ctl0:body:cboProductCategory']"), rows[0].productCategory); // select carpet 
+    // select carpet 
+    await selectByTxt(await $("select[name='_ctl0:body:cboProductCategory']"), rows[0].productCategory);
+    /// select the first group
     await selectBytheIndex(await $("select[name='_ctl0:body:cboInstallMethodGroup']"), 1)  /// select the first group
 
     const txtInstallMethodName = rows[0].productCategory + "-" + rows[0].installMethodName + ":" + getDateCurrent() + " " + randomNum()
@@ -2990,9 +2991,24 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.cmdSave, "save button");
     await setSharedStore("txtInstallMethodName", txtInstallMethodName)
 
-    consoleLog("2992L " + await getSharedStore("txtInstallMethodName"))
+    //  consoleLog("2994L " + await getSharedStore("txtInstallMethodName"))
   }
 
+  async modifyNewInstallMethodNameOriginal() {
+    const installMethodOpenBtn = await getWebElement(await homeLocators.installMethodOpenBtnStr, await getSharedStore("txtInstallMethodName"))
+    await waitAndClick(await installMethodOpenBtn, "installMethod record Open Btn")
+
+    const txtInstallMethodName = (await getSharedStore("txtInstallMethodName")).split(" edt");
+
+    await sendKeysSetValue(await $("input[name='_ctl0:body:txtInstallMethodName']"), txtInstallMethodName[0], "InstallMethodName")
+    await setSharedStore("txtInstallMethodName", txtInstallMethodName[0])
+
+    await selectBytheIndex(await $("select[name='_ctl0:body:cboInstallMethodGroup']"), 1)  /// select the first
+
+    await sendKeys(await $("#tbxLayAngle"), 90, "layAngle")
+    await waitAndClick(await homeLocators.cmdSave, "save button");
+
+  }
 
   async modifyNewInstallMethodName(installStr) {
 
@@ -3010,12 +3026,10 @@ class HomePage extends BasePage {
 
     } else {
       await selectBytheIndex(await $("select[name='_ctl0:body:cboInstallMethodGroup']"), 2)  /// select the second group
+
+      await sendKeys(await $("#tbxLayAngle"), 90, "layAngle")
       await waitAndClick(await homeLocators.cmdSave, "save button");
-      await waitAndClick(await $("a[href='/ProductManagement/InstallMethods.aspx?mode=flooring']"))
-
     }
-
-
   }
 
   async storeInstallMethodGridId(str = "") {
@@ -3024,16 +3038,29 @@ class HomePage extends BasePage {
 
     const installMethodGridTxt = await getTextOfElement(await installMethodGridTxtElm)
     await expectToBeNotEmpty(await installMethodGridTxt, "installMethodGrid")
-    await setSharedStore("installMethodGridId", await installMethodGridTxt)
+    if (str === "a") {
+      await setSharedStore("installMethodGridId_org", await installMethodGridTxt)
+      await setSharedStore("installMethodGridId", await installMethodGridTxt)
 
-    consoleLog("3013L installMethodGridId: " + installMethodGridTxt)
+    } else
+      await setSharedStore("installMethodGridIdNew", await installMethodGridTxt)
 
-    //await pauseBrowser(19999)
-    // }
+    // consoleLog("3051L installMethodGridId: " + installMethodGridTxt)
+
   }
 
   async validateNewInstallMethodGrid() {
-    consoleLog("3031L --validateNewInstallMethodGrid()")
+
+    // consoleLog("3041L installMethodGridIdnew: " + await getSharedStore("installMethodGridIdNew"))
+    // consoleLog("3042L installMethodGridIdnew: " + await getSharedStore("installMethodGridId"))
+
+    await expectToNotBeEqual(await getSharedStore("installMethodGridIdNew"), await getSharedStore("installMethodGridId"))
+  }
+
+  async validateOrgInstallMethodGrid() {
+    // consoleLog("3068L " + await getSharedStore("installMethodGridIdNew"))
+    // consoleLog("3069L " + await getSharedStore("installMethodGridId_org"))
+    await expectToBeEqual(await getSharedStore("installMethodGridIdNew"), await getSharedStore("installMethodGridId_org"))
   }
 
   async clickingOnNewButtonInInstallMethods() {

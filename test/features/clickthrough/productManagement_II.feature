@@ -50,7 +50,7 @@ Feature: HDS Product_Management_II Test-Suite
 	# 	And Write THRESHOLD  on Sales Description textbox and Searched
 
 	# 	#THRESHOLD
-	@tc:2115 @clickthrough @productManagement @wip1
+	@tc:2115 @clickthrough @productManagement @wip
 	Scenario: PM_II_06_Verify_Global_HDS_Catalog_Search_for_Style_Name
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -135,18 +135,7 @@ Feature: HDS Product_Management_II Test-Suite
 		When the product View History button is clicked
 		Then flooring labor history pop over to the right
 
-
-	#Install Methods - Open
-	#93
-
-	#Install Methods - New
-	#94
-
-	#Install Methods - Open -  View history
-	#96
-
-	##Product Type - New
-	#90
+	#Install Methods
 	@tc:2122 @clickthrough  @productManagement
 	Scenario: PM_II_16_Verify_Prod_Mgmt_Product_Types_List_page_New
 		# Given HDS Home page is displayed
@@ -257,7 +246,7 @@ Feature: HDS Product_Management_II Test-Suite
 		Examples:
 			| ServiceOffering |
 			| Flooring        |
-			
+
 	# Edit the HDS only product
 	# Product > New > Open an HDS only product
 	# Edit a key element >
@@ -270,3 +259,28 @@ Feature: HDS Product_Management_II Test-Suite
 		When a product key, Product Line attribute is clicked an alert should appear and accepting alert, the ILG Product No value should be cleared
 		Then saving the same ILG_Product_No should throw a validation
 
+	#Install Methods - modify name and group name - grid update
+	#94
+	@tc:2125 @clickthrough @productManagement @regression @wip1
+	Scenario: PM_II_25_Verify_When_an_installmethod_Name_and_Group_changes_the_GRID_also_updated
+		# Given HDS Home page is displayed
+		Given Install Methods page link under Product Management Menu is clicked
+		When the New button is clicked in the Install Methods list page
+		Then the install Methods Editor page is loaded
+		When entered the install method attributes for the <productCategory> product category and save the record
+			| productCategory | installMethodGroup | installMethodName | laborPremium | taxCost | materialWasteFactor | layAngle |
+			| Carpet          | 2                  | installMethod     | 10           | 1       | 10                  | 45       |
+		# # | Tile Rectangle  | 1                  | installMethod 	| 10           | 1       | 10                 | 45       |
+		Then a Grid_Id is generated for the install method record
+		
+		When the Open button is clicked to modify the name of this installMethod and Save the record
+		Then new Grid_Id is generated for the install method record
+		
+		When the Open button is clicked to modify the group of this installMethod and Save the record
+		Then third Grid_Id is generated for the install method record
+
+		When the Open button is clicked to modify the name and group of this installMethod to original values and Save the record
+		Then original Grid_Id be assigned back to the installMethod
+		Examples:
+			| productCategory | Header2 |
+			| carpet          | Value2  |

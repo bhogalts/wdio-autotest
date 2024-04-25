@@ -740,8 +740,13 @@ Then(/^the install Methods Editor page is loaded$/, async function () {
 })
 
 Then(/^(.+) Grid_Id is generated for the install method record$/, async function (str) {
-    await HomePage.storeInstallMethodGridId()
+    await HomePage.storeInstallMethodGridId(str)
     await HomePage.validateNewInstallMethodGrid()
+})
+
+Then(/^original Grid_Id be assigned back to the installMethod$/, async function () {
+    await HomePage.storeInstallMethodGridId()
+    await HomePage.validateOrgInstallMethodGrid()
 })
 
 When(/^the New button is clicked in the Install Methods list page$/, async function () {
@@ -752,6 +757,9 @@ When(/^entered the install method attributes for the (.+) product category and s
 })
 When(/^the Open button is clicked to modify the (.+) of this installMethod and Save the record$/, async function (installStr) {
     await HomePage.modifyNewInstallMethodName(installStr);
+})
+When(/^the Open button is clicked to modify the name and group of this installMethod to original values and Save the record$/, async function () {
+    await HomePage.modifyNewInstallMethodNameOriginal();
 })
 
 When(/^the View button is clicked in the Install Method Editor page$/, async function () {
