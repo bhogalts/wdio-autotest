@@ -1194,9 +1194,17 @@ module.exports = {
         }
     },
 
-    async quitBrowser(label = "") {
-        await browser.closeWindow();
-        console.log(label + "-browserClosed-")
+    ////The Close Window command closes the current top-level browsing context
+    async closeBrowser(label = "") {
+        try {
+            console.log("winHandles: " + (await browser.getWindowHandles()).length)
+            if ((await browser.getWindowHandles()).length > 0)
+                await browser.closeWindow();
+
+        } catch (error) {
+            console.log("error----browserclosed---: " + error)
+        }
+
     },
 
     getDummyName() {

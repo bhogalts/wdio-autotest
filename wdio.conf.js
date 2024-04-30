@@ -46,8 +46,8 @@ exports.config = {
     exclude: [
         // 'path/to/excluded/files'
     ],
-    maxInstances: 3,  // wdio will spawn 9 processes:  3 times (browser cababilities)
-    logLevel: 'trace',  /// Options: trace | debug | info | warn | error | silent
+    maxInstances: 3,  // wdio will spawn 9 processes:  3 times (browser cababilities instannces)
+    logLevel: 'error',  /// Options: trace | debug | info | warn | error | silent
     outputDir: path.join(__dirname, './logs'),
     bail: 0,
     baseUrl: baseUrl,
@@ -76,7 +76,7 @@ exports.config = {
     capabilities: [
         {
             browserName: 'chrome',
-            maxInstances: 6,
+            maxInstances: 3,
             //    port: 5555,   // when selenium standalone service used
             acceptInsecureCerts: true,
             'goog:chromeOptions': {
@@ -307,7 +307,7 @@ exports.config = {
     // ###############################          ##################################################
 
     // afterStep: async function (step, scenario, result) {
-    //     await browser.pause(5000)
+    //     await browser.pause(3000)
     // },
 
     /**
@@ -346,9 +346,11 @@ exports.config = {
      * @param {Number} result 0 - test pass, 1 - test fail
      * @param {Array.<Object>} capabilities list of capabilities details
      * @param {Array.<String>} specs List of spec file paths that ran
-     */
-    // after: function (result, capabilities, specs) {
-    // },
+      */
+    after: function (result, capabilities, specs) {
+        console.log("--AFTER-hook--")
+        commands.closeBrowser()
+    },
     /**
      * Gets executed right after terminating the webdriver session.
      * @param {Object} config wdio configuration object
@@ -367,29 +369,29 @@ exports.config = {
      */
     // onComplete: function(exitCode, config, capabilities, results) {
     // },
-    onComplete: function () {
-        // try {
-        //     const reportError = new Error('Could not generate Allure report')
-        //     const generation = allure(['generate', 'allure-results', '--clean'])
-        //     return new Promise((resolve, reject) => {
-        //         const generationTimeout = setTimeout(() =>
-        //             reject(reportError),
-        //             5000)
+    onComplete: async function (exitCode, config, capabilities, results) {
+        try {
+            const reportError = new Error('Could not generate Allure report')
+            const generation = allure(['generate', 'allure-results', '--clean'])
+            return new Promise((resolve, reject) => {
+                const generationTimeout = setTimeout(() =>
+                    reject(reportError),
+                    5000)
 
-        //         generation.on('exit', function (exitCode) {
-        //             clearTimeout(generationTimeout)
+                generation.on('exit', function (exitCode) {
+                    clearTimeout(generationTimeout)
 
-        //             if (exitCode !== 0) {
-        //                 return reject(reportError)
-        //             }
+                    if (exitCode !== 0) {
+                        return reject(reportError)
+                    }
 
-        //             console.log('Allure report successfully generated')
-        //             resolve()
-        //         })
-        //     })
-        // } catch (err) {
-        //     console.log(err)
-        // }
+                    console.log('Allure report successfully generated')
+                    resolve()
+                })
+            })
+        } catch (err) {
+            console.log(err)
+        }
     }
     /**
     * Gets executed when a refresh happens.

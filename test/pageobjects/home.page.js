@@ -64,7 +64,8 @@ import {
   expectToNotBeEqual,
   markAPITestPassed,
   skiptheStep,
-  getTheWindowHandles
+  getTheWindowHandles,
+  closeBrowser
 
 } from "../helpers/customcommands";
 
@@ -2994,9 +2995,32 @@ class HomePage extends BasePage {
     //  consoleLog("2994L " + await getSharedStore("txtInstallMethodName"))
   }
 
+  async deleteInstallMethod() {
+
+    if (await getSharedStore("txtInstallMethodName")) {
+      const installMethodDeleteBtn = await getWebElement(await homeLocators.installMethodDeleteBtnStr, await getSharedStore("txtInstallMethodName"))
+
+      await scrollIntoViewfn(await installMethodDeleteBtn)
+      await waitAndClick(await installMethodDeleteBtn, "installMethod record Delete Button")
+
+      //  await setSharedStore("installMethodDeleteBtn", await installMethodDeleteBtn)
+
+      await acceptTheAlert()
+      await expectNotToBeDisplayed(await installMethodDeleteBtn, "installMethod record Delete Button")
+    }
+  }
+
+  async validateDeletedRecord() {
+    if (await getSharedStore("txtInstallMethodName")) {
+      const webElm = await getWebElement("//td[normalize-space()='xx']", await getSharedStore("txtInstallMethodName"))
+
+      await expectNotToBeDisplayed(await webElm)
+    }
+  }
+
   async modifyNewInstallMethodNameOriginal() {
     const installMethodOpenBtn = await getWebElement(await homeLocators.installMethodOpenBtnStr, await getSharedStore("txtInstallMethodName"))
-    await waitAndClick(await installMethodOpenBtn, "installMethod record Open Btn")
+    await waitAndClick(await installMethodOpenBtn, "installMethod record Open Button")
 
     const txtInstallMethodName = (await getSharedStore("txtInstallMethodName")).split(" edt");
 
@@ -3013,7 +3037,9 @@ class HomePage extends BasePage {
   async modifyNewInstallMethodName(installStr) {
 
     const installMethodOpenBtn = await getWebElement(await homeLocators.installMethodOpenBtnStr, await getSharedStore("txtInstallMethodName"))
-    await waitAndClick(await installMethodOpenBtn, "installMethod record Open Btn")
+
+    await scrollIntoViewfn(await installMethodOpenBtn)
+    await waitAndClick(await installMethodOpenBtn, "installMethod record Open Button")
 
     consoleLog("3002L " + installStr)
 
@@ -5030,7 +5056,7 @@ class HomePage extends BasePage {
   async unSavedData() {
 
     if (await (await $("div[class='unsavedChanges'] div strong").isDisplayed())) {
-      if (await (await homeLocators.cmdSave).isDisplayed())
+      if (await (await homeLocators.cmdSave).isClickable())
         await waitAndClick(await homeLocators.cmdSave)
     }
   }
@@ -6071,6 +6097,10 @@ class HomePage extends BasePage {
     // click on buyers link in DC
     await this.clickingOnBuyersDC();
     await this.openURL("dc__buyer_editor.aspx?Job__iJobID=" + buyerId)
+  }
+
+  async closeTheBrowser() {
+    await closeBrowser()
   }
   getData() {
     return super.testDataJson(CATALOG_DATA_FILE_NAME);

@@ -59,7 +59,7 @@
     "@wdio/selenium-standalone-service": "^7.20.3",
     "@wdio/shared-store-service": "^7.20.7",
     "@wdio/spec-reporter": "^7.7.3",
-    "allure-commandline": "^2.28.0",
+    "allure-commandline": "^2.29.0",
     "chai": "^4.3.6",
     "chai-as-promised": "^7.1.1",
     "chromedriver": "^123.0.0",

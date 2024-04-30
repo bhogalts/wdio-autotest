@@ -1,4 +1,4 @@
-import { selectByTxt, sendKeys, waitAndClick, isElmDisplayed, quitBrowser, markTestFailed, consoleError, consoleLog, urlContainStr } from "../helpers/customcommands";
+import { selectByTxt, sendKeys, waitAndClick, isElmDisplayed, closeBrowser, markTestFailed, consoleError, consoleLog, urlContainStr } from "../helpers/customcommands";
 import BasePage from "./base.page";
 let CREDENTIALS_FILE_NAME = 'credentials';
 
@@ -30,7 +30,7 @@ class LoginPage extends BasePage {
 
 
         if (await isElmDisplayed(await this.loginFailedDiv))
-            await quitBrowser("loginFailed");
+            await closeBrowser("loginFailed");
         else {
             const subscriber = await this.getTestData()[userType]['subscriber']
             await selectByTxt(await this.subsciberDD, subscriber, "Select a subscriber");

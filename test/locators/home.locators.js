@@ -10,7 +10,9 @@ export default {
     get openButtonHyp() {
         return $("//td[normalize-space()='Active']/parent::tr//a[contains(@href,'dc__buyer_editor.aspx')]")   ///  $("#_ctl0_body_grdData__ctl3_hypOpen");
     },
-
+    get bodyGridTbl() {
+        return $("#_ctl0_body_grdData")
+    },
     get openSpecBtnElStr() {
         return "//td[contains(normalize-space(),'xx')]//parent::td/preceding-sibling::td/a"
     },
@@ -1824,6 +1826,9 @@ export default {
 
     get installMethodOpenBtnStr() {
         return ("(//td[normalize-space()='xx']/parent::tr//td/a)[1]")
+    },
+    get installMethodDeleteBtnStr() {
+        return ("(//td[normalize-space()='xx']/parent::tr//td/a)[2]")
     },
 
     get installMethodGridTxtStr() {

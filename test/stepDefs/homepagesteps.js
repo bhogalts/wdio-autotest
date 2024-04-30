@@ -749,6 +749,14 @@ Then(/^original Grid_Id be assigned back to the installMethod$/, async function 
     await HomePage.validateOrgInstallMethodGrid()
 })
 
+Then(/^close the browser window$/, async function () {
+    await HomePage.closeTheBrowser()
+})
+
+When(/^the deleted installmethod is not listed in the page$/, async function () {
+    await HomePage.validateDeletedRecord();
+})
+
 When(/^the New button is clicked in the Install Methods list page$/, async function () {
     await HomePage.clickingOnNewButtonInInstallMethods();
 })
@@ -760,6 +768,10 @@ When(/^the Open button is clicked to modify the (.+) of this installMethod and S
 })
 When(/^the Open button is clicked to modify the name and group of this installMethod to original values and Save the record$/, async function () {
     await HomePage.modifyNewInstallMethodNameOriginal();
+})
+
+When(/^the Delete button is clicked to delete installMethod and consfirm the alert to delete the record$/, async function () {
+    await HomePage.deleteInstallMethod();
 })
 
 When(/^the View button is clicked in the Install Method Editor page$/, async function () {
@@ -835,6 +847,9 @@ When(/^the Edit button is clicked for a randomly selected homesite in the design
 })
 When(/^Buyers page link under Design Center Menu is clicked$/, async function () {
     await HomePage.clickingOnBuyersDC();
+})
+When(/^Buyers page link under Design Center Menu is clicked to (.+)$/, async function (service) {
+    await HomePage.clickingOnBuyersDC(service);
 })
 When(/^search the buyer using (.+) community dropdown list$/, async function (comStr) {
     await HomePage.selectCommunity(comStr.replace(/['"]+/g, ''));

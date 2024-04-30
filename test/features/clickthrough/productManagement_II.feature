@@ -261,7 +261,7 @@ Feature: HDS Product_Management_II Test-Suite
 
 	#Install Methods - modify name and group name - grid update
 	#94
-	@tc:2125 @clickthrough @productManagement @regression @wip1
+	@tc:2125 @clickthrough @productManagement @regression @wip
 	Scenario: PM_II_25_Verify_When_an_installmethod_Name_and_Group_changes_the_GRID_also_updated
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
@@ -272,10 +272,10 @@ Feature: HDS Product_Management_II Test-Suite
 			| Carpet          | 2                  | installMethod     | 10           | 1       | 10                  | 45       |
 		# # | Tile Rectangle  | 1                  | installMethod 	| 10           | 1       | 10                 | 45       |
 		Then a Grid_Id is generated for the install method record
-		
+
 		When the Open button is clicked to modify the name of this installMethod and Save the record
 		Then new Grid_Id is generated for the install method record
-		
+
 		When the Open button is clicked to modify the group of this installMethod and Save the record
 		Then third Grid_Id is generated for the install method record
 
@@ -284,3 +284,16 @@ Feature: HDS Product_Management_II Test-Suite
 		Examples:
 			| productCategory | Header2 |
 			| carpet          | Value2  |
+
+	@tc:2125 @clickthrough @productManagement @regression @wip1
+	Scenario: PM_II_26_Delete_an_installmethod
+		# Given Install Methods page link under Product Management Menu is clicked
+		# When the New button is clicked in the Install Methods list page
+		# Then the install Methods Editor page is loaded
+		Given the Delete button is clicked to delete installMethod and consfirm the alert to delete the record
+		Then the deleted installmethod is not listed in the page
+
+	# @tc:2125 @clickthrough @productManagement @regression @wip1 @bvt
+	# Scenario: PM_II_27_Close_the_Browser
+	# 	Given close the browser window
+
