@@ -45,14 +45,10 @@ class Axiosj_API {
          consoleError("error.statusText: " + stringify(error.statusText))
 
          throw new JAPIException(JSON.stringify(error.response.statusText))
-
       }
-
    }
 
-
    async validateJAPIToken() {
-
       let jsonDoc = "";
 
       //if (process.env === "HDSJAVADEV")
@@ -84,7 +80,6 @@ class Axiosj_API {
          }
       })
    }
-
 
    //       curl --location 'https://dev-hdsapi.interiorlogicgroup.com/hds/api/v1/auth/token' \
    // --header 'Content-Type: application/json' \
@@ -173,7 +168,6 @@ class Axiosj_API {
    }
 
    createJWT() {
-
       // JWT generation code 
       const clientId = authJConfig.clientId;
       const clientSecret = authJConfig.clientSecret;
@@ -242,7 +236,6 @@ class Axiosj_API {
          throw new JAPIException(JSON.stringify(error.response.data))
 
       }
-
    }
 
    async CW_validateCWdesign() {
@@ -325,7 +318,6 @@ class Axiosj_API {
    }
 
    async CW_updateDesign(url, designId, designRoomId, installedMethod) {
-
       try {
 
          const callConfig = {
@@ -450,7 +442,6 @@ class Axiosj_API {
    }
 
    async addScenarioProspect(url, dt) {
-
       try {
 
          const rows = dt.hashes()
@@ -489,7 +480,6 @@ class Axiosj_API {
    }
 
    async addScenario(url, dt) {
-
       try {
 
          const rows = dt.hashes()
@@ -531,7 +521,6 @@ class Axiosj_API {
    }
 
    async updateScenario(url, dt) {
-
       try {
 
          const rows = dt.hashes()
@@ -569,7 +558,6 @@ class Axiosj_API {
       }
    }
    async updateScenarioRooms(url, roomId, scenarioId, installMethod) {
-
       try {
 
          const callConfig = {
@@ -615,9 +603,7 @@ class Axiosj_API {
       }
    }
 
-
    async createLot(url = "lot", dt) {
-
       try {
 
          const rows = dt.hashes()
@@ -672,9 +658,7 @@ class Axiosj_API {
    }
 
    async createBuyer(url = 'user', dt) {
-
       try {
-
          consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
          const rows = dt.hashes()
 
@@ -685,13 +669,13 @@ class Axiosj_API {
          };
          const randnum = randomNum();
          const buyerEmailID = randnum + rows[0].buyerEmailID//"autotestan@sogetthis.com"
-
+         const ranText = randomText();
          const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
 
          const response = await axios.post(envUrl.apiBaseUrl + url, {
 
-            "firstName": getDummyName() + randomText(),
-            "lastName": randomText() + rows[0].userType,
+            "firstName": rows[0].firstName + ranText, // getDummyName() + randomText(),
+            "lastName": rows[0].lastName + rows[0].userType,
             "email": buyerEmailID,
             "login": buyerEmailID,
             "phoneNumber": "919-801-4" + randnum,
@@ -722,8 +706,8 @@ class Axiosj_API {
          },
             callConfig
          )
-
-         consoleError(url + " api response: " + JSON.stringify(response.data))
+         //consoleError(url + " response: " + stringify(response))
+         consoleError("response: " + JSON.stringify(response.data))
 
          //consoleError(url + " response: " + (response.status))
 
@@ -753,8 +737,7 @@ class Axiosj_API {
       }
    }
 
-   async createFlooringScenario(url = 'user/flooring-scenario', dt) {
-
+     async createFlooringScenario(url = 'user/flooring-scenario', dt) {
       try {
 
          consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
@@ -838,7 +821,6 @@ class Axiosj_API {
    }
 
    async createCWScenario(url = 'user/cw-design-scenario', dt) {
-
       try {
 
          consoleLog(url + " call lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
@@ -918,7 +900,6 @@ class Axiosj_API {
          throw new JAPIException(JSON.stringify(error))
       }
    }
-
 
    async deleteScenario(url = "scenario", dt) {
 
@@ -1051,7 +1032,6 @@ class Axiosj_API {
          throw new JAPIException(JSON.stringify(error.response.data))
 
       }
-
    }
 
    async getScenarioRooms(url, scenarioId) {
@@ -1079,7 +1059,6 @@ class Axiosj_API {
          throw new JAPIException(JSON.stringify(error.response.data))
 
       }
-
    }
 
    async getScenarioDiagrams(url, scenarioId) {
@@ -1108,7 +1087,6 @@ class Axiosj_API {
          throw new JAPIException(JSON.stringify(error.response.data))
 
       }
-
    }
 
    async getSubscribers(url = 'subscribers', param) {
@@ -1136,7 +1114,6 @@ class Axiosj_API {
          throw new JAPIException(JSON.stringify(error.response.data))
 
       }
-
    }
 
    async searchCommunity(url = 'search', param1, param2, checkChars = false) {
@@ -1173,7 +1150,6 @@ class Axiosj_API {
             throw new JAPIException(JSON.stringify(error))
 
       }
-
    }
 
    async getCommunity(url = 'community', commGrid) {
@@ -1201,7 +1177,6 @@ class Axiosj_API {
          throw new JAPIException(JSON.stringify(error.response.data))
 
       }
-
    }
 
    async getRegions(url = 'regions') {
@@ -1228,7 +1203,6 @@ class Axiosj_API {
          throw new JAPIException(JSON.stringify(error.data))
 
       }
-
    }
 
    async getFloorplan(url = 'floorplan', flrGrid) {
@@ -1254,9 +1228,7 @@ class Axiosj_API {
          consoleError("error.data: " + stringify(error.response.data))
 
          throw new JAPIException(JSON.stringify(error.response.data))
-
       }
-
    }
 
    /// end of the class

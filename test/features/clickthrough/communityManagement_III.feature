@@ -12,7 +12,7 @@ Feature: HDS Community_Management_III Test-Suite
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
 		Then the takeoff page for the community floor plan is loaded
 		Examples:
@@ -25,9 +25,9 @@ Feature: HDS Community_Management_III Test-Suite
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
-		And the 'Allowance Comparison' button is clicked in the commpunity floorplan Takeoffs page
+		And the 'Allowance Comparison' button is clicked in the community floorplan Takeoffs page
 		Then the Allowance Comparison modal is displayed in the Community floorplan Takeoffs page
 		Then Close "AllowanceComparison" Modal
 		Examples:
@@ -40,7 +40,7 @@ Feature: HDS Community_Management_III Test-Suite
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
 		And the edit rule button is clicked for a randomly selected room in the community floorplan takeoff page
 		Then the Edit Takeoff Extra Rule modal is displayed in the community floorplan takeoff page
@@ -55,7 +55,7 @@ Feature: HDS Community_Management_III Test-Suite
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
 		And the Add Takeoff button is clicked in the community flooring takeoff page
 		Then a new row is added to the takeoff table of the community flooring takeoff page
@@ -70,7 +70,7 @@ Feature: HDS Community_Management_III Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the takeoff option in the Flooring drop down of the first floor plan listed is clicked
 		And the 'Alternate Room Configuration' button is clicked in the Community floor plan take off page
 		Then The Alternate Room Configuration page of the community floor plan is loaded
@@ -84,7 +84,7 @@ Feature: HDS Community_Management_III Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the Control option in the Flooring drop down of the first floor plan listed is clicked
 		Then Product control By Area page of the selected Community floor plan is loaded
 		Examples:
@@ -98,7 +98,7 @@ Feature: HDS Community_Management_III Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the Import Template option in the Window Treatments drop down of the first floor plan listed is clicked
 		Then the Import Window Treatement Template modal is displayed in the Community floorplan list page
 		Then Close "ImportWindowTreatementTemplate" Modal
@@ -113,7 +113,7 @@ Feature: HDS Community_Management_III Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		Then the community Counter and Wall structure page for the floor plan is loaded
 		Examples:
@@ -127,7 +127,7 @@ Feature: HDS Community_Management_III Test-Suite
 		# Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		#	And User navigates to the Community CW structure page for floor plan named testPlan2
 		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		#And clicked Expand All Rooms button in the community CW structure page
@@ -145,7 +145,7 @@ Feature: HDS Community_Management_III Test-Suite
 		# Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		#	And User navigates to the Community CW structure page for floor plan named testPlan2
 		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		#And clicked Expand All Rooms button in the community CW structure page
@@ -165,7 +165,7 @@ Feature: HDS Community_Management_III Test-Suite
 	# 	Given HDS Home page is displayed
 	# 	And Communities page link under Community Management Menu is clicked
 	# 	When User opens community named <Community_Name>
-	# 	And User clicks on Floor Plan link under Community Management
+	# 	And User clicks on Floor Plans link under Community Management
 	# 	And User navigates to the Community CW structure page for floor plan
 	# 	And the Copy Structure or Detail button is clicked in the community CW structure page
 	# 	Then the Floor Plan Copy page for the community is loaded
@@ -180,7 +180,7 @@ Feature: HDS Community_Management_III Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		And the 'Add New Room' button is clicked in the Community CW Structure page
 		Then the modal for adding new room to the Community CW structure page is displayed
@@ -193,7 +193,7 @@ Feature: HDS Community_Management_III Test-Suite
 		# Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		When clicked Entry room expand button in the community CW structure page
 		When room description is modified with some dummy text
@@ -209,7 +209,7 @@ Feature: HDS Community_Management_III Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the 'Details' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
 		Then the community Counter and Wall details page for the floor plan is loaded
 		When clicked Entry room expand button in the community CW Details page
@@ -227,7 +227,7 @@ Feature: HDS Community_Management_III Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 		And clicked Expand All Rooms button in the community CW structure page
 		Then all the rooms in the CW community structure page are expanded
@@ -245,7 +245,7 @@ Feature: HDS Community_Management_III Test-Suite
 	# 	#Given HDS Home page is displayed
 	# 	Given Communities page link under Community Management Menu is clicked
 	# 	When User opens community named <Community_Name>
-	# 	And User clicks on Floor Plan link under Community Management
+	# 	And User clicks on Floor Plans link under Community Management
 	# 	And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
 	# 	And clicked Expand All Rooms button in the community CW structure page
 	# 	And the Collapse All button is clicked in the CW community structure page
@@ -260,7 +260,7 @@ Feature: HDS Community_Management_III Test-Suite
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
+		And User clicks on Floor Plans link under Community Management
 		And the 'Details' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
 		And the Expand All Rooms button is clicked in the CW community details page
 		Then all the rooms in the CW community details page are expanded
@@ -277,7 +277,7 @@ Feature: HDS Community_Management_III Test-Suite
 # 	#Given HDS Home page is displayed
 # 	Given Communities page link under Community Management Menu is clicked
 # 	When User opens community named <Community_Name>
-# 	And User clicks on Floor Plan link under Community Management
+# 	And User clicks on Floor Plans link under Community Management
 # 	And the 'Details' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
 # 	And the Expand All Rooms button is clicked in the CW community details page
 # 	And the collapse All button is clicked in the CW community details page

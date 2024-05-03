@@ -2720,7 +2720,7 @@ class HomePage extends BasePage {
   }
 
   async clickSearchGoBtn() {
-    await waitAndClick(await homeLocators.searchGo, "search Go btn");
+    await waitAndClick(await homeLocators.searchGo, "search Go button");
   }
   async clickingOnImportButtonInProductList() {
     await waitAndClick(await this.importButton, "Import button");
@@ -3391,7 +3391,7 @@ class HomePage extends BasePage {
     if (Service_Offering == "Counter & Wall") {
       await waitAndClick(
         await this.printPriliminaryQuoteBtnCW,
-        " print Priliminary Quote Btn for CW"
+        " print Priliminary Quote button for CW"
       );
     } else {
       await waitAndClick(
@@ -3587,7 +3587,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnNewBtnInCWScenarioListPage() {
-    await waitAndClick(await this.NewBtn3, "New Btn in CW scenario");
+    await waitAndClick(await this.NewBtn3, "New button in CW scenario");
   }
 
   async valiadteCreateNewScenarioModalIsDisplayed() {
@@ -3603,7 +3603,7 @@ class HomePage extends BasePage {
     } else {
       await waitAndClick(
         await this.viewLatestQuoteBtn,
-        "view latest quote btn in   scenario list page"
+        "view latest quote button in   scenario list page"
       );
     }
   }
@@ -5907,9 +5907,9 @@ class HomePage extends BasePage {
     console.log('prdt', product)
     //await pauseBrowser()
     if (product == "CW")
-      await waitAndClick(await homeLocators.CWfirstColoursRd, "first Colours radio btn");
+      await waitAndClick(await homeLocators.CWfirstColoursRd, "first Colours radio button");
     else
-      await waitAndClick(await homeLocators.firstColoursrd, "first Colours radio btn");
+      await waitAndClick(await homeLocators.firstColoursrd, "first Colours radio button");
 
     await this.saveBtnGreenXclick()
   }

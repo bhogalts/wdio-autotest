@@ -8,7 +8,8 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then the token api returns a response status 200
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN240307_257                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
+            | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN2023071461                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
+    # CRN240501_820
     # Given I am logged in to HDS as a Admin
 
     # ###auth TOKEN expire after 30 min on production and 120 mins 60 mins QA, run this before any other test
@@ -87,6 +88,43 @@ Feature: HDS-API Test Suite on UAT-DMH
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
             | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | CRN240125_337                   | BYR                         | xxson     | Byrauto  |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home Buyer |
+        Then the buyer api returns a response status 200
+        # Given I am logged in to HDS as a Admin
+        Given HDS Home page is displayed
+        When Buyers page link under Design Center Menu is clicked
+        When search the buyer using 'Comm apitest' community dropdown list
+        Then Open the Buyer page to validate the details
+
+
+    # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
+    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    Scenario Outline: API_03_Create_a_buyer_with_buyer_name_have_30_charactors
+        # Given create a community using hds-api
+        #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
+        #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+        # Then the community api returns a response status 200
+
+        # Given I am logged in to HDS as a Admin
+        # Given HDS Home page is displayed
+        # When Communities page link under Community Management Menu is clicked
+        # Then open new apitest community created using hds-api
+        # Then Builder HDS name field is Disabled
+        # Then validate Community Ready for Buyers Status is set to Not Ready
+        # Then set community Ready for Buyers Status yes and save
+        #create a floorplan
+        Given create a floorplan for OPEN community using hds-api
+            | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
+            | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
+        Then the floorplan api returns a response status 200
+        # create a lot
+        Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
+            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
+            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240125_337                   | apiTest TanComm_2023033086 edt_96 |
+        Then the lot api returns a response status 200
+        # create a buyer
+        Given create a buyer on a floorplan BRN with given attributes
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName               | lastName  | address | active | designCompleteByDate     | salesContractDate        | type            |
+            | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | CRN240125_337                   | BYR                         | Tillia123123234m'son tom-1 xxson | S234234auw'1 Lc |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home Buyer |
         Then the buyer api returns a response status 200
         # Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -187,7 +225,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
         Then open new apiTest community created using hds-api
-        And User clicks on Floor Plan link under Community Management
+        And User clicks on Floor Plans link under Community Management
 
     # #Precondition: The lot has a floorplan assigned, as it has been used by a job which was cancelled.
     @api @uatapi @buyer @reuseLot @wip
@@ -299,7 +337,6 @@ Feature: HDS-API Test Suite on UAT-DMH
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
             | Taylor Morrison        | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
-
         # create a buyer
         Given call buyer api to create a buyer on a floorplan reuse_lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -483,7 +520,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
         Then open new apiTest community created using hds-api
-        And User clicks on Floor Plan link under Community Management
+        And User clicks on Floor Plans link under Community Management
 
     # Verify buyer selections	Data returned for the selected LOD. All upgrade amounts matching
     # Precondition: The job has selections for Flooring, CW and LSO Endpoint is run for each of the 5 LODs
@@ -1159,7 +1196,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then validate the recalculated cost of the cw design scenario with JobId 124741
 
     ##### GET /hds/api/v2/CWDesign/DesignExtras?DesignAreaId=129585
-    @api @uatapi @buyer @floorplan @wip1
+    @api @uatapi @buyer @floorplan @wip
     Scenario Outline: API_73_Get_Design_Extras_for_a_CW_Design_ScenarioID
         Given CWDesign Extras api is called to get the details of a Design_Area <designAreaId>
         Then the CWDesign_designExtras api returns a response status 200 to <designAreaId>
@@ -1168,7 +1205,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | 158662       |
 
     ###/hds/api/v2/CWDesign/DesignExtras
-    @api @uatapi @buyer @floorplan @wip1
+    @api @uatapi @buyer @floorplan @wip
     Scenario Outline: API_74_select_a_DesignExtra_for_a_CW_Design_ScenarioID
         Given CWDesign Extras api is called to <isSelected> a Design_Area for the scenarioID
             | designAreaID | scenarioID | designExtraHistoryID |
@@ -1183,7 +1220,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | 158662       | select     |
 
     ###/hds/api/v2/CWDesign/DesignExtras
-    @api @uatapi @buyer @floorplan @wip1
+    @api @uatapi @buyer @floorplan @wip
     Scenario Outline: API_75_unselect_a_DesignExtra_for_a_CW_Design_ScenarioID
         Given CWDesign Extras api is called to <isSelected> a Design_Area for the scenarioID
             | designAreaID | scenarioID | designExtraHistoryID |
@@ -1198,7 +1235,7 @@ Feature: HDS-API Test Suite on UAT-DMH
             | 158662       | unselect   |
 
     ###/hds/api/v2/CWDesign/DesignExtras
-    @api @uatapi @buyer @floorplan @wip1
+    @api @uatapi @buyer @floorplan @wip
     Scenario Outline: API_76_select_two_DesignExtras_for_a_CW_Design_ScenarioID
         Given CWDesign Extras api is called to <isSelected> Design_Areas for the scenarioID
             | designAreaID | scenarioID | designExtraHistoryID | designExtraHistoryID_2 |

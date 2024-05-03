@@ -140,7 +140,7 @@ Feature: HDS-API Test Suite on HDS-QA
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
         Then open new apiTest community created using hds-api
-        And User clicks on Floor Plan link under Community Management
+        And User clicks on Floor Plans link under Community Management
 
     # #Precondition: The lot has a floorplan assigned, as it has been used by a job which was cancelled.
     @api @uatapi @buyer @reuseLot @wip
@@ -393,7 +393,7 @@ Feature: HDS-API Test Suite on HDS-QA
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
         Then open new apiTest community created using hds-api
-        And User clicks on Floor Plan link under Community Management
+        And User clicks on Floor Plans link under Community Management
 
     # Verify buyer selections	Data returned for the selected LOD. All upgrade amounts matching
     # Precondition: The job has selections for Flooring, CW and LSO Endpoint is run for each of the 5 LODs

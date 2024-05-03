@@ -1251,17 +1251,17 @@ When(/^the (.+) is clicked in the Community standard setup page$/, async functio
 Then(/^(.+) are displayed in the Community standard setup page$/, async function (Categories) {
     await HomePage.validateCatgryCommunityStandardSetupPageIsDisplayed(Categories);
 })
-When(/^User clicks on Floor Plan link under Community Management$/, async function () {
+When(/^User clicks on Floor Plans link under Community Management$/, async function () {
     await HomePage.clickingOnFloorPlansCM();
 })
-Then(/^the Community Floor Plan list page is loaded$/, async function () {
+Then(/^Community Floor Plans list page is loaded$/, async function () {
     //  await HomePage.expectPageTitle('Floor Plans - HDS');
     await HomePage.expectPageTitle('Floor Plans - HDS')
 })
 When(/^User clicks on Flooring Group Link under Community Management$/, async function () {
     await HomePage.clickingOnFlooringGroupLinkCM();
 })
-Then(/^the Community Flooring Group list page is loaded$/, async function () {
+Then(/^Community Flooring Group list page is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Flooring Group Setup - HDS');
 })
 When(/^Lifestyle Options Link is clicked under Community Management$/, async function () {
@@ -1391,7 +1391,7 @@ When(/^the takeoff option in the Flooring drop down of the first floor plan list
 Then(/^the takeoff page for the community floor plan is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Community Floor Plan Take-offs - HDS')
 })
-When(/^the 'Allowance Comparison' button is clicked in the commpunity floorplan Takeoffs page$/, async function () {
+When(/^the 'Allowance Comparison' button is clicked in the community floorplan Takeoffs page$/, async function () {
     await HomePage.clickingOnAllowanceComaparisonBtn();
 })
 Then(/^the Allowance Comparison modal is displayed in the Community floorplan Takeoffs page$/, async function () {

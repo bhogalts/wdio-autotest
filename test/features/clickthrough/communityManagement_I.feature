@@ -220,8 +220,8 @@ Feature: HDS Community_Management_I Test-Suite
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
-		And User clicks on Floor Plan link under Community Management
-		Then the Community Floor Plan list page is loaded
+		And User clicks on Floor Plans link under Community Management
+		Then Community Floor Plans list page is loaded
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |
@@ -233,7 +233,7 @@ Feature: HDS Community_Management_I Test-Suite
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
 		And User clicks on Flooring Group Link under Community Management
-		Then the Community Flooring Group list page is loaded
+		Then Community Flooring Group list page is loaded
 		Examples:
 			| Community_Name   |
 			| Westford 3s PH 2 |

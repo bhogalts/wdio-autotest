@@ -151,7 +151,7 @@ Feature: HDS Java-APIs Test Suite
     # | 99920    | 927417       | PIM00033        |
 
     # {{HDS_API_URL}}/hds/api/v1/lot
-    @japi @jv @buyergp @wip
+    @japi @jv @buyergp @wip1
     Scenario Outline: JAPI_16_create_a_new_lot_for_a_community
         Given make a request to Lot api to create a new lot for a community
             | globalBuilderReference | globalBuilderRegion | lotNumber | lotBuilderReferenceNumber | communityBuilderReferenceNumber |
@@ -159,15 +159,15 @@ Feature: HDS Java-APIs Test Suite
         Then the Lot api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user
-    @japi @jv @buyergp @wip
-    Scenario Outline: JAPI_17_create_a_new_User_of_HomeBuyer_type_on_a_lot
+    @japi @jv @buyergp @wip1
+    Scenario Outline: JAPI_17_create_a_new_Buyer(User)_of_HomeBuyer_Type_on_a_Lot
         Given make a request to User api to create a new buyer on the lot
-            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          |
-            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | 64690000        | autoDev@sogetthis.com |
+            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          | firstName                  | lastName              |
+            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | 64690000        | autoDev@sogetthis.com | Rellow'bery Greenn 30CHARs | Teak 30CHAR'1 Man'go9 |
         Then the User api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario
-    @japi @jv @buyergp @wip
+    @japi @jv @buyergp @wip1
     Scenario Outline: JAPI_18_create_a_new_flooring-scenario_for_the_buyer
         Given make a request to flooring-scenario api to create a new flooring-scenario for the buyer
             | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          |
@@ -175,7 +175,7 @@ Feature: HDS Java-APIs Test Suite
         Then the flooring-scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/cw-design-scenario
-    @japi @jv @buyergp @wip
+    @japi @jv @buyergp @wip1
     Scenario Outline: JAPI_19_create_a_new_cw-design-scenario_for_the_buyer
         Given make a request to cw-design-scenario api to create a new CW-scenario for the buyer
             | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          |
@@ -184,7 +184,7 @@ Feature: HDS Java-APIs Test Suite
 
     # communityBuilderReferenceNumber ==communityNumber
     # {{HDS_API_URL}}/hds/api/v1/user/{{buyerEmail}}/design-scenario
-    @japi @jv @buyergp @wip
+    @japi @jv @buyergp @wip1
     Scenario Outline: JAPI_20_get_the_details_of_a_design-scenario_of_a_buyer
         Given make a request to user_buyerEmail_design-scenario api to get details of the design-scenario for the buyer
             | lotBuilderReferenceNumber | communityBuilderReferenceNumber | builderRegion | builderReference | buyerEmail                  |
@@ -283,12 +283,12 @@ Feature: HDS Java-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     # UpdateScenarioRooms
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_29_Modify_installMethods_of_a_Room_of_a_Flooring_Scenario(2)
         Given get Scenario Rooms of scenarioId <scenarioId>
         Given make a call to scenario-rooms api to modify scenario room <roomId> for scenario <scenarioId> and installMethod <installMethod>
         Then the scenario-rooms api returns a response status 200
-        Then validate scenario Rooms of scenarioId <scenarioId> 
+        Then validate scenario Rooms of scenarioId <scenarioId>
         Examples:
             | scenarioId | roomId  | installMethod |
             | 424581     | 8491374 | PIM00002      |

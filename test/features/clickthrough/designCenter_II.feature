@@ -58,7 +58,7 @@ Feature: HDS Design_Center_II Test-Suite
 	# # Buyers - Open - Flooring - View Latest Quote
 	@tc:2166 @clickthrough @designCenter @wip1
 	Scenario Outline: DC_II_20_Verify_DC_Buyers_Open_ServiceOffering(2)_ViewLatestQuote
-		#Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked to <Service_Offering>
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
