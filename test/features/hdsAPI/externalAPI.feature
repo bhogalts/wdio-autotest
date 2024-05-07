@@ -11,7 +11,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
             | BLD0003                | NVR                    | apiTest TanComm_2023040499 edt_12 | CRN240311_164                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
         Given I am logged in to HDS as a TollAdmin
 
-    @api @uatapi @Community @updateCommunity @wip
+    @api @uatapi @Community @updateCommunity @wip1
     Scenario Outline: API_02_Create_a_community_and_Modify_Community-name
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -70,7 +70,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
 
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip
+    @api @uatapi @buyer @buyerOneFpBRN @wip1
     Scenario Outline: API_03.2_Modify_a_Buyer_From_Spec_Home_Buyer_to_Spec_Home
         # update a buyer
         Given call buyer api to update a buyer name, address and buyer_type
@@ -413,7 +413,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
         Then open new apiTest community created using hds-api
-        And User clicks on Floor Plan link under Community Management
+        And User clicks on Floor Plans link under Community Management
 
     @api @uatapi @floorplan
     Scenario Outline: API_16_Add_a_new_BRN_to_an_existing_floorplan
@@ -433,7 +433,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
         Then open new apiTest community created using hds-api
-        And User clicks on Floor Plan link under Community Management
+        And User clicks on Floor Plans link under Community Management
 
     # Verify buyer selections	Data returned for the selected LOD. All upgrade amounts matching
     # Precondition: The job has selections for Flooring, CW and LSO Endpoint is run for each of the 5 LODs

@@ -97,8 +97,8 @@ Feature: HDS-API Test Suite on UAT-DMH
 
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
-    Scenario Outline: API_03_Create_a_buyer_with_buyer_name_have_30_charactors
+    @api @uatapi @buyer @buyerOneFpBRN @wip
+    Scenario Outline: API_03_Create_a_buyer_with_buyer_name_have_30_characters
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
@@ -123,7 +123,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName               | lastName  | address | active | designCompleteByDate     | salesContractDate        | type            |
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName                        | lastName        | address | active | designCompleteByDate     | salesContractDate        | type            |
             | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | CRN240125_337                   | BYR                         | Tillia123123234m'son tom-1 xxson | S234234auw'1 Lc |         | true   | 2023-12-01T15:50:38.567Z | 2023-12-01T15:50:38.567Z | Spec Home Buyer |
         Then the buyer api returns a response status 200
         # Given I am logged in to HDS as a Admin
@@ -565,7 +565,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # CRN2023042512     # LRN2023042570    # BYR2023042592    # BFP20230425281    # BFP20230425362
     # BFP20230425731 (used) CRN2023081691
-    @api @uatapi @communityUpdate @wip
+    @api @uatapi @communityUpdate @wip1
     Scenario Outline: API_26_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
@@ -574,7 +574,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'Comm apitest' community dropdown list
+        When search the buyer using 'SADesign DMHapiCRN' community dropdown list
         Then Open the Buyer page to validate the details
         When open Flooring Design Scenario list page of the Buyer
         Then click on Print Preliminary Quote button
@@ -676,6 +676,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     ##CRN2023062727 LOT_GRID: 222547, 180505
     # s5 lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
+    # L216438 'SADesign DMHapiCRN tan' CRN20231020_27
     @LSO @wip
     Scenario Outline: API_29_lifestyle/options_api-Send_Lifestyle_Options_To_AN_Existing_Buyer
         Given Create a lifestyle option for the buyer using api
@@ -685,7 +686,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'CRN20231020_27' community
+        When search the buyer using 'SADesign DMHapiCRN' community
         Then validate lifestyle options alert message on the buyer page
         When Lifestyle Options Link under Buyers in Design Center is clicked
         Then LS option details are visible on Option Selector page
@@ -697,6 +698,7 @@ Feature: HDS-API Test Suite on UAT-DMH
     # 2. Run the endpoint with updated cost and quantity for the exiting option
     # 3. Verify in the UI that a red bar message is displayed upon opening the buyer (message indicates that new LSO are added)
     # 4. Verify that the esisting LSO are updated"
+
     @wip @LSO @wip
     ##222547
     Scenario Outline: API_30_lifestyle/options_api-Send_and_Update_Lifestyle_Options
@@ -708,7 +710,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'CRN20231020_27' community
+        When search the buyer using 'SADesign DMHapiCRN' community
         Then validate lifestyle options alert message on the buyer page
         When Lifestyle Options Link under Buyers in Design Center is clicked
         Then LS option details are visible on Option Selector page
