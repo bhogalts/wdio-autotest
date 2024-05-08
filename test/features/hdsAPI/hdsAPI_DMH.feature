@@ -565,7 +565,7 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     # CRN2023042512     # LRN2023042570    # BYR2023042592    # BFP20230425281    # BFP20230425362
     # BFP20230425731 (used) CRN2023081691
-    @api @uatapi @communityUpdate @wip1
+    @api @uatapi @communityUpdate @wip
     Scenario Outline: API_26_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
@@ -676,9 +676,9 @@ Feature: HDS-API Test Suite on UAT-DMH
 
     ##CRN2023062727 LOT_GRID: 222547, 180505
     # s5 lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
-    # L216438 'SADesign DMHapiCRN tan' CRN20231020_27
-    @LSO @wip
-    Scenario Outline: API_29_lifestyle/options_api-Send_Lifestyle_Options_To_AN_Existing_Buyer
+    # L216438 'SADesign DMHapiCRN tan'  
+    @LSO @wip1
+    Scenario Outline: API_29_lifestyle/options_api-Send_Lifestyle_Options_To_An_Existing_Buyer
         Given Create a lifestyle option for the buyer using api
             | LOT_GRID | quantity | itemNumber  | itemName                                                                                                                                                                               | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
             | L216438  | 1        | LSO_Item_07 | TanChrome Finish ? 0910 02 - Omega Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, farces. Tailleur pour dames (Ladies tailor) 183 | 2023-06-12 16:12:05 | 0.0     | 0          | 0.0            | Plumbing     | Bath Faucets      | null | 109      | false     | TanCat        |
@@ -686,7 +686,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'SADesign DMHapiCRN' community
+        When search the buyer using 'CRN20231020_27' community
         Then validate lifestyle options alert message on the buyer page
         When Lifestyle Options Link under Buyers in Design Center is clicked
         Then LS option details are visible on Option Selector page
