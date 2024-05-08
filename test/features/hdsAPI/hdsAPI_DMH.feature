@@ -710,7 +710,7 @@ Feature: HDS-API Test Suite on UAT-DMH
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'SADesign DMHapiCRN' community
+        When search the buyer using 'CRN20231020_27' community
         Then validate lifestyle options alert message on the buyer page
         When Lifestyle Options Link under Buyers in Design Center is clicked
         Then LS option details are visible on Option Selector page
