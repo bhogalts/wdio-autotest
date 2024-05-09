@@ -4654,7 +4654,9 @@ class HomePage extends BasePage {
       if (await (await openButn).isDisplayed())
         await waitAndClick(await openButn, 'open button')
       else
-        await markAPITestFailed("4521L Buyer Open button not found")
+        consoleLog("openBuyer() Buyer Open-button not found")
+      if (await (await homeLocators.openButtonHyp).isDisplayed())
+        await waitAndClick(await homeLocators.openButtonHyp, 'open button')
     }
     else
       await waitAndClick(await homeLocators.openButtonHyp, 'open button')

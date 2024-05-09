@@ -1465,7 +1465,8 @@ class AxiosAPI {
             consoleLog("FBRN: " + builderFloorplanReferenceNumber)
             consoleLog("LRN: " + builderLotReferenceNumber)
             consoleLog("ByrRN: " + builderBuyerReferenceNumber);
-            consoleLog("BuyerlastName : " + lastName + buyerType)
+            consoleLog("BuyerFirstName : " + lastName + buyerType)
+            consoleLog("BuyerFirstName : " + firstName)
 
          } else {
             //consoleError("buyer() response: " + stringify(response))
