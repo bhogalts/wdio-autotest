@@ -5313,7 +5313,10 @@ class HomePage extends BasePage {
 
 
   async editRoomDesc() {
-    //  await waitForDisappear(await homeLocators.LoadingGif);
+
+    if (await (await homeLocators.searchLoading).isDisplayed({ timeout: 2000 }))
+      await waitForDisappear(await homeLocators.searchLoading);
+
     await pauseBrowser(1000)
     if (await (await commLocator.inputDescTxtBox).isDisplayed()) {
       const descTxt = await getValueOfElement(await commLocator.inputDescTxtBox);

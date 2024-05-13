@@ -1434,26 +1434,24 @@ Then(/^the community Counter and Wall structure page for the floor plan is loade
     await HomePage.expectPageTitle('Floorplan Structure Editor - HDS')
 })
 
-Given(/^clicked Expand All Rooms button in the community CW structure page$/, async function () {
+Given(/^Expand All Rooms button is clicked in the community CW structure page$/, async function () {
     await HomePage.clickingOnExpandAllRoomsBtn();
 })
-
 Given(/^clicked Kitchen room expand button in the community CW structure page$/, async function () {
     await HomePage.clickOnKitchenRoomExpandBtn();
 })
 
-Given(/^clicked bath room expand button in the community CW structure page$/, async function () {
+Given(/^expand button is clicked for bath room in the community CW structure page$/, async function () {
     await HomePage.clickOnBathRoomExpandBtn();
 })
 
-Given(/^clicked Entry room expand button in the community CW structure page$/, async function () {
+When(/^expand button is clicked for Entry room in the community CW structure page$/, async function () {
     await HomePage.clickOnRoomExpandBtn();
 })
 
-When(/^clicked Entry room expand button in the community CW Details page$/, async function () {
+When(/^expand button is clicked for Entry Room in the community CW Details page$/, async function () {
     await HomePage.clickOnFirstRoomExpandBtn();
 })
-
 
 When(/^room description is modified with some dummy text$/, async function () {
     await HomePage.editRoomDesc();

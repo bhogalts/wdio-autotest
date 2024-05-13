@@ -9,10 +9,10 @@ Feature: HDS-API Test Suite on HDS-QA
         Then the token api returns a response status 200
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN                             | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
+            | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN240509_645                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
     # Given I am logged in to HDS as a Admin
 
-    @api @uatapi @Community @Community @wip1
+    @api @uatapi @Community @Community @wip
     Scenario Outline: API_02_Create_a_community_using_hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -27,9 +27,8 @@ Feature: HDS-API Test Suite on HDS-QA
         Then validate Community Ready for Buyers Status is set to Not Ready
         Then set community Ready for Buyers Status yes and save
 
-    @api @uatapi @Community @updateCommunity @wip1
+    @api @uatapi @Community @updateCommunity @wip
     Scenario Outline: API_03_Update_Community_Modify_a_community_name
-
         # community name in existing community
 
         Given update community name of a community for a subscriber
@@ -43,7 +42,7 @@ Feature: HDS-API Test Suite on HDS-QA
         Then validate the details of the modified community
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_04_Create_a_Buyer_with_Type__Spec_Home_Buyer_on_a_Floorplan-BRN
 
         #create a floorplan
@@ -70,7 +69,7 @@ Feature: HDS-API Test Suite on HDS-QA
 
     ### "Precondition: new buyer who has no design or quote created
     ### Update buyer name and address, buyer type
-    @api @uatapi @buyer @wip1
+    @api @uatapi @buyer @wip
     Scenario Outline: API_05_buyer_api_to_update_a_buyer_name_address_and_buyer_type_to_Spec_Home
         Given call buyer api to update a buyer name, address and buyer_type
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
@@ -400,19 +399,19 @@ Feature: HDS-API Test Suite on HDS-QA
 
 
     #Create a lot #lotNumber: LNxx : xx will be replaced dynamically LN23040402`
-    @api @uatapi @lot @apiCreate
+    @api @uatapi @lot @apiCreate @wip1
     Scenario Outline: API_18_create_a_homesite_Lot_for_th_community
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
-            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
+            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName |
+            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | CRN240509_645 |
         Then the lot api returns a response status 200
 
     #edit a lot address # LRNxx + Date + randomNo = LRN2023041376
-    @api @uatapi @lot
+    @api @uatapi @lot @wip1
     Scenario Outline: API_19_modify_address_of_a_homesite_Lot
         Given make a request to lot api to modify address of the lot with given attributes
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName              |
-            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | 2023033039                      | apiTest TanComm_2023033039 |
+            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName |
+            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | 2023033039                      | CRN240509_645 |
         Then the lot api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed

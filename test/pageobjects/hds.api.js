@@ -95,7 +95,7 @@ class AxiosAPI {
 
    async initializeParams(dt) {
       const rows = dt.hashes();
-
+      //temp for communityRefNum
       //await setSharedStore("communityRefNum", rows[0].builderCommunityReferenceNumber)
       await setSharedStore("communityNameFixed", rows[0].communityNameFixed)
       await setSharedStore("builderReferenceNumber", rows[0].builderReferenceNumber)
@@ -2161,7 +2161,11 @@ class AxiosAPI {
 
          //https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/Floorplan/reversibleFloorplan/reversible?Floorplan_GRID=FP00083
 
-         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
+         // consoleError(url + " api | errMsgResponse: " + stringify(response))
+
+         //consoleError(url + " api | data: " + JSON.stringify(response.data))
+         consoleError(url + " api | statusText: " + JSON.stringify(response.statusText))
+
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -2177,17 +2181,15 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleError("err.text " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data))
-         //consoleError("err.res " + stringify.(error.response))
-         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiResponseStatus", error.response.status);
+         // consoleError("err " + stringify(error))
+         await markAPITestFailed(url + " API response: " + stringify(error.response))
+         // await setSharedStore("apiResponseStatus", error.response.status);
 
          if (expectedError)
-            await expectToContainTextFF(JSON.stringify(error.response.data), `"allDiagramsReversible":false`)
-
+            await expectToContainTextFF(stringify(error.response), `"allDiagramsReversible":false`)
 
          if (!expectedError)
-            throw new APIException(error.response.status);
+            throw new APIException(error);
       }
 
    }

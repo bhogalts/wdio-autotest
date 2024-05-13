@@ -8,7 +8,7 @@ Feature: HDS Design_Center_II Test-Suite
 
 	# # Buyers - Open - CW - Open
 	# # Buyers - Open - Flooring - Open
-	@tc:2163 @clickthrough @bvt @designCenter @wip
+	@tc:2163 @clickthrough @bvt @designCenter @wip1
 	Scenario Outline: DC_II_17_Verify_DC_ServiceOffering(2)_Open_a_Design_Scenario
 		Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked to <Service_Offering>
@@ -16,7 +16,6 @@ Feature: HDS Design_Center_II Test-Suite
 		And the link for the <Service_Offering> scenario list or Options selector page is clicked
 		When The active <Service_Offering> design scenario is opened if Svc Offering is Flooring or CW
 		Then The active <Service_Offering> design scenario page is opened
-
 		Examples:
 			| Service_Offering | Buyer_Status | Community_Name   |
 			| Flooring         | Pending      | Westford 3s PH 2 |
@@ -40,7 +39,7 @@ Feature: HDS Design_Center_II Test-Suite
 
 	# #  Buyers - Open - CW- New
 	# #Note: has an order 0 Afterscenario step associated in 'BVT_tests'
-	@tc:2165 @clickthrough @bvt @designCenter @wip1
+	@tc:2165 @clickthrough @bvt @designCenter @wip
 	Scenario Outline: DC_II_19_Verify_DC_Buyers_Open_CW_NewScenario
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -56,7 +55,7 @@ Feature: HDS Design_Center_II Test-Suite
 	# # Buyers - Open - CW- view latest quote
 	# # Buyers - Open - Lifestyle Options - View latest quote
 	# # Buyers - Open - Flooring - View Latest Quote
-	@tc:2166 @clickthrough @designCenter @wip1
+	@tc:2166 @clickthrough @designCenter @wip
 	Scenario Outline: DC_II_20_Verify_DC_Buyers_Open_ServiceOffering(2)_ViewLatestQuote
 		Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked to <Service_Offering>
