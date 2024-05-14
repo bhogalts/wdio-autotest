@@ -228,7 +228,6 @@ Feature: HDS APIs Test Suite for Toll Brothers
             | BLD0003                | NVR                    | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | ByrSP    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
 
-
     @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_07_Create_a_new_buyer_on_a_lot_that_was_assigned_to_a_cancelled_job
 
@@ -290,7 +289,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then the buyer api returns a response status 200
 
     @api @uatapi @buyer @reuseLotFP @wip
-    Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_with_new_floorplan_assert_the_newly_created_floorplan
+    Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_with_new_floorplan_and_use_the_lot_from_the_cancelled_job
 
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
@@ -326,7 +325,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'Comm apitest' community dropdown list
-        Then Open the Buyer details page and floorplan BRN
+        Then validate buyer type on the buyer details page
 
     @api @uatapi @buyer @buyerOnActiveLot @wip
     Scenario Outline: API_10_Attempt_to_create_a_new_buyer_on_a_lot_assigned_to_an_active_job
@@ -352,7 +351,6 @@ Feature: HDS APIs Test Suite for Toll Brothers
             | BLD0003                | NVR                    | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer is not created and api returns an error message
 
-
     # Nvr toll brothers
     @api @uatapi @buyer @buyerNotReady @wip
     Scenario Outline: API_11_Attempt_to_create_a_buyer_on_community_not_ready_for_buyers
@@ -372,7 +370,6 @@ Feature: HDS APIs Test Suite for Toll Brothers
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0003                | NVR                    | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
-
 
     #NON existing LOT used
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
@@ -438,7 +435,6 @@ Feature: HDS APIs Test Suite for Toll Brothers
     # Verify buyer selections	Data returned for the selected LOD. All upgrade amounts matching
     # Precondition: The job has selections for Flooring, CW and LSO Endpoint is run for each of the 5 LODs
 
-
     #Create a lot #lotNumber: LNxx : xx will be replaced dynamically LN23040402`
     @api @uatapi @lot @apiCreate
     Scenario Outline: API_17_create_a_homesite_Lot_with_CommunityLotType_as_HOMEBUYER_SPEC
@@ -460,7 +456,6 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then open new apiTest community created using hds-api
         And User clicks on Homesite Link under Community Management
         Then click the Homesite edit button to validate lot details
-
 
     # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
     # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
@@ -487,7 +482,6 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
             | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
-
         # | Pulte Homes            | GA                     | 999111                          | lot1990                   | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
         Then the selections api returns a response status 200
 
