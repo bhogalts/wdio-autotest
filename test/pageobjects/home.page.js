@@ -65,7 +65,8 @@ import {
   markAPITestPassed,
   skiptheStep,
   getTheWindowHandles,
-  closeBrowser
+  closeBrowser,
+  doubleClickOnElement
 
 } from "../helpers/customcommands";
 
@@ -4736,13 +4737,11 @@ class HomePage extends BasePage {
 
       // consoleLog(" dd text: " + await getTextOfElement(await homeLocators.cboFloorplanBuilderReference))
     } else
-      consoleLog("4603L - FloorplanBuilderReference dropdown not displayed")
+      consoleLog("4739L - FloorplanBuilderReference dropdown not displayed")
 
-    //consoleLog("4605L  builderFloorplanReferenceNumber: " + await getSharedStore("builderFloorplanReferenceNumber"))
+    //consoleLog("4741L  builderFloorplanReferenceNumber: " + await getSharedStore("builderFloorplanReferenceNumber"))
 
     if (await getSharedStore("builderFloorplanReferenceNumber")) {
-      // await expectToContainText(await getValueOfElement(await homeLocators.cboFloorplanBuilderReference), await getSharedStore("builderFloorplanReferenceNumber"))
-
       const elmSelected = await isElmSelected(await (await $(`//option[normalize-space()='${await getSharedStore("builderFloorplanReferenceNumber")}']`)))
 
       await expectToBeTrue(elmSelected)
@@ -6075,19 +6074,25 @@ class HomePage extends BasePage {
     await scrollIntoViewfn(await this.costTab)
     let miscPrice = parseInt(await getValueOfElement(await homeLocators.miscMaterialCostInput))
 
-    if (miscPrice <= 5)
+    if (miscPrice < 6)
       miscPrice = miscPrice + 1;
     else
-      miscPrice = miscPrice - 5
+      miscPrice = 1
 
-    consoleLog("miscPrice 5792L: " + miscPrice + " | parseInt " + parseInt(miscPrice))
+    consoleLog("miscPrice 6081L: " + miscPrice + " | parseInt " + parseInt(miscPrice))
+    await doubleClickOnElement(await homeLocators.miscMaterialCostInput, "miscMaterialCostInput: " + parseInt(miscPrice))
+    //await pauseBrowser()
+    // await browser.keys( [Key.Ctrl, "ArrowLeft"])
+    // await pauseBrowser()
+    // await sendKeyStroke("ArrowLeft")
+    // await pauseBrowser()
+    // await sendKeyStroke("Backspace")
+    // //await pauseBrowser(3000)
+    // await (await homeLocators.miscMaterialCostInput).clearValue()
 
-    await waitAndClick(await homeLocators.miscMaterialCostInput, "miscMaterialCostInput: " + parseInt(miscPrice))
-    await sendKeyStroke("ArrowLeft")
-    await sendKeyStroke("ArrowLeft")
-    await sendKeyStroke("Backspace")
-    //await pauseBrowser(3000)
-    // await (await homeLocators.miscMaterialCostInput).setValue(miscPrice)
+    // await waitAndClick(await homeLocators.miscMaterialCostInput, "miscMaterialCostInput: " + parseInt(miscPrice))
+    // await pauseBrowser()
+
     if (miscPrice <= 6)
       await sendKeyStroke(` '${miscPrice}'`)
     else

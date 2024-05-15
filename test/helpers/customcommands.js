@@ -187,7 +187,7 @@ module.exports = {
 
     async doubleClickOnElement(element, elementLabel) {
         try {
-            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
+            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT / 4 });
             await expect(element).toBeClickable();
             await element.doubleClick();
             allureReporter.addStep(elementLabel + " webelement double-clicked", "", 'passed');
