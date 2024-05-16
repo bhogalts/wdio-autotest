@@ -11,7 +11,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
             | BLD0003                | NVR                    | apiTest TanComm_2023040499 edt_12 | CRN240311_164                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
         Given I am logged in to HDS as a TollAdmin
 
-    @api @uatapi @Community @updateCommunity @wip1
+    @api @uatapi @Community @updateCommunity @wip
     Scenario Outline: API_02_Create_a_community_and_Modify_Community-name
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -43,7 +43,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Then the community api returns a response status 403
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03.1_Create_a_Buyer_with_a_Type__Spec_Home_Buyer_on_a_Floorplan-BRN
 
         #create a floorplan
@@ -70,7 +70,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
 
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_03.2_Modify_a_Buyer_From_Spec_Home_Buyer_to_Spec_Home
         # update a buyer
         Given call buyer api to update a buyer name, address and buyer_type
@@ -288,13 +288,13 @@ Feature: HDS APIs Test Suite for Toll Brothers
             | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
 
-    @api @uatapi @buyer @reuseLotFP @wip
+    @api @uatapi @buyer @reuseLotFP @wip1
     Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_with_new_floorplan_and_use_the_lot_from_the_cancelled_job
 
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | BLD0003                | NVR                    | FP         | PN       | 1200          | CRN240206_416                   | BFP                             |
+            | BLD0003                | NVR                    | FP         | PN       | 1200          | CRN240515_305                   | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
@@ -325,6 +325,7 @@ Feature: HDS APIs Test Suite for Toll Brothers
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'Comm apitest' community dropdown list
+        Then Open the Buyer page to validate the details
         Then validate buyer type on the buyer details page
 
     @api @uatapi @buyer @buyerOnActiveLot @wip
