@@ -62,7 +62,7 @@
     "allure-commandline": "^2.29.0",
     "chai": "^4.3.6",
     "chai-as-promised": "^7.1.1",
-    "chromedriver": "^123.0.0",
+    "chromedriver": "^125.0.0",
     "core-js": "^3.18.3",
     "file-regex": "^3.1.0",
     "fs-extra": "^10.0.0",
