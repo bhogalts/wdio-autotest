@@ -87,7 +87,7 @@ When(/^a new flooring design scenario is created with given attributes in datata
 
 When(/^open Flooring Design Scenario list page of the Buyer$/, async function () {
   await homePage.clickFlooringDesignScenario()
-  await homePage.clickOpenButton("OpenButton")
+  await homePage.clickOpenButton("Open button")
 });
 
 When(/^Color and grout, if Tile rooms present, are added to all rooms per following in datatable$/, async function (dt) {

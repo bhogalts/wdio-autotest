@@ -6,6 +6,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
 
     @E2EP @wip
     Scenario: EEP_01_Create_a_New_Product_with_Flooring_and_CW_Suitability_Settings
+        Given HDS Home page is displayed
         Given open Product Editor page by clicking New button on Product list page
         When fill in the required values in the product info fields for the datatable
             | Product_Category | Vendor         | Product_Line  | ILG_Product_Number | Style_Number | Style_Name | Material_Type | Style_Type      |
@@ -40,7 +41,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
             | e2ecopy        |
 
     @E2EP @wip1
-    Scenario: EEP_04_Add_a_Product_in_TakeOff_For_Flooring 
+    Scenario: EEP_04_Add_a_Product_in_TakeOff_For_Flooring
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
         When Floor Plan link under Community Management menu is clicked and open Flooring takeOffs page
@@ -72,6 +73,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
 
     @E2EP @wip
     Scenario: EEP_07_Edit_The_Product_with_New_ILG_Product_No
+        Given HDS Home page is displayed
         Given Open the HDS only Product list using search "tan_teak"
         When a product key, Product Line attribute is clicked an alert should appear and accepting alert, the ILG Product No value should be cleared
         Then Save the Product Editor page with new ILG_Product_No works fine
