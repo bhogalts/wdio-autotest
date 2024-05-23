@@ -16,7 +16,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
 
     # Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW )
     @E2EP @wip1
-    Scenario: EEP_02_Set_Product_as_a_Standard_Product_for_Flooring
+    Scenario: EEP_02_Set_the_Product_as_a_Standard_Product_for_Flooring
         Given Communities page link under Community Management Menu is clicked
         When User search and opens a community named <Community_Name>
         And User clicks on Standards Setup link under Community Management
@@ -29,7 +29,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
 
     # Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW )
     @E2EP @wip1
-    Scenario: EEP_03_Set_Product_as_a_Standard_Product_For_CW
+    Scenario: EEP_03_Set_the_Product_as_a_Standard_Product_For_CW
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
         And User clicks on Standards Setup link under Community Management
@@ -41,7 +41,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
             | e2ecopy        |
 
     @E2EP @wip1
-    Scenario: EEP_04_Add_a_Product_in_TakeOff_For_Flooring
+    Scenario: EEP_04_Add_a_Product_on_Flooring_TakeOffs
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
         When Floor Plan link under Community Management menu is clicked and open Flooring takeOffs page
@@ -51,7 +51,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
             | e2ecopy        |
 
     @E2EP @wip1
-    Scenario: EEP_05_Add_a_Product_in_TakeOff_For_CW
+    Scenario: EEP_05_Add_a_Product_on_CW_TakeOffs
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
         When Floor Plan link under Community Management menu is clicked and open CW Details takeOffs page
@@ -72,14 +72,14 @@ Feature: HDS Product_Management End-to-End Test-Suite
     # 	Then saving the same ILG_Product_No should throw a validation
 
     @E2EP @wip
-    Scenario: EEP_07_Edit_The_Product_with_New_ILG_Product_No
+    Scenario: EEP_07_Edit_the_Product_with_New_ILG_ProductNo
         Given HDS Home page is displayed
         Given Open the HDS only Product list using search "tan_teak"
         When a product key, Product Line attribute is clicked an alert should appear and accepting alert, the ILG Product No value should be cleared
         Then Save the Product Editor page with new ILG_Product_No works fine
 
     @E2EP @wip
-    Scenario: EEP_08_Validate_The_Edited_Product_With_New_ILGProductNo_In_Standard_Setups_For_Flooring
+    Scenario: EEP_08_Validate_The_Edited_Product_With_New_ILG_ProductNo_In_Standard_Setups_For_Flooring
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
         And User clicks on Standards Setup link under Community Management
