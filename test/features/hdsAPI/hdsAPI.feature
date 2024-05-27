@@ -1,5 +1,5 @@
-Feature: HDS-API Test Suite on HDS-QA
-    Feature Description "HDS API Scenarios"
+Feature: HDS-APIs Test Suite
+    Feature Description "HDS APIs Scenarios"
 
     # ###auth TOKEN expire after 30 min on production and 120 mins 60 mins QA, run this before any other test
     # #auth TOKEN expire after 120 min on production and QA, run this before any other test
@@ -42,7 +42,7 @@ Feature: HDS-API Test Suite on HDS-QA
         Then validate the details of the modified community
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip
+    @api @uatapi @buyer @buyerOneFpBRN @wip1
     Scenario Outline: API_04_Create_a_Buyer_with_Type__Spec_Home_Buyer_on_a_Floorplan-BRN
 
         #create a floorplan
@@ -407,7 +407,7 @@ Feature: HDS-API Test Suite on HDS-QA
         Then the lot api returns a response status 200
 
     #edit a lot address # LRNxx + Date + randomNo = LRN2023041376
-    @api @uatapi @lot @wip1
+    @api @uatapi @lot @wip
     Scenario Outline: API_19_modify_address_of_a_homesite_Lot
         Given make a request to lot api to modify address of the lot with given attributes
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName |
@@ -1082,7 +1082,7 @@ Feature: HDS-API Test Suite on HDS-QA
     # subscriber Taylor Morrison Raleigh
     # Buyer: ANGIE LUTHERTEST, design: AutoTest_UpgCosts
     # Product with upgrade costs: ARCHAIA 12" x 24" - MATTE, color ATLAS GREY, ERPID 10573933, DPC: EA361269-399E-EB11-AFCB-0050568014E3
-    @copyCWSce @wip1
+    @copyCWSce @wip
     Scenario Outline: API_70_updateCosts_of_the_CW_Scenario_design
         Given I am logged in to HDS as a Admin
         Given get the current upgrade cost for the CW Design Scenario of the buyer with JobId 124741
