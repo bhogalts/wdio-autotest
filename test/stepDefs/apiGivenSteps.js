@@ -435,6 +435,12 @@ Given(/^journal api returns all the journal entries for the job_id (.+)$/, async
 
 })
 
+Given(/^CWDesign_adjustments api is called to get the Adjustments applied to a CW_Design (.+)$/, async function (designId) {
+
+    await apiPage.CWDesign_adjustments('cwdesign/adjustments', designId)
+
+})
+
 Given(/^make a call to CW_Design api to add a new design to a buyer with the given attributes$/, async function (dt) {
 
     await jApiPage.CW_addDesign('cw/design', dt)
@@ -537,6 +543,12 @@ Given(/^make a request to Lot api to create a new lot for a community$/, async f
     await jApiPage.createLot('lot', dt)
 
 })
+Given(/^make a request to Lot api to modify the lot$/, async function (dt) {
+
+    await jApiPage.modifyLot('lot', dt)
+
+})
+
 Given(/^make a request to User api to create a new buyer on the lot$/, async function (dt) {
 
     await jApiPage.createBuyer('user', dt)

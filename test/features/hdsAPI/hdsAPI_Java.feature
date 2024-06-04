@@ -149,15 +149,30 @@ Feature: HDS Java-APIs Test Suite
             | designId | designRoomId | installedMethod |
             | 99920    | 927417       | PIM00010        |
     # | 99920    | 927417       | PIM00033        |
-
+    
+    ## disable : false meane active
     # {{HDS_API_URL}}/hds/api/v1/lot
     @japi @jv @buyergp @wip1
-    Scenario Outline: JAPI_16_create_a_new_lot_for_a_community
+    Scenario Outline: JAPI_16.1_create_a_new_lot_for_a_community
         Given make a request to Lot api to create a new lot for a community
-            | globalBuilderReference | globalBuilderRegion | lotNumber | lotBuilderReferenceNumber | communityBuilderReferenceNumber |
-            | BLD0003                | NVR                 | LOT       | LBRN                      | 64690000                        |
+            | globalBuilderReference | globalBuilderRegion | lotNumber | lotBuilderReferenceNumber | communityBuilderReferenceNumber | disable |
+            | BLD0003                | NVR                 | LOT       | LBRN                      | 64690000                        | false   |
         Then the Lot api returns a response status 200
 
+    # {{HDS_API_URL}}/hds/api/v1/lot
+
+    @japi @jv @buyergp @wip1
+    Scenario Outline: JAPI_16.2_disable_a_lot_for_a_community
+        Given make a request to Lot api to modify the lot
+            | globalBuilderReference | globalBuilderRegion | lotNumber  | lotBuilderReferenceNumber | communityBuilderReferenceNumber | disable |
+            | BLD0003                | NVR                 | 2405313824 | LBRN2405313824            | 64690000                        | true    |
+        Then the Lot api returns a response status 200
+    @japi @jv @buyergp @wip1
+    Scenario Outline: JAPI_16.3_enable_a_lot_for_a_community
+        Given make a request to Lot api to modify the lot
+            | globalBuilderReference | globalBuilderRegion | lotNumber  | lotBuilderReferenceNumber | communityBuilderReferenceNumber | disable |
+            | BLD0003                | NVR                 | 2405313824 | LBRN2405313824            | 64690000                        | false   |
+        Then the Lot api returns a response status 200
     # {{HDS_API_URL}}/hds/api/v1/user
     @japi @jv @buyergp @wip1
     Scenario Outline: JAPI_17_create_a_new_Buyer(User)_of_HomeBuyer_Type_on_a_Lot

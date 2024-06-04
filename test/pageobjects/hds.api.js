@@ -15,7 +15,7 @@ const envUrl = new data().getUrl()
 
 ////AXIOS GLOBALS
 axios.defaults.headers.common['Content-Type'] = 'application/json'
-axios.defaults.headers.common['connection'] = 'keep-alive'
+axios.defaults.headers.common['Connection'] = 'keep-alive'
 
 class APIException extends Error {
    constructor(message) {
@@ -613,11 +613,9 @@ class AxiosAPI {
             grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
             assertion: apiToken.assertion
          },
-            //callConfig
          )
 
-
-         consoleLog("tokenApi response.status: " + response.status)
+         consoleLog(url + " api response.status: " + response.status)
 
          await setSharedStore("apiResponseStatus", response.status)
 
@@ -630,7 +628,7 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleError(stringify(error))
+         consoleError("613L error" + stringify(error))
 
          consoleError("(error): " + JSON.stringify(error.response.message))
          await markAPITestFailed(url + " API status: " + (error.response.status) + " - response message" + (error.response.message) + " - " + JSON.stringify(error.response.data))
@@ -711,7 +709,7 @@ class AxiosAPI {
 
    async validateApiResponseStatus(api, status = 200) {
 
-      consoleError(api + " response status " + await getSharedStore('apiResponseStatus'))
+      consoleError(api + " apiResponseStatus 712L " + await getSharedStore('apiResponseStatus'))
 
       status = parseInt(status);
 
@@ -803,7 +801,6 @@ class AxiosAPI {
 
          //consoleError("(error.res.data): " + JSON.stringify(error.data))
          consoleError("error: " + stringify(error))
-         //consoleError("(error.res.request): " + stringify(error.request))
          await markAPITestFailed(url + " api response: " + (error.status) + " - " + (error.statusText) + " - " + JSON.stringify(error.data))
          await setSharedStore("apiResponseStatus", error.status);
 
@@ -860,14 +857,13 @@ class AxiosAPI {
             consoleLog("builderLotReferenceNumber: " + builderLotReferenceNumber);
             //consoleLog(stringify(response))
          } else {
-            await markAPITestFailed("LOT api errorMessage: " + JSON.stringify(response.request.data) + " - Status: " + response.status + " error.response.message: " + JSON.stringify(error.response.status));
+            await markAPITestFailed("LOT api errorMessage: " + JSON.stringify(response.data.errorMessage) + " - Status: " + response.status + " error.response.message: " + JSON.stringify(error.response.status));
          }
 
       } catch (error) {
 
          //consoleError("(error.res.data): " + JSON.stringify(error.data))
          consoleError("error: " + stringify(error))
-         //consoleError("(error.res.request): " + stringify(error.request))
          await markAPITestFailed(url + " api response: " + (error.status) + " - " + (error.statusText) + " - " + JSON.stringify(error.data))
          await setSharedStore("apiResponseStatus", error.status);
 
@@ -1320,7 +1316,7 @@ class AxiosAPI {
          builderLotReferenceNumber = rows[0].builderLotReferenceNumber, // "LRN040401"
          builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber,
          builderBuyerReferenceNumber = rows[0].builderBuyerReferenceNumber,
-         addStreet = randomNum(100) + " Buyer Ave Str",
+         addStreet = randomNum(100) + " Buyer Plane",
          buyerType = rows[0].type,
          lastName = rows[0].lastName,
          firstName = (rows[0].firstName).replace('xx', randomText(3))
@@ -1709,7 +1705,7 @@ class AxiosAPI {
                Authorization: await this.getauthorizeToken()
             }
          };
-         let designId = rows[0].designId_CW;
+         // let designId = rows[0].designId_CW;
 
 
          let signedOn = new Date().toISOString().slice(0, 10);
@@ -2038,7 +2034,7 @@ class AxiosAPI {
             callConfig
          )
 
-         consoleError(url + " api errorMessage response.config: " + JSON.stringify(response.config))
+        // consoleError(url + " api errorMessage response.config: " + JSON.stringify(response.config))
          consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
 
          if (parseInt(response.status) == 200) {
@@ -2194,7 +2190,6 @@ class AxiosAPI {
 
    }
 
-
    async buyer_reversePlan(url = 'buyer/reverse-plan', lotGrid, reversePlanFlag, expectedError = false) {
       try {
          // const rows = dt.hashes();
@@ -2338,6 +2333,35 @@ class AxiosAPI {
 
    }
 
+   async CWDesign_adjustments(url = "CWDesign/adjustments", designId) {
+      try {
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+
+         consoleLog("GET " + url + " api ")
+
+         const response = await axios.get(config.v2apiEndPoint + url + "?designID=" + designId,
+            callConfig
+         )
+
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
+
+         await this.assertGetResponse(response, url, 'totalAdjustmentAmount');
+
+      } catch (error) {
+         consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data) + "\n" + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+
+         // throw new APIException(error.response.status);
+      }
+
+   }
+
    async assertGetResponse(response, url, resText) {
 
       try {
@@ -2416,7 +2440,7 @@ class AxiosAPI {
 
          consoleLog(url + " api endpoint: " + parseInt(await getSharedStore("targetScenerioId")))
 
-         const targetDesignId = parseInt(await getSharedStore("targetScenerioId")) ? await getSharedStore("targetScenerioId") : rows[0].targetDesignId;
+         const targetDesignId = parseInt(await getSharedStore("targetScenerioId")) ? await getSharedStore("targetScenerioId") : rows[0].targetFlooringDesignId;
 
          // ##POST /hds/api/v2/flooringdesign/CopyScenario
 
@@ -2540,7 +2564,6 @@ class AxiosAPI {
       try {
 
          const response = await axios.get(config.v2apiEndPoint + url + "?DesignAreaId=" + DesignAreaId, {
-
             headers: {
                Authorization: await this.getauthorizeToken()
             }
@@ -2595,7 +2618,6 @@ class AxiosAPI {
       }
 
    }
-
 
    async saveCWDesignExtra(url = 'CWDesign/DesignExtras', dt) {
 

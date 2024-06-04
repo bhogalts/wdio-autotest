@@ -19,7 +19,7 @@ Feature: HDS-APIs TollBros Test Suite
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
         Then the community api returns a response status 403
 
-    @api @uatapi @Community @updateCommunity @wip
+    @api @uatapi @Community @updateCommunity @wip1
     Scenario Outline: API_03_Create_a_community_and_Modify_Community-name
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -43,7 +43,7 @@ Feature: HDS-APIs TollBros Test Suite
         Then open new apitest community created using hds-api
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_04_Create_a_Buyer_with_a_Type__Spec_Home_Buyer_on_a_Floorplan-BRN
         #create a floorplan
         Given create a floorplan for the community using hds-api
@@ -69,7 +69,7 @@ Feature: HDS-APIs TollBros Test Suite
 
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_05_Modify_a_Buyer_From_Spec_Home_Buyer_to_Spec_Home
         # update a buyer
         Given call buyer api to update a buyer name, address and buyer_type
@@ -492,7 +492,7 @@ Feature: HDS-APIs TollBros Test Suite
             | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 5   | true              | ROOM_INFO |
         Then the selections api returns a response status 200
 
-    @api @uatapi @communityUpdate @wip1
+    @api @uatapi @communityUpdate @wip
     Scenario Outline: API_29_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |

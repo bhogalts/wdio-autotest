@@ -1,4 +1,4 @@
-Feature: HDS-APIs Test Suite
+Feature: HDS-APIs Test Suite on QA env
     Feature Description "HDS APIs Scenarios"
 
     # ###auth TOKEN expire after 30 min on production and 120 mins 60 mins QA, run this before any other test
@@ -42,7 +42,7 @@ Feature: HDS-APIs Test Suite
         Then validate the details of the modified community
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_04_Create_a_Buyer_with_Type__Spec_Home_Buyer_on_a_Floorplan-BRN
 
         #create a floorplan
@@ -60,7 +60,7 @@ Feature: HDS-APIs Test Suite
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
             | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
         Then the buyer api returns a response status 200
-        # Given I am logged in to HDS as a Admin
+        Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'Comm apitest' community dropdown list
@@ -399,7 +399,7 @@ Feature: HDS-APIs Test Suite
 
 
     #Create a lot #lotNumber: LNxx : xx will be replaced dynamically LN23040402`
-    @api @uatapi @lot @apiCreate @wip1
+    @api @uatapi @lot @apiCreate @wip
     Scenario Outline: API_18_create_a_homesite_Lot_for_th_community
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName |
@@ -508,43 +508,7 @@ Feature: HDS-APIs Test Suite
     # ## Have a new buyer who does not have any lifestyle options- # ## 2. Run the endpoint lifestyle\options # ## 3. Verify that the LSO are displayed # ## 4. Create a LSO quote"
     # ##lifestyle\options
     @community @wip @LSO @wip
-    Scenario Outline: API_29_lifestyle/options_api-Send_Lifestyle_Options_To_A_New_Buyer
-        #     #  s1 ##Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-        #     Given create a community using hds-api
-        #         | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-        #         | Taylor Morrison        | NC                     | Comm DMHapi   | CRN                             |
-        #     Then the community api returns a response status 200
-        #     Given I am logged in to HDS as a Admin
-        #     Given HDS Home page is displayed
-        #     When Communities page link under Community Management Menu is clicked
-        #     Then open new apitest community created using hds-api
-        #     Then Builder HDS name field is Disabled
-        #     Then validate Community Ready for Buyers Status is set to Not Ready
-        #     Then set community Ready for Buyers Status yes and save
-        #     When Contact Setup tab is opened, Keelea Krear Designer and Project Manager are selected
-        #     When Service Offerings page is opened, set 'Counter & Wall' service to 'Required'
-        #     Then Save button is clicked and verify new community_name in sub-heading
-
-        #     ## s2 create a floorplan
-        #     Given create a floorplan for OPEN community using hds-api
-        #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-        #         | Taylor Morrison        | NC                     | FP       | PN     | 1200          | CRN                             | BFP                             |
-        #     Then the floorplan api returns a response status 200
-        #     ## s3 create a lot
-        #     Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-        #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
-        #         | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
-        #     Then the lot api returns a response status 200
-        #     ## s4 create a buyer
-        #     Given create a buyer on a floorplan BRN with given attributes
-        #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-        #         | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        #     Then the buyer api returns a response status 200
-        #     # Given I am logged in to HDS as a Admin
-        #     Given HDS Home page is displayed
-        #     When Buyers page link under Design Center Menu is clicked
-        #     When search the buyer using 'Comm DMHapi' community dropdown list
-        #     Then Open the Buyer page to validate the details
+    Scenario Outline: API_29_lifestyle/options_api-Send_Lifestyle_Options_To_a_Buyer
 
         ##CRN2023062727 LOT_GRID: 222547, 180505
         # s5 lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
@@ -1090,3 +1054,12 @@ Feature: HDS-APIs Test Suite
         Then the Job_updateCosts API is run to update the cost of CW scenario 124741 with current product cost
         Then the Job_updateCosts api returns a response status 200
         Then validate the recalculated cost of the cw design scenario with JobId 124741
+
+    @api @wip1
+    Scenario Outline: API_71_Get_the_Adjustments_applied_to_a_CW_Design
+        Given CWDesign_adjustments api is called to get the Adjustments applied to a CW_Design <designId>
+        Then the CWdesign_adjustments api returns a response status 200
+        Examples:
+            | designId |
+            | 96087    |
+            | 101794   |

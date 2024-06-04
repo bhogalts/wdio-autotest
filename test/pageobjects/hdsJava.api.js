@@ -604,21 +604,37 @@ class Axiosj_API {
    }
 
    async createLot(url = "lot", dt) {
+
+      const rows = dt.hashes()
+
+      const lotNum = getDateCurrent() + randomNum(10000, 1000)
+      const lotBuilderReferenceNumber = rows[0].lotBuilderReferenceNumber + lotNum;
+
+      await this.lot(url, lotNum, lotBuilderReferenceNumber, rows);
+   }
+
+   async modifyLot(url = "lot", dt) {
+
+      const rows = dt.hashes()
+
+      const lotNum = await getSharedStore("lotNumber") ? await getSharedStore("lotNumber") : rows[0].lotNumber
+      const lotBuilderReferenceNumber = await getSharedStore("lotBuilderRefNumber") ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
+
+      consoleLog("623LlotNumber: " + await getSharedStore("lotNumber"))
+
+      await this.lot(url, lotNum, lotBuilderReferenceNumber, rows);
+   }
+
+   async lot(url, lotNum, lotBuilderReferenceNumber, rows) {
+
       try {
-
-         const rows = dt.hashes()
-
          const callConfig = {
             headers: {
                Authorization: await this.getauthorizeToken()
             }
          };
 
-         const lotNum = getDateCurrent() + randomNum(10000, 1000)
-         const lotBuilderReferenceNumber = rows[0].lotBuilderReferenceNumber + lotNum;
-
          const response = await axios.post(envUrl.apiBaseUrl + url, {
-
             "address": {
                "streetAddress": "23 Sierra Nevada Road",
                "city": "Mammoth Lakes",
@@ -631,29 +647,31 @@ class Axiosj_API {
             "communityLotTypeID": 6,
             "communityBuilderReferenceNumber": rows[0].communityBuilderReferenceNumber, //"64690000",
             "globalBuilderReference": rows[0].globalBuilderReference, //"Toll Brothers",
-            "globalBuilderRegion": rows[0].globalBuilderRegion //"NVR"
-
+            "globalBuilderRegion": rows[0].globalBuilderRegion, //"NVR"
+            "disable": rows[0].disable /// false
          },
             callConfig
-         )
+         );
 
          // consoleError(url + " response data: " + JSON.stringify(response.data))
-
          if (response.status === 200) {
-            await setSharedStore("lotBuilderRefNumber", lotBuilderReferenceNumber)
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api success response " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber)
+            await setSharedStore("lotBuilderRefNumber", lotBuilderReferenceNumber);
+            await setSharedStore("lotNumber", lotNum);
+
+            await setSharedStore("apiResponseStatus", response.status);
+            await markAPITestPassed(url + " api success response " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber);
          }
+
          else
-            await markAPITestFailed(url + " api success response " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber)
+            await markAPITestFailed(url + " api success response " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber);
       } catch (err) {
-         consoleError(url + " error: " + stringify(err))
-         consoleError(url + " errors message: " + JSON.stringify(err.message))
+         consoleError(url + " error: " + stringify(err));
+         consoleError(url + " errors message: " + JSON.stringify(err.message));
 
-         err = JSON.parse(JSON.stringify(err))
+         err = JSON.parse(JSON.stringify(err));
 
-         await setSharedStore("apiResponseStatus", err.status)
-         throw new JAPIException(JSON.stringify(err.message))
+         await setSharedStore("apiResponseStatus", err.status);
+         throw new JAPIException(JSON.stringify(err.message));
       }
    }
 
@@ -737,7 +755,7 @@ class Axiosj_API {
       }
    }
 
-     async createFlooringScenario(url = 'user/flooring-scenario', dt) {
+   async createFlooringScenario(url = 'user/flooring-scenario', dt) {
       try {
 
          consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))

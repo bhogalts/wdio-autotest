@@ -2835,6 +2835,7 @@ class HomePage extends BasePage {
   }
 
   async validateSearchFilterProductsIsDisplayedForSN() {
+    await pauseBrowser(10000)  /// 10 sec wait required
     await assertTextPresentOnElement(await this.styleNumberColumnInTable, (await this.getData())["stylenumber"])
   }
 
