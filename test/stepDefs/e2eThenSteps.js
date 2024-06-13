@@ -219,7 +219,7 @@ Then(/^validate the replaced Product name is listed in Flooring TakeOffs$/, asyn
 })
 
 Then(/^validate the replaced Product name is listed in CW TakeOffs$/, async () => {
-  await homePage.validateFlrTakeOffEditedProduct(false)
+  await homePage.validateCWTakeOffEditedProduct(false)
 })
 
 Then(/^Search Product modal is opened with Suitability and Category dropdown options are locked$/, async () => {

@@ -435,6 +435,13 @@ Given(/^journal api returns all the journal entries for the job_id (.+)$/, async
 
 })
 
+
+Given(/^FlooringDesign_adjustment api is called to add a new the Adjustments to a room (.+) of a Flooring_Design (.+)$/, async function (roomGrid, designId) {
+
+    await apiPage.flooringDesign_adjustment('flooringDesign/adjustment', designId, roomGrid)
+
+})
+
 Given(/^CWDesign_adjustments api is called to get the Adjustments applied to a CW_Design (.+)$/, async function (designId) {
 
     await apiPage.CWDesign_adjustments('cwdesign/adjustments', designId)

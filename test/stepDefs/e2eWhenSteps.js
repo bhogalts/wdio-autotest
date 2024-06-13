@@ -148,11 +148,13 @@ When(/^edit products for Flooring TakeOffs for Entry room and Save the product$/
 When(/^edit products for CW TakeOffs for Bath room and Save the product$/, async function () {
   await communityMgmtPage.clickEditProductCWBtn()
 })
-When(/^clicked the Floor Plan link and open CW Details page$/, async function () {
+
+When(/^Floor Plan link is clicked and CW Details page is opened$/, async function () {
   await homePage.clickingOnFloorPlansCM()
   await homePage.openCWDetailsPage()
   await communityMgmtPage.expand19Bath2Area()
 })
+
 When(/^CW Standard Products Tab is clicked$/, async function () {
   await homePage.clickCWTab();
 })
@@ -163,9 +165,7 @@ When(/^CW tab is clicked and Community Standard setup page opens, click on Edit 
   await homePage.clickCWTab();
   await homePage.clickCWProductEditBtn();
 })
-When(/^CW tab is clicked and Community Standard setup page opens, click Edit button for first product$/, async function () {
+When(/^CW tab is clicked and Community Standard setup page opens, click Edit button for (.+) product$/, async function (prod) {
   await homePage.clickCWTab();
-  await homePage.clickProductEdit1Btn();
+  await homePage.clickProductEdit1Btn(prod);
 })
-
-

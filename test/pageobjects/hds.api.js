@@ -2034,7 +2034,7 @@ class AxiosAPI {
             callConfig
          )
 
-        // consoleError(url + " api errorMessage response.config: " + JSON.stringify(response.config))
+         // consoleError(url + " api errorMessage response.config: " + JSON.stringify(response.config))
          consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
 
          if (parseInt(response.status) == 200) {
@@ -2331,6 +2331,48 @@ class AxiosAPI {
          // throw new APIException(error.response.status);
       }
 
+   }
+   async flooringDesign_adjustment(url = "flooringdesign/adjustment", designId, roomGrid) {
+
+      try {
+         // const rows = dt.hashes();
+
+         const callConfig = {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         };
+         consoleLog("api endpoint: " + url)
+
+         const response = await axios.post(config.v2apiEndPoint + url,
+            {
+               "designID": designId,
+               "roomGRID": roomGrid,
+               "externalProductId": "9FC70369-399E-EB11-AFCB-0050568014E3",
+               "description": "Guestroom adjustment001 " + randomText(),
+               "amount": randomNum(2000, 1000),
+               "reasonId": 3,
+               "note": designId + "--" + roomGrid + " guestroom adjustment note001"
+            },
+            callConfig
+         )
+
+         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
+
+         if (parseInt(response.status) == 200) {
+            await setSharedStore("apiResponseStatus", response.status);
+
+            await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
+         } else {
+            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
+         }
+
+      } catch (error) {
+         consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data)) //+ "\n" + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
+         throw new APIException(error.response.status);
+      }
    }
 
    async CWDesign_adjustments(url = "CWDesign/adjustments", designId) {

@@ -918,16 +918,18 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | designAreaId |
             | 93441        |
 
-    # {{url}}CWDesign/AddOptionalArea endpoint
-    # Precondition: Have a CW design which has at least one optional area available to add.
-    ##| 1107385 | 95994 -- +ve case, others -ve cases
-    @api @dmh1 @wip
-    Scenario Outline: API_51_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
-        Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
-        Then the CWDesign-AddOptionalArea api returns a response status <responseStatus>
-        Examples:
-            | areaID  | designId | responseStatus |
-            | 1107385 | 95994    | 200            |
+    ### testdata
+    # # {{url}}CWDesign/AddOptionalArea endpoint
+    # # Precondition: Have a CW design which has at least one optional area available to add.
+    # ##| 1107385 | 95994 -- +ve case, others -ve cases
+    # @api @dmh1 @wip
+    # Scenario Outline: API_51_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
+    #     Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
+    #     Then the CWDesign-AddOptionalArea api returns a response status <responseStatus>
+    #     Examples:
+    #         | areaID  | designId | responseStatus |
+    #         | 1107385 | 95994    | 200            |
+
 
     # # {{url}}CWDesign/AddOptionalArea endpoint
     # # Precondition: Have a CW design which has at least one optional area available to add.
@@ -984,15 +986,15 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Examples:
             | floorplan_GRID |
             | FP00019        |
-
-    # floorplan/reversible
-    @api @dmh1 @wip
-    Scenario Outline: API_57_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Non_Reversible
-        Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
-        Then the Floorplan-reversible api returns a response status 200
-        Examples:
-            | floorplan_GRID |
-            | FP00001        |
+    ### testdata
+    # # floorplan/reversible
+    # @api @dmh1 @wip
+    # Scenario Outline: API_57_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Non_Reversible
+    #     Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
+    #     Then the Floorplan-reversible api returns a response status 200
+    #     Examples:
+    #         | floorplan_GRID |
+    #         | FP00001        |
 
     # floorplan/reversible
     @api @dmh1 @wip
@@ -1247,4 +1249,13 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Examples:
             | designId |
             | 96087    |
-            | 101794   |
+    #        | 101794   |
+
+    @api @wip1
+    Scenario Outline: API_78_Get_the_Adjustments_applied_to_a_Flooring_Design
+        Given FlooringDesign_adjustment api is called to add a new the Adjustments to a room <roomGrid> of a Flooring_Design <designId>
+        Then the FlooringDesign_adjustment api returns a response status 200
+        Examples:
+            | designId | roomGrid | externalProductId                    |
+            | 427955   | RM095258 | 9FC70369-399E-EB11-AFCB-0050568014E3 |
+

@@ -1749,6 +1749,12 @@ export default {
     get CW_edit1Btn() {
         return $(`(//div[@id='cw_products']//a[@title='Edit'])[1]`)
     },
+
+    get CW_editLastBtn() {
+        return $(`(//div[@id='cw_products']//a[@title='Edit'])[last()-1]`)
+    },
+
+
     get CW_venderSpn() {
         return $(`(//div[@id='cw_products']//span[contains(text(),'Vendor:')])[1]/following-sibling::span`)
     },
@@ -1835,6 +1841,9 @@ export default {
         return ("(//td[normalize-space()='xx']/parent::tr//td)[12]")
     },
 
+    get stdProductNameLbl() {
+        return $("(//span[@class='EditorLabel'][normalize-space()='Product:'])[last()]/..//span[2]")
+    }
     //  get cw_tab() {
     //     return $("asdas")
     // },

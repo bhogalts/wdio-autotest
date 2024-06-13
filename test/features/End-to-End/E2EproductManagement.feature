@@ -15,7 +15,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
 
 
     # Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW )
-    @E2EP @wip1
+    @E2EP @wip
     Scenario: EEP_02_Set_the_Product_as_a_Standard_Product_for_Flooring
         Given Communities page link under Community Management Menu is clicked
         When User search and opens a community named <Community_Name>
@@ -28,7 +28,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
             | e2ecopy        |
 
     # Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW )
-    @E2EP @wip1
+    @E2EP @wip
     Scenario: EEP_03_Set_the_Product_as_a_Standard_Product_For_CW
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
@@ -40,7 +40,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
             | Community_Name |
             | e2ecopy        |
 
-    @E2EP @wip1
+    @E2EP @wip
     Scenario: EEP_04_Add_a_Product_on_Flooring_TakeOffs
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
@@ -50,7 +50,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
             | Community_Name |
             | e2ecopy        |
 
-    @E2EP @wip1
+    @E2EP @wip
     Scenario: EEP_05_Add_a_Product_on_CW_TakeOffs
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
@@ -96,18 +96,16 @@ Feature: HDS Product_Management End-to-End Test-Suite
         When User opens community named <Community_Name>
         When Floor Plan link under Community Management menu is clicked and open Flooring takeOffs page
         Then validate the edited Product name is listed in Entry room in Flooring TakeOffs
-        When clicked the Floor Plan link and open CW Details page
+        When Floor Plan link is clicked and CW Details page is opened
         Then validate the edited Product name is listed in Bath room in CW TakeOffs
         Examples:
             | Community_Name |
             | e2ecopy        |
 
-
-    # Need to do this for flooring and CW
     # Community > Standard setup > Edit
     # Select a different product. Select a new default
     # Verify existing take-offs . They have changed their standard products and defaults,
-    @E2EP @wip
+    @E2EP @wip1
     Scenario: EEP_10_Replace_a_Standard_Product_and_Verify_in_Flooring_and_CW_TakeOffs
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
@@ -116,29 +114,21 @@ Feature: HDS Product_Management End-to-End Test-Suite
         Then Search Product modal is opened with Suitability and Category dropdown options are locked
         Then select a non HDS product "Flooring" product Vendor from the dropdown option other than added Standard product
         Then select a product color and enter NSI and Sell prices and Save Standards
-        Examples:
-            | Community_Name |
-            | e2ecopy        |
-
-    @E2EP @wip
-    Scenario: EEP_11_Validate_The_Product_Name_in_TakeOffs_For_The_Edited_Product_For_Flooring_and_CW
-        Given Communities page link under Community Management Menu is clicked
-        When User opens community named <Community_Name>
-        When Floor Plan link under Community Management menu is clicked and open Flooring takeOffs page
         Then validate the replaced Product name is listed in Flooring TakeOffs
         Examples:
-            | Community_Name |
-            | e2ecopy        |
+            | Community_Name                     |
+            | imjv_4Jun E2Ecopy Westford_3s_PH_2 |
 
-    @E2EP @wip
-    Scenario: EEP_12_Set_Product_as_a_Standard_Product_For_CW
+    @E2EP @wip1
+    Scenario: EEP_11_Edit_a_Non_HDS_CW_Statdard_Product
         Given Communities page link under Community Management Menu is clicked
         When User opens community named <Community_Name>
         And User clicks on Standards Setup link under Community Management
-        When CW tab is clicked and Community Standard setup page opens, click Edit button for first product
-        # When Edit button for a CW product is clicked
+        When CW tab is clicked and Community Standard setup page opens, click Edit button for last product
         Then select a non HDS product "CW" product Vendor from the dropdown option other than added Standard product
         Then select a CW product color and Save Standards
+        # When Floor Plan link is clicked and CW Details page is opened
+        # Then validate the replaced Product name is listed in CW TakeOffs
         Examples:
-            | Community_Name |
-            | e2ecopy        |
+            | Community_Name                     |
+            | imjv_4Jun E2Ecopy Westford_3s_PH_2 |

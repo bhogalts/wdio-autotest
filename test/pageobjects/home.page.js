@@ -3792,6 +3792,9 @@ class HomePage extends BasePage {
 
   async setValueToCommunitiesSearchBox(communityName = "Westford 3s PH 2") {
 
+    /// temp only to validate the test
+    //await setSharedStore("commTitleSmall", "3Jun_31May E2Ecopy Westford_3s_PH_2")
+
     if (!(await urlContainStr("dm__standard_product_editor"))) {
       const strComm = await getSharedStore("commTitleSmall")
       consoleLog('3662L commTitleSmall: ' + strComm);
@@ -4778,7 +4781,6 @@ class HomePage extends BasePage {
 
           await this.groutColorBath2Tub('Bath2TubSurroundsto7AFF');
         }
-
 
         console.log('CWScenrioName', await browser.sharedStore.get('CWScenrioName'))
         await markTestPassed("CW scenario")
@@ -5824,10 +5826,13 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.tileGeomEditBtnRd, "tile Geometric EditBtnRd")
 
   }
-  async clickProductEdit1Btn() {
+  async clickProductEdit1Btn(prod) {
     await setSharedStore("ProductVendorNameReplaced", await getTextOfElement(await homeLocators.CW_venderSpn, "CW Vender label"));
 
-    await waitAndClick(await homeLocators.CW_edit1Btn, "Edit product button")
+    if (prod === "last")
+      await waitAndClick(await homeLocators.CW_editLastBtn, "Edit product button")
+    else
+      await waitAndClick(await homeLocators.CW_edit1Btn, "Edit product button")
 
     //await pauseBrowser(25000)
   }
@@ -5907,16 +5912,17 @@ class HomePage extends BasePage {
     await this.saveBtnGreenXclick();
   }
 
-
   async saveCWProductStandard(product) {
     console.log('prdt', product)
     //await pauseBrowser()
-    if (product == "CW")
+    if (product == "CW") {
+      await setSharedStore("CWeditedProductName", await getTextOfElement(await homeLocators.stdProductNameLbl))
       await waitAndClick(await homeLocators.CWfirstColoursRd, "first Colours radio button");
-    else
+    } else
       await waitAndClick(await homeLocators.firstColoursrd, "first Colours radio button");
 
     await this.saveBtnGreenXclick()
+
   }
 
   async selectVendor(vendor = "Autotest Holly") {
@@ -5941,10 +5947,29 @@ class HomePage extends BasePage {
   async validateFlrTakeOffEditedProduct(edit = true) {
     let elm
     consoleLog("productStylEditedName: " + await getSharedStore("productStylEditedName") + " productNameReplaced: " + await getSharedStore("productNameReplaced"))
-    if (edit)
-      elm = await getWebElement("(//*[normalize-space()='xx'])[1]", await getSharedStore("productStylEditedName"))
-    else
-      elm = await getWebElement("(//*[normalize-space()='xx'])[1]", await getSharedStore("productNameReplaced"))
+
+    let str = await getSharedStore("productNameReplaced");
+
+    if (await getSharedStore("productNameReplaced").indexOf("'") > 0 || await getSharedStore("productStylEditedName").indexOf("'") > 0) { /// if str contain single-qoute char then split the str
+      str = await getSharedStore("productNameReplaced").split(" ")
+
+      // if (await getSharedStore("productStylEditedName").indexOf("'") > 0) { /// if str contain single-qoute char then split the str
+      editstr = await getSharedStore("productStylEditedName").split(" ")
+
+
+      consoleLog("str[0] str[1]:" + str[0] + " " + str[1])
+
+      if (edit)
+        elm = await getWebElement("(//*[contains(normalize-space(),'xx')])[1]", editstr[0] + " " + editstr[1])
+      else
+        elm = await getWebElement("(//*[normalize-space()='xx'])[1]", str[0] + " " + str[1])
+    } else {
+
+      if (edit)
+        elm = await getWebElement("(//*[contains(normalize-space(),'xx')])[1]", await getSharedStore("productStylEditedName"))
+      else
+        elm = await getWebElement("(//*[normalize-space()='xx'])[1]", await getSharedStore("productNameReplaced"))
+    }
 
     if (elm) {
       await (await elm).waitForDisplayed({ timeout: 10000 })
@@ -5953,8 +5978,26 @@ class HomePage extends BasePage {
     } else {
       await markAPITestFailed("productStylEditedName element not found")
     }
-
   }
+
+  async validateCWTakeOffEditedProduct(edit = true) {
+    let elm
+    consoleLog("CWeditedProductName: " + await getSharedStore("CWeditedProductName"))
+
+    const str = (await getSharedStore("CWeditedProductName")).split(" ")
+    consoleLog("5976L :" + str[0] + " " + str[1])
+    if (edit)
+      elm = await getWebElement("(//*[contains(normalize-space(),'xx'])[1]", str[0] + " " + str[1])
+
+    if (elm) {
+      await (await elm).waitForDisplayed({ timeout: 10000 })
+      await scrollIntoViewfn(await elm)
+      await expectToBeDisplayed(await elm, await getSharedStore("CWeditedProductName"))
+    } else {
+      await markAPITestFailed("CWeditedProductName element not found")
+    }
+  }
+
 
   async clickFlrProductEditBtn() {
     await waitForDisappear(await homeLocators.LoadingGif);
