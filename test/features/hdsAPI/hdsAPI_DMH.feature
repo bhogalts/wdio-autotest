@@ -688,8 +688,8 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # 3. Verify in the UI that a red bar message is displayed upon opening the buyer (message indicates that new LSO are added)
     # 4. Verify that the esisting LSO are updated"
 
-    @wip @LSO @wip
     ##222547
+    @wip @LSO @wip
     Scenario Outline: API_25_lifestyle/options_api-Send_and_Update_Lifestyle_Options
         #modify Lifestyle options of new buyer
         Given Create a lifestyle option for the buyer using api
@@ -918,22 +918,30 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | designAreaId |
             | 93441        |
 
+
+    @api @dmh1 @wip1
+    Scenario Outline: API_51_CWDesign-RemoveOptionalArea_api-Remove_an_Optional_Area_To_a_CW_Design
+        Given CWDesign-RemoveOptionalArea api is called to remove an Optional_Area_Id <areaID> to a CW design_Id <designId>
+        Then the CWDesign-RemoveOptionalArea api returns a response status <responseStatus>
+        Examples:
+            | areaID  | designId | responseStatus |
+            | 1250369 | 115089   | 200            |
     ### testdata
     # # {{url}}CWDesign/AddOptionalArea endpoint
     # # Precondition: Have a CW design which has at least one optional area available to add.
     # ##| 1107385 | 95994 -- +ve case, others -ve cases
-    # @api @dmh1 @wip
-    # Scenario Outline: API_51_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
-    #     Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
-    #     Then the CWDesign-AddOptionalArea api returns a response status <responseStatus>
-    #     Examples:
-    #         | areaID  | designId | responseStatus |
-    #         | 1107385 | 95994    | 200            |
+    @api @dmh1 @wip1
+    Scenario Outline: API_52_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
+        Given CWDesign-AddOptionalArea api is called to Add an Optional_Area_Id <areaID> to a CW design_Id <designId>
+        Then the CWDesign-AddOptionalArea api returns a response status <responseStatus>
+        Examples:
+            | areaID  | designId | responseStatus |
+            | 1250369 | 115089   | 200            |
 
 
     # # {{url}}CWDesign/AddOptionalArea endpoint
     # # Precondition: Have a CW design which has at least one optional area available to add.
-    # ##| 1107385 | 95994 -- +ve case, others -ve cases
+    # ##| 1107385 | 95994 -- +ve case, others -ve casesx
     # @api @dmh1 @wip
     # Scenario Outline: API_52_Add_Non_Existing_Optional_Area_to_a_CW_Design
     #     Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
@@ -943,7 +951,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #         | 1107385   | 9599400  | 400            |
 
     # get flooringdesign/ProductCategories
-    @api @dmh1
+    @api @dmh
     Scenario Outline: API_53_flooringdesign/ProductCategories-Get_HDS_Product_Category_API_for_Additional_Item
         Given HDS flooringdesign-ProductCategories API called to get Additional Items
         Then the flooringdesign-ProductCategories api returns a response status 200
@@ -1242,17 +1250,24 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | designAreaID | isSelected |
             | 158662       | select     |
 
-    @api @wip1
+    @api @wip
     Scenario Outline: API_77_Get_the_Adjustments_applied_to_a_CW_Design
-        Given CWDesign_adjustments api is called to get the Adjustments applied to a CW_Design <designId>
+        Given CWDesign_adjustments api is called to get the Adjustments applied to a Design_Id <designId>
         Then the CWdesign_adjustments api returns a response status 200
         Examples:
             | designId |
             | 96087    |
-    #        | 101794   |
 
-    @api @wip1
+    @api @wip
     Scenario Outline: API_78_Get_the_Adjustments_applied_to_a_Flooring_Design
+        Given FlooringDesign_adjustments api is called to get the Adjustments applied to a Design_Id <designId>
+        Then the FlooringDesign_adjustments api returns a response status 200
+        Examples:
+            | designId |
+            | 379531   |
+
+    @api @wip
+    Scenario Outline: API_79_apply_Adjustment_to_a_Flooring_Design
         Given FlooringDesign_adjustment api is called to add a new the Adjustments to a room <roomGrid> of a Flooring_Design <designId>
         Then the FlooringDesign_adjustment api returns a response status 200
         Examples:

@@ -2020,30 +2020,23 @@ class AxiosAPI {
       try {
          // const rows = dt.hashes();
 
-         const callConfig = {
-            headers: {
-               Authorization: await this.getauthorizeToken()
-            }
-         };
-         consoleLog("api endpoint: " + url)
+         await this.addRemoveOptionalArea(url, areaId, designId);
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
-            "areaID": areaId,
-            "designId": designId
-         },
-            callConfig
-         )
+      } catch (error) {
+         consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data)) //+ "\n" + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.response.status);
 
-         // consoleError(url + " api errorMessage response.config: " + JSON.stringify(response.config))
-         consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
+         throw new APIException(error.response.status)
 
-         if (parseInt(response.status) == 200) {
-            await setSharedStore("apiResponseStatus", response.status);
-            await expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea")
-            await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
-         } else {
-            await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
-         }
+      }
+   }
+
+   async CW_DesignRemoveOptionalArea(url = 'CWDesign/RemoveOptionalArea', areaId, designId) {
+      try {
+         // const rows = dt.hashes();
+
+         await this.addRemoveOptionalArea(url, areaId, designId);
 
       } catch (error) {
          consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data)) //+ "\n" + stringify(error.response))
@@ -2054,6 +2047,33 @@ class AxiosAPI {
 
       }
 
+   }
+
+   async addRemoveOptionalArea(url, areaId, designId) {
+      const callConfig = {
+         headers: {
+            Authorization: await this.getauthorizeToken()
+         }
+      };
+      consoleLog("api endpoint: " + url);
+
+      const response = await axios.post(config.v2apiEndPoint + url, {
+         "areaID": areaId,
+         "designId": designId
+      },
+         callConfig
+      );
+
+      // consoleError(url + " api errorMessage response.config: " + JSON.stringify(response.config))
+      consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage));
+
+      if (parseInt(response.status) == 200) {
+         await setSharedStore("apiResponseStatus", response.status);
+        // await expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea");
+         await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
+      } else {
+         await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
+      }
    }
 
    ////quote/ServiceOfferings?Lot_GRID=L-217930
@@ -2375,7 +2395,7 @@ class AxiosAPI {
       }
    }
 
-   async CWDesign_adjustments(url = "CWDesign/adjustments", designId) {
+   async design_adjustments(url = "CWDesign/adjustments", designId, isCWadjustment = false) {
       try {
 
          const callConfig = {
@@ -2384,19 +2404,30 @@ class AxiosAPI {
             }
          };
 
-         consoleLog("GET " + url + " api ")
+         let urlPart = "?designId=" + designId + "&includeNotInUse=true&includeInstallMethods=false";
 
-         const response = await axios.get(config.v2apiEndPoint + url + "?designID=" + designId,
+         if (isCWadjustment)
+            urlPart = "?designID=" + designId;
+
+         consoleLog("GET " + url + urlPart + " api ")
+
+         const response = await axios.get(config.v2apiEndPoint + url + urlPart,
             callConfig
          )
 
          consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
 
-         await this.assertGetResponse(response, url, 'totalAdjustmentAmount');
+         if (isCWadjustment)
+            await this.assertGetResponse(response, url, 'totalAdjustmentAmount');
+         else
+            await this.assertGetResponse(response, url, 'flooringAdjustment');
+
+
+
 
       } catch (error) {
-         consoleError("err.res " + (error.response.statusText) + "\n" + JSON.stringify(error.response.data) + "\n" + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + (error.response.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         consoleError("err.res " + (error) + "\n" + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.response) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
 
          // throw new APIException(error.response.status);

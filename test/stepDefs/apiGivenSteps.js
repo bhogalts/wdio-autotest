@@ -370,9 +370,15 @@ Given(/^CWDesign-OptionalZones api is called to get a list of mix of active and 
 
 })
 
-Given(/^CWDesign-AddOptionalArea api is called to Add Optional Area Id (.+) to a CW design Id (.+)$/, async function (areaId, designId) {
+Given(/^CWDesign-AddOptionalArea api is called to Add an Optional_Area_Id (.+) to a CW design_Id (.+)$/, async function (areaId, designId) {
 
     await apiPage.CW_DesignAddOptionalArea('CWDesign/AddOptionalArea', areaId, designId)
+
+})
+
+Given(/^CWDesign-RemoveOptionalArea api is called to remove an Optional_Area_Id (.+) to a CW design_Id (.+)$/, async function (areaId, designId) {
+
+    await apiPage.CW_DesignRemoveOptionalArea('CWDesign/RemoveOptionalArea', areaId, designId)
 
 })
 
@@ -442,9 +448,12 @@ Given(/^FlooringDesign_adjustment api is called to add a new the Adjustments to 
 
 })
 
-Given(/^CWDesign_adjustments api is called to get the Adjustments applied to a CW_Design (.+)$/, async function (designId) {
+Given(/^(.+) api is called to get the Adjustments applied to a Design_Id (.+)$/, async function (adjustments, designId) {
 
-    await apiPage.CWDesign_adjustments('cwdesign/adjustments', designId)
+    if (adjustments === "CWDesign_adjustments")
+        await apiPage.design_adjustments('cwdesign/adjustments', designId, true)
+    else
+        await apiPage.design_adjustments('flooringDesign/adjustments', designId, false)
 
 })
 
