@@ -711,11 +711,12 @@ class AxiosAPI {
 
       consoleError(api + " apiResponseStatus 712L " + await getSharedStore('apiResponseStatus'))
 
-      status = parseInt(status);
+      if (status)
+         status = parseInt(status);
 
-      if (await getSharedStore('apiResponseStatus') == status)
+      if (await getSharedStore('apiResponseStatus') === status)
          await expectStatusToBeOK(await getSharedStore('apiResponseStatus'), status)  // 200 OK
-      else if (await getSharedStore('apiResponseStatus') == 199)
+      else if (await getSharedStore('apiResponseStatus') === 199)
          await markAPITestPassed("TOKEN api skipped")
       else if (await getSharedStore('apiResponseStatus') >= 400)
          await markAPITestFailed(api + " response status " + await getSharedStore('apiResponseStatus'))
@@ -864,8 +865,8 @@ class AxiosAPI {
 
          //consoleError("(error.res.data): " + JSON.stringify(error.data))
          consoleError("error: " + stringify(error))
-         await markAPITestFailed(url + " api response: " + (error.status) + " - " + (error.statusText) + " - " + JSON.stringify(error.data))
-         await setSharedStore("apiResponseStatus", error.status);
+         await markAPITestFailed(url + " api response: " + JSON.stringify(error.name) + " - " + JSON.stringify(error.message))
+         await setSharedStore("apiResponseStatus", JSON.stringify(error.status));
 
          throw new APIException(JSON.stringify(error.statusText));
 
@@ -1467,7 +1468,7 @@ class AxiosAPI {
          } else {
             //consoleError("buyer() response: " + stringify(response))
             // consoleError("buyer() response.message: " + JSON.stringify(response.statusText))
-            consoleError("Buyer not created");
+            consoleError("Buyer not created - status: " + response.status);
             await markAPITestFailed(url + " api response: " + response.status + " - " + JSON.stringify(response.errorMessage) + " buyer_action: " + buyerMethod);
 
             consoleLog("CommunityRefNum: " + builderCommunityReferenceNumber)
@@ -1475,17 +1476,17 @@ class AxiosAPI {
             consoleLog("LotRefNum: " + builderLotReferenceNumber)
             consoleLog("BuyerRefNum: " + builderBuyerReferenceNumber);
             //consoleLog("response.data.errorMessage: " + response.data.errorMessage);
-            consoleError("Buyer not created | buyer() completed------------------------------");
+            consoleError("Buyer not created | buyer() completed----");
          }
 
       } catch (error) {
-         consoleError("error.response: " + stringify(error.response))
-         consoleError("(error.res.data): " + JSON.stringify(error.response.data))
-         // consoleError("(error.res.data): " + JSON.stringify(error.response.config))
-         //consoleError("(error.res): " + stringify(error.response))
+         consoleError("response: " + stringify(error))
+         consoleError("(error.message): " + JSON.stringify(error.message))
+         // consoleError("(error.res.data): " + JSON.stringify(error.response.config)) /// error.response.message is verified
+         await markAPITestFailed(url + " api response: " + error.response.status + " - " + (error.message));
 
          await setSharedStore("apiResponseStatus", error.response.status)
-         await setSharedStore("apiResponseData", error.response.status + " | " + JSON.stringify(error.response.data) + " | " + JSON.stringify(error.response.statusText))
+         await setSharedStore("apiResponseData", error.response.status + " | " + JSON.stringify(error.message))
 
       }
    }
@@ -2069,7 +2070,7 @@ class AxiosAPI {
 
       if (parseInt(response.status) == 200) {
          await setSharedStore("apiResponseStatus", response.status);
-        // await expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea");
+         // await expectToContainTextFF(JSON.stringify(response.data), "AddOptionalArea");
          await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
       } else {
          await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));

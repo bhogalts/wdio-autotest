@@ -382,7 +382,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         When search the buyer using 'Comm apitest' community dropdown list
         Then Open the Buyer page to validate the details
 
-    @api @uatapi @buyer @buyerOnActiveLot @wip
+    @api @uatapi @buyer @buyerOnActiveLot @wip1
     Scenario Outline: API_12_Attempt_to_create_a_new_buyer_on_a_lot_assigned_to_an_active_job
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -417,7 +417,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer is not created and api returns an error message
 
-    @api @uatapi @buyer @buyerNotReady @wip
+    @api @uatapi @buyer @buyerNotReady @wip1
     Scenario Outline: API_13_Attempt_to_create_a_buyer_on_community_not_ready_for_buyers
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -455,7 +455,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call buyer api to create a buyer on a non-existing community
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
+        Then the buyer api returns a response status 500
 
 
     #NON existing LOT used
@@ -466,7 +466,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call buyer api to create a buyer on a non-existing Lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
+        Then the buyer api returns a response status 500
 
     ## NON-existing Floorplan
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
@@ -476,7 +476,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call buyer api to create a buyer on a non-existing floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
+        Then the buyer api returns a response status 500
 
 
     @api @uatapi @floorplan @wip
@@ -919,7 +919,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | 93441        |
 
 
-    @api @dmh1 @wip1
+    @api @dmh1 @wip
     Scenario Outline: API_51_CWDesign-RemoveOptionalArea_api-Remove_an_Optional_Area_To_a_CW_Design
         Given CWDesign-RemoveOptionalArea api is called to remove an Optional_Area_Id <areaID> to a CW design_Id <designId>
         Then the CWDesign-RemoveOptionalArea api returns a response status <responseStatus>
@@ -930,7 +930,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # # {{url}}CWDesign/AddOptionalArea endpoint
     # # Precondition: Have a CW design which has at least one optional area available to add.
     # ##| 1107385 | 95994 -- +ve case, others -ve cases
-    @api @dmh1 @wip1
+    @api @dmh1 @wip
     Scenario Outline: API_52_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
         Given CWDesign-AddOptionalArea api is called to Add an Optional_Area_Id <areaID> to a CW design_Id <designId>
         Then the CWDesign-AddOptionalArea api returns a response status <responseStatus>

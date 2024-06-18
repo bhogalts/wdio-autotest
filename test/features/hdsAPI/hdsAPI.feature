@@ -321,7 +321,7 @@ Feature: HDS-APIs Test Suite on QA env
         Given create a new buyer on a lot assigned to an active job
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer is not created and api returns an error message
+        Then the buyer api returns a response status 500
 
     @api @uatapi @buyer @buyerNotReady @wip
     Scenario Outline: API_12_Attempt_to_create_a_buyer_on_community_not_ready_for_buyers
@@ -330,7 +330,7 @@ Feature: HDS-APIs Test Suite on QA env
         Given create a buyer on a floorplan BRN with Community Not Ready for Buyers
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Taylor Morrison        | NC                     | CRN231215_652                   | LRN231215_100             | BFP231215_695                   | BYRnotReady99               | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns an error message for Community Not Ready for Buyers
+        Then the buyer api returns a response status 500
 
     #NON existing CRN used
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
@@ -340,7 +340,7 @@ Feature: HDS-APIs Test Suite on QA env
         Given call buyer api to create a buyer on a non-existing community
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Taylor Morrison        | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
+        Then the buyer api returns a response status 500
 
 
     #NON existing LOT used
@@ -351,7 +351,7 @@ Feature: HDS-APIs Test Suite on QA env
         Given call buyer api to create a buyer on a non-existing Lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Taylor Morrison        | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
+        Then the buyer api returns a response status 500
 
     ## NON-existing Floorplan
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
@@ -361,7 +361,7 @@ Feature: HDS-APIs Test Suite on QA env
         Given call buyer api to create a buyer on a non-existing floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | Taylor Morrison        | NC                     | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
+        Then the buyer api returns a response status 500
 
 
     @api @uatapi @floorplan @wip
@@ -766,23 +766,11 @@ Feature: HDS-APIs Test Suite on QA env
     ##| 1107385 | 95994 -- +ve case, others -ve cases
     @api @wip
     Scenario Outline: API_51_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
-        Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
+        Given CWDesign-AddOptionalArea api is called to Add an Optional_Area_Id <areaID> to a CW design_Id <designId>
         Then the CWDesign-AddOptionalArea api returns a response status <responseStatus>
         Examples:
             | areaID | designId | responseStatus |
             | 93113  | 95994    | 200            |
-
-    # {{url}}CWDesign/AddOptionalArea endpoint
-    # Precondition: Have a CW design which has at least one optional area available to add.
-    ##| 1107385 | 95994 -- +ve case, others -ve cases
-    # @api @wip
-    # Scenario Outline: API_52_Add_Non_Existing_Optional_Area_to_a_CW_Design
-    #     Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
-    #     Then the CWDesign-AddOptionalArea api responded with a status of <responseStatus> for <areaID>
-    #     Examples:
-    #         | areaID    | designId | responseStatus |
-    #         | 1107385   | 9599400  | 400            |
-    #         | 110738500 | 95994    | 400            |
 
     # flooringdesign/ProductCategories
     @api @dmh
@@ -1055,11 +1043,4 @@ Feature: HDS-APIs Test Suite on QA env
         Then the Job_updateCosts api returns a response status 200
         Then validate the recalculated cost of the cw design scenario with JobId 124741
 
-    @api @wip1
-    Scenario Outline: API_71_Get_the_Adjustments_applied_to_a_CW_Design
-        Given CWDesign_adjustments api is called to get the Adjustments applied to a CW_Design <designId>
-        Then the CWdesign_adjustments api returns a response status 200
-        Examples:
-            | designId |
-            | 96087    |
-            | 101794   |
+

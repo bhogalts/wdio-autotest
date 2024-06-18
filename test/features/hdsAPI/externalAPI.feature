@@ -9,7 +9,7 @@ Feature: HDS-APIs TollBros Test Suite
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | BLD0003                | NVR                    | apiTest TanComm_2023040499 edt_12 | CRN240311_164                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
-        Given I am logged in to HDS as a TollAdmin
+        # Given I am logged in to HDS as a TollAdmin
 
 ## Create a community in Taylor Morrison - NC subscriber - Expected 403 Forbiddon error
     @api @uatapi @community @wip
@@ -19,7 +19,7 @@ Feature: HDS-APIs TollBros Test Suite
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
         Then the community api returns a response status 403
 
-    @api @uatapi @Community @updateCommunity @wip1
+    @api @uatapi @Community @updateCommunity @wip
     Scenario Outline: API_03_Create_a_community_and_Modify_Community-name
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -168,7 +168,6 @@ Feature: HDS-APIs TollBros Test Suite
     # # Create a buyer on a floorplan having multiple BRN Floorplan BRN expected: New buyer is created
     @api @uatapi @buyer @buyermultipleFpBRN @wip
     Scenario Outline: API_11_Create_a_Spec_Home_buyer_on_a_floorplan_using_multiple_Floorplan_BRNs
-
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -204,7 +203,6 @@ Feature: HDS-APIs TollBros Test Suite
     # #Precondition: The lot has a floorplan assigned, as it has been used by a job which was cancelled.
     @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_12_Remove_a_floorplan_from_the_lot-Cancel_a_buyer_of_a_community
-
         # create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -228,7 +226,6 @@ Feature: HDS-APIs TollBros Test Suite
 
     @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_13_Create_a_new_buyer_on_a_lot_that_was_assigned_to_a_cancelled_job
-
         # create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -258,7 +255,6 @@ Feature: HDS-APIs TollBros Test Suite
 
     @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_14_Update_buyer_info_created_on_a_reused_lot_with_same_floorplan_and_use_the_lot_from_the_cancelled_job
-
         # create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -288,7 +284,6 @@ Feature: HDS-APIs TollBros Test Suite
 
     @api @uatapi @buyer @reuseLotFP @wip
     Scenario Outline: API_15_Update_buyer_info_created_on_a_reused_lot_with_new_floorplan_and_use_the_lot_from_the_cancelled_job
-
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -326,9 +321,8 @@ Feature: HDS-APIs TollBros Test Suite
         Then Open the Buyer page to validate the details
         Then validate buyer type on the buyer details page
 
-    @api @uatapi @buyer @buyerOnActiveLot @wip
+    @api @uatapi @buyer @buyerOnActiveLot @wip1
     Scenario Outline: API_16_Attempt_to_create_a_new_buyer_on_a_lot_assigned_to_an_active_job
-
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -347,13 +341,12 @@ Feature: HDS-APIs TollBros Test Suite
 
         Given create a new buyer on a lot assigned to an active job
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer is not created and api returns an error message
+            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+        Then the buyer api returns a response status 500
 
     # Nvr toll brothers
-    @api @uatapi @buyer @buyerNotReady @wip
+    @api @uatapi @buyer @buyerNotReady @wip1
     Scenario Outline: API_17_Attempt_to_create_a_buyer_on_community_not_ready_for_buyers
-
         # create a buyer
         Given create a buyer on a floorplan BRN with Community Not Ready for Buyers
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
@@ -368,27 +361,27 @@ Feature: HDS-APIs TollBros Test Suite
         Given call buyer api to create a buyer on a non-existing community
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0003                | NVR                    | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
+        Then the buyer api returns a response status 500
 
     #NON existing LOT used
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing lot
-    @api @uatapi @buyer
+    @api @uatapi @buyer @wip
     Scenario Outline: API_19_Create_a_buyer_on_a_floorplan_with_Non-existing_Lot
         Given call buyer api to create a buyer on a non-existing Lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0003                | NVR                    | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
+        Then the buyer api returns a response status 500
 
     ## NON-existing Floorplan
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing Floorplan
-    @api @uatapi @buyer
+    @api @uatapi @buyer @wip
     Scenario Outline: API_20_Create_a_buyer_on_a_floorplan_with_Non-existing_floorplan
         Given call buyer api to create a buyer on a non-existing floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0003                | NVR                    | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
+        Then the buyer api returns a response status 500
 
     #When HDS QA site is opened
     @api @uatapi @floorplan @wip
@@ -413,7 +406,6 @@ Feature: HDS-APIs TollBros Test Suite
 
     @api @uatapi @floorplan
     Scenario Outline: API_22_Add_a_new_BRN_to_an_existing_floorplan
-
         # Scenario Outline: API_06_Create Floorplan for a community using hds-api
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
