@@ -56,7 +56,7 @@ When(/^Alternate Room Configurations clicked and configure the Non Standard Room
   await communityMgmtPage.AltRoomConfigPage();
 });
 
-When(/^the Configured Room from bedroom to GuestRoom named (.+)$/, async function (altRoomTest) {
+When(/^make alternate room configuration for bedroom to GuestRoom named (.+)$/, async function (altRoomTest) {
   await communityMgmtPage.AltRoomConfig(altRoomTest);
 });
 
@@ -115,6 +115,10 @@ When(/^A community is copied based on the following specifications in datatable$
 })
 When(/^Counter & Wall link under Design Center is open for a new Scenario$/, async function () {
   await homePage.clickCWScenarioLink();
+})
+
+When(/^one of the expected areas is added to the design using the plus sign the Incomplete Area button appears and reload the page$/, async function () {
+  await homePage.addCWareWithPlusIconClick();
 })
 
 When(/^the Show Quotability Status button is clicked in the CW Scenario Overview page$/, async function () {

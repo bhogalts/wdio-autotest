@@ -66,7 +66,8 @@ import {
   skiptheStep,
   getTheWindowHandles,
   closeBrowser,
-  doubleClickOnElement
+  doubleClickOnElement,
+  reloadPage
 
 } from "../helpers/customcommands";
 
@@ -4611,10 +4612,42 @@ class HomePage extends BasePage {
   }
 
   async clickshowQuotabilityStatusButton() {
+
     if (await (await commLocator.btnQuotability).isDisplayed())
       await waitAndClick(await commLocator.btnQuotability, "Show Quotability Status button");
+
+    // ahry_28May E2Ecopy Westford_3s_PH_2
+
     else
-      await skiptheStep("showQuotabilityStatusButton not displayed")
+      await markAPITestFailed("Show quotability button not displayed");
+  }
+
+  async addCWareWithPlusIconClick() {
+    /// upgrade amount is 0 then add OPTIONAL AREAS - 
+    // if (await (await commLocator.roomValuesComputed0).isDisplayed) {
+
+    if (await (await commLocator.Bath2TubSurroundsto7AFFIcon).isDisplayed()) {
+
+      await waitAndClick(await commLocator.Bath2TubSurroundsto7AFFIcon, "Bath2TubSurroundsto7AFFIcon");
+      await acceptTheAlert();
+    }
+    if (await (await commLocator.GourmetKitchenBacksplashIcon).isDisplayed()) {
+
+      await waitAndClick(await commLocator.GourmetKitchenBacksplashIcon, "GourmetKitchenBacksplashIcon");
+      await acceptTheAlert();
+
+    }
+
+    if (await (await commLocator.btnIncompleteAreas).isDisplayed())
+      await expectNotToBeDisplayed(await commLocator.btnIncompleteAreas, "IncompleteAreas button");
+    else
+      await markAPITestFailed("Show Incomplete Areas button not displayed");
+
+
+    await reloadPage();
+
+    await pauseBrowser(1000)
+
   }
 
   async selectCommunity(comm) {
@@ -4762,35 +4795,41 @@ class HomePage extends BasePage {
   }
 
   async addgroutandProduct(dt) {
-    try {
-      if (await (await commLocator.quotabilityMessageRed).isDisplayed()) {
+    // try {
+    if (await (await commLocator.quotabilityMessageRed).isDisplayed()) {
 
-        if (await (await commLocator.GatheringKitchenLink).isDisplayed()) {
-          await waitAndClick(await commLocator.GatheringKitchenLink, "GatheringKitchenLink")
-          await this.groutColorApplication('GatheringKitchenLink');
-        }
-
-        if (await (await commLocator.KitchenBacksplashStd).isDisplayed()) {
-          await waitAndClick(await commLocator.KitchenBacksplashStd, "KitchenBacksplash Std link")
-
-          await this.groutColorApplication('KitchenBacksplashStd');
-        }
-
-        if (await (await commLocator.Bath2TubSurroundsto7AFF).isDisplayed()) {
-          await waitAndClick(await commLocator.Bath2TubSurroundsto7AFF, "Bath2TubSurroundsto7AFF Std link")
-
-          await this.groutColorBath2Tub('Bath2TubSurroundsto7AFF');
-        }
-
-        console.log('CWScenrioName', await browser.sharedStore.get('CWScenrioName'))
-        await markTestPassed("CW scenario")
-
-      } else {
-        console.log("quotabilityMessageRed not found");
+      if (await (await commLocator.GatheringKitchenLinkAnc).isClickable()) {
+        await waitAndClick(await commLocator.GatheringKitchenLinkAnc, "GatheringKitchenLink")
+        await this.groutColorApplication('GatheringKitchenLink');
       }
-    } catch (error) {
-      console.error(error);
+
+      if (await (await commLocator.GourmetKitchenBacksplashAnc).isClickable()) {
+        await waitAndClick(await commLocator.GourmetKitchenBacksplashAnc, "GourmetKitchenBacksplash link")
+
+        await this.groutColorApplication('GourmetKitchenBacksplash');
+      }
+
+      if (await (await commLocator.KitchenBacksplashStdAnc).isClickable()) {
+        await waitAndClick(await commLocator.KitchenBacksplashStdAnc, "KitchenBacksplash Std link")
+
+        await this.groutColorApplication('KitchenBacksplashStd');
+      }
+
+      if (await (await commLocator.Bath2TubSurroundsto7AFFAnc).isClickable()) {
+        await waitAndClick(await commLocator.Bath2TubSurroundsto7AFFAnc, "Bath2TubSurroundsto7AFF Std link")
+
+        await this.groutColorBath2Tub('Bath2TubSurroundsto7AFF');
+      }
+
+      console.log('CWScenrioName', await browser.sharedStore.get('CWScenrioName'))
+      await markTestPassed("CW scenario")
+
+    } else {
+      console.log("quotabilityMessageRed not found");
     }
+    // } catch (error) {
+    //   console.error(error);
+    // }
   }
 
   async groutColorBath2Tub(application) {
@@ -4893,7 +4932,7 @@ class HomePage extends BasePage {
   }
 
   async clickCWScenarioLink() {
-    //await pauseBrowser(20000)
+    //await pauseBrowser(30000)
     await waitAndClick(await homeLocators.scenarioListCW, "scenario list Counter & Wall");
 
   }
@@ -5951,7 +5990,11 @@ class HomePage extends BasePage {
     let str = await getSharedStore("productNameReplaced");
 
     if (await getSharedStore("productNameReplaced").indexOf("'") > 0 || await getSharedStore("productStylEditedName").indexOf("'") > 0) { /// if str contain single-qoute char then split the str
+
+      consoleLog("5955L: " + str.substring(0, 10))
       str = await getSharedStore("productNameReplaced").split(" ")
+
+
 
       // if (await getSharedStore("productStylEditedName").indexOf("'") > 0) { /// if str contain single-qoute char then split the str
       editstr = await getSharedStore("productStylEditedName").split(" ")

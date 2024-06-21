@@ -711,11 +711,24 @@ export default {
     // get cssSelectorContains() { return $("a[href*='facebook']") },  // txtcontains attribute
     // get cssSelectorStratwith() { return $("input[name^='prefix']") },  // txt start-with attribute
     // get cssSelectorEndswith() { return $("input[name^='suffix']") },  // txt ends-with attribute
-    get btnQuotability() { return $("#btnQuotability") },
+    get btnQuotability() { return $("#btnQuotability") }, //btnQuotability
+    get btnIncompleteAreas() { return $("#btnIncomplete") }, //btnQuotability
+    
     get GatheringKitchenLink() { return $("//span[@data-bind='text: Name'][normalize-space()='GatheringKitchen']") },
+    get GatheringKitchenLinkAnc() { return $("//span[@data-bind='text: Name'][normalize-space()='GatheringKitchen']/parent::a") },
+   
     get KitchenBacksplashStd() { return $("//span[normalize-space()='Kitchen Backsplash (standard)']") },
+    get KitchenBacksplashStdAnc() { return $("//span[normalize-space()='Kitchen Backsplash (standard)']/parent::a") },
+    
     get Bath2TubSurroundsto7AFF() { return $("//span[@data-bind='text: Name'][normalize-space()='Bath 2 Tub Surrounds to 7 AFF']") },
+    get Bath2TubSurroundsto7AFFAnc() { return $("//span[normalize-space()='Bath 2 Tub Surrounds to 7 AFF']/parent::a") },
+    get Bath2TubSurroundsto7AFFIcon() { return $("//span[normalize-space()='Bath 2 Tub Surrounds to 7 AFF']/preceding-sibling::button") },
 
+    get GourmetKitchenBacksplash() { return $("(//span[normalize-space()='Gourmet Kitchen Backsplash'])[1]") },
+    get GourmetKitchenBacksplashAnc() { return $("(//span[normalize-space()='Gourmet Kitchen Backsplash'])[1]/parent::a") },
+    get GourmetKitchenBacksplashIcon() { return $("//span[normalize-space()='Gourmet Kitchen Backsplash']/preceding-sibling::button") },
+
+    get roomValuesComputed0() { return $("(//span[@data-bind='text: roomValuesComputed'][normalize-space()='$0'])[2]") },
     get quotabilityMessageRed() { return $("//div[@class='row grayed']//ul[@class='quotability-message']//li[1]") },
     get prodColorDD() { return $("(//select[@class='form-control-inline input-sm'])[1]") },
 
@@ -754,17 +767,17 @@ export default {
     //  get CW19Bath2Area1() { return $("(//strong[@data-bind='text: Name'])[2]") },
     // get CW19Bath2Area1() { return $("(//strong[@data-bind='text: Name'])[3]") },
     get CW19Bath2Values_xx() { return ("(//input[@type='text'])[xx]") }, //xx= 2-22, no $ second area 43-60, 84 - 102
-    
+
     get CWEntryExpandIcon() { return $("//span[normalize-space()='1 Entry']/preceding-sibling::span") },
     get CW1EntryExpandAllowancesTextbox() { return $("//tbody/tr/td[2]/div[1]/child::input") },
-    
+
 
     get lnkDSFlooring() { return $("#_ctl0_body_lnk_dc__flooring_selector") },
     get quotesViewBtn() { return $("((//th[normalize-space()='Westford 3s PH 2'])[1]/parent::tr/following-sibling::tr/td/a)[1]") },
     get backButton() { return $("#backButton") },
     get searchIsLoadingDiv() { return $("div[data-bind='visible: IsLoading()']") },
     get inputDescTxtBox() { return $("input[placeholder='Description']") },
-    
+
 
 
 

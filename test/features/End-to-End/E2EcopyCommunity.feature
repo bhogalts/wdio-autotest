@@ -91,7 +91,8 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 
 	## CREATE BUYER
 	@E2E @EEC @copyAction @bvt
-	Scenario Outline: EEC_11_Create_New_Buyer
+	Scenario Outline: EEC_11_Create_a_New_Buyer_on_the_Homesite_Lot
+		## open community details page
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with given attributes in datatable
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName              | BaseHomePrice | BuyerType  | CompleteByDate |
@@ -100,19 +101,22 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 
 	## CREATE Flooring_Design_Scenario
 	@E2E @EEC @copyAction @bvt
-	Scenario Outline: EEC_12_Create_Flooring_Design_Scenario
-		Given Flooring Design Scenario page is open for the Buyer
+	Scenario Outline: EEC_12_Create_a_New_Flooring_Design_Scenario_For_the_Buyer
+		## open buyer info page
+		Given Flooring Design Scenario page is opened for the Buyer
 		When a new flooring design scenario is created with given attributes in datatable
 			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio | createOptionalRooms |
 			| AutoTstReactivateQt | Flr_DS               | ds notes testing comments 122 | true                | false               |
 
-	## CREATE CW Design Scenario 
-	@E2E @EEC @copyAction @bvt
-	Scenario Outline: EEC_13_Create_New_Counter_&_Wall_Design_Scenario
+	## CREATE CW Design Scenario
+	@E2E @EEC @copyAction @bvt @wip1
+	Scenario Outline: EEC_13_Create_New_Counter_&_Wall_Design_Scenario_and_Create_Quote_for_the_Buyer
+		## open buyer info page
 		When Counter & Wall link under Design Center is open for a new Scenario
 		Then New Counter & Wall Design scenario is created with the following attributes in datatable
 			| scenario_Name | designer_name | effective_Date | is_Active_Scenario |
 			| CW_DS         | Keelea Krear  | current date   | true               |
+		When one of the expected areas is added to the design using the plus sign the Incomplete Area button appears and reload the page
 		When the Show Quotability Status button is clicked in the CW Scenario Overview page
 		Then A grout product and products for all required takeOffs are added and saved in the details page for each of the WT areas listed in datatable
 			# not used iin the test step

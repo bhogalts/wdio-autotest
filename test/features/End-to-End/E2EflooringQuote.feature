@@ -27,8 +27,8 @@ Feature: HDS Flooring End-to-End Test-Suite
 		# Given <community_name> community info page is opened and Standard Setups menu link is clicked
 		Then Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'
 	# Examples:
-	# 	| community_name               |
-	# 	| ccx_E2Efloor autotest 240229 |
+	# 	| community_name         |
+	# 	| cuz_E2Eflooring 240619 |
 
 	### Add Flooring Standard Products
 	@E2E @EE02 @bvt @wip
@@ -37,7 +37,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		#Given to avoid 'No Default Standard Edge Type Has Been Set' warning, set standard for default edge type for the community
 		When Flooring products with the given attributes in datatable are added as standards
 			| ProdCategory          | NSISellPrice | SellPrice |
-			| Carpet                | 6.05         | 6.25      |
+			| Carpet                | 6.00         | 6.25      |
 			| Tile Square/Geometric | 2.10         | 2.20      |
 		When A pad product with the given attributes in datatable is added as a standard
 			| ProdCategory | BackOut_Price |
@@ -46,8 +46,8 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Save the Standard Products to the community
 		Then Community Flooring Group Setup Page under Communities is opened and Saved
 		Examples:
-			| community_name         |
-			| tem_E2Eflooring 240416 |
+			| community_name                |
+			| ajyComm apitest CRN240613_320 |
 
 	# CREATE FLOORPLAN and CREATE ROOMS : Community Management > Floor Plans
 	@E2E @EE03 @bvt @wip
@@ -59,45 +59,49 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| 2023          | FP_             | 2400          |
 		When Rooms button is clicked and given attributes in datatable are added to the floor plan
 			| Rooom_Name | Sqr_Footage |
-			| Bedroom    | 500         |
-			| Kitchen    | 400         |
-			| MasterBR   | 600         |
-			| Bathroom   | 200         |
-			| Livingroom | 800         |
+			| Bedroom    | 600         |
+			| Kitchen    | 360         |
+			| MasterBR   | 720         |
+			| Bathroom   | 240         |
+			| Livingroom | 480         |
+		# | Bathroom B1 | 240         |
+
 		When optional rooms for Bathroom and livingroom is selected using checkboxes
 		Then The Flooring Rooms page is Saved
 		Examples:
-			| dummy_Community_Id |
-			| 5355               |
+			| dummy_Community_Id | community_name                |
+			| 5536               | ajyComm apitest CRN240613_320 |
 
+	#### takeOff_Amount = SF/width
 	## Create Flooring TakeOffs
-	@E2E @EE04 @bvt @wip1
-	Scenario Outline: EE05_Create_Flooring_TakeOffs_Add_Alternate_rooms
+	@E2E @EE04 @bvt @wip
+	Scenario Outline: EE05_Create_Flooring_TakeOffs_and_Add_Alternate_Rooms
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		Then Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms
 			| Rooms      | Prod_Category         | Stnd_Width | takeOff_Amount |
-			| WHC        | Carpet                | 12'        | 1300           |
-			| Bathroom   | Carpet                | -          | 1000           |
-			| Bedroom    | Carpet                | -          | 1000           |
-			| Kitchen    | Carpet                | -          | 1100           |
-			| MasterBR   | Carpet                | -          | 1100           |
-			| Livingroom | Tile Square/Geometric | -          | 1200           |
+			| WHC        | Carpet                | 12'        |                |
+			| Bedroom    | Carpet                | -          | 50             |
+			| Kitchen    | Carpet                | -          | 30             |
+			| MasterBR   | Carpet                | -          | 60             |
+			| Bathroom   | Carpet                | -          | 20             |
+			| Livingroom | Tile Square/Geometric | -          | 40             |
+		# | Bathroom B1 | Carpet                | -          | 20             |
 		When Alternate rooms are added to the floor plans
 		Then Product Control by Area for floor plan is saved for the TakeOffs
 		Examples:
 			| dummy_Community_Id |
-			| 5355               |
+			| 5536               |
 
 	@E2E @EE05 @bvt
 	Scenario Outline: EE06_Floor_Plan_With_Alternate_Room_Configurations
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		#When Alternate rooms are added to the floor plans
 		When Alternate Room Configurations clicked and configure the Non Standard Room
-		When the Configured Room from bedroom to GuestRoom named "AltRoomTest"
+		When make alternate room configuration for bedroom to GuestRoom named "AltRoomTest"
 		Then verified the Configured Room "AltRoomTest" on the Alternate Room Configurations page
 		Examples:
 			| dummy_Community_Id |
-			| 3876               |
+			| 5536               |
 
 	## CW not a part of this test- Tarina
 	# @E2E @EE06
@@ -154,10 +158,10 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| 3854               |
 	#### CORNEAL | CARIBBEAN BLUE || 200658 | 208483
 	## CREATE Flooring Design scenrio
-	@E2E @EE09 @bvt @wip
+	@E2E @EE09 @bvt @wip1
 	Scenario Outline: EE11_Create_New_Flooring_Design_Scenario_For_The_Buyer
 		# Given Open the buyer details page of the Buyer Id 200658
-		Given Flooring Design Scenario page is open for the Buyer
+		Given Flooring Design Scenario page is opened for the Buyer
 		When a new flooring design scenario is created with optional and alternate rooms with given attributes in datatable
 			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio | createOptionalRooms |
 			| AutoTstReactivateQt | Flr dScenario        | ds notes testing comments 122 | true                | true                |

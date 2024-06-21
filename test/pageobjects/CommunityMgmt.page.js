@@ -942,6 +942,7 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.commServiceOfferTab, "Community ServiceOffer Tab")
         //  await waitAndClick(await this.CWSelectDD, 'C&W services dropdown')
         await selectByTxt(await this.CWSelectDD, 'Required')
+
     }
     async contactSetup(designName) {
         await waitAndClick(await this.contactSetupTab, "contactSetupTab");
@@ -1050,8 +1051,8 @@ class CommunityMgmt extends BasePage {
     }
 
     async openCommunityEditPage(commName = "AutoTest") {
-        
-        //await setSharedStore('CommunityName', "iup_E2Eflooring 240409");  // temp .. to test only
+
+        // await setSharedStore('CommunityName', "cuz_E2Eflooring 240619");  // temp .. to test only
 
         let comm = await getSharedStore('CommunityName');
         //console.log("openCommunityEditPage -- com ------------- :  " + comm)
@@ -1066,7 +1067,7 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await commLocators.standardsSetupLink, "StandardsSetup link")
         const text = await getTextOfElement(await this.commContenth2)
 
-         await expectToContainText(text, comm)
+        await expectToContainText(text, comm)
     }
 
     async standardSetup(prodtable) {
@@ -1151,7 +1152,7 @@ class CommunityMgmt extends BasePage {
 
         await waitAndClick(await this.applyProductstoRoomsBtn, "applyProductstoRoomsBtn")
         await waitAndClick(await this.carpetProductsChkBx)
-        await waitAndClick(await this.tilesProductsChkBx, "tilesProductsChkBx")
+        // await waitAndClick(await this.tilesProductsChkBx, "tilesProductsChkBx")
 
         await waitAndClick(await this.allroomsChkBx, "allroomsChkBx")
         //Aplly and Close click
@@ -1238,8 +1239,8 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
         await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
 
-        await sendKeys(this.altRoormSFtb5, "500", "SF value")
-        await sendKeys(this.altRoormCpttx5, "500", "Carpet value")
+        await sendKeys(this.altRoormSFtb5, "480", "SF value")
+        await sendKeys(this.altRoormCpttx5, "40", "Carpet value")
 
         await pauseBrowser(250)
 
@@ -1252,8 +1253,8 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
         await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
 
-        await sendKeys(this.altRoormSFtb6, "300", "SF value")
-        await sendKeys(this.altRoormCpttx6, "300", "Carpet value")
+        await sendKeys(this.altRoormSFtb6, "420", "SF value")
+        await sendKeys(this.altRoormCpttx6, "35", "Carpet value")
         await pauseBrowser(250)
         ///// hall
         await sendKeys(await this.altRoomtxtbx7, "hall", "alt hall");
@@ -1264,8 +1265,8 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
         await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
 
-        await sendKeys(this.altRoormSFtb7, "500", "SF value")
-        await sendKeys(this.altRoormCpttx7, "500", "Carpet value")
+        await sendKeys(this.altRoormSFtb7, "540", "SF value")
+        await sendKeys(this.altRoormCpttx7, "45", "Carpet value")
 
         // Save the data
         await waitForDisappear(await this.LoadingGif);
@@ -1639,7 +1640,7 @@ class CommunityMgmt extends BasePage {
             const dsTitle = await getTextOfElement(await this.h2DSTitle)
             let rows = dt.hashes();
 
-            if (await isElmDisplayed(await this.dsRedColorLbl)) {
+            if (await isElmDisplayed(await this.dsRedColorLbl) && await isElmDisplayed(await this.dsWHCLink)) {
                 console.log("addDSColorGrout", 'whc')
                 await waitAndClick(await this.dsWHCLink, "Whole House Carpet link");
                 //await selectByTxt(await this.selectColorDd, rows[0].color, "WHC Color dropdown"); // color :  CORNMEAL
@@ -1652,7 +1653,7 @@ class CommunityMgmt extends BasePage {
                 await this.newDesignScenario(dsTitle)
 
             }
-            if (await isElmDisplayed(await this.dsRedColorLbl)) {
+            if (await isElmDisplayed(await this.dsRedColorLbl) && await isElmDisplayed((await this.dsGuestroomLink))) {
                 console.log("addDSColorGrout", 'guestrm')
                 await waitAndClick(await this.dsGuestroomLink, "Guestroom link");
                 await selectBytheIndex(await this.selectColorDd, rows[0].colorIndex, "Guestroom Color dropdown"); // color: CARIBBEAN BLUE
@@ -1906,7 +1907,7 @@ class CommunityMgmt extends BasePage {
     async clickCreateQuoteBtn(cwQuote = false) {
         try {
             //console.log(await getSharedStore('roomValuesComputedTotal'))
-            if (await (await homeLocators.btnCreateQuote).isDisplayed()) {
+            if ( await (await homeLocators.btnCreateQuote).isDisplayed() && await (await commLocators.roomValuesComputed0).isDisplayed) {
                 await waitAndClick(await homeLocators.btnCreateQuote, "CreateQuote button");
                 await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
 

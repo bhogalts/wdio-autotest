@@ -865,7 +865,7 @@ module.exports = {
     },
 
     reloadPage: async function () {
-        await browser.reload();
+        await browser.refresh();
     },
 
     waitForDisplay: async function (element, elementLabel = "webelement") {

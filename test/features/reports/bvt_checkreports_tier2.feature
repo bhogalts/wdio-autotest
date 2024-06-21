@@ -89,7 +89,7 @@
 # 	And Product Control for floor plan number 1234 is saved by Area for the TakeOff
 #    And the new room for floor plan number 1234 are set with Alternate Room Configurations
 #   And Alternate Room Configurations clicked and configure the NonStandard Room
-#   And the Configured Room from bedroom to GuestRoom named AltRoomTest
+#   And make alternate room configuration for bedroom to GuestRoom named AltRoomTest
 #    And verified the Configured Room on the Alternate Room Configurations page
 #   And Counter and Wall Strucutre rooms for floor plan number 1234 are added with the following specifications Second
 # 	 | Room_Name | Room_Type | Area_Name    | Area_Type | Stnd_Pattern | Alt_Area_type |

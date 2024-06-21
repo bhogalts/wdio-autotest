@@ -10,7 +10,7 @@ Feature: HDS-APIs Test Suite on QA env
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN240509_645                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
-    # Given I am logged in to HDS as a Admin
+        Given I am logged in to HDS as a Admin
 
     @api @uatapi @Community @Community @wip
     Scenario Outline: API_02_Create_a_community_using_hds-api

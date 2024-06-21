@@ -546,7 +546,8 @@ class AxiosAPI {
          }
       };
 
-      let response = await axios.post(envUrl.ssoUrl, {},
+
+      let response = await axios.post(envUrl.uat_oauth2_URL, {},
          callConfig
       )
       // .then(function (response) {
