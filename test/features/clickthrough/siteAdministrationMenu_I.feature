@@ -130,9 +130,9 @@ Feature: HDS Site Administration_I Test-Suite
 		And Fireplaces Area Type is selected
 		And the <button> is clicked for a randomly selected Pattern in the Patterns list page
 		When the hide link is clicked in the modal displayed in the site-level <pattern> page
-		Then the pattern image in <pattern> modal is not displayed
+		Then the pattern image is not displayed in <pattern> modal
 		When the show link is clicked in the modal displayed in the site-level <pattern> page
-		Then the pattern image in <pattern> modal is displayed
+		Then the pattern image is displayed in <pattern> modal
 		And close <button> Modal with click
 		Examples:
 			| button  | pattern         |

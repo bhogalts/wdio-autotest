@@ -249,14 +249,14 @@ When(/^the hide link is clicked in the modal displayed in the site-level (.+) pa
     await HomePage.clickingOnHideLinkInPatternModal(pattern);
 })
 
-Then(/^the pattern image in (.+) modal is not displayed$/, async function (pattern) {
+Then(/^the pattern image is not displayed in (.+) modal$/, async function (pattern) {
     await HomePage.validatePatternImgIsNotDisplayed(pattern);
 })
 
 When(/^the show link is clicked in the modal displayed in the site-level (.+) page$/, async function (pattern) {
     await HomePage.clickingOnShowLinkInPatternModal(pattern);
 })
-Then(/^the pattern image in (.+) modal is displayed$/, async function (pattern) {
+Then(/^the pattern image is displayed in (.+) modal$/, async function (pattern) {
     await HomePage.validatePatternImgIsDisplayed(pattern);
 })
 

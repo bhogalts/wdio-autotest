@@ -4639,12 +4639,11 @@ class HomePage extends BasePage {
     }
 
     if (await (await commLocator.btnIncompleteAreas).isDisplayed())
-      await expectNotToBeDisplayed(await commLocator.btnIncompleteAreas, "IncompleteAreas button");
+      await expectToBeDisplayed(await commLocator.btnIncompleteAreas, "IncompleteAreas button");
     else
       await markAPITestFailed("Show Incomplete Areas button not displayed");
 
-
-    await reloadPage();
+    await reloadPage(); // to show quotatbility button
 
     await pauseBrowser(1000)
 
@@ -4857,11 +4856,13 @@ class HomePage extends BasePage {
 
   async groutColorApplication(application) {
 
+    //consoleLog("groutColorApplication: " + application)
+
     await pauseBrowser(1000);
     await waitForDisappear(await homeLocators.LoadingGif);
-    await waitAndClick(await commLocator.searchTrimBtn, "searchTrim button");
+    await waitAndClick(await commLocator.searchTrimBtn, "search Trim button");
 
-    await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
+    await waitAndClick(await commLocator.searchProductsBtn, "search button for Trim in Modal");
     await waitForDisappear(await commLocator.searchLoadingDiv);
 
     await pauseBrowser(2500) // reqd
@@ -4879,9 +4880,9 @@ class HomePage extends BasePage {
     if (await (await commLocator.prodColorDD).isDisplayed())
       await selectBytheIndex((await commLocator.prodColorDD), 1)
 
-    await waitAndClick(await commLocator.searchZoneBtn, "searchTrim button");
+    await waitAndClick(await commLocator.searchZoneBtn, "search Trim button");
 
-    await waitAndClick(await commLocator.searchProductsBtn, "searchTrim button in Modal");
+    await waitAndClick(await commLocator.searchProductsBtn, "search Trim button in Modal");
     await waitForDisappear(await commLocator.searchLoadingDiv);
 
     await pauseBrowser(1000);
@@ -4889,16 +4890,21 @@ class HomePage extends BasePage {
     if (await (await commLocator.product7RdBtn).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 4 }))
       await waitAndClick(await commLocator.product7RdBtn, "select product in Modal");
 
+
+    //consoleLog("await getValueOfElement(await commLocator.product7Select) " + await getValueOfElement(await commLocator.product7Select))
+    // if (await getTextOfElement(await commLocator.product7Select) == "Select Color..") {
+    await selectBytheIndex(await commLocator.product7Select, 1, 'select first color from the dropdown') /// no exeption if color dropdown index is not availavle
+    // }
+
     if ((await commLocator.buttonApplySearch).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 4 }))
       await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch");
 
     await this.selectGroutColor();
 
     if (await (await commLocator.trimInchesTxt).isDisplayed())
-      await sendKeys(await commLocator.trimInchesTxt, "6", "trimInches value");
-
+      await sendKeys(await commLocator.trimInchesTxt, "6", "trimInches value 6");
     else
-      await sendKeys(await commLocator.trimInches2Txt, "12", "trimInches value");
+      await sendKeys(await commLocator.trimInches2Txt, "12", "trimInches value 12");
 
     await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
 

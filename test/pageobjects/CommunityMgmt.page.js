@@ -1907,7 +1907,7 @@ class CommunityMgmt extends BasePage {
     async clickCreateQuoteBtn(cwQuote = false) {
         try {
             //console.log(await getSharedStore('roomValuesComputedTotal'))
-            if ( await (await homeLocators.btnCreateQuote).isDisplayed() && await (await commLocators.roomValuesComputed0).isDisplayed) {
+            if (await (await homeLocators.btnCreateQuote).isDisplayed()) {
                 await waitAndClick(await homeLocators.btnCreateQuote, "CreateQuote button");
                 await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
 

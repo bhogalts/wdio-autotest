@@ -44,19 +44,19 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| Pad          | 1.50          |
 		#When EdgeType_Tab is clicked and 1-4inch Round edge_type option is selected
 		Then Save the Standard Products to the community
+		### Flooring Group Setup
 		Then Community Flooring Group Setup Page under Communities is opened and Saved
 		Examples:
-			| community_name                |
-			| ajyComm apitest CRN240613_320 |
+			| community_name         |
+			| zuu_E2Eflooring 240624 |
 
 	# CREATE FLOORPLAN and CREATE ROOMS : Community Management > Floor Plans
 	@E2E @EE03 @bvt @wip
 	Scenario Outline: EE04_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms
-		# Given Communities page is opened and Standard Setups menu link is clicked
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When New floor plan for the community is created and Save with the given attributes in datatable
 			| Floor_Plan_No | Floor_Plan_Name | Floor_Plan_SF |
-			| 2023          | FP_             | 2400          |
+			| 2024          | FP_             | 2400          |
 		When Rooms button is clicked and given attributes in datatable are added to the floor plan
 			| Rooom_Name | Sqr_Footage |
 			| Bedroom    | 600         |
@@ -69,17 +69,17 @@ Feature: HDS Flooring End-to-End Test-Suite
 		When optional rooms for Bathroom and livingroom is selected using checkboxes
 		Then The Flooring Rooms page is Saved
 		Examples:
-			| dummy_Community_Id | community_name                |
-			| 5536               | ajyComm apitest CRN240613_320 |
+			| dummy_Community_Id | community_name         |
+			| 5561               | zuu_E2Eflooring 240624 |
 
 	#### takeOff_Amount = SF/width
 	## Create Flooring TakeOffs
-	@E2E @EE04 @bvt @wip
+	@E2E @EE04 @bvt @wip1
 	Scenario Outline: EE05_Create_Flooring_TakeOffs_and_Add_Alternate_Rooms
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		Then Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms
 			| Rooms      | Prod_Category         | Stnd_Width | takeOff_Amount |
-			| WHC        | Carpet                | 12'        |                |
+			| WHC        | Carpet                | 12'        | 140            |
 			| Bedroom    | Carpet                | -          | 50             |
 			| Kitchen    | Carpet                | -          | 30             |
 			| MasterBR   | Carpet                | -          | 60             |
@@ -90,7 +90,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Product Control by Area for floor plan is saved for the TakeOffs
 		Examples:
 			| dummy_Community_Id |
-			| 5536               |
+			| 5561               |
 
 	@E2E @EE05 @bvt
 	Scenario Outline: EE06_Floor_Plan_With_Alternate_Room_Configurations
@@ -152,13 +152,13 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with given attributes in datatable
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName | BaseHomePrice | BuyerType  | CompleteByDate |
-			| auto       | Byr       | --           | --             | plan89   | 400000        | Home Buyer | 10/11/2023     |
+			| auto       | Byr       | --           | --             | plan89   | 400000        | Home Buyer | 10/11/2024     |
 		Examples:
 			| dummy_Community_Id |
 			| 3854               |
 	#### CORNEAL | CARIBBEAN BLUE || 200658 | 208483
 	## CREATE Flooring Design scenrio
-	@E2E @EE09 @bvt @wip1
+	@E2E @EE09 @bvt @wip
 	Scenario Outline: EE11_Create_New_Flooring_Design_Scenario_For_The_Buyer
 		# Given Open the buyer details page of the Buyer Id 200658
 		Given Flooring Design Scenario page is opened for the Buyer

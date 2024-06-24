@@ -747,7 +747,9 @@ export default {
     get product2RdBtn() { return $("(//input[@name='optSearchRadio'])[7]") },  /// [2]
     get productColor9dd() { return $("(//select[@class='form-control-inline input-sm'])[9]") },
     get product7RdBtn() { return $("(//input[@name='optSearchRadio'])[3]") },
-    get searchLoadingDiv() { return $("div[id='modalDetailSearch'] div[class='search-loading']") },
+    get product7Select() { return $("(//select[@class='form-control-inline input-sm'])[5]") },
+    
+    get searchLoadingDiv() { return $("div[id='modalDetailSearch'] div[class='search-loading']") }, /// div[id='modalDetailSearch'] span[class='glyphicon glyphicon-refresh glyphicon-refresh-animate']
     get buttonApplySearch() { return $("//button[@id='buttonApplySearch']//span[@class='glyphicon glyphicon-ok']") },
     get SC_overviewLink() { return $("#_ctl0_body_lnk_overview") },
     get trimInchesTxt() { return $("(//input[@placeholder='inches'])[1]") },
