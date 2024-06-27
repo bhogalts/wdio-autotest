@@ -248,11 +248,17 @@ Given(/^the (.+) is clicked for a randomly selected Pattern in the Patterns list
 When(/^the hide link is clicked in the modal displayed in the site-level (.+) page$/, async function (pattern) {
     await HomePage.clickingOnHideLinkInPatternModal(pattern);
 })
+When(/^the hide link is clicked in the (.+) modal$/, async function (pattern) {
+    await HomePage.clickingOnHideLinkInPatternModal(pattern);
+})
 
 Then(/^the pattern image is not displayed in (.+) modal$/, async function (pattern) {
     await HomePage.validatePatternImgIsNotDisplayed(pattern);
 })
 
+When(/^the show link is clicked in the (.+) modal$/, async function (pattern) {
+    await HomePage.clickingOnShowLinkInPatternModal(pattern);
+})
 When(/^the show link is clicked in the modal displayed in the site-level (.+) page$/, async function (pattern) {
     await HomePage.clickingOnShowLinkInPatternModal(pattern);
 })

@@ -9,12 +9,13 @@ export default class appData {
         if (process.env.ENV)
             return process.env.ENV.trim()
         else
-            //// QA, UAT, DMH,HDSJAVA,HDSJAVAUAT
+            //// QA, UAT, DMH, HDSJAVA, HDSJAVAUAT
             // return process.env.ENV = "QA"
             return process.env.ENV = "DMH"
-        //return process.env.ENV = "UAT"
-        //return process.env.ENV = "HDSJAVAUAT"
-        //return process.env.ENV = "HDSJAVADEV"
+            // return process.env.ENV = "UAT"
+            //return process.env.ENV = "HDSJAVADEV"
+            // return process.env.ENV = "HDSJAVAUAT"
+            //return process.env.ENV = "STAGING"
 
     }
 
@@ -26,8 +27,10 @@ export default class appData {
             return {
                 HDS_QA_PageTitle: titleJsonData["HDS_QA_PageTitle"]
             }
-        } else {
+        } else if (env === 'DMH') {
             return titleJsonData["HDS_DMH_UAT_PageTitle"]
+        } else if (env === 'STAGING') {
+            return titleJsonData["HDS_STAGING_PageTitle"]
         }
     }
 
@@ -40,11 +43,17 @@ export default class appData {
                 HDS_QA_Subscriber: subsJsonData["HDS_QA_Subscriber"]
             }
         }
+        if (env === 'STAGING') {
+            return {
+                HDS_DMH_UAT_Subscriber: subsJsonData["HDS_STAGING_Subscriber"]
+            }
+        }
         if (env === 'DMH') {
             return {
                 HDS_DMH_UAT_Subscriber: subsJsonData["HDS_DMH_UAT_Subscriber"]
             }
         }
+
         if (env === 'HDSJAVADEV') {
             return {
                 HDS_DMH_UAT_Subscriber: subsJsonData["HDS_QAMAINT_Subscriber"]
@@ -55,6 +64,7 @@ export default class appData {
                 HDS_DMH_UAT_Subscriber: subsJsonData["HDS_DMH_UAT_Subscriber"]
             }
         }
+
     }
 
     getUrl() {
@@ -69,11 +79,18 @@ export default class appData {
                 apiBaseUrl: jsonData["QA_API"]
             }
         }
+        if (env === 'STAGING') {
+            return {
+                hdsBaseUrl: jsonData[env],
+                apiBaseUrl: ""  /// no api configured on staging
+            }
+        }
         else if (env === 'UAT') {
             return {
                 hdsBaseUrl: jsonData[env],
                 apiBaseUrl: jsonData["UAT_API"],
-                ssoUrl: jsonData["SSO_URL"]
+                ssoUrl: jsonData["SSO_URL"],
+                uat_oauth2_URL: jsonData["uat_oauth2_URL"]
             }
         } else if (env === 'DMH') {
             return {

@@ -114,34 +114,40 @@ Feature: HDS Site Administration_I Test-Suite
 		Then the pattern editor Modal is displayed in the site-level patterns list page
 		And Close "EditPattern" Modal
 
-	# this scenerio covered in @tc:SA_2073
-	# @tc:2072 @clickthrough @bvt @siteAdmin
-	# Scenario: SA_I_14_Verify_Site_Admin_Patterns_Copy_button
-	# 	# Given HDS Home page is displayed
-	# 	Given Patterns link under Site Administration Menu is clicked
-	# 	And Area Type Selected
-	# 	When the Copy button is clicked for a randomly selected Pattern in the site-level Patterns list page
-	# 	Then the Copy Pattern Modal is displayed in the site-level patterns list page
-
-	@tc:SA_2073 @clickthrough @bvt @siteAdmin
-	Scenario Outline: SA_I_15_Verify_Site_Admin_Patterns_Modals(3)_Hide_Image
+	@tc:SA_2073 @clickthrough @bvt @siteAdmin1
+	Scenario Outline: SA_I_14_Verify_Site_Admin_Patterns_Modals(2)_Hide_Image
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		And Fireplaces Area Type is selected
 		And the <button> is clicked for a randomly selected Pattern in the Patterns list page
-		When the hide link is clicked in the modal displayed in the site-level <pattern> page
+		When the hide link is clicked in the <pattern> modal
 		Then the pattern image is not displayed in <pattern> modal
-		When the show link is clicked in the modal displayed in the site-level <pattern> page
+		When the show link is clicked in the <pattern> modal
 		Then the pattern image is displayed in <pattern> modal
 		And close <button> Modal with click
 		Examples:
 			| button  | pattern         |
-			| Copy    | Copy_Pattern    |
 			| Edit    | Edit_Pattern    |
 			| Disable | Disable_Pattern |
 
+	@tc:SA_2073 @clickthrough @bvt @siteAdmin1
+	Scenario Outline: SA_I_15_Verify_Site_Admin_Copy_Patterns_Modal_Hide_Image
+		# Given HDS Home page is displayed
+		Given Patterns link under Site Administration Menu is clicked
+		And Fireplaces Area Type is selected
+		And the <button> is clicked for a randomly selected Pattern in the Patterns list page
+		# When the hide link is clicked in the <pattern> modal
+		When the hide link is clicked in the <pattern> modal
+		Then the pattern image is not displayed in <pattern> modal
+		When the show link is clicked in the <pattern> modal
+		Then the pattern image is displayed in <pattern> modal
+		And close <button> Modal with click
+		Examples:
+			| button | pattern      |
+			| Copy   | Copy_Pattern |
+
 	@tc:2074 @clickthrough @siteAdmin @bvt
-	Scenario: SA_I_16_Verify_Site_Admin_Patterns_Edit_uploadNew Image
+	Scenario: SA_I_16_Verify_Site_Admin_Patterns_Edit_UploadNew_Image
 		# Given HDS Home page is displayed
 		Given Patterns link under Site Administration Menu is clicked
 		And Fireplaces Area Type is selected

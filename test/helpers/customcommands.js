@@ -508,19 +508,26 @@ module.exports = {
         }
     },
 
+    expectToBeGreaterThanZero: async function (val, str) {
+        try {
+            chaiExpect(val).to.be.greaterThan(0)
+            allureReporter.addStep(val + " displayed for " + str, await getScreenshot(), 'passed');
+        } catch (error) {
+            allureReporter.addStep('value not greater than zero' + error, "", 'failed');
+            throw new ElementNotFoundError('error: ' + error.message)
+        }
+    },
+
     expectToBeEmpty: async function (element, elementLabel) {
         try {
-
             chaiExpect(element).to.be.empty
-
             allureReporter.addStep(elementLabel + ' is empty', await getScreenshot(), 'passed');
         } catch (error) {
-            allureReporter.addStep(elementLabel + ' is not empty - error: ' + error, await getScreenshot(), 'failed');
+            allureReporter.addStep(elementLabel + ' is not empty - error: ' + error, "", 'failed');
             throw new ElementNotFoundError('error: ' + error.message)
 
         }
     },
-
     expectToBeNotEmpty: async function (element, elementLabel) {
         try {
 

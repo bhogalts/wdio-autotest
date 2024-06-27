@@ -82,6 +82,10 @@ Then(/^Adjustments are applied with reason to the room$/, async function () {
   await communityMgmtPage.addAdjustments()
 });
 
+Then(/^an Adjustment of (.+) is applied with a reason of (.+) to the room$/, async function (amt, reason) {
+  await communityMgmtPage.addAdjustments(amt, reason)
+});
+
 Then(/^Additional Items on the Design Scenario page is confirmed$/, async function () {
   await communityMgmtPage.validateAddlItemsBlock()
 });

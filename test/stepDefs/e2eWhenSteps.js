@@ -97,6 +97,9 @@ When(/^the Add New Adjustment button is clicked in the Adjustments tab in floori
   await communityMgmtPage.openAddjustmentsTab();
 })
 
+When(/^Additional items with price (.+) added to the flooring room editor page$/, async function (price) {
+  await communityMgmtPage.addAddlItems(price)
+});
 When(/^Additional items have been added to the flooring room editor page$/, async function () {
   await communityMgmtPage.addAddlItems()
 });

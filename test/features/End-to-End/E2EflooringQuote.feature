@@ -74,7 +74,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	#### takeOff_Amount = SF/width
 	## Create Flooring TakeOffs
-	@E2E @EE04 @bvt @wip1
+	@E2E @EE04 @bvt @wip
 	Scenario Outline: EE05_Create_Flooring_TakeOffs_and_Add_Alternate_Rooms
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		Then Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms
@@ -174,17 +174,15 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| 3854               |
 
 	# #if no value passed to color and grout-->they are picked randomly
-	##Given the Add New Item button is clicked in the Additional Items tab of the flooring room editor page
-	##Then the Additional Items Editor field is displayed in the flooring room editor page
 	@E2E @EE10 @bvt @wip
-	Scenario Outline: EE12_Add_Additional_Items_And_Adjustments_Added_To_Flooring_Room_Editor_Page
-		When Additional items have been added to the flooring room editor page
+	Scenario Outline: EE12_Add_Additional_Items_Added_To_Flooring_Room_Editor_Page
+		When Additional items with price 250 added to the flooring room editor page
 		Then Additional Items on the Design Scenario page is confirmed
 
-	@E2E @EE11 @bvt @wip
-	Scenario Outline: EE13_Apply_Adjustments_to_The_Rooms
+	@E2E @EE11 @bvt @wip1
+	Scenario Outline: EE13_Apply_Adjustments_to_The_Room_With_a_Reason
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
-		Then Adjustments are applied with reason to the room
+		Then an Adjustment of -350 is applied with a reason of Builder Discount to the room
 
 	@E2E @EE12 @bvt @wip
 	Scenario Outline: EE14_Validate_View_Quote_Report_Entries_For_The_Design_Scenario

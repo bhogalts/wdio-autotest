@@ -102,6 +102,9 @@ export default {
     get tabcommunitysetup() {
         return $("//a[@id='tabcommunitysetup']");
     },
+    // get selectedDDAdjReason() {
+    //     return $("select[id='_ctl0_body_ddlAdjReason'] option[selected='selected']")
+    // },
     //span[normalize-space()='Appliances']/preceding::input[@type="checkbox"]
     get LoadingGif() { return $("div[class='modal-header'] h3"); },
 
@@ -713,13 +716,13 @@ export default {
     // get cssSelectorEndswith() { return $("input[name^='suffix']") },  // txt ends-with attribute
     get btnQuotability() { return $("#btnQuotability") }, //btnQuotability
     get btnIncompleteAreas() { return $("#btnIncomplete") }, //btnQuotability
-    
+
     get GatheringKitchenLink() { return $("//span[@data-bind='text: Name'][normalize-space()='GatheringKitchen']") },
     get GatheringKitchenLinkAnc() { return $("//span[@data-bind='text: Name'][normalize-space()='GatheringKitchen']/parent::a") },
-   
+
     get KitchenBacksplashStd() { return $("//span[normalize-space()='Kitchen Backsplash (standard)']") },
     get KitchenBacksplashStdAnc() { return $("//span[normalize-space()='Kitchen Backsplash (standard)']/parent::a") },
-    
+
     get Bath2TubSurroundsto7AFF() { return $("//span[@data-bind='text: Name'][normalize-space()='Bath 2 Tub Surrounds to 7 AFF']") },
     get Bath2TubSurroundsto7AFFAnc() { return $("//span[normalize-space()='Bath 2 Tub Surrounds to 7 AFF']/parent::a") },
     get Bath2TubSurroundsto7AFFIcon() { return $("//span[normalize-space()='Bath 2 Tub Surrounds to 7 AFF']/preceding-sibling::button") },
@@ -748,7 +751,7 @@ export default {
     get productColor9dd() { return $("(//select[@class='form-control-inline input-sm'])[9]") },
     get product7RdBtn() { return $("(//input[@name='optSearchRadio'])[3]") },
     get product7Select() { return $("(//select[@class='form-control-inline input-sm'])[5]") },
-    
+
     get searchLoadingDiv() { return $("div[id='modalDetailSearch'] div[class='search-loading']") }, /// div[id='modalDetailSearch'] span[class='glyphicon glyphicon-refresh glyphicon-refresh-animate']
     get buttonApplySearch() { return $("//button[@id='buttonApplySearch']//span[@class='glyphicon glyphicon-ok']") },
     get SC_overviewLink() { return $("#_ctl0_body_lnk_overview") },

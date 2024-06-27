@@ -350,8 +350,9 @@ class HomePage extends BasePage {
   }
 
   get hideCopyImagediv() {
-    return $("(//div[@class='well well-sm no-bottom-margin'])[10]");
+    return $("//div[@id='copyPatternModal']//img[@title='Fireplace Face Frame']");
   }
+
   get hideCopyImage() {
     return $("//div[@class='modal in']//img")
     //return $("(//div[@class='well well-sm no-bottom-margin'])[10]/img");
@@ -2117,6 +2118,7 @@ class HomePage extends BasePage {
     if (pattern == "Edit_Pattern") {
       await expectToBeDisplayed(await this.hideEditImage, "Edit_Pattern image");
     } else if (pattern == "Copy_Pattern") {
+      await pauseBrowser(2000)
       await expectToBeDisplayed(await this.hideCopyImage, "Copy_Pattern image");
     } else if (pattern == "Disable_Pattern") {
       await expectToBeDisplayed(await homeLocators.hideDisableImage, "Disable_Pattern image");
@@ -5083,7 +5085,7 @@ class HomePage extends BasePage {
     if (await (await homeLocators.LoadingGif).isDisplayed())
       await waitForDisappear(await homeLocators.LoadingGif)
 
-    if (((process.env.ENV).trim() == "DMH")) {
+    if (((process.env.ENV).trim() == "DMH" || (process.env.ENV).trim() == "STAGING")) {
       const pageTitle = new data().getPageTitle()
       title = title.replace("HDS (QA)", JSON.parse(JSON.stringify(pageTitle)))
     }
