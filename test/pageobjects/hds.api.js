@@ -532,7 +532,7 @@ class AxiosAPI {
 
    async createTokenExt() {
 
-      consoleLog("envUrl.ssoUrl: " + envUrl.ssoUrl)
+     // consoleLog("envUrl.ssoUrl: " + envUrl.UAT_Oauth2_URL)
 
       const callConfig = {
          headers: {
@@ -546,11 +546,11 @@ class AxiosAPI {
          }
       };
 
-      //envUrl.uat_oauth2_URL, 
+      //envUrl.UAT_Oauth2_URL, 
       //
 
       let response = await axios.post(
-         envUrl.uat_oauth2_URL,
+         envUrl.UAT_Oauth2_URL,
          {},
          callConfig
       )
@@ -571,7 +571,6 @@ class AxiosAPI {
          return response.status; /// non-200 
       }
    }
-
 
    async createTokenDMH(url = "auth/token", token) {
       try {

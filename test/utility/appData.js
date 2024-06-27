@@ -90,7 +90,7 @@ export default class appData {
                 hdsBaseUrl: jsonData[env],
                 apiBaseUrl: jsonData["UAT_API"],
                 ssoUrl: jsonData["SSO_URL"],
-                uat_oauth2_URL: jsonData["uat_oauth2_URL"]
+                UAT_Oauth2_URL: jsonData["UAT_Oauth2_URL"]
             }
         } else if (env === 'DMH') {
             return {
