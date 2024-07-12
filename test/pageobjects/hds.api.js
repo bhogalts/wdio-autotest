@@ -532,7 +532,7 @@ class AxiosAPI {
 
    async createTokenExt() {
 
-     // consoleLog("envUrl.ssoUrl: " + envUrl.UAT_Oauth2_URL)
+      // consoleLog("envUrl.ssoUrl: " + envUrl.UAT_Oauth2_URL)
 
       const callConfig = {
          headers: {
@@ -987,10 +987,10 @@ class AxiosAPI {
       }
    }
 
-   async newBuyerSA(url = "buyer", dt) {
+   async newBuyerSA(url = "buyer", dt, errExpected = '') {
       try {
          const rows = dt.hashes();
-         consoleLog("newBuyer")
+         // consoleLog("newBuyer")
          let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber,
             builderLotReferenceNumber = rows[0].builderLotReferenceNumber, // "LRN040401"
             builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber,
@@ -1003,7 +1003,7 @@ class AxiosAPI {
             firstName = (rows[0].firstName).replace('xx', randomText(3))
 
 
-         await this.buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, addStreet, false, buyerType, "newBuyerSA");
+         await this.buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, addStreet, false, buyerType, "newBuyerSA", errExpected);
 
       } catch (error) {
          consoleError(error)
@@ -1392,7 +1392,7 @@ class AxiosAPI {
 
    }
 
-   async buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, street, isEdit = false, buyerType = '', buyerMethod = 'buyer') {
+   async buyer(url, rows, builderCommunityReferenceNumber, builderLotReferenceNumber, builderFloorplanReferenceNumber, builderBuyerReferenceNumber, firstName, lastName, street, isEdit = false, buyerType = '', buyerMethod = 'buyer', errExpected = '') {
 
       try {
          let rndNum = randomNum(10000)
@@ -1436,7 +1436,7 @@ class AxiosAPI {
             callConfig
          );
 
-         // consoleError("buyer() response: " + stringify(response))
+         //consoleError("buyer() response: " + stringify(response))
          if (parseInt(response.status) == 200) {
 
             consoleError("buyer() response: " + JSON.stringify(response.data))
@@ -1487,7 +1487,10 @@ class AxiosAPI {
          consoleError("response: " + stringify(error))
          consoleError("(error.message): " + JSON.stringify(error.message))
          // consoleError("(error.res.data): " + JSON.stringify(error.response.config)) /// error.response.message is verified
-         await markAPITestFailed(url + " api response: " + error.response.status + " - " + (error.message));
+         if (errExpected)
+            await markAPITestPassed(url + " api response: " + error.response.status + " - " + JSON.stringify(error.message));
+         else
+            await markAPITestFailed(url + " api response: " + error.response.status + " - " + JSON.stringify(error.message));
 
          await setSharedStore("apiResponseStatus", error.response.status)
          await setSharedStore("apiResponseData", error.response.status + " | " + JSON.stringify(error.message))

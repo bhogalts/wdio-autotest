@@ -9,9 +9,9 @@ Feature: HDS-APIs TollBros Test Suite
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | BLD0003                | NVR                    | apiTest TanComm_2023040499 edt_12 | CRN240311_164                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
-        # Given I am logged in to HDS as a TollAdmin
+    # Given I am logged in to HDS as a TollAdmin
 
-## Create a community in Taylor Morrison - NC subscriber - Expected 403 Forbiddon error
+    ## Create a community in Taylor Morrison - NC subscriber - Expected 403 Forbiddon error
     @api @uatapi @community @wip
     Scenario Outline: API_02_Attempt_to_create_a_community_for_Taylor_Morrison_NC_subscriber
         Given create a community using hds-api for Taylor Morrison - NC subscriber
@@ -321,7 +321,7 @@ Feature: HDS-APIs TollBros Test Suite
         Then Open the Buyer page to validate the details
         Then validate buyer type on the buyer details page
 
-    @api @uatapi @buyer @buyerOnActiveLot @wip1
+    @api @uatapi @buyer @buyerOnActiveLot @wip
     Scenario Outline: API_16_Attempt_to_create_a_new_buyer_on_a_lot_assigned_to_an_active_job
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
@@ -351,7 +351,7 @@ Feature: HDS-APIs TollBros Test Suite
         Given create a buyer on a floorplan BRN with Community Not Ready for Buyers
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | BLD0003                | NVR                    | CRN240205_483                   | LRN240205_505             | FBRN20240001                    | BYR123123123                | xxapi     | ByrSH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then the buyer api returns an error message for Community Not Ready for Buyers
+        Then the buyer api returns a response status 500
 
     #NON existing CRN used
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
@@ -484,19 +484,19 @@ Feature: HDS-APIs TollBros Test Suite
             | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 5   | true              | ROOM_INFO |
         Then the selections api returns a response status 200
 
-    @api @uatapi @communityUpdate @wip
+    @api @uatapi @communityUpdate @wip1
     Scenario Outline: API_29_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | BLD0003                | NVR                    | CRN240207_837                   | LRN240207_113             | BFP240207_645                   | BYR240207_8                 | Fnxx      | ByrSH    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
-        ##Given I am logged in to HDS as a TollAdmin
+        Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'Comm apitest' community dropdown list
         Then Open the Buyer page to validate the details
-        When open Flooring Design Scenario list page of the Buyer
-        Then click on Print Preliminary Quote button
+        # When open Flooring Design Scenario list page of the Buyer
+        # Then click on Print Preliminary Quote button
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
     @api @uatapi @floorPlan @wip

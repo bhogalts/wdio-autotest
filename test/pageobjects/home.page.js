@@ -4645,10 +4645,10 @@ class HomePage extends BasePage {
     else
       await markAPITestFailed("Show Incomplete Areas button not displayed");
 
-    await reloadPage(); // to show quotatbility button
-
-    await pauseBrowser(1000)
-
+    //save the page
+    await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
+    await waitForDisappear(await commLocator.LoadingGif, "saving div")
+    await sendKeyStroke("Escape")
   }
 
   async selectCommunity(comm) {
@@ -4872,7 +4872,7 @@ class HomePage extends BasePage {
     if (await (await commLocator.product2RdBtn).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 5 })) {
       await waitAndClick(await commLocator.product2RdBtn, "select product in Modal");
       // await pauseBrowser(2000);
-      // consoleLog("productColor7dd displayed: " + await (await commLocator.productColor9dd).isDisplayed())
+      consoleLog("productColor7dd displayed: " + await (await commLocator.productColor9dd).isDisplayed())
 
       await selectBytheIndex(await commLocator.productColor9dd, 1)
     }
@@ -4940,7 +4940,7 @@ class HomePage extends BasePage {
   }
 
   async clickCWScenarioLink() {
-    //await pauseBrowser(30000)
+  //  await pauseBrowser(30000)
     await waitAndClick(await homeLocators.scenarioListCW, "scenario list Counter & Wall");
 
   }
@@ -5085,12 +5085,12 @@ class HomePage extends BasePage {
     if (await (await homeLocators.LoadingGif).isDisplayed())
       await waitForDisappear(await homeLocators.LoadingGif)
 
-    if (((process.env.ENV).trim() == "DMH" || (process.env.ENV).trim() == "STAGING")) {
+    if ((process.env.ENV)) {
       const pageTitle = new data().getPageTitle()
       title = title.replace("HDS (QA)", JSON.parse(JSON.stringify(pageTitle)))
+      await expectToHaveTitle(title);
     }
 
-    await expectToHaveTitle(title);
   }
 
   async letLoadingDisappear() {

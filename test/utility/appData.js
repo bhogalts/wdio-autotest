@@ -12,10 +12,10 @@ export default class appData {
             //// QA, UAT, DMH, HDSJAVA, HDSJAVAUAT
             // return process.env.ENV = "QA"
             return process.env.ENV = "DMH"
-            // return process.env.ENV = "UAT"
-            //return process.env.ENV = "HDSJAVADEV"
-            // return process.env.ENV = "HDSJAVAUAT"
-            //return process.env.ENV = "STAGING"
+            //return process.env.ENV = "UAT"
+        //return process.env.ENV = "HDSJAVADEV"
+        // return process.env.ENV = "HDSJAVAUAT"
+        //return process.env.ENV = "STAGING"
 
     }
 
@@ -31,6 +31,10 @@ export default class appData {
             return titleJsonData["HDS_DMH_UAT_PageTitle"]
         } else if (env === 'STAGING') {
             return titleJsonData["HDS_STAGING_PageTitle"]
+        } else if (env === 'HDSJAVADEV') {
+            return titleJsonData["HDS_HDSJAVADEV_PageTitle"]
+        } else if (env === 'UAT') {
+            return titleJsonData["HDS_DMH_UAT_PageTitle"]
         }
     }
 
