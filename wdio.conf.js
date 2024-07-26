@@ -13,7 +13,7 @@ import data from "./test/utility/appData"
 const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results', './projDocs/flrQuote', './projDocs/cwQuote', './logs']
 
 let baseUrl = 'https://qa.homedesignsystems.com/';
-let v2apiEndPoint = 'https://HDSAPI-dev.interiorlogicgroup.com/hds/api/v2/';
+let v2apiEndPoint = 'https://HDSAPI-QA.interiorlogicgroup.com/hds/api/v2/';
 
 const appUrl = new data().getUrl()
 

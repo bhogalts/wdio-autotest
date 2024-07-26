@@ -107,7 +107,7 @@ Feature: HDS Java-APIs Test Suite
 
     # cw/design with name 255 chars, limit is 256
     @japi @wip
-    Scenario Outline: JAPI_13_CW_Design_with_Design_Name_of_255_Characters
+    Scenario Outline: JAPI_13_CW_Design_with_Design_Name_With_255_Characters
         Given make a call to CW_Design api to add a new design to a buyer with the given attributes
             | userEmail             | designName                                                                                                                                                                                                                                                      | sourceDesignId |
             | buyer1@esprittest.com | Lorem ipsum dolor s!t amet consectetur adip? iscing elit Maecenas pulvinar ut arcu id tristique Sed &c velit odio Vestibulum ante ipsum primis i_> faucibs orci luctus et ultrices posuere cubilia curae Phasellus sem nulla suscipit a augue at pharetra pe255 | 88015          |

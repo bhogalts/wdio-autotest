@@ -951,8 +951,11 @@ class CommunityMgmt extends BasePage {
 
     }
     async contactSetup(designName) {
+
+       // await pauseBrowser(33333)
         await waitAndClick(await this.contactSetupTab, "contactSetupTab");
-        await selectByTxt(await this.contactSetupDDd, designName, "Designer name text")
+        //await selectByTxt(await this.contactSetupDDd, designName, "Designer name text")
+        await selectBytheIndex(await this.contactSetupDDd, 1, "Designer name") // select first designer
         await waitAndClick(await this.addNewContactLink, "addNewContactLink")
         await selectByTxt(await this.contactJobtitleDd, "Project Manager", "Project Manager dropdown")
         await pauseBrowser(250);

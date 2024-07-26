@@ -6,8 +6,9 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Given I am logged in to HDS as a Admin
 
 	## Create Community
-	@E2E @EE01 @bvt @wip
+	@E2E @EE01 @bvt @wip1
 	Scenario Outline: EE01_Create_a_New_Community_with_CW_and_Lifestyle_Services
+		Given HDS Home page is displayed
 		Given Open Community_Home_Page by clicking Communities link under Community Management menu
 		When New button clicked to create new community and community information page
 		When create community with <community_name>, <community_id>, a Builder HDS Name
@@ -19,8 +20,8 @@ Feature: HDS Flooring End-to-End Test-Suite
 		When Service Offerings page is opened, set 'Counter & Wall' and 'Lifestyle' community services to 'Required'
 		Then Save button is clicked and verify new community_name in sub-heading
 		Examples:
-			| community_name | community_id | builder_name   | designer_name |
-			| E2Eflooring    | CID_         | Tan_builders01 | Keelea Krear  |
+			| community_name | community_id | builder_name   | designer_name | designer_name_index |
+			| E2Eflooring    | CID_         | Tan_builders01 | a             | 1                   |
 
 	@E2E @EE02 @bvt @wip
 	Scenario Outline: EE02_Community_lifestyle_Options_Add_Cuttoff_Date_Information
@@ -179,7 +180,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		When Additional items with price 250 added to the flooring room editor page
 		Then Additional Items on the Design Scenario page is confirmed
 
-	@E2E @EE11 @bvt @wip1
+	@E2E @EE11 @bvt @wip
 	Scenario Outline: EE13_Apply_Adjustments_to_The_Room_With_a_Reason
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
 		Then an Adjustment of -350 is applied with a reason of Builder Discount to the room

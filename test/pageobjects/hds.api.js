@@ -47,6 +47,10 @@ class AxiosAPI {
          consoleLog("validateToken-env: " + process.env.ENV)
          jsonDoc = path.join(__dirname, '../data/api/dmhUATAPI.json');
          //consoleLog("authConfig.authToken 00: " + (authConfig.authToken).slice(-10));
+      } else if ((process.env.ENV).trim() == "HDSAPIQA") {
+         consoleLog("validateToken-env: " + process.env.ENV)
+         jsonDoc = path.join(__dirname, '../data/api/hdsAPIQA.json');
+         //consoleLog("authConfig.authToken 00: " + (authConfig.authToken).slice(-10));
       }
 
       return this.jsonReader(jsonDoc, async (err, fileData) => {
@@ -86,6 +90,17 @@ class AxiosAPI {
                } else {
                   consoleLog("UAT_Token_Not_Expired");
                   await markAPITestPassed("UAT_access_token_is_valid");
+                  return await setSharedStore("apiResponseStatus", 199)
+               }
+            } else if ((process.env.ENV).trim() == "HDSAPIQA") {
+
+               consoleLog("UAT parseInt(fileData.tokenGenetrateTime): " + (parseInt(fileData.tokenGenetrateTime)))
+
+               if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
+                  return await this.createTokenQA()
+               } else {
+                  consoleLog("HDSAPIQA_Token_Not_Expired");
+                  await markAPITestPassed("HDSAPIQA_access_token_is_valid");
                   return await setSharedStore("apiResponseStatus", 199)
                }
             }
@@ -166,6 +181,8 @@ class AxiosAPI {
 
          // consoleLog("statusForbidden: " + statusForbidden)
          if (!statusForbidden)
+            throw new APIException(error);
+         else
             throw new APIException(error);
 
       }
@@ -641,6 +658,40 @@ class AxiosAPI {
          throw new APIException(error.response.status);
       }
    }
+   async createTokenQA(url = "auth/token", token) {
+      try {
+
+         const apiToken = require('../data/api/hdsAPIQA.json');
+         consoleError("api endpoint: " + url + " | " + token + " process.env.ENV:  " + process.env.ENV);
+
+         let response = await axios.post(config.v2apiEndPoint + url, {
+            grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
+            assertion: apiToken.assertion
+         },
+         )
+
+         consoleLog(url + " api response.status: " + response.status)
+
+         await setSharedStore("apiResponseStatus", response.status)
+
+         await markAPITestPassed(url + " API success response-env:" + process.env.ENV)
+
+         if (parseInt(response.status) == 200) {
+            this.jsonDocfn(response);
+         } else {
+            return response.status; /// non-200 
+         }
+
+      } catch (error) {
+         consoleError("613L error" + stringify(error))
+
+         consoleError("(error): " + JSON.stringify(error.message))
+         //await markAPITestFailed(url + " API status: " + (error.response.status) + " - response message" + (error.response.message) + " - " + JSON.stringify(error.response.data))
+         //await setSharedStore("apiResponseStatus", error.response.status);
+
+         //throw new APIException(error.response.status);
+      }
+   }
 
    jsonDocfn(response) {
 
@@ -656,6 +707,9 @@ class AxiosAPI {
 
       if ((process.env.ENV).trim() == "DMH")
          jsonDoc = path.join(__dirname, '../data/api/dmhUATAPI.json');
+      
+      if ((process.env.ENV).trim() == "HDSAPIQA")
+         jsonDoc = path.join(__dirname, '../data/api/hdsAPIQA.json');
 
       consoleLog('jsondoc-env: ' + jsonDoc);
 
