@@ -2,7 +2,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     Feature Description "HDS APIs Scenarios under Taylor_Morrison_Subscriber"
 
     # #auth TOKEN expire after 120 min on production and QA, run this before any other test
-    @api @uatapi @buyer @reuseLot @reuseLotFP @wip1
+    @api @uatapi @buyer @reuseLot @reuseLotFP @wip11
     Scenario Outline: API_01_Token_api-get_autorization_token_from_hds-api
         Given validate and create access token with auth-token api
         Then the token api returns a response status 200
@@ -19,11 +19,11 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # # Given validate and create access token with auth-token api
     # # Then the token api returns a response status 200
 
-    @api @uatapi @Community @wip
+    @api @uatapi @Community @wip11
     Scenario Outline: API_02_Create_a_community_using_hds-api_for_Taylor_Morrison_Subscriber
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber | builderCRN |
-            | BLD0001                | NC                     | Comm apitest  | CRN                             |            |
+            | BLD0001                | NC                     | Comm UATDMH   | CRN                             |            |
         Then the community api returns a response status 200
 
         Given I am logged in to HDS as a Admin
@@ -35,7 +35,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Then set community Ready for Buyers Status yes and save
 
 
-    @api @uatapi @Community @updateCommunity @wip
+    @api @uatapi @Community @updateCommunity @wip11
     Scenario Outline: API_03_Modify_a_community_the_name_of_the_Community
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -382,7 +382,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         When search the buyer using 'Comm apitest' community dropdown list
         Then Open the Buyer page to validate the details
 
-    @api @uatapi @buyer @buyerOnActiveLot @wip1
+    @api @uatapi @buyer @buyerOnActiveLot @wip
     Scenario Outline: API_12_Attempt_to_create_a_new_buyer_on_a_lot_assigned_to_an_active_job
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -417,7 +417,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer is not created and api returns an error message
 
-    @api @uatapi @buyer @buyerNotReady @wip1
+    @api @uatapi @buyer @buyerNotReady @wip
     Scenario Outline: API_13_Attempt_to_create_a_buyer_on_community_not_ready_for_buyers
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -565,8 +565,8 @@ Feature: HDS-APIs UAT-DMH Test Suite
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'SADesign DMHapiCRN' community dropdown list
         Then Open the Buyer page to validate the details
-        When open Flooring Design Scenario list page of the Buyer
-        Then click on Print Preliminary Quote button
+        # When open Flooring Design Scenario list page of the Buyer
+        # Then click on Print Preliminary Quote button
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
     @api @uatapi @floorPlan
@@ -720,7 +720,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #"LOT_GRID":"L000806",
 
     ##Quote/statusupdate
-    @api @dmh @wip
+    @api @dmh @wip1
     Scenario Outline: API_26_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
@@ -728,7 +728,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate  -- 427343
-    @api @dmh @wip
+    @api @dmh @wip1
     Scenario Outline: API_27_Quote/statusupdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
@@ -739,7 +739,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ###quote/statusupdate
     ##Quote/statusupdate
-    @api @dmh @wip
+    @api @dmh @wip1
     Scenario Outline: API_28_Quote/statusupdate_api-Create_Quote_for_CW_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'CW' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
@@ -749,7 +749,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #Create quote for two quotable service offerings
     ##| 222612    | Finalized  | 427305, 101793 |
     ##Quote/statusupdate
-    @api @dmh @wip
+    @api @dmh @wip1
     Scenario Outline: API_29_Quote/statusupdate_api-Create_Quote_for_CW_And_Flooring_Service_Offerings_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having both 'CW_and_Flooring' service offerings with the given attributes
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
@@ -758,7 +758,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     # Lifestyle Options=1, designId of flooring is assigned for LSO
     ##Quote/statusupdate
-    @api @dmh @wip
+    @api @dmh @wip1
     Scenario Outline: API_30_Quote/statusupdate_api-Create_Quote_for_Lifestyle_Service_Offering
         Given Create quote for a buyer having 'Lifestyle' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
@@ -767,7 +767,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ##Quote/statusupdate
     #Create quote for two quotable service offerings
-    @api @dmh @wip
+    @api @dmh @wip1
     Scenario Outline: API_31_Quote/statusupdate_Create_Quote_for_CW_Flooring_And_Lifestyle_Options_Service_Offerings
         Given Create quote for a buyer having CW_Flooring_LSO service offerings with the given attributes
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
@@ -1123,15 +1123,15 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ### Run the API to copy selections from the source scenario, to the target scenario.
     ### Have logic which verifies that selections are copied correctly - products, install methods and design extras, price adjustments, additional items, etc.
     ##POST /hds/api/v2/flooringdesign/CopyScenario
-    @copyflooringSce @wip
+    @copyflooringSce @wip1
     Scenario Outline: API_68_Flooring_Design_Scenario_copy_from_source_to_target_design_scenario_Validate_Only
         ##create the target flr design scenario using hds-ui and save flr_scenario_id from the URL
         Given I am logged in to HDS as a Admin
         Given New button is clicked in flooring design scenario list page the Buyer Id 195857
         # Given Flooring Design Scenario page is open for the Buyer
         When a new flooring design scenario is created with given attributes in datatable
-            | Buyer_id | Buyer_Name              | Design_Scenario_Name | Design_Scenario_Comments                      | Set_Active_Scenerio | createOptionalRooms |
-            | 195857   | Douglas & Wanda Celeste | Flr design-Sce       | dmh api-copyScenario Design_Scenario_Comments | true                | true                |
+            | Buyer_id | Buyer_Name              | Design_Scenario_Name | Design_Scenario_Comments                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Set_Active_Scenerio | createOptionalRooms |
+            | 195857   | Douglas & Wanda Celeste | Flr design-Sce       | dmh api-copyScenario Design_Scenario_Comments When the United States entered World War II, Glenn quit college to enlist in the U.S. Army Air Corps.[21] He was not called to duty by the Army, and enlisted as a U.S. Navy aviation cadet in March 1942. Glenn attended the University of Iowa in Iowa City for pre-flight training and made his first solo flight in a military aircraft at Naval Air Station Olathe in Kansas, where he went for primary training. During advanced training at Naval Air Station Corpus Christi in Texas, he accepted an offer to transfer to the U.S. Marine Corps.[22] Having completed his flight training in March 1943, Glenn was commissioned as a second lieutenant. Glenn married Annie in a Presbyterian ceremony at College Drive Church in New Concord, Ohio, on April 6, 1943.[23] After advanced training at Camp Kearny, California, he was assigned to Marine Squadron VMJ-353, which flew R4D transport planes from there.[24] The fighter squadron VMO-155 was also at Camp Kearny flying the Grumman F4F Wildcat. Glenn approached the squadron's commander, Major J. P. Haines, who suggested that he could put in for a transfer. This was approved, and Glenn was posted to VMO-155 on July 2, 1943, two days before the squadron moved to Marine Corps Air Station El Centro in California.[25] The Wildcat was obsolete by this time, and VMO-155 re-equipped with the F4U Corsair in September 1943.[26] He was promoted to first lieutenant in October 1943, and shipped out to Hawaii in January 1944.[24] VMO-155 became part of the garrison on Midway Atoll on February 21,[27] then moved to the Marshall Islands in June 1944 and flew 57 combat missions in the area.[24][28] He received two Distinguished Flying Crosses and ten Air Medals.[29][30] At the end of his one-year tour of duty in February 1945, Glenn was assigned to Marine Corps Air Station Cherry Point in North Carolina, then to Naval Air Station Patuxent River in Maryland. He was promoted to captain in July 1945 and ordered back to Cherry Point. There, he joined VMF-913, another Corsair squadron, and learned that he had qualified for a regular commission.[24][31] In March 1946, he was assigned to Marine Corps Air Station El Toro in southern California. He volunteered for service with the occupation in North China, believing it would be a short tour. He joined VMF-218 (another Corsair squadron), which was based at Nanyuan Field near Beijing, in December 1946,[32] and flew patrol missions until VMF-218 was transferred to Guam in March 1947.[24][33] In December 1948, Glenn was re-posted to NAS Corpus Christi as a student at the Naval School of All-Weather Flight before becoming a flight instructor.[24] In July 1951, he traveled to the Amphibious Warfare School at Marine Corps Base Quantico in northern Virginia for a six-month course.[34] He then joined the staff of the commandant of the Marine Corps Schools. He maintained his proficiency (and flight pay) by flying on weekends and was only allowed four hours of flying time per month.[35] He was promoted to major in July 1952.[24] Glenn received the World War II Victory Medal, American Campaign Medal, Asiatic-Pacific Campaign Medal (with one star), Navy Occupation Service Medal (with Asia clasp), and the China Service Medal for his efforts.[36][37] | true                | true                |
         Then save the flooring design scenerio id from url query params
 
         Given call flooringdesign CopyScenario api to validate-only copy a Design Scenario

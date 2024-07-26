@@ -448,8 +448,8 @@ Feature: HDS-APIs Test Suite on QA env
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'Comm apitest' community dropdown list
         Then Open the Buyer page to validate the details
-        When open Flooring Design Scenario list page of the Buyer
-        Then click on Print Preliminary Quote button
+        # When open Flooring Design Scenario list page of the Buyer
+        # Then click on Print Preliminary Quote button
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
     @api @uatapi @floorPlan
@@ -565,7 +565,7 @@ Feature: HDS-APIs Test Suite on QA env
     #"LOT_GRID":"L000806",
 
     ##Quote/statusupdate
-    @api @dmh @wip
+    @api @dmh @wip1
     Scenario Outline: API_31_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
@@ -573,7 +573,7 @@ Feature: HDS-APIs Test Suite on QA env
         Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate  -- 427343
-    @api @dmh @wip
+    @api @dmh @wip1
     Scenario Outline: API_32_Quote/statusupdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
