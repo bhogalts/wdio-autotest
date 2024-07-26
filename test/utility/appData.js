@@ -118,7 +118,7 @@ export default class appData {
             }
         } else if (env === 'HDSJAVADEV') {
             return {
-                hdsBaseUrl: jsonData["QAMAINT"],
+                hdsBaseUrl: jsonData["HDS_QAMAINT"],
                 apiBaseUrl: jsonData["HDS_JAVA_API_DEV"],
             }
         } else if (env === 'HDSJAVAUAT') {
