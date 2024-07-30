@@ -452,12 +452,17 @@ class Axiosj_API {
             }
          };
 
+         const randTxt = randomNum()
+         const scenarioName = rows[0].scenarioName + '-' + randTxt;
+
          const response = await axios.post(envUrl.apiBaseUrl + url, {
             "builderReference": rows[0].builderReference, // Toll Brothers
             "builderRegionReference": rows[0].builderRegionReference, // NVR
             "communityReferenceNumber": rows[0].communityReferenceNumber,
             "buyerReferenceNumber": rows[0].buyerReferenceNumber,  // 
-            "scenarioName": rows[0].scenarioName + randomNum()
+            "scenarioName": scenarioName,
+            "comment": scenarioName + new data().getComment8k()
+
          },
             callConfig
          )
@@ -496,6 +501,7 @@ class Axiosj_API {
             "srcScenarioId": rows[0].srcScenarioId,
             "userEmail": userEmail,
             "doNotUseWHC": rows[0].doNotUseWHC,
+            "comment": rows[0].scenarioName + new data().getComment8k()
 
          },
             callConfig
@@ -537,6 +543,8 @@ class Axiosj_API {
          const response = await axios.put(envUrl.apiBaseUrl + url + "/" + scenarioId, {
             "scenarioName": rows[0].scenarioName + randomNum(),
             "userEmail": userEmail,
+
+
          },
             callConfig
          )
@@ -773,12 +781,14 @@ class Axiosj_API {
          const buyerEmailID = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : randnum + rows[0].buyerEmailID; //"autotestan@sogetthis.com";
          const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
 
+         const sceName = "flooring DgnScenario " + getDateCurrent() + "-" + randnum;
+
          const response = await axios.post(envUrl.apiBaseUrl + url, {
 
             "email": buyerEmailID,
-            // "firstName": "Nature Cruise", ///optional
-            // "lastName": "Sheesham Forest " + rows[0].userType, /// optional feild
-            // "userType": rows[0].userType,  ///optional
+             "firstName": "JAPI " + randnum, ///optional
+             "lastName": "byr-" + rows[0].userType, /// optional feild
+             "userType": rows[0].userType,  ///optional
 
             "buyerInfo": {
                "builderGRID": rows[0].globalBuilderReference,  //"Toll Brothers",
@@ -794,9 +804,9 @@ class Axiosj_API {
             "designScenario": {
                "flooringScenario": {
                   "designerEmail": "",
-                  "comment": "",
-                  "scenarioName": "autoTest flooring Scenario " + getDateCurrent() + "-" + randnum,
-                  "effectiveDate": "2023-10-06T14:14:00",
+                  "scenarioName": sceName,
+                  "comment": sceName + new data().getComment8k(),
+                  "effectiveDate": "2024-07-19T14:14:00",
                   "effectiveDateType": "custom",
                   "alternateRoomSelections": [
                      "189441",
@@ -855,8 +865,9 @@ class Axiosj_API {
          const buyerEmailID = await getSharedStore("buyerEmailID") ? await getSharedStore("buyerEmailID") : randnum + rows[0].buyerEmail
          const lotRefNo = await getSharedStore("lotBuilderRefNumber") ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
          const communityNumber = rows[0].communityNumber
-         const response = await axios.post(envUrl.apiBaseUrl + url, {
+         const scenarioName = "cwDesScenario " + getDateCurrent() + '-' + randnum
 
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "email": buyerEmailID,//"viswanath.palutla+home.buyerr4@ilginc.com",
             // "firstName": "Nature Cruise",
             // // "lastName": "Sheesham Forest " + rows[0].userType, // optional feild
@@ -877,8 +888,8 @@ class Axiosj_API {
             "designScenario": {
                "flooringScenario": {
                   "designerEmail": "",
-                  "comment": "",
-                  "scenarioName": "autoTestScenario " + randnum,
+                  "scenarioName": scenarioName,
+                  "comment": scenarioName + new data().getComment8k(),
                   "effectiveDate": "2024-11-21T14:14:00",
                   "effectiveDateType": "custom"
                }
@@ -1053,7 +1064,7 @@ class Axiosj_API {
    }
 
    async getScenarioRooms(url, scenarioId) {
-      // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
+
       try {
          const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
@@ -1070,7 +1081,7 @@ class Axiosj_API {
       }
 
       catch (error) {
-         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " error: " + stringify(error))
          //consoleError("res.config: " + stringify(error.response.config))
          consoleError("error.data: " + stringify(error.response.data))
 

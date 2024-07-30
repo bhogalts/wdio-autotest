@@ -170,8 +170,9 @@ class AxiosAPI {
 
             consoleError(url + " response.status: " + response.status)
             consoleError(url + " response.data: " + JSON.stringify(response.data))
+         } else {
+            throw new APIException(response);
          }
-
 
       } catch (error) {
          consoleError("error: " + stringify(error))
@@ -707,7 +708,7 @@ class AxiosAPI {
 
       if ((process.env.ENV).trim() == "DMH")
          jsonDoc = path.join(__dirname, '../data/api/dmhUATAPI.json');
-      
+
       if ((process.env.ENV).trim() == "HDSAPIQA")
          jsonDoc = path.join(__dirname, '../data/api/hdsAPIQA.json');
 

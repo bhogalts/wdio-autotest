@@ -5639,7 +5639,7 @@ class HomePage extends BasePage {
 
   async clickOpenButton(el = '') {
 
-    await (await homeLocators.grdData).waitForDisplayed({ timeout: 10000 })
+    await (await homeLocators.grdData).waitForDisplayed({ timeout: 5000 })
 
     if (await (await homeLocators.openButtonHyp).isDisplayed())
       await waitAndClick(await homeLocators.openButtonHyp, el)

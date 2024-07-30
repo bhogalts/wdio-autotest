@@ -6,7 +6,7 @@ Feature: HDS Site Administration Menu_II Test-Suite
     Background: Pre Login as HDS Admin
         Given I am logged in to HDS as a Admin
 
-    @tc:2079 @clickthrough @siteAdmin01
+    @tc:2079 @clickthrough @siteAdmin1
     Scenario: SA_II_01_Verify_Admin_Category_service_Offering_listPage
         Given HDS Home page is displayed
         When Category Service Offering page link under Administration Menu is clicked
@@ -14,7 +14,7 @@ Feature: HDS Site Administration Menu_II Test-Suite
 
     #Category service Offerings - New
     #50
-    @tc:2080 @clickthrough @siteAdmin01
+    @tc:2080 @clickthrough @siteAdmin1
     Scenario: SA_II_02_Verify_Admin_Category_service_Offering_New_button
         # Given HDS Home page is displayed
         And Category Service Offering page link under Administration Menu is clicked
@@ -23,7 +23,7 @@ Feature: HDS Site Administration Menu_II Test-Suite
 
     #Category service Offerings  - Edit
     #51
-    @tc:SA_2081 @clickthrough @bvt @siteAdmin
+    @tc:SA_2081 @clickthrough @bvt @siteAdmin1
     Scenario: SA_II_03_Verify_Admin_Category_service_Offering_Open
         # Given HDS Home page is displayed
         And Category Service Offering page link under Administration Menu is clicked
@@ -31,7 +31,7 @@ Feature: HDS Site Administration Menu_II Test-Suite
         Then the Category Service Offering editor page is loaded
 
 
-    @tc:SA_2082 @clickthrough @security
+    @tc:SA_2082 @clickthrough @security1 @siteAdmin1
     Scenario: SA_II_04_Verify_Admin_Category_Service_Offering_Next_Prev_Pages
         # Given HDS Home page is displayed
         And Category Service Offering page link under Administration Menu is clicked
