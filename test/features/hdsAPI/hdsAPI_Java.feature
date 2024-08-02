@@ -178,7 +178,7 @@ Feature: HDS Java-APIs Test Suite
     Scenario Outline: JAPI_19_create_a_new_Buyer(User)_of_HomeBuyer_Type_on_a_Lot
         Given make a request to User api to create a new buyer on the lot
             | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          | firstName                  | lastName              |
-            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | 64690000        | autoDev@sogetthis.com | Rellow'bery Greenn 30CHARs | Teak 30CHAR'1 Man'go9 |
+            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | 64690000        | autoDev@sogetthis.com | Rellow'bery Greenn 30CHARs | Japi 30CHAR'1 Man'go9 |
         Then the User api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario

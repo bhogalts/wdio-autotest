@@ -96,7 +96,7 @@ class Axiosj_API {
             assertion: await getSharedStore("auth_Jtoken")
          })
 
-         // consoleLog("JApi response: " + stringify(response))
+         // consoleLog("response: " + stringify(response))
 
          if (parseInt(response.status) == 200) {
             await setSharedStore("apiResponseStatus", response.status)
@@ -296,7 +296,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            //consoleError("japi response: " + stringify(response))
+            //consoleError("response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status + " " + JSON.stringify(response.data))
@@ -389,7 +389,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            //consoleError("japi response: " + stringify(response))
+            //consoleError("response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status)
@@ -468,7 +468,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            consoleError("japi response: " + stringify(response))
+            // consoleError("response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.statusText)
@@ -508,7 +508,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            consoleError("japi response - scenarioId : " + (response.data)["scenarioId"])
+            consoleError(url + " response - scenarioId : " + (response.data)["scenarioId"])
 
             await setSharedStore("buyerEmailID", userEmail)
             await setSharedStore("scenarioId", (response.data)["scenarioId"])
@@ -550,7 +550,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            //consoleError("japi response: " + stringify(response))
+            //consoleError("response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api response data: " + JSON.stringify(response.data))
@@ -595,7 +595,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
-            //consoleError("japi response: " + stringify(response))
+            //consoleError("response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + response.status)
@@ -786,9 +786,9 @@ class Axiosj_API {
          const response = await axios.post(envUrl.apiBaseUrl + url, {
 
             "email": buyerEmailID,
-             "firstName": "JAPI " + randnum, ///optional
-             "lastName": "byr-" + rows[0].userType, /// optional feild
-             "userType": rows[0].userType,  ///optional
+            "firstName": "JAPI " + randnum, ///optional
+            "lastName": "byr-" + rows[0].userType, /// optional feild
+            "userType": rows[0].userType,  ///optional
 
             "buyerInfo": {
                "builderGRID": rows[0].globalBuilderReference,  //"Toll Brothers",
@@ -949,7 +949,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
-            //consoleError("japi response: " + stringify(response))
+            //consoleError("response: " + stringify(response))
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + JSON.stringify(response.data))
          }

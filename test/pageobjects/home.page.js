@@ -5997,7 +5997,7 @@ class HomePage extends BasePage {
 
     let str = await getSharedStore("productNameReplaced");
 
-    if (await getSharedStore("productNameReplaced").indexOf("'") > 0 || await getSharedStore("productStylEditedName").indexOf("'") > 0) { /// if str contain single-qoute char then split the str
+    if ((await getSharedStore("productNameReplaced")).indexOf("'") > 0 || (await getSharedStore("productStylEditedName")).indexOf("'") > 0) { /// if str contain single-qoute char then split the str
 
       consoleLog("5955L: " + str.substring(0, 10))
       str = await getSharedStore("productNameReplaced").split(" ")
