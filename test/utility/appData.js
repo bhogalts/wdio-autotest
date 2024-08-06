@@ -11,12 +11,12 @@ export default class appData {
         else
             //// QA, UAT, DMH, HDSJAVA, HDSJAVAUAT
             //return process.env.ENV = "HDSAPIQA"
-            //return process.env.ENV = "QA"
+            //return process.env.ENV = "QAMAINT"
              return process.env.ENV = "DMH"
             //return process.env.ENV = "UAT"
             //return process.env.ENV = "STAGING"
 
-            return process.env.ENV = "HDSJAVADEV"
+            //return process.env.ENV = "HDSJAVADEV"
         // return process.env.ENV = "HDSJAVAUAT"
 
     }
@@ -89,6 +89,12 @@ export default class appData {
         if (env === 'QA') {
             return {
                 hdsBaseUrl: jsonData[env],
+                apiBaseUrl: jsonData["QA_API"]
+            }
+        }
+        if (env === 'QAMAINT') {
+            return {
+                hdsBaseUrl: jsonData["HDS_QAMAINT"],
                 apiBaseUrl: jsonData["QA_API"]
             }
         }
