@@ -613,6 +613,19 @@ Given(/^get Scenario diagrams of scenarioId (.+)$/, async function (scenarioId) 
 
 })
 
+Given(/^get diagrams of an area of a floorplan (.+)$/, async function (fp_grid) {
+
+    await jApiPage.floorplan_diagrams('diagram/flooring/floorplan-diagrams', fp_grid)
+
+})
+
+Given(/^get diagram details of an area for a FloorplanDiagramID (.+) and RoomGraphID (.+)$/, async function (FloorplanDiagramID, RoomGraphID) {
+
+    await jApiPage.floorplan_diagram0Details('diagram/flooring/floorplan-diagram', FloorplanDiagramID, RoomGraphID)
+
+})
+
+
 Given(/^call (.+) CopyScenario api to copy a (.+) Design Scenario from source to target_scenario$/, async function (service, flr, dt) {
     if (service == "flooringdesign")
         await apiPage.copyFlooringDesignScenario('flooringdesign/CopyScenario', dt)

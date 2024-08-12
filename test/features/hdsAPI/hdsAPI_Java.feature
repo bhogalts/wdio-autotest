@@ -3,7 +3,7 @@ Feature: HDS Java-APIs Test Suite
     Feature Description "HDS Java-APIs test scenarios"
 
     #auth/token
-    @japi @jv @buyergp @wip11
+    @japi @jv @buyergp @wip1
     Scenario Outline: JAPI_01_Token_api-get_autorization_token_from_HDS_Java-Apis
         Given validate and create access token with auth-token java_api
         Then the token api returns a response status 200
@@ -106,7 +106,7 @@ Feature: HDS Java-APIs Test Suite
         Then validate the details of the new CW-design
 
     # cw/design with name 255 chars, limit is 256
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_13_CW_Design_with_Design_Name_With_255_Characters
         Given make a call to CW_Design api to add a new design to a buyer with the given attributes
             | userEmail             | sourceDesignId | comment | designName                                                                                                                                                                                                                                                      |
@@ -138,7 +138,7 @@ Feature: HDS Java-APIs Test Suite
     # | 99920    | 927417       | PIM00010        |
     # | 99920    | 927417       | PIM00033        |
 
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_15_CW_Update_Design_with_a_installMethod_using_japi
         Given get a CW design details for a cw design_id <designId>
         Given make a call to CW_UpdateDesign api to update a CW design <designId> with designRoomId <designRoomId> and installedMethod <installedMethod>
@@ -173,16 +173,18 @@ Feature: HDS Java-APIs Test Suite
             | globalBuilderReference | globalBuilderRegion | lotNumber  | lotBuilderReferenceNumber | communityBuilderReferenceNumber | disable |
             | BLD0003                | NVR                 | 2405313824 | LBRN2405313824            | 64690000                        | false   |
         Then the Lot api returns a response status 200
+
+    # FBRN 32Y44
     # {{HDS_API_URL}}/hds/api/v1/user
-    @japi @jv @buyergp @wip
+    @japi @jv @buyergp @wip @flooring
     Scenario Outline: JAPI_19_create_a_new_Buyer(User)_of_HomeBuyer_Type_on_a_Lot
         Given make a request to User api to create a new buyer on the lot
-            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          | firstName                  | lastName              |
-            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | 64690000        | autoDev@sogetthis.com | Rellow'bery Greenn 30CHARs | Japi 30CHAR'1 Man'go9 |
+            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | builderFloorplanReferenceNumber | communityNumber | buyerEmailID          | firstName                  | lastName              |
+            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | NR240802                        | 64690000        | autoDev@sogetthis.com | Rellow'bery Greenn 30CHARs | Japi 30CHAR'1 Man'go9 |
         Then the User api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario
-    @japi @jv @buyergp @wip1
+    @japi @jv @buyergp @wip
     Scenario Outline: JAPI_20_create_a_new_flooring-scenario_for_the_buyer
         Given make a request to flooring-scenario api to create a new flooring-scenario for the buyer
             | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          | comment |
@@ -190,7 +192,7 @@ Feature: HDS Java-APIs Test Suite
         Then the flooring-scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/cw-design-scenario
-    @japi @jv @buyergp @wip1
+    @japi @jv @buyergp @wip
     Scenario Outline: JAPI_21_create_a_new_cw-design-scenario_for_the_buyer
         Given make a request to cw-design-scenario api to create a new CW-scenario for the buyer
             | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          | comment |
@@ -208,7 +210,7 @@ Feature: HDS Java-APIs Test Suite
         Then the user_buyerEmail_design-scenario api returns a response status 200
 
     # scenario/prospect
-    @japi @jv @buyergp @wip1
+    @japi @jv @buyergp @wip @flooring
     Scenario Outline: JAPI_23_Add_Flooring-Scenario_Prospect_using_japi
         Given make a call to flooring-scenario_prospect api with given attributes
             | builderReference | builderRegionReference | communityReferenceNumber | buyerReferenceNumber        | scenarioName                            | comment |
@@ -218,7 +220,7 @@ Feature: HDS Java-APIs Test Suite
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario 410803
     ## /scenario api
-    @japi @jv @buyergp @wip1
+    @japi @jv @buyergp @wip @flooring
     Scenario Outline: JAPI_24_Add_a_New_Flooring_Scenario_using_japi
         Given make a call to scenario api with given attributes to add a scenario
             | scenarioName    | srcScenarioId | userEmail                   | doNotUseWHC | comment |
@@ -228,7 +230,7 @@ Feature: HDS Java-APIs Test Suite
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     ## scenario api
-    @japi @buyergp @wip1
+    @japi @buyergp @wip
     Scenario Outline: JAPI_25_Update_a_Flooring_Scenario_Name
         Given make a call to scenario api modify a scenario with given attributes
             | scenarioId | userEmail                   | doNotUseWHC | comment | scenarioName                                               |
@@ -266,7 +268,7 @@ Feature: HDS Java-APIs Test Suite
             | 410609     |
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
-    @japi @wip11
+    @japi @wip
     Scenario Outline: JAPI_29_get_Scenario_Rooms_of_a_flooring_scenario
         Given get Scenario Rooms of scenarioId <scenarioId>
         Then the Scenario Rooms api returns a response status 200
@@ -287,19 +289,7 @@ Feature: HDS Java-APIs Test Suite
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     # UpdateScenarioRooms
     @japi @wip
-    Scenario Outline: JAPI_31_Modify_installMethods_of_a_Room_of_a_Flooring_Scenario
-        Given get Scenario Rooms of scenarioId <scenarioId>
-        Given make a call to scenario-rooms api to modify scenario room <roomId> for scenario <scenarioId> and installMethod <installMethod>
-        Then the scenario-rooms api returns a response status 200
-        Then validate scenario Rooms of scenarioId <scenarioId>
-        Examples:
-            | scenarioId | roomId  |
-            | 424581     | 8491374 |
-
-    # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
-    # UpdateScenarioRooms
-    @japi @wip
-    Scenario Outline: JAPI_32_Modify_installMethods_of_a_Room_of_a_Flooring_Scenario(2)
+    Scenario Outline: JAPI_31_Modify_installMethods_of_the_Room_of_a_Flooring_Scenario(2)
         Given get Scenario Rooms of scenarioId <scenarioId>
         Given make a call to scenario-rooms api to modify scenario room <roomId> for scenario <scenarioId> and installMethod <installMethod>
         Then the scenario-rooms api returns a response status 200
@@ -308,4 +298,26 @@ Feature: HDS Java-APIs Test Suite
             | scenarioId | roomId  | installMethod |
             | 424581     | 8491374 | PIM00002      |
             | 424581     | 8491374 | PIM00028      |
-# | 410878     | 8214107 |
+    # | 410878     | 8214107 |
+
+
+    # {{HDS_API_URL}}/hds/api/v1/diagram/flooring/floorplan-diagrams/<FloorPlan GRID>
+    @japi @wip
+    Scenario Outline: JAPI_32_get_Diagrams_of_an_area_of_a_Floorplan
+        Given get diagrams of an area of a floorplan <FloorPlan_GRID>
+        Then floorplan-diagrams api returns response status of 200 for <FloorPlan_GRID>
+        Examples:
+            | FloorPlan_GRID |
+            | FP00001        |
+            | FP01590        |
+
+    ### /hds/api/v1/diagram/flooring/floorplan-diagram?floorPlanDiagramId=<FPDiagramID>&graphId=<graphID>
+    @japi @wip1
+    Scenario Outline: JAPI_33_get_Diagram_details_of_an_area_for_a_FloorplanDiagramID_and_RoomGraphID
+        Given get diagram details of an area for a FloorplanDiagramID <FloorplanDiagramID> and RoomGraphID <RoomGraphID>
+        Then floorplan-diagram api returns response status of 200 for FloorplanDiagramID <FloorplanDiagramID>
+        Examples:
+            | FloorplanDiagramID | RoomGraphID |
+            | 192538             | 188556      |
+            | 192538             | 188558      |
+

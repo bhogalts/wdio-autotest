@@ -461,7 +461,7 @@ class Axiosj_API {
             "communityReferenceNumber": rows[0].communityReferenceNumber,
             "buyerReferenceNumber": rows[0].buyerReferenceNumber,  // 
             "scenarioName": scenarioName,
-            "comment": scenarioName + new data().getComment8k()
+            "comment": scenarioName + new data().getComment2k()
 
          },
             callConfig
@@ -501,7 +501,7 @@ class Axiosj_API {
             "srcScenarioId": rows[0].srcScenarioId,
             "userEmail": userEmail,
             "doNotUseWHC": rows[0].doNotUseWHC,
-            "comment": rows[0].scenarioName + new data().getComment8k()
+            "comment": rows[0].scenarioName + new data().getComment2k()
 
          },
             callConfig
@@ -720,7 +720,7 @@ class Axiosj_API {
                "builderGRID": rows[0].globalBuilderReference,  //"Toll Brothers",
                "builderRegion": rows[0].globalBuilderRegion, //"NVR",
                "designerEmail": "",
-               "floorPlanNumber": "32Y44",
+               "floorPlanNumber": rows[0].builderFloorplanReferenceNumber, //"32Y44",
                "buyerInfoType": "Home Buyer",
                "designCompletionDate": rows[0].designCompletionDate,
                "price": "4567890",
@@ -805,7 +805,7 @@ class Axiosj_API {
                "flooringScenario": {
                   "designerEmail": "",
                   "scenarioName": sceName,
-                  "comment": sceName + new data().getComment8k(),
+                  "comment": sceName + new data().getComment2k(),
                   "effectiveDate": "2024-07-19T14:14:00",
                   "effectiveDateType": "custom",
                   "alternateRoomSelections": [
@@ -889,7 +889,7 @@ class Axiosj_API {
                "flooringScenario": {
                   "designerEmail": "",
                   "scenarioName": scenarioName,
-                  "comment": scenarioName + new data().getComment8k(),
+                  "comment": scenarioName + new data().getComment2k(),
                   "effectiveDate": "2024-11-21T14:14:00",
                   "effectiveDateType": "custom"
                }
@@ -1117,6 +1117,61 @@ class Axiosj_API {
 
       }
    }
+
+   async floorplan_diagrams(url, fp_grid) {
+      /// /hds/api/v1/diagram/flooring/floorplan-diagrams/<FloorPlan GRID>
+      try {
+         const response = await axios.get(envUrl.apiBaseUrl + url + "/" + fp_grid, {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            consoleLog(url + "response: " + stringify(response))
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+            // consoleLog(url + " res.data: " + JSON.stringify(response.data))
+         }
+      }
+
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError("error.data: " + stringify(error.response.data))
+
+         throw new JAPIException(JSON.stringify(error.response.data))
+
+      }
+   }
+
+   async floorplan_diagram0Details(url, FPDiagramID, graphID) {
+      /// /hds/api/v1/diagram/flooring/floorplan-diagram?floorPlanDiagramId=<FPDiagramID>&graphId=<graphID>
+      try {
+         const response = await axios.get(envUrl.apiBaseUrl + url + "?floorPlanDiagramId=" + FPDiagramID + "&graphId=" + graphID, {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         if (response.status == 200) {
+            consoleLog(url + "response: " + stringify(response))
+            await setSharedStore("apiResponseStatus", response.status)
+            await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
+            // consoleLog(url + " res.data: " + JSON.stringify(response.data))
+         }
+      }
+
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError("error.data: " + stringify(error.response.data))
+
+         throw new JAPIException(JSON.stringify(error.response.data))
+
+      }
+   }
+
 
    async getSubscribers(url = 'subscribers', param) {
       try {
