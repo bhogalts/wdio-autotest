@@ -2,7 +2,7 @@ import { Then } from "@cucumber/cucumber";
 import apiPage from "../pageobjects/hds.api";
 import jApiPage from "../pageobjects/hdsJava.api"
 
-Then(/^the (.+) api responded with a status of (.+) for (.+)$/, async function (api, status, grid) {
+Then(/^(.+) api responded with a status of (.+) for (.+)$/, async function (api, status, grid) {
   await apiPage.expectedAPIResponseStatus(api, status, grid)
 })
 
@@ -18,7 +18,7 @@ Then(/^the (.+) API returns a response status (.+)$/, async function (api, statu
   await apiPage.validateApiResponseStatus(api, status)
 })
 
-Then(/^the (.+) api returns a response status (.+)$/, async function (api, status) {
+Then(/^(.+) api returns a response status (.+)$/, async function (api, status) {
   await apiPage.validateApiResponseStatus(api, status)
 })
 
