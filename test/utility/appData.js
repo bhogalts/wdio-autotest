@@ -13,10 +13,10 @@ export default class appData {
             //return process.env.ENV = "HDSAPIQA"
             //return process.env.ENV = "QAMAINT"
             return process.env.ENV = "DMH"
-        //return process.env.ENV = "UAT"
-        //return process.env.ENV = "STAGING"
+            //return process.env.ENV = "UAT"
+            //return process.env.ENV = "STAGING"
 
-        //return process.env.ENV = "HDSJAVADEV"
+            //return process.env.ENV = "HDSJAVADEV"
         // return process.env.ENV = "HDSJAVAUAT"
 
     }
@@ -165,5 +165,8 @@ Platea praesent per enim per congue. Leo donec vivamus dui pretium et nulla male
 Risus tempor dignissim ut sem etiam vel ipsum justo quisque. Dignissim dolor cubilia taciti dolor molestie sem praesent. Elit maecenas eget tempor aliquet pulvinar sapien ligula. Pellentesque proin diam taciti potenti ultrices. Convallis ultricies hac vehicula magnis maecenas dis. Platea libero bibendum integer vel vivamus luctus faucibus penatibus. Malesuada est praesent aenean hac egetone billin 2048`
     }
 
+    getResTimeAllowed() {
+        return 7000;
+    }
 
 }

@@ -4940,7 +4940,7 @@ class HomePage extends BasePage {
   }
 
   async clickCWScenarioLink() {
-  //  await pauseBrowser(30000)
+    //  await pauseBrowser(30000)
     await waitAndClick(await homeLocators.scenarioListCW, "scenario list Counter & Wall");
 
   }
@@ -5992,28 +5992,29 @@ class HomePage extends BasePage {
   }
 
   async validateFlrTakeOffEditedProduct(edit = true) {
+
     let elm
+    
     consoleLog("productStylEditedName: " + await getSharedStore("productStylEditedName") + " productNameReplaced: " + await getSharedStore("productNameReplaced"))
 
-    let str = await getSharedStore("productNameReplaced");
+    let strSplit = await getSharedStore("productNameReplaced");
 
-    if ((await getSharedStore("productNameReplaced")).indexOf("'") > 0 || (await getSharedStore("productStylEditedName")).indexOf("'") > 0) { /// if str contain single-qoute char then split the str
+    let productStylEditedName = await getSharedStore("productStylEditedName")
 
-      consoleLog("5955L: " + str.substring(0, 10))
-      str = await getSharedStore("productNameReplaced").split(" ")
+    if (strSplit && productStylEditedName && ((strSplit).indexOf("'") > 0 || (await getSharedStore("productStylEditedName")).indexOf("'") > 0)) { /// if str contain single-qoute char then split the str
 
-
+      //consoleLog("5955L: " + str.substring(0, 10))
+      strSplit = (await getSharedStore("productNameReplaced")).split(" ")
 
       // if (await getSharedStore("productStylEditedName").indexOf("'") > 0) { /// if str contain single-qoute char then split the str
-      editstr = await getSharedStore("productStylEditedName").split(" ")
+      editstr = (await getSharedStore("productStylEditedName")).split(" ")
 
-
-      consoleLog("str[0] str[1]:" + str[0] + " " + str[1])
+      //consoleLog("str[0] str[1]:" + strSplit[0] + " " + strSplit[1])
 
       if (edit)
         elm = await getWebElement("(//*[contains(normalize-space(),'xx')])[1]", editstr[0] + " " + editstr[1])
       else
-        elm = await getWebElement("(//*[normalize-space()='xx'])[1]", str[0] + " " + str[1])
+        elm = await getWebElement("(//*[normalize-space()='xx'])[1]", strSplit[0] + " " + strSplit[1])
     } else {
 
       if (edit)

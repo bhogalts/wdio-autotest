@@ -1,5 +1,5 @@
 import { config } from '../../wdio.conf';
-import { consoleError, consoleLog, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeNotEmpty, expectToBeTrue, expectToContainText, expectToContainTextFF, getDateCurrent, getDummyName, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectToContainText, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
@@ -8,7 +8,7 @@ import data from "../../test/utility/appData";
 const envUrl = new data().getUrl()
 
 const jwt = require('jsonwebtoken');
-const { parse, stringify, toJSON, fromJSON } = require('flatted');
+const { stringify } = require('flatted');
 
 ////AXIOS GLOBALS
 axios.defaults.headers.common['Content-Type'] = 'application/json'
@@ -87,10 +87,9 @@ class Axiosj_API {
 
    async createJaccessToken(url = "auth/token") {
       try {
-
          await this.createJToken()
          consoleError("api endpoint: " + envUrl.apiBaseUrl + url + " | stored_jwt: " + await getSharedStore("auth_Jtoken"));
-
+         const startTime = Date.now();
          let response = await axios.post(envUrl.apiBaseUrl + url, {
             //  grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
             assertion: await getSharedStore("auth_Jtoken")
@@ -99,6 +98,7 @@ class Axiosj_API {
          // consoleLog("response: " + stringify(response))
 
          if (parseInt(response.status) == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " API success ")
          }
@@ -114,7 +114,7 @@ class Axiosj_API {
          /// create JWT
          const token = this.createJWT()
 
-         consoleError("J_token: " + token)
+         //consoleError("J_token: " + token)
          if (token) {
             await markAPITestPassed("HDS_Java_API JWT created")
 
@@ -215,6 +215,7 @@ class Axiosj_API {
    async CW_getDesignMetadata(url, srcDesignId) {
       //{{HDS_API_URL}}/hds/api/v1/cw/design/{{sourceDesignId}}/metadata?designExternalId=toll
       try {
+         const startTime = Date.now();
          const response = await axios.get(envUrl.apiBaseUrl + url + "/" + srcDesignId + "/metadata?designExternalId=toll", {
 
             headers: {
@@ -223,6 +224,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
             //consoleLog(url + " res.data: " + JSON.stringify(response.data))
@@ -231,9 +233,9 @@ class Axiosj_API {
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
          //consoleError("res.config: " + stringify(error.response.config))
-         consoleError("error.response.data: " + stringify(error.response.data))
+         //consoleError("error.response.data: " + stringify(error.response.data))
 
-         throw new JAPIException(JSON.stringify(error.response.data))
+         throw new JAPIException(JSON.stringify(error.response))
 
       }
    }
@@ -255,6 +257,7 @@ class Axiosj_API {
       //const rows = dt.hashes()
       //   {{HDS_API_URL}}/hds/api/v1/cw/design/{{designId}}
       try {
+         const startTime = Date.now();
          const response = await axios.get(envUrl.apiBaseUrl + url + "/" + designId, {
 
             headers: {
@@ -263,6 +266,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
          }
@@ -276,6 +280,7 @@ class Axiosj_API {
    async CW_addDesign(url = 'cw/design', dt) {
 
       try {
+         const startTime = Date.now();
 
          const rows = dt.hashes()
 
@@ -284,8 +289,6 @@ class Axiosj_API {
                Authorization: await this.getauthorizeToken()
             }
          };
-
-         // consoleError("authToken : " + authToken)
 
          const response = await axios.post(envUrl.apiBaseUrl + url, {
             "userEmail": rows[0].userEmail,
@@ -296,6 +299,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             //consoleError("response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
@@ -319,6 +323,7 @@ class Axiosj_API {
 
    async CW_updateDesign(url, designId, designRoomId, installedMethod) {
       try {
+         const startTime = Date.now();
 
          const callConfig = {
             headers: {
@@ -389,6 +394,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             //consoleError("response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
@@ -454,7 +460,7 @@ class Axiosj_API {
 
          const randTxt = randomNum()
          const scenarioName = rows[0].scenarioName + '-' + randTxt;
-
+         const startTime = Date.now();
          const response = await axios.post(envUrl.apiBaseUrl + url, {
             "builderReference": rows[0].builderReference, // Toll Brothers
             "builderRegionReference": rows[0].builderRegionReference, // NVR
@@ -468,6 +474,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             // consoleError("response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
@@ -478,14 +485,15 @@ class Axiosj_API {
       catch (error) {
          consoleError(url + " error: " + stringify(error))
 
-         await setSharedStore("apiResponseStatus", error.response.status)
-         throw new JAPIException(JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.status)
+         throw new JAPIException(JSON.stringify(error))
 
       }
    }
 
    async addScenario(url, dt) {
       try {
+         const startTime = Date.now();
 
          const rows = dt.hashes()
 
@@ -508,6 +516,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             consoleError(url + " response - scenarioId : " + (response.data)["scenarioId"])
 
             await setSharedStore("buyerEmailID", userEmail)
@@ -520,14 +529,15 @@ class Axiosj_API {
       catch (error) {
          consoleError("res.status: " + stringify(error))
 
-         await setSharedStore("apiResponseStatus", error.response.status)
-         throw new JAPIException(stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.status)
+         throw new JAPIException(stringify(error))
 
       }
    }
 
    async updateScenario(url, dt) {
       try {
+         const startTime = Date.now();
 
          const rows = dt.hashes()
 
@@ -550,6 +560,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             //consoleError("response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
@@ -567,6 +578,7 @@ class Axiosj_API {
    }
    async updateScenarioRooms(url, roomId, scenarioId, installMethod) {
       try {
+         const startTime = Date.now();
 
          const callConfig = {
             headers: {
@@ -595,6 +607,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             //consoleError("response: " + stringify(response))
 
             await setSharedStore("apiResponseStatus", response.status)
@@ -636,6 +649,7 @@ class Axiosj_API {
    async lot(url, lotNum, lotBuilderReferenceNumber, rows) {
 
       try {
+         const startTime = Date.now();
          const callConfig = {
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -663,6 +677,7 @@ class Axiosj_API {
 
          // consoleError(url + " response data: " + JSON.stringify(response.data))
          if (response.status === 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("lotBuilderRefNumber", lotBuilderReferenceNumber);
             await setSharedStore("lotNumber", lotNum);
 
@@ -685,6 +700,7 @@ class Axiosj_API {
 
    async createBuyer(url = 'user', dt) {
       try {
+         const startTime = Date.now();
          consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
          const rows = dt.hashes()
 
@@ -738,6 +754,7 @@ class Axiosj_API {
          //consoleError(url + " response: " + (response.status))
 
          if (response.status === 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             consoleError(url + " reponse.data: " + JSON.stringify(response.data))
             await setSharedStore("buyerEmailID", buyerEmailID)
             await setSharedStore("apiResponseStatus", response.status)
@@ -765,6 +782,7 @@ class Axiosj_API {
 
    async createFlooringScenario(url = 'user/flooring-scenario', dt) {
       try {
+         const startTime = Date.now();
 
          consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
 
@@ -826,6 +844,7 @@ class Axiosj_API {
          consoleError(url + " response: " + (response.status))
 
          if (response.status === 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             consoleError(url + " reponse.data: " + JSON.stringify(response.data))
             await setSharedStore("scenarioId", JSON.stringify(response.data).scenarioId)
             await setSharedStore("apiResponseStatus", response.status)
@@ -850,6 +869,7 @@ class Axiosj_API {
 
    async createCWScenario(url = 'user/cw-design-scenario', dt) {
       try {
+         const startTime = Date.now();
 
          consoleLog(url + " call lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
          consoleLog(url + " call buyerEmailID: " + await getSharedStore("buyerEmailID"))
@@ -902,6 +922,7 @@ class Axiosj_API {
          consoleError(url + " response: " + (response.status))
 
          if (response.status === 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             consoleError(url + " reponse.data: " + JSON.stringify(response.data))
             await setSharedStore("scenarioId", JSON.stringify(response.data).scenarioId)
             await setSharedStore("apiResponseStatus", response.status)
@@ -933,6 +954,7 @@ class Axiosj_API {
    async deleteScenario(url = "scenario", dt) {
 
       try {
+         const startTime = Date.now();
 
          const rows = dt.hashes()
 
@@ -949,6 +971,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             //consoleError("response: " + stringify(response))
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response " + JSON.stringify(response.data))
@@ -965,6 +988,7 @@ class Axiosj_API {
    async getUserDesignScenario(url, dt) {
       //// {{HDS_API_URL}}/hds/api/v1/user/119autotestan@sogetthis.com/design-scenario
       try {
+         const startTime = Date.now();
          const rows = dt.hashes()
 
          const buyerEmail = (await getSharedStore("buyerEmailID")) ? await getSharedStore("buyerEmailID") : rows[0].buyerEmail;
@@ -990,6 +1014,7 @@ class Axiosj_API {
          )
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
 
@@ -1012,6 +1037,7 @@ class Axiosj_API {
    async geScenarioPrice(url, scenarioId) {
       // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price
       try {
+         const startTime = Date.now();
          const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
             headers: {
@@ -1020,6 +1046,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
             //consoleLog(url + " res.data: " + JSON.stringify(response.data))
@@ -1039,6 +1066,7 @@ class Axiosj_API {
    async getScenarioInstallMethods(url, scenarioId) {
       // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
       try {
+         const startTime = Date.now();
          const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
             headers: {
@@ -1047,6 +1075,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
@@ -1066,6 +1095,7 @@ class Axiosj_API {
    async getScenarioRooms(url, scenarioId) {
 
       try {
+         const startTime = Date.now();
          const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
             headers: {
@@ -1074,6 +1104,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
             //consoleLog(url + " res.data: " + JSON.stringify(response.data))
@@ -1093,6 +1124,7 @@ class Axiosj_API {
    async getScenarioDiagrams(url, scenarioId) {
       // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
       try {
+         const startTime = Date.now();
          const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
             headers: {
@@ -1101,6 +1133,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             // consoleLog("1095L: response: " + stringify(response))
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
@@ -1121,6 +1154,7 @@ class Axiosj_API {
    async floorplan_diagrams(url, fp_grid) {
       /// /hds/api/v1/diagram/flooring/floorplan-diagrams/<FloorPlan GRID>
       try {
+         const startTime = Date.now();
          const response = await axios.get(envUrl.apiBaseUrl + url + "/" + fp_grid, {
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -1128,8 +1162,11 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
-            consoleLog(url + "response: " + stringify(response))
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
+
             await setSharedStore("apiResponseStatus", response.status)
+            await expectToContainTextFF(JSON.stringify(response.data), "diagrams")
+
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
@@ -1138,9 +1175,7 @@ class Axiosj_API {
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
          //consoleError("res.config: " + stringify(error.response.config))
-         consoleError("error.data: " + stringify(error.response.data))
-
-         throw new JAPIException(JSON.stringify(error.response.data))
+         throw new JAPIException(JSON.stringify(error))
 
       }
    }
@@ -1148,6 +1183,8 @@ class Axiosj_API {
    async floorplan_diagram0Details(url, FPDiagramID, graphID) {
       /// /hds/api/v1/diagram/flooring/floorplan-diagram?floorPlanDiagramId=<FPDiagramID>&graphId=<graphID>
       try {
+         const startTime = Date.now();
+
          const response = await axios.get(envUrl.apiBaseUrl + url + "?floorPlanDiagramId=" + FPDiagramID + "&graphId=" + graphID, {
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -1155,27 +1192,31 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
-            consoleLog(url + "response: " + stringify(response))
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
+
+            //consoleLog(url + " response: " + stringify(response))
             await setSharedStore("apiResponseStatus", response.status)
+
+            await expectToContainTextFF(JSON.stringify(response.data), "RoomGraphID")
+
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
 
       catch (error) {
-         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res: " + stringify(error))
          //consoleError("res.config: " + stringify(error.response.config))
-         consoleError("error.data: " + stringify(error.response.data))
-
-         throw new JAPIException(JSON.stringify(error.response.data))
+         throw new JAPIException(JSON.stringify(error))
 
       }
    }
 
-
    async getSubscribers(url = 'subscribers', param) {
+      // {{HDS_API_URL}}/hds/api/v1/community/subscribers?region=NVR
+
       try {
-         // {{HDS_API_URL}}/hds/api/v1/community/subscribers?region=NVR
+         const startTime = Date.now();
          const response = await axios.get(envUrl.apiBaseUrl + "community/" + url + "?region=" + param, {
 
             headers: {
@@ -1184,6 +1225,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
             consoleLog(url + " res.data: " + JSON.stringify(response.data))
@@ -1201,8 +1243,10 @@ class Axiosj_API {
    }
 
    async searchCommunity(url = 'search', param1, param2, checkChars = false) {
+      ////{{HDS_API_URL}}/hds/api/v1/community/search?communityName=Crest&subscriberName=Meritage
       try {
-         ////{{HDS_API_URL}}/hds/api/v1/community/search?communityName=Crest&subscriberName=Meritage
+         const startTime = Date.now();
+
          const response = await axios.get(envUrl.apiBaseUrl + "community/" + url + "?communityName=" + param1 + "&subscriberName=" + param2, {
 
             headers: {
@@ -1211,6 +1255,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
             consoleLog(url + " response.data: " + JSON.stringify(response.data))
@@ -1238,7 +1283,10 @@ class Axiosj_API {
 
    async getCommunity(url = 'community', commGrid) {
       // # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}} 
+
+
       try {
+         const startTime = Date.now();
          const response = await axios.get(envUrl.apiBaseUrl + url + "/" + commGrid, {
 
             headers: {
@@ -1247,6 +1295,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
             //   consoleLog(url + " res.data: " + JSON.stringify(response.data))
@@ -1265,6 +1314,7 @@ class Axiosj_API {
 
    async getRegions(url = 'regions') {
       try {
+         const startTime = Date.now();
          const response = await axios.get(envUrl.apiBaseUrl + "community/" + url, {
 
             headers: {
@@ -1273,6 +1323,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
@@ -1292,6 +1343,7 @@ class Axiosj_API {
    async getFloorplan(url = 'floorplan', flrGrid) {
       // # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}} 
       try {
+         const startTime = Date.now();
          const response = await axios.get(envUrl.apiBaseUrl + url + "/" + flrGrid, {
 
             headers: {
@@ -1300,6 +1352,7 @@ class Axiosj_API {
          })
 
          if (response.status == 200) {
+            await expectResponseTimeToBeLessThanX(Date.now() - startTime, new data().getResTimeAllowed())
             await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api success response data " + JSON.stringify(response.data))
             //consoleLog(url + " res.data: " + JSON.stringify(response.data))

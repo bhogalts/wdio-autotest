@@ -185,7 +185,7 @@ Feature: HDS Java-APIs Test Suite
         Then User api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario
-    @japi @jv @buyergp @wip1
+    @japi @jv @buyergp @wip
     Scenario Outline: JAPI_20_create_a_new_flooring-scenario_for_the_buyer
         Given make a request to flooring-scenario api to create a new flooring-scenario for the buyer
             | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          | comment | builderFloorplanReferenceNumber |
@@ -193,7 +193,7 @@ Feature: HDS Java-APIs Test Suite
         Then flooring-scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/cw-design-scenario
-    @japi @jv @buyergp @wip1
+    @japi @jv @buyergp @wip
     Scenario Outline: JAPI_21_create_a_new_cw-design-scenario_for_the_buyer
         Given make a request to cw-design-scenario api to create a new CW-scenario for the buyer
             | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          | comment | builderFloorplanReferenceNumber |
@@ -303,7 +303,7 @@ Feature: HDS Java-APIs Test Suite
 
 
     # {{HDS_API_URL}}/hds/api/v1/diagram/flooring/floorplan-diagrams/<FloorPlan GRID>
-    @japi @wip
+    @japi @wip1
     Scenario Outline: JAPI_32_get_Diagrams_of_an_area_of_a_Floorplan
         Given get diagrams of an area of a floorplan <FloorPlan_GRID>
         Then floorplan-diagrams api returns response status of 200 for <FloorPlan_GRID>
@@ -316,7 +316,7 @@ Feature: HDS Java-APIs Test Suite
     @japi @wip1
     Scenario Outline: JAPI_33_get_Diagram_details_of_an_area_for_a_FloorplanDiagramID_and_RoomGraphID
         Given get diagram details of an area for a FloorplanDiagramID <FloorplanDiagramID> and RoomGraphID <RoomGraphID>
-        Then floorplan-diagram api returns response status of 200 for FloorplanDiagramID <FloorplanDiagramID>
+        Then floorplan-diagram api returns response status of 200 for RoomGraphID <RoomGraphID>
         Examples:
             | FloorplanDiagramID | RoomGraphID |
             | 192538             | 188556      |

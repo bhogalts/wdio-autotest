@@ -15,6 +15,13 @@ class ElementNotFoundError extends Error {
     }
 }
 
+class ResponseTimeAssertionError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = "ResponseTimeAssertionError";
+    }
+}
+
 class WDIOAssertionError extends ASSERT.AssertionError {
     constructor(message) {
         super(message);
@@ -553,6 +560,18 @@ module.exports = {
         }
     },
 
+    async expectResponseTimeToBeLessThanX(responseTime, allowedTime = 7000) {
+
+        try {
+            chaiExpect(responseTime).to.be.lessThan(allowedTime);
+            allureReporter.addStep("responseTime: " + responseTime + "ms", "", 'passed');
+
+        } catch (error) {
+            allureReporter.addStep(error + " | responseTime: " + responseTime + "ms", "", 'failed');
+            throw new ResponseTimeAssertionError('error: ' + error.message)
+        }
+    },
+
     async skiptheStep(elementLabel) {
         try {
             allureReporter.addStep(elementLabel, '', 'skipped');
@@ -735,7 +754,6 @@ module.exports = {
         } catch (error) {
             allureReporter.addStep('expectToContainText, error.message: ' + error.message, '', 'failed');
             throw new ElementNotFoundError('error: ' + error.message)
-
         }
     },
 
