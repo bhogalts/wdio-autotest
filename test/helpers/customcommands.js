@@ -561,14 +561,14 @@ module.exports = {
     },
 
     async expectResponseTimeToBeLessThanX(responseTime, allowedTime = 7000) {
-
         try {
             chaiExpect(responseTime).to.be.lessThan(allowedTime);
             allureReporter.addStep("responseTime: " + responseTime + "ms", "", 'passed');
 
         } catch (error) {
+           // console.error(error + " | responseTime: " + responseTime + "ms")
             allureReporter.addStep(error + " | responseTime: " + responseTime + "ms", "", 'failed');
-            throw new ResponseTimeAssertionError('error: ' + error.message)
+            throw (error.message)
         }
     },
 
