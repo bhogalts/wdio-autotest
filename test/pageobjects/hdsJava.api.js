@@ -36,9 +36,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed(url + " api response.status " + response.status)
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            await setSharedStore("apiResponseStatus", response.status)
+            await this.assertResponse(response, resTime)
          }
       }
 
@@ -100,10 +98,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (parseInt(response.status) == 200) {
-            await markAPITestPassed(url + " api response.status " + response.status)
-
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            await setSharedStore("apiResponseStatus", response.status)
+            await this.assertResponse(response, resTime)
          }
       } catch (error) {
          consoleError("108L: " + stringify(error))
@@ -229,11 +224,9 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
+            await this.assertResponse(response. resTime)
 
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             //consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
@@ -274,10 +267,8 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await this.assertResponse(response, resTime);
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
          }
       }
       catch (error) {
@@ -309,12 +300,8 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            //consoleError("response: " + stringify(response))
-
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + response.status + " " + JSON.stringify(response.data))
+            await this.assertResponse(response. resTime)
+            await markAPITestPassed(url + " api response date " + JSON.stringify(response.data))
 
             await setSharedStore("newCWdesignId", (response.data)["designId"])
          }
@@ -406,19 +393,16 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
+            await this.assertResponse(response. resTime)
             //consoleError("response: " + stringify(response))
 
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + response.status)
+            await markAPITestPassed(url + " api response data " + response.status)
          }
       }
 
       catch (error) {
          consoleError("res.status: " + stringify(error))
-         //         consoleError("res.config: " + stringify(error.response.config))
-
+         // consoleError("res.config: " + stringify(error.response.config))
          consoleError("error.response.data: " + stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status)
 
@@ -490,11 +474,9 @@ class Axiosj_API {
 
          if (response.status == 200) {
 
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
+            await this.assertResponse(response. resTime)
             // consoleError("response: " + stringify(response))
 
-            await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api response statusText" + response.statusText)
          }
       }
@@ -534,14 +516,12 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
+            await this.assertResponse(response. resTime)
             consoleError(url + " response - scenarioId : " + (response.data)["scenarioId"])
 
             await setSharedStore("buyerEmailID", userEmail)
             await setSharedStore("scenarioId", (response.data)["scenarioId"])
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + response.status + " " + (JSON.stringify(response.data)))
+            await markAPITestPassed(url + " api response data " + response.status + " " + (JSON.stringify(response.data)))
          }
       }
 
@@ -578,11 +558,9 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
+            await this.assertResponse(response. resTime)
             //consoleError("response: " + stringify(response))
 
-            await setSharedStore("apiResponseStatus", response.status)
             await markAPITestPassed(url + " api response data: " + JSON.stringify(response.data))
          }
       }
@@ -627,12 +605,10 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
+            await this.assertResponse(response. resTime)
             //consoleError("response: " + stringify(response))
 
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + response.status)
+            await markAPITestPassed(url + " api response data " + response.status)
          }
       }
 
@@ -699,15 +675,14 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status === 200) {
-            await markAPITestPassed(url + " api response.status " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber);
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
+            await this.assertResponse(response, resTime);
+
+            await markAPITestPassed("lot builderReferenceNumber: " + (response.data).builderReferenceNumber);
             await setSharedStore("lotBuilderRefNumber", lotBuilderReferenceNumber);
             await setSharedStore("lotNumber", lotNum);
-
-            await setSharedStore("apiResponseStatus", response.status);
          }
          else
-            await markAPITestFailed(url + " api response.status " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber);
+            await markAPITestFailed(url + " api response data " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber);
 
       } catch (error) {
          consoleError(url + " error: " + stringify(error));
@@ -773,12 +748,11 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status === 200) {
-            await markAPITestPassed(url + " api response.status " + response.status + " | responseTime: " + resTime + " | hdsJobId: " + (response.data).hdsJobId + " | buyerEmailID: " + buyerEmailID)
+            await markAPITestPassed(" reponse.data: " + JSON.stringify(response.data) + "| hdsJobId: " + (response.data).hdsJobId + " | buyerEmailID: " + buyerEmailID)
+            await this.assertResponse(response, resTime);
 
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
             consoleError(url + " reponse.data: " + JSON.stringify(response.data))
             await setSharedStore("buyerEmailID", buyerEmailID)
-            await setSharedStore("apiResponseStatus", response.status)
          }
          else {
             await markAPITestFailed(url + " api response " + response.status + " | hdsJobId: " + (response.data).hdsJobId + " | buyerEmailID: " + buyerEmailID)
@@ -862,15 +836,15 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status === 200) {
-            await markAPITestPassed(url + " api response.status " + response.status + " | scenarioId: " + (response.data).scenarioId + " | buyerEmailID: " + buyerEmailID)
+            await markAPITestPassed(" reponse.data: " + JSON.stringify(response.data) + " | buyerEmailID: " + buyerEmailID)
 
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
+            await this.assertResponse(response, resTime)
+
             consoleError(url + " reponse.data: " + JSON.stringify(response.data))
             await setSharedStore("scenarioId", JSON.stringify(response.data).scenarioId)
-            await setSharedStore("apiResponseStatus", response.status)
          }
          else {
-            await markAPITestFailed(url + " api response.status " + response.status + " | scenarioId: " + (response.data).scenarioId + " | buyerEmailID: " + buyerEmailID)
+            await markAPITestFailed(url + " api response data " + response.status + " | scenarioId: " + (response.data).scenarioId + " | buyerEmailID: " + buyerEmailID)
          }
 
       }
@@ -939,18 +913,16 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status === 200) {
-            await markAPITestPassed(url + " api response.status " + response.status + "  | scenarioId: " + (response.data).scenarioId + " | buyerEmailID: " + buyerEmailID)
-
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
+            await markAPITestPassed(" reponse.data: " + JSON.stringify(response.data) + " | buyerEmailID: " + buyerEmailID)
+            await this.assertResponse(response, resTime)
             consoleError(url + " reponse.data: " + JSON.stringify(response.data))
             await setSharedStore("scenarioId", JSON.stringify(response.data).scenarioId)
-            await setSharedStore("apiResponseStatus", response.status)
             await setSharedStore("communityNummber", communityNumber)
             await setSharedStore("buyerEmailID", buyerEmailID)
 
          }
          else {
-            await markAPITestFailed(url + " api response.status " + response.status + " | scenarioId: " + (response.data).scenarioId)
+            await markAPITestFailed(url + " api response data " + response.status + " | scenarioId: " + (response.data).scenarioId)
          }
 
       }
@@ -990,11 +962,9 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
+            await this.assertResponse(response. resTime)
             //consoleError("response: " + stringify(response))
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
          }
       }
 
@@ -1035,10 +1005,8 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await this.assertResponse(response. resTime)
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
 
             expectToContainText(JSON.stringify(response.data), "flooringScenario")
 
@@ -1069,10 +1037,8 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await this.assertResponse(response. resTime)
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             //consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
@@ -1100,10 +1066,8 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await this.assertResponse(response. resTime)
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
@@ -1131,10 +1095,8 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await this.assertResponse(response. resTime)
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             //consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
@@ -1162,11 +1124,8 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            // consoleLog("1095L: response: " + stringify(response))
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await this.assertResponse(response. resTime)
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
@@ -1193,13 +1152,10 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
+            await this.assertResponse(response. resTime)
 
-            await setSharedStore("apiResponseStatus", response.status)
             await expectToContainTextFF(JSON.stringify(response.data), "diagrams")
-
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
@@ -1225,15 +1181,11 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-
-            //consoleLog(url + " response: " + stringify(response))
-            await setSharedStore("apiResponseStatus", response.status)
+            await this.assertResponse(response. resTime)
 
             await expectToContainTextFF(JSON.stringify(response.data), "RoomGraphID")
 
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
@@ -1260,10 +1212,8 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await this.assertResponse(response, resTime)
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
@@ -1292,10 +1242,8 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await this.assertResponse(response, resTime)
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             consoleLog(url + " response.data: " + JSON.stringify(response.data))
          }
       }
@@ -1334,10 +1282,8 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await this.assertResponse(response. resTime)
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             //   consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
@@ -1364,10 +1310,8 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await this.assertResponse(response. resTime)
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
@@ -1395,10 +1339,8 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await markAPITestPassed("response.status: " + response.status, "", 'passed');
-            await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed())
-            await setSharedStore("apiResponseStatus", response.status)
-            await markAPITestPassed(url + " api response.status " + JSON.stringify(response.data))
+            await this.assertResponse(response. resTime)
+            await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             //consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
       }
@@ -1411,7 +1353,11 @@ class Axiosj_API {
          throw new Error(stringify(error))
       }
    }
-
+   async assertResponse(response, resTime) {
+      await markAPITestPassed("response.status: " + response.status, "", 'passed');
+      await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed());
+      await setSharedStore("apiResponseStatus", response.status);
+   }
    /// end of the class
 }
 export default new Axiosj_API();

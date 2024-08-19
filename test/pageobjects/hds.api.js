@@ -156,7 +156,7 @@ class AxiosAPI {
             callConfig
          )
 
-         if (response.status && response.status == 200) {
+         if (response.status == 200) {
 
             // consoleLog(url + "response: " + stringify(response))
             await setSharedStore("commTitleSmall", commName)
@@ -371,7 +371,6 @@ class AxiosAPI {
          },
             callConfig
          )
-
          await setSharedStore("apiResponseStatus", response.status)
          await markAPITestPassed(url + " api success response - builderFloorplanRefNum: " + builderFloorplanReferenceNumber)
 
