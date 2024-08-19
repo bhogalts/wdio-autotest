@@ -567,7 +567,7 @@ module.exports = {
 
         } catch (error) {
            // console.error(error + " | responseTime: " + responseTime + "ms")
-            allureReporter.addStep(error + " | responseTime: " + responseTime + "ms", "", 'failed');
+            allureReporter.addStep("responseTime " + error, "", 'failed');
             throw (error.message)
         }
     },
@@ -607,6 +607,7 @@ module.exports = {
         }
     },
 
+    
     markAPITestPassed: async function (elementLabel = '') {
         try {
             chaiExpect(true).to.be.true;

@@ -3,6 +3,15 @@ import { consoleLog } from '../helpers/customcommands';
 const data = require('../data/appCredentials.json');
 
 export default class appData {
+
+    getResTimeAllowed() {
+        return 7000;
+    }
+
+    getResTimeAllowedN() {
+        return 9000;
+    }
+
     getEnv() {
         consoleLog("ENV: " + process.env.ENV)
 
@@ -11,7 +20,7 @@ export default class appData {
         else
             //// QA, UAT, DMH, HDSJAVA, HDSJAVAUAT
             //return process.env.ENV = "HDSAPIQA"
-            //return process.env.ENV = "QAMAINT"
+           //return process.env.ENV = "QA"
             return process.env.ENV = "DMH"
             //return process.env.ENV = "UAT"
             //return process.env.ENV = "STAGING"
@@ -163,10 +172,6 @@ Curae nisi pharetra magnis felis litora malesuada. Per quis condimentum lobortis
 Platea praesent per enim per congue. Leo donec vivamus dui pretium et nulla malesuada. Vehicula mi erat, vestibulum maximus potenti vitae? Proin cubilia consectetur integer auctor non suspendisse porta mus. Nostra tortor scelerisque sociosqu netus magna dignissim morbi fusce congue. Accumsan at proin vivamus id eu placerat fermentum justo. Senectus fusce facilisi faucibus dignissim quisque vel faucibus.
 
 Risus tempor dignissim ut sem etiam vel ipsum justo quisque. Dignissim dolor cubilia taciti dolor molestie sem praesent. Elit maecenas eget tempor aliquet pulvinar sapien ligula. Pellentesque proin diam taciti potenti ultrices. Convallis ultricies hac vehicula magnis maecenas dis. Platea libero bibendum integer vel vivamus luctus faucibus penatibus. Malesuada est praesent aenean hac egetone billin 2048`
-    }
-
-    getResTimeAllowed() {
-        return 7000;
     }
 
 }

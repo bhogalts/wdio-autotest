@@ -245,6 +245,11 @@ Then(/^select a (.+) product color and Save Standards$/, async (product) => {
 Then(/^open new (.+) community created using hds-api$/, async (community) => {
   await homePage.setValueToCommunitiesSearchBox(community);
 })
+
+Then(/^open (.+) community details page$/, async (community) => {
+  await homePage.setValueToCommunitiesSearchBox(community);
+})
+
 Then(/^validate the details of the modified community$/, async (community = 'apitest') => {
   await homePage.setValueToCommunitiesSearchBox(community);
   // await homePage.validateCommunityDetails()

@@ -19,12 +19,13 @@ Feature: HDS-APIs TollBros Test Suite
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
         Then the community api returns a response status 403
 
-    @api @uatapi @Community @updateCommunity @wip
+    @api @uatapi @Community @updateCommunity @wip1
     Scenario Outline: API_03_Create_a_community_and_Modify_Community-name
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | BLD0003                | NVR                    | Comm apitest  | CRN                             |
         Then the community api returns a response status 200
+
         Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
@@ -33,14 +34,15 @@ Feature: HDS-APIs TollBros Test Suite
         Then validate Community Ready for Buyers Status is set to Not Ready
         Then set community Ready for Buyers Status yes and save
 
-        Given update community name in existing community
+        Given update community name of an existing community using the api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | BLD0003                | NVR                    | Comm apitest  | CRN2023052423                   |
         Then the Community API returns response status 200 to update a community
-        # ##Given I am logged in to HDS as a TollAdmin
-        Given HDS Home page is displayed
-        When Communities page link under Community Management Menu is clicked
-        Then open new apitest community created using hds-api
+        # # ##Given I am logged in to HDS as a TollAdmin
+        # Given HDS Home page is displayed
+        # When Communities page link under Community Management Menu is clicked
+        # Then open updated community details page
+        
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
     @api @uatapi @buyer @buyerOneFpBRN @wip
@@ -345,7 +347,7 @@ Feature: HDS-APIs TollBros Test Suite
         Then the buyer api returns a response status 500
 
     # Nvr toll brothers
-    @api @uatapi @buyer @buyerNotReady @wip1
+    @api @uatapi @buyer @buyerNotReady @wip
     Scenario Outline: API_17_Attempt_to_create_a_buyer_on_community_not_ready_for_buyers
         # create a buyer
         Given create a buyer on a floorplan BRN with Community Not Ready for Buyers
@@ -484,7 +486,7 @@ Feature: HDS-APIs TollBros Test Suite
             | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 5   | true              | ROOM_INFO |
         Then the selections api returns a response status 200
 
-    @api @uatapi @communityUpdate @wip1
+    @api @uatapi @communityUpdate @wip
     Scenario Outline: API_29_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
@@ -495,8 +497,8 @@ Feature: HDS-APIs TollBros Test Suite
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'Comm apitest' community dropdown list
         Then Open the Buyer page to validate the details
-        # When open Flooring Design Scenario list page of the Buyer
-        # Then click on Print Preliminary Quote button
+    # When open Flooring Design Scenario list page of the Buyer
+    # Then click on Print Preliminary Quote button
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
     @api @uatapi @floorPlan @wip

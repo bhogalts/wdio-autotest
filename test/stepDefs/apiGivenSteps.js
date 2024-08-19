@@ -34,7 +34,7 @@ Given(/^create a new community using hds-api$/, async function (dt) {
 
 })
 
-Given(/^update community name in ([^"].+) community$/, async function (existingComm, dt) {
+Given(/^update community name of an ([^"].+) community using the api$/, async function (existingComm, dt) {
 
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.updateCommunity("communities", dt, existingComm)

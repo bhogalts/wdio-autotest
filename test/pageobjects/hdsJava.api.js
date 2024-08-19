@@ -224,7 +224,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
 
             await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             //consoleLog(url + " res.data: " + JSON.stringify(response.data))
@@ -280,8 +280,6 @@ class Axiosj_API {
    async CW_addDesign(url = 'cw/design', dt) {
 
       try {
-         const startTime = Date.now();
-
          const rows = dt.hashes()
 
          const callConfig = {
@@ -289,7 +287,8 @@ class Axiosj_API {
                Authorization: await this.getauthorizeToken()
             }
          };
-
+         const startTime = Date.now();
+         
          const response = await axios.post(envUrl.apiBaseUrl + url, {
             "userEmail": rows[0].userEmail,
             "designName": rows[0].designName,
@@ -300,7 +299,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             await markAPITestPassed(url + " api response date " + JSON.stringify(response.data))
 
             await setSharedStore("newCWdesignId", (response.data)["designId"])
@@ -393,7 +392,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             //consoleError("response: " + stringify(response))
 
             await markAPITestPassed(url + " api response data " + response.status)
@@ -474,7 +473,7 @@ class Axiosj_API {
 
          if (response.status == 200) {
 
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             // consoleError("response: " + stringify(response))
 
             await markAPITestPassed(url + " api response statusText" + response.statusText)
@@ -516,7 +515,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             consoleError(url + " response - scenarioId : " + (response.data)["scenarioId"])
 
             await setSharedStore("buyerEmailID", userEmail)
@@ -558,7 +557,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             //consoleError("response: " + stringify(response))
 
             await markAPITestPassed(url + " api response data: " + JSON.stringify(response.data))
@@ -605,7 +604,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             //consoleError("response: " + stringify(response))
 
             await markAPITestPassed(url + " api response data " + response.status)
@@ -962,7 +961,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             //consoleError("response: " + stringify(response))
             await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
          }
@@ -1005,7 +1004,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
 
             expectToContainText(JSON.stringify(response.data), "flooringScenario")
@@ -1037,7 +1036,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             //consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
@@ -1066,7 +1065,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
@@ -1095,7 +1094,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             //consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
@@ -1124,7 +1123,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
@@ -1152,7 +1151,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
 
             await expectToContainTextFF(JSON.stringify(response.data), "diagrams")
             await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
@@ -1181,7 +1180,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
 
             await expectToContainTextFF(JSON.stringify(response.data), "RoomGraphID")
 
@@ -1282,7 +1281,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             //   consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
@@ -1310,7 +1309,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             // consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
@@ -1339,7 +1338,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            await this.assertResponse(response. resTime)
+            await this.assertResponse(response, resTime)
             await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
             //consoleLog(url + " res.data: " + JSON.stringify(response.data))
          }
