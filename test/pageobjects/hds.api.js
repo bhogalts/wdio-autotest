@@ -544,7 +544,7 @@ class AxiosAPI {
          }
       } catch (error) {
 
-         consoleError("error: " + JSON.stringify(error))
+         consoleError("error: " + stringify(error))
          await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
 
@@ -1595,7 +1595,7 @@ class AxiosAPI {
          consoleLog(url + " api response " + JSON.stringify(response.data) + " CRN: " + await getSharedStore("communityRefNum"));
 
          if (response.status == 200) {
-            
+
             consoleLog(url + " response " + JSON.stringify(response.data))
 
             await setSharedStore("communityRefNum", rows[0].builderCommunityReferenceNumber);
@@ -1605,7 +1605,7 @@ class AxiosAPI {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
          }
       } catch (error) {
-         consoleError("error - " + JSON.stringify(error))
+         consoleError("error - " + stringify(error))
          // consoleError("error.message - " + stringify(error.message))
          // await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.response.statusText))
          //await setSharedStore("apiResponseStatus", error.response.status);         
@@ -1702,7 +1702,7 @@ class AxiosAPI {
 
       } catch (error) {
          consoleError("(error.res): " + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.response.statusText) + " - " + JSON.stringify(error.response.data))
+         await markAPITestFailed(url + " API response: " + (error.status) +" - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.response.status);
 
          throw new Error(stringify(error))
@@ -2070,9 +2070,9 @@ class AxiosAPI {
 
       } catch (error) {
          consoleError("err.res:" + "\n" + JSON.stringify(error.response.data) + "\n" + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + (error.status) + " - " + JSON.stringify(error.response))
+         await markAPITestFailed(url + " API response: " + (error.status) + " - " + stringify(error.response))
          await setSharedStore("apiResponseStatus", error.status);
-         await setSharedStore("apiResponseStatusText", error);
+         await setSharedStore("apiResponseStatusText", JSON.stringify(error.response.data));
 
       }
 
