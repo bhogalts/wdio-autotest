@@ -19,7 +19,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # # Given validate and create access token with auth-token api
     # # Then the token api returns a response status 200
 
-    @api @uatapi @Community @wip1
+    @api @uatapi @Community @wip
     Scenario Outline: API_02_Create_a_community_using_hds-api_for_Taylor_Morrison_Subscriber
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber | builderCRN |
@@ -35,7 +35,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Then set community Ready for Buyers Status yes and save
 
 
-    @api @uatapi @Community @updateCommunity @wip1
+    @api @uatapi @Community @updateCommunity @wip
     Scenario Outline: API_03_Modify_a_community_the_name_of_the_Community
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -187,7 +187,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     #When HDS QA site is opened
     @api @uatapi @floorplan @wip
-    Scenario Outline: API_7_Modify_a_Floorplan_for_a_community_using_hds-api
+    Scenario Outline: API_07_Modify_a_Floorplan_for_a_community_using_hds-api
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
@@ -217,7 +217,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         And User clicks on Floor Plans link under Community Management
 
     # #Precondition: The lot has a floorplan assigned, as it has been used by a job which was cancelled.
-    @api @uatapi @buyer @reuseLot @wip
+    @api @uatapi @buyer @reuseLot @wip1
     Scenario Outline: API_08_Remove_a_floorplan_from_the_lot-Cancel_a_buyer_of_a_community
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -245,7 +245,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer API returns a response status 200 to Cancel Buyer
+        Then the buyer API returns a response status 200 to Cancel-Buyer
         # Cancel a buyer
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
@@ -285,7 +285,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
             | BLD0001                | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then the buyer API returns response status 200 to Cancel Buyer
+        Then the buyer API returns response status 200 to Cancel-Buyer
         # create a buyer
         Given call buyer api to create a buyer on a floorplan reuse_lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -365,7 +365,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
             | BLD0001                | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then the buyer API returns response status 200 to Cancel Buyer
+        Then the buyer API returns response status 200 to Cancel-Buyer
         #create a floorplan
         Given create another floorplan for the community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
@@ -1046,7 +1046,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_61_buyer/reverse-plan_api_to_Turn_the_"Reverse_Plan"_Flag_for_a_buyer_with_a_Non-Reversible_Floorplan
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
-        Then the buyer-reverse-plan api returns a response status 500 for lot_grid <lotGRID>
+        Then the buyer-reverse-plan api returns a response status 500 for lot_grid-<lotGRID>
         Examples:
             | lotGRID | reversePlanFlag | jobId  |
             | L002335 | true            | 199562 |
@@ -1137,7 +1137,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call flooringdesign CopyScenario api to validate-only copy a Design Scenario
             | sourceFlooringDesignId | targetFlooringDesignId | doNotUseWHC | validateOnly |
             | 401108                 | 420663                 | true        | true         |
-        Then the flooringdesign-CopyScenario API returns response status 200 to validateOnly
+        Then the flooringdesign-CopyScenario API returns response status 200 to validateOnly-copy
 
     @copyflooringSce @wip
     Scenario Outline: API_69_Copy_Flooring_Design_Scenario_from_source_to_target_design_scenario
@@ -1167,7 +1167,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call CWdesign CopyScenario api to validate-only copy a Design Scenario
             | sourceCWDesignId | targetCWDesignId | doNotUseWHC | validateOnly |
             | 97360            | 109672           | true        | true         |
-        Then the cwdesign-CopyScenario API returns response status 200 to validateOnly
+        Then the cwdesign-CopyScenario API returns response status 200 to validateOnly-copy
 
     @copyCWSce @wip
     Scenario Outline: API_71_Copy_CW_Design_Scenario_from_source_to_target_design_scenario

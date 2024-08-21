@@ -5994,7 +5994,7 @@ class HomePage extends BasePage {
   async validateFlrTakeOffEditedProduct(edit = true) {
 
     let elm
-    
+
     consoleLog("productStylEditedName: " + await getSharedStore("productStylEditedName") + " productNameReplaced: " + await getSharedStore("productNameReplaced"))
 
     let strSplit = await getSharedStore("productNameReplaced");
@@ -6007,7 +6007,7 @@ class HomePage extends BasePage {
       strSplit = (await getSharedStore("productNameReplaced")).split(" ")
 
       // if (await getSharedStore("productStylEditedName").indexOf("'") > 0) { /// if str contain single-qoute char then split the str
-      editstr = (await getSharedStore("productStylEditedName")).split(" ")
+      const editstr = (await getSharedStore("productStylEditedName")).split(" ")
 
       //consoleLog("str[0] str[1]:" + strSplit[0] + " " + strSplit[1])
 

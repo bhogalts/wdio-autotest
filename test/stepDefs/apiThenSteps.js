@@ -2,31 +2,38 @@ import { Then } from "@cucumber/cucumber";
 import apiPage from "../pageobjects/hds.api";
 import jApiPage from "../pageobjects/hdsJava.api"
 
-Then(/^(.+) api responded with a status of (.+) for (.+)$/, async function (api, status, grid) {
+Then(/^(.+) api returns a response status ([\d+g]+)$/, async function (api, status) {
+  await apiPage.validateApiResponseStatus(api, status)
+})
+
+Then(/^(.+) api responded with a status of ([\d+g]+) for (.+)$/, async function (api, status, grid) {
   await apiPage.expectedAPIResponseStatus(api, status, grid)
 })
 
-Then(/^the (.+) API returns response status (.+) to (.+)$/, async function (api, status, str) {
+Then(/^the (.+) API returns response status ([\d+g]+) to (.+)$/, async function (api, status, str) {
   await apiPage.validateApiResponseStatus(api, status)
 })
 
-Then(/^(.+) api returns response status of (.+) for (.+)$/, async function (api, status, str) {
+Then(/^(.+) api returns response status of ([\d+g]+) for (.+)$/, async function (api, status, str) {
   await apiPage.validateApiResponseStatus(api, status)
 })
 
-Then(/^the (.+) API returns a response status (.+) to (.+)$/, async function (api, status, pid) {
+Then(/^the (.+) API returns a response status ([\d+g]+) to (.+)$/, async function (api, status, pid) {
   await apiPage.validateApiResponseStatus(api, status)
 })
 
-Then(/^(.+) API returns a success status (.+) to (.+)$/, async function (api, status, action) {
+Then(/^(.+) API returns a success status ([\d+g]+) to (.+)$/, async function (api, status, action) {
   await apiPage.validateApiResponseStatus(api, status)
 })
 
-Then(/^(.+) API returns a response status (.+)$/, async function (api, status) {
+Then(/^(.+) API returns a response status ([\d+g]+)$/, async function (api, status) {
+  await apiPage.validateApiResponseStatus(api, status)
+})
+Then(/^the (.+) api returns a response status ([\d+g]+) to (.+)$/, async function (api, status) {
   await apiPage.validateApiResponseStatus(api, status)
 })
 
-Then(/^(.+) api returns a response status (.+)$/, async function (api, status) {
+Then(/^the (.+) api returns a response status ([\d+g]+) for (.+)$/, async function (api, status) {
   await apiPage.validateApiResponseStatus(api, status)
 })
 

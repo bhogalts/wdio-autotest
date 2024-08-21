@@ -566,9 +566,9 @@ module.exports = {
             allureReporter.addStep("responseTime: " + responseTime + "ms", "", 'passed');
 
         } catch (error) {
-           // console.error(error + " | responseTime: " + responseTime + "ms")
+            // console.error(error + " | responseTime: " + responseTime + "ms")
             allureReporter.addStep("responseTime " + error, "", 'failed');
-            throw (error.message)
+            throw ("responseTime " + error)
         }
     },
 
@@ -607,7 +607,7 @@ module.exports = {
         }
     },
 
-    
+
     markAPITestPassed: async function (elementLabel = '') {
         try {
             chaiExpect(true).to.be.true;
@@ -688,8 +688,8 @@ module.exports = {
             chaiExpect(title).to.be.equal(str);
             allureReporter.addStep('response Status: ' + title, "", 'passed');
         } catch (error) {
-            allureReporter.addStep('expectStatusToBeOK, error.message: ' + error.message, await getScreenshot(), 'failed');
-            throw new ElementNotFoundError('error: ' + error.message)
+            allureReporter.addStep('expectStatusToBeOK, error.message: ' + error.message, "", 'failed');
+            throw ('error: ' + error)
         }
     },
 
