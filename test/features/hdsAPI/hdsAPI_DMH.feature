@@ -2,13 +2,13 @@ Feature: HDS-APIs UAT-DMH Test Suite
     Feature Description "HDS APIs Scenarios under Taylor_Morrison_Subscriber"
 
     # #auth TOKEN expire after 120 min on production and QA, run this before any other test
-    @api @uatapi @buyer @reuseLot @reuseLotFP @wip1 
+    @api @uatapi @buyer @reuseLot @reuseLotFP @wip1
     Scenario Outline: API_01_Token_api-get_autorization_token_from_hds-api
         Given validate and create access token with auth-token api
-        Then token api returns a response status 200
+        Then the token api returns a response status 200
         Then initialize common params for api tests
-            | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
-            | BLD0001                | NC                     | apiTest TanComm_2023040499 edt_12 | CRN20231020_27                  | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
+            | builderReferenceNumber | builderRegionReference | communityName                | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
+            | BLD0001                | NC                     | iehComm UATDMH CRN240819_119 | CRN240819_119                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
     # CRN240501_820
     # Given I am logged in to HDS as a Admin
 
@@ -17,14 +17,14 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # Scenario Outline: API_01_Token-api_get_autorization_token_from_hds-api
     #     Then a pause is given to get token_api call completed
     # # Given validate and create access token with auth-token api
-    # # Then token api returns a response status 200
+    # # Then the token api returns a response status 200
 
-    @api @uatapi @Community @wip
+    @api @uatapi @Community @wip1
     Scenario Outline: API_02_Create_a_community_using_hds-api_for_Taylor_Morrison_Subscriber
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber | builderCRN |
             | BLD0001                | NC                     | Comm UATDMH   | CRN                             |            |
-        Then community api returns a response status 200
+        Then the community api returns a response status 200
 
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -35,12 +35,12 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Then set community Ready for Buyers Status yes and save
 
 
-    @api @uatapi @Community @updateCommunity @wip
+    @api @uatapi @Community @updateCommunity @wip1
     Scenario Outline: API_03_Modify_a_community_the_name_of_the_Community
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
-        # Then Community API returns response status 200 to create a community
+        # Then the Community API returns response status 200 to create a community
 
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
@@ -67,17 +67,17 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240125_337                   | apiTest TanComm_2023033086 edt_96 |
-        Then lot api returns a response status 200
+        Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
             | BLD0001                | NC                     | CRN                             | LRN2023051643             | CRN240125_337                   | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
-        Then buyer api returns a response status 200
+        Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
@@ -91,7 +91,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     # Given create a community using hds-api
     #     #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
     #     #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
-    #     # Then community api returns a response status 200
+    #     # Then the community api returns a response status 200
 
     #     # Given I am logged in to HDS as a Admin
     #     # Given HDS Home page is displayed
@@ -104,17 +104,17 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     Given create a floorplan for OPEN community using hds-api
     #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
     #         | BLD0001       | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
-    #     Then floorplan api returns a response status 200
+    #     Then the floorplan api returns a response status 200
     #     # create a lot
     #     Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
     #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
     #         | BLD0001       | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240125_337                   | apiTest TanComm_2023033086 edt_96 |
-    #     Then lot api returns a response status 200
+    #     Then the lot api returns a response status 200
     #     # create a buyer
     #     Given create a buyer on a floorplan BRN with given attributes
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName                        | lastName        | address | active | designCompleteByDate     | salesContractDate        | type            |
     #         | BLD0001       | NC                     | CRN                             | LRN2023051643             | CRN240125_337                   | BYR                         | Tillia123123234m'son tom-1 xxson | S234234auw'1 Lc |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
-    #     Then buyer api returns a response status 200
+    #     Then the buyer api returns a response status 200
     #     # Given I am logged in to HDS as a Admin
     #     Given HDS Home page is displayed
     #     When Buyers page link under Design Center Menu is clicked
@@ -128,7 +128,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call buyer api to update a buyer name, address and buyer_type
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | BLD0001                | NC                     | CRN2023041914                   | LRN2023041986             | BFP20230419950                  | BYR2023041919               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then buyer api returns a response status 200
+        Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
@@ -141,7 +141,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
-        # Then community api returns a response status 200
+        # Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
         # When Communities page link under Community Management Menu is clicked
@@ -155,30 +155,30 @@ Feature: HDS-APIs UAT-DMH Test Suite
             # Given create new floorplan for the community with given attributes
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | FP         | PN       | 1200          | createCommunityCRN              | BFP                             |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
 
         # create floorplan - second
         Given create another floorplan for the community with given attributes
             | builderReferenceNumber | builderRegionReference | planNumber      | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
 
         # create a lot on second floorplan
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | createCommunityCRN              |
-        Then lot api returns a response status 200
+        Then the lot api returns a response status 200
 
         # create a floorplan - third
         Given create third floorplan for the community with given attributes
             | builderReferenceNumber | builderRegionReference | planNumber      | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
         # create a buyer - on third floorplan and first lot
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | createCommunityCRN              | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then buyer api returns a response status 200
+        Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
@@ -191,7 +191,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
-        # Then community api returns a response status 200
+        # Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
         # When Communities page link under Community Management Menu is clicked
@@ -204,13 +204,13 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | FP         | PN       | 1200          | CRN2023050235                   | BFP                             |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
 
         # Scenario Outline: API_07_Modify a Floorplan for a community using hds-api
         Given update floorplan name and Square Footage of a floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | planName         | planNumber | squareFootage | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | CRN2023050235                   | PNm041200 edit01 | PNo0404012 | 1200          | BFP040401200                    |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
         Then open new apiTest community created using hds-api
@@ -222,7 +222,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | BLD0001                | NC                     | Comm apitest  | CRN                             |
-        Then community api returns a response status 200
+        Then the community api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
@@ -235,12 +235,12 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
-        Then lot api returns a response status 200
+        Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -250,14 +250,14 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
             | BLD0001                | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then buyer api returns a response status 200
+        Then the buyer api returns a response status 200
 
     @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_09_Create_a_new_buyer_on_a_lot_that_was_assigned_to_a_cancelled_job
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
-        # Then community api returns a response status 200
+        # Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
         # When Communities page link under Community Management Menu is clicked
@@ -270,34 +270,34 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
-        Then lot api returns a response status 200
+        Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then buyer api returns a response status 200
+        Then the buyer api returns a response status 200
         # Cancel a buyer
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
             | BLD0001                | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then buyer API returns response status 200 to Cancel Buyer
+        Then the buyer API returns response status 200 to Cancel Buyer
         # create a buyer
         Given call buyer api to create a buyer on a floorplan reuse_lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then buyer api returns a response status 200 to reuse_lot
+        Then the buyer api returns a response status 200 to reuse_lot
 
     @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_10_Update_buyer_info_created_on_a_reused_lot_(same_floorplan)_and_use_the_lot_from_the_cancelled_job
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
-        # Then community api returns a response status 200
+        # Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
         # When Communities page link under Community Management Menu is clicked
@@ -310,34 +310,34 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
-        Then lot api returns a response status 200
+        Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then buyer api returns a response status 200
+        Then the buyer api returns a response status 200
         # Cancel a buyer
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
             | BLD0001                | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then buyer api returns a response status 200
+        Then the buyer api returns a response status 200
         # create a buyer
         Given call buyer api to create a buyer on a floorplan reuse_lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then buyer api returns a response status 200
+        Then the buyer api returns a response status 200
 
     @api @uatapi @buyer @reuseLotFP @wip
     Scenario Outline: API_11_Update_buyer_info_created_on_a_reused_lot_with_new_floorplan_and_use_the_lot_from_the_cancelled_job
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
-        # Then community api returns a response status 200
+        # Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
         # When Communities page link under Community Management Menu is clicked
@@ -350,32 +350,32 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | FP         | PN       | 1200          | CRN2023050235                   | BFP                             |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
-        Then lot api returns a response status 200
+        Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then buyer api returns a response status 200
+        Then the buyer api returns a response status 200
         # Cancel a buyer
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
             | BLD0001                | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then buyer API returns response status 200 to Cancel Buyer
+        Then the buyer API returns response status 200 to Cancel Buyer
         #create a floorplan
         Given create another floorplan for the community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
-        Then floorplan API returns response status 200 to reuse_floorplan
+        Then the floorplan API returns response status 200 to reuse_floorplan
         # create a buyer
         Given call buyer api to create a buyer on a floorplan reuse_floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then buyer API returns response status 200 to reuse_floorplan
+        Then the buyer API returns response status 200 to reuse_floorplan
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
@@ -387,7 +387,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
-        # Then community api returns a response status 200
+        # Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
         # When Communities page link under Community Management Menu is clicked
@@ -400,17 +400,17 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
-        Then lot api returns a response status 200
+        Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then buyer api returns a response status 200
+        Then the buyer api returns a response status 200
 
         Given create a new buyer on a lot assigned to an active job
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -422,7 +422,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
-        # Then community api returns a response status 200
+        # Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
         # When Communities page link under Community Management Menu is clicked
@@ -434,12 +434,12 @@ Feature: HDS-APIs UAT-DMH Test Suite
         # Given create a floorplan for OPEN community using hds-api
         #     | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
         #     | BLD0001       | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
-        # Then floorplan api returns a response status 200
+        # Then the floorplan api returns a response status 200
         # # create a lot
         # Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
         #     | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
         #     | BLD0001       | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             | apiTest TanComm_2023033086 edt_96 |
-        # Then lot api returns a response status 200
+        # Then the lot api returns a response status 200
 
         # create a buyer with Community Not Ready for Buyers
         Given create a buyer on a floorplan BRN with Community Not Ready for Buyers
@@ -455,7 +455,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call buyer api to create a buyer on a non-existing community
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then buyer api returns a response status 500
+        Then the buyer api returns a response status 500
 
 
     #NON existing LOT used
@@ -466,7 +466,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call buyer api to create a buyer on a non-existing Lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then buyer api returns a response status 500
+        Then the buyer api returns a response status 500
 
     ## NON-existing Floorplan
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
@@ -476,7 +476,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call buyer api to create a buyer on a non-existing floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then buyer api returns a response status 500
+        Then the buyer api returns a response status 500
 
 
     @api @uatapi @floorplan @wip
@@ -484,7 +484,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
         #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
-        # Then community api returns a response status 200
+        # Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
         # When Communities page link under Community Management Menu is clicked
@@ -497,13 +497,13 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | PN         | PN       | 1200          | CRN2023050235                   | BFP                             |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
 
         # Scenario Outline: API_08_Add a new BRN to an existing floorplan
         Given Add a new builderFloorplanReferenceNumber BRN to an existing floorplan
             | builderReferenceNumber | builderRegionReference | planNumber | planName  | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | PNo0410014 | PNm041400 | 1400          | CRN2023050235                   | BFP050201400                    |
-        Then floorplan API returns response status 200 to existing-floorplan
+        Then the floorplan API returns response status 200 to existing-floorplan
 
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -520,7 +520,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
-        Then lot api returns a response status 200
+        Then the lot api returns a response status 200
 
     #edit a lot address # LRNxx + Date + randomNo = LRN2023041376
     @api @uatapi @lot
@@ -528,7 +528,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given make a request to lot api to modify address of the lot with given attributes
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName              |
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | 2023033039                      | apiTest TanComm_2023033039 |
-        Then lot api returns a response status 200
+        Then the lot api returns a response status 200
 
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -543,14 +543,14 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given update nonexisting builder Name for a community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | BLD0001                | NC                     | Comm apitest  | 20230413001                     |
-        Then community api returns a response status 200
+        Then the community api returns a response status 200
 
     @api @uatapi @communityUpdate @wip
     Scenario Outline: API_21_Update_a_community_with_non-existing_builder_Region_(NCAA)_of_Subscriber
         Given update nonexisting builder Region for a community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | BLD0001                | NC                     | Comm apitest  | 20230413001                     |
-        Then community api returns a response status 200
+        Then the community api returns a response status 200
 
     # CRN2023042512     # LRN2023042570    # BYR2023042592    # BFP20230425281    # BFP20230425362
     # BFP20230425731 (used) CRN2023081691
@@ -559,14 +559,14 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | BLD0001                | NC                     | CRN20231020_27                  | LRN2023102093             | BFP2023102024                   | BYR2023102066               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then buyer api returns a response status 200
+        Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'SADesign DMHapiCRN' community dropdown list
         Then Open the Buyer page to validate the details
-        # When open Flooring Design Scenario list page of the Buyer
-        # Then click on Print Preliminary Quote button
+    # When open Flooring Design Scenario list page of the Buyer
+    # Then click on Print Preliminary Quote button
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
     @api @uatapi @floorPlan
@@ -574,7 +574,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a floorplan for CLOSED community using hds-api
             | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
             | BLD0001                | NC                     | BFP                             | PN       | PN         | 1600          | 2023040333                      |
-        Then floorplan api returns a response status 200
+        Then the floorplan api returns a response status 200
 
     # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
     # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
@@ -587,7 +587,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
     #         # | Pulte Homes            | GA                     | 999111                          | lot1990                   | 1   | true              | FULL_SUMMARY |
     #     #               | 1   | true              | FULL_SUMMARY |
-    #     Then selections api returns a response status 200
+    #     Then the selections api returns a response status 200
     # Then validate all upgrade amounts matching
 
     # ###| Pulte Homes            | GA                     | 999111                          | lot1990
@@ -596,14 +596,14 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     Given get buyer selections data returned for the selected LOD
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
     #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 2   | true              | SUMMARY_BY_TYPE |
-    #     Then selections api returns a response status 200
+    #     Then the selections api returns a response status 200
 
     # @api @uatapi @selections @wip
     # Scenario Outline: API_21_get buyer selections data returned for the selected LOD:3 and amounts
     #     Given get buyer selections data returned for the selected LOD
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
     #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
-    #     Then selections api returns a response status 200
+    #     Then the selections api returns a response status 200
 
     # ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
     # @api @uatapi @selections @wip
@@ -611,14 +611,14 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     Given get buyer selections data returned for the selected LOD
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
     #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 4   | true              | PRODUCT_DETAIL |
-    #     Then selections api returns a response status 200
+    #     Then the selections api returns a response status 200
     # ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
     # @api @uatapi @selections @wip
     # Scenario Outline: API_23_get buyer selections data returned for the selected LOD:5 and amounts with ROOM_INFO
     #     Given get buyer selections data returned for the selected LOD
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
     #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 5   | true              | ROOM_INFO |
-    #     Then selections api returns a response status 200
+    #     Then the selections api returns a response status 200
 
 
     # # ## lifestyle/options 1- Endpoint does not return error 2- Lifestyle options are displayed on the HDS page
@@ -630,7 +630,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     Given create a community using hds-api
     #         | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
     #         | BLD0001       | NC                     | Comm DMHapi   | CRN                             |
-    #     Then community api returns a response status 200
+    #     Then the community api returns a response status 200
     #     Given I am logged in to HDS as a Admin
     #     Given HDS Home page is displayed
     #     When Communities page link under Community Management Menu is clicked
@@ -646,17 +646,17 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     Given create a floorplan for OPEN community using hds-api
     #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
     #         | BLD0001       | NC                     | PN        | PN      | 1200          | CRN                             | BFP                             |
-    #     Then floorplan api returns a response status 200
+    #     Then the floorplan api returns a response status 200
     #     ## s3 create a lot
     #     Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
     #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
     #         | BLD0001       | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
-    #     Then lot api returns a response status 200
+    #     Then the lot api returns a response status 200
     #     ## s4 create a buyer
     #     Given create a buyer on a floorplan BRN with given attributes
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
     #         | BLD0001       | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-    #     Then buyer api returns a response status 200
+    #     Then the buyer api returns a response status 200
     #     # Given I am logged in to HDS as a Admin
     #     Given HDS Home page is displayed
     #     When Buyers page link under Design Center Menu is clicked
@@ -671,7 +671,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given Create a lifestyle option for the buyer using api
             | LOT_GRID | quantity | itemNumber  | itemName                                                                                                                                                                               | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
             | L216438  | 1        | LSO_Item_07 | TanChrome Finish ? 0910 02 - Omega Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, farces. Tailleur pour dames (Ladies tailor) 183 | 2023-06-12 16:12:05 | 0.0     | 0          | 0.0            | Plumbing     | Bath Faucets      | null | 109      | false     | TanCat        |
-        Then lifestyle_options api returns a response status 200
+        Then the lifestyle_options api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
@@ -695,7 +695,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given Create a lifestyle option for the buyer using api
             | LOT_GRID | quantity | itemNumber | itemName                                                                                                                                                                                               | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
             | L216438  | 2        | DMHITFC909 | TanChrome Finish - Edit01 Woodhurst Georges Feydeau ("1862–1921<) 'was a French playwright of the era known as the Belle Époque, remembered for his farces. Tailleur pour dames ('Ladies' tailor') 201 | 2023-06-12 16:12:05 | 0.0     | 2          | 0.0            | Plumbing     | Sink Faucets      | null | 109      | false     | TanCat        |
-        Then lifestyle_options api returns a response status 200
+        Then the lifestyle_options api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
@@ -725,7 +725,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | L000463  | Signed     | 415908   | 4                 | 2023-07-18 |               |
-        Then quote_statusupdate api returns a response status 200
+        Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate  -- 427343
     @api @dmh @wip
@@ -733,7 +733,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | L001609  | Finalized  | 416816   | 4                 | 2023-07-18 |               |
-        Then quote_statusupdate api returns a response status 200
+        Then the quote_statusupdate api returns a response status 200
 
     ##| 222611    | Finalized  | 101796       |
 
@@ -744,7 +744,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given Create quote for a buyer having 'CW' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | L001394  | Finalized  | 104226   | 2                 | 2023-07-18 |               |
-        Then quote_statusupdate api returns a response status 200
+        Then the quote_statusupdate api returns a response status 200
 
     #Create quote for two quotable service offerings
     ##| 222612    | Finalized  | 427305, 101793 |
@@ -754,7 +754,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given Create quote for a buyer having both 'CW_and_Flooring' service offerings with the given attributes
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | L000480  | Finalized  | 103829      | 416816      | 2                 | 2023-07-18 |               |
-        Then quote_statusupdate api returns a response status 200
+        Then the quote_statusupdate api returns a response status 200
 
     # Lifestyle Options=1, designId of flooring is assigned for LSO
     ##Quote/statusupdate
@@ -763,7 +763,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given Create quote for a buyer having 'Lifestyle' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | L000460  | Finalized  | 414612   | 1                 | 2023-07-18 |               |
-        Then quote_statusupdate api returns a response status 200
+        Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate
     #Create quote for two quotable service offerings
@@ -772,7 +772,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given Create quote for a buyer having CW_Flooring_LSO service offerings with the given attributes
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | L001394  | Finalized  | 104226      | 406424      | 2                 | 2023-07-18 |               |
-        Then quote_statusupdate api returns a response status 200
+        Then the quote_statusupdate api returns a response status 200
 
     ##Create quote for two non-quotable service offerings
     ##Quote/statusupdate
@@ -781,7 +781,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     Given Create quote for a buyer having non-quotable service offerings for 'CW_and_Flooring'
     #         | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
     #         | 222612   | Finalized  | 101794      | 427306      | 2                 | 2023-07-18 |               |
-    #     Then quote_statusupdate api returns a response status 200
+    #     Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate
     #Create quote for quotable Flooring, not quotable CW
@@ -792,7 +792,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     Given Create quote for a buyer having quotable Flooring and non-quotable CW service offerings for 'CW_and_Flooring'
     #         | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
     #         | 222612   | Finalized  | 101793      | 427305      | 2                 | 2023-07-18 |               |
-    #     Then quote_statusupdate api returns a response status 200
+    #     Then the quote_statusupdate api returns a response status 200
 
     # ##Quote/statusupdate
     # @api @dmh
@@ -800,7 +800,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     Given Create quote for a buyer having quotable CW and non-quotable Flooring service offerings for 'CW_and_Flooring'
     #         | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
     #         | 222612   | Finalized  | 101793      | 427306      | 2                 | 2023-07-18 |               |
-    #     Then quote-statusupdate api returns a response status 200
+    #     Then the quote-statusupdate api returns a response status 200
 
     @api @dmh @wip
     #quote/QuotabilityValidation
@@ -808,7 +808,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given validate quotatbility status for Flooring scenario with given attributes
             | LOT_GRID | designId | serviceOfferingId |
             | L216632  | 418324   | 4                 |
-        Then quote-QuotabilityValidation api returns a response status 200
+        Then the quote-QuotabilityValidation api returns a response status 200
 
     @api @dmh @wip
     #quote/QuotabilityValidation
@@ -816,13 +816,13 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given validate quotatbility status for CW scenario with given attributes
             | LOT_GRID | designId | serviceOfferingId |
             | L216632  | 107556   | 2                 |
-        Then quote-QuotabilityValidation api returns a response status 200
+        Then the quote-QuotabilityValidation api returns a response status 200
 
     @api @dmh @wip
     #Quote/ServiceOfferings
     Scenario Outline: API_42_Quote/ServiceOfferings_api-Returns_Allowed_Service_Offerings_for_a_Buyer_for_Which_Quote_Can_Be_Created_(3)
         Given Quote_ServiceOfferings api is called to receive service offerings for lot_grid <LOT_GRID> of a buyer for which quote can be created
-        Then Quote-ServiceOfferings api responded with a status of <responseStatus> for <LOT_GRID>
+        Then the Quote-ServiceOfferings api responded with a status of <responseStatus> for <LOT_GRID>
         Examples:
             | LOT_GRID | responseStatus |
             | L216632  | 200            |
@@ -837,7 +837,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given create a new CW design for an existing buyer using hds api with the given attributes
             | buyerBuilderReferenceNumber | DesignName   |
             | santa@mailinator.com        | A1 CW_Design |
-        Then CWDesign-create api returns a response status 200
+        Then the CWDesign-create api returns a response status 200
 
     ##CWDesign/AreaDetails Api --  Returns a list of all areas within a CW design
     ##Precondition: Have a CW design which has standard, optional and alternate areas
@@ -846,7 +846,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh
     Scenario Outline: API_44_CWDesign/AreaDetails_api_Returns_a_List_of_All_Areas_Within_a_CW_Design_(3)
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
-        Then CWDesign-AreaDetails api responded with a status of <responseStatus> for <designId>
+        Then the CWDesign-AreaDetails api responded with a status of <responseStatus> for <designId>
         Examples:
             | designId | responseStatus |
             | 96117    | 200            |
@@ -859,7 +859,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dm
     Scenario Outline: API_45_CWDesign/AreaDetails_api-Returns_Error_for_Non-Existing_CW_Design
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
-        Then CWDesign-AreaDetails api returns a response status 400
+        Then the CWDesign-AreaDetails api returns a response status 400
         Examples:
             | designId | status |
             | 9000     | 400    |
@@ -875,7 +875,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh @wip
     Scenario Outline: API_46_CWArea/OptionalZones_api-Get_DTOs-Run_for_an_Area_With_Valid_DTOs_(3)
         Given CWDesign-OptionalZones api is called to get a list of all DTOs for the area <designAreaId>
-        Then CWDesign-OptionalZones api responded with a status of 200 for <designAreaId>
+        Then the CWDesign-OptionalZones api responded with a status of 200 for <designAreaId>
         Examples:
             | designAreaId |
             | 93444        |
@@ -886,7 +886,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh
     Scenario Outline: API_47_CWArea/OptionalZones_api_Get_DTOs-Optional_Area_DTOs_and_Mix_of_Available_and_Unavailable_DTOs
         Given CWDesign-OptionalZones api is called to get a list of all DTOs for the area <designAreaId>
-        Then CWDesign-OptionalZones api returns a response status 200
+        Then the CWDesign-OptionalZones api returns a response status 200
         Examples:
             | designAreaId |
             | 93523        |
@@ -895,7 +895,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh
     Scenario Outline: API_48_CWArea/OptionalZones_Get_DTOs-Alternate_Area_DTOs
         Given CWDesign-OptionalZones api is called to get a list of Alternate area DTOs for the area <designAreaId>
-        Then CWDesign-OptionalZones api returns a response status 200
+        Then the CWDesign-OptionalZones api returns a response status 200
         Examples:
             | designAreaId |
             | 93448        |
@@ -904,7 +904,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh
     Scenario Outline: API_49_CWArea/OptionalZones_Get_DTOs-Mix_of_Active_and_Inactive_Alternate_Area_DTOs
         Given CWDesign-OptionalZones api is called to get a list of mix of active and inactive DTOs for the area <designAreaId>
-        Then CWDesign-OptionalZones api returns a response status 200
+        Then the CWDesign-OptionalZones api returns a response status 200
         Examples:
             | designAreaId |
             | 93445        |
@@ -913,7 +913,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1
     Scenario Outline: API_50_CWArea/OptionalZones_Get_DTOs-Run_for_an_Area_With_No_DTOs
         Given CWDesign-OptionalZones api is called to validate no DTO is retured for the area <designAreaId>
-        Then CWDesign-OptionalZones api returns a response status 200
+        Then the CWDesign-OptionalZones api returns a response status 200
         Examples:
             | designAreaId |
             | 93441        |
@@ -922,7 +922,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_51_CWDesign-RemoveOptionalArea_api-Remove_an_Optional_Area_To_a_CW_Design
         Given CWDesign-RemoveOptionalArea api is called to remove an Optional_Area_Id <areaID> to a CW design_Id <designId>
-        Then CWDesign-RemoveOptionalArea api returns a response status <responseStatus>
+        Then the CWDesign-RemoveOptionalArea api returns a response status <responseStatus>
         Examples:
             | areaID  | designId | responseStatus |
             | 1250369 | 115089   | 200            |
@@ -933,7 +933,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_52_CWDesign-AddOptionalArea_api-Add_an_Optional_Area_To_a_CW_Design
         Given CWDesign-AddOptionalArea api is called to Add an Optional_Area_Id <areaID> to a CW design_Id <designId>
-        Then CWDesign-AddOptionalArea api returns a response status <responseStatus>
+        Then the CWDesign-AddOptionalArea api returns a response status <responseStatus>
         Examples:
             | areaID  | designId | responseStatus |
             | 1250369 | 115089   | 200            |
@@ -945,7 +945,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # @api @dmh1 @wip
     # Scenario Outline: API_52_Add_Non_Existing_Optional_Area_to_a_CW_Design
     #     Given CWDesign-AddOptionalArea api is called to Add Optional Area Id <areaID> to a CW design Id <designId>
-    #     Then CWDesign-AddOptionalArea api responded with a status of <responseStatus> for <areaID>
+    #     Then the CWDesign-AddOptionalArea api responded with a status of <responseStatus> for <areaID>
     #     Examples:
     #         | areaID    | designId | responseStatus |
     #         | 1107385   | 9599400  | 400            |
@@ -954,7 +954,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh
     Scenario Outline: API_53_flooringdesign/ProductCategories-Get_HDS_Product_Category_API_for_Additional_Item
         Given HDS flooringdesign-ProductCategories API called to get Additional Items
-        Then flooringdesign-ProductCategories api returns a response status 200
+        Then the flooringdesign-ProductCategories api returns a response status 200
 
 
     ### | 90680    | 4142           | true       |
@@ -965,7 +965,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     Scenario Outline: API_54_CWDesign/AltAreas/update_Swaps_a_Standard_Area_with_an_Alternate_Area_(2)
         # Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Given CWDesign-AltAreas-update API called to select <isSelected> Alternate area <groupHistoryId> to the design <designId>
-        Then CWDesign-AltAreas-update api returns a response status 200
+        Then the CWDesign-AltAreas-update api returns a response status 200
         Then CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         # Then validate the design <designId> having groupHistoryId <groupHistoryId> is set to <isSelected>
         Examples:
@@ -979,7 +979,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_55_CWDesignAltAreas/update_api-Swaps_a_Standard_Area_With_an_Alternate_Area
         Given CWDesign-AltAreas-update API called to select <isSelected> Alternate area <groupHistoryId> to the design <designId>
-        Then CWDesign-AltAreas-update api returns a response status 200
+        Then the CWDesign-AltAreas-update api returns a response status 200
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Then validate the design <designId> having groupHistoryId <groupHistoryId> is set to <isSelected>
         Examples:
@@ -990,7 +990,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_56_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Reversible
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "reversible"
-        Then Floorplan-reversible api returns a response status 200
+        Then the Floorplan-reversible api returns a response status 200
         Examples:
             | floorplan_GRID |
             | FP00019        |
@@ -999,7 +999,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # @api @dmh1 @wip
     # Scenario Outline: API_57_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Floorplan_Which_is_Non_Reversible
     #     Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "non-reversible"
-    #     Then Floorplan-reversible api returns a response status 200
+    #     Then the Floorplan-reversible api returns a response status 200
     #     Examples:
     #         | floorplan_GRID |
     #         | FP00001        |
@@ -1008,7 +1008,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_58_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Non-Existing_Floorplan
         Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "Non-Existing"
-        Then Floorplan-reversible api returns a response status 500
+        Then the Floorplan-reversible api returns a response status 500
         Examples:
             | floorplan_GRID |
             | 11001100       |
@@ -1017,7 +1017,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_59_buyer/reverse-plan_api_To_Turn_the_"Reverse_Plan"_Flag_ON_for_a_Buyer
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
-        Then buyer-reverse-plan api returns a response status 200 for lot_grid <lotGRID>
+        Then the buyer-reverse-plan api returns a response status 200 for lot_grid <lotGRID>
         Given I am logged in to HDS as a Admin
         Given Buyers Page link under Design Center Menu is clicked
         When Buyer details page with job_Id <jobId> is opened
@@ -1031,7 +1031,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_60_buyer/reverse-plan_api_to_Turn_The_"Reverse_Plan"_Flag_Off_for_a_Buyer
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
-        Then buyer-reverse-plan api returns a response status 200 for lot_grid <lotGRID>
+        Then the buyer-reverse-plan api returns a response status 200 for lot_grid <lotGRID>
         Given I am logged in to HDS as a Admin
         Given Buyers Page link under Design Center Menu is clicked
         When Buyer details page with job_Id <jobId> is opened
@@ -1046,7 +1046,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_61_buyer/reverse-plan_api_to_Turn_the_"Reverse_Plan"_Flag_for_a_buyer_with_a_Non-Reversible_Floorplan
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
-        Then buyer-reverse-plan api returns a response status 500 for lot_grid <lotGRID>
+        Then the buyer-reverse-plan api returns a response status 500 for lot_grid <lotGRID>
         Examples:
             | lotGRID | reversePlanFlag | jobId  |
             | L002335 | true            | 199562 |
@@ -1055,7 +1055,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_62_cwdesign/crossrounding_api_Get_The_List_of_Areas_and_Their_State_in_Regards_To_Crossrounding
         Given cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id <designId>
-        Then cwdesign-crossrounding api responded with a status of 200 for designId <designId>
+        Then the cwdesign-crossrounding api responded with a status of 200 for designId <designId>
         Examples:
             | designId |
             | 97577    |
@@ -1069,7 +1069,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     Scenario Outline: API_63_cwdesign/applycrossrounding_api_Run_for_a_Design_which_has_No_Cross-Roundable_Areas
         Given cwdesign-crossrounding get the list of areas and their state in regards to crossrounding for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "no" cross-roundable areas
-        Then cwdesign-applycrossrounding api returns a response status 200
+        Then the cwdesign-applycrossrounding api returns a response status 200
         Then validate areas are not crossrounded for the design_id <designId>
         Examples:
             | designId |
@@ -1080,7 +1080,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     Scenario Outline: API_64_cwdesign/applycrossrounding_api-Run_for_a_Design_Having_Two_Cross-Roundable_Areas
         Given cwdesign-crossrounding get the list of areas and their crossrounding state for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "two" cross-roundable areas
-        Then cwdesign-applycrossrounding api returns a response status 200
+        Then the cwdesign-applycrossrounding api returns a response status 200
         Then validate crossrounding is applied for the design_id <designId>
         Examples:
             | designId |
@@ -1091,7 +1091,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     Scenario Outline: API_65_cwdesign/applycrossrounding_api_Run_for_a_Design_Having_Multiple_Cross-Roundable_Areas
         Given cwdesign-crossrounding get the list of areas and their crossrounding state for the design_id <designId>
         Given cwdesign-applycrossrounding api to apply crossrounding for a design <designId> which has "multiple" cross-roundable areas
-        Then cwdesign-applycrossrounding api returns a response status 200
+        Then the cwdesign-applycrossrounding api returns a response status 200
         Then validate crossrounding is applied for the design_id <designId>
         Examples:
             | designId |
@@ -1101,7 +1101,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_66_cwdesign/undoCrossRounding_api-Run_for_a_Design_to_Undo_Cross_Rounding
         Given cwdesign-undocrossrounding api to apply crossrounding for a design <designId>
-        Then cwdesign-undocrossrounding api returns a response status 200
+        Then the cwdesign-undocrossrounding api returns a response status 200
         Examples:
             | designId |
             | 100039   |
@@ -1111,7 +1111,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_67_journal_api-Get_All_Journal_Entries_for_the_job_Id_(3)
         Given journal api returns all the journal entries for the job_id <jobId>
-        Then journal api responded with a status of <responseStatus> for <jobId>
+        Then the journal api responded with a status of <responseStatus> for <jobId>
         Examples:
             | jobId  | responseStatus |
             | 199360 | 200            |
@@ -1137,14 +1137,14 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call flooringdesign CopyScenario api to validate-only copy a Design Scenario
             | sourceFlooringDesignId | targetFlooringDesignId | doNotUseWHC | validateOnly |
             | 401108                 | 420663                 | true        | true         |
-        Then flooringdesign-CopyScenario API returns response status 200 to validateOnly
+        Then the flooringdesign-CopyScenario API returns response status 200 to validateOnly
 
     @copyflooringSce @wip
     Scenario Outline: API_69_Copy_Flooring_Design_Scenario_from_source_to_target_design_scenario
         Given call flooringdesign CopyScenario api to copy a Flooring Design Scenario from source to target_scenario
             | sourceFlooringDesignId | targetFlooringDesignId | doNotUseWHC | validateOnly |
             | 401108                 | 420663                 | true        | false        |
-        Then flooringdesign-CopyScenario api returns a response status 200
+        Then the flooringdesign-CopyScenario api returns a response status 200
         Then validate the updated amount for the flooring design scenario
         Then validate the room details for the flooring design scenario
 
@@ -1167,14 +1167,14 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given call CWdesign CopyScenario api to validate-only copy a Design Scenario
             | sourceCWDesignId | targetCWDesignId | doNotUseWHC | validateOnly |
             | 97360            | 109672           | true        | true         |
-        Then cwdesign-CopyScenario API returns response status 200 to validateOnly
+        Then the cwdesign-CopyScenario API returns response status 200 to validateOnly
 
     @copyCWSce @wip
     Scenario Outline: API_71_Copy_CW_Design_Scenario_from_source_to_target_design_scenario
         Given call cwdesign CopyScenario api to copy a Flooring Design Scenario from source to target_scenario
             | sourceCWDesignId | targetCWDesignId | doNotUseWHC | validateOnly |
             | 97360            | 109672           | true        | false        |
-        Then cwdesign-CopyScenario api returns a response status 200
+        Then the cwdesign-CopyScenario api returns a response status 200
         # Given I am logged in to HDS a/s a Admin
         Then validate the updated amount for the CW design scenario
 
@@ -1187,20 +1187,20 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # UATDMH, subscriber Taylor Morrison Raleigh
     # Buyer: ANGIE LUTHERTEST, design: AutoTest_UpgCosts
     # Product with upgrade costs: ARCHAIA 12" x 24" - MATTE, color ATLAS GREY, ERPID 10573933, DPC: EA361269-399E-EB11-AFCB-0050568014E3
-    @copyCWSce @wip1
+    @copyCWSce @wip
     Scenario Outline: API_72_updateCosts_of_the_CW_Scenario_design
         Given I am logged in to HDS as a Admin
         Given get the current upgrade cost for the CW Design Scenario of the buyer with JobId 124741
         When the misc material cost of the product ARCHAIA 12" x 24" on Product Editor page is modified and Saved
         Then the Job_updateCosts API is run to update the cost of CW scenario 124741 with current product cost
-        Then Job_updateCosts api returns a response status 200
+        Then the Job_updateCosts api returns a response status 200
         Then validate the recalculated cost of the cw design scenario with JobId 124741
 
     ##### GET /hds/api/v2/CWDesign/DesignExtras?DesignAreaId=129585
     @api @uatapi @buyer @floorplan @wip
     Scenario Outline: API_73_Get_Design_Extras_for_a_CW_Design_ScenarioID
         Given CWDesign Extras api is called to get the details of a Design_Area <designAreaId>
-        Then CWDesign_designExtras api returns a response status 200 to <designAreaId>
+        Then the CWDesign_designExtras api returns a response status 200 to <designAreaId>
         Examples:
             | designAreaId |
             | 158662       |
@@ -1253,7 +1253,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @wip
     Scenario Outline: API_77_Get_the_Adjustments_applied_to_a_CW_Design
         Given CWDesign_adjustments api is called to get the Adjustments applied to a Design_Id <designId>
-        Then CWdesign_adjustments api returns a response status 200
+        Then the CWdesign_adjustments api returns a response status 200
         Examples:
             | designId |
             | 96087    |
@@ -1261,7 +1261,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @wip
     Scenario Outline: API_78_Get_the_Adjustments_applied_to_a_Flooring_Design
         Given FlooringDesign_adjustments api is called to get the Adjustments applied to a Design_Id <designId>
-        Then FlooringDesign_adjustments api returns a response status 200
+        Then the FlooringDesign_adjustments api returns a response status 200
         Examples:
             | designId |
             | 379531   |
@@ -1269,7 +1269,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @wip
     Scenario Outline: API_79_apply_Adjustment_to_a_Flooring_Design
         Given FlooringDesign_adjustment api is called to add a new the Adjustments to a room <roomGrid> of a Flooring_Design <designId>
-        Then FlooringDesign_adjustment api returns a response status 200
+        Then the FlooringDesign_adjustment api returns a response status 200
         Examples:
             | designId | roomGrid | externalProductId                    |
             | 427955   | RM095258 | 9FC70369-399E-EB11-AFCB-0050568014E3 |

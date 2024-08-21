@@ -37,7 +37,7 @@ Feature: HDS-APIs TollBros Test Suite
         Given update community name of an existing community using the api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | BLD0003                | NVR                    | Comm apitest  | CRN2023052423                   |
-        Then Community API returns response status 200 to update a community
+        Then the Community API returns response status 200 to update a community
         # # ##Given I am logged in to HDS as a TollAdmin
         # Given HDS Home page is displayed
         # When Communities page link under Community Management Menu is clicked

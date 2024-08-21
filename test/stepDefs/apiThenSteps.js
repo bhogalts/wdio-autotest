@@ -6,11 +6,7 @@ Then(/^(.+) api responded with a status of (.+) for (.+)$/, async function (api,
   await apiPage.expectedAPIResponseStatus(api, status, grid)
 })
 
-Then(/^(.+) API returns response status (.+) to (.+)$/, async function (api, status, str) {
-  await apiPage.validateApiResponseStatus(api, status)
-})
-
-Then(/^(.+) API returns response status (.+) to (.+)$/, async function (api, status, str) {
+Then(/^the (.+) API returns response status (.+) to (.+)$/, async function (api, status, str) {
   await apiPage.validateApiResponseStatus(api, status)
 })
 
@@ -18,10 +14,11 @@ Then(/^(.+) api returns response status of (.+) for (.+)$/, async function (api,
   await apiPage.validateApiResponseStatus(api, status)
 })
 
-// Then(/^the (.+) API returns a response status (.+)$/, async function (api, status) {
-//   await apiPage.validateApiResponseStatus(api, status)
-// })
-Then(/^(.+) API returns a response status (.+) to (.+)$/, async function (api, status, pid) {
+Then(/^the (.+) API returns a response status (.+) to (.+)$/, async function (api, status, pid) {
+  await apiPage.validateApiResponseStatus(api, status)
+})
+
+Then(/^(.+) API returns a success status (.+) to (.+)$/, async function (api, status, action) {
   await apiPage.validateApiResponseStatus(api, status)
 })
 

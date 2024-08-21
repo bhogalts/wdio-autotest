@@ -5,11 +5,11 @@ const data = require('../data/appCredentials.json');
 export default class appData {
 
     getResTimeAllowed() {
-        return 7000;
+        return 8000;
     }
 
     getResTimeAllowedN() {
-        return 9000;
+        return 10000;
     }
 
     getEnv() {
