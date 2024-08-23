@@ -217,7 +217,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         And User clicks on Floor Plans link under Community Management
 
     # #Precondition: The lot has a floorplan assigned, as it has been used by a job which was cancelled.
-    @api @uatapi @buyer @reuseLot @wip1
+    @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_08_Remove_a_floorplan_from_the_lot-Cancel_a_buyer_of_a_community
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -1017,7 +1017,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_59_buyer/reverse-plan_api_To_Turn_the_"Reverse_Plan"_Flag_ON_for_a_Buyer
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
-        Then the buyer-reverse-plan api returns a response status 200 for lot_grid <lotGRID>
+        Then the buyer-reverse-plan api returns a response status 200 for lot_grid-<lotGRID>
         Given I am logged in to HDS as a Admin
         Given Buyers Page link under Design Center Menu is clicked
         When Buyer details page with job_Id <jobId> is opened
@@ -1031,7 +1031,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @dmh1 @wip
     Scenario Outline: API_60_buyer/reverse-plan_api_to_Turn_The_"Reverse_Plan"_Flag_Off_for_a_Buyer
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
-        Then the buyer-reverse-plan api returns a response status 200 for lot_grid <lotGRID>
+        Then the buyer-reverse-plan api returns a response status 200 for lot_grid-<lotGRID>
         Given I am logged in to HDS as a Admin
         Given Buyers Page link under Design Center Menu is clicked
         When Buyer details page with job_Id <jobId> is opened
@@ -1197,10 +1197,10 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Then validate the recalculated cost of the cw design scenario with JobId 124741
 
     ##### GET /hds/api/v2/CWDesign/DesignExtras?DesignAreaId=129585
-    @api @uatapi @buyer @floorplan @wip
+    @api @uatapi @buyer @floorplan @wip1
     Scenario Outline: API_73_Get_Design_Extras_for_a_CW_Design_ScenarioID
         Given CWDesign Extras api is called to get the details of a Design_Area <designAreaId>
-        Then the CWDesign_designExtras api returns a response status 200 to <designAreaId>
+        Then the CWDesign_designExtras api returns a response status 200 to designAreaId-<designAreaId>
         Examples:
             | designAreaId |
             | 158662       |
@@ -1211,7 +1211,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given CWDesign Extras api is called to <isSelected> a Design_Area for the scenarioID
             | designAreaID | scenarioID | designExtraHistoryID |
             | 158662       | 107663     | 10032                |
-        Then the CWDesign_designExtras API returns a response status 200 to <designAreaID>
+        Then the CWDesign_designExtras API returns a response status 200 to designAreaID-<designAreaID>
 
         Then CWDesign Extras api is called to validate if Design_Area <designAreaID> is <isSelected>ed
             | designAreaID | scenarioID | designExtraHistoryID |

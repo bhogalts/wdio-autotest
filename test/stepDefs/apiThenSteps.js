@@ -29,11 +29,12 @@ Then(/^(.+) API returns a success status ([\d+g]+) to (.+)$/, async function (ap
 Then(/^(.+) API returns a response status ([\d+g]+)$/, async function (api, status) {
   await apiPage.validateApiResponseStatus(api, status)
 })
-Then(/^the (.+) api returns a response status ([\d+g]+) to (.+)$/, async function (api, status) {
+
+Then(/^the (.+) api returns a response status ([\d+g]+) to (.+)$/, async function (api, status, str) {
   await apiPage.validateApiResponseStatus(api, status)
 })
 
-Then(/^the (.+) api returns a response status ([\d+g]+) for (.+)$/, async function (api, status) {
+Then(/^the (.+) api returns a response status ([\d+g]+) for (.+)$/, async function (api, status, str) {
   await apiPage.validateApiResponseStatus(api, status)
 })
 
