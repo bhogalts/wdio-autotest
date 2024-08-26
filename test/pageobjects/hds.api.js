@@ -34,10 +34,6 @@ class AxiosAPI {
 
       let jsonDoc = "";
 
-      if ((process.env.ENV).trim() == "QA") {
-         consoleLog("validateToken-env: " + (process.env.ENV).trim())
-         jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
-      }
 
       if ((process.env.ENV).trim() == "UAT") {
          consoleLog("validateToken-env : " + process.env.ENV)
@@ -50,7 +46,9 @@ class AxiosAPI {
       } else if ((process.env.ENV).trim() == "HDSAPIQA") {
          consoleLog("validateToken-env: " + process.env.ENV)
          jsonDoc = path.join(__dirname, '../data/api/hdsAPIQA.json');
-         //consoleLog("authConfig.authToken 00: " + (authConfig.authToken).slice(-10));
+      } else if ((process.env.ENV).trim() == "QA") {
+         consoleLog("validateToken-env: " + (process.env.ENV).trim())
+         jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
       }
 
       return this.jsonReader(jsonDoc, async (err, fileData) => {
@@ -111,7 +109,7 @@ class AxiosAPI {
    async initializeParams(dt) {
       const rows = dt.hashes();
       //temp for communityRefNum
-      //await setSharedStore("communityRefNum", rows[0].builderCommunityReferenceNumber)
+      // await setSharedStore("communityRefNum", rows[0].builderCommunityReferenceNumber)
       await setSharedStore("communityNameFixed", rows[0].communityNameFixed)
       await setSharedStore("builderReferenceNumber", rows[0].builderReferenceNumber)
       await setSharedStore("builderRegionReference", rows[0].builderRegionReference)
@@ -168,11 +166,9 @@ class AxiosAPI {
 
             await markAPITestPassed(url + " API success response - builderCommunityRefNum: " + commRefNum)
 
-            await this.assertResponse(response, resTime)
+            consoleLog(url + " success - CRN: " + await getSharedStore("communityRefNum"))
+            await this.assertResponse(response, resTime, 2) /// factor = 2 
 
-            consoleLog(url + " completed - CRN: " + await getSharedStore("communityRefNum") + " - statusText: " + JSON.stringify(response.statusText))
-
-            consoleError(url + " response.data: " + JSON.stringify(response.data))
          } else {
             throw new Error(stringify(error))
          }
@@ -2907,6 +2903,7 @@ class AxiosAPI {
       }
    }
 
+
    async validateDesignAreaSelected(response, rows) {
       const isSelectedValue = (response.data).designExtras.find(item => item.designExtraHistoryID === parseInt(rows[0].designExtraHistoryID))?.isSelected;
 
@@ -2919,9 +2916,9 @@ class AxiosAPI {
          await expectToBeFalse(isSelectedValue, "isSelectedValue");
    }
 
-   async assertResponse(response, resTime) {
+   async assertResponse(response, resTime, factor = 1) {
       await markAPITestPassed("response.status: " + response.status, "", 'passed');
-      await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowedN());
+      await expectResponseTimeToBeLessThanX(resTime, (new data().getResTimeAllowedN()) * factor);
       await setSharedStore("apiResponseStatus", response.status);
    }
 

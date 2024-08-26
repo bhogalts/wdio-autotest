@@ -4694,10 +4694,8 @@ class HomePage extends BasePage {
         await waitAndClick(await openButn, 'open button')
       else
         consoleLog("openBuyer() Buyer Open-button not found")
-      if (await (await homeLocators.openButtonHyp).isDisplayed())
-        await waitAndClick(await homeLocators.openButtonHyp, 'open button')
     }
-    else
+    else if (await (await homeLocators.openButtonHyp).isDisplayed())  
       await waitAndClick(await homeLocators.openButtonHyp, 'open button')
 
     if (await getSharedStore("communityRefNum"))
