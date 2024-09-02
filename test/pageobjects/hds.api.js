@@ -175,14 +175,17 @@ class AxiosAPI {
 
       } catch (error) {
          consoleError("error: " + stringify(error))
-         await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.statusText) + " - " + JSON.stringify(error.data))
+
          await setSharedStore("apiResponseStatus", error.status);
 
-         // consoleLog("statusForbidden: " + statusForbidden)
-         if (!statusForbidden)
+         consoleLog("statusForbidden: " + statusForbidden)
+         if (!statusForbidden) {
+            await markAPITestFailed(url + " API response: " + (error.status) + " - " + (error.statusText) + " - " + JSON.stringify(error.data))
             throw new Error(stringify(error))
+         }
          else
             throw new Error(stringify(error))
+
       }
    }
 
@@ -2916,8 +2919,9 @@ class AxiosAPI {
          await expectToBeFalse(isSelectedValue, "isSelectedValue");
    }
 
+
    async assertResponse(response, resTime, factor = 1) {
-      await markAPITestPassed("response.status: " + response.status, "", 'passed');
+      await markAPITestPassed("response.status: " + response.status + " | responseTime: " + resTime, "", 'passed');
       await expectResponseTimeToBeLessThanX(resTime, (new data().getResTimeAllowedN()) * factor);
       await setSharedStore("apiResponseStatus", response.status);
    }

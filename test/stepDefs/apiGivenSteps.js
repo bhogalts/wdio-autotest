@@ -659,3 +659,57 @@ Given(/^CWDesign Extras api is called to (.+) Design_Areas for the scenarioID$/,
     await apiPage.saveCWDesignExtra('CWDesign/DesignExtras', dt)
 
 })
+
+Given(/^call the flooringDesign-adjustmentReasons api to get flooring design adjustment reasons$/, async function () {
+
+    await jApiPage.get_flooringDesign_adjustmentReasons('flooring/flooringdesign/adjustmentreasons')
+
+})
+
+Given(/^call the flooringDesign-adjustment api to get flooring design adjustments for a designId (.+)$/, async function (designId) {
+
+    await jApiPage.get_flooringDesign_adjustments('flooring/flooringdesign/adjustments', designId)
+
+})
+
+Given(/^create an adjustment for a product of a room in the flooring design with given attributes$/, async function (dt) {
+
+    await jApiPage.post_flooringDesign_adjustments('flooring/flooringdesign/adjustments', dt)
+
+})
+
+Given(/^modify the amount of an adjustment of a room in the flooring design with given attributes$/, async function (dt) {
+
+    await jApiPage.post_flooringDesign_adjustments('flooring/flooringdesign/adjustments', dt)
+
+})
+
+Given(/^call the flooringDesign-adjustments api to delete an adjustment of a room$/, async function (dt) {
+
+    await jApiPage.del_flooringDesign_adjustment('flooring/flooringdesign/adjustment', dt)
+
+})
+
+Given(/^call the flooring_product-categories api to get product-categories$/, async function () {
+
+    await jApiPage.get_flooring_product_categories('flooring/product-categories')
+
+})
+
+Given(/^call the flooring_additional-items api to get additional-items for the design_id (.+)$/, async function (design_id) {
+
+    await jApiPage.get_flooring_additional_items('flooring/additional-items', design_id)
+
+})
+
+Given(/^(.+) an additional-item of a room in the flooring design with given attributes$/, async function (action, dt) {
+
+    await jApiPage.post_flooring_additional_items('flooring/additional-items', dt)
+
+})
+
+Given(/^call the flooring_additional-item api to delete an additional-item of a room$/, async function (dt) {
+
+    await jApiPage.del_flooring_additional_item('flooring/additional-item', dt)
+
+})

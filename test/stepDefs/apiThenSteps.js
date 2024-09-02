@@ -50,7 +50,6 @@ Then(/^the buyer api returns an error message$/, async function () {
   await apiPage.validateApiErrorResponse('active job')
 })
 
-
 Then(/^the buyer is not created and api returns an error message$/, async function () {
   await apiPage.validateApiErrorResponse('active job')
 })
@@ -114,3 +113,10 @@ Then(/^CWDesign Extras api is called to validate if Design_Area (.+) is (.+)ed$/
   await apiPage.validateGetCWDesignExtras('CWDesign/DesignExtras', DesignAreaId, dt)
 
 })
+
+Then(/^validate the flooring design adjustments of the designId (.+) for the amount (.+)$/, async function (designId, amt) {
+
+  await jApiPage.get_flooringDesign_adjustments('flooring/flooringdesign/adjustments', designId, amt)
+
+})
+

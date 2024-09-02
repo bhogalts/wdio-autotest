@@ -1,10 +1,13 @@
 import { config } from '../../wdio.conf';
 import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectToContainText, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import authJConfig from '../data/api/hdsJ_API.json';
+import authConfigJv2 from '../data/api/hdsJavaAPIv2.json';
+import data from "../../test/utility/appData";
+
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
-import authJConfig from '../data/api/hdsJ_API.json';
-import data from "../../test/utility/appData";
+
 const envUrl = new data().getUrl()
 
 const jwt = require('jsonwebtoken');
@@ -22,6 +25,12 @@ axios.defaults.headers.common['connection'] = 'keep-alive'
 // }
 
 class Axiosj_API {
+
+   async assertResponse(response, resTime) {
+      await markAPITestPassed("response.status: " + response.status + " | responseTime: " + resTime, "", 'passed');
+      await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed());
+      await setSharedStore("apiResponseStatus", response.status);
+   }
 
    async checkJaccessToken(url = "auth/check") {
       //{{HDS_API_URL}}/hds/api/v1/auth/check
@@ -41,21 +50,19 @@ class Axiosj_API {
       }
 
       catch (error) {
-         consoleError(url + " res: " + stringify(error.response))
-         //consoleError("res.config: " + stringify(error.response.config))
-
+         consoleError(url + " res: " + stringify(error))
          throw new Error(stringify(error))
       }
    }
 
    async validateJAPIToken() {
-      let jsonDoc = "";
 
-      //if (process.env === "HDSJAVADEV")
-      jsonDoc = path.join(__dirname, '../data/api/hdsJ_API.json');
-      // else
-      //    jsonDoc = path.join(__dirname, '../data/api/hdsJ_API_UAT.json');
+      consoleLog("process.env " + process.env.ENV)
 
+      let jsonDoc = path.join(__dirname, '../data/api/hdsJavaAPIv2.json');
+
+      if (process.env.ENV === "HDSJAVADEV")
+         jsonDoc = path.join(__dirname, '../data/api/hdsJ_API.json');
 
       return this.jsonReader(jsonDoc, async (err, fileData) => {
 
@@ -66,29 +73,93 @@ class Axiosj_API {
          if (err) {
             consoleLog(err);
          } else {
-            // let authTokenExpirationTime = 7140 ///119*60  //29*60 1740;  // 29 min- 30min - - 1 min
-            // in sec // 1679402757
-            if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
-               await this.createJaccessToken("auth/token")
+            if (process.env.ENV === "HDSJAVADEV") {
+               if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
+                  await this.createJaccessToken("auth/token")
 
+               } else {
+                  consoleLog("JAPI_token_Not_Expired");
+                  await markAPITestPassed("auth_token_is_valid");
+                  return await setSharedStore("apiResponseStatus", 199)   /// 199 dummy status
+               }
             } else {
-               consoleLog("JAPI_token_Not_Expired");
-               await markAPITestPassed("JAPI_auth_Jtoken_is_valid");
-               return await setSharedStore("apiResponseStatus", 199)   /// 199 dummy status
+               if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
+                  await this.createJv2accessToken("auth/token")
+               } else {
+                  consoleLog("JAPI_token_Not_Expired");
+                  await markAPITestPassed("auth_token_is_valid");
+                  return await setSharedStore("apiResponseStatus", 199)   /// 199 dummy status
+               }
             }
-
          }
       })
    }
 
-   //       curl --location 'https://dev-hdsapi.interiorlogicgroup.com/hds/api/v1/auth/token' \
-   // --header 'Content-Type: application/json' \
-   // --data '{"assertion":"{{jwtSigned}}"}'
+   async createJv2accessToken(url = "auth/token") {
+
+      consoleLog('96L:' + envUrl.apiBaseUrl)
+
+      const assertionResponse = await axios.get(envUrl.apiBaseUrl + "auth/generate-assertion?clientId=82773fba-0c42-3308-6d9a-03c7783f2c33&clientSecret=78ce2ada-eb3e-c3d7-6edc-41fa2d34dd51")
+
+      const assertionToken = JSON.stringify(assertionResponse.data.token)
+
+      const startTime = Date.now();
+
+      const response = await axios.post(envUrl.apiBaseUrl + url, {
+         "assertion": assertionToken
+      })
+
+      //consoleLog("112L " + stringify(response))
+
+      const resTime = Date.now() - startTime;
+
+      if (parseInt(response.status) == 200) {
+         await this.assertResponse(response, resTime)
+         this.jsonDocfnV2(response);
+      }
+
+   }
+
+   jsonDocfnV2(response) {
+
+      let jsonDoc = path.join(__dirname, '../data/api/hdsJavaAPIv2.json');
+
+      consoleLog('jsondoc-env: ' + jsonDoc);
+
+      this.jsonReader(jsonDoc, (err, fileData) => {
+         if (err) {
+            consoleError(err);
+         } else {
+
+            if (response.data.token) {
+               fileData.authToken = response.data.token;
+               authConfigJv2.authToken = response.data.token; /// required 
+
+               setSharedStore("auth_Jv2token", authConfigJv2.authToken)
+
+               consoleLog("jsonDocfn authConfig.slice(-12) : " + (authConfigJv2.authToken).slice(-12));
+               consoleLog("jsonDocfn response.data.token.slice(-12) : " + (response.data.token).slice(-12));
+            }
+
+            fileData.tokenGenetrateTime = parseInt((new Date().getTime() / 1000)); // in sec
+
+            fs.writeFile(jsonDoc, JSON.stringify(fileData, null, 2), (err) => {
+               if (err)
+                  consoleError(err);
+               else {
+                  consoleLog('writeFile done - env: ' + (process.env.ENV).trim());
+                  return response.status;
+               }
+            });
+         }
+      });
+   }
 
    async createJaccessToken(url = "auth/token") {
       try {
          await this.createJToken()
          consoleError("api endpoint: " + envUrl.apiBaseUrl + url + " | stored_jwt: " + await getSharedStore("auth_Jtoken"));
+
          const startTime = Date.now();
          let response = await axios.post(envUrl.apiBaseUrl + url, {
             //  grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
@@ -101,7 +172,6 @@ class Axiosj_API {
          }
       } catch (error) {
          consoleError("108L: " + stringify(error))
-
       }
    }
 
@@ -132,9 +202,7 @@ class Axiosj_API {
 
    jsonDocfn(response) {
 
-      let jsonDoc;
-
-      jsonDoc = path.join(__dirname, '../data/api/hdsJ_API.json');
+      let jsonDoc = path.join(__dirname, '../data/api/hdsJ_API.json');
 
       consoleLog('114L jsondoc: ' + jsonDoc);
 
@@ -214,7 +282,6 @@ class Axiosj_API {
       try {
          const startTime = Date.now();
          const response = await axios.get(envUrl.apiBaseUrl + url + "/" + srcDesignId + "/metadata?designExternalId=toll", {
-
             headers: {
                Authorization: await this.getauthorizeToken()
             }
@@ -408,11 +475,18 @@ class Axiosj_API {
       let authorizationToken = '';
 
       //consoleLog('get authConfig.authToken.slice(-12): ' + (authJConfig.authToken).slice(-12))
+      if (process.env.ENV === "HDSJAVADEV") {
+         if (await getSharedStore("auth_Jtoken"))
+            authorizationToken = await getSharedStore("auth_Jtoken")
+         else
+            authorizationToken = authJConfig.authToken;
+      } if (process.env.ENV === "HDSJAVAV2DEV") {
+         if (await getSharedStore("auth_Jv2token"))
+            authorizationToken = await getSharedStore("auth_Jv2token")
+         else
+            authorizationToken = authConfigJv2.authToken;
+      }
 
-      if (await getSharedStore("auth_Jtoken"))
-         authorizationToken = await getSharedStore("auth_Jtoken")
-      else
-         authorizationToken = authJConfig.authToken;
 
       consoleLog("authorizationToken returned: " + authorizationToken.slice(-12))
 
@@ -574,7 +648,7 @@ class Axiosj_API {
             }
          };
 
-         const comment = "MyComment edit_" + randomNum();
+         //const comment = "MyComment edit_" + randomNum();
 
          const response = await axios.put(envUrl.apiBaseUrl + url + "/" + scenarioId + "/rooms",
             [
@@ -1302,8 +1376,8 @@ class Axiosj_API {
       }
 
       catch (error) {
-         consoleError(url + " res: " + stringify(error))
-         consoleError("error.data: " + stringify(error.data))
+         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
          await setSharedStore("apiResponseStatus", error.status)
 
          throw new Error(stringify(error))
@@ -1332,17 +1406,306 @@ class Axiosj_API {
 
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
          //consoleError("res.config: " + stringify(error.response.config))
 
          throw new Error(stringify(error))
       }
    }
-   async assertResponse(response, resTime) {
-      await markAPITestPassed("response.status: " + response.status, "", 'passed');
-      await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed());
-      await setSharedStore("apiResponseStatus", response.status);
 
+   async get_flooringDesign_adjustmentReasons(url = 'flooring/flooringDesign/adjustmentReasons') {
+      try {
+         const startTime = Date.now();
+
+         const response = await axios.get(config.v2apiEndPoint + url, {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         // consoleLog(url + " " + stringify(response))
+
+         const resTime = Date.now() - startTime;
+
+         if (response.status == 200) {
+            await this.assertResponse(response, resTime)
+            await markAPITestPassed(url + " api success response " + JSON.stringify(response.data))
+
+         }
+      }
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+         // consoleError("error.data: " + stringify(error))
+
+         throw new Error(stringify(error))
+
+      }
    }
+
+   //{{DEV_HDSAPI_V2_URL}}/hds/api/v2/flooring/flooringdesign/adjustments/?designId=77D790F18-5736-40D9-8D05-ABA1BC39829&includeInstallMethods=False
+   async get_flooringDesign_adjustments(url = 'flooring/flooringDesign/adjustments', designId, amt = "0") {
+      try {
+         const startTime = Date.now();
+
+         const response = await axios.get(config.v2apiEndPoint + url + "/?designId=" + designId + "&includeInstallMethods=False", {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         // consoleLog(url + " " + stringify(response))
+
+         const resTime = Date.now() - startTime;
+
+         if (response.status == 200) {
+            await this.assertResponse(response, resTime)
+            await markAPITestPassed(url + " api success response " + JSON.stringify(response.data))
+
+            if (amt != 0)
+               await expectToContainTextFF(JSON.stringify(response.data), amt)
+
+         }
+      }
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+
+         throw new Error(stringify(error))
+
+      }
+   }
+
+   async post_flooringDesign_adjustments(url = 'flooring/flooringDesign/adjustments', dt) {
+      try {
+
+         const rows = dt.hashes();
+
+         const startTime = Date.now();
+
+         const response = await axios.post(config.v2apiEndPoint + url, {
+            "id": rows[0].Id,/// Id== adustmentId//"178906db-0aae-430f-8c20-1d1c7607a288",
+            "designId": rows[0].designId, //"77D790F18-5736-40D9-8D05-ABA1BC39829",
+            "externalProductId": "33F8B968-399E-EB11-AFCB-0050568014E3",
+            "roomGRID": rows[0].roomGRID, //"927418",
+            "description": "test desc adjustment - amount " + rows[0].amount + " roomGRID " + rows[0].roomGRID,
+            "reasonId": 1,
+            "reason": "test reason adjustment - amount " + rows[0].amount + " roomGRID " + rows[0].roomGRID,
+            "note": "test note adjustment - amount " + rows[0].amount + " roomGRID " + rows[0].roomGRID,
+            "amount": rows[0].amount, //122.50,
+            "productCategoryId": 66,
+            "prodcutCategoryName": "TILE_PLANK",
+            "productId": null,
+            "prodcutName": "KNOXWOOD",
+            "installMethod": "PIM00011"
+
+         }, {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         // consoleLog(url + " " + stringify(response))
+
+         const resTime = Date.now() - startTime;
+
+         if (response.status == 200) {
+            await this.assertResponse(response, resTime)
+            await markAPITestPassed(url + " api success response " + JSON.stringify(response.data))
+
+         }
+      }
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+
+         throw new Error(stringify(error))
+
+      }
+   }
+
+   async del_flooringDesign_adjustment(url = 'flooring/flooringdesign/adjustment', dt) {
+      try {
+
+         const rows = dt.hashes();
+
+         const startTime = Date.now();
+         const response = await axios.delete(config.v2apiEndPoint + url + "?designId=" + rows[0].designId + "&roomGRID=" + rows[0].roomGRID + "&adjustmentId=" + rows[0].adjustmentId
+            , {
+               headers: {
+                  Authorization: await this.getauthorizeToken()
+               }
+            })
+
+         // consoleLog(url + " " + stringify(response))
+
+         const resTime = Date.now() - startTime;
+
+         if (response.status == 200) {
+            await this.assertResponse(response, resTime)
+            await markAPITestPassed(url + " api success response " + JSON.stringify(response.data))
+
+         }
+      }
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (stringify(error.response.data)))
+
+         throw new Error(stringify(error))
+
+      }
+   }
+
+   async get_flooring_product_categories(url = 'flooring/product-categories') {
+      try {
+         const startTime = Date.now();
+
+         const response = await axios.get(config.v2apiEndPoint + url, {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         // consoleLog(url + " " + stringify(response))
+
+         const resTime = Date.now() - startTime;
+
+         if (response.status == 200) {
+            await this.assertResponse(response, resTime)
+            await markAPITestPassed(url + " get api success response " + JSON.stringify(response.data))
+
+         }
+      }
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+
+         throw new Error(stringify(error))
+
+      }
+   }
+
+   async get_flooring_additional_items(url = 'flooring/additional_items', designId) {
+      try {
+         const startTime = Date.now();
+
+         const response = await axios.get(config.v2apiEndPoint + url + "/" + designId, {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         // consoleLog(url + " " + stringify(response))
+
+         const resTime = Date.now() - startTime;
+
+         if (response.status == 200) {
+            await this.assertResponse(response, resTime)
+            await markAPITestPassed(url + " get api success response " + JSON.stringify(response.data))
+
+         }
+      }
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+
+         throw new Error(stringify(error))
+
+      }
+   }
+
+   ////{{DEV_HDSAPI_V2_URL}}/hds/api/v2/flooring/additional-items
+   async post_flooring_additional_items(url = 'flooring/additional-items', dt) {
+      try {
+
+         const rows = dt.hashes();
+
+         const additionalItemId = await getSharedStore("additionalItemId") ? await getSharedStore("additionalItemId") : rows[0].additionalItemId;
+         const startTime = Date.now();
+
+         const response = await axios.post(config.v2apiEndPoint + url, {
+            "designId": rows[0].designId,//"81D790F18-5736-40D9-8D05-ABA1BC39829",
+            "roomDetails": [
+               {
+                  "additionalItemId": additionalItemId,  //// blank for create  -- non-blank aplicable for modify case
+                  "roomGrid": rows[0].roomGRID,//"927418"
+               }
+            ],
+            "summary": "summary flooring additional-items roomGRID-" + rows[0].roomGRID,
+            "description": "description flooring additional-items roomGRID:" + rows[0].roomGRID + " price:" + rows[0].price,
+            "size": "12x12",
+            "installMethod": "PIM00027",
+            "colorPattern": "PIM00011",
+            "productCategoryId": rows[0].productCategoryId,//14,
+            "price": rows[0].price,//7.7
+         }
+            , {
+               headers: {
+                  Authorization: await this.getauthorizeToken()
+               }
+            })
+         const resTime = Date.now() - startTime;
+         //consoleLog(url + " " + stringify(response))
+
+         if (response.status == 200) {
+
+            const resData = (JSON.stringify(response.data));
+            await markAPITestPassed(url + " api success response " + resData)
+            consoleLog(url + " post api success response " + resData)
+
+            await setSharedStore("additionalItemId", (response.data).additionalItems[0].additionalItemId)
+
+            consoleLog("addItemid " + (response.data).additionalItems[0].additionalItemId)
+            await this.assertResponse(response, resTime)
+
+         }
+      }
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (stringify(error.response.data.message)))
+
+         throw new Error(stringify(error.message))
+
+      }
+   }
+
+   async del_flooring_additional_item(url = 'flooring/additional-item', dt) {
+      try {
+
+         consoleLog("getSharedStore(additionalItemId): " + await getSharedStore("additionalItemId"))
+         const rows = dt.hashes();
+         const additionalItemId = (await getSharedStore("additionalItemId") ? await getSharedStore("additionalItemId") : rows[0].additionalItemId)
+
+         const startTime = Date.now();
+         const response = await axios.delete(config.v2apiEndPoint + url + "?designId=" + rows[0].designId + "&roomGrid=" + rows[0].roomGRID + "&additionItemId=" + additionalItemId
+            , {
+               headers: {
+                  Authorization: await this.getauthorizeToken()
+               }
+            })
+
+         // consoleLog(url + " " + stringify(response))
+
+         const resTime = Date.now() - startTime;
+
+         if (response.status == 200) {
+            await this.assertResponse(response, resTime)
+            await markAPITestPassed(url + " delete api success response -" + additionalItemId)
+         }
+      }
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+         //consoleError(url + " res: " + (stringify(error.response.data.debugMessage)))
+
+         await markAPITestFailed(url + " error: " + JSON.stringify(error.response.data.message))
+
+         throw new Error(stringify(error))
+
+      }
+   }
+
+
    /// end of the class
 }
 export default new Axiosj_API();
