@@ -32,16 +32,11 @@ class AxiosAPI {
 
    async validateToken() {
 
-      let jsonDoc = "";
-
+      let jsonDoc = path.join(__dirname, '../data/api/dmhUATAPI.json');
 
       if ((process.env.ENV).trim() == "UAT") {
          consoleLog("validateToken-env : " + process.env.ENV)
          jsonDoc = path.join(__dirname, '../data/api/hdsExtAPI.json');
-         //consoleLog("authConfig.authToken 00: " + (authConfig.authToken).slice(-10));
-      } else if ((process.env.ENV).trim() == "DMH") {
-         consoleLog("validateToken-env: " + process.env.ENV)
-         jsonDoc = path.join(__dirname, '../data/api/dmhUATAPI.json');
          //consoleLog("authConfig.authToken 00: " + (authConfig.authToken).slice(-10));
       } else if ((process.env.ENV).trim() == "HDSAPIQA") {
          consoleLog("validateToken-env: " + process.env.ENV)

@@ -61,7 +61,7 @@ class Axiosj_API {
 
       let jsonDoc = path.join(__dirname, '../data/api/hdsJavaAPIv2.json');
 
-      if (process.env.ENV === "HDSJAVADEV")
+      if ((process.env.ENV).trim() === "HDSJAVADEV")
          jsonDoc = path.join(__dirname, '../data/api/hdsJ_API.json');
 
       return this.jsonReader(jsonDoc, async (err, fileData) => {
@@ -73,10 +73,9 @@ class Axiosj_API {
          if (err) {
             consoleLog(err);
          } else {
-            if (process.env.ENV === "HDSJAVADEV") {
+            if ((process.env.ENV).trim() === "HDSJAVADEV") {
                if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
                   await this.createJaccessToken("auth/token")
-
                } else {
                   consoleLog("JAPI_token_Not_Expired");
                   await markAPITestPassed("auth_token_is_valid");
@@ -475,18 +474,17 @@ class Axiosj_API {
       let authorizationToken = '';
 
       //consoleLog('get authConfig.authToken.slice(-12): ' + (authJConfig.authToken).slice(-12))
-      if (process.env.ENV === "HDSJAVADEV") {
+      if ((process.env.ENV).trim() === "HDSJAVADEV") {
          if (await getSharedStore("auth_Jtoken"))
             authorizationToken = await getSharedStore("auth_Jtoken")
          else
             authorizationToken = authJConfig.authToken;
-      } if (process.env.ENV === "HDSJAVAV2DEV") {
+      } if ((process.env.ENV).trim() === "HDSJAVAV2DEV") {
          if (await getSharedStore("auth_Jv2token"))
             authorizationToken = await getSharedStore("auth_Jv2token")
          else
             authorizationToken = authConfigJv2.authToken;
       }
-
 
       consoleLog("authorizationToken returned: " + authorizationToken.slice(-12))
 

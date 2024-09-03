@@ -1,6 +1,6 @@
 @test
-Feature: HDS Java-APIs Test Suite
-    Feature Description "HDS Java-APIs v2 test scenarios"
+Feature: HDS Java-APIs V2 Test Suite
+    Feature Description "HDS Java-APIs V2 Test-Scenarios"
 
     #auth/token
     @japiV2 @wip1
@@ -14,7 +14,7 @@ Feature: HDS Java-APIs Test Suite
         Given call the flooringDesign-adjustmentReasons api to get flooring design adjustment reasons
         Then flooringdesign-adjustmentReasons api returns a response status 200
 
-    @japiV2 @wip
+    @japiV2 @wip1
     # GET {{DEV_HDSAPI_V2_URL}}/hds/api/v2/flooring/flooringdesign/adjustments
     Scenario Outline: JAPI_03_Get_flooring_design_adjustments
         Given call the flooringDesign-adjustment api to get flooring design adjustments for a designId <designId>
@@ -50,7 +50,7 @@ Feature: HDS Java-APIs Test Suite
             | 77D790F18-5736-40D9-8D05-ABA1BC39829 |
 
     ### Delete {{DEV_HDSAPI_V2_URL}}/hds/api/v2/flooring/flooringdesign/adjustments?designId=77D790F18-xxx&roomGRID=927417&adjustmentId=bd4d6179-xxx
-    @japiV2 @wip1
+    @japiV2 @wip
     Scenario Outline: JAPI_06_Delete_flooring_design_adjustment
         Given call the flooringDesign-adjustments api to delete an adjustment of a room
             | designId                             | adjustmentId                         | roomGRID |

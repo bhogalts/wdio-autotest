@@ -1,6 +1,6 @@
 @test
-Feature: HDS Java-APIs Test Suite
-    Feature Description "HDS Java-APIs test scenarios"
+Feature: HDS Java-APIs V1 Test Suite
+    Feature Description "HDS Java-APIs V1 Test-Scenarios"
 
     #auth/token
     @japi @jv @buyergp @wip1
@@ -79,7 +79,7 @@ Feature: HDS Java-APIs Test Suite
             | FP00011       |
 
     # cw/design/{{sourceDesignId}}/metadata?designExternalId=toll
-    @japi @wip
+    @japi @wip1
     Scenario Outline: JAPI_10_get_metadata_of_cw/design_sourceDesignId
         Given get metadata of cw_design_sourceDesignId <sourceDesignId>
         Then metadata api returns a response status 200
@@ -211,7 +211,7 @@ Feature: HDS Java-APIs Test Suite
         Then user_buyerEmail_design-scenario api returns a response status 200
 
     # scenario/prospect
-    @japi @jv @buyergp @wip @flooring
+    @japi @jv @buyergp @flooring @wip
     Scenario Outline: JAPI_23_Add_Flooring-Scenario_Prospect_using_japi
         Given make a call to flooring-scenario_prospect api with given attributes
             | builderReference | builderRegionReference | communityReferenceNumber | buyerReferenceNumber        | scenarioName                            | comment |
@@ -303,7 +303,7 @@ Feature: HDS Java-APIs Test Suite
 
 
     # {{HDS_API_URL}}/hds/api/v1/diagram/flooring/floorplan-diagrams/<FloorPlan GRID>
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_32_get_Diagrams_of_an_area_of_a_Floorplan
         Given get diagrams of an area of a floorplan <FloorPlan_GRID>
         Then floorplan-diagrams api returns response status of 200 for <FloorPlan_GRID>
@@ -313,7 +313,7 @@ Feature: HDS Java-APIs Test Suite
             | FP01590        |
 
     ### /hds/api/v1/diagram/flooring/floorplan-diagram?floorPlanDiagramId=<FPDiagramID>&graphId=<graphID>
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_33_get_Diagram_details_of_an_area_for_a_FloorplanDiagramID_and_RoomGraphID
         Given get diagram details of an area for a FloorplanDiagramID <FloorplanDiagramID> and RoomGraphID <RoomGraphID>
         Then floorplan-diagram api returns response status of 200 for RoomGraphID <RoomGraphID>
