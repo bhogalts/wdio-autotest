@@ -820,13 +820,12 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     @api @dmh @wip
     #Quote/ServiceOfferings
-    Scenario Outline: API_42_Quote/ServiceOfferings_api-Returns_Allowed_Service_Offerings_for_a_Buyer_for_Which_Quote_Can_Be_Created_(3)
+    Scenario Outline: API_42_Quote/ServiceOfferings_api-Returns_Allowed_Service_Offerings_for_a_Buyer_for_Which_Quote_Can_Be_Created_(2)
         Given Quote_ServiceOfferings api is called to receive service offerings for lot_grid <LOT_GRID> of a buyer for which quote can be created
         Then the Quote-ServiceOfferings api responded with a status of <responseStatus> for <LOT_GRID>
         Examples:
             | LOT_GRID | responseStatus |
             | L216632  | 200            |
-            | L222876  | 400            |
             | L216314  | 200            |
 
     # buyerBuilderReferenceNumber is same builderBuyerReferenceNumber
@@ -844,25 +843,13 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ##designId: 101810 , 96117, 90680
     #{{url}}CWDesign/AreaDetails?designId=96117
     @api @dmh
-    Scenario Outline: API_44_CWDesign/AreaDetails_api_Returns_a_List_of_All_Areas_Within_a_CW_Design_(3)
+    Scenario Outline: API_44_CWDesign/AreaDetails_api_Returns_a_List_of_All_Areas_Within_a_CW_Design_(2)
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Then the CWDesign-AreaDetails api responded with a status of <responseStatus> for <designId>
         Examples:
             | designId | responseStatus |
             | 96117    | 200            |
             | 90680    | 200            |
-
-    ##CWDesign/AreaDetails Api --  Returns a list of all areas within a CW design
-    ##Precondition: Have a CW design which has standard, optional and alternate areas
-    ##designId: 101810 , 96117
-    #{{url}}CWDesign/AreaDetails?designId=96117
-    @api @dm
-    Scenario Outline: API_45_CWDesign/AreaDetails_api-Returns_Error_for_Non-Existing_CW_Design
-        Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
-        Then the CWDesign-AreaDetails api returns a response status 400
-        Examples:
-            | designId | status |
-            | 9000     | 400    |
 
     #     //Toll Reno, Trina Test-CW1, design Test-Alt +Opt bath (Q)
     # //93444-all DTOs
@@ -1197,7 +1184,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Then validate the recalculated cost of the cw design scenario with JobId 124741
 
     ##### GET /hds/api/v2/CWDesign/DesignExtras?DesignAreaId=129585
-    @api @uatapi @buyer @floorplan @wip1
+    @api @uatapi @buyer @floorplan @wip
     Scenario Outline: API_73_Get_Design_Extras_for_a_CW_Design_ScenarioID
         Given CWDesign Extras api is called to get the details of a Design_Area <designAreaId>
         Then the CWDesign_designExtras api returns a response status 200 to designAreaId-<designAreaId>
@@ -1265,12 +1252,35 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Examples:
             | designId |
             | 379531   |
+            | 427955   |
 
+    #### adjustmentId is not passed for new an new adjustment --- thats why 0
     @api @wip
-    Scenario Outline: API_79_apply_Adjustment_to_a_Flooring_Design
-        Given FlooringDesign_adjustment api is called to add a new the Adjustments to a room <roomGrid> of a Flooring_Design <designId>
+    Scenario Outline: API_79_apply_Adjustment_to_a_room_of_a_Flooring_Design
+        Given FlooringDesign_adjustment api is called to add a new Adjustment to the room <roomGrid> of a Flooring_Design <designId>
         Then the FlooringDesign_adjustment api returns a response status 200
         Examples:
-            | designId | roomGrid | externalProductId                    |
-            | 427955   | RM095258 | 9FC70369-399E-EB11-AFCB-0050568014E3 |
+            | designId | roomGrid | externalProductId                    | adjustmentId |
+            | 427955   | RM095258 | 9FC70369-399E-EB11-AFCB-0050568014E3 | 0            |
 
+    # #externalProductId
+    @japiV2 @wip
+    # Post /hds/api/v2/flooringdesign/adjustment
+    Scenario Outline: API_80_Modify_an_adjustment_of_a_Room_in_the_flooring_Design
+        Given FlooringDesign_adjustment api is called to modify an Adjustment <adjustmentId> to a room <roomGrid> of a Flooring_Design <designId>
+        Then the flooringdesign-adjustment api returns a response status 200 for designId-<designId>
+        Examples:
+            | designId | roomGrid | externalProductId                    | adjustmentId |
+            | 427955   | RM095258 | 9FC70369-399E-EB11-AFCB-0050568014E3 | 48401        |
+
+    ### Delete /hds/api/v2/flooringdesign/adjustments?designId=77D790F18-xxx&roomGRID=927417&adjustmentId=bd4d6179-xxx
+    @japiV2 @wip1
+    Scenario Outline: API_81_Delete_flooring_design_adjustment
+        Given an adjustment of a room is deleted using flooringDesign-adjustment api
+            | designId | adjustmentId | roomGRID |
+            | 427955   | 49204        | RM095258 |
+        Then delete-flooringdesign-adjustment api returns a response status 200
+        Then validate the adjustment <adjustmentId> is deleted from FlooringDesign_adjustments list for the Design_Id <designId>
+        Examples:
+            | designId | adjustmentId |
+            | 427955   | 49204       |

@@ -442,11 +442,19 @@ Given(/^journal api returns all the journal entries for the job_id (.+)$/, async
 })
 
 
-Given(/^FlooringDesign_adjustment api is called to add a new the Adjustments to a room (.+) of a Flooring_Design (.+)$/, async function (roomGrid, designId) {
+Given(/^FlooringDesign_adjustment api is called to add a new Adjustment to the room (.+) of a Flooring_Design (.+)$/, async function (roomGrid, designId) {
 
     await apiPage.flooringDesign_adjustment('flooringDesign/adjustment', designId, roomGrid)
 
 })
+
+
+Given(/^FlooringDesign_adjustment api is called to modify an Adjustment (.+) to a room (.+) of a Flooring_Design (.+)$/, async function (adjustmentid, roomGrid, designId) {
+
+    await apiPage.flooringDesign_adjustment('flooringDesign/adjustment', designId, roomGrid, adjustmentid)
+
+})
+
 
 Given(/^(.+) api is called to get the Adjustments applied to a Design_Id (.+)$/, async function (adjustments, designId) {
 
@@ -711,5 +719,12 @@ Given(/^(.+) an additional-item of a room in the flooring design with given attr
 Given(/^call the flooring_additional-item api to delete an additional-item of a room$/, async function (dt) {
 
     await jApiPage.del_flooring_additional_item('flooring/additional-item', dt)
+
+})
+
+
+Given(/^an adjustment of a room is deleted using flooringDesign-adjustment api$/, async function (dt) {
+
+    await apiPage.flooringDesign_del_adjustment('flooringdesign/adjustment', dt)
 
 })

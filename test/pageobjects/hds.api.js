@@ -1,5 +1,5 @@
 import { config } from '../../wdio.conf';
-import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeFalse, expectToBeTrue, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeFalse, expectToBeTrue, expectToContainTextFF, expectToNotToContainTextF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
 const axios = require('axios')
 const fs = require('fs')
 const path = require('path')
@@ -26,10 +26,11 @@ class APIException extends Error {
 
 class AxiosAPI {
 
-   // async getRandomJoke(endPoint) {
-   //    return await axios.get(endPoint)
-   // }
-
+   async assertResponse(response, resTime, factor = 1) {
+      await markAPITestPassed("response.status: " + response.status, "", 'passed');
+      await expectResponseTimeToBeLessThanX(resTime, (new data().getResTimeAllowedN()) * factor);
+      await setSharedStore("apiResponseStatus", response.status);
+   }
    async validateToken() {
 
       let jsonDoc = path.join(__dirname, '../data/api/dmhUATAPI.json');
@@ -2054,7 +2055,7 @@ class AxiosAPI {
 
       } catch (error) {
          consoleError("err.res:" + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + (error.status) + " - " + stringify(error.statusText))
+         await markAPITestFailed(url + " API response: " + (error.status) + " - " + stringify(error.data))
          await setSharedStore("apiResponseStatus", error.status);
          await setSharedStore("apiResponseStatusText", stringify(error.statusText));
 
@@ -2460,7 +2461,7 @@ class AxiosAPI {
       }
 
    }
-   async flooringDesign_adjustment(url = "flooringdesign/adjustment", designId, roomGrid) {
+   async flooringDesign_adjustment(url = "flooringdesign/adjustment", designId, roomGrid, adjustmentId = '') {
 
       try {
          // const rows = dt.hashes();
@@ -2472,29 +2473,36 @@ class AxiosAPI {
          };
          consoleLog("api endpoint: " + url)
 
-         const startTime = Date.now();
+         adjustmentId = await getSharedStore("newAdjustment_id") ? await getSharedStore("newAdjustment_id") : adjustmentId
+         consoleLog(url + " api | " + await getSharedStore("newAdjustment_id"))
 
+         const startTime = Date.now();
          const response = await axios.post(config.v2apiEndPoint + url,
             {
+               "id": adjustmentId,
                "designID": designId,
                "roomGRID": roomGrid,
                "externalProductId": "9FC70369-399E-EB11-AFCB-0050568014E3",
-               "description": "Guestroom adjustment001 " + randomText(),
+               "description": "description adjustment 001 " + designId + "--" + roomGrid + " " + randomText(),
                "amount": randomNum(2000, 1000),
                "reasonId": 3,
-               "note": designId + "--" + roomGrid + " guestroom adjustment note001"
+               "note": designId + "--" + roomGrid + " notes adjustment note001"
             },
             callConfig
          )
          const resTime = Date.now() - startTime;
-
          consoleError(url + " api | errMsg: " + JSON.stringify(response.data.errorMessage))
+
+         // consoleLog("2494: " + stringify(response))
 
          if (response.status == 200) {
             await this.assertResponse(response, resTime)
-            await setSharedStore("apiResponseStatus", response.status);
 
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
+
+            await setSharedStore("newAdjustment_id", JSON.stringify(response.data.id))
+
+
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
          }
@@ -2507,7 +2515,7 @@ class AxiosAPI {
       }
    }
 
-   async design_adjustments(url = "CWDesign/adjustments", designId, isCWadjustment = false) {
+   async design_adjustments(url = "CWDesign/adjustments", designId, isCWadjustment = false, adjustmentId = 0) {
       try {
 
          const callConfig = {
@@ -2534,12 +2542,14 @@ class AxiosAPI {
 
          if (isCWadjustment)
             await this.assertGetResponse(response, url, 'totalAdjustmentAmount');
-         else
+         else {
             await this.assertGetResponse(response, url, 'flooringAdjustment');
-
+            if (adjustmentId > 0)
+               await expectToNotToContainTextF(JSON.stringify(response.data), adjustmentId);
+         }
 
       } catch (error) {
-         consoleError("err.res " + (error) + "\n" + stringify(error.response))
+        // consoleError("err.res " + (error) + "\n" + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response) + " - " + (error.statusText))
          await setSharedStore("apiResponseStatus", error.status);
 
@@ -2915,11 +2925,40 @@ class AxiosAPI {
    }
 
 
-   async assertResponse(response, resTime, factor = 1) {
-      await markAPITestPassed("response.status: " + response.status + " | responseTime: " + resTime, "", 'passed');
-      await expectResponseTimeToBeLessThanX(resTime, (new data().getResTimeAllowedN()) * factor);
-      await setSharedStore("apiResponseStatus", response.status);
+   async flooringDesign_del_adjustment(url = 'flooringdesign/adjustment', dt) {
+      try {
+
+         const rows = dt.hashes();
+
+         const adjustmentId = await getSharedStore("newAdjustment_id") ? await getSharedStore("newAdjustment_id") : rows[0].adjustmentId
+
+         const startTime = Date.now();
+         const response = await axios.delete(config.v2apiEndPoint + url + "?Id=" + adjustmentId + "&designId=" + rows[0].designId
+            , {
+               headers: {
+                  Authorization: await this.getauthorizeToken()
+               }
+            })
+
+         // consoleLog(url + " " + stringify(response))
+
+         const resTime = Date.now() - startTime;
+
+         if (response.status == 200) {
+            await this.assertResponse(response, resTime)
+            await markAPITestPassed(url + " api success response " + JSON.stringify(response.data))
+
+         }
+      }
+      catch (error) {
+         //consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (stringify(error.response.data)))
+
+         throw new Error(stringify(error))
+
+      }
    }
+
 
    /// end of the class
 }

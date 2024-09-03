@@ -120,3 +120,8 @@ Then(/^validate the flooring design adjustments of the designId (.+) for the amo
 
 })
 
+Then(/^validate the adjustment (.+) is deleted from FlooringDesign_adjustments list for the Design_Id (.+)$/, async function (adjustmentId, designId) {
+
+  await apiPage.design_adjustments('flooringDesign/adjustments', designId, false, adjustmentId)
+
+})

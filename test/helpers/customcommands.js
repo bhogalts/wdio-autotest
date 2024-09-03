@@ -675,10 +675,21 @@ module.exports = {
     expectToNotToContainText: async function (text, strPart) {
         try {
             chaiExpect(text).to.not.include(strPart);
-            allureReporter.addStep(text + " is not displayed as expected", await getScreenshot(), 'passed');
+            allureReporter.addStep(strPart + " is not displayed as expected", await getScreenshot(), 'passed');
         } catch (error) {
-            allureReporter.addStep('expectToNotToContainText, error.message: ' + error, await getScreenshot(), 'failed');
-            throw new ElementNotFoundError('error: ' + error.message)
+            allureReporter.addStep('expectToNotToContainText, error.message: ' + error, "", 'failed');
+            throw (error.message)
+
+        }
+    },
+
+    expectToNotToContainTextF: async function (text, strPart) {
+        try {
+            chaiExpect(text).to.not.include(strPart);
+            allureReporter.addStep(strPart + " is not displayed as expected", "", 'passed');
+        } catch (error) {
+            allureReporter.addStep('error.message: ' + error, "", 'failed');
+            throw (error)
 
         }
     },
@@ -753,8 +764,8 @@ module.exports = {
             chaiExpect(title).to.include(text);
             allureReporter.addStep(text + " is dispalyed", "", 'passed');
         } catch (error) {
-            allureReporter.addStep('expectToContainText, error.message: ' + error.message, '', 'failed');
-            throw new ElementNotFoundError('error: ' + error.message)
+            allureReporter.addStep('error: ' + error.message, '', 'failed');
+            throw (error.message)
         }
     },
 

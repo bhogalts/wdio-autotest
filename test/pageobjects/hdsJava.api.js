@@ -27,7 +27,7 @@ axios.defaults.headers.common['connection'] = 'keep-alive'
 class Axiosj_API {
 
    async assertResponse(response, resTime) {
-      await markAPITestPassed("response.status: " + response.status + " | responseTime: " + resTime, "", 'passed');
+      await markAPITestPassed("response.status: " + response.status, "", 'passed');
       await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed());
       await setSharedStore("apiResponseStatus", response.status);
    }
