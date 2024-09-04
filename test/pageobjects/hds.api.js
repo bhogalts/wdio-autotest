@@ -1714,6 +1714,7 @@ class AxiosAPI {
          const startTime = Date.now();
 
          const response = await axios.post(config.v2apiEndPoint + url, {
+            "jobId": rows[0].JobId,
             "LOT_GRID": rows[0].LOT_GRID,
             "DesignDetails": [{
                "id": rows[0].designId_Fr,
@@ -1770,21 +1771,13 @@ class AxiosAPI {
                Authorization: await this.getauthorizeToken()
             }
          };
-         // let designId = rows[0].designId_CW;
-
-
          let signedOn = new Date().toISOString().slice(0, 10);
-         //console.log(signedOn);
-
-         // if (service == 'CW_and_Flooring')
-         //    designId = [rows[0].designId + rows[0].designId1]
-
-         // consoleLog("service: " + service + " scenarioIds: " + designId)
          consoleLog("api endpoint: " + url)
 
          const startTime = Date.now();
 
          const response = await axios.post(config.v2apiEndPoint + url, {
+            "jobId": rows[0].JobId,
             "LOT_GRID": rows[0].LOT_GRID,
             "DesignDetails": [{
                "id": rows[0].designId_Fr,
@@ -1848,6 +1841,7 @@ class AxiosAPI {
 
 
          const response = await axios.post(config.v2apiEndPoint + url, {
+            "JobId": rows[0].JobId,
             "LOT_GRID": rows[0].LOT_GRID,
             "DesignDetails": [{
                "id": designId,
@@ -2549,7 +2543,7 @@ class AxiosAPI {
          }
 
       } catch (error) {
-        // consoleError("err.res " + (error) + "\n" + stringify(error.response))
+         // consoleError("err.res " + (error) + "\n" + stringify(error.response))
          await markAPITestFailed(url + " API response: " + (error.response) + " - " + (error.statusText))
          await setSharedStore("apiResponseStatus", error.status);
 
@@ -2911,7 +2905,6 @@ class AxiosAPI {
       }
    }
 
-
    async validateDesignAreaSelected(response, rows) {
       const isSelectedValue = (response.data).designExtras.find(item => item.designExtraHistoryID === parseInt(rows[0].designExtraHistoryID))?.isSelected;
 
@@ -2958,6 +2951,66 @@ class AxiosAPI {
 
       }
    }
+
+   async getflooringDesign_adjustmentReasons(url = 'flooringDesign/adjustmentReasons') {
+      try {
+         const startTime = Date.now();
+
+         const response = await axios.get(config.v2apiEndPoint + url, {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         // consoleLog(url + " " + stringify(response))
+
+         const resTime = Date.now() - startTime;
+
+         if (response.status == 200) {
+            await this.assertResponse(response, resTime)
+            await markAPITestPassed(url + " api success response " + JSON.stringify(response.data))
+
+         }
+      }
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+         // consoleError("error.data: " + stringify(error))
+
+         throw new Error(stringify(error))
+
+      }
+   }
+
+   async getflooring_additional_items(url = 'flooringdesign/additionalItems', designId) {
+      try {
+         const startTime = Date.now();
+
+         const response = await axios.get(config.v2apiEndPoint + url + "/?designId=" + designId, {
+            headers: {
+               Authorization: await this.getauthorizeToken()
+            }
+         })
+
+         // consoleLog(url + " " + stringify(response))
+
+         const resTime = Date.now() - startTime;
+
+         if (response.status == 200) {
+            await this.assertResponse(response, resTime)
+            await markAPITestPassed(url + " get api success response " + JSON.stringify(response.data))
+
+         }
+      }
+      catch (error) {
+         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+
+         throw new Error(stringify(error))
+
+      }
+   }
+
 
 
    /// end of the class

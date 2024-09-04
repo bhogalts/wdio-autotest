@@ -694,10 +694,10 @@ module.exports = {
         }
     },
 
-    expectStatusToBeOK: async function (title, str) {
+    expectStatusToBeOK: async function (status, str) {
         try {
-            chaiExpect(title).to.be.equal(str);
-            allureReporter.addStep('response Status: ' + title, "", 'passed');
+            chaiExpect(status).to.be.equal(str);
+            allureReporter.addStep('Response Status: ' + status, "", 'passed');
         } catch (error) {
             allureReporter.addStep('expectStatusToBeOK, error.message: ' + error.message, "", 'failed');
             throw ('error: ' + error)

@@ -668,6 +668,12 @@ Given(/^CWDesign Extras api is called to (.+) Design_Areas for the scenarioID$/,
 
 })
 
+Given(/^get flooring design adjustment reasons using flooringDesign-adjustmentReasons api$/, async function () {
+
+    await apiPage.getflooringDesign_adjustmentReasons('flooringdesign/adjustmentReasons')
+
+})
+
 Given(/^call the flooringDesign-adjustmentReasons api to get flooring design adjustment reasons$/, async function () {
 
     await jApiPage.get_flooringDesign_adjustmentReasons('flooring/flooringdesign/adjustmentreasons')
@@ -701,6 +707,12 @@ Given(/^call the flooringDesign-adjustments api to delete an adjustment of a roo
 Given(/^call the flooring_product-categories api to get product-categories$/, async function () {
 
     await jApiPage.get_flooring_product_categories('flooring/product-categories')
+
+})
+
+Given(/^call the flooring_additional-items api to get additional-items applied to the design_id (.+)$/, async function (design_id) {
+
+    await apiPage.getflooring_additional_items('flooringdesign/additionalItems', design_id)
 
 })
 
