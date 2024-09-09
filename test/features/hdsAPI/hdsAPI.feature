@@ -166,7 +166,7 @@ Feature: HDS-APIs Test Suite on QA env
             | Taylor Morrison        | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
 
-    @api @uatapi @buyer @reuseLot @wip
+    @api @uatapi @buyer @reuseLot @wip1
     Scenario Outline: API_08_Create_a_new_buyer_on_a_lot_that_was_assigned_to_a_cancelled_job
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -394,7 +394,7 @@ Feature: HDS-APIs Test Suite on QA env
         Then open new apiTest community created using hds-api
         And User clicks on Floor Plans link under Community Management
 
-    # Verify buyer selections	Data returned for the selected LOD. All upgrade amounts matching
+    # Verify buyer selections Data returned for the selected LOD. All upgrade amounts matching
     # Precondition: The job has selections for Flooring, CW and LSO Endpoint is run for each of the 5 LODs
 
 
@@ -565,7 +565,7 @@ Feature: HDS-APIs Test Suite on QA env
     #"LOT_GRID":"L000806",
 
     ##Quote/statusupdate
-    @api @dmh @wip1
+    @api @dmh @wip
     Scenario Outline: API_31_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
@@ -573,7 +573,7 @@ Feature: HDS-APIs Test Suite on QA env
         Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate  -- 427343
-    @api @dmh @wip1
+    @api @dmh @wip
     Scenario Outline: API_32_Quote/statusupdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
@@ -648,7 +648,7 @@ Feature: HDS-APIs Test Suite on QA env
     @api @dmh @wip
     #quote/QuotabilityValidation
     Scenario Outline: API_40_quote/QuotabilityValidation_api-Valdate_Flooring_Scenario_Quotability_Status
-        Given validate quotatbility status for Flooring scenario with given attributes
+        Given validate quotability status for Flooring scenario with given attributes
             | LOT_GRID | designId | serviceOfferingId |
             | L222612  | 101793   | 2                 |
         Then the quote-QuotabilityValidation api returns a response status 200
@@ -656,7 +656,7 @@ Feature: HDS-APIs Test Suite on QA env
     @api @dmh @wip
     #quote/QuotabilityValidation
     Scenario Outline: API_41_quote/QuotabilityValidation_api-Valdate_CW_Scenario_Quotability_Status
-        Given validate quotatbility status for CW scenario with given attributes
+        Given validate quotability status for CW scenario with given attributes
             | LOT_GRID | designId | serviceOfferingId |
             | L222612  | 427306   | 2                 |
         Then the quote-QuotabilityValidation api returns a response status 200
@@ -1043,4 +1043,47 @@ Feature: HDS-APIs Test Suite on QA env
         Then the Job_updateCosts api returns a response status 200
         Then validate the recalculated cost of the cw design scenario with JobId 124741
 
+# # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
+    # # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
+    # ### | Taylor Morrison           | NC                     | Westford3sPH2                   | TMR-WF3-010192
+    # ### | Pulte Homes            | GA                     | 999111                          | lot1990
+    # @api @uatapi @selections @wip
+    # Scenario Outline: API_24_get buyer selections data returned for the selected LOD:1 and amounts with FULL_SUMMARY
+    #     Given get buyer selections data returned for the selected LOD
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
+    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 1   | true              | FULL_SUMMARY |
+    #     #               | 1   | true              | FULL_SUMMARY |
+    #     Then the selections api returns a response status 200
+    # # Then validate all upgrade amounts matching
+
+    # ###| Pulte Homes            | GA                     | 999111                          | lot1990
+    # @api @uatapi @selections @wip
+    # Scenario Outline: API_25_get buyer selections data returned for the selected LOD:2 and amounts with SUMMARY_BY_TYPE
+    #     Given get buyer selections data returned for the selected LOD
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
+    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 2   | true              | SUMMARY_BY_TYPE |
+    #     Then the selections api returns a response status 200
+
+    # @api @uatapi @selections @wip
+    # Scenario Outline: API_26_get buyer selections data returned for the selected LOD:3 and amounts
+    #     Given get buyer selections data returned for the selected LOD
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
+    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
+    #     Then the selections api returns a response status 200
+
+    # ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
+    # @api @uatapi @selections @wip
+    # Scenario Outline: API_27_get buyer selections data returned for the selected LOD:4 and amounts with PRODUCT_DETAIL
+    #     Given get buyer selections data returned for the selected LOD
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
+    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 4   | true              | PRODUCT_DETAIL |
+    #     Then the selections api returns a response status 200
+
+    # ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
+    # @api @uatapi @selections @wip
+    # Scenario Outline: API_28_get buyer selections data returned for the selected LOD:5 and amounts with ROOM_INFO
+    #     Given get buyer selections data returned for the selected LOD
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
+    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 5   | true              | ROOM_INFO |
+    #     Then the selections api returns a response status 200
 

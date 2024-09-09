@@ -333,7 +333,7 @@ Given(/^Create quote for a buyer having CW_Flooring_LSO service offerings with t
 
 })
 
-Given(/^validate quotatbility status for (.+) scenario with given attributes$/, async function (scene, dt) {
+Given(/^validate quotability status for (.+) scenario with given attributes$/, async function (scene, dt) {
 
     await apiPage.quotabilityValidation('quote/QuotabilityValidation', dt, scene)
 
