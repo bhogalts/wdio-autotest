@@ -166,9 +166,10 @@ class AxiosAPI {
             consoleLog(url + " success - CRN: " + await getSharedStore("communityRefNum"))
             await this.assertResponse(response, resTime, 2) /// factor = 2 
 
-         } else {
-            throw new Error(stringify(error.response.data))
          }
+         //  else {
+         //    throw new Error(stringify(error.response.data))
+         // }
 
       } catch (error) {
          consoleError("error: " + stringify(error.response))

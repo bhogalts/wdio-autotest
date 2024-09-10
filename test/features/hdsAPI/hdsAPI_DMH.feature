@@ -9,8 +9,8 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | iehComm UATDMH CRN240819_119 | CRN240819_119                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
+        Given I am logged in to HDS as a Admin
     # CRN240501_820
-    # Given I am logged in to HDS as a Admin
 
     # ###auth TOKEN expire after 30 min on production and 120 mins 60 mins QA, run this before any other test
     # @api @dmh @wip @wip

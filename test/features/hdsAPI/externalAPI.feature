@@ -1,5 +1,5 @@
-Feature: HDS-APIs TollBros Test Suite
-    Feature Description "HDS APIs: communities, floorplans, lots, buyers APIs for Toll Brothers subscriber"
+Feature: HDS-APIs Integrations Test-Suite
+    Feature Description "HDS-APIs for TollBrothers subscriber"
 
     # #auth TOKEN expire after 120 min on production and QA, run this before any other test
     @api @uatapi @buyer @reuseLot @reuseLotFP @wip1
@@ -8,18 +8,18 @@ Feature: HDS-APIs TollBros Test Suite
         Then token api returns a response status 200
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
-            | BLD0003                | NVR                    | apiTest TanComm_2023040499 edt_12 | CRN240311_164                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
-    # Given I am logged in to HDS as a TollAdmin
+            | BLD0003                | NVR                    | wbjComm apitest_ext CRN240826_716 | CRN240826_716                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
+        Given I am logged in to HDS as a TollAdmin
 
     ## Create a community in Taylor Morrison - NC subscriber - Expected 403 Forbiddon error
-    @api @uatapi @community @wip
+    @api @uatapi @community @wip1
     Scenario Outline: API_02_Attempt_to_create_a_community_for_Taylor_Morrison_NC_subscriber
         Given create a community using hds-api for Taylor Morrison - NC subscriber
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
         Then community api returns a response status 403
 
-    @api @uatapi @Community @updateCommunity @wip1
+    @api @uatapi @Community @updateCommunity @wip
     Scenario Outline: API_03_Create_a_community_and_Modify_Community-name
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -38,11 +38,11 @@ Feature: HDS-APIs TollBros Test Suite
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | BLD0003                | NVR                    | Comm apitest  | CRN2023052423                   |
         Then the Community API returns response status 200 to update a community
-        # # ##Given I am logged in to HDS as a TollAdmin
-        # Given HDS Home page is displayed
-        # When Communities page link under Community Management Menu is clicked
-        # Then open updated community details page
-        
+    # # ##Given I am logged in to HDS as a TollAdmin
+    # Given HDS Home page is displayed
+    # When Communities page link under Community Management Menu is clicked
+    # Then open updated community details page
+
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
     @api @uatapi @buyer @buyerOneFpBRN @wip
