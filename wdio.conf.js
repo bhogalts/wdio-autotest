@@ -58,19 +58,20 @@ exports.config = {
     //version: 'latest',  // browser version
     //services:u [browserService, 'shared-store']
     services: [
+        'shared-store',
         // [RerunService, {
         //     rerunDataDir: './test/rerun',
         //     rerunScriptPath: './test/rerun.sh',
         //     ignoredTags: ['@known_bug'],
         //     commandPrefix: "VARIABLE=true"
         // }],
-        'shared-store',
+
         // ['selenium-standalone', { drivers: { firefox: '0.30.0', chrome: true, chromiumedge: 'latest' } }]
-        ['chromedriver', {
-            logFileName: 'wdio-chromedriver.log', // default
-            outputDir: 'logs/driver-logs', // overwrites the config.outputDir
-            args: ['--silent']
-        }]
+        // ['chromedriver', {
+        //     logFileName: 'wdio-chromedriver.log', // default
+        //     outputDir: 'logs/driver-logs', // overwrites the config.outputDir
+        //     args: ['--silent']
+        // }]
 
     ],
     capabilities: [
