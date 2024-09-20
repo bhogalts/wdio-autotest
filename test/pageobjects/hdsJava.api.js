@@ -51,6 +51,8 @@ class Axiosj_API {
 
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
+
          throw new Error(stringify(error))
       }
    }
@@ -297,10 +299,9 @@ class Axiosj_API {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -337,6 +338,8 @@ class Axiosj_API {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
+
          throw new Error(stringify(error))
       }
    }
@@ -377,7 +380,6 @@ class Axiosj_API {
          await setSharedStore("apiResponseStatus", error.status)
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -465,7 +467,6 @@ class Axiosj_API {
          await setSharedStore("apiResponseStatus", error.status)
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -548,7 +549,6 @@ class Axiosj_API {
 
          await setSharedStore("apiResponseStatus", error.status)
          throw new Error(stringify(error))
-
       }
    }
 
@@ -594,7 +594,6 @@ class Axiosj_API {
 
          await setSharedStore("apiResponseStatus", error.status)
          throw new Error(stringify(error))
-
       }
    }
 
@@ -633,7 +632,6 @@ class Axiosj_API {
 
          await setSharedStore("apiResponseStatus", error.status)
          throw new Error(stringify(error))
-
       }
    }
    async updateScenarioRooms(url, roomId, scenarioId, installMethod) {
@@ -745,8 +743,9 @@ class Axiosj_API {
             await markAPITestFailed(url + " api response data " + response.status + " | lot builderReferenceNumber: " + (response.data).builderReferenceNumber);
 
       } catch (error) {
-         consoleError(url + " error: " + stringify(error.response));
-         consoleError(url + " errors message: " + JSON.stringify(error.message));
+         consoleError(url + " res: " + stringify(error.response));
+         consoleLog(url + " error: " + JSON.stringify(error.message));
+         consoleError(url + " err.data: " + JSON.stringify(error.response.data.message));
 
          error = JSON.parse(JSON.stringify(error));
 
@@ -823,16 +822,13 @@ class Axiosj_API {
 
       catch (error) {
          consoleError("error.res: " + stringify(error.response))
-         consoleError("error.code: " + error["message"])
+         consoleError("err: " + JSON.stringify(error.response.data.message))
 
-         error = JSON.parse(JSON.stringify(error))
-
-         await markAPITestFailed(url + " api " + JSON.stringify(error.message) + " | " + (error["code"]))
+         await markAPITestFailed(url + " api " + JSON.stringify(error.message) + " | " + JSON.stringify(error.response.data.message))
 
          await setSharedStore("apiResponseStatus", JSON.stringify(error["status"]))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -898,7 +894,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status === 200) {
-            
+
             await markAPITestPassed(" reponse.data: " + JSON.stringify(response.data) + " | buyerEmailID: " + buyerEmailID)
 
             consoleError(url + " reponse.data: " + JSON.stringify(response.data))
@@ -911,10 +907,10 @@ class Axiosj_API {
 
       }
       catch (error) {
-
          consoleError(url + " error: " + (stringify(error.response)))
+         consoleError("err.msg: " + JSON.stringify(error.response.data.message))
 
-         await markAPITestFailed(url + " api " + JSON.stringify(error.message) + " | " + error["code"])
+         await markAPITestFailed(url + " api " + JSON.stringify(error.message) + " | " + JSON.stringify(error.response.data.message))
 
          await setSharedStore("apiResponseStatus", 500)
 
@@ -975,7 +971,7 @@ class Axiosj_API {
          const resTime = Date.now() - startTime;
 
          if (response.status === 200) {
-            
+
             await markAPITestPassed(" reponse.data: " + JSON.stringify(response.data) + " | buyerEmailID: " + buyerEmailID)
 
             consoleError(url + " reponse.data: " + JSON.stringify(response.data))
@@ -992,14 +988,11 @@ class Axiosj_API {
 
       }
       catch (error) {
+         consoleError(url + " err: " + stringify(error.response))
 
-         consoleError("err : " + stringify(error.response))
+         consoleError("err.mgs: " + JSON.stringify(error.response.data.message))
 
-         error = JSON.parse(JSON.stringify(error))
-
-         consoleError("error.res: " + JSON.stringify(error))
-
-         await markAPITestFailed(url + " api error " + error.status + " " + JSON.stringify(error.message) + " | error-code: " + error["code"])
+         await markAPITestFailed(url + " api error " + JSON.stringify(error.response.data.message))
          await setSharedStore("apiResponseStatus", error.status)
 
          throw new Error(stringify(error))
@@ -1033,10 +1026,10 @@ class Axiosj_API {
 
          }
       }
-
       catch (error) {
          consoleError("res: " + stringify(error.response))
          await setSharedStore("apiResponseStatus", error.status)
+
          throw new Error(stringify(error))
       }
    }
@@ -1081,13 +1074,13 @@ class Axiosj_API {
 
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
          await setSharedStore("apiResponseStatus", error.status)
 
-         await markAPITestFailed(url + " api error: " + JSON.stringify(error))
+         await markAPITestFailed(url + " api error: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
       }
-
    }
 
    async geScenarioPrice(url, scenarioId) {
@@ -1110,12 +1103,10 @@ class Axiosj_API {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
-
    }
 
    async getScenarioInstallMethods(url, scenarioId) {
@@ -1139,10 +1130,9 @@ class Axiosj_API {
 
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -1169,7 +1159,6 @@ class Axiosj_API {
          //consoleError("res.config: " + stringify(error.response.config))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -1194,10 +1183,9 @@ class Axiosj_API {
 
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -1223,9 +1211,9 @@ class Axiosj_API {
 
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         //consoleError("res.config: " + stringify(error.response.config))
-         throw new Error(stringify(error))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
+         throw new Error(stringify(error))
       }
    }
 
@@ -1253,9 +1241,9 @@ class Axiosj_API {
 
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         //consoleError("res.config: " + stringify(error.response.config))
-         throw new Error(stringify(error))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
+         throw new Error(stringify(error))
       }
    }
 
@@ -1281,10 +1269,9 @@ class Axiosj_API {
 
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -1323,7 +1310,6 @@ class Axiosj_API {
 
          if (!checkChars)
             throw new Error(stringify(error))
-
       }
    }
 
@@ -1350,10 +1336,9 @@ class Axiosj_API {
 
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -1377,11 +1362,10 @@ class Axiosj_API {
 
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
          await setSharedStore("apiResponseStatus", error.status)
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -1406,8 +1390,7 @@ class Axiosj_API {
 
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
-         //consoleError("res.config: " + stringify(error.response.config))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
       }
@@ -1435,11 +1418,9 @@ class Axiosj_API {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
-         // consoleError("error.data: " + stringify(error))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -1469,10 +1450,9 @@ class Axiosj_API {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -1505,8 +1485,6 @@ class Axiosj_API {
             }
          })
 
-         // consoleLog(url + " " + stringify(response))
-
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
@@ -1517,10 +1495,9 @@ class Axiosj_API {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -1549,10 +1526,9 @@ class Axiosj_API {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + (stringify(error.response.data)))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -1578,10 +1554,9 @@ class Axiosj_API {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -1595,8 +1570,6 @@ class Axiosj_API {
             }
          })
 
-         // consoleLog(url + " " + stringify(response))
-
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
@@ -1607,10 +1580,9 @@ class Axiosj_API {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
    }
 
@@ -1662,10 +1634,9 @@ class Axiosj_API {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + (stringify(error.response.data.message)))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error.message))
-
       }
    }
 
@@ -1695,13 +1666,11 @@ class Axiosj_API {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + (JSON.stringify(error.response.data.message)))
-         //consoleError(url + " res: " + (stringify(error.response.data.debugMessage)))
+         consoleError(url + " res.msg: " + JSON.stringify(error.response.data.message))
 
          await markAPITestFailed(url + " error: " + JSON.stringify(error.response.data.message))
 
          throw new Error(stringify(error))
-
       }
    }
 
