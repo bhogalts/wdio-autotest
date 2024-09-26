@@ -79,7 +79,7 @@ Feature: HDS Java-APIs V1 Test Suite
             | FP00011       |
 
     # cw/design/{{sourceDesignId}}/metadata?designExternalId=toll
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_10_get_metadata_of_cw/design_sourceDesignId
         Given get metadata of cw_design_sourceDesignId <sourceDesignId>
         Then metadata api returns a response status 200
@@ -160,7 +160,6 @@ Feature: HDS Java-APIs V1 Test Suite
         Then Lot api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/lot
-
     @japi @jv @wip
     Scenario Outline: JAPI_17_Disable_a_lot_of_a_Community
         Given make a request to Lot api to modify the lot
@@ -289,10 +288,10 @@ Feature: HDS Java-APIs V1 Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     # UpdateScenarioRooms
-    @japi @wip
+    @japi @wip1
     Scenario Outline: JAPI_31_Modify_installMethods_of_the_Room_of_a_Flooring_Scenario(2)
         Given get Scenario Rooms of scenarioId <scenarioId>
-        Given make a call to scenario-rooms api to modify scenario room <roomId> for scenario <scenarioId> and installMethod <installMethod>
+        Given make a call to scenario-rooms api to modify a room <roomId> for scenario <scenarioId> and installMethod <installMethod>
         Then scenario-rooms api returns a response status 200
         Then validate scenario Rooms of scenarioId <scenarioId>
         Examples:
@@ -304,7 +303,7 @@ Feature: HDS Java-APIs V1 Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/diagram/flooring/floorplan-diagrams/<FloorPlan GRID>
     @japi @wip
-    Scenario Outline: JAPI_32_get_Diagrams_of_an_area_of_a_Floorplan
+    Scenario Outline: JAPI_32_get_Diagrams_of_an_area_of_a_Floorplan(02)
         Given get diagrams of an area of a floorplan <FloorPlan_GRID>
         Then floorplan-diagrams api returns response status of 200 for <FloorPlan_GRID>
         Examples:
@@ -314,7 +313,7 @@ Feature: HDS Java-APIs V1 Test Suite
 
     ### /hds/api/v1/diagram/flooring/floorplan-diagram?floorPlanDiagramId=<FPDiagramID>&graphId=<graphID>
     @japi @wip
-    Scenario Outline: JAPI_33_get_Diagram_details_of_an_area_for_a_FloorplanDiagramID_and_RoomGraphID
+    Scenario Outline: JAPI_33_get_Diagram_details_of_an_area_for_a_FloorplanDiagramID_and_RoomGraphID(2)
         Given get diagram details of an area for a FloorplanDiagramID <FloorplanDiagramID> and RoomGraphID <RoomGraphID>
         Then floorplan-diagram api returns response status of 200 for RoomGraphID <RoomGraphID>
         Examples:

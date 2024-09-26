@@ -6,7 +6,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Given I am logged in to HDS as a Admin
 
 	## Create Community
-	@E2E @EE01 @bvt @wip1
+	@E2E @EE01 @bvt @wip
 	Scenario Outline: EE01_Create_a_New_Community_with_CW_and_Lifestyle_Services
 		Given HDS Home page is displayed
 		Given Open Community_Home_Page by clicking Communities link under Community Management menu
@@ -21,7 +21,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Save button is clicked and verify new community_name in sub-heading
 		Examples:
 			| community_name | community_id | builder_name   | designer_name | designer_name_index |
-			| E2Eflooring    | CID_         | Tan_builders01 | a             | 1                   |
+			| E2Eflooring    | CID          | Tan_builders01 | a             | 1                   |
 
 	@E2E @EE02 @bvt @wip
 	Scenario Outline: EE02_Community_lifestyle_Options_Add_Cuttoff_Date_Information
@@ -49,36 +49,36 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Community Flooring Group Setup Page under Communities is opened and Saved
 		Examples:
 			| community_name         |
-			| zuu_E2Eflooring 240624 |
+			| uzc_E2Eflooring 240926 |
 
 	# CREATE FLOORPLAN and CREATE ROOMS : Community Management > Floor Plans
 	@E2E @EE03 @bvt @wip
+
 	Scenario Outline: EE04_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When New floor plan for the community is created and Save with the given attributes in datatable
 			| Floor_Plan_No | Floor_Plan_Name | Floor_Plan_SF |
 			| 2024          | FP_             | 2400          |
-		When Rooms button is clicked and given attributes in datatable are added to the floor plan
+		When Rooms button is clicked and given attributes in datatable are added to the floorplan
 			| Rooom_Name | Sqr_Footage |
 			| Bedroom    | 600         |
 			| Kitchen    | 360         |
 			| MasterBR   | 720         |
 			| Bathroom   | 240         |
 			| Livingroom | 480         |
-		# | Bathroom B1 | 240         |
 
 		When optional rooms for Bathroom and livingroom is selected using checkboxes
 		Then The Flooring Rooms page is Saved
 		Examples:
 			| dummy_Community_Id | community_name         |
-			| 5561               | zuu_E2Eflooring 240624 |
+			| 5889               | grt_E2Eflooring 240925 |
 
 	#### takeOff_Amount = SF/width
 	## Create Flooring TakeOffs
-	@E2E @EE04 @bvt @wip
+	@E2E @EE04 @bvt @wip1
 	Scenario Outline: EE05_Create_Flooring_TakeOffs_and_Add_Alternate_Rooms
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
-		Then Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms
+		Then Apply the Products for rooms in the floorplan and Save Flooring take-off amounts for the rooms
 			| Rooms      | Prod_Category         | Stnd_Width | takeOff_Amount |
 			| WHC        | Carpet                | 12'        | 140            |
 			| Bedroom    | Carpet                | -          | 50             |
@@ -86,14 +86,13 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| MasterBR   | Carpet                | -          | 60             |
 			| Bathroom   | Carpet                | -          | 20             |
 			| Livingroom | Tile Square/Geometric | -          | 40             |
-		# | Bathroom B1 | Carpet                | -          | 20             |
 		When Alternate rooms are added to the floor plans
 		Then Product Control by Area for floor plan is saved for the TakeOffs
 		Examples:
 			| dummy_Community_Id |
-			| 5561               |
+			| 5908               |
 
-	@E2E @EE05 @bvt
+	@E2E @EE05 @bvt @wip
 	Scenario Outline: EE06_Floor_Plan_With_Alternate_Room_Configurations
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		#When Alternate rooms are added to the floor plans
@@ -136,7 +135,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 	# 		| 3874               |
 
 	## create homesite create lot
-	@E2E @EE08 @bvt
+	@E2E @EE08 @bvt @wip
 	Scenario Outline: EE09_Create_Homesite_For_The_Community
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
@@ -148,7 +147,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| 4507               |
 
 	## CREATE BUYER
-	@E2E @EE09 @bvt
+	@E2E @EE09 @bvt @wip
 	Scenario Outline: EE10_Create_New_Buyer_on_The_Lot
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with given attributes in datatable

@@ -45,12 +45,11 @@ Then(/^set community Ready for Buyers Status yes and save$/, async function () {
 
 });
 
-
 Then(/^CW Suppression flag - Set to Inactive if it is not set already$/, async function () {
   await communityMgmtPage.CWSuppressionDeactivate();
 });
 
-Then(/^Apply the Products for rooms in the floor plan and Save Flooring take-off amounts for the rooms$/, async function (productTable) {
+Then(/^Apply the Products for rooms in the floorplan and Save Flooring take-off amounts for the rooms$/, async function (productTable) {
   await communityMgmtPage.takeOffsSetup(productTable);
 });
 

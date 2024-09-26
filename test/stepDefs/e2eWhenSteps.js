@@ -44,7 +44,7 @@ When(/^New floor plan for the community is created and Save with the given attri
   await communityMgmtPage.floorPlanSetup(productTable);
 });
 
-When(/^Rooms button is clicked and given attributes in datatable are added to the floor plan$/, async function (productTable) {
+When(/^Rooms button is clicked and given attributes in datatable are added to the floorplan$/, async function (productTable) {
   await communityMgmtPage.roomsPlanSetup(productTable);
 });
 

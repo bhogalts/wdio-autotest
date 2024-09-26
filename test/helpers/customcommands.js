@@ -15,12 +15,12 @@ class ElementNotFoundError extends Error {
     }
 }
 
-class ResponseTimeAssertionError extends Error {
-    constructor(message) {
-        super(message);
-        this.name = "ResponseTimeAssertionError";
-    }
-}
+// class ResponseTimeAssertionError extends Error {
+//     constructor(message) {
+//         super(message);
+//         this.name = "ResponseTimeAssertionError";
+//     }
+// }
 
 class WDIOAssertionError extends ASSERT.AssertionError {
     constructor(message) {
@@ -222,18 +222,18 @@ module.exports = {
         }
     },
 
-    sendKeys: async (element, value, elementLabel = '') => {
-        // let eleStatus = false;
-        try {
-            await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
-            await element.setValue(value); // setvalue clears the textbox
-            await expect(element).toBeEnabled()
-            allureReporter.addStep(value + " entered for " + elementLabel + " | " + new Date().getTime(), "", 'passed');
-        } catch (error) {
-            allureReporter.addStep('unable to set value to ' + elementLabel + " error.message: " + error.message, "", 'failed');
-            throw new ElementNotFoundError(elementLabel + ' not found error-msg: ' + error.message)
-        }
-    },
+    // sendKeys: async (element, value, elementLabel = '') => {
+    //     // let eleStatus = false;
+    //     try {
+    //         await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT });
+    //         await element.setValue(value); // setvalue clears the textbox
+    //         await expect(element).toBeEnabled()
+    //         allureReporter.addStep(value + " entered for " + elementLabel + " | " + new Date().getTime(), "", 'passed');
+    //     } catch (error) {
+    //         allureReporter.addStep('unable to set value to ' + elementLabel + " error.message: " + error.message, "", 'failed');
+    //         throw new ElementNotFoundError(elementLabel + ' not found error-msg: ' + error.message)
+    //     }
+    // },
 
     sendKeys: async (element, value, elementLabel = '') => {
         // let eleStatus = false;
@@ -307,22 +307,24 @@ module.exports = {
         }
     },
 
-    acceptTheAlert: async function () {
+    acceptTheAlert: async function (str = '') {
         try {
             await browser.acceptAlert()
+
+           // allureReporter.addStep("Alert accepted " + str, await getScreenshot(), 'passed');
+
         } catch (err) {
-            allureReporter.addStep('Alert not accepted, - error: ' + err.name, await getScreenshot(), 'failed');
-            console.error(err)
+            allureReporter.addStep(str + ' Alert not accepted - ' + err.message, await getScreenshot(), 'failed');
+            console.error(err.message)
         }
     },
 
-    dismissTheAlert: async function () {
+    dismissTheAlert: async function (str = '') {
         try {
             await browser.dismissAlert()
         } catch (err) {
-            allureReporter.addStep('Alert not dismissed, - error: ' + err.name, await getScreenshot(), 'failed');
+            allureReporter.addStep(str + ' Alert not dismissed - ' + err.message, await getScreenshot(), 'failed');
             // throw new ElementNotFoundError('error: ' + err.message)
-
         }
     },
 

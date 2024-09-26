@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName, expectToBeGreaterThanZero, randomText } from "../helpers/customcommands";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName, expectToBeGreaterThanZero, randomText, dismissTheAlert } from "../helpers/customcommands";
 import { default as commLocators } from "../locators/community.locators";
 import homeLocators from "../locators/home.locators";
 import BasePage from "./base.page";
@@ -273,6 +273,9 @@ class CommunityMgmt extends BasePage {
     get rooms6TxtBx() {
         return $("//input[@id='_ctl0_body_grdData__ctl6_txtRoomName']")
     }
+    get rooms7TxtBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl7_txtRoomName']")
+    }
 
     get roomsSF2TxtBx() {
         return $("//input[@id='_ctl0_body_grdData__ctl2_txtRoomSF']")
@@ -288,6 +291,9 @@ class CommunityMgmt extends BasePage {
     }
     get roomsSF6TxtBx() {
         return $("//input[@id='_ctl0_body_grdData__ctl6_txtRoomSF']")
+    }
+    get roomsSF7TxtBx() {
+        return $("//input[@id='_ctl0_body_grdData__ctl7_txtRoomSF']")
     }
 
     get roomsOp5ChkBx() {
@@ -347,6 +353,9 @@ class CommunityMgmt extends BasePage {
     }
     get sxtakeOfftxtBx() {
         return $("//input[@id='_ctl0_body_List__ctl4_Cpt12']")
+    }
+    get svtakeOfftxtBx() {
+        return $("//input[@id='_ctl0_body_List__ctl5_Cpt12']")
     }
     get frtakeOfftxtBx() {
         return $("//input[@id='_ctl0_body_List__ctl2_Cpt12']")
@@ -952,7 +961,7 @@ class CommunityMgmt extends BasePage {
     }
     async contactSetup(designName) {
 
-       // await pauseBrowser(33333)
+        // await pauseBrowser(33333)
         await waitAndClick(await this.contactSetupTab, "contactSetupTab");
         //await selectByTxt(await this.contactSetupDDd, designName, "Designer name text")
         await selectBytheIndex(await this.contactSetupDDd, 1, "Designer name") // select first designer
@@ -995,6 +1004,8 @@ class CommunityMgmt extends BasePage {
 
     async openFloorPlans(commID) {
         // try {
+
+
         let comm = await getSharedStore('CommunityName');
 
         if (!(await urlContainStr('dm__floorplan_list'))) {
@@ -1007,6 +1018,7 @@ class CommunityMgmt extends BasePage {
                 await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
                 await setSharedStore('CommunityName', await getTextOfElement(await this.commContenth2span));
             }
+
             await this.clickFloorPlanLink();
         }
 
@@ -1041,13 +1053,14 @@ class CommunityMgmt extends BasePage {
         await sendKeys(await this.rooms4TxtBx, rows[2].Rooom_Name, rows[2].Rooom_Name)
         await sendKeys(await this.rooms5TxtBx, rows[3].Rooom_Name, rows[3].Rooom_Name)
         await sendKeys(await this.rooms6TxtBx, rows[4].Rooom_Name, rows[4].Rooom_Name)
+        // await sendKeys(await this.rooms7TxtBx, rows[5].Rooom_Name, rows[5].Rooom_Name)
 
-        await sendKeys(await this.roomsSF2TxtBx, rows[0].Sqr_Footage)
-        await sendKeys(await this.roomsSF3TxtBx, rows[1].Sqr_Footage)
-        await sendKeys(await this.roomsSF4TxtBx, rows[2].Sqr_Footage)
-        await sendKeys(await this.roomsSF5TxtBx, rows[3].Sqr_Footage)
-        await sendKeys(await this.roomsSF6TxtBx, rows[4].Sqr_Footage)
-
+        await sendKeysSetValue(await this.roomsSF2TxtBx, rows[0].Sqr_Footage)
+        await sendKeysSetValue(await this.roomsSF3TxtBx, rows[1].Sqr_Footage)
+        await sendKeysSetValue(await this.roomsSF4TxtBx, rows[2].Sqr_Footage)
+        await sendKeysSetValue(await this.roomsSF5TxtBx, rows[3].Sqr_Footage)
+        await sendKeysSetValue(await this.roomsSF6TxtBx, rows[4].Sqr_Footage)
+        // await sendKeysSetValue(await this.roomsSF7TxtBx, rows[5].Sqr_Footage)
     }
     async setCWSpecifications(dt) {
         let rows = dt.hashes();
@@ -1127,7 +1140,6 @@ class CommunityMgmt extends BasePage {
 
         await waitAndClick(await this.floorProductRdBtn, "PadProductRadioBtn")
 
-
         await waitAndClick(await this.prodApplyBtn, "ProductApplyButton")
         await pauseBrowser(1000)
         await sendKeys(await this.padbackoutPriceTxtBox, rows[0].BackOut_Price)
@@ -1159,31 +1171,28 @@ class CommunityMgmt extends BasePage {
         let rows = dt.hashes();
         await this.openfloorTakOff()
 
-        await waitAndClick(await this.applyProductstoRoomsBtn, "applyProductstoRoomsBtn")
+        await waitAndClick(await this.applyProductstoRoomsBtn, "ApplyProductstoRoomsButton")
         await waitAndClick(await this.carpetProductsChkBx)
         // await waitAndClick(await this.tilesProductsChkBx, "tilesProductsChkBx")
 
         await waitAndClick(await this.allroomsChkBx, "allroomsChkBx")
-        //Aplly and Close click
+        //Apply and Close click
         await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
         await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
-
         await pauseBrowser(500)
         await waitAndClick(await this.applyWHCtoRoomsBtn, "applyWHCtoRoomsBtn")
-
         await waitAndClick(await this.carpetProductsWHCChkBx, "carpetProductsWHC CheckBox")
-
-        //Aplly and Close click
+        //Apply and Close click
         await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
 
-        await acceptTheAlert()
+        await acceptTheAlert('1188')
 
         await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
         await this.setTakeOffs(rows)
 
-        // await waitForDisappear(await this.LoadingGif);
-        // await waitAndClick(await this.aSaveBtn, "Save button")
-
+        // if (await (await homeLocators.unsavedChangesDiv).isDisplayed())
+        //     // await waitForDisappear(await this.LoadingGif);
+        //     await waitAndClick(await this.aSaveBtn, "Save button")
     }
 
     async setTakeOffs(rows) {
@@ -1237,7 +1246,6 @@ class CommunityMgmt extends BasePage {
 
     async addAltRooms() {
         // await this.openfloorTakOff();
-
         //// guestroom
         await pauseBrowser(1000)
         await sendKeys(await this.altRoomtxtbx5, "Guestroom", "alt Guestroom");
@@ -1247,7 +1255,6 @@ class CommunityMgmt extends BasePage {
         //await waitAndClick(await this.tilesProductsChkBx, "tilesProductsChkBx")
         await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
         await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
-
         await sendKeys(this.altRoormSFtb5, "480", "SF value")
         await sendKeys(this.altRoormCpttx5, "40", "Carpet value")
 
@@ -1781,7 +1788,7 @@ class CommunityMgmt extends BasePage {
 
             await sendKeys(await $("#_ctl0_body_tbxAdjNote"), "Adjustment of " + amt + " appied for the " + reason, "Adjustment Note");
 
-            await sendKeys(await $("#_ctl0_body_tbxAdjDescription"),  amt + " for " + reason)
+            await sendKeys(await $("#_ctl0_body_tbxAdjDescription"), amt + " for " + reason)
             await sendKeys(await $("#_ctl0_body_tbxAdjAmount"), amt, "Adjustment Amount");
 
             //await this.cmdSave(); // 

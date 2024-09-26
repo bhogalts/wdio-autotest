@@ -551,7 +551,7 @@ Given(/^make a call to scenario api modify a scenario with given attributes$/, a
 
 })
 
-Given(/^make a call to scenario-rooms api to modify scenario room (.+) for scenario (.+) and installMethod (.+)$/, async function (roomId, scenarioId, installMethod) {
+Given(/^make a call to scenario-rooms api to modify a room (.+) for scenario (.+) and installMethod (.+)$/, async function (roomId, scenarioId, installMethod) {
 
     await jApiPage.updateScenarioRooms('scenario', roomId, scenarioId, installMethod)
 
