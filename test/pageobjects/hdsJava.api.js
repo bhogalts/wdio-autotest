@@ -26,15 +26,10 @@ axios.defaults.headers.common['connection'] = 'keep-alive'
 
 class Axiosj_API {
 
-   async assertResponse(response, resTime) {
-      await markAPITestPassed("response.status: " + response.status, "", 'passed');
-      await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed());
-      await setSharedStore("apiResponseStatus", response.status);
-   }
-
    async checkJaccessToken(url = "auth/check") {
       //{{HDS_API_URL}}/hds/api/v1/auth/check
       const startTime = Date.now();
+      consoleLog(url + " api")
       try {
          const response = await axios.get(envUrl.apiBaseUrl + url, {
 
@@ -105,6 +100,7 @@ class Axiosj_API {
       const assertionToken = JSON.stringify(assertionResponse.data.token)
 
       const startTime = Date.now();
+      consoleLog(url + " api")
 
       const response = await axios.post(envUrl.apiBaseUrl + url, {
          "assertion": assertionToken
@@ -162,6 +158,7 @@ class Axiosj_API {
          consoleError("api endpoint: " + envUrl.apiBaseUrl + url + " | stored_jwt: " + await getSharedStore("auth_Jtoken"));
 
          const startTime = Date.now();
+         consoleLog(url + " api")
          let response = await axios.post(envUrl.apiBaseUrl + url, {
             //  grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
             assertion: await getSharedStore("auth_Jtoken")
@@ -282,6 +279,7 @@ class Axiosj_API {
       //{{HDS_API_URL}}/hds/api/v1/cw/design/{{sourceDesignId}}/metadata?designExternalId=toll
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.get(envUrl.apiBaseUrl + url + "/" + srcDesignId + "/metadata?designExternalId=toll", {
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -323,6 +321,7 @@ class Axiosj_API {
       //   {{HDS_API_URL}}/hds/api/v1/cw/design/{{designId}}
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.get(envUrl.apiBaseUrl + url + "/" + designId, {
 
             headers: {
@@ -355,6 +354,7 @@ class Axiosj_API {
             }
          };
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const response = await axios.post(envUrl.apiBaseUrl + url, {
             "userEmail": rows[0].userEmail,
@@ -386,6 +386,7 @@ class Axiosj_API {
    async CW_updateDesign(url, designId, designRoomId, installedMethod) {
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const callConfig = {
             headers: {
@@ -487,7 +488,7 @@ class Axiosj_API {
             authorizationToken = authConfigJv2.authToken;
       }
 
-      consoleLog("authorizationToken returned: " + authorizationToken.slice(-12))
+      //consoleLog("authorizationToken returned: " + authorizationToken.slice(-12))
 
       return "Bearer " + authorizationToken;  /// "Bearer" requred
    }
@@ -524,6 +525,7 @@ class Axiosj_API {
          const scenarioName = rows[0].scenarioName + '-' + randTxt;
 
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.post(envUrl.apiBaseUrl + url, {
             "builderReference": rows[0].builderReference, // Toll Brothers
             "builderRegionReference": rows[0].builderRegionReference, // NVR
@@ -555,6 +557,7 @@ class Axiosj_API {
    async addScenario(url, dt) {
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const rows = dt.hashes()
 
@@ -600,6 +603,7 @@ class Axiosj_API {
    async updateScenario(url, dt) {
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const rows = dt.hashes()
 
@@ -637,6 +641,7 @@ class Axiosj_API {
    async updateScenarioRooms(url, roomId, scenarioId, installMethod) {
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const callConfig = {
             headers: {
@@ -705,6 +710,7 @@ class Axiosj_API {
 
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const callConfig = {
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -756,6 +762,7 @@ class Axiosj_API {
    async createBuyer(url = 'user', dt) {
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
          const rows = dt.hashes()
 
@@ -834,6 +841,7 @@ class Axiosj_API {
    async createFlooringScenario(url = 'user/flooring-scenario', dt) {
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          consoleLog(url + " lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
 
@@ -920,6 +928,7 @@ class Axiosj_API {
    async createCWScenario(url = 'user/cw-design-scenario', dt) {
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          consoleLog(url + " call lotBuilderRefNumber: " + await getSharedStore("lotBuilderRefNumber"))
          consoleLog(url + " call buyerEmailID: " + await getSharedStore("buyerEmailID"))
@@ -1002,6 +1011,7 @@ class Axiosj_API {
 
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const rows = dt.hashes()
 
@@ -1037,6 +1047,7 @@ class Axiosj_API {
       //// {{HDS_API_URL}}/hds/api/v1/user/119autotestan@sogetthis.com/design-scenario
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const rows = dt.hashes()
 
          const buyerEmail = (await getSharedStore("buyerEmailID")) ? await getSharedStore("buyerEmailID") : rows[0].buyerEmail;
@@ -1086,6 +1097,7 @@ class Axiosj_API {
       // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
             headers: {
@@ -1112,6 +1124,7 @@ class Axiosj_API {
       // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
             headers: {
@@ -1139,6 +1152,7 @@ class Axiosj_API {
 
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
             headers: {
@@ -1165,6 +1179,7 @@ class Axiosj_API {
       // {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.get(envUrl.apiBaseUrl + "scenario/" + scenarioId + "/" + url, {
 
             headers: {
@@ -1192,6 +1207,7 @@ class Axiosj_API {
       /// /hds/api/v1/diagram/flooring/floorplan-diagrams/<FloorPlan GRID>
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.get(envUrl.apiBaseUrl + url + "/" + fp_grid, {
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -1220,6 +1236,7 @@ class Axiosj_API {
       /// /hds/api/v1/diagram/flooring/floorplan-diagram?floorPlanDiagramId=<FPDiagramID>&graphId=<graphID>
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const response = await axios.get(envUrl.apiBaseUrl + url + "?floorPlanDiagramId=" + FPDiagramID + "&graphId=" + graphID, {
             headers: {
@@ -1251,6 +1268,7 @@ class Axiosj_API {
 
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.get(envUrl.apiBaseUrl + "community/" + url + "?region=" + param, {
 
             headers: {
@@ -1278,6 +1296,7 @@ class Axiosj_API {
       ////{{HDS_API_URL}}/hds/api/v1/community/search?communityName=Crest&subscriberName=Meritage
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const response = await axios.get(envUrl.apiBaseUrl + "community/" + url + "?communityName=" + param1 + "&subscriberName=" + param2, {
 
@@ -1318,6 +1337,7 @@ class Axiosj_API {
 
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.get(envUrl.apiBaseUrl + url + "/" + commGrid, {
 
             headers: {
@@ -1344,6 +1364,7 @@ class Axiosj_API {
    async getRegions(url = 'regions') {
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.get(envUrl.apiBaseUrl + "community/" + url, {
 
             headers: {
@@ -1372,6 +1393,7 @@ class Axiosj_API {
       // # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}} 
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.get(envUrl.apiBaseUrl + url + "/" + flrGrid, {
 
             headers: {
@@ -1398,6 +1420,7 @@ class Axiosj_API {
    async get_flooringDesign_adjustmentReasons(url = 'flooring/flooringDesign/adjustmentReasons') {
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const response = await axios.get(config.v2apiEndPoint + url, {
             headers: {
@@ -1427,6 +1450,7 @@ class Axiosj_API {
    async get_flooringDesign_adjustments(url = 'flooring/flooringDesign/adjustments', designId, amt = "0") {
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const response = await axios.get(config.v2apiEndPoint + url + "/?designId=" + designId + "&includeInstallMethods=False", {
             headers: {
@@ -1461,6 +1485,7 @@ class Axiosj_API {
          const rows = dt.hashes();
 
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const response = await axios.post(config.v2apiEndPoint + url, {
             "id": rows[0].Id,/// Id== adustmentId//"178906db-0aae-430f-8c20-1d1c7607a288",
@@ -1506,6 +1531,7 @@ class Axiosj_API {
          const rows = dt.hashes();
 
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.delete(config.v2apiEndPoint + url + "?designId=" + rows[0].designId + "&roomGRID=" + rows[0].roomGRID + "&adjustmentId=" + rows[0].adjustmentId
             , {
                headers: {
@@ -1534,6 +1560,7 @@ class Axiosj_API {
    async get_flooring_product_categories(url = 'flooring/product-categories') {
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const response = await axios.get(config.v2apiEndPoint + url, {
             headers: {
@@ -1562,6 +1589,7 @@ class Axiosj_API {
    async get_flooring_additional_items(url = 'flooring/additional_items', designId) {
       try {
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const response = await axios.get(config.v2apiEndPoint + url + "/" + designId, {
             headers: {
@@ -1593,6 +1621,7 @@ class Axiosj_API {
 
          const additionalItemId = await getSharedStore("additionalItemId") ? await getSharedStore("additionalItemId") : rows[0].additionalItemId;
          const startTime = Date.now();
+         consoleLog(url + " api")
 
          const response = await axios.post(config.v2apiEndPoint + url, {
             "designId": rows[0].designId,//"81D790F18-5736-40D9-8D05-ABA1BC39829",
@@ -1647,6 +1676,7 @@ class Axiosj_API {
          const additionalItemId = (await getSharedStore("additionalItemId") ? await getSharedStore("additionalItemId") : rows[0].additionalItemId)
 
          const startTime = Date.now();
+         consoleLog(url + " api")
          const response = await axios.delete(config.v2apiEndPoint + url + "?designId=" + rows[0].designId + "&roomGrid=" + rows[0].roomGRID + "&additionItemId=" + additionalItemId
             , {
                headers: {
@@ -1673,6 +1703,13 @@ class Axiosj_API {
       }
    }
 
+
+   //// CLASS METHOD
+   async assertResponse(response, resTime) {
+      await markAPITestPassed("response status: " + response.status, "", 'passed');
+      await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed());
+      await setSharedStore("apiResponseStatus", response.status);
+   }
 
    /// end of the class
 }

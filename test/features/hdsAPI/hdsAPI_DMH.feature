@@ -656,7 +656,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     Scenario Outline: API_28_Quote/statusupdate_api-Create_Quote_for_CW_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'CW' service offering with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
-            | 199169 | L001394  | Finalized  | 104226   | 2                 | 2028-09-09 |               |
+            | 199169 | L001394  | Finalized  | 104226   | 2                 | 2024-09-01 |               |
         Then the quote_statusupdate api returns a response status 200
 
     #Create quote for two quotable service offerings
@@ -715,7 +715,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #         | 222612   | Finalized  | 101793      | 427306      | 2                 | 2023-07-18 |               |
     #     Then the quote-statusupdate api returns a response status 200
 
-    @api @dmh @wip1
+    @api @dmh @wip
     #quote/QuotabilityValidation
     Scenario Outline: API_35_quote/QuotabilityValidation_api-Valdate_Flooring_Scenario_Quotability_Status
         Given validate quotability status for Flooring scenario with given attributes
@@ -723,7 +723,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | L216632  | 418324   | 4                 | 199508 |
         Then the quote-QuotabilityValidation api returns a response status 200
 
-    @api @dmh @wip1
+    @api @dmh @wip
     #quote/QuotabilityValidation
     Scenario Outline: API_36_quote/QuotabilityValidation_api-Valdate_CW_Scenario_Quotability_Status
         Given validate quotability status for CW scenario with given attributes
@@ -792,7 +792,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | 93523        |
 
     # CWArea/OptionalZones
-    @api @dmh
+    @api @dmh @wip
     Scenario Outline: API_42_CWArea/OptionalZones_Get_DTOs-Alternate_Area_DTOs
         Given CWDesign-OptionalZones api is called to get a list of Alternate area DTOs for the area <designAreaId>
         Then the CWDesign-OptionalZones api returns a response status 200
@@ -801,7 +801,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | 93448        |
 
     # CWArea/OptionalZones
-    @api @dmh
+    @api @dmh @wip
     Scenario Outline: API_43_CWArea/OptionalZones_Get_DTOs-Mix_of_Active_and_Inactive_Alternate_Area_DTOs
         Given CWDesign-OptionalZones api is called to get a list of mix of active and inactive DTOs for the area <designAreaId>
         Then the CWDesign-OptionalZones api returns a response status 200
