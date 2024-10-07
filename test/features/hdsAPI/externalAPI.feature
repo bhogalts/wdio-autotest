@@ -16,10 +16,10 @@ Feature: HDS-APIs Integrations Test-Suite
     Scenario Outline: API_02_Attempt_to_create_a_community_for_Taylor_Morrison_NC_subscriber
         Given create a community using hds-api for Taylor Morrison - NC subscriber
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+            | BLD0001                | NC                     | Comm apitest  | CRN                             |
         Then Communities api returns a response status 403
 
-    @api @uatapi @Community @updateCommunity @wip1
+    @api @uatapi @Community @updateCommunity @wip
     Scenario Outline: API_03_Create_a_community_and_Modify_Community-name
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -45,7 +45,7 @@ Feature: HDS-APIs Integrations Test-Suite
 
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_04_Create_a_Buyer_with_a_Type__Spec_Home_Buyer_on_a_Floorplan-BRN
         #create a floorplan
         Given create a floorplan for the community using hds-api
@@ -347,7 +347,7 @@ Feature: HDS-APIs Integrations Test-Suite
         Then buyers api returns a response status 500
 
     # Nvr toll brothers
-    @api @uatapi @buyer @buyerNotReady @wip
+    @api @uatapi @buyer @buyerNotReady @wip1
     Scenario Outline: API_17_Attempt_to_create_a_buyer_on_community_not_ready_for_buyers
         # create a buyer
         Given create a buyer on a floorplan BRN with Community Not Ready for Buyers
@@ -358,7 +358,7 @@ Feature: HDS-APIs Integrations Test-Suite
     #NON existing CRN used
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing community
-    @api @uatapi @buyer @wip
+    @api @uatapi @buyer @wip1
     Scenario Outline: API_18_Create_a_buyer_on_a_floorplan_with_Non-existing_Community
         Given call buyer api to create a buyer on a non-existing community
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -368,7 +368,7 @@ Feature: HDS-APIs Integrations Test-Suite
     #NON existing LOT used
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing lot
-    @api @uatapi @buyer @wip
+    @api @uatapi @buyer @wip1
     Scenario Outline: API_19_Create_a_buyer_on_a_floorplan_with_Non-existing_Lot
         Given call buyer api to create a buyer on a non-existing Lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -378,7 +378,7 @@ Feature: HDS-APIs Integrations Test-Suite
     ## NON-existing Floorplan
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing Floorplan
-    @api @uatapi @buyer @wip
+    @api @uatapi @buyer @wip1
     Scenario Outline: API_20_Create_a_buyer_on_a_floorplan_with_Non-existing_floorplan
         Given call buyer api to create a buyer on a non-existing floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -388,7 +388,6 @@ Feature: HDS-APIs Integrations Test-Suite
     #When HDS QA site is opened
     @api @uatapi @floorplan @wip
     Scenario Outline: API_21_Modify_a_Floorplan_for_a_community_using_hds-api
-
         # Scenario Outline: API_06_Create Floorplan for a community using hds-api
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |

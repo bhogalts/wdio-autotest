@@ -6,7 +6,7 @@ const path = require('path')
 import authConfig from '../data/api/hdsAPI.json';
 import extAuthConfig from '../data/api/hdsExtAPI.json';
 import dmhUATAuthConfig from '../data/api/dmhUATAPI.json';
-const { parse, stringify, toJSON, fromJSON } = require('flatted');
+const { stringify } = require('flatted');
 
 import data from "../../test/utility/appData";
 //import { error, log } from 'console';
@@ -161,7 +161,7 @@ class AxiosAPI {
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {
-            // consoleLog(url + "response: " + stringify(response))
+            consoleLog(url + " response: " + stringify(response.data))
             await setSharedStore("commTitleSmall", commName)
             await setSharedStore("communityNamefp", commName)
             await setSharedStore("communityRefNum", commRefNum)
@@ -684,10 +684,8 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleError("613L error" + stringify(error.response))
-         consoleError("(error): " + JSON.stringify(error.message))
-
-         //throw new APIException(error.status);
+         consoleError(url + " error: " + stringify(error.response))
+         throw new APIException(error);
       }
    }
 

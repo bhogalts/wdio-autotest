@@ -1,4 +1,4 @@
-Feature: HDS-APIs Test Suite on QA env
+Feature: HDS-APIs Test Suite
     Feature Description "HDS APIs Scenarios"
 
     # ###auth TOKEN expire after 30 min on production and 120 mins 60 mins QA, run this before any other test
@@ -9,14 +9,14 @@ Feature: HDS-APIs Test Suite on QA env
         Then the token api returns a response status 200
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | apiTest TanComm_2023040499 edt_12 | CRN240509_645                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
+            | BLD0001                | NC                     | apiTest TanComm_2023040499 edt_12 | CRN240509_645                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
         Given I am logged in to HDS as a Admin
 
-    @api @uatapi @Community @Community @wip
-    Scenario Outline: API_02_Create_a_community_using_hds-api
+    @api @uatapi @Community @Community @wip1
+    Scenario Outline: API_02_Create_a_Community_for_Taylor_Morrison_Builder_using_hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+            | BLD0001        | NC                     | Comm QAMAINT  | CRN                             |
         Then the community api returns a response status 200
 
         Given I am logged in to HDS as a Admin
@@ -28,12 +28,12 @@ Feature: HDS-APIs Test Suite on QA env
         Then set community Ready for Buyers Status yes and save
 
     @api @uatapi @Community @updateCommunity @wip
-    Scenario Outline: API_03_Update_Community_Modify_a_community_name
+    Scenario Outline: API_03_Update_a_Community_Modify_Community_Name
         # community name in existing community
 
         Given update community name of a community for a subscriber
             | builderReferenceNumber | builderRegionReference | communityName      | builderCommunityReferenceNumber | storedCommunityCRN |
-            | Taylor Morrison        | NC                     | Comm CRN231227_231 | CRN                             | CRN231227_231      |
+            | BLD0001                | NC                     | Comm CRN231227_231 | CRN                             | CRN231227_231      |
         Then the community api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -48,17 +48,17 @@ Feature: HDS-APIs Test Suite on QA env
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FP         | PN       | 1200          | createCommunityCRN              | BFP                             |
+            | BLD0001                | NC                     | FP         | PN       | 1200          | createCommunityCRN              | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | createCommunityCRN              |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | createCommunityCRN              |
         Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on the floorplan and lot with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
-            | Taylor Morrison        | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
+            | BLD0001                | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
         Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -73,7 +73,7 @@ Feature: HDS-APIs Test Suite on QA env
     Scenario Outline: API_05_buyer_api_to_update_a_buyer_name_address_and_buyer_type_to_Spec_Home
         Given call buyer api to update a buyer name, address and buyer_type
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
-            | Taylor Morrison        | NC                     | CRN20231027_30                  | LRN2023102757             | BFP20231027698                  | BYR2023102742               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+            | BLD0001                | NC                     | CRN20231027_30                  | LRN2023102757             | BFP20231027698                  | BYR2023102742               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -91,30 +91,30 @@ Feature: HDS-APIs Test Suite on QA env
         Given create a floorplan for OPEN community using hds-api
             # Given create new floorplan for the community with given attributes
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FP         | PN       | 1200          | createCommunityCRN              | BFP                             |
+            | BLD0001                | NC                     | FP         | PN       | 1200          | createCommunityCRN              | BFP                             |
         Then the floorplan api returns a response status 200
 
         # create floorplan - second
         Given create another floorplan for the community with given attributes
             | builderReferenceNumber | builderRegionReference | planNumber      | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
+            | BLD0001                | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
         Then the floorplan api returns a response status 200
 
         # create a lot on second floorplan
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | createCommunityCRN              |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | createCommunityCRN              |
         Then the lot api returns a response status 200
 
         # create a floorplan - third
         Given create third floorplan for the community with given attributes
             | builderReferenceNumber | builderRegionReference | planNumber      | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
+            | BLD0001                | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
         Then the floorplan api returns a response status 200
         # create a buyer - on third floorplan and first lot
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | createCommunityCRN              | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | createCommunityCRN              | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -128,13 +128,13 @@ Feature: HDS-APIs Test Suite on QA env
         # Create Floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN2023050235                   | BFP                             |
+            | BLD0001                | NC                     | FP         | PN       | 1200          | CRN2023050235                   | BFP                             |
         Then the floorplan api returns a response status 200
 
         # Modify a Floorplan
         Given update floorplan name and Square Footage of a floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | planName         | planNumber | squareFootage | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | CRN2023050235                   | PNm041200 edit01 | PNo0404012 | 1200          | BFP040401200                    |
+            | BLD0001                | NC                     | CRN2023050235                   | PNm041200 edit01 | PNo0404012 | 1200          | BFP040401200                    |
         Then the floorplan api returns a response status 200
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
@@ -148,29 +148,29 @@ Feature: HDS-APIs Test Suite on QA env
         ## create a floorplan
         Given create a floorplan for open community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
+            | BLD0001                | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
         # Cancel a buyer
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
 
-    @api @uatapi @buyer @reuseLot @wip1
+    @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_08_Create_a_new_buyer_on_a_lot_that_was_assigned_to_a_cancelled_job
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-        #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+        #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
         # Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
@@ -183,27 +183,27 @@ Feature: HDS-APIs Test Suite on QA env
         # create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
+            | BLD0001                | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
         # Cancel a buyer
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
-            | Taylor Morrison        | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+            | BLD0001                | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
         # create a buyer
         Given call buyer api to create a buyer on a floorplan reuse_lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
 
 
@@ -211,7 +211,7 @@ Feature: HDS-APIs Test Suite on QA env
     Scenario Outline: API_09_Update_buyer_info_created_on_a_reused_lot_(same_floorplan)_and_use_the_lot_from_the_cancelled_job
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-        #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+        #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
         # Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
@@ -224,36 +224,36 @@ Feature: HDS-APIs Test Suite on QA env
         # create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
+            | BLD0001                | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
 
         # Cancel a buyer
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
-            | Taylor Morrison        | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+            | BLD0001                | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
         Then the buyer API returns response status 200 to Cancel Buyer
 
         # create a buyer
         Given call buyer api to create a buyer on a floorplan reuse_lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer API returns a response status 200 to reuse_lot
 
     @api @uatapi @buyer @reuseLotFP @wip
     Scenario Outline: API_10_Update_buyer_info_created_on_a_reused_lot_(different_floorplan)_assert_the_newly_created_floorplan
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-        #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+        #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
         # Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
@@ -266,32 +266,32 @@ Feature: HDS-APIs Test Suite on QA env
         ##create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN2023050235                   | BFP                             |
+            | BLD0001                | NC                     | FP         | PN       | 1200          | CRN2023050235                   | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
-            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
         Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
         # Cancel a buyer
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
-            | Taylor Morrison        | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+            | BLD0001                | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
         Then the buyer API returns response status 200 to Cancel Buyer
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
+            | BLD0001                | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a buyer
         Given call buyer api to create a buyer on a floorplan reuse_floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -305,22 +305,22 @@ Feature: HDS-APIs Test Suite on QA env
         #create a floorplan
         Given create a floorplan for OPEN community using hds-api
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
+            | BLD0001                | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
         Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
-            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             | apiTest TanComm_2023033086 edt_96 |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             | apiTest TanComm_2023033086 edt_96 |
         Then the lot api returns a response status 200
         # create a buyer
         Given create a buyer on a floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
 
         Given create a new buyer on a lot assigned to an active job
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN                             | LRN                       | BFP20230516404                  | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 500
 
     @api @uatapi @buyer @buyerNotReady @wip
@@ -329,7 +329,7 @@ Feature: HDS-APIs Test Suite on QA env
         # create a buyer
         Given create a buyer on a floorplan BRN with Community Not Ready for Buyers
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN231215_652                   | LRN231215_100             | BFP231215_695                   | BYRnotReady99               | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN231215_652                   | LRN231215_100             | BFP231215_695                   | BYRnotReady99               | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 500
 
     #NON existing CRN used
@@ -339,7 +339,7 @@ Feature: HDS-APIs Test Suite on QA env
     Scenario Outline: API_13_Create_a_buyer_on_a_floorplan_with_Non-existing_Community
         Given call buyer api to create a buyer on a non-existing community
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 500
 
 
@@ -350,7 +350,7 @@ Feature: HDS-APIs Test Suite on QA env
     Scenario Outline: API_14_Create_a_buyer_on_a_floorplan_with_Non-existing_Lot
         Given call buyer api to create a buyer on a non-existing Lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 500
 
     ## NON-existing Floorplan
@@ -360,7 +360,7 @@ Feature: HDS-APIs Test Suite on QA env
     Scenario Outline: API_15_Create_a_buyer_on_a_floorplan_with_Non-existing_floorplan
         Given call buyer api to create a buyer on a non-existing floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 500
 
 
@@ -368,7 +368,7 @@ Feature: HDS-APIs Test Suite on QA env
     Scenario Outline: API_17_Add_a_new_BRN_to_an_existing_floorplan
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-        #     | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+        #     | BLD0001       | NC                     | Comm apitest  | CRN                             |
         # Then the community api returns a response status 200
         # Given I am logged in to HDS as a Admin
         # Given HDS Home page is displayed
@@ -380,13 +380,13 @@ Feature: HDS-APIs Test Suite on QA env
 
         # Given create a floorplan for OPEN community using hds-api
         #     | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-        #     | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN2023050235                   | BFP                             |
+        #     | BLD0001       | NC                     | FP         | PN       | 1200          | CRN2023050235                   | BFP                             |
         # Then the floorplan api returns a response status 200
 
         # Scenario Outline: API_08_Add a new BRN to an existing floorplan
         Given Add a new builderFloorplanReferenceNumber BRN to an existing floorplan
             | builderReferenceNumber | builderRegionReference | planNumber   | planName     | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FP240101_592 | PN240101_592 | 1400          | CRN240101_287                   | BFP240101_592                   |
+            | BLD0001                | NC                     | FP240101_592 | PN240101_592 | 1400          | CRN240101_287                   | BFP240101_592                   |
         Then the floorplan api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -403,7 +403,7 @@ Feature: HDS-APIs Test Suite on QA env
     Scenario Outline: API_18_create_a_homesite_Lot_for_th_community
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName |
-            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | CRN240509_645 |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | CRN240509_645 |
         Then the lot api returns a response status 200
 
     #edit a lot address # LRNxx + Date + randomNo = LRN2023041376
@@ -411,7 +411,7 @@ Feature: HDS-APIs Test Suite on QA env
     Scenario Outline: API_19_modify_address_of_a_homesite_Lot
         Given make a request to lot api to modify address of the lot with given attributes
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName |
-            | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | 2023033039                      | CRN240509_645 |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | 2023033039                      | CRN240509_645 |
         Then the lot api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
@@ -425,14 +425,14 @@ Feature: HDS-APIs Test Suite on QA env
     Scenario Outline: API_20_Update_a_community_with_non-existing_Subscriber
         Given update nonexisting builder Name for a community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | Comm apitest  | 20230413001                     |
+            | BLD0001                | NC                     | Comm apitest  | 20230413001                     |
         Then the community api returns a response status 200
 
     @api @uatapi @communityUpdate @wip
     Scenario Outline: API_21_Update_a_community_with_non-existing_builder_Region_(NCAA)_of_Subscriber
         Given update nonexisting builder Region for a community
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | Comm apitest  | 20230413001                     |
+            | BLD0001                | NC                     | Comm apitest  | 20230413001                     |
         Then the community api returns a response status 200
 
     # CRN2023042512     # LRN2023042570    # BYR2023042592    # BFP20230425281    # BFP20230425362
@@ -441,27 +441,27 @@ Feature: HDS-APIs Test Suite on QA env
     Scenario Outline: API_22_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
-            | Taylor Morrison        | NC                     | CRN2023081691                   | LRN2023081616             | BFP20230816777                  | BYR2023081685               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+            | BLD0001                | NC                     | CRN2023081691                   | LRN2023081616             | BFP20230816777                  | BYR2023081685               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'Comm apitest' community dropdown list
         Then Open the Buyer page to validate the details
-        # When open Flooring Design Scenario list page of the Buyer
-        # Then click on Print Preliminary Quote button
+    # When open Flooring Design Scenario list page of the Buyer
+    # Then click on Print Preliminary Quote button
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
     @api @uatapi @floorPlan
     Scenario Outline: API_23_Attempt_to_create_a_floorplan_to_a_closed_community
         Given create a floorplan for CLOSED community using hds-api
             | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
-            | Taylor Morrison        | NC                     | BFP                             | PN       | FP         | 1600          | 2023040333                      |
+            | BLD0001                | NC                     | BFP                             | PN       | FP         | 1600          | 2023040333                      |
         Then the floorplan api returns a response status 200
 
     # # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
     # # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
-    # ### | Taylor Morrison           | NC                     | Westford3sPH2                   | TMR-WF3-010192
+    # ### | BLD0001          | NC                     | Westford3sPH2                   | TMR-WF3-010192
     # ### | Pulte Homes            | GA                     | 999111                          | lot1990
     # @api @uatapi @selections @wip
     # Scenario Outline: API_24_get buyer selections data returned for the selected LOD:1 and amounts with FULL_SUMMARY
@@ -943,13 +943,13 @@ Feature: HDS-APIs Test Suite on QA env
         # create a floorplan --BFP1
         Given create a new floorplan for a community with given attributes
             | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN231211_919                   | BFP                             |
+            | BLD0001                | NC                     | FP         | PN       | 1200          | CRN231211_919                   | BFP                             |
         Then the floorplan api returns a response status 200
 
         # Then Run the endpoint to update the buyer floorplan to a different floorplan
         Given update a buyer with a same lot and different floorplan with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | Taylor Morrison        | NC                     | CRN231211_919                   | LRN231211_76              | BFP231214_297                   | BYR23121130                 | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0001                | NC                     | CRN231211_919                   | LRN231211_76              | BFP231214_297                   | BYR23121130                 | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 500
 
     # @api @uatapi @buyer @wip
@@ -959,7 +959,7 @@ Feature: HDS-APIs Test Suite on QA env
     ### create community
     #     Given create a community using hds-api
     #         | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-    #         | Taylor Morrison        | NC                     | Comm apitest  | CRN                             |
+    #         | BLD0001       | NC                     | Comm apitest  | CRN                             |
     #     Then the community api returns a response status 200
 
     #     Given I am logged in to HDS as a Admin
@@ -975,19 +975,19 @@ Feature: HDS-APIs Test Suite on QA env
     #     # create a floorplan --BFP1
     #     Given create a floorplan for OPEN community using hds-api
     #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-    #         | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN231211_919                   | BFP                             |
+    #         | BLD0001       | NC                     | FP         | PN       | 1200          | CRN231211_919                   | BFP                             |
     #     Then the floorplan api returns a response status 200
     #
     # create a lot
     #     Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
     #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName |
-    #         | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | CRN231211_919 |
+    #         | BLD0001       | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | CRN231211_919 |
     #     Then the lot api returns a response status 200
     #
     # create a buyer
     #     Given create a buyer on the floorplan and lot with given attributes
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-    #         | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+    #         | BLD0001       | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
     #     Then the buyer api returns a response status 200
     #     Given I am logged in to HDS as a Admin
     #     Given HDS Home page is displayed
@@ -1005,13 +1005,13 @@ Feature: HDS-APIs Test Suite on QA env
     #     # create an another floorplan - BFP2
     #     Given create a floorplan for OPEN community using hds-api
     #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-    #         | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
+    #         | BLD0001       | NC                     | FP         | PN       | 1200          | CRN                             | BFP                             |
     #     Then the floorplan api returns a response status 200
 
     #     # Then Run the endpoint to update the buyer floorplan to a different floorplan
     #     Given update a buyer with a same lot and different floorplan with given attributes
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-    #         | Taylor Morrison        | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+    #         | BLD0001       | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
     #     Then the buyer api returns a response status 200
 
     # # create a lot on second floorplan
@@ -1019,7 +1019,7 @@ Feature: HDS-APIs Test Suite on QA env
     # Scenario Outline: API_30_create_a_new_lot_for_a_community
     #     Given a lot is created for a community with given attributes
     #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
-    #         | Taylor Morrison        | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240101_287                   |
+    #         | BLD0001       | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240101_287                   |
     #     Then the lot api returns a response status 200
 
 
@@ -1028,10 +1028,10 @@ Feature: HDS-APIs Test Suite on QA env
     #     # create a floorplan
     #     Given create a new floorplan for a community with given attributes
     #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-    #         | Taylor Morrison        | NC                     | FP         | PN       | 1200          | CRN20231207_943                 | BFP                             |
+    #         | BLD0001       | NC                     | FP         | PN       | 1200          | CRN20231207_943                 | BFP                             |
     #     Then the floorplan api returns a response status 200
 
-    # subscriber Taylor Morrison Raleigh
+    # subscriber BLD0001Raleigh
     # Buyer: ANGIE LUTHERTEST, design: AutoTest_UpgCosts
     # Product with upgrade costs: ARCHAIA 12" x 24" - MATTE, color ATLAS GREY, ERPID 10573933, DPC: EA361269-399E-EB11-AFCB-0050568014E3
     @copyCWSce @wip
@@ -1044,46 +1044,46 @@ Feature: HDS-APIs Test Suite on QA env
         Then validate the recalculated cost of the cw design scenario with JobId 124741
 
 # # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
-    # # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
-    # ### | Taylor Morrison           | NC                     | Westford3sPH2                   | TMR-WF3-010192
-    # ### | Pulte Homes            | GA                     | 999111                          | lot1990
-    # @api @uatapi @selections @wip
-    # Scenario Outline: API_24_get buyer selections data returned for the selected LOD:1 and amounts with FULL_SUMMARY
-    #     Given get buyer selections data returned for the selected LOD
-    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
-    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 1   | true              | FULL_SUMMARY |
-    #     #               | 1   | true              | FULL_SUMMARY |
-    #     Then the selections api returns a response status 200
-    # # Then validate all upgrade amounts matching
+# # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
+# ### | BLD0001          | NC                     | Westford3sPH2                   | TMR-WF3-010192
+# ### | Pulte Homes            | GA                     | 999111                          | lot1990
+# @api @uatapi @selections @wip
+# Scenario Outline: API_24_get buyer selections data returned for the selected LOD:1 and amounts with FULL_SUMMARY
+#     Given get buyer selections data returned for the selected LOD
+#         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
+#         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 1   | true              | FULL_SUMMARY |
+#     #               | 1   | true              | FULL_SUMMARY |
+#     Then the selections api returns a response status 200
+# # Then validate all upgrade amounts matching
 
-    # ###| Pulte Homes            | GA                     | 999111                          | lot1990
-    # @api @uatapi @selections @wip
-    # Scenario Outline: API_25_get buyer selections data returned for the selected LOD:2 and amounts with SUMMARY_BY_TYPE
-    #     Given get buyer selections data returned for the selected LOD
-    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
-    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 2   | true              | SUMMARY_BY_TYPE |
-    #     Then the selections api returns a response status 200
+# ###| Pulte Homes            | GA                     | 999111                          | lot1990
+# @api @uatapi @selections @wip
+# Scenario Outline: API_25_get buyer selections data returned for the selected LOD:2 and amounts with SUMMARY_BY_TYPE
+#     Given get buyer selections data returned for the selected LOD
+#         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
+#         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 2   | true              | SUMMARY_BY_TYPE |
+#     Then the selections api returns a response status 200
 
-    # @api @uatapi @selections @wip
-    # Scenario Outline: API_26_get buyer selections data returned for the selected LOD:3 and amounts
-    #     Given get buyer selections data returned for the selected LOD
-    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
-    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
-    #     Then the selections api returns a response status 200
+# @api @uatapi @selections @wip
+# Scenario Outline: API_26_get buyer selections data returned for the selected LOD:3 and amounts
+#     Given get buyer selections data returned for the selected LOD
+#         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
+#         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
+#     Then the selections api returns a response status 200
 
-    # ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
-    # @api @uatapi @selections @wip
-    # Scenario Outline: API_27_get buyer selections data returned for the selected LOD:4 and amounts with PRODUCT_DETAIL
-    #     Given get buyer selections data returned for the selected LOD
-    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
-    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 4   | true              | PRODUCT_DETAIL |
-    #     Then the selections api returns a response status 200
+# ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
+# @api @uatapi @selections @wip
+# Scenario Outline: API_27_get buyer selections data returned for the selected LOD:4 and amounts with PRODUCT_DETAIL
+#     Given get buyer selections data returned for the selected LOD
+#         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
+#         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 4   | true              | PRODUCT_DETAIL |
+#     Then the selections api returns a response status 200
 
-    # ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
-    # @api @uatapi @selections @wip
-    # Scenario Outline: API_28_get buyer selections data returned for the selected LOD:5 and amounts with ROOM_INFO
-    #     Given get buyer selections data returned for the selected LOD
-    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
-    #         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 5   | true              | ROOM_INFO |
-    #     Then the selections api returns a response status 200
+# ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
+# @api @uatapi @selections @wip
+# Scenario Outline: API_28_get buyer selections data returned for the selected LOD:5 and amounts with ROOM_INFO
+#     Given get buyer selections data returned for the selected LOD
+#         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
+#         | Pulte Homes            | GA                     | 999111                          | lot1990                   | 5   | true              | ROOM_INFO |
+#     Then the selections api returns a response status 200
 

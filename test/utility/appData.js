@@ -19,14 +19,14 @@ export default class appData {
             return process.env.ENV.trim()
         else
             //// QA, UAT, DMH, HDSJAVA, HDSJAVAUAT
-            //return process.env.ENV = "HDSAPIQA"
+            //return process.env.ENV = "HDSAPIQA" // QAMAINT
             //return process.env.ENV = "QA"
-            //return process.env.ENV = "DMH"
-            //return process.env.ENV = "UAT"
-            //return process.env.ENV = "STAGING"
+            return process.env.ENV = "DMH"
+        //return process.env.ENV = "UAT"
+        //return process.env.ENV = "STAGING"
 
-            //return process.env.ENV = "HDSJAVADEV"
-        return process.env.ENV = "HDSJAVAV2DEV"
+        //return process.env.ENV = "HDSJAVADEV" // v1
+        //return process.env.ENV = "HDSJAVAV2DEV"  // v2
         // return process.env.ENV = "HDSJAVAUAT"
 
     }
