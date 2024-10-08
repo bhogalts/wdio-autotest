@@ -347,7 +347,7 @@ Feature: HDS-APIs Integrations Test-Suite
         Then buyers api returns a response status 500
 
     # Nvr toll brothers
-    @api @uatapi @buyer @buyerNotReady @wip1
+    @api @uatapi @buyer @buyerNotReady @wip
     Scenario Outline: API_17_Attempt_to_create_a_buyer_on_community_not_ready_for_buyers
         # create a buyer
         Given create a buyer on a floorplan BRN with Community Not Ready for Buyers
@@ -358,7 +358,7 @@ Feature: HDS-APIs Integrations Test-Suite
     #NON existing CRN used
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing community
-    @api @uatapi @buyer @wip1
+    @api @uatapi @buyer @wip
     Scenario Outline: API_18_Create_a_buyer_on_a_floorplan_with_Non-existing_Community
         Given call buyer api to create a buyer on a non-existing community
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -368,7 +368,7 @@ Feature: HDS-APIs Integrations Test-Suite
     #NON existing LOT used
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing lot
-    @api @uatapi @buyer @wip1
+    @api @uatapi @buyer @wip
     Scenario Outline: API_19_Create_a_buyer_on_a_floorplan_with_Non-existing_Lot
         Given call buyer api to create a buyer on a non-existing Lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -378,7 +378,7 @@ Feature: HDS-APIs Integrations Test-Suite
     ## NON-existing Floorplan
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing Floorplan
-    @api @uatapi @buyer @wip1
+    @api @uatapi @buyer @wip
     Scenario Outline: API_20_Create_a_buyer_on_a_floorplan_with_Non-existing_floorplan
         Given call buyer api to create a buyer on a non-existing floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
@@ -453,36 +453,36 @@ Feature: HDS-APIs Integrations Test-Suite
     # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
     ### | BLD0003    | NVR                     | Westford3sPH2                   | TMR-WF3-010192
     ### | Pulte Homes            | GA                     | 999111                          | lot1990
-    @api @uatapi @selections @wip
+    @api @uatapi @selections @wip1
     Scenario Outline: API_25_get_buyer_selections_data_returned_for_the_selected_LOD(1)_and_amounts
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
-            | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 1   | true              | FULL_SUMMARY |
+            | BLD0003                | NVL                    | 65260000                        | 65260418                  | 1   | true              | FULL_SUMMARY |
         Then selections api returns a response status 200
     # Then validate all upgrade amounts matching
 
     ###| Pulte Homes            | GA                     | 999111                          | lot1990
-    @api @uatapi @selections @wip
+    @api @uatapi @selections @wip1
     Scenario Outline: API_26_get_buyer_selections_data_returned_for_the_selected_LOD(2)_and_amounts
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
-            | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 2   | true              | SUMMARY_BY_TYPE |
+            | BLD0003                | NVL                    | 65260000                        | 65260418                  | 2   | true              | SUMMARY_BY_TYPE |
         Then selections api returns a response status 200
 
-    @api @uatapi @selections @wip
+    @api @uatapi @selections @wip1
     Scenario Outline: API_27_get_buyer_selections_data_returned_for_the_selected_LOD(3)_and_amounts
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
-            | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
+            | BLD0003                | NVL                    | 65260000                        | 65260418                  | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
         # | Pulte Homes            | GA                     | 999111                          | lot1990                   | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
         Then selections api returns a response status 200
 
     ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
-    @api @uatapi @selections @wip
+    @api @uatapi @selections @wip1
     Scenario Outline: API_28_get_buyer_selections_data_returned_for_the_selected_LOD(5)_and_amounts
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
-            | Toll Brothers          | NVL                    | 65260000                        | 65260418                  | 5   | true              | ROOM_INFO |
+            | BLD0003                | NVL                    | 65260000                        | 65260418                  | 5   | true              | ROOM_INFO |
         Then selections api returns a response status 200
 
     @api @uatapi @communityUpdate @wip

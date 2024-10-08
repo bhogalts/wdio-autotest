@@ -280,11 +280,12 @@ module.exports = {
         }
     },
 
-    sendKeyStroke: async function (value) {
+    sendKeyStroke: async function (value, str = '') {
+        //"Enter"
         try {
             await browser.keys(value);
         } catch (error) {
-            throw new ElementNotFoundError('error msg: ' + error.message)
+            throw new ElementNotFoundError(str + ' error msg: ' + error.message)
         }
     },
 
@@ -311,7 +312,7 @@ module.exports = {
         try {
             await browser.acceptAlert()
 
-           // allureReporter.addStep("Alert accepted " + str, await getScreenshot(), 'passed');
+            // allureReporter.addStep("Alert accepted " + str, await getScreenshot(), 'passed');
 
         } catch (err) {
             allureReporter.addStep(str + ' Alert not accepted - ' + err.message, await getScreenshot(), 'failed');

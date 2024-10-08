@@ -441,7 +441,7 @@ When(/^About page link under Administration Menu is clicked$/, async function ()
 Then(/^About page is loaded$/, async function () {
     await HomePage.expectPageTitle('About - HDS');
 })
-When(/^Design Extras page link under Administration Menu is clicked for (.+) service offering$/, async function (ServiceOffering) {
+When(/^Design Extras page link under Administration Menu is clicked for (.+)$/, async function (ServiceOffering) {
     await HomePage.clickingOnDesignExtras(ServiceOffering);
 })
 Then(/^(.+) Design Extras page is loaded$/, async function (service) {
@@ -480,9 +480,14 @@ Then(/^Space tree for next level is clicked to expand$/, async function () {
 Then(/^the design extra editor panel is displayed in the (.+) design extra page$/, async function (service) {
     await HomePage.valiadteDesignExtrasEditorPanelIsDisplayed();
 })
-When(/^the New button is clicked in the subscriber Design Extra list page$/, async function () {
+
+When(/^the New button is clicked in the subscriber Design Extra list page for (.+)$/, async function (service) {
     await HomePage.clickingOnNewButtonInDECounterWall();
 })
+
+// When(/^the New button is clicked in the subscriber Design Extra list page$/, async function () {
+//     await HomePage.clickingOnNewButtonInDECounterWall();
+// })
 
 When(/^editor page for (.+) Design Extra are Saved with given attributes$/, async function (serviceOffering, dt) {
     await HomePage.createNewDesignExtra(serviceOffering, dt);
@@ -492,7 +497,7 @@ When(/^the Delete button is clicked for (.+) Design Extra from the list$/, async
     await HomePage.clickDeleteButtonInDECounterWall(serviceOffering)
 })
 
-Then(/^the Deleted DE not displayed in the (.+) list$/, async (serviceOffering) => {
+Then(/^the deleted Design Extra is not displayed in the (.+) list$/, async (serviceOffering) => {
     await HomePage.expectDENotDisplayed(serviceOffering)
 })
 

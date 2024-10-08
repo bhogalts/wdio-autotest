@@ -5,7 +5,7 @@ Feature: HDS Administration Menu Test-Suite_II
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@tc:2013 @clickthrough @admin @wip1
+	@tc:2013 @clickthrough @admin @wip
 	Scenario Outline: AM14_Verify_Admin_Design_Extras_Pages_Links_for_Flooring_and_CW(2)
 		Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
@@ -34,7 +34,7 @@ Feature: HDS Administration Menu Test-Suite_II
 	Scenario Outline: AM16_Verify_Admin_Design_Extras_New_Button_for_Flooring_and_CW(2)
 		Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
-		When the New button is clicked in the subscriber Design Extra list page
+		When the New button is clicked in the subscriber Design Extra list page for <ServiceOffering>
 		Then the design extra editor panel is displayed in the <ServiceOffering> design extra page
 		Examples:
 			| ServiceOffering |
@@ -52,11 +52,11 @@ Feature: HDS Administration Menu Test-Suite_II
 			| Counter & Wall  |
 			| Flooring        |
 
-	@tc:2017 @clickthrough @bvt @admin
+	@tc:2017 @clickthrough @bvt @admin @wip1
 	Scenario Outline: AM18_Verify_Admin_Create_New_Design_Extras_for_Flooring_and_CW(2)
 		# Given HDS Home page is displayed
-		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
-		When the New button is clicked in the subscriber Design Extra list page
+		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering>
+		When the New button is clicked in the subscriber Design Extra list page for <ServiceOffering>
 		Then the design extra editor panel is displayed in the <ServiceOffering> design extra page
 		When editor page for <ServiceOffering> Design Extra are Saved with given attributes
 			| DesignExtraName      | unitMeasure | materialCost | laborCost | taxCost | marginPercent | allowanceImpact | NSISellPrice | actualMaterialCost | actualTaxCost | actualLaborCost |
@@ -67,13 +67,13 @@ Feature: HDS Administration Menu Test-Suite_II
 			| Counter & Wall  |
 			| Flooring        |
 
-	@tc:2016 @clickthrough @admin
+	@tc:2016 @clickthrough @admin @wip
 	Scenario Outline: AM19_Verify_Admin_Design_Extras_Delete_Button_with_Accept_Alert_for_Flooring_and_CW(2)
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering> service offering
 		When the Delete button is clicked for <ServiceOffering> Design Extra from the list
-		Then the alert appears and Accept alert
-		Then the Deleted DE not displayed in the <ServiceOffering> list
+		Then the alert appears and Accept the alert for <ServiceOffering>
+		Then the deleted Design Extra is not displayed in the <ServiceOffering> list
 		Examples:
 			| ServiceOffering |
 			| Counter & Wall  |
