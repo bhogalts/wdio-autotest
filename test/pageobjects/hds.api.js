@@ -177,15 +177,15 @@ class AxiosAPI {
       } catch (error) {
          consoleError("error: " + stringify(error.response))
 
-         await setSharedStore("apiResponseStatus", error.status);
+         await setSharedStore("apiResponseStatus", error.response.status);
 
-         consoleLog("statusForbidden: " + statusForbidden)
+         consoleLog(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data) + " statusForbidden: " + statusForbidden )
          if (!statusForbidden) {
-            await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data.message))
+            await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
             throw new Error(stringify(error))
-         }
-         else
-            throw new Error(stringify(error))
+         } else
+            await markAPITestPassed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
+
       }
    }
 
