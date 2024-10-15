@@ -27,7 +27,7 @@ Feature: HDS Java-APIs V2 Test Suite
     # #externalProductId
     @japiV2 @wip
     # GET {{DEV_HDSAPI_V2_URL}}/hds/api/v2/flooring/flooringdesign/adjustments
-    Scenario Outline: JAPI_04__an_adjustment_for_a_Room_of_the_flooring_Design
+    Scenario Outline: JAPI_04_An_adjustment_for_a_Room_of_the_flooring_Design
         Given create an adjustment for a product of a room in the flooring design with given attributes
             | designId                             | roomGRID | externalProductId                    | amount |
             | 77D790F18-5736-40D9-8D05-ABA1BC39829 | 927418   | 33F8B968-399E-EB11-AFCB-0050568014E3 | 555.50 |
@@ -98,6 +98,6 @@ Feature: HDS Java-APIs V2 Test Suite
     @japiV2 @wip
     Scenario Outline: JAPI_11_Delete_flooring_design_additional-item
         Given call the flooring_additional-item api to delete an additional-item of a room
-            | designId                             | additionalItemId                       | roomGRID |
+            | designId                             | additionalItemId                     | roomGRID |
             | 77D790F18-5736-40D9-8D05-ABA1BC39829 | fbe99317-d9e6-4fe5-8ec2-009f05043d52 | 927418   |
         Then delete-flooring_additional-item api returns a response status 200

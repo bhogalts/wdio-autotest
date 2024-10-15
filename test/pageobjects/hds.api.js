@@ -179,7 +179,7 @@ class AxiosAPI {
 
          await setSharedStore("apiResponseStatus", error.response.status);
 
-         consoleLog(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data) + " statusForbidden: " + statusForbidden )
+         consoleLog(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data) + " statusForbidden: " + statusForbidden)
          if (!statusForbidden) {
             await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
             throw new Error(stringify(error))
@@ -1441,7 +1441,7 @@ class AxiosAPI {
          };
 
          consoleError("api endpoint: " + url + " Scenario: " + buyerMethod);
-
+         const basePrice = rows[0].basePrice ? rows[0].basePrice : 0;
          const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
          const startTime = Date.now()
 
@@ -1465,7 +1465,7 @@ class AxiosAPI {
             "designCompleteByDate": rows[0].designCompleteByDate,
             "salesContractDate": rows[0].salesContractDate,
             "type": buyerType,
-            "basePrice": 500000.00,
+            "basePrice": basePrice,
             "designer": '',
             "homePhone": "425-222-" + rndNum,
             "workPhone": "425-333-" + rndNum,
@@ -2926,7 +2926,7 @@ class AxiosAPI {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + (JSON.stringify(error.response.message)))
+         consoleError(url + " res.data: " + (JSON.stringify(error.response.data)))
 
          throw new Error(stringify(error))
       }
@@ -2954,7 +2954,7 @@ class AxiosAPI {
       }
       catch (error) {
          consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + (JSON.stringify(error.response.message)))
+         consoleError(url + " res.data: " + (JSON.stringify(error.response.data)))
 
          throw new Error(stringify(error))
       }

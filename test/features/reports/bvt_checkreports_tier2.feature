@@ -1291,13 +1291,13 @@
 # 	And the Default Material Tax Rate is set to 10 in the Subscriber Settings page
 # 	And the Default Labor Tax Rate is set to 20 in the Subscriber Settings page
 	
-# 	And Design Extras page link under Administration Menu is clicked for Flooring service offering
+# 	And Design Extras page link under Administration Menu is clicked for Flooring
 # 	Given  a new Design Extra is Created
 # 		| DesignName | DisplayUnit | ProductCatagories     | PriceMaterialCost | PriceLaborCost | MarginPercent |
 # 		| AutoDExtra | SF          | Tile Square/Geometric |       91      |    80       |      55    |
 
 # #ADD A DESIGN EXTRA TO THIS BUYER
-# 	#And Design Extras page link under Administration Menu is clicked for Flooring service offering
+# 	#And Design Extras page link under Administration Menu is clicked for Flooring
 # 	#And Design extra named AutoDExtra is opened from the Design extras page under Adminstration menu.
 # 	And Space Tree for the Subscriber is Selected
 # 	And Buyer's list page is opened

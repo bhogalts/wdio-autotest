@@ -22,7 +22,7 @@ export default class appData {
             //return process.env.ENV = "HDSAPIQA" // QAMAINT
             //return process.env.ENV = "QA"
             return process.env.ENV = "DMH"
-        //return process.env.ENV = "UAT"
+        //return process.env.ENV = "UAT" // TollBros integration
         //return process.env.ENV = "STAGING"
 
         //return process.env.ENV = "HDSJAVADEV" // v1
