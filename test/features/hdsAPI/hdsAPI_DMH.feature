@@ -19,7 +19,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # # Given validate and create access token with auth-token api
     # # Then the token api returns a response status 200
 
-    @api @uatapi @Community @wip
+    @api @uatapi @Community @wip1
     Scenario Outline: API_02_Create_a_community_using_hds-api_for_Taylor_Morrison_Subscriber
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber | builderCRN |
@@ -123,8 +123,16 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ### "Precondition: new buyer who has no design or quote created
     ### Updates buyer name and address, buyer type
+
     @api @uatapi @buyer @wip1
-    Scenario Outline: API_05_update_buyerName_address_buyerType_basePrice_using_Buyer_api
+    Scenario Outline: API_05_update_buyerName_address_buyerType_basePrice(0)_using_Buyer_api
+        Given call buyer api to update buyer_name, address, buyer_type and base_price
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
+            | BLD0001                | NC                     | CRN2023041914                   | LRN2023041986             | BFP20230419950                  | BYR2023041919               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+        Then the buyer api returns a response status 200
+    
+    @api @uatapi @buyer @wip1
+    Scenario Outline: API_05.1_update_buyerName_address_buyerType_basePrice_using_Buyer_api
         Given call buyer api to update buyer_name, address, buyer_type and base_price
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      | basePrice |
             | BLD0001                | NC                     | CRN2023041914                   | LRN2023041986             | BFP20230419950                  | BYR2023041919               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home | 50500     |
