@@ -241,10 +241,9 @@ Given(/^call buyer api to create a buyer on multiple floorplan BRNs with given a
         await apiPage.buyerAction('buyers', dt)
     else
         await apiPage.buyerAction('buyer', dt)
-
 })
 
-Given(/^call buyer api to update a buyer name, address and buyer_type$/, async function (dt) {
+Given(/^call buyer api to update buyer_name, address, buyer_type and base_price$/, async function (dt) {
     const isEdit = true;
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.buyerEdit('buyers', dt, isEdit)
@@ -275,7 +274,6 @@ Given(/^Update buyer info created on a reused lot with ([^"].+) floorplan$/, asy
         await apiPage.buyerActionLot('buyers', dt, isEdit, fpType)
     else
         await apiPage.buyerActionLot('buyer', dt, isEdit, fpType)
-
 })
 
 Given(/^call buyer api to create a buyer on a non-existing ([^"].+)$/, async function (module, dt) {

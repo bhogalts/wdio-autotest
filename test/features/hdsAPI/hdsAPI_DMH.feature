@@ -8,7 +8,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Then the token api returns a response status 200
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
-            | BLD0001                | NC                     | iehComm UATDMH CRN240819_119 | CRN240819_119                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
+            | BLD0001                | NC                     | iehComm UATDMH CRN240819_119 | CRN241010_194                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
         Given I am logged in to HDS as a Admin
     # CRN240501_820
 
@@ -60,7 +60,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Then open new apitest community created using hds-api
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip
+    @api @uatapi @buyer @buyerOneFpBRN @wip1
     Scenario Outline: API_04_Create_a_buyer_on_a_Floorplan-BRN
 
         #create a floorplan
@@ -73,17 +73,17 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240125_337                   | apiTest TanComm_2023033086 edt_96 |
         Then the lot api returns a response status 200
-        # create a buyer
+        # create a buyer -- basePrice is optional
         Given create a buyer on a floorplan BRN with given attributes
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
-            | BLD0001                | NC                     | CRN                             | LRN2023051643             | CRN240125_337                   | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            | basePrice |
+            | BLD0001                | NC                     | CRN                             | LRN2023051643             | CRN240125_337                   | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer | 0         |
         Then the buyer api returns a response status 200
+
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
         When search the buyer using 'Comm apitest' community dropdown list
         Then Open the Buyer page to validate the details
-
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
     # @api @uatapi @buyer @buyerOneFpBRN @wip
@@ -123,11 +123,11 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ### "Precondition: new buyer who has no design or quote created
     ### Updates buyer name and address, buyer type
-    @api @uatapi @buyer @wip
-    Scenario Outline: API_05_buyer_api_to_update_a_buyer_name_address_and_buyer_type
-        Given call buyer api to update a buyer name, address and buyer_type
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
-            | BLD0001                | NC                     | CRN2023041914                   | LRN2023041986             | BFP20230419950                  | BYR2023041919               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+    @api @uatapi @buyer @wip1
+    Scenario Outline: API_05_update_buyerName_address_buyerType_basePrice_using_Buyer_api
+        Given call buyer api to update buyer_name, address, buyer_type and base_price
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      | basePrice |
+            | BLD0001                | NC                     | CRN2023041914                   | LRN2023041986             | BFP20230419950                  | BYR2023041919               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home | 50500     |
         Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed

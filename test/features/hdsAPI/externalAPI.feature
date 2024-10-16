@@ -12,7 +12,7 @@ Feature: HDS-APIs Integrations Test-Suite
         Given I am logged in to HDS as a TollAdmin
 
     ## Create a community in Taylor Morrison - NC subscriber - Expected 403 Forbiddon error
-    @api @uatapi @community @wip
+    @api @uatapi @community @wip1
     Scenario Outline: API_02_Attempt_to_create_a_community_for_Taylor_Morrison_NC_subscriber
         Given create a community using hds-api for Taylor Morrison - NC subscriber
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -74,9 +74,9 @@ Feature: HDS-APIs Integrations Test-Suite
     @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_05_Modify_a_Buyer_From_Spec_Home_Buyer_to_Spec_Home
         # update a buyer
-        Given call buyer api to update a buyer name, address and buyer_type
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
-            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxman SP  | ByrSH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+        Given call buyer api to update buyer_name, address, buyer_type and base_price
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      | basePrice |
+            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxman SP  | ByrSH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home | 50504     |
         Then buyers api returns a response status 200
         ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
@@ -88,9 +88,9 @@ Feature: HDS-APIs Integrations Test-Suite
     @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_06_Modify_a_Buyer_From_Spec_Home_Buyer_to_Spec_Home
         # update a buyer
-        Given call buyer api to update a buyer name, address and buyer_type
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
-            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrSHB   |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
+        Given call buyer api to update buyer_name, address, buyer_type and base_price
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            | basePrice |
+            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrSHB   |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer | 50504     |
         Then buyers api returns a response status 200
         # ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
@@ -127,9 +127,9 @@ Feature: HDS-APIs Integrations Test-Suite
     @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_08_Modify_a_Buyer_from_Spec_Home_to_Spec_Home_Buyer
         # update a buyer
-        Given call buyer api to update a buyer name, address and buyer_type
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
-            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrSHB   |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
+        Given call buyer api to update buyer_name, address, buyer_type and base_price
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            | basePrice |
+            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrSHB   |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer | 50503     |
         Then buyers api returns a response status 200
         ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
@@ -141,9 +141,9 @@ Feature: HDS-APIs Integrations Test-Suite
     @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_09_Modify_a_Buyer_from_Spec_Home_Buyer_to_Spec_Home
         # update a buyer
-        Given call buyer api to update a buyer name, address and buyer_type
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+        Given call buyer api to update buyer_name, address, buyer_type and base_price
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       | basePrice |
+            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home | 50502     |
         Then buyers api returns a response status 200
         # ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
@@ -156,9 +156,9 @@ Feature: HDS-APIs Integrations Test-Suite
     ### Updates buyer name and address, buyer type
     @api @uatapi @buyer @wip
     Scenario Outline: API_10_buyer_api_to_update_a_buyer_name_address_and_buyer_type_to_Model_Home
-        Given call buyer api to update a buyer name, address and buyer_type
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+        Given call buyer api to update buyer_name, address, buyer_type and base_price
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       | basePrice |
+            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home | 50501     |
         Then buyers api returns a response status 200
         ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
@@ -453,7 +453,7 @@ Feature: HDS-APIs Integrations Test-Suite
     # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
     ### | BLD0003    | NVR                     | Westford3sPH2                   | TMR-WF3-010192
     ### | Pulte Homes            | GA                     | 999111                          | lot1990
-    @api @uatapi @selections @wip1
+    @api @uatapi @selections @wip
     Scenario Outline: API_25_get_buyer_selections_data_returned_for_the_selected_LOD(1)_and_amounts
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
@@ -462,14 +462,14 @@ Feature: HDS-APIs Integrations Test-Suite
     # Then validate all upgrade amounts matching
 
     ###| Pulte Homes            | GA                     | 999111                          | lot1990
-    @api @uatapi @selections @wip1
+    @api @uatapi @selections @wip
     Scenario Outline: API_26_get_buyer_selections_data_returned_for_the_selected_LOD(2)_and_amounts
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
             | BLD0003                | NVL                    | 65260000                        | 65260418                  | 2   | true              | SUMMARY_BY_TYPE |
         Then selections api returns a response status 200
 
-    @api @uatapi @selections @wip1
+    @api @uatapi @selections @wip
     Scenario Outline: API_27_get_buyer_selections_data_returned_for_the_selected_LOD(3)_and_amounts
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
@@ -478,7 +478,7 @@ Feature: HDS-APIs Integrations Test-Suite
         Then selections api returns a response status 200
 
     ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
-    @api @uatapi @selections @wip1
+    @api @uatapi @selections @wip
     Scenario Outline: API_28_get_buyer_selections_data_returned_for_the_selected_LOD(5)_and_amounts
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |

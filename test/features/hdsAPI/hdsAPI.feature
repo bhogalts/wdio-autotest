@@ -16,7 +16,7 @@ Feature: HDS-APIs Test Suite
     Scenario Outline: API_02_Create_a_Community_for_Taylor_Morrison_Builder_using_hds-api
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
-            | BLD0001        | NC                     | Comm QAMAINT  | CRN                             |
+            | BLD0001                | NC                     | Comm QAMAINT  | CRN                             |
         Then the community api returns a response status 200
 
         Given I am logged in to HDS as a Admin
@@ -71,9 +71,9 @@ Feature: HDS-APIs Test Suite
     ### Update buyer name and address, buyer type
     @api @uatapi @buyer @wip
     Scenario Outline: API_05_buyer_api_to_update_a_buyer_name_address_and_buyer_type_to_Spec_Home
-        Given call buyer api to update a buyer name, address and buyer_type
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
-            | BLD0001                | NC                     | CRN20231027_30                  | LRN2023102757             | BFP20231027698                  | BYR2023102742               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+        Given  call buyer api to update buyer_name, address, buyer_type and base_price
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      | basePrice |
+            | BLD0001                | NC                     | CRN20231027_30                  | LRN2023102757             | BFP20231027698                  | BYR2023102742               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home | 50505     |
         Then the buyer api returns a response status 200
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
