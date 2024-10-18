@@ -1537,21 +1537,19 @@ class AxiosAPI {
       }
    }
 
-   async buyerSelections(url, dt) {
+   async buyerSelections(url, dt, isLODNumeric = false) {
 
       try {
          const rows = dt.hashes();
          consoleError("api endpoint: " + url);
 
          // const lod = ((process.env.ENV).trim() == "UAT") ? rows[0].UAT_LOD : rows[0].lod
-         const lod = rows[0].UAT_LOD
-
-         const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
+         const lod = (isLODNumeric) ? rows[0].lod : rows[0].UAT_LOD   /// HDSAPI - LOD is numeric for integration its alphanumeric - enum
          const startTime = Date.now();
 
          const response = await axios.get(config.v2apiEndPoint + url, {
             params: {
-               "builderReferenceNumber": builderReferenceNumber,
+               "builderReferenceNumber": rows[0].builderReferenceNumber,
                "builderRegionReference": rows[0].builderRegionReference,
                "builderCommunityReferenceNumber": rows[0].builderCommunityReferenceNumber,
                "builderLotReferenceNumber": rows[0].builderLotReferenceNumber,
@@ -1566,7 +1564,7 @@ class AxiosAPI {
 
          const resTime = Date.now() - startTime;
 
-         consoleLog(url + " api response " + JSON.stringify(response.data) + " CRN: " + await getSharedStore("communityRefNum"));
+         //  consoleLog(url + " api response " + stringify(response))
 
          if (response.status == 200) {
 

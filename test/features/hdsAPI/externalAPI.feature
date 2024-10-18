@@ -9,10 +9,10 @@ Feature: HDS-APIs Integrations Test-Suite
         Then initialize common params for api tests
             | builderReferenceNumber | builderRegionReference | communityName                     | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | BLD0003                | NVR                    | wbjComm apitest_ext CRN240826_716 | CRN240826_716                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP20230505220                  |
-        Given I am logged in to HDS as a TollAdmin
+    # Given I am logged in to HDS as a TollAdmin
 
     ## Create a community in Taylor Morrison - NC subscriber - Expected 403 Forbiddon error
-    @api @uatapi @community @wip1
+    @api @uatapi @community @wip
     Scenario Outline: API_02_Attempt_to_create_a_community_for_Taylor_Morrison_NC_subscriber
         Given create a community using hds-api for Taylor Morrison - NC subscriber
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -451,42 +451,59 @@ Feature: HDS-APIs Integrations Test-Suite
 
     # enums FULL_SUMMARY("FULL_SUMMARY", 1), SUMMARY_BY_TYPE("SUMMARY_BY_TYPE", 2),
     # SUMMARY_BY_TYPE_DETAIL("SUMMARY_BY_TYPE_DETAIL", 3), PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5);
-    ### | BLD0003    | NVR                     | Westford3sPH2                   | TMR-WF3-010192
-    ### | Pulte Homes            | GA                     | 999111                          | lot1990
+    ## for integration api - PRODUCT_DETAIL("PRODUCT_DETAIL", 4), ROOM_INFO("ROOM_INFO", 5) - alphanumeric application
     @api @uatapi @selections @wip
-    Scenario Outline: API_25_get_buyer_selections_data_returned_for_the_selected_LOD(1)_and_amounts
+    Scenario Outline: API_25_Get_buyer_Selections_details_of_a_Lot_with_FULL_SUMMARY_LOD(1)
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD      |
             | BLD0003                | NVL                    | 65260000                        | 65260418                  | 1   | true              | FULL_SUMMARY |
         Then selections api returns a response status 200
     # Then validate all upgrade amounts matching
 
-    ###| Pulte Homes            | GA                     | 999111                          | lot1990
-    @api @uatapi @selections @wip
-    Scenario Outline: API_26_get_buyer_selections_data_returned_for_the_selected_LOD(2)_and_amounts
+    @api @uatapi @selections @wip1
+    Scenario Outline: API_26_Get_buyer_Selections_details_of_a_Lot_with_SUMMARY_BY_TYPE_LOD(2)
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD         |
             | BLD0003                | NVL                    | 65260000                        | 65260418                  | 2   | true              | SUMMARY_BY_TYPE |
         Then selections api returns a response status 200
 
-    @api @uatapi @selections @wip
-    Scenario Outline: API_27_get_buyer_selections_data_returned_for_the_selected_LOD(3)_and_amounts
+    @api @uatapi @selections @wip1
+    Scenario Outline: API_27_Get_buyer_Selections_details_of_a_Lot_with_SUMMARY_BY_TYPE_DETAIL_LOD(3)
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD                |
             | BLD0003                | NVL                    | 65260000                        | 65260418                  | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
-        # | Pulte Homes            | GA                     | 999111                          | lot1990                   | 3   | true              | SUMMARY_BY_TYPE_DETAIL |
         Then selections api returns a response status 200
 
-    ###Pulte Homes | GA | Pulte Homes            | GA                     | 999111                          | lot1990
-    @api @uatapi @selections @wip
-    Scenario Outline: API_28_get_buyer_selections_data_returned_for_the_selected_LOD(5)_and_amounts
+    @api @uatapi @selections @wip1
+    Scenario Outline: API_28_Get_buyer_Selections_details_of_a_Lot_with_ROOM_INFO_LOD(5)
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
             | BLD0003                | NVL                    | 65260000                        | 65260418                  | 5   | true              | ROOM_INFO |
         Then selections api returns a response status 200
 
+    @api @uatapi @selections @wip1
+    Scenario Outline: API_29_Get_buyer_Selections_details_of_a_Lot_with_PRODUCT_DETAIL_LOD(4)
+        Given get buyer selections data returned for the selected LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
+            | BLD0003                | NVR                    | 77800000                        | L-221238                  | 4   | true              | PRODUCT_DETAIL |
+        Then selections api returns a response status 200
+
+    @api @uatapi @selections @wip1
+    Scenario Outline: API_30_Get_buyer_Selections_details_of_a_Lot_with_PRODUCT_DETAIL_LOD(4)_And_Partial_Upgrade_Enabled
+        Given get buyer selections data returned for the selected LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
+            | BLD0003                | NVR                    | 77800000                        | L-221236                  | 4   | true              | PRODUCT_DETAIL |
+        Then selections api returns a response status 200
+
+    @api @uatapi @selections @wip1
+    Scenario Outline: AAPI_30_Get_buyer_Selections_details_of_a_Lot_with_ROOM_INFO(5)_And_Partial_Upgrade_Enabled
+        Given get buyer selections data returned for the selected LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
+            | BLD0003                | NVR                    | 77800000                        | L-221261                  | 5   | true              | ROOM_INFO |
+        Then selections api returns a response status 200
+
     @api @uatapi @communityUpdate @wip
-    Scenario Outline: API_29_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
+    Scenario Outline: API_31_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | BLD0003                | NVR                    | CRN240207_837                   | LRN240207_113             | BFP240207_645                   | BYR240207_8                 | Fnxx      | ByrSH    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
@@ -501,7 +518,7 @@ Feature: HDS-APIs Integrations Test-Suite
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
     @api @uatapi @floorPlan @wip
-    Scenario Outline: API_30_Attempt_to_create_a_floorplan_to_a_closed_community
+    Scenario Outline: API_32_Attempt_to_create_a_floorplan_to_a_closed_community
         Given create a floorplan for CLOSED community using hds-api
             | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
             | BLD0003                | NVR                    | BFP                             | PN       | FP         | 1600          | 2023040333                      |

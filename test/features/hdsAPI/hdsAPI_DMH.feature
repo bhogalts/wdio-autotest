@@ -19,7 +19,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # # Given validate and create access token with auth-token api
     # # Then the token api returns a response status 200
 
-    @api @uatapi @Community @wip1
+    @api @uatapi @Community @wip
     Scenario Outline: API_02_Create_a_community_using_hds-api_for_Taylor_Morrison_Subscriber
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber | builderCRN |
@@ -60,7 +60,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Then open new apitest community created using hds-api
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_04_Create_a_buyer_on_a_Floorplan-BRN
 
         #create a floorplan
@@ -124,15 +124,15 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ### "Precondition: new buyer who has no design or quote created
     ### Updates buyer name and address, buyer type
 
-    @api @uatapi @buyer @wip1
-    Scenario Outline: API_05_update_buyerName_address_buyerType_basePrice(0)_using_Buyer_api
+    @api @uatapi @buyer @wip
+    Scenario Outline: API_05.1_Update_buyerName_Address_buyerType_basePrice(0)_using_Buyer_api
         Given call buyer api to update buyer_name, address, buyer_type and base_price
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | BLD0001                | NC                     | CRN2023041914                   | LRN2023041986             | BFP20230419950                  | BYR2023041919               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
-    
-    @api @uatapi @buyer @wip1
-    Scenario Outline: API_05.1_update_buyerName_address_buyerType_basePrice_using_Buyer_api
+
+    @api @uatapi @buyer @wip
+    Scenario Outline: API_05.2_Update_buyerName_Address_buyerType_basePrice_using_Buyer_api
         Given call buyer api to update buyer_name, address, buyer_type and base_price
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      | basePrice |
             | BLD0001                | NC                     | CRN2023041914                   | LRN2023041986             | BFP20230419950                  | BYR2023041919               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home | 50500     |
@@ -1220,3 +1220,24 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | 427955   |
             | 413409   |
 
+    ### {url}Selections?BuilderReferenceNumber=BLD0003&BuilderRegionReference=NVR&BuilderCommunityReferenceNumber=77800000&BuilderLotReferenceNumber=L-221236&PartialSelections=true&Lod=4
+    @api @uatapi @selections @wip1
+    Scenario Outline: API_77_Get_buyer_Selections_details_of_a_Lot_with_PRODUCT_DETAIL_LOD(4)
+        Given get buyer selections data with the given LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
+            | BLD0003                | NVR                    | 77800000                        | L-221238                  | 4   | true              | PRODUCT_DETAIL |
+        Then selections api returns a response status 200
+
+    @api @uatapi @selections @wip1
+    Scenario Outline: API_78_Get_buyer_Selections_details_of_a_Lot_with_PRODUCT_DETAIL_LOD(4)_And_Partial_Upgrade_Enabled
+        Given get buyer selections data with the given LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
+            | BLD0003                | NVR                    | 77800000                        | L-221236                  | 4   | true              | PRODUCT_DETAIL |
+        Then selections api returns a response status 200
+
+    @api @uatapi @selections @wip1
+    Scenario Outline: AAPI_79_Get_buyer_Selections_details_of_a_Lot_with_ROOM_INFO(5)_And_Partial_Upgrade_Enabled
+        Given get buyer selections data with the given LOD
+            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
+            | BLD0003                | NVR                    | 77800000                        | L-221261                  | 5   | true              | ROOM_INFO |
+        Then selections api returns a response status 200

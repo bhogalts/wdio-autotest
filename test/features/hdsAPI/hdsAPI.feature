@@ -70,7 +70,7 @@ Feature: HDS-APIs Test Suite
     ### "Precondition: new buyer who has no design or quote created
     ### Update buyer name and address, buyer type
     @api @uatapi @buyer @wip
-    Scenario Outline: API_05_buyer_api_to_update_a_buyer_name_address_and_buyer_type_to_Spec_Home
+    Scenario Outline: API_05_update_buyer_name_address_and_buyer_type_to_Spec_Home
         Given  call buyer api to update buyer_name, address, buyer_type and base_price
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      | basePrice |
             | BLD0001                | NC                     | CRN20231027_30                  | LRN2023102757             | BFP20231027698                  | BYR2023102742               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home | 50505     |
@@ -85,7 +85,7 @@ Feature: HDS-APIs Test Suite
 
     # # Create a buyer on a floorplan having multiple BRN Floorplan BRN expected: New buyer is created
     @api @uatapi @buyer @buyermultipleFpBRN @wip
-    Scenario Outline: API_06_Create_a_buyer_on_a_floorplan_using_multiple_Floorplan_BRNs
+    Scenario Outline: API_06_Create_a_Buyer_on_a_Floorplan_using_Multiple_Floorplan_BRNs
 
         # create a floorplan BRN
         Given create a floorplan for OPEN community using hds-api
@@ -123,7 +123,7 @@ Feature: HDS-APIs Test Suite
         Then Open the Buyer details page and floorplan BRN
 
     @api @uatapi @floorplan @wip
-    Scenario Outline: API_6.1_Modify_Floorplan_name_and_Square_Footage_of_a_floorplan
+    Scenario Outline: API_6.1_Modify_Floorplan_Name_and_Square_Footage_of_a_Floorplan
 
         # Create Floorplan
         Given create a floorplan for OPEN community using hds-api

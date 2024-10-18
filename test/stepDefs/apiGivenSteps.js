@@ -289,6 +289,13 @@ Given(/^get buyer selections data returned for the selected LOD$/, async functio
 
 })
 
+Given(/^get buyer selections data with the given LOD$/, async function (dt) {
+    const isLODNumeric = true  /// for integration api - its false
+    await apiPage.buyerSelections('selections', dt,isLODNumeric)
+
+})
+
+
 Given(/^Create a lifestyle option for the buyer using api$/, async function (dt) {
 
     await apiPage.lifestyleOptions('lifestyle/options', dt)
