@@ -496,14 +496,14 @@ Feature: HDS-APIs Integrations Test-Suite
         Then selections api returns a response status 200
 
     @api @uatapi @selections @wip1
-    Scenario Outline: AAPI_30_Get_buyer_Selections_details_of_a_Lot_with_ROOM_INFO(5)_And_Partial_Upgrade_Enabled
+    Scenario Outline: API_31_Get_buyer_Selections_details_of_a_Lot_with_ROOM_INFO_LOD(5)_And_Partial_Upgrade_Enabled_for_the_Community
         Given get buyer selections data returned for the selected LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
             | BLD0003                | NVR                    | 77800000                        | L-221261                  | 5   | true              | ROOM_INFO |
         Then selections api returns a response status 200
 
     @api @uatapi @communityUpdate @wip
-    Scenario Outline: API_31_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
+    Scenario Outline: API_32_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | BLD0003                | NVR                    | CRN240207_837                   | LRN240207_113             | BFP240207_645                   | BYR240207_8                 | Fnxx      | ByrSH    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
@@ -518,7 +518,7 @@ Feature: HDS-APIs Integrations Test-Suite
 
     # closed communitName: apiTest TanComm_2023040333 edt_88
     @api @uatapi @floorPlan @wip
-    Scenario Outline: API_32_Attempt_to_create_a_floorplan_to_a_closed_community
+    Scenario Outline: API_33_Attempt_to_create_a_floorplan_to_a_closed_community
         Given create a floorplan for CLOSED community using hds-api
             | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
             | BLD0003                | NVR                    | BFP                             | PN       | FP         | 1600          | 2023040333                      |

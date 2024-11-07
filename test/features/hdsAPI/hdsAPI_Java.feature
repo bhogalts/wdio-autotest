@@ -230,24 +230,24 @@ Feature: HDS Java-APIs V1 Test Suite
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     ## scenario api
-    @japi @buyergp @wip
+    @japi @buyergp @wip1
     Scenario Outline: JAPI_25_Update_a_Flooring_Scenario_Name
         Given make a call to scenario api modify a scenario with given attributes
             | scenarioId | userEmail                   | doNotUseWHC | comment | scenarioName                                               |
             | 424595     | 734autotestan@sogetthis.com | true        | comment | Aliq__uamium@2 eti.& velit scel>erisq<ue in60% 1!4'sdf edt |
         # | autotest_424595 edt | 424595     | 734autotestan@sogetthis.com | true        |
 
-        Then scenario api returns a response status 200
+        Then update-scenario api returns a response status 200
 
     #//perfuser1.performance@hotmail.com
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
-    @japi @wip
+    @japi @wip1
     Scenario Outline: JAPI_26_Delete_a_Flooring_Scenario
         Given make a call to scenario api to Delete a scenario
             | scenarioId | userEmail                   |
             | 424595     | 734autotestan@sogetthis.com |
         # | 424884     | 345autotestan@sogetthis.com |
-        Then scenario api returns a response status 200
+        Then delete-scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price
     @japi @wip
@@ -288,7 +288,7 @@ Feature: HDS Java-APIs V1 Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/rooms
     # UpdateScenarioRooms
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_31_Modify_installMethods_of_the_Room_of_a_Flooring_Scenario(2)
         Given get Scenario Rooms of scenarioId <scenarioId>
         Given make a call to scenario-rooms api to modify a room <roomId> for scenario <scenarioId> and installMethod <installMethod>
