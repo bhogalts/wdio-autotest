@@ -542,7 +542,7 @@ class Axiosj_API {
          if (response.status == 200) {
 
             await this.assertResponse(response, resTime)
-            await markAPITestPassed(url + " api response data" + response.data)
+            await markAPITestPassed(url + " api response data" +  JSON.stringify(response.data))
          }
       }
 
@@ -638,6 +638,7 @@ class Axiosj_API {
          throw new Error(stringify(error))
       }
    }
+
    async updateScenarioRooms(url, roomId, scenarioId, installMethod) {
       try {
          const startTime = Date.now();
@@ -1077,7 +1078,7 @@ class Axiosj_API {
             await this.assertResponse(response, resTime)
             await markAPITestPassed(url + " api response data " + JSON.stringify(response.data))
 
-            await expectToContainText(JSON.stringify(response.data), "flooringScenario")
+            await expectToContainTextFF(JSON.stringify(response.data), "flooringScenario")
 
          }
       }

@@ -1,6 +1,5 @@
-@test
-Feature: HDS Java-APIs V1 Test Suite
-    Feature Description "HDS Java-APIs V1 Test-Scenarios"
+Feature: HDS Java-V1-APIs Test Suite
+    Feature Description "HDS Java-APIs Test-Scenarios"
 
     #auth/token
     @japi @jv @buyergp @wip1
@@ -16,13 +15,14 @@ Feature: HDS Java-APIs V1 Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/community/{{comGrid}}
     # ("comGrid", "COM00002")
-    @japi @wip
+    @japi @wip1
     Scenario Outline: JAPI_03_get_details_of_a_community
         Given get the details of a community <communityGrid>
-        Then get-community api returns a response status 200
+        Then get-community api returns response status of 200 for communityGrid <communityGrid>
         Examples:
             | communityGrid |
             | COM00002      |
+            | COM00008      |
 
     # {{HDS_API_URL}}/hds/api/v1/community/regions
     @japi @wip
@@ -230,7 +230,7 @@ Feature: HDS Java-APIs V1 Test Suite
 
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
     ## scenario api
-    @japi @buyergp @wip1
+    @japi @buyergp @wip
     Scenario Outline: JAPI_25_Update_a_Flooring_Scenario_Name
         Given make a call to scenario api modify a scenario with given attributes
             | scenarioId | userEmail                   | doNotUseWHC | comment | scenarioName                                               |
@@ -241,7 +241,7 @@ Feature: HDS Java-APIs V1 Test Suite
 
     #//perfuser1.performance@hotmail.com
     ## {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_26_Delete_a_Flooring_Scenario
         Given make a call to scenario api to Delete a scenario
             | scenarioId | userEmail                   |
@@ -250,13 +250,14 @@ Feature: HDS Java-APIs V1 Test Suite
         Then delete-scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price
-    @japi @wip
+    @japi @buyergp @wip1
     Scenario Outline: JAPI_27_get_Scenario_Price_of_a_Flooring_Scenario
         Given get Scenario Price of scenarioId <scenarioId>
-        Then scenario-price api returns a response status 200
+        Then scenario-price api returns response status of 200 for scenarioId <scenarioId>
         Examples:
             | scenarioId |
             | 410609     |
+            | 424595     |
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/install-methods
     @japi @wip
@@ -292,7 +293,7 @@ Feature: HDS Java-APIs V1 Test Suite
     Scenario Outline: JAPI_31_Modify_installMethods_of_the_Room_of_a_Flooring_Scenario(2)
         Given get Scenario Rooms of scenarioId <scenarioId>
         Given make a call to scenario-rooms api to modify a room <roomId> for scenario <scenarioId> and installMethod <installMethod>
-        Then scenario-rooms api returns a response status 200
+        Then scenario-rooms api returns response status of 200 for scenarioId <scenarioId>
         Then validate scenario Rooms of scenarioId <scenarioId>
         Examples:
             | scenarioId | roomId  | installMethod |
