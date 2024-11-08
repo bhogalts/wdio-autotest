@@ -115,14 +115,14 @@ class AxiosAPI {
    async initializeParams(dt) {
       const rows = dt.hashes();
       //temp for communityRefNum
-      // await setSharedStore("communityRefNum", rows[0].builderCommunityReferenceNumber)
+      await setSharedStore("communityRefNum", rows[0].builderCommunityReferenceNumber)
       await setSharedStore("communityNameFixed", rows[0].communityNameFixed)
       await setSharedStore("builderReferenceNumber", rows[0].builderReferenceNumber)
       await setSharedStore("builderRegionReference", rows[0].builderRegionReference)
       await setSharedStore("nonExistingBuilderCommunityRefNum", rows[0].nonExistingBuilderCommunityRefNum)
       await setSharedStore("communityNameFixed", rows[0].communityNameFixed)
       await setSharedStore("closedCommunityName", rows[0].closedCommunityName)
-      await setSharedStore("builderFloorplanReferenceNumberIn", rows[0].builderFloorplanReferenceNumber)
+      await setSharedStore("builderFloorplanReferenceNumber", rows[0].builderFloorplanReferenceNumber)
 
    }
 
@@ -164,12 +164,13 @@ class AxiosAPI {
             consoleLog(url + " response: " + stringify(response.data))
             await setSharedStore("commTitleSmall", commName)
             await setSharedStore("communityNamefp", commName)
-            await setSharedStore("communityRefNum", commRefNum)
+            // await setSharedStore("communityRefNum", commRefNum)
             await setSharedStore("createCommunityCRN", commRefNum)  /// CRNoftheDay == the value to be used in subseqent tests in the test-suite
 
             await markAPITestPassed(url + " API success response - builderCommunityRefNum: " + commRefNum)
 
-            consoleLog(url + " success - CRN: " + await getSharedStore("communityRefNum"))
+            //consoleLog(url + " success - CRN: " + await getSharedStore("communityRefNum"))
+            consoleLog(url + " success - CRN: " + commRefNum)
             await this.assertResponse(response, resTime, 2, true) /// true: catchError - factor = 2 
 
          }
@@ -240,7 +241,7 @@ class AxiosAPI {
          }
 
          consoleLog("new communityName: " + communityName)
-         await setSharedStore("commTitleSmall", communityName)
+         //await setSharedStore("commTitleSmall", communityName)
 
          let builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
 
@@ -253,8 +254,8 @@ class AxiosAPI {
 
          let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber;
 
-         if (await getSharedStore("communityRefNum")) {
-            builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
+         if (await getSharedStore("createCommunityCRN")) {
+            builderCommunityReferenceNumber = await getSharedStore("createCommunityCRN")
          }
 
          return await this.modifyCommunity(url, builderReferenceNumber, builderRegionReference, communityName, builderCommunityReferenceNumber, existingComm);
@@ -401,7 +402,7 @@ class AxiosAPI {
             planNumber = rows[0].planNumber + getDateCurrent() + "_" + randNum, // "2023032701",
             planName = rows[0].planName + getDateCurrent() + "_" + randNum, //"apitest Plan2023032701",
             squareFootage = rows[0].squareFootage, // 200
-            builderFloorplanReferenceNumber = rows[0].builderFloorplanReferenceNumber + getDateCurrent() + "_" + randNum // "TM_BuildRefNo_2023032700101 added01",
+            builderFloorplanReferenceNumber = await getSharedStore("builderFloorplanReferenceNumber") //rows[0].builderFloorplanReferenceNumber + getDateCurrent() + "_" + randNum // "TM_BuildRefNo_2023032700101 added01",
 
          let builderCommunityReferenceNumber = rows[0].builderCommunityReferenceNumber
 
@@ -415,8 +416,8 @@ class AxiosAPI {
          await this.floorplan(url, rows, builderFloorplanReferenceNumber, planNumber, planName, squareFootage, builderCommunityReferenceNumber);
 
       } catch (error) {
-         consoleError(stringify(error))
-         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringifyerror.response.data.message + " -- " + JSON.stringify(error.response.data.message))
+         consoleError(stringify(error.response))
+         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.status);
 
          throw new Error(stringify(error))
@@ -1203,18 +1204,6 @@ class AxiosAPI {
 
             buyerAction = "buyerWithDesignEdit";
 
-         // if (await getSharedStore("builderLotReferenceNumber"))
-         //    builderLotReferenceNumber = await getSharedStore("builderLotReferenceNumber")
-
-         // if (await getSharedStore("communityRefNum"))
-         //    builderCommunityReferenceNumber = await getSharedStore("communityRefNum")
-
-         // if (await getSharedStore("builderFloorplanReferenceNumber"))
-         //    builderFloorplanReferenceNumber = await getSharedStore("builderFloorplanReferenceNumber")
-
-         // if (await getSharedStore("builderBuyerReferenceNumber"))
-         //    builderBuyerReferenceNumber = await getSharedStore("builderBuyerReferenceNumber")
-
          if (isEdit) {
             buyerType = 'Spec Home'  /// Home Buyer, Spec Home, Spec Home Buyer, Model Buyer
             const ranTxt = randomText(2);
@@ -1477,6 +1466,7 @@ class AxiosAPI {
          const resTime = Date.now() - startTime;
 
          //consoleError("buyer() response: " + stringify(response))
+
          if (response.status == 200) {
             consoleError("buyer() response: " + JSON.stringify(response.data))
 
@@ -1523,16 +1513,17 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         // consoleError("response: " + stringify(error.response))
-         consoleError("error.message: " + JSON.stringify(error.response.data.message))
 
+         consoleError("response: " + stringify(error.response))
+         consoleError("error.message: " + JSON.stringify(error.response.data))
+        
          if (errExpected)
-            await markAPITestPassed(url + " api response: " + error.status + " - " + JSON.stringify(error.response.data.message));
+            await markAPITestPassed(url + " api response: " + error.status + " - " + JSON.stringify(error.response.data));
          else
-            await markAPITestFailed(url + " api response: " + error.status + " - " + JSON.stringify(error.response.data.message));
+            await markAPITestFailed(url + " api response: " + error.status + " - " + JSON.stringify(error.response.data));
 
          await setSharedStore("apiResponseStatus", error.response.status)
-         await setSharedStore("apiResponseData", error.response.status + " | " + JSON.stringify(error.response.data.message))
+         await setSharedStore("apiResponseData", error.response.status + " | " + JSON.stringify(error.response.data))
 
       }
    }
@@ -1672,7 +1663,7 @@ class AxiosAPI {
 
       } catch (error) {
          consoleError("err.res: " + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringifyerror.response.data.message + " -- " + JSON.stringify(error.response.data.message))
+         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data.message))
          await setSharedStore("apiResponseStatus", error.status);
 
          throw new Error(stringify(error))
