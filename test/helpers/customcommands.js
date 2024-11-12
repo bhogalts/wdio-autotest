@@ -7,6 +7,7 @@ const WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE = 30000; // 45000
 const moment = require('moment');
 const fs = require('fs');
 const chaiExpect = require('chai').use(require('chai-as-promised')).expect;
+const { DateTime } = require("luxon");
 
 class ElementNotFoundError extends Error {
     constructor(message) {
@@ -565,8 +566,8 @@ module.exports = {
 
     async expectResponseTimeToBeLessThanX(responseTime, allowedTime = 7000) {
         try {
-            chaiExpect(responseTime).to.be.lessThan(allowedTime);
-            allureReporter.addStep("responseTime: " + responseTime + "ms", "", 'passed');
+            await chaiExpect(responseTime).to.be.lessThan(allowedTime);
+            await allureReporter.addStep("responseTime: " + responseTime + "ms", "", 'passed');
 
         } catch (error) {
             // console.error(error + " | responseTime: " + responseTime + "ms")
@@ -981,6 +982,11 @@ module.exports = {
         if (dd < 10) dd = '0' + dd;
         if (mm < 10) mm = '0' + mm;
         return (yyyy % 2000) + "" + mm + "" + dd;  //230328
+    },
+
+    getDateTimeTZ() {
+        ///2024-11-11T18:52:21.649Z
+        return DateTime.utc().toISO()
     },
 
     getDateMonth() {

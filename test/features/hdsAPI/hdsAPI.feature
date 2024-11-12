@@ -56,7 +56,7 @@ Feature: HDS-APIs Test Suite
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | createCommunityCRN              |
         Then the lot api returns a response status 200
         # create a buyer
-        Given create a buyer on the floorplan and lot with given attributes
+        Given create a buyer on the lot and floorplan with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
             | BLD0001                | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
         Then the buyer api returns a response status 200
@@ -112,7 +112,7 @@ Feature: HDS-APIs Test Suite
             | BLD0001                | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
         Then the floorplan api returns a response status 200
         # create a buyer - on third floorplan and first lot
-        Given create a buyer on a floorplan BRN with given attributes
+        Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | createCommunityCRN              | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
@@ -156,7 +156,7 @@ Feature: HDS-APIs Test Suite
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
         # create a buyer
-        Given create a buyer on a floorplan BRN with given attributes
+        Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
@@ -191,7 +191,7 @@ Feature: HDS-APIs Test Suite
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
         # create a buyer
-        Given create a buyer on a floorplan BRN with given attributes
+        Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
@@ -232,7 +232,7 @@ Feature: HDS-APIs Test Suite
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
         # create a buyer
-        Given create a buyer on a floorplan BRN with given attributes
+        Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
@@ -274,7 +274,7 @@ Feature: HDS-APIs Test Suite
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
         Then the lot api returns a response status 200
         # create a buyer
-        Given create a buyer on a floorplan BRN with given attributes
+        Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
@@ -313,7 +313,7 @@ Feature: HDS-APIs Test Suite
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             | apiTest TanComm_2023033086 edt_96 |
         Then the lot api returns a response status 200
         # create a buyer
-        Given create a buyer on a floorplan BRN with given attributes
+        Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
@@ -985,7 +985,7 @@ Feature: HDS-APIs Test Suite
     #     Then the lot api returns a response status 200
     #
     # create a buyer
-    #     Given create a buyer on the floorplan and lot with given attributes
+    #     Given create a buyer on the lot and floorplan with given attributes
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
     #         | BLD0001       | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
     #     Then the buyer api returns a response status 200

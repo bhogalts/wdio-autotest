@@ -10,11 +10,11 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | builderReferenceNumber | builderRegionReference | communityName                       | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
             | BLD0001                | NC                     | mooComm UATDMH CRN241009_571 edt_67 | CRN241009_571                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP241009_451                   |
         Given I am logged in to HDS as a Admin
-   
+
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
     @api @uatapi @buyer @buyerOneFpBRN @wip1
-    Scenario Outline: API_04_Create_a_buyer_on_a_Floorplan-BRN
+    Scenario Outline: API_04_Create_a_buyer_on_Lot_and_a_Floorplan-BRN
 
         # #create a floorplan
         # Given create a floorplan for OPEN community using hds-api
@@ -27,7 +27,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240125_337                   | apiTest TanComm_2023033086 edt_96 |
         Then the lot api returns a response status 200
         # create a buyer -- basePrice is optional
-        Given create a buyer on a floorplan BRN with given attributes
+        Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            | basePrice |
             | BLD0001                | NC                     | CRN                             | LRN2023051643             | FBRN                            | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer | 0         |
         Then the buyer api returns a response status 200
@@ -64,7 +64,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #         | BLD0001       | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240125_337                   | apiTest TanComm_2023033086 edt_96 |
     #     Then the lot api returns a response status 200
     #     # create a buyer
-    #     Given create a buyer on a floorplan BRN with given attributes
+    #     Given create a buyer on the lot and floorplan BRN with given attributes
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName                        | lastName        | address | active | designCompleteByDate     | salesContractDate        | type            |
     #         | BLD0001       | NC                     | CRN                             | LRN2023051643             | CRN240125_337                   | BYR                         | Tillia123123234m'son tom-1 xxson | S234234auw'1 Lc |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
     #     Then the buyer api returns a response status 200
@@ -125,7 +125,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #         | BLD0001                | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
     #     Then the floorplan api returns a response status 200
     #     # create a buyer - on third floorplan and first lot
-    #     Given create a buyer on a floorplan BRN with given attributes
+    #     Given create a buyer on the lot and floorplan BRN with given attributes
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
     #         | BLD0001                | NC                     | createCommunityCRN              | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
     #     Then the buyer api returns a response status 200
@@ -181,7 +181,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
         # create a buyer
-        Given create a buyer on a floorplan BRN with given attributes
+        Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer API returns a response status 200 to Cancel-Buyer
@@ -204,7 +204,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
         # create a buyer
-        Given create a buyer on a floorplan BRN with given attributes
+        Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
@@ -233,7 +233,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
         # create a buyer
-        Given create a buyer on a floorplan BRN with given attributes
+        Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
@@ -262,7 +262,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #         | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
     #     Then the lot api returns a response status 200
     #     # create a buyer
-    #     Given create a buyer on a floorplan BRN with given attributes
+    #     Given create a buyer on the lot and floorplan BRN with given attributes
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
     #         | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
     #     Then the buyer api returns a response status 200
@@ -301,7 +301,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             |
         Then the lot api returns a response status 200
         # create a buyer
-        Given create a buyer on a floorplan BRN with given attributes
+        Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200
@@ -378,22 +378,22 @@ Feature: HDS-APIs UAT-DMH Test Suite
     @api @uatapi @lot @apiCreate
     Scenario Outline: API_18_Create_a_homesite_Lot_for_the_community
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                       |
-            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | mooComm UATDMH CRN241009_571 edt_67 |
+            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName           |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | SA TM-NCR CRN241009_571 |
         Then the lot api returns a response status 200
 
     #edit a lot address # LRNxx + Date + randomNo = LRN2023041376
     @api @uatapi @lot
     Scenario Outline: API_19_modify_address_of_a_homesite_Lot
         Given make a request to lot api to modify address of the lot with given attributes
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                       |
-            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN241009_571                   | mooComm UATDMH CRN241009_571 edt_67 |
+            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName           |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN241009_571                   | SA TM-NCR CRN241009_571 |
         Then the lot api returns a response status 200
 
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Communities page link under Community Management Menu is clicked
-        Then open new apiTest community created using hds-api
+        Then open new Testing community created using hds-api
         And User clicks on Homesite Link under Community Management
         Then click the Homesite edit button to validate lot details
 
@@ -577,7 +577,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     @api @dmh @wip
     #quote/QuotabilityValidation
-    Scenario Outline: API_35_quote/QuotabilityValidation_api-Valdate_Flooring_Scenario_Quotability_Status
+    Scenario Outline: API_35_Quote/QuotabilityValidation_api-Valdate_Flooring_Scenario_Quotability_Status
         Given validate quotability status for Flooring scenario with given attributes
             | LOT_GRID | designId | serviceOfferingId | JobId  |
             | L216632  | 418324   | 4                 | 199508 |
@@ -585,7 +585,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     @api @dmh @wip
     #quote/QuotabilityValidation
-    Scenario Outline: API_36_quote/QuotabilityValidation_api-Valdate_CW_Scenario_Quotability_Status
+    Scenario Outline: API_36_Quote/QuotabilityValidation_api-Valdate_CW_Scenario_Quotability_Status
         Given validate quotability status for CW scenario with given attributes
             | LOT_GRID | designId | serviceOfferingId | JobId  |
             | L216632  | 107556   | 2                 | 199508 |
@@ -1094,7 +1094,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | BLD0003                | NVR                    | 77800000                        | L-221261                  | 5   | true              | ROOM_INFO |
         Then selections api returns a response status 200
 
-         # CRN240501_820
+    # CRN240501_820
 
     # ###auth TOKEN expire after 30 min on production and 120 mins 60 mins QA, run this before any other test
     # @api @dmh @wip @wip

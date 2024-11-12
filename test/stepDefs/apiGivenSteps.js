@@ -176,7 +176,7 @@ Given(/^make a request to lot api to modify ([^"].+) of the lot with given attri
 
 })
 
-Given(/^create a buyer on a floorplan BRN with given attributes$/, async function (dt) {
+Given(/^create a buyer on the lot and floorplan BRN with given attributes$/, async function (dt) {
 
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.buyerActionLot('buyers', dt)
@@ -184,7 +184,7 @@ Given(/^create a buyer on a floorplan BRN with given attributes$/, async functio
         await apiPage.buyerActionLot('buyer', dt)
 
 })
-Given(/^create a buyer on the floorplan and lot with given attributes$/, async function (dt) {
+Given(/^create a buyer on the lot and floorplan with given attributes$/, async function (dt) {
 
     if ((process.env.ENV).trim() == "UAT")
         await apiPage.buyerActionLot('buyers', dt)
