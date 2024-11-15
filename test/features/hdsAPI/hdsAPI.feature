@@ -63,7 +63,7 @@ Feature: HDS-APIs Test Suite
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'Comm apitest' community dropdown list
+        When the buyer is searched using buyer_name
         Then Open the Buyer page to validate the details
         Then validate buyer type on the buyer details page
 
@@ -78,7 +78,7 @@ Feature: HDS-APIs Test Suite
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'Comm apitest' community dropdown list
+        When the buyer is searched using buyer_name
         Then Open the Buyer page to validate the details
         Then validate buyer type on the buyer details page
 
@@ -119,7 +119,7 @@ Feature: HDS-APIs Test Suite
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'Comm apitest' community dropdown list
+        When the buyer is searched using buyer_name
         Then Open the Buyer details page and floorplan BRN
 
     @api @uatapi @floorplan @wip
@@ -296,7 +296,7 @@ Feature: HDS-APIs Test Suite
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'Comm apitest' community dropdown list
+        When the buyer is searched using buyer_name
         Then Open the Buyer page to validate the details
 
     @api @uatapi @buyer @buyerOnActiveLot @wip
@@ -446,7 +446,7 @@ Feature: HDS-APIs Test Suite
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'Comm apitest' community dropdown list
+        When the buyer is searched using buyer_name
         Then Open the Buyer page to validate the details
     # When open Flooring Design Scenario list page of the Buyer
     # Then click on Print Preliminary Quote button

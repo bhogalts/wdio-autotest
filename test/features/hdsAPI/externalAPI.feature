@@ -29,12 +29,12 @@ Feature: HDS-APIs Integrations Test-Suite
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
             | BLD0003                | NVR                    | CRN240209_134                   | LRN_stored_value          | BFP_stored_value                | BYR                         | xx byr24  | SHB      |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
         Then buyers api returns a response status 200
-    # ##Given I am logged in to HDS as a TollAdmin
-    # Given HDS Home page is displayed
-    # When Buyers page link under Design Center Menu is clicked
-    # When search the buyer using 'Comm apitest' community dropdown list
-    # Then Open the Buyer page to validate the details
-    # Then validate buyer type on the buyer details page
+        ##Given I am logged in to HDS as a TollAdmin
+        Given HDS Home page is displayed
+        When Buyers page link under Design Center Menu is clicked
+        When the buyer is searched using buyer_name
+        Then Open the Buyer page to validate the details
+        Then validate buyer type on the buyer details page
 
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
@@ -48,7 +48,7 @@ Feature: HDS-APIs Integrations Test-Suite
         ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'testing' community dropdown list
+        When the buyer is searched using buyer_name
         Then Open the Buyer page to validate the details
         Then validate buyer type on the buyer details page
 
@@ -62,7 +62,7 @@ Feature: HDS-APIs Integrations Test-Suite
     # ##Given I am logged in to HDS as a TollAdmin
     # Given HDS Home page is displayed
     # When Buyers page link under Design Center Menu is clicked
-    # When search the buyer using 'Comm apitest' community dropdown list
+    # When search the buyer using the buyer_name
     # Then Open the Buyer page to validate the details
     # Then validate buyer type on the buyer details page
 
@@ -77,7 +77,7 @@ Feature: HDS-APIs Integrations Test-Suite
 
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
+            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName             |
             | BLD0003                | NVR                    | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240205_451                   | SA Toll-NVR CRN241011_275 |
         Then lots api returns a response status 200
         # create a buyer
@@ -88,7 +88,7 @@ Feature: HDS-APIs Integrations Test-Suite
     # ##Given I am logged in to HDS as a TollAdmin
     # Given HDS Home page is displayed
     # When Buyers page link under Design Center Menu is clicked
-    # When search the buyer using 'Comm apitest' community dropdown list
+    # When search the buyer using the buyer_name
     # Then Open the Buyer page to validate the details
     # Then validate buyer type on the buyer details page
 
@@ -102,7 +102,7 @@ Feature: HDS-APIs Integrations Test-Suite
         ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'Comm apitest' community dropdown list
+        When the buyer is searched using buyer_name
         Then Open the Buyer page to validate the details
         Then validate buyer type on the buyer details page
 
@@ -116,7 +116,7 @@ Feature: HDS-APIs Integrations Test-Suite
         # ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'Comm apitest' community dropdown list
+        When the buyer is searched using buyer_name
         Then Open the Buyer page to validate the details
         Then validate buyer type on the buyer details page
 
@@ -131,7 +131,7 @@ Feature: HDS-APIs Integrations Test-Suite
         ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using apitest community dropdown list
+        When the buyer is searched using buyer_name
         Then Open the Buyer page to validate the details
         Then validate buyer type on the buyer details page
 
@@ -172,7 +172,7 @@ Feature: HDS-APIs Integrations Test-Suite
     #     ##Given I am logged in to HDS as a TollAdmin
     #     Given HDS Home page is displayed
     #     When Buyers page link under Design Center Menu is clicked
-    #     When search the buyer using 'Comm apitest' community dropdown list
+    #      When the buyer is searched using buyer_name
     #     Then Open the Buyer details page and floorplan BRN
 
     # #Precondition: The lot has a floorplan assigned, as it has been used by a job which was cancelled.
@@ -265,7 +265,7 @@ Feature: HDS-APIs Integrations Test-Suite
         # Then floorplans api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
+            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName             |
             | BLD0003                | NVR                    | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240207_837                   | SA Toll-NVR CRN241011_275 |
         Then lots api returns a response status 200
         # create a buyer
@@ -291,7 +291,7 @@ Feature: HDS-APIs Integrations Test-Suite
         ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'Comm apitest' community dropdown list
+        When the buyer is searched using buyer_name
         Then Open the Buyer page to validate the details
         Then validate buyer type on the buyer details page
 
@@ -304,7 +304,7 @@ Feature: HDS-APIs Integrations Test-Suite
         # Then floorplans api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
+            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName             |
             | BLD0003                | NVR                    | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP                             | SA Toll-NVR CRN241011_275 |
         Then lots api returns a response status 200
         # create a buyer
@@ -483,7 +483,7 @@ Feature: HDS-APIs Integrations Test-Suite
         Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'Comm apitest' community dropdown list
+        When the buyer is searched using buyer_name
         Then Open the Buyer page to validate the details
     # When open Flooring Design Scenario list page of the Buyer
     # Then click on Print Preliminary Quote button

@@ -862,6 +862,11 @@ When(/^Buyers page link under Design Center Menu is clicked$/, async function ()
 When(/^Buyers page link under Design Center Menu is clicked to (.+)$/, async function (service) {
     await HomePage.clickingOnBuyersDC(service);
 })
+
+When(/^the buyer is searched using (.+)$/, async function (byrName) {
+    await HomePage.searchBuyer(byrName.replace(/['"]+/g, ''));
+})
+
 When(/^search the buyer using (.+) community dropdown list$/, async function (comStr) {
     await HomePage.selectCommunity(comStr.replace(/['"]+/g, ''));
 })
