@@ -7,8 +7,8 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given validate and create access token with auth-token api
         Then the token api returns a response status 200
         Then initialize common params for api tests
-            | builderReferenceNumber | builderRegionReference | communityName                       | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
-            | BLD0001                | NC                     | mooComm UATDMH CRN241009_571 edt_67 | CRN241009_571                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP241009_451                   |
+            | builderReferenceNumber | builderRegionReference | communityName           | builderCommunityReferenceNumber | nonExistingBuilderCommunityRefNum | communityNameFixed         | closedCommunityName        | builderFloorplanReferenceNumber |
+            | BLD0001                | NC                     | SA TM-NCR CRN241009_571 | CRN241009_571                   | 2023000001                        | apiTest TanComm_2023033039 | apiTest TanComm_2023033039 | BFP241009_451                   |
         Given I am logged in to HDS as a Admin
 
 
@@ -23,8 +23,8 @@ Feature: HDS-APIs UAT-DMH Test Suite
         # Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
-            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240125_337                   | apiTest TanComm_2023033086 edt_96 |
+            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName           |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240125_337                   | SA TM-NCR CRN241009_571 |
         Then the lot api returns a response status 200
         # create a buyer -- basePrice is optional
         Given create a buyer on the lot and floorplan BRN with given attributes
@@ -60,8 +60,8 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     Then the floorplan api returns a response status 200
     #     # create a lot
     #     Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-    #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
-    #         | BLD0001       | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240125_337                   | apiTest TanComm_2023033086 edt_96 |
+    #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName  |
+    #         | BLD0001       | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240125_337                   | SA TM-NCR CRN241009_571 |
     #     Then the lot api returns a response status 200
     #     # create a buyer
     #     Given create a buyer on the lot and floorplan BRN with given attributes
@@ -258,8 +258,8 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     # Then the floorplan api returns a response status 200
     #     # # create a lot
     #     Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-    #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName                     |
-    #         | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | apiTest TanComm_2023033086 edt_96 |
+    #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName           |
+    #         | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | BFP20230420652                  | SA TM-NCR CRN241009_571 |
     #     Then the lot api returns a response status 200
     #     # create a buyer
     #     Given create a buyer on the lot and floorplan BRN with given attributes
