@@ -35,7 +35,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'Comm apitest' community dropdown list
+        When the buyer is searched using buyer_name
         Then Open the Buyer page to validate the details
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
@@ -71,7 +71,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     # Given I am logged in to HDS as a Admin
     #     Given HDS Home page is displayed
     #     When Buyers page link under Design Center Menu is clicked
-    #     When search the buyer using 'Comm apitest' community dropdown list
+    #     When the buyer is searched using buyer_name
     #     Then Open the Buyer page to validate the details
 
     ### "Precondition: new buyer who has no design or quote created
@@ -93,7 +93,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # Given I am logged in to HDS as a Admin
     # Given HDS Home page is displayed
     # When Buyers page link under Design Center Menu is clicked
-    # When search the buyer using 'Comm apitest' community dropdown list
+    # When search the buyer using the buyer_name
     # Then Open the Buyer page to validate the details
 
     # # # Create a buyer on a floorplan having multiple floorplan-BRN, expected: New buyer is created
@@ -132,7 +132,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     Given I am logged in to HDS as a Admin
     #     Given HDS Home page is displayed
     #     When Buyers page link under Design Center Menu is clicked
-    #     When search the buyer using 'Comm apitest' community dropdown list
+    #     When the buyer is searched using buyer_name
     #     Then Open the Buyer details page and floorplan BRN
 
     #When HDS QA site is opened
@@ -284,7 +284,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     Given I am logged in to HDS as a Admin
     #     Given HDS Home page is displayed
     #     When Buyers page link under Design Center Menu is clicked
-    #     When search the buyer using 'Comm apitest' community dropdown list
+    #     When the buyer is searched using buyer_name
     #     Then Open the Buyer page to validate the details
 
     @api @uatapi @buyer @buyerOnActiveLot @wip
@@ -423,7 +423,8 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Given I am logged in to HDS as a Admin
         Given HDS Home page is displayed
         When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'SADesign DMHapiCRN' community dropdown list
+        When the buyer is searched using buyer_name
+        # When search the buyer using 'SADesign DMHapiCRN' community dropdown list
         Then Open the Buyer page to validate the details
     # When open Flooring Design Scenario list page of the Buyer
     # Then click on Print Preliminary Quote button

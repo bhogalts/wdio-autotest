@@ -67,7 +67,8 @@ import {
   getTheWindowHandles,
   closeBrowser,
   doubleClickOnElement,
-  reloadPage
+  reloadPage,
+  consoleError
 
 } from "../helpers/customcommands";
 
@@ -79,6 +80,7 @@ const assert = require("assert");
 const CATALOG_DATA_FILE_NAME = "catalog";
 const EXTRA_WAIT_FOR_TIMEOUT = config.waitforTimeout;
 import data from "../../test/utility/appData";
+const robot = require("robotjs");
 
 class HomePage extends BasePage {
 
@@ -1566,7 +1568,11 @@ class HomePage extends BasePage {
   }
 
   async navigateToBuyerList() {
-    await waitAndClick(await this.buyersListPage, "Buyers");
+    try {
+      await waitAndClick(await this.buyersListPage, "Buyers");
+    } catch (error) {
+      consoleError(error)
+    }
   }
 
   async clcikingOnAreaTypesInSiteAdmin() {
@@ -2494,17 +2500,21 @@ class HomePage extends BasePage {
 
   async setCW_DE_EditorPage(dt) {
     let row = dt.hashes()
+    // await pauseBrowser(11111)
+    //await robot.mouseClick()
 
     await sendKeys(await homeLocators.subFloorRuleNameTxt, row[0].DesignExtraName + '_' + randomText(), "DesignExtraName");
-
     await pauseBrowser(2000)
+
     await (await homeLocators.unitPriceDropdown).click();
     await (await homeLocators.edgeTypeddTxt).click();
     await pauseBrowser(1000)
-    // await sendKeyStroke("Space"); // select first checkbox
-    // await sendKeyStroke("Enter"); // select first checkbox
+    // consoleLog("2506L: " + await getTheWindowHandles())
+    // // await (await homeLocators.unitPriceDropdown).click();
+    // await selectByTxt(await homeLocators.unitPriceDropdown, "SF", "sf")
+    // consoleLog("2511L: "+ await getTheWindowHandles())
 
-    await acceptTheAlert();
+    await acceptTheAlert("2523");
 
     await waitAndClick(await homeLocators.areaTypesChk1, "areaTypes Chekbox 1");
     await waitAndClick(await homeLocators.areaTypesChk2, "areaTypes Chekbox 2");
@@ -2540,6 +2550,7 @@ class HomePage extends BasePage {
     await sendKeys(await homeLocators.NSISellPriceTxt, row[0].NSISellPrice, "NSISellPriceTxt");
     await scrollIntoViewfn(await homeLocators.spacesCollapseDEChk)
     await waitAndClick(await homeLocators.spacesCollapseDEChk, "spaces DE Chekbox")
+
 
   }
 
@@ -4669,6 +4680,15 @@ class HomePage extends BasePage {
 
   }
 
+  async searchBuyer() {
+
+    if (await getSharedStore("buyerLastName")) {
+
+      await this.searchCommunity(await getSharedStore("buyerLastName"))
+
+    }
+  }
+
   async validateCommunityDetails() {
     const strComm = await getSharedStore("commTitleSmall")
     if (strComm)
@@ -4686,7 +4706,7 @@ class HomePage extends BasePage {
 
   async openBuyer() {
 
-    consoleLog("4510L buyerLastName: " + await getSharedStore("buyerLastName"))
+    consoleLog("hp 4510L buyerLastName: " + await getSharedStore("buyerLastName"))
 
     if (await getSharedStore("buyerLastName")) {
       const openButn = await getWebElement(await homeLocators.openSpecBtnElStr, await getSharedStore("buyerLastName"))
@@ -4695,7 +4715,7 @@ class HomePage extends BasePage {
       else
         consoleLog("openBuyer() Buyer Open-button not found")
     }
-    else if (await (await homeLocators.openButtonHyp).isDisplayed())  
+    else if (await (await homeLocators.openButtonHyp).isDisplayed())
       await waitAndClick(await homeLocators.openButtonHyp, 'open button')
 
     if (await getSharedStore("communityRefNum"))

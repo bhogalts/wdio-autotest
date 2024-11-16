@@ -62,7 +62,7 @@ Feature: HDS-APIs Integrations Test-Suite
     # ##Given I am logged in to HDS as a TollAdmin
     # Given HDS Home page is displayed
     # When Buyers page link under Design Center Menu is clicked
-    # When search the buyer using the buyer_name
+    # When the buyer is searched using buyer_name
     # Then Open the Buyer page to validate the details
     # Then validate buyer type on the buyer details page
 

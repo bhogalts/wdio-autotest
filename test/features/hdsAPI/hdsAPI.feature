@@ -992,7 +992,7 @@ Feature: HDS-APIs Test Suite
     #     Given I am logged in to HDS as a Admin
     #     Given HDS Home page is displayed
     #     When Buyers page link under Design Center Menu is clicked
-    #     When search the buyer using 'apitest' community dropdown list
+    #     When the buyer is searched using buyer_name
     #     Then Open the Buyer page to validate the details
 
     #     # step2- # Then Create a flooring design for the buyer
