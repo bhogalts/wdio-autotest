@@ -1,4 +1,3 @@
-@test
 Feature: HDS Buyer Reports Test Suite
 
 	Feature Description "This feature validates the Business Functionality the buyer Reports in HDS"
@@ -6,22 +5,9 @@ Feature: HDS Buyer Reports Test Suite
 	Background: Pre Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@reports @tier1 @101 @bvt @wip1
-	Scenario Outline: CR01_Check_Quote_Reports_Generated_For_Active_Designs_Option_Selections(3)
-		Given I am on Buyer list page for <Service_offering>
-		And a buyer <Buyer_Name> with <Community_Name> for <Service_offering> service is opened
-		And User navigates to the buyer's scenario options selector Page for <Service_offering> Service Offering
-		And User navigates to the Buyer report page for <Service_offering>
-		When The create quote button is clicked in the Buyer Report page for <Service_offering>
-		Then a quote should be successfully created for <Service_offering>
-		Examples:
-			| Service_offering  | Buyer_Name | Community_Name   |
-			| Flooring          | byr        | Westford 3s PH 2 |
-			| Lifestyle Options | byr        | Westford 3s PH 2 |
-			| Counter & Wall    | byr        | Westford 3s PH 2 |
-
-	@reports @102 @bvt
-	Scenario Outline: CR02_Check_CalcBreakDown_Report_For_An_Active_Design_In_Service_Offerings(2)
+	@reports @102 @bvt @wip1
+	Scenario Outline: CR02_Check_CalcBreakDown_Report_For_an_Active_Design_in_Flooring_and_CW
+		Given HDS Home page is displayed
 		Given I am on Buyer list page for <Service_offering>
 		And a buyer <Buyer_Name> with <Community_Name> for <Service_offering> service is opened
 		And User navigates to the buyer's scenario options selector Page for <Service_offering> Service Offering
@@ -97,3 +83,40 @@ Feature: HDS Buyer Reports Test Suite
 			| Service_offering      | Buyer_Name | Community_Name   |
 			| All Service Offerings | byr        | Westford 3s PH 2 |
 
+	@reports @tier1 @101 @bvt @wip1
+	Scenario Outline: CR01.1_Check_Quote_Reports_Generated_For_FL_Active_Designs
+		Given HDS Home page is displayed
+		Given I am on Buyer list page for <Service_offering>
+		And a buyer <Buyer_Name> with <Community_Name> for <Service_offering> service is opened
+		And User navigates to the buyer's scenario options selector Page for <Service_offering> Service Offering
+		And User navigates to the Buyer report page for <Service_offering>
+		When The create quote button is clicked in the Buyer Report page for <Service_offering>
+		Then a quote should be successfully created for <Service_offering>
+		Examples:
+			| Service_offering | Buyer_Name | Community_Name   |
+			| Flooring         | Spec       | Westford 3s PH 2 |
+
+	@reports @tier1 @101 @bvt @wip1
+	Scenario Outline: CR01.2_Check_Quote_Reports_Generated_For_LSO_Selections
+		Given HDS Home page is displayed
+		Given I am on Buyer list page for <Service_offering>
+		And a buyer <Buyer_Name> with <Community_Name> for <Service_offering> service is opened
+		And User navigates to the buyer's scenario options selector Page for <Service_offering> Service Offering
+		And User navigates to the Buyer report page for <Service_offering>
+		When The create quote button is clicked in the Buyer Report page for <Service_offering>
+		Then a quote should be successfully created for <Service_offering>
+		Examples:
+			| Service_offering  | Buyer_Name | Community_Name   |
+			| Lifestyle Options | Spec       | Westford 3s PH 2 |
+
+	@reports @tier1 @101 @bvt @wip1
+	Scenario Outline: CR01.3_Check_Quote_Reports_Generated_For_CW_Active_Designs
+		Given I am on Buyer list page for <Service_offering>
+		And a buyer <Buyer_Name> with <Community_Name> for <Service_offering> service is opened
+		And User navigates to the buyer's scenario options selector Page for <Service_offering> Service Offering
+		And User navigates to the Buyer report page for <Service_offering>
+		When The create quote button is clicked in the Buyer Report page for <Service_offering>
+		Then a quote should be successfully created for <Service_offering>
+		Examples:
+			| Service_offering | Buyer_Name | Community_Name   |
+			| Counter & Wall   | Spec       | Westford 3s PH 2 |

@@ -122,11 +122,10 @@ Feature: HDS Design_Center_I Test-Suite
 			| Buyer_Status | Community_Name   |
 			| Pending      | Westford 3s PH 2 |
 
-
 	#Buyers - Open - View Quote (flooring)
 	#Buyers - Open - View Quote (CW)
 	#Buyers - Open - View Quote (LSO)
-	@tc:2143 @clickthrough @designCenter @wip
+	@tc:2143 @clickthrough @designCenter @wip1
 	Scenario Outline: DC_I_13.1_Verify_DC_BuyerInfo_ViewQuote_For_Flooring_Service_Offerings
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -137,7 +136,7 @@ Feature: HDS Design_Center_I Test-Suite
 			| Service_Offering | Buyer_Status | Community_Name   |
 			| Flooring         | Pending      | Westford 3s PH 2 |
 
-	@tc:2143 @clickthrough @designCenter @wip
+	@tc:2143 @clickthrough @designCenter @wip1
 	Scenario Outline: DC_I_13.2_Verify_DC_BuyerInfo_ViewQuote_For_CW_Service_Offerings
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -160,7 +159,7 @@ Feature: HDS Design_Center_I Test-Suite
 			| Lifestyle Options | Pending      | Westford 3s PH 2 |
 
 	@tc:2144 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_I_14_Verify_DC_Buyers_Open_viewQuote_flooring_Tracer_Diagram_Link
+	Scenario Outline: DC_I_14_Verify_DC_Buyers_ViewQuote_page_to_Open_Flooring_Tracer_Diagram_Link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
@@ -173,7 +172,7 @@ Feature: HDS Design_Center_I Test-Suite
 
 
 	@tc:2168 @clickthrough @bvt @designCenter @wip1
-	Scenario Outline: DC_I_15_Verify_DC_Buyers_Open_ServiceOffering(3)_ViewQtHistory_View_Link
+	Scenario Outline: DC_I_15_Verify_DC_Buyers_Open_All_ServiceOfferings(3)_ViewQuoteHistory_Link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
@@ -190,7 +189,7 @@ Feature: HDS Design_Center_I Test-Suite
 	# #  Buyers - Open - CW
 	# #  Buyers - Open - Lifestyle Options
 	@tc:2146 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_I_16_Verify_DC_Buyers_Open_ServiceOffering(3)_Page
+	Scenario Outline: DC_I_16_Verify_DC_Buyers_Open_all_ServiceOfferings(3)_Pages
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>

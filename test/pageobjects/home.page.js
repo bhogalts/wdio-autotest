@@ -3324,6 +3324,9 @@ class HomePage extends BasePage {
         " view quote button for Lifestyle options"
       );
     }
+    await pauseBrowser()
+    await waitForDisappear(await homeLocators.LoadingGif, "processing")
+
   }
 
   async clickingOnFirstTracerDiagram() {
