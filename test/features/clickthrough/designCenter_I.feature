@@ -84,7 +84,7 @@ Feature: HDS Design_Center_I Test-Suite
 			| Buyer_Status | Community_Name   |
 			| Pending      | Westford 3s PH 2 |
 
-	@tc:2140 @clickthrough @designCenter
+	@tc:2140 @clickthrough @designCenter @wip
 	Scenario Outline: DC_I_10_Verify_DC_Buyers_Info_Page_Estimate_Monthly_Payment_button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -96,7 +96,7 @@ Feature: HDS Design_Center_I Test-Suite
 			| Pending      | Westford 3s PH 2 |
 
 
-	@tc:2141 @clickthrough @bvt @designCenter
+	@tc:2141 @clickthrough @bvt @designCenter @wip
 	Scenario Outline: DC_I_11_Verify_DC_Buyers_Info_Page_Additional_Buyer_info_Button
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -126,8 +126,30 @@ Feature: HDS Design_Center_I Test-Suite
 	#Buyers - Open - View Quote (flooring)
 	#Buyers - Open - View Quote (CW)
 	#Buyers - Open - View Quote (LSO)
-	@tc:2143 @clickthrough @designCenter @wip1
-	Scenario Outline: DC_I_13_Verify_DC_BuyerInfo_ViewQuote_For_Service_Offerings(3)
+	@tc:2143 @clickthrough @designCenter @wip
+	Scenario Outline: DC_I_13.1_Verify_DC_BuyerInfo_ViewQuote_For_Flooring_Service_Offerings
+		# Given HDS Home page is displayed
+		Given Buyers page link under Design Center Menu is clicked
+		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
+		And the view Quote Button is clicked for <Service_Offering> service offering in the buyer info page
+		Then The Buyers Report page is loaded for <Service_Offering>
+		Examples:
+			| Service_Offering | Buyer_Status | Community_Name   |
+			| Flooring         | Pending      | Westford 3s PH 2 |
+
+	@tc:2143 @clickthrough @designCenter @wip
+	Scenario Outline: DC_I_13.2_Verify_DC_BuyerInfo_ViewQuote_For_CW_Service_Offerings
+		# Given HDS Home page is displayed
+		Given Buyers page link under Design Center Menu is clicked
+		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
+		And the view Quote Button is clicked for <Service_Offering> service offering in the buyer info page
+		Then The Buyers Report page is loaded for <Service_Offering>
+		Examples:
+			| Service_Offering | Buyer_Status | Community_Name   |
+			| Counter & Wall   | Pending      | Westford 3s PH 2 |
+
+	@tc:2143 @clickthrough @designCenter @wip
+	Scenario Outline: DC_I_13.3_Verify_DC_BuyerInfo_ViewQuote_For_LSO_Service_Offerings
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
@@ -135,11 +157,9 @@ Feature: HDS Design_Center_I Test-Suite
 		Then The Buyers Report page is loaded for <Service_Offering>
 		Examples:
 			| Service_Offering  | Buyer_Status | Community_Name   |
-			| Flooring          | Pending      | Westford 3s PH 2 |
-			| Counter & Wall    | Pending      | Westford 3s PH 2 |
 			| Lifestyle Options | Pending      | Westford 3s PH 2 |
 
-	@tc:2144 @clickthrough @bvt @designCenter 
+	@tc:2144 @clickthrough @bvt @designCenter
 	Scenario Outline: DC_I_14_Verify_DC_Buyers_Open_viewQuote_flooring_Tracer_Diagram_Link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked

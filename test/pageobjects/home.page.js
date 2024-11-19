@@ -3279,7 +3279,10 @@ class HomePage extends BasePage {
     await (await this.monthlyPaymentButton).scrollIntoView();
     await waitAndClick(await this.monthlyPaymentButton, "monthly payment button");
 
-    //  await switchToNewWindow("/dc__loan_values.aspx");
+    await switchToNextWindowArray();
+    await switchToParentWindow()
+
+    //await switchToNewWindow("/dc__loan_values.aspx");
 
   }
 

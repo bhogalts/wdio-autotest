@@ -176,7 +176,7 @@ Then(/^A grout product and products for all required takeOffs are added and save
   await homePage.addgroutandProduct(dt)
 })
 
-Then(/^the alert appears and (.+) the alert for (.+)$/, async (act) => {
+Then(/^the alert appears and (.+) the alert for (.+)$/, async (act, src) => {
   await homePage.alertAction(act)
 })
 Then(/^the alert appears and (.+) alert in (.+)$/, async (act, service) => {
