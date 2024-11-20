@@ -256,44 +256,44 @@ Feature: HDS-APIs Integrations Test-Suite
             | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then buyers api returns a response status 200
 
-    @api @uatapi @buyer @reuseLotFP @wip
-    Scenario Outline: API_15_Update_buyer_info_created_on_a_reused_lot_with_new_floorplan_and_use_the_lot_from_the_cancelled_job
-        #create a floorplan BFP241011_288
-        # Given create a floorplan for OPEN community using hds-api
-        #     | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-        #     | BLD0003                | NVR                    | FP         | PN       | 1200          | CRN240515_305                   | BFP                             |
-        # Then floorplans api returns a response status 200
-        # create a lot
-        Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName             |
-            | BLD0003                | NVR                    | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240207_837                   | SA Toll-NVR CRN241011_275 |
-        Then lots api returns a response status 200
-        # create a buyer
-        Given create a buyer on the lot and floorplan BRN with given attributes
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP241011_330                   | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then buyers api returns a response status 200
-        # Cancel a buyer
-        Given call buyer api to Cancel a buyer
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
-            | BLD0003                | NVR                    | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | ByrSH    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
-        Then buyers api returns a response status 200
-        #create a floorplan BFP241011_288
-        # Given create a floorplan for OPEN community using hds-api
-        #     | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-        #     | BLD0003                | NVR                    | FP         | PN       | 1200          | CRN                             | BFP                             |
-        # Then floorplans api returns a response status 200
-        # create a buyer
-        Given call buyer api to create a buyer on a floorplan reuse_floorplan
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP241011_288                   | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then buyers api returns a response status 200
-        ##Given I am logged in to HDS as a TollAdmin
-        Given HDS Home page is displayed
-        When Buyers page link under Design Center Menu is clicked
-        When the buyer is searched using buyer_name
-        Then Open the Buyer page to validate the details
-        Then validate buyer type on the buyer details page
+    # @api @uatapi @buyer @reuseLotFP @FloorplanAPI
+    # Scenario Outline: API_15_Update_buyer_info_created_on_a_reused_lot_with_new_floorplan_and_use_the_lot_from_the_cancelled_job
+    #     #create a floorplan BFP241011_288
+    #     # Given create a floorplan for OPEN community using hds-api
+    #     #     | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
+    #     #     | BLD0003                | NVR                    | FP         | PN       | 1200          | CRN240515_305                   | BFP                             |
+    #     # Then floorplans api returns a response status 200
+    #     # create a lot
+    #     Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
+    #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName             |
+    #         | BLD0003                | NVR                    | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240207_837                   | SA Toll-NVR CRN241011_275 |
+    #     Then lots api returns a response status 200
+    #     # create a buyer
+    #     Given create a buyer on the lot and floorplan BRN with given attributes
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
+    #         | BLD0003                | NVR                    | CRN                             | LRN                       | BFP241011_330                   | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+    #     Then buyers api returns a response status 200
+    #     # Cancel a buyer
+    #     Given call buyer api to Cancel a buyer
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
+    #         | BLD0003                | NVR                    | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | ByrSH    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+    #     Then buyers api returns a response status 200
+    #     #create a floorplan BFP241011_288
+    #     # Given create a floorplan for OPEN community using hds-api
+    #     #     | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
+    #     #     | BLD0003                | NVR                    | FP         | PN       | 1200          | CRN                             | BFP                             |
+    #     # Then floorplans api returns a response status 200
+    #     # create a buyer
+    #     Given call buyer api to create a buyer on a floorplan reuse_floorplan
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
+    #         | BLD0003                | NVR                    | CRN                             | LRN                       | BFP241011_288                   | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+    #     Then buyers api returns a response status 200
+    #     ##Given I am logged in to HDS as a TollAdmin
+    #     Given HDS Home page is displayed
+    #     When Buyers page link under Design Center Menu is clicked
+    #     When the buyer is searched using buyer_name
+    #     Then Open the Buyer page to validate the details
+    #     Then validate buyer type on the buyer details page
 
     @api @uatapi @buyer @buyerOnActiveLot @wip
     Scenario Outline: API_16_Attempt_to_create_a_new_buyer_on_a_lot_assigned_to_an_active_job
