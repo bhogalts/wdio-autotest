@@ -1809,9 +1809,8 @@ class AxiosAPI {
             callConfig
          )
          const resTime = Date.now() - startTime;
-         consoleError(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data))
-         // consoleError(url + " api | response: " + stringify(response))
-
+         // consoleError(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data))
+        
          if (response.status == 200) {
             await this.assertResponse(response, resTime)
             await setSharedStore("apiResponseStatus", response.status);
@@ -1822,11 +1821,11 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleError("error.res: " + stringify(error.response.data))
-         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
+         consoleError("error.res: " + stringify(error.response))
+         await markAPITestFailed(url + " API response: " + stringify(error))
          await setSharedStore("apiResponseStatus", error.status);
 
-         throw new Error(stringify(error.response))
+         throw new Error(stringify(error))
       }
    }
 

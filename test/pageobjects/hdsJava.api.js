@@ -542,7 +542,7 @@ class Axiosj_API {
          if (response.status == 200) {
 
             await this.assertResponse(response, resTime)
-            await markAPITestPassed(url + " api response data" +  JSON.stringify(response.data))
+            await markAPITestPassed(url + " api response data" + JSON.stringify(response.data))
          }
       }
 
@@ -1315,7 +1315,7 @@ class Axiosj_API {
       }
 
       catch (error) {
-         consoleError(url + " res: " + error.response)
+         consoleError(url + " res: " + stringify(error.response))
 
          error = JSON.parse(JSON.stringify(error))
 
@@ -1335,7 +1335,6 @@ class Axiosj_API {
    async getCommunity(url = 'community', commGrid) {
       // # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}} 
 
-
       try {
          const startTime = Date.now();
          consoleLog(url + " api")
@@ -1345,6 +1344,7 @@ class Axiosj_API {
                Authorization: await this.getauthorizeToken()
             }
          })
+         
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {

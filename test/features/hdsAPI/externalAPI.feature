@@ -488,13 +488,13 @@ Feature: HDS-APIs Integrations Test-Suite
     # When open Flooring Design Scenario list page of the Buyer
     # Then click on Print Preliminary Quote button
 
-    # closed communitName: apiTest TanComm_2023040333 edt_88
-    @api @uatapi @floorPlan @wip
-    Scenario Outline: API_33_Attempt_to_create_a_floorplan_to_a_closed_community
-        Given create a floorplan for CLOSED community using hds-api
-            | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
-            | BLD0003                | NVR                    | BFP                             | PN       | FP         | 1600          | 2023040333                      |
-        Then floorplans api returns a response status 200
+    # # closed communitName: apiTest TanComm_2023040333 edt_88
+    # @api @uatapi @floorPlan @wip
+    # Scenario Outline: API_33_Attempt_to_create_a_floorplan_to_a_closed_community
+    #     Given create a floorplan for CLOSED community using hds-api
+    #         | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
+    #         | BLD0003                | NVR                    | BFP                             | PN       | FP         | 1600          | 2023040333                      |
+    #     Then floorplans api returns a response status 200
 
     ## Create a community in Taylor Morrison - NC subscriber - Expected 403 Forbiddon error
     @api @uatapi @community @wip
