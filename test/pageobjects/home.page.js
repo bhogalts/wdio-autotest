@@ -4712,16 +4712,15 @@ class HomePage extends BasePage {
 
   async openBuyer() {
 
-    consoleLog("hp 4510L buyerLastName: " + await getSharedStore("buyerLastName"))
+    consoleLog("hp 4510L buyerLastName: " + await getSharedStore("buyerLastName") + " | communityRefNum: " + await getSharedStore("communityRefNum"))
 
     if (await getSharedStore("buyerLastName")) {
-      const openButn = await getWebElement(await homeLocators.openSpecBtnElStr, await getSharedStore("buyerLastName"))
+      const openButn = await getWebElement(await homeLocators.openSpecBtnElStr, (await getSharedStore("buyerLastName")).substring(0, 21))
       if (await (await openButn).isDisplayed())
         await waitAndClick(await openButn, 'open button')
       else
         consoleLog("openBuyer() Buyer Open-button not found")
-    }
-    else if (await (await homeLocators.openButtonHyp).isDisplayed())
+    } else if (await (await homeLocators.openButtonHyp).isDisplayed())
       await waitAndClick(await homeLocators.openButtonHyp, 'open button')
 
     if (await getSharedStore("communityRefNum"))
