@@ -900,7 +900,7 @@ When(/^Create Quote button is clicked in Options List page$/, async function () 
     await HomePage.clickLSOCreateQuoteBtn();
 })
 
-Then(/^'create Quote alert message for lifestyle options' disappears on Option Selection page$/, async function () {
+Then(/^'create Quote alert message for lifestyle options' disappears on Option Selecton page$/, async function () {
     await HomePage.validateLSQuoteMessageDisaapeared();
 })
 

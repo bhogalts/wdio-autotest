@@ -1,6 +1,7 @@
-const { When, Then } = require("@cucumber/cucumber");
-const { pauseBrowser, waitForFileToDownload } = require("../helpers/customcommands");
-const { default: quotePage } = require("../pageobjects/quote.page");
+import { When, Then } from "@cucumber/cucumber";
+// import { waitForFileToDownload } from "../helpers/customcommands.js"
+import quotePage from "../pageobjects/quote.page.js";
+
 const Flooring_Design_FileName = 'CalculatorBreakdown(Flooring Design_321668).xlsx';
 const WallTile_FileName = 'CalculatorBreakdownWall(Wall Tile Design_93178).xlsx';
 

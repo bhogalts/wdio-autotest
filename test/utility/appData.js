@@ -1,6 +1,5 @@
-import { consoleLog } from '../helpers/customcommands';
-
-const data = require('../data/appCredentials.json');
+import { consoleLog } from '../helpers/customcommands.js';
+import  data from '../data/appCredentials.json';
 
 export default class appData {
 
@@ -25,7 +24,7 @@ export default class appData {
         //return process.env.ENV = "UAT" // TollBros integration
         //return process.env.ENV = "STAGING"
 
-        //return process.env.ENV = "HDSJAVADEV" // v1
+         //return process.env.ENV = "HDSJAVADEV" // v1
         //return process.env.ENV = "HDSJAVAV2DEV"  // v2
         // return process.env.ENV = "HDSJAVAUAT"
 

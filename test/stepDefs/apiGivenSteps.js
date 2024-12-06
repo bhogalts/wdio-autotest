@@ -1,7 +1,7 @@
 import { Given } from "@cucumber/cucumber";
-import { markAPITestPassed, consoleLog } from "../helpers/customcommands";
-import apiPage from "../pageobjects/hds.api";
-import jApiPage from "../pageobjects/hdsJava.api"
+import { markAPITestPassed, consoleLog } from "../helpers/customcommands.js";
+import apiPage from "../pageobjects/hds.api.js";
+import jApiPage from "../pageobjects/hdsJava.api.js"
 
 //let jsonData = require('../data/api/getToken.json')
 

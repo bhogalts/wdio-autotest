@@ -1,20 +1,18 @@
 import {
     getTextOfElement,
-    isElmDisplayed,
     markTestFailed,
     markTestPassed,
-    pauseBrowser,
     selectByTxt,
     waitAndClick,
-} from "../helpers/customcommands";
+} from "../helpers/customcommands.js";
 //import FindFiles from 'file-regex'
-import quotePage from "./quote.page";
-import homeLocators from "../locators/home.locators";
-import { config } from "../../wdio.conf";
-const { default: BasePage } = require("./base.page");
+import quotePage from "./quote.page.js";
+import homeLocators from "../locators/home.locators.js";
+import { config } from "../../wdio.conf.js";
+import {BasePage } from "./base.page.js";
 
-const DirName = './Reports/downloads'
-const FLOORING_QUOTE_FILE_NAME = 'CalculatorBreakdown(Job_163401).xlsx'
+//const DirName = './Reports/downloads'
+//const FLOORING_QUOTE_FILE_NAME = 'CalculatorBreakdown(Job_163401).xlsx'
 
 class ReportsPage extends BasePage {
 

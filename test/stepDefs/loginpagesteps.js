@@ -1,6 +1,6 @@
 import { Given, When } from "@cucumber/cucumber";
-import LoginPage from '../pageobjects/login.page'
-import { consoleError } from "../helpers/customcommands";
+import LoginPage from '../pageobjects/login.page.js'
+import { consoleError } from "../helpers/customcommands.js";
 
 Given(/^I am logged into HDS as a Administrator (.+)$/, async function (username) {
     await LoginPage.open();

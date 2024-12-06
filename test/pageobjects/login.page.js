@@ -1,5 +1,6 @@
-import { selectByTxt, sendKeys, waitAndClick, isElmDisplayed, closeBrowser, markTestFailed, consoleError, consoleLog, urlContainStr } from "../helpers/customcommands";
-import BasePage from "./base.page";
+import { selectByTxt, sendKeys, waitAndClick, isElmDisplayed, closeBrowser, markTestFailed, consoleError, consoleLog, urlContainStr } from "../helpers/customcommands.js";
+import BasePage from "./base.page.js";
+
 let CREDENTIALS_FILE_NAME = 'credentials';
 
 class LoginPage extends BasePage {

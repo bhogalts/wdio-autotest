@@ -1,5 +1,5 @@
-const { When, Then } = require("@cucumber/cucumber");
-const { default: manageusersPage } = require("../pageobjects/manageusers.page");
+import { When, Then } from "@cucumber/cucumber";
+import manageusersPage from "../pageobjects/manageusers.page.js";
 
 When(/^the New button is clicked in the Manage Users list page$/, async function () {
   await manageusersPage.clickNewUser();
@@ -8,7 +8,6 @@ When(/^the New button is clicked in the Manage Users list page$/, async function
 Then(/^the User editor page is loaded$/, async function () {
   await manageusersPage.validateUserEditorPageIsloaded();
 });
-
 
 Then(/^Click Link to ERP button - ERP Designer Search Modal opens$/, async function () {
   await manageusersPage.clickLinktoERPbutton()
@@ -49,15 +48,13 @@ Then(/^lists of Erp Designer for Next Page displayed$/, async function () {
 
 When(/^the Open button is clicked for the first user listed in the Manage users list page$/, async function () {
   await manageusersPage.clickFirstRecordFromManageUsers();
-}
-);
+});
 
 When(/^the Next Page button is clicked in the Manage Users list page$/, async function () {
   //await manageusersPage.validateERPSearchPageIsloaded();
   await manageusersPage.clickNextPageButton();
   await manageusersPage.validateNextButton();
-}
-);
+});
 
 When(/^the back button clicked$/, async function () {
   //manageusersPage.backButton();

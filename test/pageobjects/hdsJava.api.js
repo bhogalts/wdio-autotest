@@ -1,17 +1,22 @@
-import { config } from '../../wdio.conf';
-import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectToContainText, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import { config } from '../../wdio.conf.js';
+import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customcommands.js';
 import authJConfig from '../data/api/hdsJ_API.json';
 import authConfigJv2 from '../data/api/hdsJavaAPIv2.json';
-import data from "../../test/utility/appData";
+import data from "../../test/utility/appData.js";
 
-const axios = require('axios')
-const fs = require('fs')
-const path = require('path')
+import axios from 'axios';
+import { stringify } from 'flatted';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import jwt from 'jsonwebtoken';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// let jsonDoc = path.join(__dirname, '../data/api/hdsJavaAPIv2.json');
 
 const envUrl = new data().getUrl()
-
-const jwt = require('jsonwebtoken');
-const { stringify } = require('flatted');
 
 ////AXIOS GLOBALS
 axios.defaults.headers.common['Content-Type'] = 'application/json'
@@ -1315,7 +1320,7 @@ class Axiosj_API {
       }
 
       catch (error) {
-         consoleError(url + " res: " + stringify(error.response))
+         consoleError(url + " res: " + error.response)
 
          error = JSON.parse(JSON.stringify(error))
 
@@ -1335,6 +1340,7 @@ class Axiosj_API {
    async getCommunity(url = 'community', commGrid) {
       // # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}} 
 
+
       try {
          const startTime = Date.now();
          consoleLog(url + " api")
@@ -1344,7 +1350,6 @@ class Axiosj_API {
                Authorization: await this.getauthorizeToken()
             }
          })
-         
          const resTime = Date.now() - startTime;
 
          if (response.status == 200) {

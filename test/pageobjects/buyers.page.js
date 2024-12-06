@@ -1,5 +1,5 @@
-const { waitAndClick, sendKeys, waitForDisappear, selectByTxt, pauseBrowser } = require("../helpers/customcommands");
-const { default: BasePage } = require("./base.page");
+import { waitAndClick, sendKeys, waitForDisappear, selectByTxt, pauseBrowser } from "../helpers/customcommands.js"
+import { BasePage } from "./base.page.js";
 
 
 class BuyersPage extends BasePage {

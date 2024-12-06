@@ -1,20 +1,21 @@
-const {
-  waitAndClick,
+import
+  { waitAndClick,
   expectToHaveTitle,
   expectToBeDisplayed,
   expectToHaveUrlContaining,
   pauseBrowser,
-
   assertEquals,
   getTextOfElement,
   isElmDisplayed,
   scrollIntoViewfn,
-  moveToElm,
-} = require("../helpers/customcommands");
-const { default: BasePage } = require("./base.page");
+  moveToElm } from "../helpers/customcommands.js";
+
+import BasePage from "./base.page.js"
+
 const USER_EDITOR_PAGE_TITLE = "User Editor - HDS";
 
 class ManagerUserPage extends BasePage {
+
   get newUserBtn() {
     return $('//a[text()=" New"]');
   }

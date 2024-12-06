@@ -1,13 +1,12 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, isChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName, expectToBeGreaterThanZero, randomText, dismissTheAlert } from "../helpers/customcommands";
-import { default as commLocators } from "../locators/community.locators";
-import homeLocators from "../locators/home.locators";
-import BasePage from "./base.page";
-const { config } = require('../../wdio.conf');
-const robot = require("robotjs");
-const path = require('path')
-const fs = require('fs')
-const pdf = require('pdf-parse');
-
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, elmIsChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName, expectToBeGreaterThanZero } from "../helpers/customcommands.js";
+import { default as commLocators } from "../locators/community.locators.js";
+import homeLocators from "../locators/home.locators.js";
+import BasePage from "./base.page.js";
+import { config } from '../../wdio.conf.js';
+import robot from 'robotjs';
+import path from 'path';
+import fs from 'fs';
+import pdf from 'pdf-parse';
 
 class CommunityMgmt extends BasePage {
 
@@ -859,7 +858,7 @@ class CommunityMgmt extends BasePage {
     }
 
     async isCommStatusChecked() {
-        await isChecked(await this.commStatusChkbox, "Community status");
+        await elmIsChecked(await this.commStatusChkbox, "Community status");
     }
 
     async uncheckOpenCommunity(comm = "copyutility") {
@@ -891,7 +890,7 @@ class CommunityMgmt extends BasePage {
     }
 
     async isWHCEfficiencySelect() {
-        await isChecked(await this.WHCEfficiencyRdBtn, "WHCEfficiencyRadio btn yes");
+        await elmIsChecked(await this.WHCEfficiencyRdBtn, "WHCEfficiencyRadio btn yes");
     }
 
     async saveCommunity() {

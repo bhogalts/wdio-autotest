@@ -1,6 +1,5 @@
-const { waitAndClick, pauseBrowser } = require("../helpers/customcommands");
-const { default: BasePage } = require("./base.page");
-
+import { waitAndClick, pauseBrowser } from '../helpers/customcommands.js';
+import BasePage from './base.page.js';
 
 class DesignerPage extends BasePage {
 

@@ -1,9 +1,11 @@
-import homeLocators from '../locators/home.locators';
+// import homeLocators from '../locators/home.locators';
+import  BasePage from "./base.page.js";
+import fs from 'fs'
+// const allureReporter = require('@wdio/allure-reporter').default
+import allureReporter from '@wdio/allure-reporter'
 
-const fs = require('fs')
-const allureReporter = require('@wdio/allure-reporter').default
-const { waitAndClick, waitUntilElementIsDisplayed, pauseBrowser, waitForDisappear, switchBackParentWindow, sendKeyStroke, waitForDisplay, getTheWindowHandles, consoleLog, consoleError, switchToParentNoClosing, switchToIframe } = require("../helpers/customcommands");
-const { default: BasePage } = require("./base.page");
+import { waitAndClick, waitUntilElementIsDisplayed, pauseBrowser, waitForDisappear, getTheWindowHandles, consoleLog, consoleError, switchToIframe } from "../helpers/customcommands.js";
+
 
 class QuotePage extends BasePage {
     get createQuoteBtn() { return $('//input[@value="Create Quote"]') }
@@ -31,7 +33,6 @@ class QuotePage extends BasePage {
         } catch (error) {
             consoleError(error)
         }
-
     }
 
     async validateQuoteIsCreated(svcOffering) {
@@ -71,7 +72,7 @@ class QuotePage extends BasePage {
         await waitAndClick(await this.downloadBreakdownReportWallTile, "Download Breakdown report Wall Tile")
     }
 
-    async validateDownloadedFilesFor(expectedFileName) {
+ async validateDownloadedFilesFor(expectedFileName) {
         await pauseBrowser(6000);
         fs.readdirSync('./Reports/downloads/').forEach(file => {
             if (file.includes(expectedFileName)) {

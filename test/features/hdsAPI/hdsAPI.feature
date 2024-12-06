@@ -526,7 +526,7 @@ Feature: HDS-APIs Test Suite
         Then LS option details are visible on Option Selector page
         When Create Quote button is clicked in Options List page
         Then a quote should be successfully created for Lifestyle Options
-        Then 'create Quote alert message for lifestyle options' disappears on Option Selection page
+        Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
 
     # # "1. Use above buyer
     # # 2. Run the endpoint with updated cost and quantity for the exiting option
@@ -550,7 +550,7 @@ Feature: HDS-APIs Test Suite
         Then LS option details are visible on Option Selector page
         When Create Quote button is clicked in Options List page
         Then a quote should be successfully created for Lifestyle Options
-        Then 'create Quote alert message for lifestyle options' disappears on Option Selection page
+        Then 'create Quote alert message for lifestyle options' disappears on Option Selecton page
 
 
     ##Quote/statusupdate

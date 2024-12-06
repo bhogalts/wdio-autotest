@@ -1,15 +1,18 @@
 import { config } from '../../wdio.conf';
 import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeFalse, expectToBeTrue, expectToContainTextFF, expectToNotToContainTextF, getDateCurrent, getDateTimeTZ, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
-const axios = require('axios')
-const fs = require('fs')
-const path = require('path')
+import axios from 'axios';
+import { stringify } from 'flatted';
+import fs from 'fs';
+import path from 'path';
 import authConfig from '../data/api/hdsAPI.json';
 import extAuthConfig from '../data/api/hdsExtAPI.json';
 import dmhUATAuthConfig from '../data/api/dmhUATAPI.json';
-const { stringify } = require('flatted');
+import data from "../../test/utility/appData.js";
+import { fileURLToPath } from 'url';
 
-import data from "../../test/utility/appData";
-//import { error, log } from 'console';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 
 const envUrl = new data().getUrl()
 
@@ -831,7 +834,6 @@ class AxiosAPI {
          await this.newLot(url, builderReferenceNumber, rows, builderCommunityReferenceNumber, lotNumber, street, builderLotReferenceNumber, lotBRN);
 
       } catch (error) {
-
          //consoleError("(error.res.data): " + JSON.stringify(error.data))
          consoleError("error: " + stringify(error.response))
          await markAPITestFailed(url + " api response: " + error.response.status + " - " + JSON.stringify(error.response.data.message) + " - " + JSON.stringify(error.data))
@@ -1809,8 +1811,9 @@ class AxiosAPI {
             callConfig
          )
          const resTime = Date.now() - startTime;
-         // consoleError(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data))
-        
+         consoleError(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data))
+         // consoleError(url + " api | response: " + stringify(response))
+
          if (response.status == 200) {
             await this.assertResponse(response, resTime)
             await setSharedStore("apiResponseStatus", response.status);
@@ -1821,11 +1824,11 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleError("error.res: " + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + stringify(error))
+         consoleError("error.res: " + stringify(error.response.data))
+         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
          await setSharedStore("apiResponseStatus", error.status);
 
-         throw new Error(stringify(error))
+         throw new Error(stringify(error.response))
       }
    }
 

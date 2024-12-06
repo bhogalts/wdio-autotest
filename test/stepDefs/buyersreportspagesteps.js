@@ -1,6 +1,5 @@
-const { Given, When, Then } = require("@cucumber/cucumber");
-
-const { default: buyersReportsPage } = require("../pageobjects/buyers.reports.page");
+import { Given, When, Then } from "@cucumber/cucumber";
+import buyersReportsPage from "../pageobjects/buyers.reports.page.js";
 
 Given(/^User navigates to the report configuration page for Preliminary Design summary report$/, async function () {
     await buyersReportsPage.navigateToPreliminaryDesignSummaryBuyer()

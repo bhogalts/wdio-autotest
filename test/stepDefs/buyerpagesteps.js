@@ -1,6 +1,7 @@
-const { Given } = require("@cucumber/cucumber");
-const { default: buyersPage } = require("../pageobjects/buyers.page");
-const { default: homePage } = require("../pageobjects/home.page");
+import { Given } from "@cucumber/cucumber";
+import buyersPage from '../pageobjects/buyers.page.js';
+import homePage from '../pageobjects/home.page.js';
+
 
 Given(/^I am on Buyer list page$/, async function () {
     await homePage.navigateToBuyerList();

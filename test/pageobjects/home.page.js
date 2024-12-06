@@ -67,20 +67,19 @@ import {
   getTheWindowHandles,
   closeBrowser,
   doubleClickOnElement,
-  reloadPage,
   consoleError
 
-} from "../helpers/customcommands";
+} from "../helpers/customcommands.js";
 
-import commLocator from "../locators/community.locators";
-import { default as homeLocators } from "../locators/home.locators";
-import { default as BasePage } from "./base.page";
-const allureReporter = require("@wdio/allure-reporter").default;
-const assert = require("assert");
+import commLocator from "../locators/community.locators.js";
+import homeLocators from "../locators/home.locators.js";
+import BasePage from "./base.page.js";
+import allureReporter from "@wdio/allure-reporter";
+import assert from "assert";
+import data from "../../test/utility/appData.js";
+
 const CATALOG_DATA_FILE_NAME = "catalog";
 const EXTRA_WAIT_FOR_TIMEOUT = config.waitforTimeout;
-import data from "../../test/utility/appData";
-const robot = require("robotjs");
 
 class HomePage extends BasePage {
 
@@ -4712,15 +4711,15 @@ class HomePage extends BasePage {
 
   async openBuyer() {
 
-    consoleLog("hp 4510L buyerLastName: " + await getSharedStore("buyerLastName") + " | communityRefNum: " + await getSharedStore("communityRefNum"))
+    consoleLog("hp 4510L buyerLastName: " + await getSharedStore("buyerLastName"))
 
     if (await getSharedStore("buyerLastName")) {
-      const openButn = await getWebElement(await homeLocators.openSpecBtnElStr, (await getSharedStore("buyerLastName")).substring(0, 21))
+      const openButn = await getWebElement(await homeLocators.openSpecBtnElStr, await getSharedStore("buyerLastName"))
       if (await (await openButn).isDisplayed())
         await waitAndClick(await openButn, 'open button')
       else
         consoleLog("openBuyer() Buyer Open-button not found")
-    } else if (await (await homeLocators.openButtonHyp).isDisplayed())
+    }    else if (await (await homeLocators.openButtonHyp).isDisplayed())
       await waitAndClick(await homeLocators.openButtonHyp, 'open button')
 
     if (await getSharedStore("communityRefNum"))
