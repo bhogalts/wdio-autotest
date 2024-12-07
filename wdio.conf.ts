@@ -3,19 +3,17 @@ import fs from 'fs';
 import fsextra from 'fs-extra';
 import path from 'path';
 
-import data from "./test/utility/appData"
+// import data from "./test/utility/appData.js"
 import * as custCommands from './test/helpers/customcommands.js'
 
 
-let baseUrl = 'https://qa.homedesignsystems.com/';
-let v2apiEndPoint = 'https://HDSAPI-QA.interiorlogicgroup.com/hds/api/v2/';
+const baseUrl = 'https://qa.homedesignsystems.com/';
+// const v2apiEndPoint = 'https://HDSAPI-QA.interiorlogicgroup.com/hds/api/v2/';
 
-const appUrl = new data().getUrl()
+// const appUrl = new data().getUrl()
 
-baseUrl = appUrl.hdsBaseUrl;
-v2apiEndPoint = appUrl.apiBaseUrl;
-
-custCommands.consoleLog("HDS-url: " + baseUrl + " | API-url: " + v2apiEndPoint)
+// baseUrl = appUrl.hdsBaseUrl;
+// v2apiEndPoint = appUrl.apiBaseUrl;
 
 import { fileURLToPath } from 'url';
 
@@ -82,7 +80,10 @@ export const config: WebdriverIO.Config = {
     // https://saucelabs.com/platform/platform-configurator
     //
     capabilities: [{
-        browserName: 'chrome'
+        browserName: 'chrome',
+        'goog:chromeOptions': {
+            args: ['headless', 'disable-gpu', 'start-maximized']
+        }
         // }, {
         //     browserName: 'MicrosoftEdge'
     }],
@@ -118,8 +119,8 @@ export const config: WebdriverIO.Config = {
     // with `/`, the base url gets prepended, not including the path portion of your baseUrl.
     // If your `url` parameter starts without a scheme or `/` (like `some/path`), the base url
     // gets prepended directly.
-    // baseUrl: 'http://localhost:8080',
-    //
+    baseUrl: baseUrl,
+
     // Default timeout for all waitFor* commands.
     waitforTimeout: 10000,
     //
@@ -134,7 +135,7 @@ export const config: WebdriverIO.Config = {
     // Services take over a specific job you don't want to take care of. They enhance
     // your test setup with almost no effort. Unlike plugins, they don't add new
     // commands. Instead, they hook themselves up into the test process.
-    services: ['rerun','shared-store'],
+    services: ['rerun', 'shared-store'],
 
     // Framework you want to run your specs with.
     // The following are supported: Mocha, Jasmine, and Cucumber

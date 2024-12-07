@@ -10,11 +10,16 @@ import dmhUATAuthConfig from '../data/api/dmhUATAPI.json';
 import data from "../../test/utility/appData.js";
 import { fileURLToPath } from 'url';
 
+import apiToken from '../data/api/hdsAPI.json';
+import dmhUATAPI_token from '../data/api/dmhUATAPI.json';
+import hdsAPIQA_token from '../data/api/hdsAPIQA.json';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-
 const envUrl = new data().getUrl()
+
+consoleLog("HDS-URL: " + envUrl.hdsBaseUrl + " | API-URL: " + envUrl.apiBaseUrl)
 
 ////AXIOS GLOBALS
 axios.defaults.headers.common['Content-Type'] = 'application/json'
@@ -86,7 +91,7 @@ class AxiosAPI {
                }
             } else if ((process.env.ENV).trim() == "HDSAPIQA") {
 
-               consoleLog("UAT parseInt(fileData.tokenGenetrateTime): " + (parseInt(fileData.tokenGenetrateTime)))
+               consoleLog("HDSAPIQA parseInt(fileData.tokenGenetrateTime): " + (parseInt(fileData.tokenGenetrateTime)))
 
                if (currentime > (parseInt(fileData.tokenGenetrateTime) + parseInt(fileData.expires_in))) {
                   return await this.createTokenQA()
@@ -138,7 +143,7 @@ class AxiosAPI {
 
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "builderReferenceNumber": builderReferenceNumber, // rows[0].builderReferenceNumber, /// "Taylor Morrison",
             "builderRegionReference": rows[0].builderRegionReference,
             "communityName": commName,  // apiTest TanComm_20230328_989
@@ -286,7 +291,7 @@ class AxiosAPI {
          };
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "builderReferenceNumber": builderReferenceNumber,
             "builderRegionReference": builderRegionReference,
             "communityName": communityName,
@@ -351,7 +356,7 @@ class AxiosAPI {
          const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
 
          const startTime = Date.now();
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "builderReferenceNumber": builderReferenceNumber, /// "Taylor Morrison",
             "builderRegionReference": rows[0].builderRegionReference,
             "builderFloorplanReferenceNumber": builderFloorplanReferenceNumber,
@@ -492,7 +497,7 @@ class AxiosAPI {
 
          const startTime = Date.now()
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "builderReferenceNumber": builderReferenceNumber,
             "builderRegionReference": rows[0].builderRegionReference,
             "builderFloorplanReferenceNumber": builderFloorplanReferenceNumber,
@@ -579,13 +584,13 @@ class AxiosAPI {
    async createTokenDMH(url = "auth/token", token) {
       try {
 
-         const apiToken = require('../data/api/dmhUATAPI.json');
+         //  const dmhUATAPI_token = require('../data/api/dmhUATAPI.json');
          consoleError(url + " endpoint" + " | " + token + " process.env.ENV: " + process.env.ENV);
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
-            grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
-            assertion: apiToken.assertion
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
+            grant_type: dmhUATAPI_token.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
+            assertion: dmhUATAPI_token.assertion
          },
             //callConfig
          )
@@ -618,11 +623,11 @@ class AxiosAPI {
    async createToken(url = "auth/token", token) {
       try {
 
-         const apiToken = require('../data/api/hdsAPI.json');
+         // const apiToken = require('../data/api/hdsAPI.json');
          consoleError("api endpoint: " + url + " | " + token + " process.env.ENV:  " + process.env.ENV);
          const startTime = Date.now()
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
             assertion: apiToken.assertion
          },
@@ -654,13 +659,13 @@ class AxiosAPI {
    async createTokenQA(url = "auth/token", token) {
       try {
 
-         const apiToken = require('../data/api/hdsAPIQA.json');
+         // const hdsAPIQA_token = require('../data/api/hdsAPIQA.json');
          consoleError("api endpoint: " + url + " | " + token + " process.env.ENV:  " + process.env.ENV);
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
-            grant_type: apiToken.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
-            assertion: apiToken.assertion
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
+            grant_type: hdsAPIQA_token.grant_type, //"urn:ietf:params:oauth:grant-type:jwt-bearer",
+            assertion: hdsAPIQA_token.assertion
          },
          )
          await this.assertResponse(response, Date.now() - startTime)
@@ -852,8 +857,10 @@ class AxiosAPI {
             }
          };
 
+         //  consoleLog("855L :" + envUrl.apiBaseUrl + url)
+
          const startTime = Date.now();
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "builderReferenceNumber": builderReferenceNumber, /// "Taylor Morrison",
             "builderRegionReference": rows[0].builderRegionReference, //"NC"
             "builderCommunityReferenceNumber": builderCommunityReferenceNumber, // "2023040499",
@@ -1421,7 +1428,7 @@ class AxiosAPI {
          const builderReferenceNumber = ((process.env.ENV).trim() == "DMH") ? "BLD0001" : rows[0].builderReferenceNumber;  /// "Taylor Morrison",
          const startTime = Date.now()
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "builderReferenceNumber": builderReferenceNumber,
             "builderRegionReference": rows[0].builderRegionReference,
             "builderCommunityReferenceNumber": builderCommunityReferenceNumber,
@@ -1520,7 +1527,7 @@ class AxiosAPI {
          const lod = (isLODNumeric) ? rows[0].lod : rows[0].UAT_LOD   /// HDSAPI - LOD is numeric for integration its alphanumeric - enum
          const startTime = Date.now();
 
-         const response = await axios.get(config.v2apiEndPoint + url, {
+         const response = await axios.get(envUrl.apiBaseUrl + url, {
             params: {
                "builderReferenceNumber": rows[0].builderReferenceNumber,
                "builderRegionReference": rows[0].builderRegionReference,
@@ -1572,7 +1579,7 @@ class AxiosAPI {
          consoleError("api endpoint: " + url)
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "Lot_GRID": rows[0].LOT_GRID,  // "204203_test1", //Trina Test-CW1//// this is manually 
             "Options": [
                {
@@ -1670,7 +1677,7 @@ class AxiosAPI {
          consoleLog("api endpoint: " + url)
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "jobId": rows[0].JobId,
             "LOT_GRID": rows[0].LOT_GRID,
             "DesignDetails": [{
@@ -1733,7 +1740,7 @@ class AxiosAPI {
 
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "jobId": rows[0].JobId,
             "LOT_GRID": rows[0].LOT_GRID,
             "DesignDetails": [{
@@ -1797,7 +1804,7 @@ class AxiosAPI {
          const startTime = Date.now();
 
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "jobId": rows[0].JobId,
             "LOT_GRID": rows[0].LOT_GRID,
             "DesignDetails": [{
@@ -1851,7 +1858,7 @@ class AxiosAPI {
 
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "jobId": rows[0].JobId,
             "LOT_GRID": rows[0].LOT_GRID,
             "DesignDetails": [{
@@ -1895,7 +1902,7 @@ class AxiosAPI {
 
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "buyerBuilderReferenceNumber": rows[0].buyerBuilderReferenceNumber,
             "DesignName": rows[0].DesignName + " " + getDateCurrent(),
          },
@@ -1935,7 +1942,7 @@ class AxiosAPI {
 
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
 
             "designId": designId,
             "altAreas": [
@@ -1980,7 +1987,7 @@ class AxiosAPI {
          consoleLog("api endpoint: " + url)
          const startTime = Date.now();
 
-         const response = await axios.get(config.v2apiEndPoint + url + '?designId=' + designId,
+         const response = await axios.get(envUrl.apiBaseUrl + url + '?designId=' + designId,
             callConfig
          )
          const resTime = Date.now() - startTime;
@@ -2020,7 +2027,7 @@ class AxiosAPI {
 
          const startTime = Date.now();
 
-         const response = await axios.get(config.v2apiEndPoint + url + '?DesignAreaID=' + designareaId,
+         const response = await axios.get(envUrl.apiBaseUrl + url + '?DesignAreaID=' + designareaId,
             callConfig
          )
          const resTime = Date.now() - startTime;
@@ -2084,7 +2091,7 @@ class AxiosAPI {
       const startTime = Date.now();
 
 
-      const response = await axios.post(config.v2apiEndPoint + url, {
+      const response = await axios.post(envUrl.apiBaseUrl + url, {
          "areaID": areaId,
          "designId": designId
       },
@@ -2116,7 +2123,7 @@ class AxiosAPI {
          consoleLog("api endpoint: " + url)
          const startTime = Date.now();
 
-         const response = await axios.get(config.v2apiEndPoint + url + '?Lot_GRID=' + Lot_GRID,
+         const response = await axios.get(envUrl.apiBaseUrl + url + '?Lot_GRID=' + Lot_GRID,
             callConfig
          )
          const resTime = Date.now() - startTime;
@@ -2156,7 +2163,7 @@ class AxiosAPI {
          const startTime = Date.now();
 
 
-         const response = await axios.get(config.v2apiEndPoint + url,
+         const response = await axios.get(envUrl.apiBaseUrl + url,
             callConfig
          )
          const resTime = Date.now() - startTime;
@@ -2202,7 +2209,7 @@ class AxiosAPI {
          const startTime = Date.now();
 
 
-         const response = await axios.get(config.v2apiEndPoint + url + "?Floorplan_GRID=" + floorGrid,
+         const response = await axios.get(envUrl.apiBaseUrl + url + "?Floorplan_GRID=" + floorGrid,
             callConfig
          )
          const resTime = Date.now() - startTime;
@@ -2252,7 +2259,7 @@ class AxiosAPI {
          const startTime = Date.now();
 
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
 
             "lotGRID": lotGrid, //Trina Test-CW1
             "reversePlanFlag": reversePlanFlag
@@ -2295,7 +2302,7 @@ class AxiosAPI {
          const startTime = Date.now();
 
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
             "designId": designId,
          },
             callConfig
@@ -2333,7 +2340,7 @@ class AxiosAPI {
          const startTime = Date.now();
 
 
-         const response = await axios.get(config.v2apiEndPoint + url + "?designId=" + designId,
+         const response = await axios.get(envUrl.apiBaseUrl + url + "?designId=" + designId,
             callConfig
          )
          const resTime = Date.now() - startTime;
@@ -2372,7 +2379,7 @@ class AxiosAPI {
 
          const startTime = Date.now();
 
-         const response = await axios.get(config.v2apiEndPoint + url + "?jobId=" + jobId,
+         const response = await axios.get(envUrl.apiBaseUrl + url + "?jobId=" + jobId,
             callConfig
          )
          const resTime = Date.now() - startTime;
@@ -2408,7 +2415,7 @@ class AxiosAPI {
          consoleLog(url + " api | " + await getSharedStore("newAdjustment_id"))
 
          const startTime = Date.now();
-         const response = await axios.post(config.v2apiEndPoint + url,
+         const response = await axios.post(envUrl.apiBaseUrl + url,
             {
                "id": adjustmentId,
                "designID": designId,
@@ -2463,7 +2470,7 @@ class AxiosAPI {
          consoleLog("GET " + url + urlPart + " api ")
          const startTime = Date.now();
 
-         const response = await axios.get(config.v2apiEndPoint + url + urlPart,
+         const response = await axios.get(envUrl.apiBaseUrl + url + urlPart,
             callConfig
          )
          const resTime = Date.now() - startTime;
@@ -2516,7 +2523,7 @@ class AxiosAPI {
 
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url, {
+         const response = await axios.post(envUrl.apiBaseUrl + url, {
 
             "designId": designId,
 
@@ -2573,7 +2580,7 @@ class AxiosAPI {
          // ##POST /hds/api/v2/flooringdesign/CopyScenario
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url,
+         const response = await axios.post(envUrl.apiBaseUrl + url,
             {
                "sourceFlooringDesignId": rows[0].sourceFlooringDesignId,
                "targetFlooringDesignId": targetDesignId,
@@ -2620,7 +2627,7 @@ class AxiosAPI {
          // ##POST /hds/api/v2/flooringdesign/CopyScenario
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url,
+         const response = await axios.post(envUrl.apiBaseUrl + url,
             {
                "sourceCWDesignId": rows[0].sourceCWDesignId,
                "targetCWDesignId": targetDesignId,
@@ -2665,7 +2672,7 @@ class AxiosAPI {
 
          const startTime = Date.now();
 
-         const response = await axios.post(config.v2apiEndPoint + url,
+         const response = await axios.post(envUrl.apiBaseUrl + url,
             {
                "JobId": jobId,
                "ServiceOfferingID": 2,
@@ -2699,7 +2706,7 @@ class AxiosAPI {
       try {
          const startTime = Date.now();
 
-         const response = await axios.get(config.v2apiEndPoint + url + "?DesignAreaId=" + DesignAreaId, {
+         const response = await axios.get(envUrl.apiBaseUrl + url + "?DesignAreaId=" + DesignAreaId, {
             headers: {
                Authorization: await this.getauthorizeToken()
             }
@@ -2729,7 +2736,7 @@ class AxiosAPI {
 
          const startTime = Date.now();
 
-         const response = await axios.get(config.v2apiEndPoint + url + "?DesignAreaId=" + rows[0].designAreaID, {
+         const response = await axios.get(envUrl.apiBaseUrl + url + "?DesignAreaId=" + rows[0].designAreaID, {
 
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -2796,7 +2803,7 @@ class AxiosAPI {
          const startTime = Date.now();
 
 
-         const response = await axios.post(config.v2apiEndPoint + url,
+         const response = await axios.post(envUrl.apiBaseUrl + url,
             payloadData,
             callConfig
          )
@@ -2850,7 +2857,7 @@ class AxiosAPI {
          const adjustmentId = await getSharedStore("newAdjustment_id") ? await getSharedStore("newAdjustment_id") : rows[0].adjustmentId
 
          const startTime = Date.now();
-         const response = await axios.delete(config.v2apiEndPoint + url + "?Id=" + adjustmentId + "&designId=" + rows[0].designId
+         const response = await axios.delete(envUrl.apiBaseUrl + url + "?Id=" + adjustmentId + "&designId=" + rows[0].designId
             , {
                headers: {
                   Authorization: await this.getauthorizeToken()
@@ -2879,7 +2886,7 @@ class AxiosAPI {
       try {
          const startTime = Date.now();
 
-         const response = await axios.get(config.v2apiEndPoint + url, {
+         const response = await axios.get(envUrl.apiBaseUrl + url, {
             headers: {
                Authorization: await this.getauthorizeToken()
             }
@@ -2907,7 +2914,7 @@ class AxiosAPI {
       try {
          const startTime = Date.now();
 
-         const response = await axios.get(config.v2apiEndPoint + url + "/?designId=" + designId, {
+         const response = await axios.get(envUrl.apiBaseUrl + url + "/?designId=" + designId, {
             headers: {
                Authorization: await this.getauthorizeToken()
             }
@@ -2945,7 +2952,7 @@ class AxiosAPI {
          else
             consoleLog("catchError: " + error)
       }
-      
+
    }
 
    /// end of the class
