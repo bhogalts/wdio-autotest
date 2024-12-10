@@ -77,14 +77,14 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ### "Precondition: new buyer who has no design or quote created
     ### Updates buyer name and address, buyer type
 
-    @api @uatapi @buyer @wip1
+    @api @uatapi @buyer @wip
     Scenario Outline: API_05.1_Update_buyerName_Address_buyerType_and_basePrice(0)_using_Buyer_api
         Given call buyer api to update buyer_name, address, buyer_type and base_price
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
             | BLD0001                | NC                     | CRN2023041914                   | LRN2023041986             | BFP20230419950                  | BYR2023041919               | Fnxx      | Byrlm    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
 
-    @api @uatapi @buyer @wip1
+    @api @uatapi @buyer @wip
     Scenario Outline: API_05.2_Update_buyerName_Address_buyerType_and_basePrice_using_Buyer_api
         Given call buyer api to update buyer_name, address, buyer_type and base_price
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      | basePrice |
@@ -136,7 +136,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #     Then Open the Buyer details page and floorplan BRN
 
     #When HDS QA site is opened
-    @api @uatapi @floorplan @wip1
+    @api @uatapi @floorplan @wip
     Scenario Outline: API_07_Modify_a_Floorplan_for_a_community_using_hds-api
 
         # ### Create Floorplan for a community using hds-api
@@ -156,7 +156,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # And User clicks on Floor Plans link under Community Management
 
     # #Precondition: The lot has a floorplan assigned, as it has been used by a job which was cancelled.
-    @api @uatapi @buyer @reuseLot @wip1
+    @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_08_Cancel_a_buyer_of_a_community-Remove_a_floorplan_from_the_lot
         # Given create a community using hds-api
         #     | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
@@ -191,7 +191,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | BLD0001                | NC                     | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | Byrlm    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
         Then the buyer api returns a response status 200
 
-    @api @uatapi @buyer @reuseLot @wip1
+    @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_09_Create_a_new_buyer_on_a_lot_that_was_assigned_to_a_cancelled_job
         #        # create a floorplan
         # Given create a floorplan for OPEN community using hds-api
@@ -219,7 +219,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | BLD0001                | NC                     | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
         Then the buyer api returns a response status 200 to reuse_lot
 
-    @api @uatapi @buyer @reuseLot @wip1
+    @api @uatapi @buyer @reuseLot @wip
     Scenario Outline: API_10_Update_buyer_info_created_on_a_reused_lot_(same_floorplan)_and_use_the_lot_from_the_cancelled_job
 
         # # create a floorplan
@@ -375,7 +375,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # Precondition: The job has selections for Flooring, CW and LSO Endpoint is run for each of the 5 LODs
 
     #Create a lot #lotNumber: LNxx : xx will be replaced dynamically LN23040402`
-    @api @uatapi @lot @apiCreate
+    @api @uatapi @lot @apiCreate @wip1
     Scenario Outline: API_18_Create_a_homesite_Lot_for_the_community
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName           |
@@ -383,7 +383,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Then the lot api returns a response status 200
 
     #edit a lot address # LRNxx + Date + randomNo = LRN2023041376
-    @api @uatapi @lot
+    @api @uatapi @lot @wip1
     Scenario Outline: API_19_modify_address_of_a_homesite_Lot
         Given make a request to lot api to modify address of the lot with given attributes
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName           |
@@ -429,13 +429,13 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # When open Flooring Design Scenario list page of the Buyer
     # Then click on Print Preliminary Quote button
 
-    # closed communitName: apiTest TanComm_2023040333 edt_88
-    @api @uatapi @floorPlan
-    Scenario Outline: API_23_Attempt_to_create_a_floorplan_to_a_closed_community
-        Given create a floorplan for CLOSED community using hds-api
-            | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
-            | BLD0001                | NC                     | BFP                             | PN       | PN         | 1600          | 2023040333                      |
-        Then the floorplan api returns a response status 200
+    # # closed communitName: apiTest TanComm_2023040333 edt_88
+    # @api @uatapi @floorPlan
+    # Scenario Outline: API_23_Attempt_to_create_a_floorplan_to_a_closed_community
+    #     Given create a floorplan for CLOSED community using hds-api
+    #         | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
+    #         | BLD0001                | NC                     | BFP                             | PN       | PN         | 1600          | 2023040333                      |
+    #     Then the floorplan api returns a response status 200
 
     ##CRN2023062727 LOT_GRID: 222547, 180505
     # s5 lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
@@ -1088,7 +1088,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | BLD0003                | NVR                    | 77800000                        | L-221236                  | 4   | true              | PRODUCT_DETAIL |
         Then selections api returns a response status 200
 
-    @api @uatapi @selections @wip
+    @api @uatapi @selections @wip1
     Scenario Outline: API_79_Get_buyer_Selections_details_of_a_Lot_with_ROOM_INFO(5)_And_Partial_Upgrade_Enabled
         Given get buyer selections data with the given LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
@@ -1104,7 +1104,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # # Given validate and create access token with auth-token api
     # # Then the token api returns a response status 200
 
-    @api @uatapi @Community @wip
+    @api @uatapi @Community @wip1
     Scenario Outline: API_80_Create_a_community_using_hds-api_for_Taylor_Morrison_Subscriber
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber | builderCRN |

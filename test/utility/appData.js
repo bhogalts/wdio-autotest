@@ -1,5 +1,5 @@
 import { consoleLog } from '../helpers/customcommands.js';
-import  data from '../data/appCredentials.json';
+import data from '../data/appCredentials.json';
 
 export default class appData {
 
@@ -12,19 +12,19 @@ export default class appData {
     }
 
     getEnv() {
-        consoleLog("ENV: " + process.env.ENV)
+        consoleLog("15L ENV: " + process.env.ENV)
 
         if (process.env.ENV)
             return process.env.ENV.trim()
         else
             //// QA, UAT, DMH, HDSJAVA, HDSJAVAUAT
-            //return process.env.ENV = "HDSAPIQA" // QAMAINT
+            // return process.env.ENV = "HDSAPIQA" // QAMAINT
             //return process.env.ENV = "QA"
-            return process.env.ENV = "DMH"
-        //return process.env.ENV = "UAT" // TollBros integration
+            //return process.env.ENV = "DMH"
+        return process.env.ENV = "UAT" // TollBros integration
         //return process.env.ENV = "STAGING"
 
-         //return process.env.ENV = "HDSJAVADEV" // v1
+        //return process.env.ENV = "HDSJAVADEV" // v1
         //return process.env.ENV = "HDSJAVAV2DEV"  // v2
         // return process.env.ENV = "HDSJAVAUAT"
 
@@ -49,11 +49,11 @@ export default class appData {
         } else if (env === 'HDSAPIQA') {
             return titleJsonData["HDS_QAMAINT_PageTitle"]
         }
-
     }
 
     getSubscriber() {
         const env = (this.getEnv())
+
         let subsJsonData = JSON.parse(JSON.stringify(data.subscribers))
 
         if (env === 'QA') {

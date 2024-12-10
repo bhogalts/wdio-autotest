@@ -6,8 +6,7 @@ import path from 'path';
 // import data from "./test/utility/appData.js"
 import * as custCommands from './test/helpers/customcommands.js'
 
-
-const baseUrl = 'https://qa.homedesignsystems.com/';
+// const baseUrl = 'https://.homedesignsystems.com/';
 // const v2apiEndPoint = 'https://HDSAPI-QA.interiorlogicgroup.com/hds/api/v2/';
 
 // const appUrl = new data().getUrl()
@@ -51,7 +50,7 @@ export const config: WebdriverIO.Config = {
     // of the config file unless it's absolute.
     //
     specs: [
-        './test/features/*.feature'
+        './test/features/**/*.feature'
     ],
     // Patterns to exclude.
     exclude: [
@@ -82,7 +81,10 @@ export const config: WebdriverIO.Config = {
     capabilities: [{
         browserName: 'chrome',
         'goog:chromeOptions': {
-            args: ['headless', 'disable-gpu', 'start-maximized']
+            args: [
+                'headless',
+                'disable-gpu',
+                'start-maximized']
         }
         // }, {
         //     browserName: 'MicrosoftEdge'
@@ -119,7 +121,7 @@ export const config: WebdriverIO.Config = {
     // with `/`, the base url gets prepended, not including the path portion of your baseUrl.
     // If your `url` parameter starts without a scheme or `/` (like `some/path`), the base url
     // gets prepended directly.
-    baseUrl: baseUrl,
+    // baseUrl: baseUrl,
 
     // Default timeout for all waitFor* commands.
     waitforTimeout: 10000,
@@ -311,8 +313,11 @@ export const config: WebdriverIO.Config = {
      * @param {number}             result.duration  duration of scenario in milliseconds
      * @param {object}             context          Cucumber World object
      */
-    // afterStep: function (step, scenario, result, context) {
-    // },
+    afterStep: async function (step, scenario, { error, duration, passed }, context) {
+        if (error) {
+            await browser.takeScreenshot();
+        }
+    },
     /**
      *
      * Runs after a Cucumber Scenario.
@@ -350,9 +355,9 @@ export const config: WebdriverIO.Config = {
      * @param {Array.<Object>} capabilities list of capabilities details
      * @param {Array.<String>} specs List of spec file paths that ran
      */
-    after: function (result, capabilities, specs) {
+    after: async function (result, capabilities, specs) {
         console.log("--after-hook--")
-        custCommands.closeBrowser()
+        await custCommands.closeBrowser()
     },
     /**
      * Gets executed right after terminating the webdriver session.
@@ -371,29 +376,29 @@ export const config: WebdriverIO.Config = {
      * @param {<Object>} results object containing test results
      */
 
-    onComplete: function (exitCode, config, capabilities, results) {
-        try {
-            const reportError = new Error('Could not generate Allure report')
-            const generation = allure(['generate', 'allure-results', '--clean'])
-            return new Promise((resolve, reject) => {
-                const generationTimeout = setTimeout(() =>
-                    reject(reportError),
-                    5000)
+    onComplete: async function (exitCode, config, capabilities, results) {
+        // try {
+        const reportError = new Error('Could not generate Allure report')
+        const generation = allure(['generate', 'allure-results', '--clean'])
+        return new Promise((resolve, reject) => {
+            const generationTimeout = setTimeout(() =>
+                reject(reportError),
+                5000)
 
-                generation.on('exit', function (exitCode) {
-                    clearTimeout(generationTimeout)
+            generation.on('exit', function (exitCode) {
+                clearTimeout(generationTimeout)
 
-                    if (exitCode !== 0) {
-                        return reject(reportError)
-                    }
+                if (exitCode !== 0) {
+                    return reject(reportError)
+                }
 
-                    console.log('Allure report successfully generated')
-                    resolve()
-                })
+                console.log('Allure report successfully generated')
+                resolve()
             })
-        } catch (error) {
-            console.log(error)
-        }
+        })
+        // } catch (error) {
+        //     console.log(error)
+        // }
     }
 
     /**

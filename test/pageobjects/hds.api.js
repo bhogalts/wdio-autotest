@@ -1,4 +1,4 @@
-import { config } from '../../wdio.conf';
+// import { config } from '../../wdio.conf.ts';
 import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeFalse, expectToBeTrue, expectToContainTextFF, expectToNotToContainTextF, getDateCurrent, getDateTimeTZ, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
 import axios from 'axios';
 import { stringify } from 'flatted';
@@ -36,20 +36,19 @@ class AxiosAPI {
 
    async validateToken() {
 
+      consoleLog("validateToken-env : " + process.env.ENV)
+
       let jsonDoc = path.join(__dirname, '../data/api/dmhUATAPI.json');
 
-      if ((process.env.ENV).trim() == "UAT") {
-         consoleLog("validateToken-env : " + process.env.ENV)
+      if ((process.env.ENV).trim() === "UAT") {
          jsonDoc = path.join(__dirname, '../data/api/hdsExtAPI.json');
          //consoleLog("authConfig.authToken 00: " + (authConfig.authToken).slice(-10));
-      } else if ((process.env.ENV).trim() == "HDSAPIQA") {
-         consoleLog("validateToken-env: " + process.env.ENV)
+      } else if ((process.env.ENV).trim() === "HDSAPIQA") {
          jsonDoc = path.join(__dirname, '../data/api/hdsAPIQA.json');
-      } else if ((process.env.ENV).trim() == "QA") {
-         consoleLog("validateToken-env: " + (process.env.ENV).trim())
+      } else if ((process.env.ENV).trim() === "QA") {
          jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
       }
-
+      
       return this.jsonReader(jsonDoc, async (err, fileData) => {
 
          let currentime = parseInt(new Date().getTime() / 1000);
@@ -1457,7 +1456,7 @@ class AxiosAPI {
             callConfig
          )
          const resTime = Date.now() - startTime;
-         consoleError("buyer() response: " + stringify(response))
+         // consoleError("buyer() response: " + stringify(response))
 
          if (response.status == 200) {
             await expectStatusToBeOK(response.status, 200)

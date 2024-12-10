@@ -1142,8 +1142,8 @@ export async function switchToNewWindowURL(urlText) {
 export async function closeBrowser(label = "") {
     try {
         console.log("winHandles: " + (await browser.getWindowHandles()).length)
-        if ((await browser.getWindowHandles()).length > 0)
-            await browser.closeWindow();
+        // if ((await browser.getWindowHandles()).length > 0)
+        //   await browser.closeWindow();
 
     } catch (error) {
         console.log("error----browserclosed---: " + error)

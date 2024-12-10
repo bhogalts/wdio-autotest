@@ -5,8 +5,8 @@ import buyersReportsPage from "../pageobjects/buyers.reports.page";
 import HomePage from "../pageobjects/home.page";
 import quotePage from '../pageobjects/quote.page'
 
-//import data from "../../test/utility/appData";
-
+import data from "../../test/utility/appData";
+const envUrl = new data().getUrl();
 
 Then(/^The appropriate settings pertaining to the (.+) should be validated$/, async function (subscriber) {
     //console.log("subscriber is" + subscriber)
@@ -16,7 +16,8 @@ Then(/^The appropriate settings pertaining to the (.+) should be validated$/, as
 
 Given(/^HDS Home page is displayed$/, async function () {
     if (!(await urlContainStr("/Default.aspx")))
-        await HomePage.open('/')
+        await HomePage.open(envUrl.hdsBaseUrl)
+    
     await HomePage.expectPageTitle('- HDS');
 })
 
