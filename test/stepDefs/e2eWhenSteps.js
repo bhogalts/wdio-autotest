@@ -1,6 +1,6 @@
 import { When } from "@cucumber/cucumber";
-import communityMgmtPage from "../pageobjects/CommunityMgmt.page";
-import homePage from "../pageobjects/home.page";
+import communityMgmtPage from "../pageobjects/CommunityMgmt.page.js";
+import homePage from "../pageobjects/home.page.js";
 
 When(/^New button clicked to create new community and community information page$/, async function () {
   await communityMgmtPage.clickNewBtn();

@@ -5,14 +5,14 @@ import path from 'path';
 
 // import data from "./test/utility/appData.js"
 import * as custCommands from './test/helpers/customcommands.js'
-
-// const baseUrl = 'https://.homedesignsystems.com/';
+const baseUrl = 'https://uatdmh.homedesignsystems.com/';
 // const v2apiEndPoint = 'https://HDSAPI-QA.interiorlogicgroup.com/hds/api/v2/';
 
 // const appUrl = new data().getUrl()
 
 // baseUrl = appUrl.hdsBaseUrl;
 // v2apiEndPoint = appUrl.apiBaseUrl;
+// custCommands.consoleLog("HDS-url: " + baseUrl + " | API-url: " + v2apiEndPoint)
 
 import { fileURLToPath } from 'url';
 
@@ -97,7 +97,7 @@ export const config: WebdriverIO.Config = {
     // Define all options that are relevant for the WebdriverIO instance here
     //
     // Level of logging verbosity: trace | debug | info | warn | error | silent
-    logLevel: 'warn',
+    logLevel: 'info',
     //
     // Set specific log levels per logger
     // loggers:
@@ -112,6 +112,7 @@ export const config: WebdriverIO.Config = {
     //     webdriver: 'info',
     //     '@wdio/appium-service': 'info'
     // },
+    outputDir: path.join(__dirname, './logs'),
     //
     // If you only want to run your tests until a specific amount of tests have failed use
     // bail (default is 0 - don't bail, run all tests).
@@ -121,7 +122,7 @@ export const config: WebdriverIO.Config = {
     // with `/`, the base url gets prepended, not including the path portion of your baseUrl.
     // If your `url` parameter starts without a scheme or `/` (like `some/path`), the base url
     // gets prepended directly.
-    // baseUrl: baseUrl,
+    baseUrl: baseUrl,
 
     // Default timeout for all waitFor* commands.
     waitforTimeout: 10000,
@@ -317,6 +318,8 @@ export const config: WebdriverIO.Config = {
         if (error) {
             await browser.takeScreenshot();
         }
+
+        // await browser.pause(5000)
     },
     /**
      *

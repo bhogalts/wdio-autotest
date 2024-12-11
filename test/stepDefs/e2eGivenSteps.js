@@ -1,6 +1,6 @@
 import { Given } from "@cucumber/cucumber";
-import communityMgmtPage from "../pageobjects/CommunityMgmt.page";
-import homePage from "../pageobjects/home.page";
+import communityMgmtPage from "../pageobjects/CommunityMgmt.page.js";
+import homePage from "../pageobjects/home.page.js";
 
 Given(/^Open Community_Home_Page by clicking Communities link under Community Management menu$/, async function () {
   await homePage.clickingOnCommunitiesCMLink()

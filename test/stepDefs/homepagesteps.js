@@ -1,11 +1,11 @@
 import { Given, When, Then } from "@cucumber/cucumber";
-import { pauseBrowser, urlContainStr, } from "../helpers/customcommands";
-import buyersPage from "../pageobjects/buyers.page";
-import buyersReportsPage from "../pageobjects/buyers.reports.page";
-import HomePage from "../pageobjects/home.page";
-import quotePage from '../pageobjects/quote.page'
+import { pauseBrowser, urlContainStr, } from "../helpers/customcommands.js";
+import buyersPage from "../pageobjects/buyers.page.js";
+import buyersReportsPage from "../pageobjects/buyers.reports.page.js";
+import HomePage from "../pageobjects/home.page.js";
+import quotePage from '../pageobjects/quote.page.js'
 
-import data from "../../test/utility/appData";
+import data from "../../test/utility/appData.js";
 const envUrl = new data().getUrl();
 
 Then(/^The appropriate settings pertaining to the (.+) should be validated$/, async function (subscriber) {
@@ -16,8 +16,8 @@ Then(/^The appropriate settings pertaining to the (.+) should be validated$/, as
 
 Given(/^HDS Home page is displayed$/, async function () {
     if (!(await urlContainStr("/Default.aspx")))
-        await HomePage.open(envUrl.hdsBaseUrl)
-    
+        await HomePage.openURL(envUrl.hdsBaseUrl)
+
     await HomePage.expectPageTitle('- HDS');
 })
 
