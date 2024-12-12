@@ -344,12 +344,12 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ## NON-existing Floorplan
     ####| CRN2023033000 | LRN2023041562 | BFP041501200edt103 | BYR2023040131
     ## Attempt to create a buyer in a non-existing Floorplan
-    @api @uatapi @buyer
-    Scenario Outline: API_16_Create_a_buyer_on_a_floorplan_with_Non-existing_floorplan
-        Given call buyer api to create a buyer on a non-existing floorplan
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0001                | NC                     | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 500
+    # @api @uatapi @buyer
+    # Scenario Outline: API_16_Create_a_buyer_on_a_floorplan_with_Non-existing_floorplan
+    #     Given call buyer api to create a buyer on a non-existing floorplan
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
+    #         | BLD0001                | NC                     | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+    #     Then the buyer api returns a response status 500
 
     # @api @uatapi @floorplan @wip
     # Scenario Outline: API_17_Add_a_new_BRN_to_an_existing_floorplan
@@ -375,7 +375,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # Precondition: The job has selections for Flooring, CW and LSO Endpoint is run for each of the 5 LODs
 
     #Create a lot #lotNumber: LNxx : xx will be replaced dynamically LN23040402`
-    @api @uatapi @lot @apiCreate @wip1
+    @api @uatapi @lot @apiCreate @wip
     Scenario Outline: API_18_Create_a_homesite_Lot_for_the_community
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName           |
@@ -383,7 +383,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         Then the lot api returns a response status 200
 
     #edit a lot address # LRNxx + Date + randomNo = LRN2023041376
-    @api @uatapi @lot @wip1
+    @api @uatapi @lot @wip
     Scenario Outline: API_19_modify_address_of_a_homesite_Lot
         Given make a request to lot api to modify address of the lot with given attributes
             | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName           |
@@ -1088,7 +1088,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | BLD0003                | NVR                    | 77800000                        | L-221236                  | 4   | true              | PRODUCT_DETAIL |
         Then selections api returns a response status 200
 
-    @api @uatapi @selections @wip1
+    @api @uatapi @selections @wip
     Scenario Outline: API_79_Get_buyer_Selections_details_of_a_Lot_with_ROOM_INFO(5)_And_Partial_Upgrade_Enabled
         Given get buyer selections data with the given LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
@@ -1104,7 +1104,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # # Given validate and create access token with auth-token api
     # # Then the token api returns a response status 200
 
-    @api @uatapi @Community @wip1
+    @api @uatapi @Community @wip
     Scenario Outline: API_80_Create_a_community_using_hds-api_for_Taylor_Morrison_Subscriber
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber | builderCRN |

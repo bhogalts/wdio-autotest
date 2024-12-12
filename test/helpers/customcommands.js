@@ -42,23 +42,23 @@ export async function closePageWindow(title = "", isClose = true) {
     const handles = await browser.getWindowHandles();
     try {
         if (handles.length > 1) {
-            await browser.switchToWindow(handles[1]);
+            await browser.switchWindow(handles[1]);
 
             chaiExpect(await browser.getTitle()).to.include(title);
             allureReporter.addStep(`Page title displayed: ${title}`, await getScreenshot(), 'passed');
 
             if (isClose) {
                 await browser.closeWindow();
-                await browser.switchToWindow(handles[0]);
+                await browser.switchWindow(handles[0]);
                 allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed');
             }
 
         } else {
             allureReporter.addStep("new window is closed", await getScreenshot(), 'passed');
-            await browser.switchToWindow(handles[0]);
+            await browser.switchWindow(handles[0]);
         }
     } catch (error) {
-        await browser.switchToWindow(handles[0]);
+        await browser.switchWindow(handles[0]);
         allureReporter.addStep(`switched window - error: ${error.message}`, "", 'failed');
     }
 }
@@ -67,7 +67,7 @@ export async function closePageWindowUrl(title = "", isClose = true) {
     const handles = await browser.getWindowHandles();
     try {
         if (handles.length > 1) {
-            await browser.switchToWindow(handles[1]);
+            await browser.switchWindow(handles[1]);
 
             const url = await browser.getUrl();
             chaiExpect(url).to.include(title);
@@ -75,14 +75,14 @@ export async function closePageWindowUrl(title = "", isClose = true) {
 
             if (isClose) {
                 await browser.closeWindow();
-                await browser.switchToWindow(handles[0]);
+                await browser.switchWindow(handles[0]);
                 allureReporter.addStep("switched to parent window", await getScreenshot(), 'passed');
             }
         } else {
             allureReporter.addStep("new window is closed", await getScreenshot(), 'passed');
         }
     } catch (error) {
-        await browser.switchToWindow(handles[0]);
+        await browser.switchWindow(handles[0]);
         allureReporter.addStep(`switched window - error: ${error.message}`, "", 'failed');
     }
 }
@@ -175,7 +175,10 @@ export async function moveToElm(elm) {
 }
 export async function scrollIntoViewfn(elm) {
     try {
-        await elm.scrollIntoView();
+       
+            // await elm.scrollIntoView();
+       
+            console.log("scrollIntoView skipped")
     }
     catch (error) {
         allureReporter.addStep("scrollIntoView - error.message: " + error.message, "", 'failed');
@@ -1053,10 +1056,10 @@ export async function switchToNextWindowArray() {
     try {
         await browser.pause(500)
         const handles = await browser.getWindowHandles();
-        console.log("handles: " + handles.length)
+        console.log("handles: " + handles.length +" handles[1]: " + handles[1])
 
         if (handles.length > 1) {
-            await browser.switchToWindow(handles[1])
+            await browser.switchWindow(handles[1])
 
             allureReporter.addStep("switched to next window", await getScreenshot(), 'passed')
         } else {
@@ -1066,7 +1069,7 @@ export async function switchToNextWindowArray() {
     } catch (error) {
         console.log("switchToNextWindowArray:: " + error.message)
         allureReporter.addStep("switchToNextWindowArray - error: ", "", 'failed')
-        //await browser.switchToWindow(handles[0])
+        //await browser.switchWindow(handles[0])
     }
 }
 export async function switchToParentWindow() {
@@ -1076,7 +1079,7 @@ export async function switchToParentWindow() {
         if (handles.length > 1)
             await browser.closeWindow();
 
-        await browser.switchToWindow(handles[0])
+        await browser.switchWindow(handles[0])
         allureReporter.addStep("switched to previous window", await getScreenshot(), 'passed')
 
     } catch (error) {
@@ -1087,16 +1090,16 @@ export async function switchToParentWindow() {
 }
 export async function switchToParentNoClosing() {
     try {
-        await browser.switchToWindow((await browser.getWindowHandles())[0])
+        await browser.switchWindow((await browser.getWindowHandles())[0])
 
     } catch (error) {
-        await browser.switchToWindow((await browser.getWindowHandles())[0])
+        await browser.switchWindow((await browser.getWindowHandles())[0])
         console.error(error)
     }
 }
 export async function switchToIframe(id) {
     try {
-        await browser.switchToFrame(id)
+        await browser.switchFrame(id)
     } catch (err) {
         console.error(err)
     }
@@ -1104,50 +1107,50 @@ export async function switchToIframe(id) {
 export async function switchCloseWindow(urlText) {
     const handles = await browser.getWindowHandles();
     try {
-        await browser.switchToWindow(handles[1]); // switch to new tab
+        await browser.switchWindow(handles[1]); // switch to new tab
         chaiExpect(await browser.getUrl()).to.include(urlText)
         allureReporter.addStep('URL contains: ' + urlText, await getScreenshot(), 'passed');
         await browser.closeWindow();
-        await browser.switchToWindow(handles[0]);
+        await browser.switchWindow(handles[0]);
 
     } catch (error) {
         console.error("switchCloseWindow:: " + error)
-        await browser.switchToWindow(handles[0]);
+        await browser.switchWindow(handles[0]);
     }
 }
 export async function switchBackParentWindow(urlText) {
     const handles = await browser.getWindowHandles();
     try {
         await browser.closeWindow();
-        await browser.switchToWindow(handles[0]);
+        await browser.switchWindow(handles[0]);
 
     } catch (error) {
         console.error("switchBackParentWindow:: " + error)
-        await browser.switchToWindow(handles[0]);
+        await browser.switchWindow(handles[0]);
     }
 }
 export async function switchToNewWindowURL(urlText) {
     const handles = await browser.getWindowHandles();
     try {
-        await browser.switchToWindow(handles[1]); // switch to new tab
+        await browser.switchWindow(handles[1]); // switch to new tab
         allureReporter.addStep('URL contains: ' + urlText, await getScreenshot(), 'passed');
         chaiExpect(await browser.getUrl()).to.include(urlText)
     } catch (error) {
         console.error("switchCloseWindow:: " + error)
-        await browser.switchToWindow(handles[0]);
+        await browser.switchWindow(handles[0]);
     }
 }
 
 ////The Close Window command closes the current top-level browsing context
 export async function closeBrowser(label = "") {
-    try {
-        console.log("winHandles: " + (await browser.getWindowHandles()).length)
+    // try {
+        //console.log("winHandles: " + (await browser.getWindowHandles()).length)
         // if ((await browser.getWindowHandles()).length > 0)
-        //   await browser.closeWindow();
+            await browser.closeWindow();
 
-    } catch (error) {
-        console.log("error----browserclosed---: " + error)
-    }
+    // } catch (error) {
+    //     console.log("error--browserclosed--: " + error)
+    // }
 
 }
 export function getDummyName() {

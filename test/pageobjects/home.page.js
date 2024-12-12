@@ -2496,27 +2496,29 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.spacesCollapseDEChk, "spaces DE Chekbox")
   }
 
-
   async setCW_DE_EditorPage(dt) {
+
     let row = dt.hashes()
-    // await pauseBrowser(11111)
-    //await robot.mouseClick()
+
+    consoleLog("2504L: " + await browser.getWindowHandles())
 
     await sendKeys(await homeLocators.subFloorRuleNameTxt, row[0].DesignExtraName + '_' + randomText(), "DesignExtraName");
     await pauseBrowser(2000)
 
-    await (await homeLocators.unitPriceDropdown).click();
-    await (await homeLocators.edgeTypeddTxt).click();
+    // await (await homeLocators.unitPriceDropdown).click();
+    // await (await homeLocators.edgeTypeddTxt).click();
     await pauseBrowser(1000)
-    // consoleLog("2506L: " + await getTheWindowHandles())
+    consoleLog("2506L: " + await browser.getWindowHandles())
     // // await (await homeLocators.unitPriceDropdown).click();
-    // await selectByTxt(await homeLocators.unitPriceDropdown, "SF", "sf")
-    // consoleLog("2511L: "+ await getTheWindowHandles())
+    await selectByTxt(await homeLocators.unitPriceDropdown, "SF", "sf")
+    consoleLog("2513L: " + await browser.getWindowHandles())
 
     await acceptTheAlert("2523");
-
+    consoleLog("2516L: " + await browser.getWindowHandles())
+    await browser.switchToParentWindow();
     await waitAndClick(await homeLocators.areaTypesChk1, "areaTypes Chekbox 1");
     await waitAndClick(await homeLocators.areaTypesChk2, "areaTypes Chekbox 2");
+    consoleLog("2523L: " + await browser.getWindowHandles())
 
     await waitAndClick(await homeLocators.productCatTileChk, "productCatTileChk");
     await waitAndClick(await homeLocators.productCatTileSqrChk, "productCatTileSquareChk");
@@ -3448,9 +3450,10 @@ class HomePage extends BasePage {
 
         try {
           const handles = await browser.getWindowHandles();
+          consoleLog("3451L: " + handles.length)
 
           if (handles.length > 1) {
-            await browser.switchToWindow(handles[1]);
+            // await browser.switchWindow(handles[1]);
             await pauseBrowser(3000)  // pause is required - verified
             if (await isAlertPresent()) {
               //  console.log('in alert territory .......')
@@ -3465,7 +3468,7 @@ class HomePage extends BasePage {
               await closePageWindow()
               allureReporter.addStep("Floor Plan Diagram Image Loaded", "passed");
             }
-            await browser.switchToWindow(handles[0]);
+            await browser.switchWindow(handles[0]);
 
           }
           else {
@@ -4711,15 +4714,15 @@ class HomePage extends BasePage {
 
   async openBuyer() {
 
-    consoleLog("hp 4510L buyerLastName: " + await getSharedStore("buyerLastName"))
+    consoleLog("hp 4714L buyerLastName: " + await getSharedStore("buyerLastName"))
 
     if (await getSharedStore("buyerLastName")) {
-      const openButn = await getWebElement(await homeLocators.openSpecBtnElStr, await getSharedStore("buyerLastName"))
+      const openButn = await getWebElement(await homeLocators.openSpecBtnElStr, (await getSharedStore("buyerLastName")).substring(0, 19))
       if (await (await openButn).isDisplayed())
         await waitAndClick(await openButn, 'open button')
       else
         consoleLog("openBuyer() Buyer Open-button not found")
-    }    else if (await (await homeLocators.openButtonHyp).isDisplayed())
+    } else if (await (await homeLocators.openButtonHyp).isDisplayed())
       await waitAndClick(await homeLocators.openButtonHyp, 'open button')
 
     if (await getSharedStore("communityRefNum"))

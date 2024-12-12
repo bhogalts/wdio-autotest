@@ -48,7 +48,7 @@ class AxiosAPI {
       } else if ((process.env.ENV).trim() === "QA") {
          jsonDoc = path.join(__dirname, '../data/api/hdsAPI.json');
       }
-      
+
       return this.jsonReader(jsonDoc, async (err, fileData) => {
 
          let currentime = parseInt(new Date().getTime() / 1000);
@@ -1779,7 +1779,6 @@ class AxiosAPI {
    }
 
    async quoteStatusUpdate(url = 'quote/statusupdate', dt, service) {
-
       try {
 
          const rows = dt.hashes();
@@ -1802,7 +1801,6 @@ class AxiosAPI {
          consoleLog("api endpoint: " + url)
          const startTime = Date.now();
 
-
          const response = await axios.post(envUrl.apiBaseUrl + url, {
             "jobId": rows[0].JobId,
             "LOT_GRID": rows[0].LOT_GRID,
@@ -1817,7 +1815,6 @@ class AxiosAPI {
             callConfig
          )
          const resTime = Date.now() - startTime;
-         consoleError(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data))
          // consoleError(url + " api | response: " + stringify(response))
 
          if (response.status == 200) {
@@ -1830,17 +1827,16 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleError("error.res: " + stringify(error.response.data))
-         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiResponseStatus", error.status);
-
+         if (error.response.data) {
+            consoleError("error.res: " + stringify(error.response.data))
+            await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
+            await setSharedStore("apiResponseStatus", error.status);
+         }
          throw new Error(stringify(error.response))
       }
    }
 
-
    async quotabilityValidation(url = 'quote/quotabilityvalidation', dt, scene) {
-
       try {
 
          const rows = dt.hashes();

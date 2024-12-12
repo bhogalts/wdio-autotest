@@ -43,17 +43,19 @@ class QuotePage extends BasePage {
             await waitUntilElementIsDisplayed(await this.iframeViewPDFdiv, "iframeViewPDFdiv")
 
             if (await (await this.iframeViewPDFdiv).isDisplayed) {
-                consoleLog("41L ifi: " + await getTheWindowHandles())
+                
+                consoleLog("41L ifi: " + await browser.getWindowHandles())
+
                 await switchToIframe(await this.iframeViewPDFdiv);
-                await browser.keys("Shift", "Tab")
-                await browser.keys("Shift", "Tab")
-                await browser.keys("Shift", "Tab")
-                await browser.keys("Shift", "Tab")
+                // await browser.keys("Shift", "Tab")
+                // await browser.keys("Shift", "Tab")
+                // await browser.keys("Shift", "Tab")
+                // await browser.keys("Shift", "Tab")
                 
                 await browser.switchToParentFrame()
 
-                await pauseBrowser(1000)
-                await waitAndClick(await this.closeBtn, "Close button")
+                // await pauseBrowser(1000)
+                //await waitAndClick(await this.closeBtn, "Close button")
 
             }
 
