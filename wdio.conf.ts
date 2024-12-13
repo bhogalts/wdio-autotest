@@ -84,7 +84,8 @@ export const config: WebdriverIO.Config = {
             args: [
                 'headless',
                 'disable-gpu',
-                'start-maximized']
+                'start-maximized'
+            ]
         }
         // }, {
         //     browserName: 'MicrosoftEdge'
@@ -97,7 +98,7 @@ export const config: WebdriverIO.Config = {
     // Define all options that are relevant for the WebdriverIO instance here
     //
     // Level of logging verbosity: trace | debug | info | warn | error | silent
-    logLevel: 'info',
+    logLevel: 'error',
     //
     // Set specific log levels per logger
     // loggers:
@@ -196,11 +197,10 @@ export const config: WebdriverIO.Config = {
         // <string> (expression) only execute the features or scenarios with tags matching the expression
         tagExpression: '',
         // <number> timeout for step definitions
-        timeout: 120000,
+        timeout: 90000,
         // <boolean> Enable this config to treat undefined definitions as warnings.
         ignoreUndefinedDefinitions: false
     },
-
 
     //
     // =====
@@ -293,6 +293,7 @@ export const config: WebdriverIO.Config = {
      * @param {object}                 context  Cucumber World object
      */
     // beforeScenario: function (world, context) {
+    //     console.log("b4 scenaro")
     // },
     /**
      *
@@ -358,9 +359,9 @@ export const config: WebdriverIO.Config = {
      * @param {Array.<Object>} capabilities list of capabilities details
      * @param {Array.<String>} specs List of spec file paths that ran
      */
-    after: async function (result, capabilities, specs) {
+    after: function (result, capabilities, specs) {
         console.log("--after-hook--")
-        await custCommands.closeBrowser()
+        // await custCommands.closeBrowser()
     },
     /**
      * Gets executed right after terminating the webdriver session.
