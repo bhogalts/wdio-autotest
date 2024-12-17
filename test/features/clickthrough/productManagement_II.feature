@@ -58,15 +58,15 @@ Feature: HDS Product_Management_II Test-Suite
 		And Write ANTE on Style Name textbox and click Search button
 		And verify the search filter products according to the given keyword for Style Name
 
-	@tc:2116 @clickthrough @bvt @productManagement
+	@tc:2116 @clickthrough @bvt @productManagement @wip
 	Scenario: PM_II_07_Verify_Global_HDS_Catalog_Search_for_Vendor
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
-		And Write ARIZONA TILE LLC 11067 on Vendor textbox and Searched
+		And Write ARIZONA TILE LLC (10182) on Vendor textbox and Searched
 		And verify the search filter products according to the given keyword for vendor
 
-	@tc:2117 @clickthrough @productManagement
+	@tc:2117 @clickthrough @productManagement @wip
 	Scenario: PM_II_08_Verify_Global_HDS_Catalog_Search_for_ILG_Number
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -75,7 +75,7 @@ Feature: HDS Product_Management_II Test-Suite
 		And verify the search filter products according to the given keyword for ILG Number
 
 
-	@tc:2118 @clickthrough @productManagement
+	@tc:2118 @clickthrough @productManagement @wip
 	Scenario: PM_II_09_Verify_Global_HDS_Catalog_Search_for_Product_Category
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -83,17 +83,17 @@ Feature: HDS Product_Management_II Test-Suite
 		And Write hardwood on Product Category textbox and Searched
 		And verify the search filter products according to the given keyword for Product Category
 
-	@tc:2119 @clickthrough @bvt @productManagement
+	@tc:2119 @clickthrough @bvt @productManagement @wip1
 	Scenario: PM_II_10_Verify_Global_HDS_Catalog_Search_for_Color_Name
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
-		And Write TOUR  on Color Name textbox and Searched
+		And Write TOUR on Color Name textbox and Searched
 		And verify the search filter products according to the given keyword for Color Name
 
 	#Product Report
 	#88
-	@tc:21200 @clickthrough  @productManagement
+	@tc:21200 @clickthrough  @productManagement @wip
 	Scenario: PM_II_11_Verify_Prod_Mgmt_Product_Types_List_page
 		# Given HDS Home page is displayed
 		When Product Reports page link under Product Management Menu is clicked

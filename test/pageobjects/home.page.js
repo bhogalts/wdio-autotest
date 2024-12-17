@@ -2515,7 +2515,7 @@ class HomePage extends BasePage {
 
     await acceptTheAlert("2523");
     consoleLog("2516L: " + await browser.getWindowHandles())
-    await browser.switchToParentWindow();
+    // await browser.switchToParentWindow();
     await waitAndClick(await homeLocators.areaTypesChk1, "areaTypes Chekbox 1");
     await waitAndClick(await homeLocators.areaTypesChk2, "areaTypes Chekbox 2");
     consoleLog("2523L: " + await browser.getWindowHandles())
@@ -2851,7 +2851,7 @@ class HomePage extends BasePage {
 
   async validateSearchFilterProductsIsDisplayedForSN() {
     await pauseBrowser(10000)  /// 10 sec wait required
-    await assertTextPresentOnElement(await this.styleNumberColumnInTable, (await this.getData())["stylenumber"])
+    await assertTextPresentOnElement(await getTextOfElement(await this.styleNumberColumnInTable), (await this.getData())["stylenumber"])
   }
 
   async setValueToStyleTypeTextBox() {
@@ -2880,7 +2880,7 @@ class HomePage extends BasePage {
   async validateSearchFilterProductsIsDisplayedForStyleName() {
 
     if (await this.styleNameCoumnInTable)
-      await assertTextPresentOnElement(((await this.styleNameCoumnInTable)), (await this.getData())["stylename"])
+      await assertTextPresentOnElement(await getTextOfElement(await this.styleNameCoumnInTable), (await this.getData())["stylename"])
     else {
       await markAPITestFailed("styleNameCoumnInTable - not present")
     }
@@ -2906,7 +2906,7 @@ class HomePage extends BasePage {
 
   async validateILGNumberColumnInTable() {
     await waitForDisappear(await homeLocators.LoadingGif)
-    await assertTextPresentOnElement(await this.ILGNumberColumnInTable, (await this.getData())["ilgnumber"])
+    await expectToContainText(await getTextOfElement(await this.ILGNumberColumnInTable), (await this.getData())["ilgnumber"])
 
   }
 
@@ -2931,7 +2931,7 @@ class HomePage extends BasePage {
   async validateSearchFilterProductsIsDisplayedForCN() {
     // (await this.colorColumnInTable).scrollIntoView();
 
-    await assertTextPresentOnElement(await this.colorColumnInTable, (await this.getData())["colorname"])
+    await expectToContainText(await getTextOfElement(await this.colorColumnInTable), (await this.getData())["colorname"])
   }
 
   async clickingOnproductTypes() {

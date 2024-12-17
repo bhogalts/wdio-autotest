@@ -49,7 +49,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Community Flooring Group Setup Page under Communities is opened and Saved
 		Examples:
 			| community_name         |
-			| uzc_E2Eflooring 240926 |
+			| eoz_E2Eflooring 241217 |
 
 	# CREATE FLOORPLAN and CREATE ROOMS : Community Management > Floor Plans
 	@E2E @EE03 @bvt @wip
@@ -152,7 +152,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with given attributes in datatable
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName | BaseHomePrice | BuyerType  | CompleteByDate |
-			| auto       | Byr       | --           | --             | plan89   | 400000        | Home Buyer | 10/11/2024     |
+			| auto       | Byr       | --           | --             | plan89   | 400000        | Home Buyer | 10/20/2025     |
 		Examples:
 			| dummy_Community_Id |
 			| 3854               |

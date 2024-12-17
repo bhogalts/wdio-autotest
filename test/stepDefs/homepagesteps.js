@@ -672,8 +672,8 @@ Then(/^Write (.+) on Style Name textbox and click Search button$/, async functio
 Then(/^verify the search filter products according to the given keyword for Style Name$/, async function () {
     await HomePage.validateSearchFilterProductsIsDisplayedForStyleName();
 })
-Then(/^Write ARIZONA TILE LLC 11067 on Vendor textbox and Searched$/, async function () {
-    await HomePage.setValueToVendorTextBox();
+Then(/^Write (.+) on Vendor textbox and Searched$/, async function (prod) {
+    await HomePage.setValueToVendorTextBox(prod);
 })
 Then(/^verify the search filter products according to the given keyword for vendor$/, async function () {
     await HomePage.validateSearchFilterProductsIsDisplayedForVendor();
@@ -690,7 +690,7 @@ Then(/^Write hardwood on Product Category textbox and Searched$/, async function
 Then(/^verify the search filter products according to the given keyword for Product Category$/, async function () {
     await HomePage.validateSearchFilterProductsIsDisplayedForPC();
 })
-Then(/^Write TOUR  on Color Name textbox and Searched$/, async function () {
+Then(/^Write TOUR on Color Name textbox and Searched$/, async function () {
     await HomePage.setValueToColorNameTextBox();
 })
 Then(/^verify the search filter products according to the given keyword for Color Name$/, async function () {

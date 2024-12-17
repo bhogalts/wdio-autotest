@@ -134,7 +134,7 @@ export async function waitAndClick(element, elementLabel = '') {
             console.log("error00: " + error);
             await browser.keys("Escape");
             await browser.refresh();
-            await browser.acceptAlert();
+            // await browser.acceptAlert();
         }
         catch (err) {
             allureReporter.addStep("waitAndClick - error.mgs: " + err, "", 'failed');
@@ -314,8 +314,8 @@ export async function isAlertPresent() {
 export async function assertTextPresentOnElement(element, expectedText) {
     try {
         await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT / 3 })
-        await expect(element).toHaveTextContaining(expectedText)
-        //chaiExpect(await browser.getUrl()).to.include(str)
+
+        await chaiExpect(element).contains(expectedText)
 
         allureReporter.addStep('Verified that ' + expectedText + ' successfully ', await getScreenshot(), 'passed');
     } catch (error) {
@@ -605,7 +605,6 @@ export async function expectToContainText(text, textPart) {
     try {
         chaiExpect(text).to.include(textPart);
         allureReporter.addStep(text + " displayed | " + new Date().getTime(), await getScreenshot(), 'passed');
-
 
     } catch (error) {
         allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
@@ -1056,7 +1055,7 @@ export async function switchToNextWindowArray() {
     try {
         await browser.pause(500)
         const handles = await browser.getWindowHandles();
-        console.log("handles: " + handles.length +" handles[1]: " + handles[1])
+        console.log("handles: " + handles.length + " handles[1]: " + handles[1])
 
         if (handles.length > 1) {
             await browser.switchWindow(handles[1])
@@ -1144,9 +1143,9 @@ export async function switchToNewWindowURL(urlText) {
 ////The Close Window command closes the current top-level browsing context
 export async function closeBrowser(label = "") {
     // try {
-        //console.log("winHandles: " + (await browser.getWindowHandles()).length)
-        // if ((await browser.getWindowHandles()).length > 0)
-            await browser.closeWindow();
+    //console.log("winHandles: " + (await browser.getWindowHandles()).length)
+    // if ((await browser.getWindowHandles()).length > 0)
+    await browser.closeWindow();
 
     // } catch (error) {
     //     console.log("error--browserclosed--: " + error)
