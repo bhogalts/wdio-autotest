@@ -5,7 +5,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 	Background: Login as HDS Admin
 		Given I am logged in to HDS as a Admin
 
-	@E2E @EEC @copyAction @bvt
+	@E2E @EEC @copyAction @bvt @wip
 	Scenario Outline: EEC_01_Open_A_Community_Having_Counter_&_Wall_Setup_Under_Taylor-Morrison-Raleigh_Subscriber
 		Given Open a Community "Westford 3s PH 2" using Search in Communities list page under Community Management menu
 
@@ -37,13 +37,13 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Then store CW Structure page areas from the source community
 		Then store CW Details page areas from the source community
 
-	@E2E @EEC @Store
+	@E2E @EEC @Store @wip
 	Scenario Outline: EEC_06_Store_Values_for_Flooring_Extras_Rules_Page_for_Source_Community
 		Then store Flooring Extras Rules List from the source community
 
 	#copyUtility function
 	@E2E @EEC @copyAction @bvt
-	Scenario Outline: EEC_07_Copy_A_Community_Having_Counter_&_Wall_Setup_Under_Taylor-Morrison-Raleigh_Subscriber
+	Scenario Outline: EEC_07_Copy_A_Community_Having_Counter_&_Wall_Service_Enabled
 		#Given open copied Community "Westford 3s PH 2" using Search in Communities list page
 		When Copy Utility link is clicked, Copy Utility page is opened
 		When A community is copied based on the following specifications in datatable

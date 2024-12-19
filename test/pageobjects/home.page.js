@@ -67,7 +67,8 @@ import {
   getTheWindowHandles,
   closeBrowser,
   doubleClickOnElement,
-  consoleError
+  consoleError,
+  handleAlert
 
 } from "../helpers/customcommands.js";
 
@@ -4088,7 +4089,7 @@ class HomePage extends BasePage {
 
   async storeCnWStructureAreas() {
 
-    await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+    await waitAndClick(await commLocator.floorPlansLink, "Floor Plans link")
     await waitForDisappear(await commLocator.LoadingGif)
 
     await waitAndClick(await commLocator.flrPlnCnWbtn, "Counter and Wall dropdown button");
@@ -4106,7 +4107,7 @@ class HomePage extends BasePage {
         await setSharedStore(`CWstructureAreaName${i}`, this.CWstructureAreaName);
       }
 
-      await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+      await waitAndClick(await commLocator.floorPlansLink, "Floor Plans link")
       await acceptTheAlert();
     } else {
       await markTestFailed(`'CWStructure page not loded in (ms) ${EXTRA_WAIT_FOR_TIMEOUT}`)
@@ -4116,7 +4117,7 @@ class HomePage extends BasePage {
   }
 
   async compareCnWStructureAreas() {
-    await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+    await waitAndClick(await commLocator.floorPlansLink, "Floor Plans link")
     await waitForDisappear(await commLocator.LoadingGif)
 
     await waitAndClick(await commLocator.flrPlnCnWbtn, "Counter and Wall dropdown button");
@@ -4136,7 +4137,7 @@ class HomePage extends BasePage {
         await expectToContainTextFF(this.CWstructureAreaName, await browser.sharedStore.get(`CWstructureAreaName${i}`));
       }
 
-      await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+      await waitAndClick(await commLocator.floorPlansLink, "Floor Plans link")
       await acceptTheAlert();
     } else {
       await markTestFailed(`'CWStructure page not loded in (ms) ${EXTRA_WAIT_FOR_TIMEOUT}`)
@@ -4146,7 +4147,7 @@ class HomePage extends BasePage {
   }
   async storeFloorPlans() {
     try {
-      await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+      await waitAndClick(await commLocator.floorPlansLink, "Floor Plans link")
       await waitForDisappear(await commLocator.LoadingGif)
       this.floorPlansTrs = (await commLocator.floorPlansTrs).length;  // 4 for westford_3s comm 
 
@@ -4165,7 +4166,7 @@ class HomePage extends BasePage {
 
   async storeFlooringControl() {
     try {
-      await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+      await waitAndClick(await commLocator.floorPlansLink, "Floor Plans link")
       await waitForDisappear(await commLocator.LoadingGif)
       await waitAndClick(await commLocator.flooringBtn, "Flooring button")
       await waitAndClick(await commLocator.flooringControlLnk, "Control option link")
@@ -4180,7 +4181,7 @@ class HomePage extends BasePage {
 
   async compareFlooringControl() {
     try {
-      await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+      await waitAndClick(await commLocator.floorPlansLink, "Floor Plans link")
       await waitForDisappear(await commLocator.LoadingGif)
       await waitAndClick(await commLocator.flooringBtn, "Flooring button")
       await waitAndClick(await commLocator.flooringControlLnk, "Control option link")
@@ -4194,7 +4195,7 @@ class HomePage extends BasePage {
 
   async compareFloorPlans() {
     try {
-      await waitAndClick(await commLocator.floorPlansLink, "floorPlans link")
+      await waitAndClick(await commLocator.floorPlansLink, "Floor Plans link")
       await waitForDisappear(await commLocator.LoadingGif)
       // this.floorPlansTrs = (await commLocator.floorPlansTrs).length;  // 4 for westford_3s comm 
       // await setSharedStore("floorPlansTrs", this.floorPlansTrs)
@@ -4222,28 +4223,33 @@ class HomePage extends BasePage {
   }
 
   async storeFlooringExtrasRulesList() {
-    try {
-      await waitAndClick(await homeLocators.flooringExtraRules, "FlooringExtraRulesList link")
-      await waitForDisappear(await commLocator.LoadingGif);
-      await setSharedStore("extraRulesSubFloorTableRows", (await homeLocators.extraRulesSubFloorTableRows).length);
-      // console.log((await homeLocators.extraRulesSubFloorTableRows).length);
-      await this.subFloorRulePriceColmValues()
+    // try {
+    await waitAndClick(await homeLocators.flooringExtraRules, "FlooringExtraRulesList link")
+    await waitForDisappear(await commLocator.LoadingGif);
+    await setSharedStore("extraRulesSubFloorTableRows", (await homeLocators.extraRulesSubFloorTableRows).length);
+    // console.log((await homeLocators.extraRulesSubFloorTableRows).length);
+    await this.subFloorRulePriceColmValues()
 
-      // open first link 
-      await waitAndClick(await homeLocators.extraRulesSubFloorOpenBtn, "extraRulesSubFloor first Open button") // first Open
-      await this.extraFlooringRulesValues(1);
-      await waitAndClick(await homeLocators.goBackbutton, "Back button")
-      await waitAndClick(await homeLocators.extraRulesSubFloorOpen2Btn, "extraRulesSubFloor second Open button") // 2nd Open
-      await this.extraFlooringRulesValues(2);
-      await waitAndClick(await homeLocators.goBackbutton, "Back button")
+    // open first link 
+    await waitAndClick(await homeLocators.extraRulesSubFloorOpenBtn, "extraRulesSubFloor first Open button") // first Open
+    await this.extraFlooringRulesValues(1);
+    // await waitAndClick(await homeLocators.goBackbutton, "Back button 1")
+    await waitAndClick(await homeLocators.flooringExtraRules, "FlooringExtraRulesList link")
 
-      //await waitAndClick(await homeLocators.extraRulesSubFloorOpen3Btn, "extraRulesSubFloor third Open button") // 3rd Open
-      //await this.extraFlooringRulesValues(3);
+    //await browser.refresh()
+    await waitAndClick(await homeLocators.extraRulesSubFloorOpen2Btn, "extraRulesSubFloor second Open button") // 2nd Open
+    // await (await homeLocators.extraRulesSubFloorOpen2Btn).click()
+    await this.extraFlooringRulesValues(2);
+    await waitAndClick(await homeLocators.flooringExtraRules, "FlooringExtraRulesList link")
 
-      // await waitAndClick(await homeLocators.commmunitiesCM, "commmunities Comm Mgmt link")
-    } catch (error) {
-      console.error(error);
-    }
+
+    //await waitAndClick(await homeLocators.extraRulesSubFloorOpen3Btn, "extraRulesSubFloor third Open button") // 3rd Open
+    //await this.extraFlooringRulesValues(3);
+
+    // await waitAndClick(await homeLocators.commmunitiesCM, "commmunities Comm Mgmt link")
+    // } catch (error) {
+    //   consoleError(error);
+    // }
   }
 
   async compareFlooringExtrasRulesList() {
@@ -4259,12 +4265,14 @@ class HomePage extends BasePage {
       await waitAndClick(await homeLocators.extraRulesSubFloorOpenBtn, "extraRulesSubFloor first Open button") // first Open
       await expectToContainTextFF(await getTextOfElement(await homeLocators.plan_lblAreas), "Copy of")
       await this.compareExtraFlooringRulesValues(1);
+      await waitAndClick(await homeLocators.flooringExtraRules, "FlooringExtraRulesList link")
+
       await waitAndClick(await homeLocators.goBackbutton, "Back button")
 
       await waitAndClick(await homeLocators.extraRulesSubFloorOpen2Btn, "extraRulesSubFloor second Open button") // 2nd Open
       await expectToContainTextFF(await getTextOfElement(await homeLocators.plan_lblAreas), "Copy of")
       await this.compareExtraFlooringRulesValues(2);
-      await waitAndClick(await homeLocators.goBackbutton, "Back button")
+      await waitAndClick(await homeLocators.flooringExtraRules, "FlooringExtraRulesList link")
 
       // await waitAndClick(await homeLocators.extraRulesSubFloorOpen3Btn, "extraRulesSubFloor third Open button") // 3rd Open
       // await this.compareExtraFlooringRulesValues(3);
@@ -4445,12 +4453,12 @@ class HomePage extends BasePage {
         let loc = (homeLocators.subFloorRulePriceColm).replace('xx', i);
         //    console.log(" ------------ ", loc)
         this.subFloorRulePriceColm = await getTextOfElement(await $(`${loc}`))  //  $("(//span[@class='install-cost'])[6]"));
-        //console.log("this.CWtileTotalInstallCostlbl ------------ ", `CWtileTotalInstallCostlbl${i}`)
+        // console.log("this.CWtileTotalInstallCostlbl ------------ ", `CWtileTotalInstallCostlbl${i}`)
         await setSharedStore(`subFloorRulePriceColm${i}`, this.subFloorRulePriceColm);
         //      console.log(`subFloorRulePriceColm${i}`, await browser.sharedStore.get(`subFloorRulePriceColm${i}`))
       }
     } catch (error) {
-
+      consoleLog("4453L: " + error)
     }
   }
 
@@ -4650,11 +4658,15 @@ class HomePage extends BasePage {
     if (await (await commLocator.Bath2TubSurroundsto7AFFIcon).isDisplayed()) {
 
       await waitAndClick(await commLocator.Bath2TubSurroundsto7AFFIcon, "Bath2TubSurroundsto7AFFIcon");
+      await handleAlert()
       await acceptTheAlert();
     }
     if (await (await commLocator.GourmetKitchenBacksplashIcon).isDisplayed()) {
 
       await waitAndClick(await commLocator.GourmetKitchenBacksplashIcon, "GourmetKitchenBacksplashIcon");
+
+      await handleAlert()
+
       await acceptTheAlert();
 
     }
@@ -4965,7 +4977,11 @@ class HomePage extends BasePage {
   }
 
   async clickCWScenarioLink() {
-    //  await pauseBrowser(30000)
+    // await pauseBrowser(30000)
+
+    // await this.openURL("/dc__buyer_editor.aspx?Job__iJobID=205558")
+    //  https://uatdmh.homedesignsystems.com/dc__buyer_editor.aspx?Job__iJobID=205558
+
     await waitAndClick(await homeLocators.scenarioListCW, "scenario list Counter & Wall");
 
   }

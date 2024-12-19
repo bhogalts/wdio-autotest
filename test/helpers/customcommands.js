@@ -131,7 +131,7 @@ export async function waitAndClick(element, elementLabel = '') {
         allureReporter.addStep(elementLabel + " webelement clicked | " + new Date().getTime(), "", 'passed');
     } catch (error) {
         try {
-            console.log("error00: " + error);
+            console.log("click(): " + error);
             await browser.keys("Escape");
             await browser.refresh();
             // await browser.acceptAlert();
@@ -175,10 +175,10 @@ export async function moveToElm(elm) {
 }
 export async function scrollIntoViewfn(elm) {
     try {
-       
-            // await elm.scrollIntoView();
-       
-            console.log("scrollIntoView skipped")
+
+        // await elm.scrollIntoView();
+
+        console.log("scrollIntoView skipped")
     }
     catch (error) {
         allureReporter.addStep("scrollIntoView - error.message: " + error.message, "", 'failed');
@@ -946,7 +946,7 @@ export async function waitUntilElementIsEnabled(element, elementLabel, wait = (2
 export async function isElmDisplayed(elm, elementLabel = '') {
     try {
         if (await elm.isDisplayed()) {
-            allureReporter.addStep(elementLabel + ' - element displayed | ' + new Date().getTime(), await getScreenshot(), 'passed');
+            allureReporter.addStep(elementLabel + ' - element displayed | ' + new Date().getTime(), "", 'passed');
             return true;
         }
         else
@@ -1179,4 +1179,21 @@ async function waituntillPageLoadCompletes() {
         }
     );
 }
+export async function handleAlert() {
+    consoleLog("1183L: " + await browser.getWindowHandles())
+
+    //await browser.url('https://webdriver.io')
+    await browser.on('dialog', async (dialog) => {
+        console.log(dialog.message()) // outputs: "Hello Dialog"
+
+        consoleLog(await browser.getWindowHandles())
+        // await getTheWindowHandles()
+        // await dialog.accept()
+    })
+    await browser.switchWindow((await browser.getWindowHandles())[0])
+    // consoleLog("1205L: " + await browser.getWindowHandles())
+    await acceptTheAlert('1188')
+    // consoleLog("1207L: " + await browser.getWindowHandles())
+}
+
 

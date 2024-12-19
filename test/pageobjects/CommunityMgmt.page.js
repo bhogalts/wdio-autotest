@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, elmIsChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName, expectToBeGreaterThanZero } from "../helpers/customcommands.js";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, elmIsChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName, expectToBeGreaterThanZero, getTheWindowHandles, handleAlert } from "../helpers/customcommands.js";
 import { default as commLocators } from "../locators/community.locators.js";
 import homeLocators from "../locators/home.locators.js";
 import BasePage from "./base.page.js";
@@ -7,6 +7,10 @@ import robot from 'robotjs';
 import path from 'path';
 import fs from 'fs';
 import pdf from 'pdf-parse';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 class CommunityMgmt extends BasePage {
 
@@ -1169,24 +1173,31 @@ class CommunityMgmt extends BasePage {
 
         let rows = dt.hashes();
         await this.openfloorTakOff()
-
+        // consoleLog("1172: " + await browser.getWindowHandles())
         await waitAndClick(await this.applyProductstoRoomsBtn, "ApplyProductstoRoomsButton")
         await waitAndClick(await this.carpetProductsChkBx)
         // await waitAndClick(await this.tilesProductsChkBx, "tilesProductsChkBx")
 
         await waitAndClick(await this.allroomsChkBx, "allroomsChkBx")
+
         //Apply and Close click
         await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
         await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
         await pauseBrowser(500)
+
         await waitAndClick(await this.applyWHCtoRoomsBtn, "applyWHCtoRoomsBtn")
         await waitAndClick(await this.carpetProductsWHCChkBx, "carpetProductsWHC CheckBox")
+
         //Apply and Close click
         await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
 
+        await handleAlert()
         await acceptTheAlert('1188')
+        // consoleLog("1207L: " + await browser.getWindowHandles())
+
 
         await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
+
         await this.setTakeOffs(rows)
 
         // if (await (await homeLocators.unsavedChangesDiv).isDisplayed())
@@ -1248,7 +1259,10 @@ class CommunityMgmt extends BasePage {
         //// guestroom
         await pauseBrowser(1000)
         await sendKeys(await this.altRoomtxtbx5, "Guestroom", "alt Guestroom");
+
+        await acceptTheAlert()
         await selectByTxt(await this.altRoomDD5, "Alt");
+
         await waitAndClick(await this.altRoormProductBtn5, "altRoormProduct buttom");
         await waitAndClick(await this.carpetProductsChkBx, "carpetProducts CheckBox")
         //await waitAndClick(await this.tilesProductsChkBx, "tilesProductsChkBx")
@@ -1864,66 +1878,70 @@ class CommunityMgmt extends BasePage {
     }
 
     async parseQuotePDF(CW_qoute = false) {
-        try {
-            //console.log((await getTheWindowHandles()).length, 'config.timeout: ' + config.waitforTimeout)
-            await waitForDisappear(await homeLocators.LoadingGif, "loading div");
+        // try {
+        //console.log((await getTheWindowHandles()).length, 'config.timeout: ' + config.waitforTimeout)
+        await waitForDisappear(await homeLocators.LoadingGif, "loading div");
 
-            await (await homeLocators.iframeViewPDF).waitForDisplayed(({ timeout: config.waitforTimeout / 2 }));
+        await (await homeLocators.iframeViewPDF).waitForDisplayed(({ timeout: config.waitforTimeout / 2 }));
 
-            const iframePresent = await (await homeLocators.iframeViewPDF).isDisplayed();
+        const iframePresent = await (await homeLocators.iframeViewPDF).isDisplayed();
 
-            console.log("parseQuotePDF() iframeViewPDFelm: " + iframePresent, "CW_Qoute- " + CW_qoute);
+        console.log("parseQuotePDF() iframeViewPDFelm: " + iframePresent, "CW_Quote- " + CW_qoute + "1891 winHandle: " + await browser.getWindowHandles());
 
-            if (iframePresent) {
-                await switchToIframe(await homeLocators.iframeViewPDF);
-                const pdfEmbed = await isElmDisplayed(await $("embed[type='application/pdf']"), "application pdf embeded");
+        if (iframePresent) {
+            await switchToIframe(await homeLocators.iframeViewPDF);
+            const pdfEmbed = await isElmDisplayed(await $("embed[type='application/pdf']"), "application pdf embeded");
 
-                console.log("iframeViewPDFelm | pdfEmbed : " + iframePresent + " | " + pdfEmbed, "CWQoute- " + CW_qoute);
+            console.log("iframeViewPDFelm | pdfEmbed : " + iframePresent + " | " + pdfEmbed, " CWQoute- " + CW_qoute + " 1897 winHandle: " + await browser.getWindowHandles());
 
-                if (pdfEmbed) {
-                    await switchToParentNoClosing();
-                    await waitAndClick(await $(".Warning-Div"), "heading text for tabbing"); ///  #umsg iframe div
-                    for (let index = 0; index < 11; index++) {
-                        await sendKeyStroke('Tab');
-                        await pauseBrowser(100);
-                    }
-                    await sendKeyStroke('Enter'); // hit download button
-                    await pauseBrowser(2000); // required
+            if (pdfEmbed) {
+                //  await switchToParentNoClosing();
+                consoleLog("1901 winHandle: " + await browser.getWindowHandles())
 
-                    let pdfFolder = '';
-                    if (!CW_qoute) {
-                        pdfFolder = path.join(__dirname, '../../projDocs/flrQuote');
-                        //// C:\ILG\qa\hds-wdio-tests\projDocs\flrQuote
-                    } else {
-                        pdfFolder = path.join(__dirname, '../../projDocs/cwQuote');
-                    }
-                    robot.typeString(pdfFolder); // 15 sec to type
-                    await pauseBrowser(2000);
-                    robot.keyTap('enter');
-                    await pauseBrowser(1000);
+                await waitAndClick(await (await $(".view-embedded-pdf")).shadow$("#download"))
 
-                    robot.keyTap('S', 'alt');
-                    await pauseBrowser(5000); /// to allow pdf to download
-                    await markTestPassed("quote download completed");
+                // // await waitAndClick(await $("#_ctl0_body_lblHeading"), "heading text for tabbing"); ///  #umsg ==iframe div
+                // for (let index = 0; index < 11; index++) {
+                //     await sendKeyStroke('Tab');
+                //     await pauseBrowser(100);
+                // }
+                // await sendKeyStroke('Enter'); // hit download button
+                // await pauseBrowser(2000); // required
 
+                let pdfFolder = '';
+                if (!CW_qoute) {
+                    pdfFolder = path.join(__dirname, '../../projDocs/flrQuote');
+                    //// C:\ILG\qa\hds-wdio-tests\projDocs\flrQuote
                 } else {
-                    markTestFailed("-pdfEmbedNotFound-");
+                    pdfFolder = path.join(__dirname, '../../projDocs/cwQuote');
                 }
-            } else if (await waitUntilElementIsDisplayedTime(await $("body center h1"), 'h1', 45000)) {
-                if (await getTextOfElement(await $("body center h1")) == "504 Gateway Time-out")
-                    await markTestFailed("floorQuoteError - 504 Gateway Time-out");
-                else {
-                    await markTestFailed("-504-TimeoutNotFound-");
-                }
+                robot.typeString(pdfFolder); // 15 sec to type
+                await pauseBrowser(2000);
+                robot.keyTap('enter');
+                await pauseBrowser(1000);
+
+                robot.keyTap('S', 'alt');
+                await pauseBrowser(5000); /// to allow pdf to download
+                await markTestPassed("quote download completed");
+
             } else {
-                //  console.log('pdf embed or 504 error not found')
-                markTestFailed("PDFquoteEmbed or 504-ErroNotFound");
+                markTestFailed("-pdfEmbedNotFound-");
             }
-        } catch (error) {
-            markTestFailed("-pdfEmbedNotFound-| catch_error: " + error)
-            console.log(error);
-            await switchToParentNoClosing();
+        } else if (await waitUntilElementIsDisplayedTime(await $("body center h1"), 'h1', 45000)) {
+            if (await getTextOfElement(await $("body center h1")) == "504 Gateway Time-out")
+                await markTestFailed("floorQuoteError - 504 Gateway Time-out");
+            else {
+                await markTestFailed("-504-TimeoutNotFound-");
+            }
+        } else {
+            //  console.log('pdf embed or 504 error not found')
+            markTestFailed("PDFquoteEmbed or 504-ErroNotFound");
         }
+        // } catch (error) {
+        //     markTestFailed("-pdfEmbedNotFound-| catch_error: " + error)
+        //     console.log(error);
+        //     await switchToParentNoClosing();
+        // }
     }
 
     async clickCreateQuoteBtn(cwQuote = false) {
