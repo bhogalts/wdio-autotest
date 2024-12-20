@@ -68,7 +68,8 @@ import {
   closeBrowser,
   doubleClickOnElement,
   consoleError,
-  handleAlert
+  handleAlert,
+  handleAlertAccept
 
 } from "../helpers/customcommands.js";
 
@@ -2441,10 +2442,12 @@ class HomePage extends BasePage {
     await sendKeys(await homeLocators.subFloorRuleNameTxt, row[1].DesignExtraName + '_' + randomText(), "DesignExtraName");
 
     await (await homeLocators.unitPriceDropdown).click();
+    await handleAlertAccept("2445");
+
+    // await acceptTheAlert();
+
     await (await homeLocators.edgeTypeddTxt).click();
     // await sendKeyStroke("Enter")
-    await pauseBrowser(1000)
-    await acceptTheAlert();
 
     await waitAndClick(await homeLocators.concreteSubfloorCarpetChk, "concrete Subfloor Carpet Chekbox");
     await waitAndClick(await homeLocators.concreteSubfloorTileChk, "concrete Subfloor Tile Chekbox");
@@ -2511,19 +2514,32 @@ class HomePage extends BasePage {
     await pauseBrowser(1000)
     consoleLog("2506L: " + await browser.getWindowHandles())
     // // await (await homeLocators.unitPriceDropdown).click();
-    await selectByTxt(await homeLocators.unitPriceDropdown, "SF", "sf")
-    consoleLog("2513L: " + await browser.getWindowHandles())
+    await handleAlert("setCW_DE_EditorPage 2514L")
+    // await acceptTheAlert("2518L");
 
-    await acceptTheAlert("2523");
-    consoleLog("2516L: " + await browser.getWindowHandles())
+    await selectByTxt(await homeLocators.unitPriceDropdown, "SF", "sf")
+    //consoleLog("2513L: " + await browser.getWindowHandles())
+    // await pauseBrowser()
+    await handleAlert("setCW_DE_EditorPage 2520L")
+    await acceptTheAlert("2521L");
+
+    // await handleAlert("setCW_DE_EditorPage 2520L")
+    // await acceptTheAlert("2521L");
+
+    await handleAlert("setCW_DE_EditorPage 2526L")
     // await browser.switchToParentWindow();
     await waitAndClick(await homeLocators.areaTypesChk1, "areaTypes Chekbox 1");
     await waitAndClick(await homeLocators.areaTypesChk2, "areaTypes Chekbox 2");
     consoleLog("2523L: " + await browser.getWindowHandles())
 
+    await handleAlert("setCW_DE_EditorPage 2528L")
+    // await acceptTheAlert("2518L");
     await waitAndClick(await homeLocators.productCatTileChk, "productCatTileChk");
     await waitAndClick(await homeLocators.productCatTileSqrChk, "productCatTileSquareChk");
     await waitAndClick(await homeLocators.edgeTypeLbl, "edgeTypeLbl");
+
+    await handleAlert("setCW_DE_EditorPage 2538L")
+    // await acceptTheAlert("2518L");
     await sendKeyStroke("Tab");
     await sendKeyStroke("Space"); // select first checkbox
 
@@ -2550,9 +2566,15 @@ class HomePage extends BasePage {
     await (await homeLocators.NSISellPriceTxt).click();
     await sendKeyStroke('Delete');
     await sendKeys(await homeLocators.NSISellPriceTxt, row[0].NSISellPrice, "NSISellPriceTxt");
-    await scrollIntoViewfn(await homeLocators.spacesCollapseDEChk)
+
+    await handleAlert("setCW_DE_EditorPage 2564L")
+    // await acceptTheAlert("2566L");
+
+    // await scrollIntoViewfn(await homeLocators.spacesCollapseDEChk)
     await waitAndClick(await homeLocators.spacesCollapseDEChk, "spaces DE Chekbox")
 
+    await handleAlert("setCW_DE_EditorPage 2564L")
+    // await acceptTheAlert("2569L");
 
   }
 
@@ -2633,6 +2655,8 @@ class HomePage extends BasePage {
   }
 
   async alertAction(act) {
+
+    await handleAlert()
 
     if (act == 'Cancel') {
       await dismissTheAlert();

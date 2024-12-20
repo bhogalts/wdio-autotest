@@ -284,9 +284,7 @@ export async function switchToNewWindow(windowName) {
 export async function acceptTheAlert(str = '') {
     try {
         await browser.acceptAlert()
-
         // allureReporter.addStep("Alert accepted " + str, await getScreenshot(), 'passed');
-
     } catch (err) {
         allureReporter.addStep(str + ' Alert not accepted - ' + err.message, await getScreenshot(), 'failed');
         console.error(err.message)
@@ -1179,8 +1177,9 @@ async function waituntillPageLoadCompletes() {
         }
     );
 }
+
 export async function handleAlert() {
-    consoleLog("1183L: " + await browser.getWindowHandles())
+    consoleLog("1182L: " + await browser.getWindowHandles())
 
     //await browser.url('https://webdriver.io')
     await browser.on('dialog', async (dialog) => {
@@ -1192,8 +1191,21 @@ export async function handleAlert() {
     })
     await browser.switchWindow((await browser.getWindowHandles())[0])
     // consoleLog("1205L: " + await browser.getWindowHandles())
-    await acceptTheAlert('1188')
+    await acceptTheAlert('1193')
     // consoleLog("1207L: " + await browser.getWindowHandles())
 }
 
+export async function handleAlertAccept(str = '') {
+    const winHandle = await browser.getWindowHandles();
+    consoleLog(str + " handleAlert: " + winHandle)
 
+    await browser.on('dialog', async (dialog) => {
+        console.log(dialog.message()) // outputs: "Hello Dialog"
+        consoleLog("str: " + str + " | " + winHandle[0])
+        // await getTheWindowHandles()
+
+        await browser.switchWindow(winHandle[0]);
+        //await dialog.accept()
+        //await acceptTheAlert("1195L handleAlert");
+    })
+}
