@@ -65,7 +65,7 @@ Feature: HDS Administration Menu Test-Suite_II
 		Examples:
 			| ServiceOffering |
 			| Counter & Wall  |
-			# | Flooring        |
+			| Flooring        |
 
 	@tc:2016 @clickthrough @admin @wip
 	Scenario Outline: AM19_Verify_Admin_Design_Extras_Delete_Button_with_Accept_Alert_for_Flooring_and_CW(2)
