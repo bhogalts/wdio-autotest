@@ -68,8 +68,7 @@ import {
   closeBrowser,
   doubleClickOnElement,
   consoleError,
-  handleAlert,
-  handleAlertAccept
+  handleAlert
 
 } from "../helpers/customcommands.js";
 
@@ -1844,6 +1843,7 @@ class HomePage extends BasePage {
   }
   async goBackToPreviousPage() {
     await waitAndClick(await homeLocators.goBackbutton, "Back button")
+    await handleAlert()
     await acceptTheAlert()
   }
 
@@ -2442,28 +2442,18 @@ class HomePage extends BasePage {
     await sendKeys(await homeLocators.subFloorRuleNameTxt, row[1].DesignExtraName + '_' + randomText(), "DesignExtraName");
 
     //await (await homeLocators.unitPriceDropdown).click();
-    await handleAlertAccept("2545L")
-    // await acceptTheAlert("2518L");
-
+    await handleAlert("2545L")
     await selectByTxt(await homeLocators.unitPriceDropdown, "SF", "sf")
 
-    //await handleAlertAccept("2450");
-
-    // await acceptTheAlert();
-
-    await handleAlertAccept("2454");
+    await handleAlert("2454");
 
     await acceptTheAlert("2451");
 
     await (await homeLocators.edgeTypeddTxt).click();
-    // await sendKeyStroke("Enter")
-    // await handleAlertAccept("2449");
 
     await waitAndClick(await homeLocators.concreteSubfloorCarpetChk, "concrete Subfloor Carpet Chekbox");
     await waitAndClick(await homeLocators.concreteSubfloorTileChk, "concrete Subfloor Tile Chekbox");
     await waitAndClick(await homeLocators.concreteSubfloorTileSqrChk, "concrete Subfloor Tile Sqr/Geometric Chekbox");
-    // await handleAlertAccept("2455");
-
 
     await waitAndClick(await homeLocators.woodenSubfloorCarpetChk, "woodenSubfloor Carpet Chekbox");
     await waitAndClick(await homeLocators.woodenSubfloorTileChk, "woodenSubfloor Tile Chkbox");
@@ -2523,15 +2513,13 @@ class HomePage extends BasePage {
     // await (await homeLocators.unitPriceDropdown).click();
     // await (await homeLocators.edgeTypeddTxt).click();
     await pauseBrowser(1000)
-    consoleLog("2506L: " + await browser.getWindowHandles())
     // // await (await homeLocators.unitPriceDropdown).click();
-    await handleAlertAccept("setCW_DE_EditorPage 2514L")
+    await handleAlert("setCW_DE_EditorPage 2514L")
 
     await selectByTxt(await homeLocators.unitPriceDropdown, "SF", "sf")
-    await handleAlertAccept("setCW_DE_EditorPage 2520L")
+    await handleAlert("setCW_DE_EditorPage 2520L")
     await acceptTheAlert("2521L");
 
-    // await handleAlertAccept("setCW_DE_EditorPage 2526L")
     await (await homeLocators.edgeTypeddTxt).click();
 
 
@@ -2539,13 +2527,11 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.areaTypesChk2, "areaTypes Chekbox 2");
     consoleLog("2523L: " + await browser.getWindowHandles())
 
-    // await handleAlertAccept("setCW_DE_EditorPage 2528L")
-
     await waitAndClick(await homeLocators.productCatTileChk, "productCatTileChk");
     await waitAndClick(await homeLocators.productCatTileSqrChk, "productCatTileSquareChk");
     await waitAndClick(await homeLocators.edgeTypeLbl, "edgeTypeLbl");
 
-    await handleAlertAccept("setCW_DE_EditorPage 2538L")
+    await handleAlert("setCW_DE_EditorPage 2538L")
     await sendKeyStroke("Tab");
     await sendKeyStroke("Space"); // select first checkbox
 
@@ -2573,12 +2559,12 @@ class HomePage extends BasePage {
     await sendKeyStroke('Delete');
     await sendKeys(await homeLocators.NSISellPriceTxt, row[0].NSISellPrice, "NSISellPriceTxt");
 
-    await handleAlertAccept("setCW_DE_EditorPage 2564L")
+    // await handleAlert("setCW_DE_EditorPage 2564L")
 
     // await scrollIntoViewfn(await homeLocators.spacesCollapseDEChk)
     await waitAndClick(await homeLocators.spacesCollapseDEChk, "spaces DE Chekbox")
 
-    await handleAlertAccept("setCW_DE_EditorPage 2564L")
+    // await handleAlert("setCW_DE_EditorPage 2564L")
 
   }
 
@@ -3227,7 +3213,7 @@ class HomePage extends BasePage {
 
     if (await (await this.buyersDC).isDisplayed()) {
       await (await this.buyersDC).scrollIntoView();
-      await waitAndClick(await this.buyersDC, "");
+      await waitAndClick(await this.buyersDC, "DC buyers link");
     } else
       await markAPITestFailed("Buyers link not displayed")
   }

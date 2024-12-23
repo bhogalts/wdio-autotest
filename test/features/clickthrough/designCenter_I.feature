@@ -47,7 +47,7 @@ Feature: HDS Design_Center_I Test-Suite
 		Then the Homesite editor or information page for the design center community homesite is loaded
 		Then ignore Homesite unsaved alert message and go back
 
-	@tc:2136 @clickthrough @designCenter
+	@tc:2136 @clickthrough @designCenter @wip1
 	#Communities - Open - Home Sites - Open
 	Scenario: DC_I_06_Verify_DC_Communities_page_Open_Homesites_editor_page
 		# Given HDS Home page is displayed
@@ -58,9 +58,9 @@ Feature: HDS Design_Center_I Test-Suite
 		Then the Homesite editor or information page for the design center community homesite is loaded
 		Then ignore Homesite unsaved alert message and go back
 
-	@tc:2137 @clickthrough @bvt @designCenter
+	@tc:2137 @clickthrough @bvt @designCenter @wip1
 	Scenario: DC_I_07_Verify_DC_Buyers_page
-		# Given HDS Home page is displayed
+	 Given HDS Home page is displayed
 		When Buyers page link under Design Center Menu is clicked
 		Then the Buyers list page is loaded
 
@@ -125,7 +125,7 @@ Feature: HDS Design_Center_I Test-Suite
 	#Buyers - Open - View Quote (flooring)
 	#Buyers - Open - View Quote (CW)
 	#Buyers - Open - View Quote (LSO)
-	@tc:2143 @clickthrough @designCenter @wip1
+	@tc:2143 @clickthrough @designCenter @wip
 	Scenario Outline: DC_I_13.1_Verify_DC_BuyerInfo_ViewQuote_For_Flooring_Service_Offerings
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -136,7 +136,7 @@ Feature: HDS Design_Center_I Test-Suite
 			| Service_Offering | Buyer_Status | Community_Name   |
 			| Flooring         | Pending      | Westford 3s PH 2 |
 
-	@tc:2143 @clickthrough @designCenter @wip1
+	@tc:2143 @clickthrough @designCenter @wip
 	Scenario Outline: DC_I_13.2_Verify_DC_BuyerInfo_ViewQuote_For_CW_Service_Offerings
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
@@ -171,7 +171,7 @@ Feature: HDS Design_Center_I Test-Suite
 			| Pending      | Westford 3s PH 2 |
 
 
-	@tc:2168 @clickthrough @bvt @designCenter @wip1
+	@tc:2168 @clickthrough @bvt @designCenter @wip
 	Scenario Outline: DC_I_15_Verify_DC_Buyers_Open_All_ServiceOfferings(3)_ViewQuoteHistory_Link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked

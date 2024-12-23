@@ -1191,7 +1191,7 @@ class CommunityMgmt extends BasePage {
         //Apply and Close click
         await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
 
-        await handleAlert()
+        await handleAlert("1194L")
         await acceptTheAlert('1188')
         // consoleLog("1207L: " + await browser.getWindowHandles())
 

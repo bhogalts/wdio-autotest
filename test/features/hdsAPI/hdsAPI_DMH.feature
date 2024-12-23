@@ -1108,7 +1108,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     Scenario Outline: API_80_Create_a_community_using_hds-api_for_Taylor_Morrison_Subscriber
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber | builderCRN |
-            | BLD0001                | NC                     | Comm UATDMH   | CRN                             |            |
+            | BLD0001                | NC                     | Comm DMH-API  | CRN                             |            |
         Then the community api returns a response status 200
 
         Given I am logged in to HDS as a Admin

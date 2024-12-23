@@ -175,13 +175,10 @@ export async function moveToElm(elm) {
 }
 export async function scrollIntoViewfn(elm) {
     try {
-
-        // await elm.scrollIntoView();
-
-        console.log("scrollIntoView skipped")
+        await elm.scrollIntoView();
     }
     catch (error) {
-        allureReporter.addStep("scrollIntoView - error.message: " + error.message, "", 'failed');
+        allureReporter.addStep("scrollIntoView() - error.message: " + error.message, "", 'failed');
         throw new ElementNotFoundError('error: ' + error.message)
     }
 }
@@ -1178,31 +1175,30 @@ async function waituntillPageLoadCompletes() {
     );
 }
 
-export async function handleAlert() {
-    consoleLog("1182L: " + await browser.getWindowHandles())
+// export async function handleAlert1() {
+//     consoleLog("1182L: " + await browser.getWindowHandles())
 
-    //await browser.url('https://webdriver.io')
-    await browser.on('dialog', async (dialog) => {
-        console.log(dialog.message()) // outputs: "Hello Dialog"
+//     //await browser.url('https://webdriver.io')
+//     await browser.on('dialog', async (dialog) => {
+//         console.log(dialog.message()) // outputs: "Hello Dialog"
 
-        consoleLog(await browser.getWindowHandles())
-        // await getTheWindowHandles()
-        // await dialog.accept()
-    })
-    await browser.switchWindow((await browser.getWindowHandles())[0])
-    // consoleLog("1205L: " + await browser.getWindowHandles())
-    await acceptTheAlert('1193')
-    // consoleLog("1207L: " + await browser.getWindowHandles())
-}
+//         consoleLog(await browser.getWindowHandles())
+//         // await getTheWindowHandles()
+//         // await dialog.accept()
+//     })
+//     await browser.switchWindow((await browser.getWindowHandles())[0])
+//     // consoleLog("1205L: " + await browser.getWindowHandles())
+//     await acceptTheAlert('1193')
+//     // consoleLog("1207L: " + await browser.getWindowHandles())
+// }
 
-export async function handleAlertAccept(str = '') {
+export async function handleAlert(str = '') {
     const winHandle = await browser.getWindowHandles();
-    consoleLog(str + " handleAlert: " + winHandle)
+    consoleLog(str + " handleAlert: " + winHandle[0])
 
     await browser.on('dialog', async (dialog) => {
         console.log(dialog.message()) // outputs: "Hello Dialog"
-        consoleLog("str: " + str + " | " + winHandle[0])
-        // await getTheWindowHandles()
+        //consoleLog("str: " + str + " | " + winHandle[0])
 
         await browser.switchWindow(winHandle[0]);
         //await dialog.accept()
