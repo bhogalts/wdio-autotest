@@ -245,15 +245,16 @@ class CommunityMgmt extends BasePage {
         return $("//a[normalize-space()='Flooring Group Setup']")
     }
     get flooringBtn() {
-        return $("//a[@id='_ctl0_body_lvData_ctrl0_btnFlooring']")
+        return $("tr[class='yellow-highlight'] div:nth-child(1)")
+        // return $("//a[@id='_ctl0_body_lvData_ctrl0_btnFlooring']")
     }
     get flooringTakeOffLnk() {
         return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff']")
     }
     get flooringControlLnk() {
-        return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringControl']")
+        return $("//div[@class='btn-group-single open']//li[1]/following-sibling::li")
+        //return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringControl']")
     }
-
     get floorPlansLink() {
         return $("//a[normalize-space()='Floor Plans']")
     }
@@ -1040,16 +1041,26 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await this.comNewBtn, "NewFloorPlan Button")
         let rows = dt.hashes();
         const randNm = this.randomNum()
-        await sendKeys(await this.floorPlanNoTxtBx, rows[0].Floor_Plan_No + randNm)
+        const fpNo = rows[0].Floor_Plan_No + randNm;
+
+        await sendKeys(await this.floorPlanNoTxtBx, fpNo)
         await sendKeys(await this.floorPlanNameTxtBx, rows[0].Floor_Plan_Name + randNm)
         await sendKeys(await this.floorPlanSqrFootTxtBx, rows[0].Floor_Plan_SF)
         await waitAndClick(await this.aSaveBtn, "Save button")
+
+        await setSharedStore("floorplanNumE2E", fpNo)
 
     }
 
     async roomsPlanSetup(dt) {
         let rows = dt.hashes();
-        await waitAndClick(await this.roomsBtn, "roomsBtn")
+        if (await getSharedStore("floorplanNumE2E")) {
+            const roomsElm = await getWebElement(await homeLocators.roomsButtonstr, await getSharedStore("floorplanNumE2E"))
+            await waitAndClick(await roomsElm, "Rooms button")
+        }
+        else {
+            await waitAndClick(await this.roomsBtn, "roomsBtn")
+        }
 
         await sendKeys(await this.rooms2TxtBx, rows[0].Rooom_Name, rows[0].Rooom_Name)
         await sendKeys(await this.rooms3TxtBx, rows[1].Rooom_Name, rows[1].Rooom_Name)
@@ -1187,14 +1198,18 @@ class CommunityMgmt extends BasePage {
 
         await waitAndClick(await this.applyWHCtoRoomsBtn, "applyWHCtoRoomsBtn")
         await waitAndClick(await this.carpetProductsWHCChkBx, "carpetProductsWHC CheckBox")
-
+        await handleAlert("1194L")
+        await acceptTheAlert('1195')
         //Apply and Close click
         await waitAndClick(await this.applyProductsBtn, "applyProductsBtn")
 
         await handleAlert("1194L")
-        await acceptTheAlert('1188')
-        // consoleLog("1207L: " + await browser.getWindowHandles())
+        await acceptTheAlert('1207')
 
+        // await pauseBrowser(1000)
+        // await handleAlert("1209L")
+
+        // await acceptTheAlert('1211L')
 
         await waitAndClick(await this.closeProductsModalBtn, "closeProductsModalBtn")
 
@@ -1213,6 +1228,8 @@ class CommunityMgmt extends BasePage {
         await sendKeys(await this.frtakeOfftxtBx, rows[3].takeOff_Amount, rows[3].Rooms + " takeoff")
         await sendKeys(await this.fvtakeOfftxtBx, rows[4].takeOff_Amount, rows[4].Rooms + " takeoff")
         await sendKeys(await this.sxtakeOfftxtBx, rows[5].takeOff_Amount, rows[5].Rooms + " takeoff")
+        await handleAlert("1230")
+        await acceptTheAlert('1231')
 
     }
 

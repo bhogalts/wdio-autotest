@@ -7,6 +7,11 @@ export default {
         return $("//td/span[text()='Active']/parent::td/preceding-sibling::td/a")
     },
 
+    get roomsButtonstr() {
+        return ("//td[normalize-space()='xx']/parent::tr//a[@class='btn btn-default btn-xs']")
+    },
+
+
     get openButtonHyp() {
         return $("//td[normalize-space()='Active']/parent::tr//a[contains(@href,'dc__buyer_editor.aspx')]")   ///  $("#_ctl0_body_grdData__ctl3_hypOpen");
     },

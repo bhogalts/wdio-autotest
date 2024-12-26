@@ -218,7 +218,8 @@ export default {
         return $("//a[@id='_ctl0_body_lvData_ctrl0_btnFlooring']") //
     },
     get flooringTakeOffLnk() {
-        return $("#_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff")
+        return $("//div[@class='btn-group-single open']//ul[@class='dropdown-menu']//a[1]")
+        // return $("#_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff")
         // return $("//a[@id='_ctl0_body_lvData_ctrl0_lnkFlooringTakeOff']")
     },
     get flooringTakeOffStr() {
