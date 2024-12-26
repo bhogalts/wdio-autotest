@@ -2,7 +2,7 @@ import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, elmIsChecked
 import { default as commLocators } from "../locators/community.locators.js";
 import homeLocators from "../locators/home.locators.js";
 import BasePage from "./base.page.js";
-import { config } from '../../wdio.conf.js';
+import { config } from '../../wdio.conf.ts';
 import robot from 'robotjs';
 import path from 'path';
 import fs from 'fs';

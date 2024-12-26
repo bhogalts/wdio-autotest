@@ -8,7 +8,7 @@ import {
 //import FindFiles from 'file-regex'
 import quotePage from "./quote.page.js";
 import homeLocators from "../locators/home.locators.js";
-import { config } from "../../wdio.conf.js";
+import { config } from "../../wdio.conf.ts";
 import {BasePage } from "./base.page.js";
 
 //const DirName = './Reports/downloads'

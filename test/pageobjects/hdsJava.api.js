@@ -1,4 +1,4 @@
-import { config } from '../../wdio.conf.js';
+import { config } from '../../wdio.conf.ts';
 import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customcommands.js';
 import authJConfig from '../data/api/hdsJ_API.json';
 import authConfigJv2 from '../data/api/hdsJavaAPIv2.json';
