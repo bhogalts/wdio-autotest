@@ -1,5 +1,5 @@
 import { Given } from "@cucumber/cucumber";
-import communityMgmtPage from "../pageobjects/CommunityMgmt.page.js";
+import communityMgmtPage from "../pageObjects/CommunityMgmt.page.js";
 import homePage from "../pageobjects/home.page.js";
 
 Given(/^Open Community_Home_Page by clicking Communities link under Community Management menu$/, async function () {
@@ -59,7 +59,7 @@ Given(/^New button is clicked in flooring design scenario list page the Buyer Id
 
 Given(/^Open the buyer details page of the Buyer Id (.+)$/, async function (buyerId) {
   await homePage.openBuyerEditor(buyerId)
-  
+
 });
 
 Given(/^New button is clicked in CW design scenario list page the Buyer Id (.+)$/, async function (buyerId) {
@@ -96,4 +96,12 @@ Given(/^Open the HDS only Product list using search (.+)$/, async function (prod
 Given(/^Open the HDS only Product list$/, async function () {
   // await homePage.clickProductsLink();
   await homePage.clickOpenButton('Open product button')
+})
+
+Given(/^open the CW scenerio details page for the buyer (.+) and store design details$/, async function (jobId) {
+  await homePage.openURL(`/dc__buyer_editor.aspx?Job__iJobID=${jobId}`)
+  //await homePage.openURL("/designcenter/buyers/cw/overview.aspx?ScenarioID=123099");
+  await homePage.clickCWScenarioLink()
+  await homePage.openActiveModule()
+  await homePage.storeCWDesignSceDetails()
 })

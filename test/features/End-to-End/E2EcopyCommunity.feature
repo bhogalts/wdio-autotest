@@ -109,7 +109,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| AutoTstReactivateQt | Flr_DS               | ds notes testing comments 122 | true                | false               |
 
 	## CREATE CW Design Scenario
-	@E2E @EEC @copyAction @bvt @wip1
+	@E2E @EEC @copyAction @bvt @wip
 	Scenario Outline: EEC_13_Create_New_Counter_&_Wall_Design_Scenario_and_Create_Quote_for_the_Buyer
 		## open buyer info page
 		When Counter & Wall link under Design Center is open for a new Scenario
@@ -152,3 +152,30 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Counter & Wall   | byr        | Westford 3s PH 2 |
 
 
+	#releated test scenarios copy CW Scenario with avaialable options
+	@E2E @EEC11 @copyAction @buyerReport @wip1
+	Scenario Outline: EEC_16_Copy_Counter_&_Wall_Scenario_with_Current_Date_and_Time
+		Given open the CW scenerio details page for the buyer 205681 and store design details
+		When user click on the Copy button to create to a new scenario using Copy-Scenario
+		And User enters the name for new CW scenerio
+		And user selects Current Date and Time and choose Active Scenario checkbox
+		When user clicks Copy button to submit page with given options
+		Then verify the new scenario is created with the same details as the source scenario
+
+	@E2E @EEC11 @copyAction @buyerReport @wip1
+	Scenario Outline: EEC_17_Copy_Counter_&_Wall_Scenario_with_Set_Date_and_Time
+		Given open the CW scenerio details page for the buyer 205681 and store design details
+		When user click on the Copy button to create to a new scenario using Copy-Scenario
+		And User enters the name for new CW scenerio
+		And user selects Set Date and Time and choose Active Scenario checkbox
+		When user clicks Copy button to submit page with given options
+		Then verify the new scenario is created with the same details as the source scenario
+
+	@E2E @EEC11 @copyAction @buyerReport @wip1
+	Scenario Outline: EEC_18_Copy_Counter_&_Wall_Scenario_with_Job_Effective_Date_and_Time
+		Given open the CW scenerio details page for the buyer 205681 and store design details
+		When user click on the Copy button to create to a new scenario using Copy-Scenario
+		And User enters the name for new CW scenerio
+		And user selects Job Effective Date and Time and choose Active Scenario checkbox
+		When user clicks Copy button to submit page with given options
+		Then verify the new scenario is created with the same details as the source scenario

@@ -1,4 +1,4 @@
-import { config } from "../../wdio.conf";
+import { config } from "../../wdio.conf.ts";
 import {
   isElmDisplayed,
   waitForDisappear,
@@ -87,10 +87,6 @@ class HomePage extends BasePage {
   get productList() {
     return $("=Products List");
   }
-  // get openProduct() {
-  //   return $("//td/span[text()='Active']/parent::td/preceding-sibling::td/a")
-  //   // return $("#_ctl0_body_grdData__ctl3_hypOpen");
-  // }
   get signOutOfHDS() {
     return $("=Sign Out");
   }
@@ -1475,7 +1471,7 @@ class HomePage extends BasePage {
 
   async navigateToProductListPage() {
     await waitAndClick(await this.productList, "Product List");
-    await waitAndClick(await homeLocators.openProduct, "Open button");
+    await waitAndClick(await homeLocators.openActiveAnc, "Open button");
   }
 
   async validateHDSHomePageIsDisplayed() {
@@ -3228,7 +3224,11 @@ class HomePage extends BasePage {
   }
 
   async clickOpenButtonforActive() {
-    await waitAndClick(await homeLocators.openProduct, "open button for active");
+    await waitAndClick(await homeLocators.openActiveAnc, "open button for active");
+  }
+
+  async openActiveModule() {
+    await waitAndClick(await homeLocators.openActiveButton, "open button for active");
   }
 
   async getScenarioId() {
@@ -3406,7 +3406,7 @@ class HomePage extends BasePage {
   }
 
   async clickingOnOpenButtonInActiveService_OfferingDS() {
-    await waitAndClick(await homeLocators.openProduct, "open button");
+    await waitAndClick(await homeLocators.openActiveAnc, "open button");
     await waitForDisappear(await homeLocators.LoadingGif)
   }
 
@@ -4642,6 +4642,7 @@ class HomePage extends BasePage {
       await expectToContainText(await getTextOfElement(await homeLocators.h2Smallspan), scenarioName)
 
       await setSharedStore("CW_scenarioName", scenarioName)
+      await setSharedStore("CW_scenario_url", await getTheURL())
 
     } catch (error) {
       console.error(error)
@@ -6252,6 +6253,63 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.miscMaterialCostInput, "miscMaterialCostInput: " + parseInt(miscPrice))
     await waitAndClick(await homeLocators.saveButton, "save button")
     await waitForDisplay(await homeLocators.greenSuccessDiv)
+  }
+
+  async storeCWDesignSceDetails() {
+
+    await waitForDisappear(await homeLocators.LoadingGif)
+
+    const amtText = await getTextOfElement(await homeLocators.roomValuesComputedLbl);
+    consoleLog("amtText 6263: " + amtText)
+    await setSharedStore("CWDesignScnAmt", await amtText.replace(/[^\d.-]+/g, ''))
+
+  }
+
+  async clickCWCopyBtn() {
+    await waitAndClick(await commLocator.cmdCopyBtn, "copy button")
+  }
+
+  async enterNewCWName() {
+
+    const scnName = (await getValueOfElement(await commLocator.scenarioNameTxt)).substring(8) + " " + randomText();
+    // consoleLog("CW_scenarioName: " + scnName)
+
+    await sendKeysSetValue(await commLocator.scenarioNameTxt, scnName)
+
+    await setSharedStore("CW_scenarioNameLbl", (await getValueOfElement(await commLocator.scenarioNameTxt)).trim())
+    // consoleLog("CW_scenarioNameLabel: " + await getSharedStore("CW_scenarioNameLbl"))
+  }
+
+  async selectActiveScenario(currtime) {
+
+    await waitAndClick(await commLocator.newEffectiveDateChk, "newEffectiveDate Checkbox");
+
+    if (currtime == 'Job Effective')
+      await selectByTxt(await commLocator.selectDateTimeDrp, "Job Effective Date and Time");
+    if (currtime == 'Set') {
+      await selectByTxt(await commLocator.selectDateTimeDrp, "Set Date and Time");
+      await sendKeysSetValue(await commLocator.txtEffectiveDate, "12/31/" + new Date().getFullYear())
+    }
+    await waitAndClick(await commLocator.activeScenarioChk, "ActiveScenario Chekbox");
+  }
+
+  async copySubmitBtn() {
+    await waitAndClick(await commLocator.copySubmitBtn, "Copy-submit button")
+    await waitForDisplay(await homeLocators.LoadingGif)
+    await waitForDisappear(await homeLocators.LoadingGif)
+
+    await (await homeLocators.greenSuccessAlertDiv).waitForDisplayed({ timeout: 5000 });
+    await expectToBeDisplayed(await homeLocators.greenSuccessAlertDiv, "green success message");
+    await sendKeyStroke('Escape');
+  }
+
+  async compareDesignScenario() {
+    const str = await getWebElement(await commLocator.h2smallspan, await getSharedStore("CW_scenarioNameLbl"))
+    await expectToBeDisplayed(await str, "CW_Scenario Name Label")
+    const amtText = (await getTextOfElement(await homeLocators.roomValuesComputedLbl)).replace(/[^\d.-]+/g, '');
+    consoleLog("amtText 6294: " + amtText)
+
+    await expectToContainText(amtText, await getSharedStore("CWDesignScnAmt"))
   }
 
   async openBuyerEditor(buyerId) {

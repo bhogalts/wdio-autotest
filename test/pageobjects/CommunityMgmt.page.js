@@ -1088,7 +1088,7 @@ class CommunityMgmt extends BasePage {
 
     async openCommunityEditPage(commName = "AutoTest") {
 
-        //await setSharedStore('CommunityName', "vhc_E2Eflooring 240624");  // temp .. to test only
+       // await setSharedStore('CommunityName', "zmy_E2Eflooring 241227");  // temp .. to test only
 
         let comm = await getSharedStore('CommunityName');
         //console.log("openCommunityEditPage -- com ------------- :  " + comm)
@@ -1228,8 +1228,8 @@ class CommunityMgmt extends BasePage {
         await sendKeys(await this.frtakeOfftxtBx, rows[3].takeOff_Amount, rows[3].Rooms + " takeoff")
         await sendKeys(await this.fvtakeOfftxtBx, rows[4].takeOff_Amount, rows[4].Rooms + " takeoff")
         await sendKeys(await this.sxtakeOfftxtBx, rows[5].takeOff_Amount, rows[5].Rooms + " takeoff")
-        await handleAlert("1230")
-        await acceptTheAlert('1231')
+        //await handleAlert("1230")
+        //await acceptTheAlert('1231')
 
     }
 

@@ -66,6 +66,9 @@ export default {
     get commContenth2span() {
         return $("span[id='_ctl0_body_lblHeading'] small");
     },
+    get h2smallspan() {
+        return ("//small[normalize-space()='xx']");
+    },
     get WHCEfficiencyRdBtn() {
         return $("//input[@id='_ctl0_body_WHCEfficiencyRadioButton1']");  // WHCEfficiencyRadioButton yes option
     },
@@ -630,7 +633,6 @@ export default {
     get txtNewCommunityId() { return $("#txtNewCommunityId") }, /// W3S_Copy
     get cmdCopy() { return $("#_ctl0_body_cmdCopy") },  // copy button 
     get lblConfirmMessage() { return $("#lblConfirmMessage") }, /// green copy confirm message
-
     get txtCommunityName() { return $("#txtCommunityName") }, // comm name info page 
     get txtDateOpened() { return $("#_ctl0_body_txtDateOpened") },
     get txtFlooringSelectorDisclosure() { return $("textarea[name='_ctl0:body:txtFlooringSelectorDisclosure']") },  /// reports setup
@@ -784,7 +786,14 @@ export default {
     get searchIsLoadingDiv() { return $("div[data-bind='visible: IsLoading()']") },
     get inputDescTxtBox() { return $("input[placeholder='Description']") },
 
-
+    get cmdCopyBtn() { return $("#cmdCopyCwDesign") },  // copy cw button  
+    get copySubmitBtn() { return $("#btInsertCopy") },  // copy button on modal
+    get scenarioNameTxt() { return $("#txtScenarioName") },  // ScenarioName txtbox
+    get scenarioNameLbl() { return $("small[data-bind=' text: Name']") },  // ScenarioName Label
+    get newEffectiveDateChk() { return $("label[for='chkNewEffectiveDate']") },  // NewEffectiveDate chkbox
+    get selectDateTimeDrp() { return $("#drpSelectDateTime") },  // #drpSelectDateTime  : Current Date and Time | Job Effective Date and Time | Set Date and Time |
+    get activeScenarioChk() { return $("label[for='chkActive']") },  // label[for='chkActive']
+    get txtEffectiveDate() { return $("#txtEffectiveDate") },
 
 
 }

@@ -1,6 +1,6 @@
 import { Given } from "@cucumber/cucumber";
-import buyersPage from '../pageobjects/buyers.page.js';
-import homePage from '../pageobjects/home.page.js';
+import buyersPage from  "../pageObjects/buyers.page.js"
+import homePage from "../pageObjects/home.page.js"
 
 
 Given(/^I am on Buyer list page$/, async function () {
@@ -51,4 +51,5 @@ Given(/^User Navigates to The Buyer's Report page for (.+)$/, async function (se
 Given(/^User clicks to The Buyer's Report page link$/, async function () {
     await buyersPage.navigateToBuyersReportsPage();
 })
+
 

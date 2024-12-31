@@ -1,5 +1,5 @@
 import { When } from "@cucumber/cucumber";
-import communityMgmtPage from "../pageobjects/CommunityMgmt.page.js";
+import communityMgmtPage from "../pageObjects/CommunityMgmt.page.js";
 import homePage from "../pageobjects/home.page.js";
 
 When(/^New button clicked to create new community and community information page$/, async function () {
@@ -176,3 +176,19 @@ When(/^CW tab is clicked and Community Standard setup page opens, click Edit but
   await homePage.clickCWTab();
   await homePage.clickProductEdit1Btn(prod);
 })
+
+When(/^user click on the Copy button to create to a new scenario using Copy-Scenario$/, async function () {
+  await homePage.clickCWCopyBtn();
+})
+
+When(/^User enters the name for new CW scenerio$/, async function () {
+  await homePage.enterNewCWName();
+})
+
+When(/^user selects (.+) Date and Time and choose Active Scenario checkbox$/, async function (current) {
+  await homePage.selectActiveScenario(current);
+})
+
+When(/^user clicks Copy button to submit page with given options$/, async function () {
+  await homePage.copySubmitBtn();
+})   

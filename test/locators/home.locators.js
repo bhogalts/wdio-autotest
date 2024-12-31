@@ -3,15 +3,15 @@ export default {
     get productList() {
         return $("=Products List");
     },
-    get openProduct() {
+    get openActiveAnc() {
         return $("//td/span[text()='Active']/parent::td/preceding-sibling::td/a")
     },
-
+    get openActiveButton() {
+        return $("//td/span[text()='Active']/parent::td/preceding-sibling::td/button")
+    },
     get roomsButtonstr() {
         return ("//td[normalize-space()='xx']/parent::tr//a[@class='btn btn-default btn-xs']")
     },
-
-
     get openButtonHyp() {
         return $("//td[normalize-space()='Active']/parent::tr//a[contains(@href,'dc__buyer_editor.aspx')]")   ///  $("#_ctl0_body_grdData__ctl3_hypOpen");
     },
@@ -1848,7 +1848,12 @@ export default {
 
     get stdProductNameLbl() {
         return $("(//span[@class='EditorLabel'][normalize-space()='Product:'])[last()]/..//span[2]")
+    },
+    get roomValuesComputedLbl() {
+        return $("h3[class='roomComputed value-content-area pull-right'] span[data-bind='text: roomValuesComputed']")
     }
+
+
     //  get cw_tab() {
     //     return $("asdas")
     // },

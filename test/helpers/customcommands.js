@@ -1175,7 +1175,7 @@ async function waituntillPageLoadCompletes() {
     );
 }
 
-// export async function handleAlert1() {
+// export async function handleAlert() {
 //     consoleLog("1182L: " + await browser.getWindowHandles())
 
 //     //await browser.url('https://webdriver.io')

@@ -1,10 +1,9 @@
 import { Given, When, Then } from "@cucumber/cucumber";
 import { pauseBrowser, urlContainStr, } from "../helpers/customcommands.js";
-import buyersPage from "../pageobjects/buyers.page.js";
-import buyersReportsPage from "../pageobjects/buyers.reports.page.js";
+import buyersPage from "../pageObjects/buyers.page.js";
+import buyersReportsPage from "../pageObjects/buyers.reports.page.js";
 import HomePage from "../pageobjects/home.page.js";
-import quotePage from '../pageobjects/quote.page.js'
-
+import quotePage from '../pageObjects/quote.page.js'
 import data from "../../test/utility/appData.js";
 const envUrl = new data().getUrl();
 

@@ -1,5 +1,5 @@
 import { Then } from "@cucumber/cucumber";
-import communityMgmtPage from "../pageobjects/CommunityMgmt.page.js";
+import communityMgmtPage from "../pageObjects/CommunityMgmt.page.js";
 import homePage from "../pageobjects/home.page.js";
 
 Then(/^verify 'Community Status' checkbox to 'Include in Open Communities' is Checked$/, async function () {
@@ -278,6 +278,10 @@ Then(/^save the flooring design scenerio id from url query params$/, async () =>
 
 Then(/^save the CW design scenerio id from url query params$/, async () => {
   await homePage.getScenarioId()
+})
+
+Then(/^verify the new scenario is created with the same details as the source scenario$/, async () => {
+  await homePage.compareDesignScenario()
 })
 
 // Then(/^xxxx$/, async () => {
