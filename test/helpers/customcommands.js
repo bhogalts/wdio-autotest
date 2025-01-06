@@ -538,6 +538,16 @@ export async function markTestPassed(elementLabel = '', isScreenshot = true) {
 
     }
 }
+export async function markTestPassed_NoSS(elementLabel = '') {
+    try {
+        chaiExpect(true).to.be.true;
+        allureReporter.addStep(elementLabel + ' displayed | ' + new Date().getTime(), '', 'passed');
+
+    } catch (error) {
+        allureReporter.addStep(elementLabel + ' not displayed', await getScreenshot(), 'failed');
+
+    }
+}
 export async function markTestFailed(elementLabel, isScreenshot = true) {
     try {
         chaiExpect(false).to.be.true;

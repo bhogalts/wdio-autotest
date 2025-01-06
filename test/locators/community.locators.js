@@ -751,6 +751,9 @@ export default {
     get searchZoneBtn() { return $("(//button[@title='Search'])[2]") },
     get searchProductsBtn() { return $("a[id='tabSearchProducts'] span[class='glyphicon glyphicon-search']") }, // Q search btn, click
     get product2RdBtn() { return $("(//input[@name='optSearchRadio'])[7]") },  /// [2]
+    get product2ndRdBtn() { return $(`(//span[@data-bind="text: StyleName, style: { fontWeight: IsUsedInDesignArea() ? 'bold' : '' }"])[2]`) },
+    get product2ndColorDrp() { return $(`(//select[contains(@data-bind,'visible: ShowColorDropdown(),')])[2]`) }, // dropdown for color select
+
     get productColor9dd() { return $("(//select[@class='form-control-inline input-sm'])[9]") },
     get product7RdBtn() { return $("(//input[@name='optSearchRadio'])[3]") },
     get product7Select() { return $("(//select[@class='form-control-inline input-sm'])[5]") },
@@ -795,5 +798,6 @@ export default {
     get activeScenarioChk() { return $("label[for='chkActive']") },  // label[for='chkActive']
     get txtEffectiveDate() { return $("#txtEffectiveDate") },
 
-
+    get zone01SearchBtn() { return $("(//button[@title='Search'])[2]") },
+    get tabSearchProducts() { return $("#tabSearchProducts") }, /// zone01Search modal
 }

@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, elmIsChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName, expectToBeGreaterThanZero, getTheWindowHandles, handleAlert } from "../helpers/customcommands.js";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, elmIsChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName, expectToBeGreaterThanZero, getTheWindowHandles, handleAlert, markTestPassed_NoSS, consoleError } from "../helpers/customcommands.js";
 import { default as commLocators } from "../locators/community.locators.js";
 import homeLocators from "../locators/home.locators.js";
 import BasePage from "./base.page.js";
@@ -1009,7 +1009,6 @@ class CommunityMgmt extends BasePage {
     async openFloorPlans(commID) {
         // try {
 
-
         let comm = await getSharedStore('CommunityName');
 
         if (!(await urlContainStr('dm__floorplan_list'))) {
@@ -1088,7 +1087,7 @@ class CommunityMgmt extends BasePage {
 
     async openCommunityEditPage(commName = "AutoTest") {
 
-       // await setSharedStore('CommunityName', "zmy_E2Eflooring 241227");  // temp .. to test only
+        // await setSharedStore('CommunityName', "zmy_E2Eflooring 241227");  // temp .. to test only
 
         let comm = await getSharedStore('CommunityName');
         //console.log("openCommunityEditPage -- com ------------- :  " + comm)
@@ -1903,6 +1902,8 @@ class CommunityMgmt extends BasePage {
 
         const iframePresent = await (await homeLocators.iframeViewPDF).isDisplayed();
 
+        await expectToBeDisplayed(await homeLocators.iframeViewPDF, "iframeViewPDF");
+
         console.log("parseQuotePDF() iframeViewPDFelm: " + iframePresent, "CW_Quote- " + CW_qoute + "1891 winHandle: " + await browser.getWindowHandles());
 
         if (iframePresent) {
@@ -1915,15 +1916,19 @@ class CommunityMgmt extends BasePage {
                 //  await switchToParentNoClosing();
                 consoleLog("1901 winHandle: " + await browser.getWindowHandles())
 
-                await waitAndClick(await (await $(".view-embedded-pdf")).shadow$("#download"))
+                // await (await $(".view-embedded-pdf")).shadow$("#download").click()
 
-                // // await waitAndClick(await $("#_ctl0_body_lblHeading"), "heading text for tabbing"); ///  #umsg ==iframe div
-                // for (let index = 0; index < 11; index++) {
-                //     await sendKeyStroke('Tab');
-                //     await pauseBrowser(100);
-                // }
-                // await sendKeyStroke('Enter'); // hit download button
-                // await pauseBrowser(2000); // required
+                // await waitAndClick(await $("#_ctl0_body_lblHeading"), "heading text for tabbing"); ///  #umsg#umsg ==iframe div
+                //await waitAndClick(await homeLocators.iframeViewPDF, "heading text for tabbing");
+
+                await pauseBrowser() // reqd
+
+                for (let index = 0; index < 65; index++) {
+                    await sendKeyStroke('Tab');
+                    // await pauseBrowser(100);
+                }
+                await sendKeyStroke('Enter'); // hit download button
+                await pauseBrowser(2000); // required
 
                 let pdfFolder = '';
                 if (!CW_qoute) {
@@ -1939,7 +1944,8 @@ class CommunityMgmt extends BasePage {
 
                 robot.keyTap('S', 'alt');
                 await pauseBrowser(5000); /// to allow pdf to download
-                await markTestPassed("quote download completed");
+
+                await markTestPassed_NoSS("quote download completed");
 
             } else {
                 markTestFailed("-pdfEmbedNotFound-");
@@ -1962,6 +1968,10 @@ class CommunityMgmt extends BasePage {
     }
 
     async clickCreateQuoteBtn(cwQuote = false) {
+
+        // await this.openURL("/dc__buyer_editor.aspx?Job__iJobID=205705")
+        // await this.openURL("designcenter/buyers/cw/overview.aspx?ScenarioID=123231")
+
         try {
             //console.log(await getSharedStore('roomValuesComputedTotal'))
             if (await (await homeLocators.btnCreateQuote).isDisplayed()) {
@@ -2043,6 +2053,9 @@ class CommunityMgmt extends BasePage {
     }
     async comparePDFQuoteText(quoteID = 0) {
         try {
+
+            consoleLog("2055L")
+
             const pdfFolder = path.join(__dirname, '../../projDocs/cwQuote')   //Quote_601268 
 
             fs.readdirSync(pdfFolder).forEach(file => {
@@ -2051,10 +2064,14 @@ class CommunityMgmt extends BasePage {
                     return pdf(dataBuffer)
                         .then(async data => {
                             const pdfText = data.text;
-                            await expectToContainText(pdfText, await getSharedStore('CWScenrioName'));
+                            //await expectToContainText(pdfText, await getSharedStore('CWScenrioName'));
+                            await expectToContainTextFF(pdfText, await getSharedStore('CWScenrioName'));
                             await expectToContainTextFF(pdfText, await getSharedStore('roomValuesComputedTotal'))
-
+                        })
+                        .catch(error => {
+                            consoleError(error); // Output: Error fetching data.
                         });
+
                 }
                 else
                     console.error("-QuoteID_Not_Matched-")

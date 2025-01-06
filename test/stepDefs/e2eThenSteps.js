@@ -172,8 +172,15 @@ Then(/^New Counter & Wall Design scenario is created with the following attribut
   await homePage.createCWDesignScenerio(dt)
 })
 
-Then(/^A grout product and products for all required takeOffs are added and saved in the details page for each of the WT areas listed in datatable$/, async (dt) => {
-  await homePage.addgroutandProduct(dt)
+Then(/^required products are added to CW takeoffs for WT areas given datatable and grout product is added to the takeOffs$/, async (dt) => {
+  await homePage.addGroutAndProduct(dt)
+})
+
+Then(/^Show Quotability Status button disappears and Create Quote button appears in the CW Scenario Overview page$/, async () => {
+  await homePage.expectCreateQuoteBtn()
+})
+Then(/^an area is added to the design using the plus sign the Incomplete Area button appears and reload the page$/, async function () {
+  await homePage.addCWareWithPlusIconClick();
 })
 
 Then(/^the alert appears and (.+) the alert for (.+)$/, async (act, src) => {

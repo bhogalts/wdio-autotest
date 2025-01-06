@@ -33,7 +33,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	### Add Flooring Standard Products
 	@E2E @EE02 @bvt @wip
-	Scenario Outline: EE03_Add_Flooring_Standard_Products_To_Community
+	Scenario Outline: EE03_Add_Flooring_Standard_Products_To_the_Community
 		Given <community_name> community info page is opened and Standard Setups menu link is clicked
 		#Given to avoid 'No Default Standard Edge Type Has Been Set' warning, set standard for default edge type for the community
 		When Flooring products with the given attributes in datatable are added as standards
@@ -49,16 +49,15 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Community Flooring Group Setup Page under Communities is opened and Saved
 		Examples:
 			| community_name         |
-			| eoz_E2Eflooring 241217 |
+			| mcr_E2Eflooring 241226 |
 
 	# CREATE FLOORPLAN and CREATE ROOMS : Community Management > Floor Plans
-	@E2E @EE03 @bvt @wip
-
-	Scenario Outline: EE04_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms
+	@E2E @EE03 @bvt @wip1
+	Scenario Outline: EE04_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms_to_the_Floor_Plan
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When New floor plan for the community is created and Save with the given attributes in datatable
 			| Floor_Plan_No | Floor_Plan_Name | Floor_Plan_SF |
-			| 2024          | FP_             | 2400          |
+			| 2025          | FP_             | 2400          |
 		When Rooms button is clicked and given attributes in datatable are added to the floorplan
 			| Rooom_Name | Sqr_Footage |
 			| Bedroom    | 600         |
@@ -71,7 +70,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then The Flooring Rooms page is Saved
 		Examples:
 			| dummy_Community_Id | community_name         |
-			| 5889               | grt_E2Eflooring 240925 |
+			| 6194               | zmy_E2Eflooring 241227 |
 
 	#### takeOff_Amount = SF/width
 	## Create Flooring TakeOffs
@@ -90,9 +89,9 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Product Control by Area for floor plan is saved for the TakeOffs
 		Examples:
 			| dummy_Community_Id |
-			| 5908               |
+			| 6186               |
 
-	@E2E @EE05 @bvt @wip
+	@E2E @EE05 @bvt @wip1
 	Scenario Outline: EE06_Floor_Plan_With_Alternate_Room_Configurations
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		#When Alternate rooms are added to the floor plans
@@ -135,7 +134,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 	# 		| 3874               |
 
 	## create homesite create lot
-	@E2E @EE08 @bvt @wip
+	@E2E @EE08 @bvt @wip1
 	Scenario Outline: EE09_Create_Homesite_For_The_Community
 		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
@@ -147,7 +146,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| 4507               |
 
 	## CREATE BUYER
-	@E2E @EE09 @bvt @wip
+	@E2E @EE09 @bvt @wip1
 	Scenario Outline: EE10_Create_New_Buyer_on_The_Lot
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with given attributes in datatable
@@ -158,7 +157,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| 3854               |
 	#### CORNEAL | CARIBBEAN BLUE || 200658 | 208483
 	## CREATE Flooring Design scenrio
-	@E2E @EE09 @bvt @wip
+	@E2E @EE09 @bvt @wip1
 	Scenario Outline: EE11_Create_New_Flooring_Design_Scenario_For_The_Buyer
 		# Given Open the buyer details page of the Buyer Id 200658
 		Given Flooring Design Scenario page is opened for the Buyer
@@ -174,17 +173,17 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| 3854               |
 
 	# #if no value passed to color and grout-->they are picked randomly
-	@E2E @EE10 @bvt @wip
+	@E2E @EE10 @bvt @wip1
 	Scenario Outline: EE12_Add_Additional_Items_Added_To_Flooring_Room_Editor_Page
 		When Additional items with price 250 added to the flooring room editor page
 		Then Additional Items on the Design Scenario page is confirmed
 
-	@E2E @EE11 @bvt @wip
+	@E2E @EE11 @bvt @wip1
 	Scenario Outline: EE13_Apply_Adjustments_to_The_Room_With_a_Reason
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
 		Then an Adjustment of -350 is applied with a reason of Builder Discount to the room
 
-	@E2E @EE12 @bvt @wip
+	@E2E @EE12 @bvt @wip1
 	Scenario Outline: EE14_Validate_View_Quote_Report_Entries_For_The_Design_Scenario
 		#Given Buyers Page link under Design Center Menu is clicked
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario

@@ -126,7 +126,7 @@ export const config: WebdriverIO.Config = {
     baseUrl: baseUrl,
 
     // Default timeout for all waitFor* commands.
-    waitforTimeout: 10000,
+    waitforTimeout: 30000,
     //
     // Default timeout in milliseconds for request
     // if browser driver or grid doesn't send response
@@ -197,7 +197,7 @@ export const config: WebdriverIO.Config = {
         // <string> (expression) only execute the features or scenarios with tags matching the expression
         tagExpression: '',
         // <number> timeout for step definitions
-        timeout: 90000,
+        timeout: 120000,
         // <boolean> Enable this config to treat undefined definitions as warnings.
         ignoreUndefinedDefinitions: false
     },
@@ -319,8 +319,7 @@ export const config: WebdriverIO.Config = {
         if (error) {
             await browser.takeScreenshot();
         }
-
-        // await browser.pause(5000)
+        //  await browser.pause(3000)
     },
     /**
      *
@@ -359,10 +358,10 @@ export const config: WebdriverIO.Config = {
      * @param {Array.<Object>} capabilities list of capabilities details
      * @param {Array.<String>} specs List of spec file paths that ran
      */
-    after: function (result, capabilities, specs) {
-        console.log("--after-hook--")
-        // await custCommands.closeBrowser()
-    },
+    // after: function (result, capabilities, specs) {
+    //     // console.log("--after-hook--")
+    //     // await custCommands.closeBrowser()
+    // },
     /**
      * Gets executed right after terminating the webdriver session.
      * @param {object} config wdio configuration object

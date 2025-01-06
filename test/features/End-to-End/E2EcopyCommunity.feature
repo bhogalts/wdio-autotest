@@ -26,7 +26,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 	Scenario Outline: EEC_03_Store_the_Values_for_Standard_Setup_Page_for_Source_Community
 		Then Store the values for Standard Setup page
 
-	@E2E @EEC @Store
+	@E2E @EEC @Store @wip
 	Scenario Outline: EEC_04_Store_the_Values_for_Floor_Plan_Alternate_Room_Configuration_Pages_for_Source_Community
 		Then Store the values for Floor Plans page
 		Then Store the values for Floor Plans Alternate Room Configurtions page
@@ -98,7 +98,6 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName              | BaseHomePrice | BuyerType  | CompleteByDate |
 			| Auto       | Byr       | Keelea Krear | --             | AutoCommunity_Source_ | 480000        | Home Buyer | 10/11/2023     |
 
-
 	## CREATE Flooring_Design_Scenario
 	@E2E @EEC @copyAction @bvt
 	Scenario Outline: EEC_12_Create_a_New_Flooring_Design_Scenario_For_the_Buyer
@@ -110,20 +109,29 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 
 	## CREATE CW Design Scenario
 	@E2E @EEC @copyAction @bvt @wip
-	Scenario Outline: EEC_13_Create_New_Counter_&_Wall_Design_Scenario_and_Create_Quote_for_the_Buyer
+	Scenario Outline: EEC_13.0_Create_New_Counter_&_Wall_Design_Scenario_and_Add_Areas_to_the_Design
 		## open buyer info page
 		When Counter & Wall link under Design Center is open for a new Scenario
 		Then New Counter & Wall Design scenario is created with the following attributes in datatable
 			| scenario_Name | designer_name | effective_Date | is_Active_Scenario |
 			| CW_DS         | Keelea Krear  | current date   | true               |
-		When one of the expected areas is added to the design using the plus sign the Incomplete Area button appears and reload the page
+		Then an area is added to the design using the plus sign the Incomplete Area button appears and reload the page
+
+	## CREATE CW Design Scenario
+	@E2E @EEC @copyAction @bvt @wip
+	Scenario Outline: EEC_13.1_CW_design_Scenario_Add_Required_Products_CW_takeoffs
 		When the Show Quotability Status button is clicked in the CW Scenario Overview page
-		Then A grout product and products for all required takeOffs are added and saved in the details page for each of the WT areas listed in datatable
+		Then required products are added to CW takeoffs for WT areas given datatable and grout product is added to the takeOffs
 			# not used iin the test step
 			| Room_Name | Area_Name    |
 			| bathroom  | bathroomArea |
 			| bedroom   | bedroom1Area |
 			| kitchen   | kitchenArea  |
+		Then Show Quotability Status button disappears and Create Quote button appears in the CW Scenario Overview page
+
+	## CREATE CW Design Scenario
+	@E2E @EEC @copyAction @bvt @wip1
+	Scenario Outline: EEC_13.2_Create_Quote_for_the_Buyer
 		When the create quote button is clicked in the Scenario overview page
 		Then verify the amount for the rooms are correct in the calculator breakdown
 
@@ -151,19 +159,9 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Service_offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | byr        | Westford 3s PH 2 |
 
-
 	#releated test scenarios copy CW Scenario with avaialable options
-	@E2E @EEC11 @copyAction @buyerReport @wip1
-	Scenario Outline: EEC_16_Copy_Counter_&_Wall_Scenario_with_Current_Date_and_Time
-		Given open the CW scenerio details page for the buyer 205681 and store design details
-		When user click on the Copy button to create to a new scenario using Copy-Scenario
-		And User enters the name for new CW scenerio
-		And user selects Current Date and Time and choose Active Scenario checkbox
-		When user clicks Copy button to submit page with given options
-		Then verify the new scenario is created with the same details as the source scenario
-
-	@E2E @EEC11 @copyAction @buyerReport @wip1
-	Scenario Outline: EEC_17_Copy_Counter_&_Wall_Scenario_with_Set_Date_and_Time
+	@E2E @EEC11 @copyAction @buyerReport @wip
+	Scenario Outline: EEC_16_Copy_Counter_&_Wall_Scenario_with_Set_Date_and_Time
 		Given open the CW scenerio details page for the buyer 205681 and store design details
 		When user click on the Copy button to create to a new scenario using Copy-Scenario
 		And User enters the name for new CW scenerio
@@ -171,8 +169,8 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		When user clicks Copy button to submit page with given options
 		Then verify the new scenario is created with the same details as the source scenario
 
-	@E2E @EEC11 @copyAction @buyerReport @wip1
-	Scenario Outline: EEC_18_Copy_Counter_&_Wall_Scenario_with_Job_Effective_Date_and_Time
+	@E2E @EEC11 @copyAction @buyerReport @wip
+	Scenario Outline: EEC_17_Copy_Counter_&_Wall_Scenario_with_Job_Effective_Date_and_Time
 		Given open the CW scenerio details page for the buyer 205681 and store design details
 		When user click on the Copy button to create to a new scenario using Copy-Scenario
 		And User enters the name for new CW scenerio

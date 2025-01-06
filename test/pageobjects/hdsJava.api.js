@@ -837,9 +837,7 @@ class Axiosj_API {
          consoleError("err: " + JSON.stringify(error.response.data.message))
 
          await markAPITestFailed(url + " api error: " + JSON.stringify(error.response.data.message))
-
          await setSharedStore("apiResponseStatus", JSON.stringify(error["status"]))
-
          throw new Error(stringify(error))
       }
    }
@@ -889,7 +887,7 @@ class Axiosj_API {
                   "designerEmail": "",
                   "scenarioName": sceName,
                   "comment": sceName + new data().getComment2k(),
-                  "effectiveDate": "2024-07-19T14:14:00",
+                  "effectiveDate": "2025-01-01T14:14:00",
                   "effectiveDateType": "custom",
                   "alternateRoomSelections": [
                      "189441",
@@ -975,7 +973,7 @@ class Axiosj_API {
                   "designerEmail": "",
                   "scenarioName": scenarioName,
                   "comment": scenarioName + new data().getComment2k(),
-                  "effectiveDate": "2024-11-21T14:14:00",
+                  "effectiveDate": "2025-01-01T14:14:00",
                   "effectiveDateType": "custom"
                }
             }

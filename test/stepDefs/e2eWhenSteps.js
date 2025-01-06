@@ -120,9 +120,9 @@ When(/^Counter & Wall link under Design Center is open for a new Scenario$/, asy
   await homePage.clickCWScenarioLink();
 })
 
-When(/^one of the expected areas is added to the design using the plus sign the Incomplete Area button appears and reload the page$/, async function () {
-  await homePage.addCWareWithPlusIconClick();
-})
+// When(/^an area is added to the design using the plus sign the Incomplete Area button appears and reload the page$/, async function () {
+//   await homePage.addCWareWithPlusIconClick();
+// })
 
 When(/^the Show Quotability Status button is clicked in the CW Scenario Overview page$/, async function () {
   await homePage.clickshowQuotabilityStatusButton();

@@ -4160,21 +4160,19 @@ class HomePage extends BasePage {
 
   }
   async storeFloorPlans() {
-    try {
-      await waitAndClick(await commLocator.floorPlansLink, "Floor Plans link")
-      await waitForDisappear(await commLocator.LoadingGif)
-      this.floorPlansTrs = (await commLocator.floorPlansTrs).length;  // 4 for westford_3s comm 
+    //await pauseBrowser(15000)  /// temp debug
 
-      await setSharedStore("floorPlansTrs", this.floorPlansTrs)
-      //console.log(await browser.sharedStore.get("floorPlansTrs"));  /// 4
+    await waitAndClick(await commLocator.floorPlansLink, "Floor Plans link")
+    await waitForDisappear(await commLocator.LoadingGif)
+    this.floorPlansTrs = (await commLocator.floorPlansTrs).length;  // 4 for westford_3s comm 
 
-      await waitAndClick(await commLocator.flooringBtn, "Flooring button")
-      await waitAndClick(await commLocator.flooringTakeOffLnk, "flooringTakeOffLnk button")
-      await waitForDisappear(await homeLocators.LoadingGif)
-      await this.storeflooringTakeOffValues()
-    } catch (error) {
-      console.error(error);
-    }
+    await setSharedStore("floorPlansTrs", this.floorPlansTrs)
+    //console.log(await browser.sharedStore.get("floorPlansTrs"));  /// 4
+
+    await waitAndClick(await commLocator.flooringBtn, "Flooring button")
+    await waitAndClick(await commLocator.flooringTakeOffLnk, "flooringTakeOff button")
+    await waitForDisappear(await homeLocators.LoadingGif)
+    await this.storeflooringTakeOffValues()
 
   }
 
@@ -4342,13 +4340,11 @@ class HomePage extends BasePage {
   }
 
   async storeAltRoomConfigurationLists() {
-    try {
-      await waitAndClick(await commLocator.altRoomConfigBtn, "alternateRoomConfiguration button")
-      await waitForDisappear(await commLocator.LoadingGif)
-      await setSharedStore("altRoomConfigurationLists", (await commLocator.altRoomConfigurationLists).length);
-    } catch (error) {
-      console.error(error)
-    }
+    await scrollIntoViewfn(await commLocator.altRoomConfigBtn)
+    await waitAndClick(await commLocator.altRoomConfigBtn, "alternateRoomConfiguration button")
+    await waitForDisappear(await commLocator.LoadingGif)
+    await setSharedStore("altRoomConfigurationLists", (await commLocator.altRoomConfigurationLists).length);
+
   }
   async compareAltRoomConfigurationLists() {
     try {
@@ -4363,31 +4359,29 @@ class HomePage extends BasePage {
   }
 
   async storeflooringTakeOffValues() {
-    try {
-      await pauseBrowser(1000);
-      await setSharedStore("lblAllowanceTotal", await getTextOfElement(await commLocator.lblAllowanceTotal));
-      await setSharedStore("spanAllowanceTotal", await getTextOfElement(await commLocator.spanAllowanceTotal));
-      await setSharedStore("spanAllowanceTotal3", await getTextOfElement(await commLocator.spanAllowanceTotal3));
-      await setSharedStore("spanAllowanceTotal5", await getTextOfElement(await commLocator.spanAllowanceTotal5));
-      await setSharedStore("spanAllowanceTotal6", await getTextOfElement(await commLocator.spanAllowanceTotal6));
-      await setSharedStore("spanAllowanceTotal9", await getTextOfElement(await commLocator.spanAllowanceTotal9));
-      await setSharedStore("spanAllowanceTotal12", await getTextOfElement(await commLocator.spanAllowanceTotal12));
-      await setSharedStore("spanAllowanceTotal15", await getTextOfElement(await commLocator.spanAllowanceTotal15));
+    await pauseBrowser(1000);
+    await setSharedStore("lblAllowanceTotal", await getTextOfElement(await commLocator.lblAllowanceTotal));
+    await setSharedStore("spanAllowanceTotal", await getTextOfElement(await commLocator.spanAllowanceTotal));
+    await setSharedStore("spanAllowanceTotal3", await getTextOfElement(await commLocator.spanAllowanceTotal3));
+    await setSharedStore("spanAllowanceTotal5", await getTextOfElement(await commLocator.spanAllowanceTotal5));
+    await setSharedStore("spanAllowanceTotal6", await getTextOfElement(await commLocator.spanAllowanceTotal6));
+    await setSharedStore("spanAllowanceTotal9", await getTextOfElement(await commLocator.spanAllowanceTotal9));
+    await setSharedStore("spanAllowanceTotal12", await getTextOfElement(await commLocator.spanAllowanceTotal12));
+    await setSharedStore("spanAllowanceTotal15", await getTextOfElement(await commLocator.spanAllowanceTotal15));
 
-      await setSharedStore("NetSF1", await getValueOfElement(await commLocator.NetSF1));
-      await setSharedStore("NetSF2", await getValueOfElement(await commLocator.NetSF2));
-      await setSharedStore("NetSF3", await getValueOfElement(await commLocator.NetSF3));
+    await setSharedStore("NetSF1", await getValueOfElement(await commLocator.NetSF1));
+    await setSharedStore("NetSF2", await getValueOfElement(await commLocator.NetSF2));
+    await setSharedStore("NetSF3", await getValueOfElement(await commLocator.NetSF3));
 
-      await setSharedStore("WH_Cpt12", await getValueOfElement(await commLocator.WH_Cpt12));
-      await setSharedStore("Cpt124", await getValueOfElement(await commLocator.Cpt124));
-      await setSharedStore("Cpt125", await getValueOfElement(await commLocator.Cpt125));
-      await setSharedStore("Cpt126", await getValueOfElement(await commLocator.Cpt126));
+    await setSharedStore("WH_Cpt12", await getValueOfElement(await commLocator.WH_Cpt12));
+    await setSharedStore("Cpt124", await getValueOfElement(await commLocator.Cpt124));
+    await setSharedStore("Cpt125", await getValueOfElement(await commLocator.Cpt125));
+    await setSharedStore("Cpt126", await getValueOfElement(await commLocator.Cpt126));
 
-      await setSharedStore("ctl5_Vyl6", await getValueOfElement(await commLocator.ctl5_Vyl6));
-      await setSharedStore("ctl5_Vyl12", await getValueOfElement(await commLocator.ctl5_Vyl12));
-    } catch (error) {
-      console.error(error)
-    }
+    await setSharedStore("ctl5_Vyl6", await getValueOfElement(await commLocator.ctl5_Vyl6));
+    await setSharedStore("ctl5_Vyl12", await getValueOfElement(await commLocator.ctl5_Vyl12));
+
+    await handleAlert();
   }
 
   async compareflooringTakeOffValues() {
@@ -4652,16 +4646,12 @@ class HomePage extends BasePage {
 
   async clickNewCwDesignBtn() {
     await waitAndClick(await homeLocators.cmdNewCwDesignBtn, "New CW Scenario Design button");
-
   }
 
   async clickshowQuotabilityStatusButton() {
-
+    await pauseBrowser()
     if (await (await commLocator.btnQuotability).isDisplayed())
       await waitAndClick(await commLocator.btnQuotability, "Show Quotability Status button");
-
-    // ahry_28May E2Ecopy Westford_3s_PH_2
-
     else
       await markAPITestFailed("Show quotability button not displayed");
   }
@@ -4671,25 +4661,28 @@ class HomePage extends BasePage {
     // if (await (await commLocator.roomValuesComputed0).isDisplayed) {
 
     if (await (await commLocator.Bath2TubSurroundsto7AFFIcon).isDisplayed()) {
+      await handleAlert("4664")
 
       await waitAndClick(await commLocator.Bath2TubSurroundsto7AFFIcon, "Bath2TubSurroundsto7AFFIcon");
-      await handleAlert()
-      await acceptTheAlert();
+      await handleAlert("4667")
+
+      await acceptTheAlert("4669");
     }
+    await pauseBrowser();
+
     if (await (await commLocator.GourmetKitchenBacksplashIcon).isDisplayed()) {
+      await handleAlert("4674")
 
       await waitAndClick(await commLocator.GourmetKitchenBacksplashIcon, "GourmetKitchenBacksplashIcon");
-
-      await handleAlert()
-
-      await acceptTheAlert();
-
+      await handleAlert("4677")
+      await acceptTheAlert("4678");
     }
+    // await pauseBrowser()
 
-    if (await (await commLocator.btnIncompleteAreas).isDisplayed())
+    if (await (await commLocator.btnIncompleteAreas).isDisplayed({ timeout: 10000 }))
       await expectToBeDisplayed(await commLocator.btnIncompleteAreas, "IncompleteAreas button");
     else
-      await markAPITestFailed("Show Incomplete Areas button not displayed");
+      await markAPITestFailed("Show Incomplete Areas button not displayed")
 
     //save the page
     await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
@@ -4807,6 +4800,12 @@ class HomePage extends BasePage {
     await expectToBeDisplayed(await getWebElement(numElm), 'itemNum')
   }
 
+  async expectCreateQuoteBtn() {
+
+    await expectToBeDisplayed(await homeLocators.btnCreateQuote, "CW Create Quote dispalyed")
+
+  }
+
   async clickLSOCreateQuoteBtn() {
 
     //console.log(await browser.sharedStore.get('roomValuesComputedTotal'))
@@ -4847,7 +4846,7 @@ class HomePage extends BasePage {
     await markTestPassed("Print Preliminary Quote")
   }
 
-  async addgroutandProduct(dt) {
+  async addGroutAndProduct(dt) {
     // try {
     if (await (await commLocator.quotabilityMessageRed).isDisplayed()) {
 
@@ -4886,7 +4885,9 @@ class HomePage extends BasePage {
   }
 
   async groutColorBath2Tub(application) {
-    await pauseBrowser(1000);
+
+    await (await homeLocators.LoadingGif).waitForDisplayed({ timeout: 8000 })
+
     await waitForDisappear(await homeLocators.LoadingGif);
     // consoleLog("prodZone01dd: " + await (await commLocator.prodZone01dd).isDisplayed())
     //consoleLog("prodZone03dd: " + await (await commLocator.prodZone03dd).isDisplayed())
@@ -4896,8 +4897,27 @@ class HomePage extends BasePage {
 
     if (await (await commLocator.prodZone03dd).isDisplayed())
       await selectBytheIndex(await commLocator.prodZone03dd, 1)
+
     // select color for ZONE 01
-    await this.selectGroutColor()
+    // await this.selectGroutColor()
+
+    // zone01 product
+
+    if (application === 'Bath2TubSurroundsto7AFF' && await (await commLocator.zone01SearchBtn).isDisplayed({ timeout: 3000 })) {
+      await waitAndClick(await commLocator.zone01SearchBtn, "search Zone01 button");
+      await waitForDisappear(await commLocator.searchLoadingDiv);
+
+      await waitAndClick(await commLocator.tabSearchProducts, "search button in Modal");
+      await waitForDisappear(await commLocator.searchLoadingDiv);
+
+      await waitAndClick(await commLocator.product2ndRdBtn, "select product in Modal");
+
+      await selectBytheIndex(await commLocator.product2ndColorDrp, 1)
+
+      await waitAndClick(await commLocator.buttonApplySearch, "Apply product button");
+    }
+
+    await this.selectGroutColor();
 
     await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
 
@@ -4910,11 +4930,12 @@ class HomePage extends BasePage {
 
   async groutColorApplication(application) {
 
-    //consoleLog("groutColorApplication: " + application)
+    consoleLog("4933L groutColorApplication: " + application)
 
     await pauseBrowser(1000);
     await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await commLocator.searchTrimBtn, "search Trim button");
+    await pauseBrowser(2000);
 
     await waitAndClick(await commLocator.searchProductsBtn, "search button for Trim in Modal");
     await waitForDisappear(await commLocator.searchLoadingDiv);
@@ -4941,13 +4962,13 @@ class HomePage extends BasePage {
 
     await pauseBrowser(1000);
     await waitForDisappear(await commLocator.searchLoadingDiv);
+
     if (await (await commLocator.product7RdBtn).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 4 }))
       await waitAndClick(await commLocator.product7RdBtn, "select product in Modal");
 
-
     //consoleLog("await getValueOfElement(await commLocator.product7Select) " + await getValueOfElement(await commLocator.product7Select))
     // if (await getTextOfElement(await commLocator.product7Select) == "Select Color..") {
-    await selectBytheIndex(await commLocator.product7Select, 1, 'select first color from the dropdown') /// no exeption if color dropdown index is not availavle
+    await selectBytheIndex(await commLocator.product7Select, 1, 'select first color from the dropdown') /// no exeption if color dropdown index is not available
     // }
 
     if ((await commLocator.buttonApplySearch).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 4 }))
@@ -4994,7 +5015,7 @@ class HomePage extends BasePage {
   async clickCWScenarioLink() {
     // await pauseBrowser(30000)
 
-    // await this.openURL("/dc__buyer_editor.aspx?Job__iJobID=205558")
+    //await this.openURL("/dc__buyer_editor.aspx?Job__iJobID=205705")
     //  https://uatdmh.homedesignsystems.com/dc__buyer_editor.aspx?Job__iJobID=205558
 
     await waitAndClick(await homeLocators.scenarioListCW, "scenario list Counter & Wall");
