@@ -27,7 +27,7 @@ Feature: HDS-APIs Integrations Test-Suite
         # create a buyer
         Given create a buyer on the lot and floorplan with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
-            | BLD0003                | NVR                    | CRN240209_134                   | LRN_stored_value          | BFP_stored_value                | BYR                         | xx byr24  | SHB      |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
+            | BLD0003                | NVR                    | CRN240209_134                   | LRN_stored_value          | BFP_stored_value                | BYR                         | xx byr24  | SHB      |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Spec Home Buyer |
         Then buyers api returns a response status 200
         ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
@@ -43,7 +43,7 @@ Feature: HDS-APIs Integrations Test-Suite
         # update a buyer
         Given call buyer api to update buyer_name, address, buyer_type and base_price
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      | basePrice |
-            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxman SP  | Byr24    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home | 50504     |
+            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxman SP  | Byr24    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Spec Home | 50504     |
         Then buyers api returns a response status 200
         ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
@@ -57,7 +57,7 @@ Feature: HDS-APIs Integrations Test-Suite
         # update a buyer
         Given call buyer api to update buyer_name, address, buyer_type and base_price
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            | basePrice |
-            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrSHB   |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer | 50504     |
+            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrSHB   |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Spec Home Buyer | 50504     |
         Then buyers api returns a response status 200
     # ##Given I am logged in to HDS as a TollAdmin
     # Given HDS Home page is displayed
@@ -83,7 +83,7 @@ Feature: HDS-APIs Integrations Test-Suite
         # create a buyer
         Given create a buyer on the lot and floorplan with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
-            | BLD0003                | NVR                    | CRN240205_451                   | LRN_stored_value          | BFP_stored_value                | BYR                         | xxbyr     | ByrSH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+            | BLD0003                | NVR                    | CRN240205_451                   | LRN_stored_value          | BFP_stored_value                | BYR                         | xxbyr     | ByrSH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Spec Home |
         Then buyers api returns a response status 200
     # ##Given I am logged in to HDS as a TollAdmin
     # Given HDS Home page is displayed
@@ -97,7 +97,7 @@ Feature: HDS-APIs Integrations Test-Suite
         # update a buyer
         Given call buyer api to update buyer_name, address, buyer_type and base_price
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            | basePrice |
-            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrSHB   |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer | 50503     |
+            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrSHB   |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Spec Home Buyer | 50503     |
         Then buyers api returns a response status 200
         ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
@@ -111,7 +111,7 @@ Feature: HDS-APIs Integrations Test-Suite
         # update a buyer
         Given call buyer api to update buyer_name, address, buyer_type and base_price
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       | basePrice |
-            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home | 50502     |
+            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home | 50502     |
         Then buyers api returns a response status 200
         # ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
@@ -126,7 +126,7 @@ Feature: HDS-APIs Integrations Test-Suite
     Scenario Outline: API_10_buyer_api_to_update_a_buyer_name_address_and_buyer_type_to_Model_Home
         Given call buyer api to update buyer_name, address, buyer_type and base_price
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       | basePrice |
-            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home | 50501     |
+            | BLD0003                | NVR                    | CRN240208_205                   | LRN240208_564             | BFP240208_59                    | BYR240208_60                | xxson     | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home | 50501     |
         Then buyers api returns a response status 200
         ##Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
@@ -167,7 +167,7 @@ Feature: HDS-APIs Integrations Test-Suite
     #     # create a buyer
     #     Given create a buyer on the lot and floorplan BRN with given attributes
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
-    #         | BLD0003                | NVR                    | CRN241011_275                   | LRN                       | BFP                             | BYR                         | xxapi     | ByrSHB   |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
+    #         | BLD0003                | NVR                    | CRN241011_275                   | LRN                       | BFP                             | BYR                         | xxapi     | ByrSHB   |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Spec Home Buyer |
     #     Then buyers api returns a response status 200
     #     ##Given I am logged in to HDS as a TollAdmin
     #     Given HDS Home page is displayed
@@ -191,12 +191,12 @@ Feature: HDS-APIs Integrations Test-Suite
         # # create a buyer
         # Given create a buyer on the lot and floorplan BRN with given attributes
         #     | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-        #     | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+        #     | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home |
         # Then buyers api returns a response status 200
         # Cancel a buyer
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
-            | BLD0003                | NVR                    | CRN                             | CRN             | LRN                       | BFP241011_450                   | BYR                         | false  | Fnxx      | ByrSP    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+            | BLD0003                | NVR                    | CRN                             | CRN             | LRN                       | BFP241011_450                   | BYR                         | false  | Fnxx      | ByrSP    | code    | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Spec Home |
         Then buyers api returns a response status 200
 
     @api @uatapi @buyer @reuseLot @wip
@@ -214,17 +214,17 @@ Feature: HDS-APIs Integrations Test-Suite
         # create a buyer
         Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home |
         Then buyers api returns a response status 200
         # Cancel a buyer
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
-            | BLD0003                | NVR                    | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | ByrSH    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+            | BLD0003                | NVR                    | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | ByrSH    | code    | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Spec Home |
         Then buyers api returns a response status 200
         # create a buyer
         Given call buyer api to create a buyer on a floorplan reuse_lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home |
         Then buyers api returns a response status 200
 
     @api @uatapi @buyer @reuseLot @wip
@@ -242,18 +242,18 @@ Feature: HDS-APIs Integrations Test-Suite
         # create a buyer
         Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home |
         Then buyers api returns a response status 200
         # Cancel a buyer
         Given call buyer api to Cancel a buyer
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
-            | BLD0003                | NVR                    | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | ByrSH    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+            | BLD0003                | NVR                    | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | ByrSH    | code    | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Spec Home |
         Then buyers api returns a response status 200
 
         # create a buyer
         Given call buyer api to create a buyer on a floorplan reuse_lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home |
         Then buyers api returns a response status 200
 
     # @api @uatapi @buyer @reuseLotFP @FloorplanAPI
@@ -271,12 +271,12 @@ Feature: HDS-APIs Integrations Test-Suite
     #     # create a buyer
     #     Given create a buyer on the lot and floorplan BRN with given attributes
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-    #         | BLD0003                | NVR                    | CRN                             | LRN                       | BFP241011_330                   | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+    #         | BLD0003                | NVR                    | CRN                             | LRN                       | BFP241011_330                   | BYR                         | xxapi     | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home |
     #     Then buyers api returns a response status 200
     #     # Cancel a buyer
     #     Given call buyer api to Cancel a buyer
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | CommunityRefNum | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | active | firstName | lastName | address | designCompleteByDate     | salesContractDate        | type      |
-    #         | BLD0003                | NVR                    | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | ByrSH    | code    | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+    #         | BLD0003                | NVR                    | CRN                             | CRN             | LRN                       | BFP                             | BYR                         | false  | Fnxx      | ByrSH    | code    | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Spec Home |
     #     Then buyers api returns a response status 200
     #     #create a floorplan BFP241011_288
     #     # Given create a floorplan for OPEN community using hds-api
@@ -286,7 +286,7 @@ Feature: HDS-APIs Integrations Test-Suite
     #     # create a buyer
     #     Given call buyer api to create a buyer on a floorplan reuse_floorplan
     #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-    #         | BLD0003                | NVR                    | CRN                             | LRN                       | BFP241011_288                   | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+    #         | BLD0003                | NVR                    | CRN                             | LRN                       | BFP241011_288                   | BYR                         | xxapi     | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home |
     #     Then buyers api returns a response status 200
     #     ##Given I am logged in to HDS as a TollAdmin
     #     Given HDS Home page is displayed
@@ -310,12 +310,12 @@ Feature: HDS-APIs Integrations Test-Suite
         # create a buyer
         Given create a buyer on the lot and floorplan BRN with given attributes
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | BYRMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | BYRMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home |
         Then buyers api returns a response status 200
 
         Given create a new buyer on a lot assigned to an active job
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0003                | NVR                    | CRN                             | LRN                       | BFP                             | BYR                         | xxapi     | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home |
         Then buyers api returns a response status 500
 
     # Nvr toll brothers
@@ -324,7 +324,7 @@ Feature: HDS-APIs Integrations Test-Suite
         # create a buyer
         Given create a buyer on a floorplan BRN with Community Not Ready for Buyers
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
-            | BLD0003                | NVR                    | CRN240205_483                   | LRN240205_505             | FBRN20240001                    | BYR123123123                | xxapi     | ByrSH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+            | BLD0003                | NVR                    | CRN240205_483                   | LRN240205_505             | FBRN20240001                    | BYR123123123                | xxapi     | ByrSH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Spec Home |
         Then buyers api returns a response status 500
 
     #NON existing CRN used
@@ -334,7 +334,7 @@ Feature: HDS-APIs Integrations Test-Suite
     Scenario Outline: API_18_Create_a_buyer_on_a_floorplan_with_Non-existing_Community
         Given call buyer api to create a buyer on a non-existing community
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0003                | NVR                    | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home |
         Then buyers api returns a response status 500
 
     #NON existing LOT used
@@ -344,7 +344,7 @@ Feature: HDS-APIs Integrations Test-Suite
     Scenario Outline: API_19_Create_a_buyer_on_a_floorplan_with_Non-existing_Lot
         Given call buyer api to create a buyer on a non-existing Lot
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0003                | NVR                    | 2023033000000                   | LRN2023041562             | BFP041501200edt103              | BYR2023040131               | Autoxx    | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home |
         Then buyers api returns a response status 500
 
     ## NON-existing Floorplan
@@ -354,7 +354,7 @@ Feature: HDS-APIs Integrations Test-Suite
     Scenario Outline: API_20_Create_a_buyer_on_a_floorplan_with_Non-existing_floorplan
         Given call buyer api to create a buyer on a non-existing floorplan
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0003                | NVR                    | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | ByrMH    |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+            | BLD0003                | NVR                    | CRN2023081629                   | LRN2023081688             | NONExistFP00edt000              | BYR2023040131               | Autoxx    | ByrMH    |         | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Model Home |
         Then buyers api returns a response status 500
 
     # #When HDS QA site is opened
@@ -478,7 +478,7 @@ Feature: HDS-APIs Integrations Test-Suite
     Scenario Outline: API_32_Change_buyer_floorplan_with_buyer_having_a_design_or_quote
         Given call buyer api to update a buyer name, address and buyer_type having a design
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type      |
-            | BLD0003                | NVR                    | CRN240207_837                   | LRN240207_113             | BFP240207_645                   | BYR240207_8                 | Fnxx      | ByrSH    | code    | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home |
+            | BLD0003                | NVR                    | CRN240207_837                   | LRN240207_113             | BFP240207_645                   | BYR240207_8                 | Fnxx      | ByrSH    | code    | true   | 2025-12-01T15:50:38.567Z | 2025-01-01T15:50:38.567Z | Spec Home |
         Then buyers api returns a response status 200
         Given I am logged in to HDS as a TollAdmin
         Given HDS Home page is displayed
@@ -497,14 +497,14 @@ Feature: HDS-APIs Integrations Test-Suite
     #     Then floorplans api returns a response status 200
 
     ## Create a community in Taylor Morrison - NC subscriber - Expected 403 Forbiddon error
-    @api @uatapi @community @wip
+    @api @uatapi @community @wip1
     Scenario Outline: API_Attempt_to_create_a_community_for_Taylor_Morrison_NC_subscriber
         Given create a community using hds-api for Taylor Morrison - NC subscriber
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | BLD0001                | NC                     | Comm apitest  | CRN                             |
         Then Communities api returns a response status 403
 
-    @api @uatapi @Community @updateCommunity @wip
+    @api @uatapi @Community @updateCommunity @wip1
     Scenario Outline: API_Create_a_community_and_Modify_Community-name
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |

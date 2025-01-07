@@ -1,5 +1,5 @@
 // import { config } from '../../wdio.conf.ts';
-import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeFalse, expectToBeTrue, expectToContainTextFF, expectToNotToContainTextF, getDateCurrent, getDateTimeTZ, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeFalse, expectToBeTrue, expectToContainTextFF, expectToNotToContainTextF, getDateCurrent, getDateTimeTZ, getlastDateOfYearTZ, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
 import axios from 'axios';
 import { stringify } from 'flatted';
 import fs from 'fs';
@@ -1436,7 +1436,7 @@ class AxiosAPI {
             "builderBuyerReferenceNumber": builderBuyerReferenceNumber,
             "address": {
                "street": street,
-               "street2": "Middle Street",
+               "street2": "2025 Street",
                "city": "Leavesden City",
                "state": "CA",
                "zipCode": "95088"
@@ -1444,8 +1444,8 @@ class AxiosAPI {
             "firstName": firstName,
             "lastName": lastName + buyerType,
             "active": rows[0].active,
-            "designCompleteByDate": getDateTimeTZ(), // rows[0].designCompleteByDate,
-            "salesContractDate": rows[0].salesContractDate,
+            "designCompleteByDate": getlastDateOfYearTZ(), // rows[0].designCompleteByDate,
+            "salesContractDate": getDateTimeTZ(), ///rows[0].salesContractDate,
             "type": buyerType,
             "basePrice": basePrice,
             "designer": '',
@@ -1663,15 +1663,12 @@ class AxiosAPI {
       try {
 
          const rows = dt.hashes();
-
          const callConfig = {
             headers: {
                Authorization: await this.getauthorizeToken()
             }
          };
          //let designId = rows[0].designId_CW;
-
-
          let signedOn = new Date().toISOString().slice(0, 10);
          consoleLog("api endpoint: " + url)
          const startTime = Date.now();
@@ -1684,14 +1681,14 @@ class AxiosAPI {
                "DMH_Status": rows[0].DMH_Status,
                "serviceOfferingId": 4,
                "signedOn": signedOn,
-               "designerEmail": ''
+               "designerEmail": "designer-" + randomText() + "@reconmail.com"
             },
             {
                "id": rows[0].designId_CW,
                "DMH_Status": rows[0].DMH_Status,
                "serviceOfferingId": 2,
                "signedOn": signedOn,
-               "designerEmail": ''
+               "designerEmail": ""
             },
             {
                "id": rows[0].designId_Fr,
@@ -1722,13 +1719,9 @@ class AxiosAPI {
       }
    }
 
-
    async quoteStatusUpdate_Fr_CW(url = 'quote/statusupdate', dt, service) {
-
       try {
-
          const rows = dt.hashes();
-
          const callConfig = {
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -1747,14 +1740,14 @@ class AxiosAPI {
                "DMH_Status": rows[0].DMH_Status,
                "serviceOfferingId": 4,
                "signedOn": signedOn,
-               "designerEmail": ''
+               "designerEmail": "designer-" + randomText() + "@reconmail.com"
             },
             {
                "id": rows[0].designId_CW,
                "DMH_Status": rows[0].DMH_Status,
                "serviceOfferingId": 2,
                "signedOn": signedOn,
-               "designerEmail": ''
+               "designerEmail": "designer-" + randomText() + "@reconmail.com"
             }]
          },
             callConfig
@@ -1809,7 +1802,7 @@ class AxiosAPI {
                "DMH_Status": rows[0].DMH_Status,
                "serviceOfferingId": rows[0].serviceOfferingId,
                "signedOn": signedOn,
-               "designerEmail": ''
+               "designerEmail": "designer-" + randomText() + "@reconmail.com"
             }]
          },
             callConfig
@@ -1924,7 +1917,6 @@ class AxiosAPI {
    }
 
    async CW_DesignAltAreasUpdate(url = "CWDesignAltAreas/update", isSelected, groupHistoryId, designId) {
-
       try {
          // const rows = dt.hashes();
 
@@ -1971,7 +1963,6 @@ class AxiosAPI {
    }
 
    async CW_DesignAreaDetails(url = 'CWDesign/AreaDetails', designId) {
-
       try {
 
          const callConfig = {
@@ -2048,7 +2039,6 @@ class AxiosAPI {
 
    async CW_DesignAddOptionalArea(url = 'CWDesign/AddOptionalArea', areaId, designId) {
       try {
-         // const rows = dt.hashes();
 
          await this.addRemoveOptionalArea(url, areaId, designId);
 
@@ -2063,8 +2053,6 @@ class AxiosAPI {
 
    async CW_DesignRemoveOptionalArea(url = 'CWDesign/RemoveOptionalArea', areaId, designId) {
       try {
-         // const rows = dt.hashes();
-
          await this.addRemoveOptionalArea(url, areaId, designId);
 
       } catch (error) {
@@ -2140,9 +2128,7 @@ class AxiosAPI {
          consoleError("err.res " + stringify(error.response))
          await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.message))
          await setSharedStore("apiResponseStatus", error.status);
-
          //throw new APIException(error.status)
-
       }
    }
 
@@ -2287,7 +2273,6 @@ class AxiosAPI {
    async cwdesign_applyCrossrounding(url = 'cwdesign/applycrossrounding', designId, areasCount) {
       try {
          // const rows = dt.hashes();
-
          const callConfig = {
             headers: {
                Authorization: await this.getauthorizeToken()
@@ -2490,7 +2475,6 @@ class AxiosAPI {
    }
 
    async assertGetResponse(response, url, resText) {
-
       try {
          if (response.status == 200) {
             await setSharedStore("apiResponseStatus", response.status);
@@ -2651,7 +2635,6 @@ class AxiosAPI {
          throw new Error(stringify(error))
       }
    }
-
 
    async Job_updadeCosts(url = 'job/UpdateCosts', jobId) {
       try {
@@ -2842,7 +2825,6 @@ class AxiosAPI {
       else
          await expectToBeFalse(isSelectedValue, "isSelectedValue");
    }
-
 
    async flooringDesign_del_adjustment(url = 'flooringdesign/adjustment', dt) {
       try {

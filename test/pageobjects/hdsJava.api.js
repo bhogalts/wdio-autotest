@@ -1,5 +1,5 @@
 import { config } from '../../wdio.conf.ts';
-import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customcommands.js';
+import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectToContainTextFF, getDateCurrent, getDateTimeTZ, getlastDateOfYearTZ, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customcommands.js';
 import authJConfig from '../data/api/hdsJ_API.json';
 import authConfigJv2 from '../data/api/hdsJavaAPIv2.json';
 import data from "../../test/utility/appData.js";
@@ -349,7 +349,6 @@ class Axiosj_API {
    }
 
    async CW_addDesign(url = 'cw/design', dt) {
-
       try {
          const rows = dt.hashes()
 
@@ -713,7 +712,6 @@ class Axiosj_API {
    }
 
    async lot(url, lotNum, lotBuilderReferenceNumber, rows) {
-
       try {
          const startTime = Date.now();
          consoleLog(url + " api")
@@ -790,7 +788,7 @@ class Axiosj_API {
             "login": buyerEmailID,
             "phoneNumber": "919-801-4" + randnum,
             "address": {
-               "streetAddress": randnum + " Sierra Nevada Road",
+               "streetAddress": randnum + " Sierra 2025 Road",
                "city": "Mammoth Lakes",
                "state": "California",
                "zipCode": "93546"
@@ -803,16 +801,25 @@ class Axiosj_API {
             "buyerInfo": {
                "builderGRID": rows[0].globalBuilderReference,  //"Toll Brothers",
                "builderRegion": rows[0].globalBuilderRegion, //"NVR",
-               "designerEmail": "",
+               "designerEmail": "designer_" + randnum + "@sogetthis.com",
                "floorPlanNumber": rows[0].builderFloorplanReferenceNumber, //"32Y44",
                "buyerInfoType": "Home Buyer",
-               "designCompletionDate": rows[0].designCompletionDate,
+               "designCompletionDate": getlastDateOfYearTZ(), //rows[0].designCompletionDate,
                "price": "4567890",
                "communityNumber": rows[0].communityNumber, //"64690000",
                "lotBuilderRefNumber": lotRefNo //"WBPEUP01700151803"
             },
             "active": true,
-            "reactivateBuyer": false
+            "reactivateBuyer": false,
+
+            "designScenario": {
+               "flooringScenario": {
+                  "scenarioName": "test SC-Name " + ranText,
+                  "alternateRoomSelections": [],
+                  "optionalRoomSelections": []
+               }
+            } /// should be optional
+
          },
             callConfig
          )
@@ -874,10 +881,10 @@ class Axiosj_API {
             "buyerInfo": {
                "builderGRID": rows[0].globalBuilderReference,  //"Toll Brothers",
                "builderRegion": rows[0].globalBuilderRegion, //"NVR",
-               "designerEmail": "",
+               "designerEmail": "designer_" + randnum + "@sogetthis.com",
                "floorPlanNumber": rows[0].builderFloorplanReferenceNumber,//"32Y44",
                "buyerInfoType": "Home Buyer",
-               "designCompletionDate": rows[0].designCompletionDate,
+               "designCompletionDate": getlastDateOfYearTZ(), //rows[0].designCompletionDate,
                "price": "4567890",
                "communityNumber": rows[0].communityNumber, //"64690000",
                "lotBuilderRefNumber": lotRefNo //"WBPEUP01700151803"
@@ -887,7 +894,7 @@ class Axiosj_API {
                   "designerEmail": "",
                   "scenarioName": sceName,
                   "comment": sceName + new data().getComment2k(),
-                  "effectiveDate": "2025-01-01T14:14:00",
+                  "effectiveDate": getDateTimeTZ(), //"2025-01-06T14:14:00",
                   "effectiveDateType": "custom",
                   "alternateRoomSelections": [
                      "189441",
@@ -951,7 +958,7 @@ class Axiosj_API {
          const scenarioName = "cwDesScenario " + getDateCurrent() + '-' + randnum
 
          const response = await axios.post(envUrl.apiBaseUrl + url, {
-            "email": buyerEmailID,//"viswanath.palutla+home.buyerr4@ilginc.com",
+            "email": buyerEmailID, //"viswanath.palutla+home.buyerr4@ilginc.com",
             // "firstName": "Nature Cruise",
             // // "lastName": "Sheesham Forest " + rows[0].userType, // optional feild
             // "userType": rows[0].userType,
@@ -962,18 +969,17 @@ class Axiosj_API {
                "designerEmail": "",
                "floorPlanNumber": rows[0].builderFloorplanReferenceNumber, //"32Y44",
                "buyerInfoType": "Home Buyer",
-               "designCompletionDate": rows[0].designCompletionDate,
+               "designCompletionDate": getlastDateOfYearTZ(), //rows[0].designCompletionDate,
                "price": "4567890",
                "communityNumber": communityNumber, //"64690000",
                "lotBuilderRefNumber": lotRefNo //"WBPEUP01700151803"
             },
-
             "designScenario": {
                "flooringScenario": {
                   "designerEmail": "",
                   "scenarioName": scenarioName,
                   "comment": scenarioName + new data().getComment2k(),
-                  "effectiveDate": "2025-01-01T14:14:00",
+                  "effectiveDate": getDateTimeTZ(), //"2025-01-06T14:14:00",
                   "effectiveDateType": "custom"
                }
             }
@@ -1012,7 +1018,6 @@ class Axiosj_API {
    }
 
    async deleteScenario(url = "scenario", dt) {
-
       try {
          const startTime = Date.now();
          consoleLog(url + " api")
@@ -1153,7 +1158,6 @@ class Axiosj_API {
    }
 
    async getScenarioRooms(url, scenarioId) {
-
       try {
          const startTime = Date.now();
          consoleLog(url + " api")
@@ -1337,8 +1341,6 @@ class Axiosj_API {
 
    async getCommunity(url = 'community', commGrid) {
       // # {{HDS_API_URL}}/hds/api/v1/floorplan/{{flpGrid}} 
-
-
       try {
          const startTime = Date.now();
          consoleLog(url + " api")

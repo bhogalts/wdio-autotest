@@ -179,16 +179,16 @@ Feature: HDS Java-V1-APIs Test Suite
     @japi @jv @buyergp @wip @flooring
     Scenario Outline: JAPI_19_create_a_new_Buyer(User)_of_HomeBuyer_Type_on_a_Lot
         Given make a request to User api to create a new buyer on the lot
-            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | builderFloorplanReferenceNumber | communityNumber | buyerEmailID          | firstName                  | lastName              |
-            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | 32Y44                           | 64690000        | autoDev@sogetthis.com | Rellow'bery Greenn 30CHARs | Japi 30CHAR'1 Man'go9 |
+            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | builderFloorplanReferenceNumber | communityNumber | buyerEmailID      | firstName                  | lastName              |
+            | BLD0003                | NVR                 | HomeBuyer | 2025-12-13 00:00:00  | LBRN2403278305            | 32Y44                           | 64690000        | byr@sogetthis.com | Rellow'bery Greenn 30CHARs | Japi 30CHAR'1 Man'go9 |
         Then User api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/flooring-scenario
     @japi @jv @buyergp @wip
     Scenario Outline: JAPI_20_create_a_new_flooring-scenario_for_the_buyer
         Given make a request to flooring-scenario api to create a new flooring-scenario for the buyer
-            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          | comment | builderFloorplanReferenceNumber |
-            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN2403278305            | 64690000        | autoDev@sogetthis.com | comment | 32Y44                           |
+            | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID      | comment | builderFloorplanReferenceNumber |
+            | BLD0003                | NVR                 | HomeBuyer | 2025-12-13 00:00:00  | LBRN2403278305            | 64690000        | byr@sogetthis.com | comment | 32Y44                           |
         Then flooring-scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/user/cw-design-scenario
@@ -196,7 +196,7 @@ Feature: HDS Java-V1-APIs Test Suite
     Scenario Outline: JAPI_21_create_a_new_cw-design-scenario_for_the_buyer
         Given make a request to cw-design-scenario api to create a new CW-scenario for the buyer
             | globalBuilderReference | globalBuilderRegion | userType  | designCompletionDate | lotBuilderReferenceNumber | communityNumber | buyerEmailID          | comment | builderFloorplanReferenceNumber |
-            | BLD0003                | NVR                 | HomeBuyer | 2024-12-13 00:00:00  | LBRN202312065062          | 64690000        | autoDev@sogetthis.com | comment | 32Y44                           |
+            | BLD0003                | NVR                 | HomeBuyer | 2025-12-13 00:00:00  | LBRN202312065062          | 64690000        | autoDev@sogetthis.com | comment | 32Y44                           |
         Then cw-design-scenario api returns a response status 200
 
     # communityBuilderReferenceNumber ==communityNumber

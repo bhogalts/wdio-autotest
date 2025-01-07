@@ -1,5 +1,5 @@
 import { consoleLog } from '../helpers/customcommands.js';
-import data from '../data/appCredentials.json';
+import credData from '../data/appCredentials.json';
 
 export default class appData {
 
@@ -20,19 +20,19 @@ export default class appData {
             //// QA, UAT, DMH, HDSJAVA, HDSJAVAUAT
             // return process.env.ENV = "HDSAPIQA" // QAMAINT
             //return process.env.ENV = "QA"
-            //return process.env.ENV = "DMH"
-        return process.env.ENV = "UAT" // TollBros integration
-        //return process.env.ENV = "STAGING"
 
-        //return process.env.ENV = "HDSJAVADEV" // v1
-        //return process.env.ENV = "HDSJAVAV2DEV"  // v2
-        // return process.env.ENV = "HDSJAVAUAT"
+            //return process.env.ENV = "UAT" // TollBros integration
+            //return process.env.ENV = "STAGING"
 
+            //return process.env.ENV = "HDSJAVADEV" // v1
+            //return process.env.ENV = "HDSJAVAV2DEV"  // v2 JAVA
+            // return process.env.ENV = "HDSJAVAUAT"
+            return process.env.ENV = "DMH"
     }
 
     getPageTitle() {
         const env = (this.getEnv())
-        let titleJsonData = JSON.parse(JSON.stringify(data.pageTitles))
+        let titleJsonData = JSON.parse(JSON.stringify(credData.pageTitles))
 
         if (env === 'QA') {
             return {
@@ -54,7 +54,7 @@ export default class appData {
     getSubscriber() {
         const env = (this.getEnv())
 
-        let subsJsonData = JSON.parse(JSON.stringify(data.subscribers))
+        let subsJsonData = JSON.parse(JSON.stringify(credData.subscribers))
 
         if (env === 'QA') {
             return {
@@ -92,7 +92,7 @@ export default class appData {
         //let hdsBaseUrl, apiBaseUrl
         //consoleLog(" data.urls['QA'] " + data.urls["QA"])
         const env = (this.getEnv())
-        let jsonData = JSON.parse(JSON.stringify(data.urls))
+        let jsonData = JSON.parse(JSON.stringify(credData.urls))
 
         if (env === 'QA') {
             return {
@@ -151,7 +151,7 @@ export default class appData {
 
     getCredentials() {
         let username, password
-        data.Admin.forEach(admin => {
+        credData.Admin.forEach(admin => {
             if ((admin.ENV).includes(this.getEnv())) {
                 username = admin.username
                 password = admin.password

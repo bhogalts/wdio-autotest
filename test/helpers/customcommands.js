@@ -112,6 +112,7 @@ export async function getSharedStore(key) {
 } export async function urlContainStr(str) {
     return ((await browser.getUrl()).indexOf(str) != -1);
 }
+
 export async function isElmExisting(element) {
     try {
         if (await element.isExisting()) {
@@ -122,6 +123,7 @@ export async function isElmExisting(element) {
         console.error(err);
     }
 }
+
 export async function waitAndClick(element, elementLabel = '') {
 
     try {
@@ -144,6 +146,7 @@ export async function waitAndClick(element, elementLabel = '') {
         throw new ElementNotFoundError(elementLabel + ' element not clicked - error: ' + error.message)
     }
 }
+
 export async function waitExtraAndClick(element, elementLabel = '', wait = (2 * WAIT_FOR_TIMEOUT)) {
 
     try {
@@ -165,6 +168,7 @@ export async function waitExtraAndClick(element, elementLabel = '', wait = (2 * 
         throw new ElementNotFoundError(elementLabel + ' element is not clicked - error: ' + error.message)
     }
 }
+
 export async function moveToElm(elm) {
     try {
         await elm.moveTo();
@@ -173,6 +177,7 @@ export async function moveToElm(elm) {
         allureReporter.addStep("moveToElm - error.message: " + error.message, "", 'failed');
     }
 }
+
 export async function scrollIntoViewfn(elm) {
     try {
         await elm.scrollIntoView();
@@ -182,6 +187,7 @@ export async function scrollIntoViewfn(elm) {
         throw new ElementNotFoundError('error: ' + error.message)
     }
 }
+
 export async function doubleClickOnElement(element, elementLabel) {
     try {
         await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT / 4 });
@@ -193,6 +199,7 @@ export async function doubleClickOnElement(element, elementLabel) {
         throw new ElementNotFoundError(elementLabel + ' not clickable')
     }
 }
+
 export async function executeJS(elm) {
     const result = await browser.execute((elm) => {
         return elm.indexOf("NO PRODUCT")
@@ -223,6 +230,7 @@ export async function sendKeys(element, value, elementLabel = '') {
         throw new ElementNotFoundError(elementLabel + ' not found error-msg: ' + error.message)
     }
 }
+
 export async function sendKeysSetValue(element, value, elementLabel = '') {
     // let eleStatus = false;
     try {
@@ -235,6 +243,7 @@ export async function sendKeysSetValue(element, value, elementLabel = '') {
         throw new ElementNotFoundError(elementLabel + ' not found error-msg: ' + error.message)
     }
 }
+
 export async function clearTextBox(element) {
     try {
         await element.waitForExist();
@@ -243,6 +252,7 @@ export async function clearTextBox(element) {
         throw new ElementNotFoundError(element + ' not found error msg: ' + error)
     }
 }
+
 export async function sendTab(element) {
 
     try {
@@ -252,6 +262,7 @@ export async function sendTab(element) {
         throw new ElementNotFoundError(element + ' not found error msg: ' + error.message)
     }
 }
+
 export async function sendKeyStroke(value, str = '') {
     //"Enter"
     try {
@@ -260,6 +271,7 @@ export async function sendKeyStroke(value, str = '') {
         throw new ElementNotFoundError(str + ' error msg: ' + error.message)
     }
 }
+
 export async function switchToNewWindow(windowName) {
     const windows = await browser.getWindowHandles().length;
     try {
@@ -278,6 +290,7 @@ export async function switchToNewWindow(windowName) {
         throw new ElementNotFoundError(windowName + ' not found error msg: ' + error.message)
     }
 }
+
 export async function acceptTheAlert(str = '') {
     try {
         await browser.acceptAlert()
@@ -287,6 +300,7 @@ export async function acceptTheAlert(str = '') {
         console.error(err.message)
     }
 }
+
 export async function dismissTheAlert(str = '') {
     try {
         await browser.dismissAlert()
@@ -295,6 +309,7 @@ export async function dismissTheAlert(str = '') {
         // throw new ElementNotFoundError('error: ' + err.message)
     }
 }
+
 export async function isAlertPresent() {
     try {
         return (await browser.getAlertText() ? true : false);
@@ -306,6 +321,7 @@ export async function isAlertPresent() {
         }
     }
 }
+
 export async function assertTextPresentOnElement(element, expectedText) {
     try {
         await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT / 3 })
@@ -318,6 +334,7 @@ export async function assertTextPresentOnElement(element, expectedText) {
         throw new ElementNotFoundError('error: ' + error.message)
     }
 }
+
 export async function selectByTxt(element, visibleTxt, elementLabel = "") {
     try {
         // await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
@@ -331,6 +348,7 @@ export async function selectByTxt(element, visibleTxt, elementLabel = "") {
         ASSERT(element, 'Unable to set option to element ' + elementLabel);
     }
 }
+
 export async function selectBytheIndex(element, index = 1, elementLabel = "") {
     try {
         //await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
@@ -345,6 +363,7 @@ export async function selectBytheIndex(element, index = 1, elementLabel = "") {
         ASSERT(element, 'Unable to set value to webelement ' + elementLabel + ' as the element is not enabled');
     }
 }
+
 export async function selectOptionDD(ddElement, index = null, attribute = null, value = null) {
     try {
         await ddElement.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
@@ -359,6 +378,7 @@ export async function selectOptionDD(ddElement, index = null, attribute = null, 
     }
 
 }
+
 export async function elmIsChecked(element, elementLabel) {
     try {
         if (await element.isSelected()) {
@@ -387,6 +407,7 @@ export async function isElmSelected(element) {
         return false
     }
 }
+
 export async function isElementClickable(element) {
     try {
         if (await element.isClickable())
@@ -398,6 +419,7 @@ export async function isElementClickable(element) {
         return false
     }
 }
+
 export async function expectToBeEnabledByTime(element, elementLabel) {
     try {
         await element.waitForEnabled({ timeout: WAIT_FOR_TIMEOUT });
@@ -411,6 +433,7 @@ export async function expectToBeEnabledByTime(element, elementLabel) {
 
     }
 }
+
 export async function expectToBeEnabled(element, elementLabel) {
     //// Will return true or false whether or not an <option> or <input> element of type checkbox or radio is currently selected.
 
@@ -424,6 +447,7 @@ export async function expectToBeEnabled(element, elementLabel) {
     }
     return status;
 }
+
 export async function expectToBeClickable(element, elementLabel) {
     let status = false;
     try {
@@ -435,6 +459,7 @@ export async function expectToBeClickable(element, elementLabel) {
     }
     return status;
 }
+
 export async function expectToBePresent(element, elementLabel) {
     try {
         await expect(element).toBePresent();
@@ -444,6 +469,7 @@ export async function expectToBePresent(element, elementLabel) {
         throw new ElementNotFoundError(elementLabel + ' Element Is Not Present ');
     }
 }
+
 export async function expectToBeDisabled(element, elementLabel) {
     try {
         await expect(element).toBeDisabled();
@@ -453,6 +479,7 @@ export async function expectToBeDisabled(element, elementLabel) {
         throw new ElementNotFoundError('error: ' + error.message)
     }
 }
+
 export async function expectToBeDisplayed(element, elementLabel = '') {
     try {
         await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT / 2 })
@@ -464,6 +491,7 @@ export async function expectToBeDisplayed(element, elementLabel = '') {
 
     }
 }
+
 export async function expectToBeGreaterThanZero(val, str) {
     try {
         chaiExpect(val).to.be.greaterThan(0)
@@ -473,6 +501,7 @@ export async function expectToBeGreaterThanZero(val, str) {
         throw new ElementNotFoundError('error: ' + error.message)
     }
 }
+
 export async function expectToBeEmpty(element, elementLabel) {
     try {
         chaiExpect(element).to.be.empty
@@ -483,6 +512,7 @@ export async function expectToBeEmpty(element, elementLabel) {
 
     }
 }
+
 export async function expectToBeNotEmpty(element, elementLabel) {
     try {
 
@@ -495,6 +525,7 @@ export async function expectToBeNotEmpty(element, elementLabel) {
 
     }
 }
+
 export async function expectToHaveNonZero(val) {
 
     try {
@@ -506,6 +537,7 @@ export async function expectToHaveNonZero(val) {
 
     }
 }
+
 export async function expectResponseTimeToBeLessThanX(responseTime, allowedTime = 7000) {
     try {
         await chaiExpect(responseTime).to.be.lessThan(allowedTime);
@@ -517,6 +549,7 @@ export async function expectResponseTimeToBeLessThanX(responseTime, allowedTime 
         throw ("responseTime " + error)
     }
 }
+
 export async function skiptheStep(elementLabel) {
     try {
         allureReporter.addStep(elementLabel, '', 'skipped');
@@ -525,6 +558,7 @@ export async function skiptheStep(elementLabel) {
         allureReporter.addStep(elementLabel, "", 'failed');
     }
 }
+
 export async function markTestPassed(elementLabel = '', isScreenshot = true) {
     try {
         chaiExpect(true).to.be.true;
@@ -538,6 +572,7 @@ export async function markTestPassed(elementLabel = '', isScreenshot = true) {
 
     }
 }
+
 export async function markTestPassed_NoSS(elementLabel = '') {
     try {
         chaiExpect(true).to.be.true;
@@ -548,6 +583,7 @@ export async function markTestPassed_NoSS(elementLabel = '') {
 
     }
 }
+
 export async function markTestFailed(elementLabel, isScreenshot = true) {
     try {
         chaiExpect(false).to.be.true;
@@ -559,6 +595,7 @@ export async function markTestFailed(elementLabel, isScreenshot = true) {
         // throw new ElementNotFoundError('error: ' + error.message)
     }
 }
+
 export async function markAPITestPassed(elementLabel = '') {
     try {
         chaiExpect(true).to.be.true;
@@ -568,6 +605,7 @@ export async function markAPITestPassed(elementLabel = '') {
         allureReporter.addStep(elementLabel, "", 'failed');
     }
 }
+
 export async function markAPITestFailed(elementLabel = '') {
     try {
         chaiExpect(true).to.be.true;
@@ -578,6 +616,7 @@ export async function markAPITestFailed(elementLabel = '') {
 
     }
 }
+
 export async function expectNotToBeDisplayed(element, elementLabel) {
     try {
         await expect(element).not.toBeDisplayed();
@@ -588,6 +627,7 @@ export async function expectNotToBeDisplayed(element, elementLabel) {
 
     }
 }
+
 export async function expectToNotToHaveText(title) {
     console.log("expectToNotToHaveText ---------- title: " + title);
     try {
@@ -606,6 +646,7 @@ export async function expectToNotToHaveText(title) {
 
     }
 }
+
 export async function expectToContainText(text, textPart) {
     try {
         chaiExpect(text).to.include(textPart);
@@ -617,6 +658,7 @@ export async function expectToContainText(text, textPart) {
 
     }
 }
+
 export async function expectToNotToContainText(text, strPart) {
     try {
         chaiExpect(text).to.not.include(strPart);
@@ -627,6 +669,7 @@ export async function expectToNotToContainText(text, strPart) {
 
     }
 }
+
 export async function expectToNotToContainTextF(text, strPart) {
     try {
         chaiExpect(text).to.not.include(strPart);
@@ -637,6 +680,7 @@ export async function expectToNotToContainTextF(text, strPart) {
 
     }
 }
+
 export async function expectStatusToBeOK(status, str) {
     try {
         chaiExpect(status).to.be.equal(str);
@@ -646,6 +690,7 @@ export async function expectStatusToBeOK(status, str) {
         throw ('error: ' + error)
     }
 }
+
 export async function expectStatusContains(status, str) {
     try {
         chaiExpect(status).contains(str);
@@ -656,6 +701,7 @@ export async function expectStatusContains(status, str) {
 
     }
 }
+
 export async function expectToBeEqual(title, str) {
     try {
         chaiExpect(title).to.be.equal(str);
@@ -666,6 +712,7 @@ export async function expectToBeEqual(title, str) {
 
     }
 }
+
 export async function expectToNotBeEqual(val1, val2) {
     try {
         chaiExpect(val1).to.not.equal(val2);
@@ -675,6 +722,7 @@ export async function expectToNotBeEqual(val1, val2) {
         throw new ElementNotFoundError('error: ' + error.message)
     }
 }
+
 export async function expectToBeTrue(boolVal, elmLabel = '') {
     try {
         chaiExpect(boolVal).to.true;
@@ -685,6 +733,7 @@ export async function expectToBeTrue(boolVal, elmLabel = '') {
 
     }
 }
+
 export async function expectToBeFalse(boolVal) {
     try {
         chaiExpect(boolVal).to.false;
@@ -706,6 +755,7 @@ export async function expectToContainTextFF(title, text) {
         throw (error.message)
     }
 }
+
 export async function expectPromiseToContainText(title, text) {
     try {
         chaiExpect(title).to.eventually.contain(text);
@@ -716,6 +766,7 @@ export async function expectPromiseToContainText(title, text) {
 
     }
 }
+
 export async function expectPromiseToHaveStatus(res, status) {
     try {
         chaiExpect(res).to.eventually.contain(status);
@@ -726,6 +777,7 @@ export async function expectPromiseToHaveStatus(res, status) {
 
     }
 }
+
 export async function getTheTitle() {
     try {
         await browser.getTitle()
@@ -734,6 +786,7 @@ export async function getTheTitle() {
         console.error(err)
     }
 }
+
 export async function expectToHaveTitle(title) {
     try {
         chaiExpect(await browser.getTitle()).to.include(title)
@@ -745,6 +798,7 @@ export async function expectToHaveTitle(title) {
         throw new ElementNotFoundError('error: ' + error.message)
     }
 }
+
 export async function expectToHaveUrlContaining(str) {
     try {
         // await expect(browser).toHaveUrlContaining(str);
@@ -756,6 +810,7 @@ export async function expectToHaveUrlContaining(str) {
 
     }
 }
+
 export async function getAttributeValue(element, attribute) {
     try {
         await element.waitForExist();
@@ -765,6 +820,7 @@ export async function getAttributeValue(element, attribute) {
         allureReporter.addStep('getAttributeValue error.message: ' + error.message, "", 'failed');
     }
 }
+
 export async function getValueOfElement(element) {
     ///Get the value of a <textarea>, <select> or text <input> 
     try {
@@ -790,6 +846,7 @@ export async function getTextOfElement(element) {
         //allureReporter.addStep('getTextOfElement () - error: ' + error.message,"", 'failed');
     }
 }
+
 export async function getTextSeletectedOption(element, opt = 'checked') {
     try {
 
@@ -827,12 +884,15 @@ export function randomNum(max = 1000, min = 0) {
 export function randomText(chars = 4) {
     return Math.random().toString(36).replace(/[^a-z]+/g, '').substring(0, chars);   // abja
 }
+
 export async function pauseBrowser(time = 4000) {
     await browser.pause(time)
 }
+
 export async function reloadPage() {
     await browser.refresh();
 }
+
 export async function waitForDisplay(element, elementLabel = "webelement") {
     try {
         await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT / 2 })
@@ -845,6 +905,7 @@ export async function waitForDisplay(element, elementLabel = "webelement") {
     }
 
 }
+
 export async function waitExtraForDisplay(element, elementLabel = "webelement", WAIT_TIME = WAIT_FOR_TIMEOUT) {
     try {
         await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT })
@@ -857,6 +918,7 @@ export async function waitExtraForDisplay(element, elementLabel = "webelement", 
     }
 
 }
+
 export async function waitForDisappear(element, elementLabel = 'Loading') {
     try {
         await (element).waitForExist({ timeout: 1500 }) // required
@@ -868,6 +930,7 @@ export async function waitForDisappear(element, elementLabel = 'Loading') {
 
     }
 }
+
 export async function waitUntilElementExist(element, elementLabel) {
     try {
         if (await element.waitForExist()) {
@@ -883,6 +946,7 @@ export async function waitUntilElementExist(element, elementLabel) {
 
     }
 }
+
 export async function waitUntilElementIsClickable(element, elementLabel) {
     try {
         await browser.waitUntil(async () => await element.waitForClickable(), WAIT_UNTIL_TIMEOUT,
@@ -906,9 +970,14 @@ export function getDateCurrent() {
 }
 
 export function getDateTimeTZ() {
-    ///2024-11-11T18:52:21.649Z
+    ///2025-11-13T18:52:21.649Z
     return DateTime.utc().toISO()
 }
+
+export function getlastDateOfYearTZ() {
+    return DateTime.utc().endOf('year').toISO();
+}
+
 export function getDateMonth() {
     const date = new Date(Date.now());
     return date.getDate() + date.toLocaleString('en-US', { month: 'short' }); ///24mar
@@ -948,6 +1017,7 @@ export async function waitUntilElementIsEnabled(element, elementLabel, wait = (2
     }
     return element;
 }
+
 export async function isElmDisplayed(elm, elementLabel = '') {
     try {
         if (await elm.isDisplayed()) {
@@ -962,6 +1032,7 @@ export async function isElmDisplayed(elm, elementLabel = '') {
     }
 
 }
+
 export async function waitUntilElementIsDisplayedTime(element, elementLabel = '', WAIT_TIMEOUT = WAIT_UNTIL_TIMEOUT, takeScreenshot = true) {
     try {
         await browser.waitUntil(async () => await element.isDisplayed(), {
@@ -982,6 +1053,7 @@ export async function waitUntilElementIsDisplayedTime(element, elementLabel = ''
     }
 
 }
+
 export async function waitUntilElementIsDisplayed(element, elementLabel = '', takeScreenshot = true) {
     try {
         await browser.waitUntil(async () => await element.isDisplayed(), {
@@ -1001,6 +1073,7 @@ export async function waitUntilElementIsDisplayed(element, elementLabel = '', ta
     }
     // return element;
 }
+
 export async function waitUntilElementIsDisabled(element) {
     try {
         await browser.waitUntil(async () => await element.isDisplayed() === false, {
@@ -1012,6 +1085,7 @@ export async function waitUntilElementIsDisabled(element) {
         allureReporter.addStep('Element is still displayed after ' + WAIT_FOR_TIMEOUT_UNTIL_ELEMENT_GONE / 1000 + "s error.message: " + err.message, await getScreenshot(), 'failed');
     }
 }
+
 export async function waitForFileToDownload(fileName) {
     try {
         await browser.waitUntil(
@@ -1025,6 +1099,7 @@ export async function waitForFileToDownload(fileName) {
         allureReporter.addStep(fileName + " not downloaded within " + WAIT_UNTIL_FILE_DOWNLOAD / 1000 + " seconds", await getScreenshot(), 'failed')
     }
 }
+
 export async function assertEquals(actual, expected) {
     try {
         ASSERT.equal(actual, expected);
@@ -1035,6 +1110,7 @@ export async function assertEquals(actual, expected) {
 
     }
 }
+
 export async function validateDownloadedFilesFor(expectedFileName) {
     await pauseBrowser(1000)
     fs.readdirSync('./Reports/downloads/').forEach(file => {
@@ -1045,6 +1121,7 @@ export async function validateDownloadedFilesFor(expectedFileName) {
         }
     })
 }
+
 export async function getTheWindowHandles() {
     try {
         //await browser.pause(2000)
@@ -1056,6 +1133,7 @@ export async function getTheWindowHandles() {
         // return await browser.getWindowHandle();
     }
 }
+
 export async function switchToNextWindowArray() {
     try {
         await browser.pause(500)
@@ -1076,6 +1154,7 @@ export async function switchToNextWindowArray() {
         //await browser.switchWindow(handles[0])
     }
 }
+
 export async function switchToParentWindow() {
     let handles = await browser.getWindowHandles();
     try {
@@ -1092,6 +1171,7 @@ export async function switchToParentWindow() {
     }
 
 }
+
 export async function switchToParentNoClosing() {
     try {
         await browser.switchWindow((await browser.getWindowHandles())[0])
@@ -1101,6 +1181,7 @@ export async function switchToParentNoClosing() {
         console.error(error)
     }
 }
+
 export async function switchToIframe(id) {
     try {
         await browser.switchFrame(id)
@@ -1108,6 +1189,7 @@ export async function switchToIframe(id) {
         console.error(err)
     }
 }
+
 export async function switchCloseWindow(urlText) {
     const handles = await browser.getWindowHandles();
     try {
@@ -1122,6 +1204,7 @@ export async function switchCloseWindow(urlText) {
         await browser.switchWindow(handles[0]);
     }
 }
+
 export async function switchBackParentWindow(urlText) {
     const handles = await browser.getWindowHandles();
     try {
@@ -1133,6 +1216,7 @@ export async function switchBackParentWindow(urlText) {
         await browser.switchWindow(handles[0]);
     }
 }
+
 export async function switchToNewWindowURL(urlText) {
     const handles = await browser.getWindowHandles();
     try {
@@ -1157,10 +1241,12 @@ export async function closeBrowser(label = "") {
     // }
 
 }
+
 export function getDummyName() {
     const myArray = ['apple', 'banana', 'cherry', 'date', 'elderberry', 'fig', 'grape', 'Plums', 'Sloes', 'Pomegranates', 'Tamarind', 'Sapota', 'Sitafal', 'Custard ', 'Apple', 'Figs', 'Avocados', 'Mango', 'Strawberry', 'Raspberry, ', 'Blackberry, ', 'Mulberry', 'Gooseberry', 'Lichi', 'Melons', 'Peaches', 'Sheesham', 'Mahogini'];
     return myArray[Math.floor(Math.random() * myArray.length)]
 }
+
 export async function getIdsfromQueryParams(str) {
 
     const params = str.split('=');
