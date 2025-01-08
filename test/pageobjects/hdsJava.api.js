@@ -1,5 +1,5 @@
 import { config } from '../../wdio.conf.ts';
-import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectToContainTextFF, getDateCurrent, getDateTimeTZ, getlastDateOfYearTZ, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customcommands.js';
+import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customcommands.js';
 import authJConfig from '../data/api/hdsJ_API.json';
 import authConfigJv2 from '../data/api/hdsJavaAPIv2.json';
 import data from "../../test/utility/appData.js";
@@ -801,10 +801,10 @@ class Axiosj_API {
             "buyerInfo": {
                "builderGRID": rows[0].globalBuilderReference,  //"Toll Brothers",
                "builderRegion": rows[0].globalBuilderRegion, //"NVR",
-               "designerEmail": "designer_" + randnum + "@sogetthis.com",
+               "designerEmail": "", 
                "floorPlanNumber": rows[0].builderFloorplanReferenceNumber, //"32Y44",
                "buyerInfoType": "Home Buyer",
-               "designCompletionDate": getlastDateOfYearTZ(), //rows[0].designCompletionDate,
+               "designCompletionDate": rows[0].designCompletionDate,
                "price": "4567890",
                "communityNumber": rows[0].communityNumber, //"64690000",
                "lotBuilderRefNumber": lotRefNo //"WBPEUP01700151803"
@@ -881,10 +881,10 @@ class Axiosj_API {
             "buyerInfo": {
                "builderGRID": rows[0].globalBuilderReference,  //"Toll Brothers",
                "builderRegion": rows[0].globalBuilderRegion, //"NVR",
-               "designerEmail": "designer_" + randnum + "@sogetthis.com",
+               "designerEmail": "",
                "floorPlanNumber": rows[0].builderFloorplanReferenceNumber,//"32Y44",
                "buyerInfoType": "Home Buyer",
-               "designCompletionDate": getlastDateOfYearTZ(), //rows[0].designCompletionDate,
+               "designCompletionDate": rows[0].designCompletionDate,
                "price": "4567890",
                "communityNumber": rows[0].communityNumber, //"64690000",
                "lotBuilderRefNumber": lotRefNo //"WBPEUP01700151803"
@@ -894,7 +894,7 @@ class Axiosj_API {
                   "designerEmail": "",
                   "scenarioName": sceName,
                   "comment": sceName + new data().getComment2k(),
-                  "effectiveDate": getDateTimeTZ(), //"2025-01-06T14:14:00",
+                  "effectiveDate": "2025-01-06T14:14:00",
                   "effectiveDateType": "custom",
                   "alternateRoomSelections": [
                      "189441",
@@ -969,7 +969,7 @@ class Axiosj_API {
                "designerEmail": "",
                "floorPlanNumber": rows[0].builderFloorplanReferenceNumber, //"32Y44",
                "buyerInfoType": "Home Buyer",
-               "designCompletionDate": getlastDateOfYearTZ(), //rows[0].designCompletionDate,
+               "designCompletionDate": rows[0].designCompletionDate,
                "price": "4567890",
                "communityNumber": communityNumber, //"64690000",
                "lotBuilderRefNumber": lotRefNo //"WBPEUP01700151803"
@@ -979,7 +979,7 @@ class Axiosj_API {
                   "designerEmail": "",
                   "scenarioName": scenarioName,
                   "comment": scenarioName + new data().getComment2k(),
-                  "effectiveDate": getDateTimeTZ(), //"2025-01-06T14:14:00",
+                  "effectiveDate": "2025-01-07T14:14:00",
                   "effectiveDateType": "custom"
                }
             }
