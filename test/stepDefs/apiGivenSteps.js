@@ -25,15 +25,6 @@ Given(/^create a community using hds-api for Taylor Morrison - NC subscriber$/, 
 })
 
 
-Given(/^create a new community using hds-api$/, async function (dt) {
-
-    if ((process.env.ENV).trim() == "UAT")
-        await apiPage.newCommunity("communities", dt);
-    else
-        await apiPage.newCommunity("community", dt);
-
-})
-
 Given(/^update community name of an ([^"].+) community using the api$/, async function (existingComm, dt) {
 
     if ((process.env.ENV).trim() == "UAT")
