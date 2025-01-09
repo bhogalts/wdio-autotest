@@ -5175,9 +5175,12 @@ class HomePage extends BasePage {
   }
 
   async unsavedAlert() {
+   
     await this.unSavedData()
-
+    
     await this.open();
+    await handleAlert("5179L") //// reqd for QAmaint
+    await acceptTheAlert();
     await acceptTheAlert();
   }
 
