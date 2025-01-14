@@ -1543,7 +1543,7 @@ class AxiosAPI {
 
          const resTime = Date.now() - startTime;
 
-         //  consoleLog(url + " api response " + stringify(response))
+         consoleLog(url + " api response " + stringify(response))
 
          if (response.status == 200) {
 
@@ -1681,7 +1681,7 @@ class AxiosAPI {
                "DMH_Status": rows[0].DMH_Status,
                "serviceOfferingId": 4,
                "signedOn": signedOn,
-               "designerEmail": "designer-" + randomText() + "@reconmail.com"
+               "designerEmail": ""
             },
             {
                "id": rows[0].designId_CW,
@@ -1740,14 +1740,14 @@ class AxiosAPI {
                "DMH_Status": rows[0].DMH_Status,
                "serviceOfferingId": 4,
                "signedOn": signedOn,
-               "designerEmail": "designer-" + randomText() + "@reconmail.com"
+               "designerEmail": ""
             },
             {
                "id": rows[0].designId_CW,
                "DMH_Status": rows[0].DMH_Status,
                "serviceOfferingId": 2,
                "signedOn": signedOn,
-               "designerEmail": "designer-" + randomText() + "@reconmail.com"
+               "designerEmail": ""
             }]
          },
             callConfig
@@ -1802,7 +1802,7 @@ class AxiosAPI {
                "DMH_Status": rows[0].DMH_Status,
                "serviceOfferingId": rows[0].serviceOfferingId,
                "signedOn": signedOn,
-               "designerEmail": "designer-" + randomText() + "@reconmail.com"
+               "designerEmail": ""
             }]
          },
             callConfig
@@ -1820,11 +1820,12 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         if (error.response.data) {
-            consoleError("error.res: " + stringify(error.response.data))
-            await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
-            await setSharedStore("apiResponseStatus", error.status);
-         }
+         consoleLog(url + "api error: " + stringify(error.response))
+
+         consoleError("error.res: " + stringify(error.response.data))
+         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
+         await setSharedStore("apiResponseStatus", error.status);
+      
          throw new Error(stringify(error.response))
       }
    }
