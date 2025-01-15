@@ -1820,11 +1820,11 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleLog(url + "api error: " + stringify(error.response))
+         consoleLog(url + "api error: " + stringify(error))
 
-         consoleError("error.res: " + stringify(error.response.data))
-         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
-         await setSharedStore("apiResponseStatus", error.status);
+         // consoleError("error.res: " + stringify(error.response.data))
+         // await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
+         // await setSharedStore("apiResponseStatus", error.status);
       
          throw new Error(stringify(error.response))
       }
@@ -1996,9 +1996,9 @@ class AxiosAPI {
 
       } catch (error) {
          consoleError("err.res:" + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + error.response.status + " - " + stringify(error.response.message))
-         await setSharedStore("apiResponseStatus", error.status);
-         await setSharedStore("apiResponseStatusText", stringifyerror.response.message);
+         await markAPITestFailed(url + " API response: " + stringify(error.response))
+         await setSharedStore("apiResponseStatus", error.response.status);
+         
       }
    }
 
