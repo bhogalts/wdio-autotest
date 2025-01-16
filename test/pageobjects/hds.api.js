@@ -1543,7 +1543,7 @@ class AxiosAPI {
 
          const resTime = Date.now() - startTime;
 
-         consoleLog(url + " api response " + stringify(response))
+         //consoleLog(url + " api response " + stringify(response))
 
          if (response.status == 200) {
 
@@ -1772,7 +1772,7 @@ class AxiosAPI {
    }
 
    async quoteStatusUpdate(url = 'quote/statusupdate', dt, service) {
-      try {
+      // try {
 
          const rows = dt.hashes();
          // import qs from 'qs';
@@ -1786,9 +1786,6 @@ class AxiosAPI {
 
          let signedOn = new Date().toISOString().slice(0, 10);
          console.log('signedOn ' + signedOn);
-
-         if (service == 'CW_and_Flooring')
-            designId = [rows[0].designId + rows[0].designId1]
 
          consoleLog("service: " + service + " scenarioIds: " + designId)
          consoleLog("api endpoint: " + url)
@@ -1819,15 +1816,15 @@ class AxiosAPI {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
          }
 
-      } catch (error) {
-         consoleLog(url + "api error: " + stringify(error))
+      // } catch (error) {
+      //    consoleLog(url + "api error: " + stringify(error))
 
-         // consoleError("error.res: " + stringify(error.response.data))
-         // await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
-         // await setSharedStore("apiResponseStatus", error.status);
+      //    // consoleError("error.res: " + stringify(error.response.data))
+      //    // await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
+      //    // await setSharedStore("apiResponseStatus", error.status);
       
-         throw new Error(stringify(error.response))
-      }
+      //    throw new Error(stringify(error.response))
+      // }
    }
 
    async quotabilityValidation(url = 'quote/quotabilityvalidation', dt, scene) {
@@ -2915,8 +2912,6 @@ class AxiosAPI {
          throw new Error(stringify(error))
       }
    }
-
-
 
    async assertResponse(response, resTime, factor = 1, catchError = false) {
       await markAPITestPassed("response.status: " + response.status, "", 'passed');
