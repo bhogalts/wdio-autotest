@@ -1322,7 +1322,7 @@ class Axiosj_API {
       }
 
       catch (error) {
-         consoleError(url + " res: " + error.response)
+         consoleError(url + " res: " + stringify(error.response))
 
          error = JSON.parse(JSON.stringify(error))
 
