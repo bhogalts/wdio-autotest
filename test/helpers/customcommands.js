@@ -109,7 +109,10 @@ export async function getSharedStore(key) {
     } catch (error) {
         console.error(error);
     }
-} export async function urlContainStr(str) {
+}
+
+export async function urlContainStr(str) {
+    //console.log("url: " + await browser.getUrl(), "urlContainStr: " + str)
     return ((await browser.getUrl()).indexOf(str) != -1);
 }
 
@@ -137,8 +140,7 @@ export async function waitAndClick(element, elementLabel = '') {
             await browser.keys("Escape");
             await browser.refresh();
             // await browser.acceptAlert();
-        }
-        catch (err) {
+        } catch (err) {
             allureReporter.addStep("waitAndClick - error.mgs: " + err, "", 'failed');
         }
 
@@ -562,10 +564,10 @@ export async function skiptheStep(elementLabel) {
 export async function markTestPassed(elementLabel = '', isScreenshot = true) {
     try {
         chaiExpect(true).to.be.true;
-        if (isScreenshot)
-            allureReporter.addStep(elementLabel + ' displayed | ' + new Date().getTime(), await getScreenshot(), 'passed');
-        else
-            allureReporter.addStep(elementLabel + ' displayed | ' + new Date().getTime(), '', 'passed');
+        // if (isScreenshot)
+        //     allureReporter.addStep(elementLabel + ' displayed | ' + new Date().getTime(), await getScreenshot(), 'passed');
+        // else
+        allureReporter.addStep(elementLabel + ' displayed | ' + new Date().getTime(), '', 'passed');
 
     } catch (error) {
         allureReporter.addStep(elementLabel + ' not displayed', await getScreenshot(), 'failed');
@@ -587,9 +589,12 @@ export async function markTestPassed_NoSS(elementLabel = '') {
 export async function markTestFailed(elementLabel, isScreenshot = true) {
     try {
         chaiExpect(false).to.be.true;
-        if (isScreenshot)
-            allureReporter.addStep(elementLabel, await getScreenshot(), 'failed');
+        
+        // if (isScreenshot)
+        //     allureReporter.addStep(elementLabel, await getScreenshot(), 'failed');
+
         allureReporter.addStep(elementLabel + ' | ' + new Date().getTime(), '', 'failed');
+
     } catch (error) {
         allureReporter.addStep(elementLabel + " | error: " + error.message, await getScreenshot(), 'failed');
         // throw new ElementNotFoundError('error: ' + error.message)

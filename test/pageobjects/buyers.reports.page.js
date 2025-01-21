@@ -9,7 +9,7 @@ import {
 import quotePage from "./quote.page.js";
 import homeLocators from "../locators/home.locators.js";
 import { config } from "../../wdio.conf.ts";
-import {BasePage } from "./base.page.js";
+import { BasePage } from "./base.page.js";
 
 //const DirName = './Reports/downloads'
 //const FLOORING_QUOTE_FILE_NAME = 'CalculatorBreakdown(Job_163401).xlsx'
@@ -55,7 +55,7 @@ class ReportsPage extends BasePage {
 
             await (await homeLocators.PDFiFrame).waitForDisplayed(({ timeout: config.waitforTimeout / 2 }));
             //  console.log("validateReportViewer PDFiFrame: " + await (await homeLocators.PDFiFrame).isDisplayed());
-            await browser.switchToFrame(await homeLocators.PDFiFrame);
+            await browser.switchFrame(await homeLocators.PDFiFrame);
             if (await (await homeLocators.PDFiFrameHeading).isDisplayed()) {
                 let reportPageHeadingText = await getTextOfElement(await homeLocators.PDFiFrameHeading);
 
@@ -88,8 +88,8 @@ class ReportsPage extends BasePage {
         }
         catch (error) {
             console.error(error);
-            await markTestFailed("report not displayed - validateReportViewer error:  " + error)
             await browser.switchToParentFrame()
+            await markTestFailed("report not displayed - validateReportViewer error:  " + error)
         }
     }
 
