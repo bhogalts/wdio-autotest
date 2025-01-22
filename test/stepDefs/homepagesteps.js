@@ -2,7 +2,7 @@ import { Given, When, Then } from "@cucumber/cucumber";
 import { pauseBrowser, urlContainStr, } from "../helpers/customcommands.js";
 import buyersPage from "../pageObjects/buyers.page.js";
 import buyersReportsPage from "../pageObjects/buyers.reports.page.js";
-import HomePage from "../pageobjects/home.page.js";
+import HomePage from "../pageObjects/home.page.js";
 import quotePage from '../pageObjects/quote.page.js'
 import data from "../../test/utility/appData.js";
 const envUrl = new data().getUrl();
@@ -1270,6 +1270,32 @@ Then(/^(.+) are displayed in the Community standard setup page$/, async function
 When(/^User clicks on Floor Plans link under Community Management$/, async function () {
     await HomePage.clickingOnFloorPlansCM();
 })
+When(/^User clicks Copy button to copy floorplan to open dm__floorplan_copy page opens$/, async function () {
+    await HomePage.clickOnFloorplansCopyBtn();
+    await HomePage.expectPageTitle('Floor Plan Copy');
+})
+
+When(/^Copy button is clicked and accept the Alert to submit the page$/, async function () {
+    await HomePage.clickOnFloorplansCopyBtn();
+    await HomePage.expectPageTitle('Floor Plan');
+})
+
+When(/^User selects (.+) from the dropdown to copy flooplan without checking the Include Counter & Wall$/, async function (planeName) {
+    await HomePage.selectFloorplanToCopy(planeName);
+})
+
+When(/^Edit button is clicked to open Plan Information page$/, async function () {
+    await HomePage.clickEditFloorplanBtn();
+})
+
+When(/^User clicks on Sructure link under CW button in Floor Plans page$/, async function () {
+    await HomePage.clickOnCWStructureLink();
+})
+
+When(/^User selects (.+) from the dropdown to copy flooplan with checking the Include Counter & Wall$/, async function (planeName) {
+    await HomePage.selectFloorplanToCopy(planeName, true);
+})
+
 Then(/^Community Floor Plans list page is loaded$/, async function () {
     //  await HomePage.expectPageTitle('Floor Plans - HDS');
     await HomePage.expectPageTitle('Floor Plans - HDS')
@@ -1525,6 +1551,11 @@ When(/^the collapse All button is clicked in the CW community details page$/, as
 Then(/^all the rooms in the CW community details page are collapsed$/, async function () {
     await HomePage.validateAllTheRoomsAreCollapsedDetails();
 })
+
+Then(/^Floorplan Number and Name are edited and page is saved$/, async function () {
+    await HomePage.editFloorPlanNo();
+})
+
 When(/^the View Options button is clicked in the community LSO (.+) page$/, async function (link) {
     await HomePage.clickingOnViewOptionsBtnInLSOPage(link);
 })

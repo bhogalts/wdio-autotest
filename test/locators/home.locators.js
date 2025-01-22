@@ -1187,8 +1187,36 @@ export default {
     get floorPlansCM() {
         return $('//a[@href="/dm__floorplan_list.aspx"]');
     },
-    get floorPlansCM() {
-        return $('//a[@href="/dm__floorplan_list.aspx"]');
+    get copyFloorplanBtn() {
+        return $('#_ctl0_body_hypCopy');
+    },
+
+    get editFloorplanBtnTxt() {
+        return (`//td[normalize-space()='xx']/parent::tr//a[contains(@href,"dm__floorplan")]`);
+    },
+    get CWStructureLinkTxt() {
+        return (`(//td[normalize-space()='xx']/parent::tr//button)[1]`);  //281 Copy of Eastwood
+    },
+    
+
+    get txtFloorPlanNumber() {
+        return $(`#_ctl0_body_txtPlanNumber`);
+    },
+
+    get txtFloorPlanName() {
+        return $(`#_ctl0_body_txtPlanName`);
+    },
+
+    
+
+    get CW_structureBtnTxt() {
+        return (`//td[normalize-space()='Copy of Copy of Eastwood']/parent::tr//button[1]`);
+    },
+    get cboFloorPlan() {
+        return $('#_ctl0_body_cboFloorPlan');
+    },
+    get chkIncludeCW() {
+        return $('#_ctl0_body_chkIncludeCW');
     },
 
     get flooringGroupLinkCM() {
@@ -1833,6 +1861,10 @@ export default {
     },
     get cmdSave() {
         return $("#cmdSave")
+    },
+
+    get cmdSaveBtn() {
+        return $("#_ctl0_body_cmdSave")
     },
 
     get installMethodOpenBtnStr() {

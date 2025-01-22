@@ -1,6 +1,6 @@
 import { Then } from "@cucumber/cucumber";
 import communityMgmtPage from "../pageObjects/CommunityMgmt.page.js";
-import homePage from "../pageobjects/home.page.js";
+import homePage from "../pageObjects/home.page.js";
 
 Then(/^verify 'Community Status' checkbox to 'Include in Open Communities' is Checked$/, async function () {
   await communityMgmtPage.isCommStatusChecked();
@@ -124,9 +124,11 @@ Then(/^Store the values for Floor Plans page$/, async () => {
 Then(/^Store the values for Flooring Control page$/, async () => {
   await homePage.storeFlooringControl()
 });
+
 Then(/^store CW Structure page areas from the source community$/, async () => {
   await homePage.storeCnWStructureAreas()
 })
+
 Then(/^store CW Details page areas from the source community$/, async () => {
   await homePage.storeCnWDetailsAreas()
 })

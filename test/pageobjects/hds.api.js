@@ -1712,9 +1712,11 @@ class AxiosAPI {
 
       } catch (error) {
          consoleError("err.res: " + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data.message))
-         await setSharedStore("apiResponseStatus", error.status);
 
+         if (error.response) {
+            await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
+            await setSharedStore("apiResponseStatus", error.status);
+         }
          throw new Error(stringify(error))
       }
    }
@@ -1811,14 +1813,13 @@ class AxiosAPI {
          if (response.status == 200) {
             await this.assertResponse(response, resTime)
             await setSharedStore("apiResponseStatus", response.status);
-
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
          } else {
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
          }
 
       } catch (error) {
-         consoleLog(url + "api error: " + stringify(error))
+         consoleLog(url + "api error: " + stringify(error.response))
          if (error.response) {
             consoleError("error.res: " + stringify(error.response.data))
             await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
@@ -1908,9 +1909,10 @@ class AxiosAPI {
 
       } catch (error) {
          consoleError("err.res: " + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data.message))
-         await setSharedStore("apiResponseStatus", error.status);
-
+         if (error.response) {
+            await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data.message))
+            await setSharedStore("apiResponseStatus", error.status);
+         }
          throw new Error(stringify(error))
       }
    }

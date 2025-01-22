@@ -1838,9 +1838,10 @@ class HomePage extends BasePage {
 
   }
   async goBackToPreviousPage() {
+    await handleAlert("1841")
     await waitAndClick(await homeLocators.goBackbutton, "Back button")
-    await handleAlert()
-    await acceptTheAlert()
+    await handleAlert("1843")
+    await acceptTheAlert("1844")
   }
 
   async clickBackButton() {
@@ -2595,9 +2596,12 @@ class HomePage extends BasePage {
 
       if (await (await homeLocators.deleteFlrDesignExtraName).isDisplayed())
         await setSharedStore("FlooringDesignExtraName", await getTextOfElement(await homeLocators.deleteFlrDesignExtraName));
-      if (await (await homeLocators.deleteFlrDesignExtra).isDisplayed())
+      if (await (await homeLocators.deleteFlrDesignExtra).isDisplayed()) {
+        await handleAlert("2600")
         await waitAndClick(await homeLocators.deleteFlrDesignExtra, "Delete button in Flooring Design Extra");
+      }
     }
+
   }
 
   async expectDENotDisplayed(serviceOffering) {
@@ -2644,10 +2648,10 @@ class HomePage extends BasePage {
 
     await handleAlert()
 
-    if (act == 'Cancel') {
+    if (act === 'Cancel') {
       await dismissTheAlert();
       await markTestPassed("cancel alert")
-    } else if (act == 'Accept') {
+    } else if (act === 'Accept') {
       await acceptTheAlert();
       await markTestPassed("accept alert")
     }
@@ -2941,7 +2945,7 @@ class HomePage extends BasePage {
 
   async validateSearchFilterProductsIsDisplayedForCN() {
     // (await this.colorColumnInTable).scrollIntoView();
-
+    await waitForDisappear(await homeLocators.LoadingGif);
     await expectToContainText(await getTextOfElement(await this.colorColumnInTable), (await this.getData())["colorname"])
   }
 
@@ -3029,6 +3033,7 @@ class HomePage extends BasePage {
       const installMethodDeleteBtn = await getWebElement(await homeLocators.installMethodDeleteBtnStr, await getSharedStore("txtInstallMethodName"))
 
       await scrollIntoViewfn(await installMethodDeleteBtn)
+      await handleAlert("3036L")
       await waitAndClick(await installMethodDeleteBtn, "installMethod record Delete Button")
 
       //  await setSharedStore("installMethodDeleteBtn", await installMethodDeleteBtn)
@@ -3043,7 +3048,8 @@ class HomePage extends BasePage {
       const webElm = await getWebElement("//td[normalize-space()='xx']", await getSharedStore("txtInstallMethodName"))
 
       await expectNotToBeDisplayed(await webElm)
-    }
+    } else
+      await markAPITestFailed("txtInstallMethodName not found")
   }
 
   async modifyNewInstallMethodNameOriginal() {
@@ -3158,10 +3164,12 @@ class HomePage extends BasePage {
   }
 
   async clickingOnDeleteButtonInInstallMethodsForCW() {
+    await handleAlert("3167");
     await waitAndClick(await this.deleteButton2, "delete button");
   }
 
   async validateConfirmationDialogIsDisplayed() {
+    await handleAlert("3172")
     await acceptTheAlert();
     allureReporter.addStep("alert/confirmation dialog is displayed");
   }
@@ -4107,9 +4115,9 @@ class HomePage extends BasePage {
     await waitForDisappear(await commLocator.LoadingGif)
 
     await waitAndClick(await commLocator.flrPlnCnWbtn, "Counter and Wall dropdown button");
-    await waitAndClick(await commLocator.CWStructurebtn, "CWStructurebtn")
+    await waitAndClick(await commLocator.CWStructurebtn, "CW Structure button")
     // await waitAndClick(await commLocator.expandAllRooms, "expandAllRooms") ///  not to open all areas on the page becouse of huge delay on loading the page- time out error
-    await waitAndClick(await commLocator.CWStructureKitchenbtn, "CWStructure Kitchenbtn");
+    await waitAndClick(await commLocator.CWStructureKitchenbtn, "CW Structure Kitchen button");
     await waitForDisappear(await commLocator.LoadingGif);
 
     if (await waitExtraForDisplay(await commLocator.CWstructureAreaName3, 'CWstructureAreaName', EXTRA_WAIT_FOR_TIMEOUT / 2)) {
@@ -4120,9 +4128,10 @@ class HomePage extends BasePage {
         this.CWstructureAreaName = await getTextOfElement(await $(`${loc}`))
         await setSharedStore(`CWstructureAreaName${i}`, this.CWstructureAreaName);
       }
-
+      await handleAlert("4131"); ///WIP
       await waitAndClick(await commLocator.floorPlansLink, "Floor Plans link")
-      await acceptTheAlert();
+      await handleAlert("4133"); ///WIP
+      await acceptTheAlert("4134");
     } else {
       await markTestFailed(`'CWStructure page not loded in (ms) ${EXTRA_WAIT_FOR_TIMEOUT}`)
       //console.log('CWStructure page not loded in (ms)', EXTRA_WAIT_FOR_TIMEOUT);
@@ -5108,6 +5117,69 @@ class HomePage extends BasePage {
     await (await homeLocators.floorPlansCM).scrollIntoView();
     await waitAndClick(await homeLocators.floorPlansCM, "floor plans CommMgmt");
   }
+
+  async clickOnFloorplansCopyBtn() {
+    await handleAlert("5114")
+    await this.acceptAlertOK();
+    await waitAndClick(await homeLocators.copyFloorplanBtn, "Copy Floorplans button");
+
+    await handleAlert("5119")
+    await this.acceptAlertOK();
+
+  }
+
+  async acceptAlertOK() {
+    await handleAlert("5129")
+    await acceptTheAlert("5130");
+    // await sendKeyStroke("Enter")
+  }
+
+
+  async selectFloorplanToCopy(planName = "Copy of Eastwood", checkCW = false) {
+    //  await waitAndClick(await homeLocators.copyFloorplanPageBtn, "Copy Floorplans button");
+    await selectByTxt(await homeLocators.cboFloorPlan, planName)
+
+    if (checkCW)
+      await waitAndClick(await homeLocators.chkIncludeCW, "Include CW checkbox");
+
+    await setSharedStore("copyFloorPlanName", planName)
+    // submit the page
+    await waitAndClick(await homeLocators.copyFloorplanBtn, "Copy submit button");
+  }
+
+  async clickEditFloorplanBtn() {
+
+    await waitAndClick(await homeLocators.floorPlansCM, "FloorPlansMenuLink");
+
+    consoleLog("copyFloorPlanName: " + await getSharedStore("copyFloorPlanName"))
+    const editWebElm = await getWebElement(await homeLocators.editFloorplanBtnTxt, "Copy of " + await getSharedStore("copyFloorPlanName"));
+
+    await waitAndClick(await editWebElm, "Edit Floorplan button");
+
+  }
+
+  async clickOnCWStructureLink() {
+    const CWStructureLink = await getWebElement(await homeLocators.CWStructureLinkTxt, await getSharedStore("copyFloorPlanName"));
+
+    await waitAndClick(await CWStructureLink, "CW Structure link");
+
+    await sendKeyStroke("Tab")
+    await pauseBrowser(500)
+    await sendKeyStroke("Enter")
+
+  }
+
+  async editFloorPlanNo() {
+    const randNum = randomNum(100, 999);
+    await sendKeys(await homeLocators.txtFloorPlanNumber, " " + randNum, "FloorPlanNumber");
+
+    await sendKeysSetValue(await homeLocators.txtFloorPlanName, randNum + " " + await getSharedStore("copyFloorPlanName"), "FloorPlanName");
+    await setSharedStore("copyFloorPlanName", randNum + " " + await getSharedStore("copyFloorPlanName"))
+    //save the page
+    await waitAndClick(await homeLocators.cmdSaveBtn, "Save button");
+
+  }
+
   async clickfpEditBtn() {
     await waitAndClick(await homeLocators.ancBtn, "floor plan Edit button");
   }
@@ -5175,9 +5247,9 @@ class HomePage extends BasePage {
   }
 
   async unsavedAlert() {
-   
+
     await this.unSavedData()
-    
+
     await this.open();
     await handleAlert("5179L") //// reqd for QAmaint
     await acceptTheAlert();

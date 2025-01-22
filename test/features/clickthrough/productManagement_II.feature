@@ -94,7 +94,7 @@ Feature: HDS Product_Management_II Test-Suite
 	#Product Report
 	#88
 	@tc:21200 @clickthrough  @productManagement @wip
-	Scenario: PM_II_11_Verify_Prod_Mgmt_Product_Types_List_page
+	Scenario: PM_II_11_Verify_Product_Management_Product_Types_List_page
 		# Given HDS Home page is displayed
 		When Product Reports page link under Product Management Menu is clicked
 		Then Product Reports page is loaded
@@ -102,7 +102,7 @@ Feature: HDS Product_Management_II Test-Suite
 	#Product Report
 	#88
 	@tc:21201 @clickthrough @bvt @productManagement
-	Scenario: PM_II_12_Verify_Prod_Mgmt_Product_Types_List_page
+	Scenario: PM_II_12_Verify_Product_Management_Product_Types_List_page
 		# Given HDS Home page is displayed
 		Given Product Reports page link under Product Management Menu is clicked
 		And Product Reports page is loaded
@@ -112,7 +112,7 @@ Feature: HDS Product_Management_II Test-Suite
 	#Product Type
 	#88
 	@tc:2120 @clickthrough @productManagement
-	Scenario: PM_II_13_Verify_Prod_Mgmt_Product_Types_List_page
+	Scenario: PM_II_13_Verify_Product_Management_Product_Types_List_page
 		# Given HDS Home page is displayed
 		When Product Types page link under Product Management Menu is clicked
 		Then Product Types  page is loaded
@@ -120,14 +120,14 @@ Feature: HDS Product_Management_II Test-Suite
 	#Product Type - Open
 	#89
 	@tc:2121 @clickthrough @productManagement
-	Scenario: PM_II_14_Verify_Prod_Mgmt_Product_Types_Editor_page
+	Scenario: PM_II_14_Verify_Product_Management_Product_Types_Editor_page
 		# Given HDS Home page is displayed
 		Given Product Types page link under Product Management Menu is clicked
 		When the Open button for the first product type in the product types list page is clicked
 		Then Product Types Editor page is loaded
 
 	@tc:21210 @clickthrough @bvt @productManagement
-	Scenario: PM_II_15_Verify_Prod_Mgmt_Product_Types_Editor_page
+	Scenario: PM_II_15_Verify_Product_Management_Product_Types_Editor_page
 		# Given HDS Home page is displayed
 		Given Product Types page link under Product Management Menu is clicked
 		And the Open button for the first product type in the product types list page is clicked
@@ -137,14 +137,14 @@ Feature: HDS Product_Management_II Test-Suite
 
 	#Install Methods
 	@tc:2122 @clickthrough  @productManagement
-	Scenario: PM_II_16_Verify_Prod_Mgmt_Product_Types_List_page_New
+	Scenario: PM_II_16_Verify_Product_Management_Product_Types_List_page_New
 		# Given HDS Home page is displayed
 		Given Product Types page link under Product Management Menu is clicked
 		When the New button in the Product Type list page is clicked
 		Then Product Types Editor page is loaded
 
 	@tc:2123 @clickthrough  @productManagement
-	Scenario: PM_II_17_Verify_Prod_Mgmt_Install_Methods_page
+	Scenario: PM_II_17_Verify_Product_Management_Install_Methods_page
 		# Given HDS Home page is displayed
 		When Install Methods page link under Product Management Menu is clicked
 		Then Install Methods list page is loaded
@@ -153,7 +153,7 @@ Feature: HDS Product_Management_II Test-Suite
 	@tc:2124 @clickthrough @bvt @productManagement
 	#Install Methods - Open
 	#93
-	Scenario: PM_II_18_Verify_Prod_Mgmt_Install_Methods_Editor_Page
+	Scenario: PM_II_18_Verify_Product_Management_Install_Methods_Editor_Page
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When the Open button for the first Install method is clicked in the Install methods page
@@ -162,7 +162,7 @@ Feature: HDS Product_Management_II Test-Suite
 	#Install Methods - New
 	#94
 	@tc:2125 @clickthrough  @productManagement
-	Scenario: PM_II_19_Verify_Prod_Mgmt_Install_Methods_page_New
+	Scenario: PM_II_19_Verify_Product_Management_Install_Methods_page_New
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When the New button is clicked in the Install Methods list page
@@ -171,7 +171,7 @@ Feature: HDS Product_Management_II Test-Suite
 	#Install Methods - New
 	#94
 	@tc:21250 @clickthrough1 @productManagement
-	Scenario: PM_II_20_Verify_Prod_Mgmt_Install_Methods_page_Import_Export_XLS
+	Scenario: PM_II_20_Verify_Product_Management_Install_Methods_page_Import_Export_XLS
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When Import or Export XLS button is clicked in the Product Install Methods list page
@@ -181,7 +181,7 @@ Feature: HDS Product_Management_II Test-Suite
 	#Install Methods - New
 	#94
 	@tc:21251 @clickthrough @bvt @productManagement
-	Scenario: PM_II_21_Verify_Prod_Mgmt_Install_Methods_page_Export_To_XLS
+	Scenario: PM_II_21_Verify_Product_Management_Install_Methods_page_Export_To_XLS
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When Export XLS button is clicked in the Product Install Methods list page
@@ -190,7 +190,7 @@ Feature: HDS Product_Management_II Test-Suite
 	#Install Methods - Open -  View history
 	#96
 	@tc:2126 @clickthrough @productManagement
-	Scenario: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Editor_ViewHistory
+	Scenario: PM_II_22_Verify_Product_Management_Install_Methods_Editor_ViewHistory
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		And the Open button for the first Install method is clicked in the Install methods page
@@ -198,7 +198,7 @@ Feature: HDS Product_Management_II Test-Suite
 		Then the Install Method History page is loaded
 
 	@tc:2127 @clickthrough @bvt @productManagement
-	Scenario Outline: PM_II_21_Verify_Prod_Mgmt_Install_Methods_Group_pages(2)
+	Scenario Outline: PM_II_23_Verify_Product_Management_Install_Methods_Group_pages(2)
 		# Given HDS Home page is displayed
 		When the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		Then the <ServiceOffering> Install Methods Group page is loaded
@@ -208,7 +208,7 @@ Feature: HDS Product_Management_II Test-Suite
 			| Flooring        |
 
 	@tc:2128 @clickthrough @bvt @productManagement
-	Scenario Outline: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Group_Page_Edit_Button_Flooring
+	Scenario Outline: PM_II_24_Verify_Product_Management_Install_Methods_Group_Page_Edit_Button_Flooring
 		# Given HDS Home page is displayed
 		Given the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		When the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring
@@ -218,7 +218,7 @@ Feature: HDS Product_Management_II Test-Suite
 			| Flooring        |
 
 	@tc:2129 @clickthrough @productManagement
-	Scenario Outline: PM_II_22_Verify_Prod_Mgmt_Install_Methods_Group_Page_Edit_Button
+	Scenario Outline: PM_II_25_Verify_Product_Management_Install_Methods_Group_Page_Edit_Button
 		# Given HDS Home page is displayed
 		Given the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		When the Edit button is clicked for a randomly selected Install Method Group in the Install Method group page for CW
@@ -227,8 +227,8 @@ Feature: HDS Product_Management_II Test-Suite
 			| ServiceOffering |
 			| Counter & Wall  |
 
-	@tc:2130 @clickthrough @productManagement
-	Scenario Outline: PM_II_23_Verify_Prod_Mgmt_Install_Methods_Group_Page_Delete_Button_CW
+	@tc:2130 @clickthrough @productManagement @wip1
+	Scenario Outline: PM_II_26_Verify_Product_Management_Install_Methods_Group_Page_Delete_Button_CW
 		# Given HDS Home page is displayed
 		Given the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		When the Delete button is clicked for a randomly selected Install Method Group in the Install Method group page for CW
@@ -237,8 +237,8 @@ Feature: HDS Product_Management_II Test-Suite
 			| ServiceOffering |
 			| Counter & Wall  |
 
-	@tc:2131 @clickthrough @productManagement
-	Scenario Outline: PM_II_24_Verify_Prod_Mgmt_Install_Methods_Group_Page_delete_Button_Flooring
+	@tc:2131 @clickthrough @productManagement @wip1
+	Scenario Outline: PM_II_27_Verify_Product_Management_Install_Methods_Group_Page_delete_Button_Flooring
 		# Given HDS Home page is displayed
 		Given the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
 		When the Delete button is clicked for a randomly selected Install Method Group in the Install Method group page for Flooring
@@ -253,8 +253,8 @@ Feature: HDS Product_Management_II Test-Suite
 	# Change the ILG#. > First attempt - enter the same ILG# (logic should prevent it)
 	# > Second attempt - enter a new ILG#
 	# #can reverse the test order
-	@E2EP @productManagement @wip
-	Scenario: PM_III_06_Edit_The_Product_With_The_Same_ILG_Product_No
+	@E2EP @productManagement @wip1 
+	Scenario: PM_II_28_Edit_The_Product_With_The_Same_ILG_Product_No
 		Given Open the HDS only Product list using search "tan_teak"
 		When a product key, Product Line attribute is clicked an alert should appear and accepting alert, the ILG Product No value should be cleared
 		Then saving the same ILG_Product_No should throw a validation
@@ -262,7 +262,7 @@ Feature: HDS Product_Management_II Test-Suite
 	#Install Methods - modify name and group name - grid update
 	#94
 	@tc:2125 @clickthrough @productManagement @regression @wip
-	Scenario: PM_II_25_Verify_When_an_installmethod_Name_and_Group_changes_the_GRID_also_updated
+	Scenario: PM_II_29_Verify_When_an_Install_Method_Name_and_Group_changes_the_GRID_also_updated
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When the New button is clicked in the Install Methods list page
@@ -286,14 +286,14 @@ Feature: HDS Product_Management_II Test-Suite
 			| carpet          | Value2  |
 
 	@tc:2125 @clickthrough @productManagement @regression @wip1
-	Scenario: PM_II_26_Delete_an_installmethod
+	Scenario: PM_II_30_Delete_an_Install_Method
 		# Given Install Methods page link under Product Management Menu is clicked
 		# When the New button is clicked in the Install Methods list page
 		# Then the install Methods Editor page is loaded
 		Given the Delete button is clicked to delete installMethod and consfirm the alert to delete the record
 		Then the deleted installmethod is not listed in the page
 
-	# @tc:2125 @clickthrough @productManagement @regression @wip1 @bvt
+	# @tc:2125 @clickthrough @productManagement @regression @bvt
 	# Scenario: PM_II_27_Close_the_Browser
 	# 	Given close the browser window
 
