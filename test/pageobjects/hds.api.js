@@ -753,7 +753,7 @@ class AxiosAPI {
 
    async validateApiResponseStatus(api, status = 200) {
 
-      consoleError(api + " api response_status " + await getSharedStore('apiResponseStatus'))
+      consoleError(api + " api response status " + await getSharedStore('apiResponseStatus') + " - time_ms: " + await getSharedStore('apiResponseTime'))
 
       if (status)
          status = parseInt(status);
@@ -2921,6 +2921,7 @@ class AxiosAPI {
    async assertResponse(response, resTime, factor = 1, catchError = false) {
       await markAPITestPassed("response.status: " + response.status, "", 'passed');
       await setSharedStore("apiResponseStatus", response.status);
+      await setSharedStore("apiResponseTime", resTime);
 
       try {
          await expectResponseTimeToBeLessThanX(resTime, ((new data().getResTimeAllowedN()) * factor));
@@ -2928,9 +2929,8 @@ class AxiosAPI {
          if (!catchError)
             throw (error)
          else
-            consoleLog("catchError: " + error)
+            consoleError("error: " + error)
       }
-
    }
 
    /// end of the class

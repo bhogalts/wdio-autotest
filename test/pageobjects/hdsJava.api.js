@@ -1713,8 +1713,10 @@ class Axiosj_API {
    //// CLASS METHOD
    async assertResponse(response, resTime) {
       await markAPITestPassed("response status: " + response.status, "", 'passed');
-      await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed());
       await setSharedStore("apiResponseStatus", response.status);
+      await setSharedStore("apiResponseTime", resTime);
+      await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed());
+      
    }
 
    /// end of the class
