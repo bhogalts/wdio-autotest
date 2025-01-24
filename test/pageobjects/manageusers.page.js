@@ -8,7 +8,7 @@ import
   getTextOfElement,
   isElmDisplayed,
   scrollIntoViewfn,
-  moveToElm } from "../helpers/customcommands.js";
+  moveToElm } from "../helpers/customCommands.js";
 
 import BasePage from "./base.page.js"
 

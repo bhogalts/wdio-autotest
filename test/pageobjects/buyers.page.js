@@ -1,4 +1,4 @@
-import { waitAndClick, sendKeys, waitForDisappear, selectByTxt, pauseBrowser } from "../helpers/customcommands.js"
+import { waitAndClick, sendKeys, waitForDisappear, selectByTxt, pauseBrowser } from "../helpers/customCommands.js"
 import { BasePage } from "./base.page.js";
 
 

@@ -1,5 +1,4 @@
-// import { config } from '../../wdio.conf.ts';
-import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeFalse, expectToBeTrue, expectToContainTextFF, expectToNotToContainTextF, getDateCurrent, getDateTimeTZ, getlastDateOfYearTZ, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customcommands';
+import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectStatusContains, expectStatusToBeOK, expectToBeEqual, expectToBeFalse, expectToBeTrue, expectToContainTextFF, expectToNotToContainTextF, getDateCurrent, getDateTimeTZ, getlastDateOfYearTZ, getSharedStore, markAPITestFailed, markAPITestPassed, randomNum, randomText, setSharedStore } from '../helpers/customCommands.js';
 import axios from 'axios';
 import { stringify } from 'flatted';
 import fs from 'fs';
@@ -7,7 +6,7 @@ import path from 'path';
 import authConfig from '../data/api/hdsAPI.json';
 import extAuthConfig from '../data/api/hdsExtAPI.json';
 import dmhUATAuthConfig from '../data/api/dmhUATAPI.json';
-import data from "../../test/utility/appData.js";
+import data from "../utility/appData.js";
 import { fileURLToPath } from 'url';
 
 import apiToken from '../data/api/hdsAPI.json';

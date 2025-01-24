@@ -1,10 +1,10 @@
 import { Given, When, Then } from "@cucumber/cucumber";
-import { pauseBrowser, urlContainStr, } from "../helpers/customcommands.js";
+import { pauseBrowser, urlContainStr, } from "../helpers/customCommands.js";
 import buyersPage from "../pageObjects/buyers.page.js";
 import buyersReportsPage from "../pageObjects/buyers.reports.page.js";
 import HomePage from "../pageObjects/home.page.js";
 import quotePage from '../pageObjects/quote.page.js'
-import data from "../../test/utility/appData.js";
+import data from "../utility/appData.js";
 const envUrl = new data().getUrl();
 
 Then(/^The appropriate settings pertaining to the (.+) should be validated$/, async function (subscriber) {
@@ -1291,6 +1291,14 @@ When(/^Edit button is clicked to open Plan Information page$/, async function ()
 When(/^User clicks on Sructure link under CW button in Floor Plans page$/, async function () {
     await HomePage.clickOnCWStructureLink();
 })
+
+When(/^User clicks Copy Strucure-Details button in CW Structure Editor page to copy floorplan (.+)$/, async function (floorplan) {
+    await HomePage.clickOnCopyStructureBtn();
+    await HomePage.expectPageTitle('Floor Plan Copy');
+    await HomePage.selectFloorplanToCopy(floorplan) 
+    await HomePage.expectPageTitle('Floorplan Structure Editor');  
+})
+
 
 When(/^User selects (.+) from the dropdown to copy flooplan with checking the Include Counter & Wall$/, async function (planeName) {
     await HomePage.selectFloorplanToCopy(planeName, true);

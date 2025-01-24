@@ -1,5 +1,5 @@
 import { Then } from "@cucumber/cucumber";
-import DesignerPage from '../pageobjects/designer.page.js'
+import DesignerPage from '../pageObjects/designer.page.js'
 
 Then(/^I should be displayed with a correct quote report$/, function () {
   

@@ -4,7 +4,7 @@ import {
     markTestPassed,
     selectByTxt,
     waitAndClick,
-} from "../helpers/customcommands.js";
+} from "../helpers/customCommands.js";
 //import FindFiles from 'file-regex'
 import quotePage from "./quote.page.js";
 import homeLocators from "../locators/home.locators.js";

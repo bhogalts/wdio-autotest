@@ -1197,7 +1197,10 @@ export default {
     get CWStructureLinkTxt() {
         return (`(//td[normalize-space()='xx']/parent::tr//button)[1]`);  //281 Copy of Eastwood
     },
-    
+
+    get body_lnkCopyBtn() {
+        return $(`#_ctl0_body_lnkCopy`);
+    },
 
     get txtFloorPlanNumber() {
         return $(`#_ctl0_body_txtPlanNumber`);
@@ -1207,7 +1210,7 @@ export default {
         return $(`#_ctl0_body_txtPlanName`);
     },
 
-    
+
 
     get CW_structureBtnTxt() {
         return (`//td[normalize-space()='Copy of Copy of Eastwood']/parent::tr//button[1]`);

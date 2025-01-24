@@ -4,7 +4,7 @@ import fs from 'fs'
 // const allureReporter = require('@wdio/allure-reporter').default
 import allureReporter from '@wdio/allure-reporter'
 
-import { waitAndClick, waitUntilElementIsDisplayed, pauseBrowser, waitForDisappear, getTheWindowHandles, consoleLog, consoleError, switchToIframe } from "../helpers/customcommands.js";
+import { waitAndClick, waitUntilElementIsDisplayed, pauseBrowser, waitForDisappear, getTheWindowHandles, consoleLog, consoleError, switchToIframe } from "../helpers/customCommands.js";
 
 
 class QuotePage extends BasePage {

@@ -1,5 +1,5 @@
 import { Then } from "@cucumber/cucumber";
-import communityMgmtPage from "../pageObjects/CommunityMgmt.page.js";
+import communityMgmtPage from "../pageObjects/communityMgmt.page.js";
 import homePage from "../pageObjects/home.page.js";
 
 Then(/^verify 'Community Status' checkbox to 'Include in Open Communities' is Checked$/, async function () {

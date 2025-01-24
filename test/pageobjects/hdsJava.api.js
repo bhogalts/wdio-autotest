@@ -1,8 +1,8 @@
-import { config } from '../../wdio.conf.ts';
-import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customcommands.js';
+import { config } from "../../wdio.conf.js";
+import { consoleError, consoleLog, expectResponseTimeToBeLessThanX, expectToContainTextFF, getDateCurrent, getSharedStore, markAPITestFailed, markAPITestPassed, markTestFailed, randomNum, randomText, setSharedStore } from '../helpers/customCommands.js';
 import authJConfig from '../data/api/hdsJ_API.json';
 import authConfigJv2 from '../data/api/hdsJavaAPIv2.json';
-import data from "../../test/utility/appData.js";
+import data from "../utility/appData.js";
 
 import axios from 'axios';
 import { stringify } from 'flatted';

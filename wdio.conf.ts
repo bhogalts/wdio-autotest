@@ -4,7 +4,7 @@ import fsextra from 'fs-extra';
 import path from 'path';
 
 // import data from "./test/utility/appData.js"
-import * as custCommands from './test/helpers/customcommands.js'
+import * as custCommands from './test/helpers/customCommands.js'
 const baseUrl = 'https://uatdmh.homedesignsystems.com/';
 // const v2apiEndPoint = 'https://HDSAPI-QA.interiorlogicgroup.com/hds/api/v2/';
 

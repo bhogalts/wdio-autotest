@@ -1,5 +1,5 @@
 import { Given } from "@cucumber/cucumber";
-import communityMgmtPage from "../pageObjects/CommunityMgmt.page.js";
+import communityMgmtPage from "../pageObjects/communityMgmt.page.js";
 import homePage from "../pageObjects/home.page.js";
 
 Given(/^Open Community_Home_Page by clicking Communities link under Community Management menu$/, async function () {
@@ -23,9 +23,14 @@ Given(/^(.+) community info page is opened and Standard Setups menu link is clic
   await communityMgmtPage.openCommunityEditPage(commName);
 });
 
-Given(/^Floor Plans page in Communities menu under Community Management menu is opened (.+)$/, async function (community_Id) {
+Given(/^Floor Plans page under the Community Management menu is opened (.+)$/, async function (community_Id) {
   await communityMgmtPage.openFloorPlans(community_Id)
 });
+
+Given(/^Open Floor Plans page under the Community Management menu for the Community_Id (.+)$/, async function (community_Id) {
+  await communityMgmtPage.openFloorPlansLinkForCommId(community_Id)
+});
+
 Given(/^to avoid 'No Default Standard Edge Type Has Been Set' warning, set standard for default edge type for the community$/, async function () {
   await communityMgmtPage.setDefaultEdgeType()
 

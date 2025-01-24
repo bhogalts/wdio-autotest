@@ -1,6 +1,6 @@
 import fs from 'fs';
 
-import data from "../../test/utility/appData.js";
+import data from "../utility/appData.js";
 
 const envUrl = new data().getUrl()
 

@@ -1,6 +1,6 @@
 import { Then } from "@cucumber/cucumber";
-import apiPage from "../pageobjects/hds.api.js";
-import jApiPage from "../pageobjects/hdsJava.api.js"
+import apiPage from "../pageObjects/hds.api.js";
+import jApiPage from "../pageObjects/hdsJava.api.js"
 
 Then(/^(.+) api returns a response status ([\d+g]+)$/, async function (api, status) {
   await apiPage.validateApiResponseStatus(api, status)

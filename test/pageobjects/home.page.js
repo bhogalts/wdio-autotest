@@ -70,14 +70,14 @@ import {
   consoleError,
   handleAlert
 
-} from "../helpers/customcommands.js";
+} from "../helpers/customCommands.js";
 
 import commLocator from "../locators/community.locators.js";
 import homeLocators from "../locators/home.locators.js";
 import BasePage from "./base.page.js";
 import allureReporter from "@wdio/allure-reporter";
 import assert from "assert";
-import data from "../../test/utility/appData.js";
+import data from "../utility/appData.js";
 
 const CATALOG_DATA_FILE_NAME = "catalog";
 const EXTRA_WAIT_FOR_TIMEOUT = config.waitforTimeout;
@@ -3769,7 +3769,7 @@ class HomePage extends BasePage {
 
     if (!(await urlContainStr("dm__standard_product_editor"))) {
       //await waitForDisappear(await homeLocators.LoadingGif);
-      await waitAndClick(await this.commmunitiesCM, "commmunities link in CommMgmt");
+      await waitAndClick(await this.commmunitiesCM, "commmunities link in Community Management");
     }
   }
 
@@ -5115,7 +5115,7 @@ class HomePage extends BasePage {
 
   async clickingOnFloorPlansCM() {
     await (await homeLocators.floorPlansCM).scrollIntoView();
-    await waitAndClick(await homeLocators.floorPlansCM, "floor plans CommMgmt");
+    await waitAndClick(await homeLocators.floorPlansCM, "floor plans Community Management");
   }
 
   async clickOnFloorplansCopyBtn() {
@@ -5164,10 +5164,25 @@ class HomePage extends BasePage {
     await waitAndClick(await CWStructureLink, "CW Structure link");
 
     await sendKeyStroke("Tab")
-    await pauseBrowser(500)
+    await pauseBrowser(100)
     await sendKeyStroke("Enter")
 
+    await pauseBrowser(11111)
+
   }
+
+  async clickOnCopyStructureBtn() {
+    await waitAndClick(await homeLocators.body_lnkCopyBtn, "Copy Strucure/Details button")
+    
+
+  }
+
+  // async selectFloorplan() {
+  //   await selectBytheIndex(await homeLocators.cboFloorPlan, 1)
+  //   await waitAndClick(await homeLocators.copyFloorplanBtn, "Green Copy button");
+      
+
+  // }
 
   async editFloorPlanNo() {
     const randNum = randomNum(100, 999);
@@ -5186,12 +5201,12 @@ class HomePage extends BasePage {
 
   async clickingOnFlooringGroupLinkCM() {
     await (await this.flooringGroupLinkCM).scrollIntoView();
-    await waitAndClick(await this.flooringGroupLinkCM, "flooring group link CommMgmt");
+    await waitAndClick(await this.flooringGroupLinkCM, "flooring group link Community Management");
   }
 
   async clickingOnLifestyleOptionsLinkCM() {
     await (await this.lifestyleOptionsCM).scrollIntoView();
-    await waitAndClick(await this.lifestyleOptionsCM, "lifestyle options link CommMgmt");
+    await waitAndClick(await this.lifestyleOptionsCM, "lifestyle options link Community Management");
   }
 
   async clickingOnOpenBtnInLSOCommunityPage() {

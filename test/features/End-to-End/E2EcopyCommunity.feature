@@ -80,7 +80,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 	## Create Homesite for copied community
 	@E2E @EEC @copyAction @bvt
 	Scenario Outline: EEC_10_Create_Homesite_For_The_Community
-		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
+		Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes in datatable
 			| Unit | Homesite_Address | Address2                | City          | Lot_No | Lot_No_Suffix |
@@ -159,7 +159,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Service_offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | byr        | Westford 3s PH 2 |
 
-	#releated test scenarios copy CW Scenario with avaialable options
+	#releated test scenarios copy CW Scenario with available options
 	@E2E @EEC11 @copyAction @buyerReport @wip
 	Scenario Outline: EEC_16_Copy_Counter_&_Wall_Scenario_with_Set_Date_and_Time
 		Given open the CW scenerio details page for the buyer 205681 and store design details

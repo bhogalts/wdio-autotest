@@ -1,4 +1,4 @@
-import { waitAndClick, pauseBrowser } from '../helpers/customcommands.js';
+import { waitAndClick, pauseBrowser } from '../helpers/customCommands.js';
 import BasePage from './base.page.js';
 
 class DesignerPage extends BasePage {

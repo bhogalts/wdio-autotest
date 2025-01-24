@@ -1,5 +1,5 @@
 import { When, Then } from "@cucumber/cucumber";
-import manageusersPage from "../pageobjects/manageusers.page.js";
+import manageusersPage from "../pageObjects/manageusers.page.js";
 
 When(/^the New button is clicked in the Manage Users list page$/, async function () {
   await manageusersPage.clickNewUser();

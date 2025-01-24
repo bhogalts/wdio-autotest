@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, elmIsChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName, expectToBeGreaterThanZero, getTheWindowHandles, handleAlert, markTestPassed_NoSS, consoleError } from "../helpers/customcommands.js";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, elmIsChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName, expectToBeGreaterThanZero, getTheWindowHandles, handleAlert, markTestPassed_NoSS, consoleError } from "../helpers/customCommands.js";
 import { default as commLocators } from "../locators/community.locators.js";
 import homeLocators from "../locators/home.locators.js";
 import BasePage from "./base.page.js";
@@ -1029,6 +1029,16 @@ class CommunityMgmt extends BasePage {
         //     console.error(error);
         // }
 
+    }
+
+    async openFloorPlansLinkForCommId(commID) {
+
+        if (!(await urlContainStr('dm__floorplan_list'))) {
+
+            await browser.navigateTo(config.baseUrl + "/communitymanagement/community/edit.aspx?Com__iCommunityID=" + commID)
+            await setSharedStore('CommunityName', await getTextOfElement(await this.commContenth2span));
+        }
+        await this.clickFloorPlanLink();
     }
 
     async clickFloorPlanLink() {

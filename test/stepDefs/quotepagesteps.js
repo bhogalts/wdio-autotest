@@ -1,6 +1,5 @@
 import { When, Then } from "@cucumber/cucumber";
-// import { waitForFileToDownload } from "../helpers/customcommands.js"
-import quotePage from "../pageobjects/quote.page.js";
+import quotePage from "../pageObjects/quote.page.js";
 
 const Flooring_Design_FileName = 'CalculatorBreakdown(Flooring Design_321668).xlsx';
 const WallTile_FileName = 'CalculatorBreakdownWall(Wall Tile Design_93178).xlsx';

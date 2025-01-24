@@ -186,7 +186,7 @@ Feature: HDS Community_Management_III Test-Suite
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-	@tc:2234 @clickthrough @communityManagement @wip1
+	@tc:2234 @clickthrough @communityManagement @wip
 	Scenario Outline: CM_III_12_Verify_Community_CW_Floorplan_Structure_Page_Edit_Description_Save_All
 		# Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -202,7 +202,7 @@ Feature: HDS Community_Management_III Test-Suite
 
 	#CM - Open - Floor Plans  -  - CW Structure -Copy Structure/Detail
 	#163
-	@tc:2239 @clickthrough @communityManagement @wip1
+	@tc:2239 @clickthrough @communityManagement @wip
 	Scenario Outline:  CM_III_13_Verify_Community_FloorPlan_CW_Details_Page_and_modify_Entryroom_allowance
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -268,21 +268,49 @@ Feature: HDS Community_Management_III Test-Suite
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-# #CM - Open - Floor Plans  -  - CW Details - Collapse All Rooms
-# #136
-# @tc:2241 @clickthrough @bvt @communityManagement @wip
-# Scenario Outline: CM_III_17_Verify_Community_FloorPlan_CW_Details_Page_Collapse_All
-# 	#Given HDS Home page is displayed
-# 	Given Communities page link under Community Management Menu is clicked
-# 	When User opens community named <Community_Name>
-# 	And User clicks on Floor Plans link under Community Management
-# 	And the 'Details' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
-# 	And the Expand All Rooms button is clicked in the CW community details page
-# 	And the collapse All button is clicked in the CW community details page
-# 	Then all the rooms in the CW community details page are collapsed
-# 	Examples:
-# 		| Community_Name   |
-# 		| Westford 3s PH 2 |
+	# #CM - Open - Floor Plans  -  - CW Details - Collapse All Rooms
+	# #136
+	# @tc:2241 @clickthrough @bvt @communityManagement @wip
+	# Scenario Outline: CM_III_17_Verify_Community_FloorPlan_CW_Details_Page_Collapse_All
+	# 	#Given HDS Home page is displayed
+	# 	Given Communities page link under Community Management Menu is clicked
+	# 	When User opens community named <Community_Name>
+	# 	And User clicks on Floor Plans link under Community Management
+	# 	And the 'Details' option in the Counter and Wall drop down of the first floor plan listed in the community floor plan page is clicked
+	# 	And the Expand All Rooms button is clicked in the CW community details page
+	# 	And the collapse All button is clicked in the CW community details page
+	# 	Then all the rooms in the CW community details page are collapsed
+	# 	Examples:
+	# 		| Community_Name   |
+	# 		| Westford 3s PH 2 |
 
 
+	@tc:2241 @clickthrough @Floorplan @wip1
+	Scenario Outline: CM_III_18_Community_FloorPlan_Copy_Floorplan_with_Counter_Wall
+		# Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		# When User opens community named <Community_Name>
+		Given Open Floor Plans page under the Community Management menu for the Community_Id <Community_Id>
+		And User clicks on Floor Plans link under Community Management
+		When User clicks Copy button to copy floorplan to open dm__floorplan_copy page opens
+		When User selects <floorplanName> from the dropdown to copy flooplan with checking the Include Counter & Wall
+		And Copy button is clicked and accept the Alert to submit the page
+		Examples:
+			| Community_Id | Community_Name                 | floorplanName    | Includecw |
+			| 4673         | 19Dec E2Ecopy Westford_3s_PH_2 | Copy of Eastwood | true      |
 
+	@tc:2241 @clickthrough @floorplan @wip1
+	Scenario Outline: CM_III_19_Community_FloorPlan_Copy_Floorplan_Without_Counter_Wall_And_Copy_Strucure_Details_of_CW
+		# Given HDS Home page is displayed
+		Given Communities page link under Community Management Menu is clicked
+		Given Open Floor Plans page under the Community Management menu for the Community_Id <Community_Id>
+		When User clicks Copy button to copy floorplan to open dm__floorplan_copy page opens
+		When User selects <floorplanName> from the dropdown to copy flooplan without checking the Include Counter & Wall
+		And Copy button is clicked and accept the Alert to submit the page
+		When Edit button is clicked to open Plan Information page
+		Then Floorplan Number and Name are edited and page is saved
+		When User clicks on Sructure link under CW button in Floor Plans page
+		When User clicks Copy Strucure-Details button in CW Structure Editor page to copy floorplan <floorplanCopy>
+		Examples:
+			| Community_Id | Community_Name                 | floorplanName    | Includecw | floorplanCopy |
+			| 4673         | 19Dec E2Ecopy Westford_3s_PH_2 | Copy of Eastwood | false     | Eastwood      |
