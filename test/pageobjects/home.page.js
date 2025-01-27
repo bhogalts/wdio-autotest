@@ -5158,6 +5158,23 @@ class HomePage extends BasePage {
 
   }
 
+  async clickOnDeleteBtn() {
+    await setSharedStore("copyFloorPlanName", "79 Copy of Eastwood")   //// temp
+
+
+    const deleteWebElm = await getWebElement(await homeLocators.deleteFloorplanBtnStr, await getSharedStore("copyFloorPlanName"));
+
+    if (await deleteWebElm.isDisplayed({timeout: 2000})) {
+      await handleAlert("5163")
+      await waitAndClick(await deleteWebElm, "Floorplan Delete button");
+      await acceptTheAlert();
+
+      await expectNotToBeDisplayed(await deleteWebElm, await getSharedStore("copyFloorPlanName") + " Floorplan");
+    } else {
+      consoleLog("Floorplan not found to delete")
+    }
+  }
+
   async clickOnCWStructureLink() {
     const CWStructureLink = await getWebElement(await homeLocators.CWStructureLinkTxt, await getSharedStore("copyFloorPlanName"));
 
@@ -5172,17 +5189,11 @@ class HomePage extends BasePage {
   }
 
   async clickOnCopyStructureBtn() {
-    await waitAndClick(await homeLocators.body_lnkCopyBtn, "Copy Strucure/Details button")
-    
+    await pauseBrowser(2000)
+    await waitForDisappear(await homeLocators.LoadingGif)
+    await waitAndClick(await homeLocators.body_lnkCopyBtn, "Copy Structure/Details button")
 
   }
-
-  // async selectFloorplan() {
-  //   await selectBytheIndex(await homeLocators.cboFloorPlan, 1)
-  //   await waitAndClick(await homeLocators.copyFloorplanBtn, "Green Copy button");
-      
-
-  // }
 
   async editFloorPlanNo() {
     const randNum = randomNum(100, 999);

@@ -54,7 +54,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 	# CREATE FLOORPLAN and CREATE ROOMS : Community Management > Floor Plans
 	@E2E @EE03 @bvt @wip1
 	Scenario Outline: EE04_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms_to_the_Floor_Plan
-		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
+		Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 		When New floor plan for the community is created and Save with the given attributes in datatable
 			| Floor_Plan_No | Floor_Plan_Name | Floor_Plan_SF |
 			| 2025          | FP_             | 2400          |
@@ -76,7 +76,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 	## Create Flooring TakeOffs
 	@E2E @EE04 @bvt @wip1
 	Scenario Outline: EE05_Create_Flooring_TakeOffs_and_Add_Alternate_Rooms
-		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
+		Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 		Then Apply the Products for rooms in the floorplan and Save Flooring take-off amounts for the rooms
 			| Rooms      | Prod_Category         | Stnd_Width | takeOff_Amount |
 			| WHC        | Carpet                | 12'        | 140            |
@@ -93,7 +93,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	@E2E @EE05 @bvt @wip1
 	Scenario Outline: EE06_Floor_Plan_With_Alternate_Room_Configurations
-		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
+		Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 		#When Alternate rooms are added to the floor plans
 		When Alternate Room Configurations clicked and configure the Non Standard Room
 		When make alternate room configuration for bedroom to GuestRoom named "AltRoomTest"
@@ -105,7 +105,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 	## CW not a part of this test- Tarina
 	# @E2E @EE06
 	# Scenario Outline: EE07_Floor_Plan_With_CW_Structure_Specifications
-	# 	Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
+	# 	Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 	# 	When Structure in Counter and Wall for floor plan is added with the given specifications
 	# 		| Room_Name  | Room_Type | Area_Name       | Area_Type | Standard_Pattern | Alt_Area_type |
 	# 		| WHC        | -         | WHC_Area        | -         | -                | -             |
@@ -136,7 +136,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 	## create homesite create lot
 	@E2E @EE08 @bvt @wip1
 	Scenario Outline: EE09_Create_Homesite_For_The_Community
-		Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
+		Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes in datatable
 			| Unit | Homesite_Address | Address2               | City          | Lot_No | Lot_No_Suffix |

@@ -1194,6 +1194,11 @@ export default {
     get editFloorplanBtnTxt() {
         return (`//td[normalize-space()='xx']/parent::tr//a[contains(@href,"dm__floorplan")]`);
     },
+    
+    get deleteFloorplanBtnStr() {
+        return (`//td[normalize-space()='xx']/parent::tr//td/a[2]`); /// //td[normalize-space()='151 Copy of Eastwood']/parent::tr//td/a[2]
+    },
+
     get CWStructureLinkTxt() {
         return (`(//td[normalize-space()='xx']/parent::tr//button)[1]`);  //281 Copy of Eastwood
     },

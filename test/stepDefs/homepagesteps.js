@@ -1288,7 +1288,7 @@ When(/^Edit button is clicked to open Plan Information page$/, async function ()
     await HomePage.clickEditFloorplanBtn();
 })
 
-When(/^User clicks on Sructure link under CW button in Floor Plans page$/, async function () {
+When(/^User clicks on Sructure link under Counter & Wall button in Floor Plans page$/, async function () {
     await HomePage.clickOnCWStructureLink();
 })
 
@@ -1297,6 +1297,10 @@ When(/^User clicks Copy Strucure-Details button in CW Structure Editor page to c
     await HomePage.expectPageTitle('Floor Plan Copy');
     await HomePage.selectFloorplanToCopy(floorplan) 
     await HomePage.expectPageTitle('Floorplan Structure Editor');  
+})
+
+When(/^User clicks on Delete button to delete the floorplan$/, async function () {
+    await HomePage.clickOnDeleteBtn();
 })
 
 

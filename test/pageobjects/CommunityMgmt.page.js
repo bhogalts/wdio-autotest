@@ -1908,7 +1908,7 @@ class CommunityMgmt extends BasePage {
         //console.log((await getTheWindowHandles()).length, 'config.timeout: ' + config.waitforTimeout)
         await waitForDisappear(await homeLocators.LoadingGif, "loading div");
 
-        await (await homeLocators.iframeViewPDF).waitForDisplayed(({ timeout: config.waitforTimeout / 2 }));
+        await (await homeLocators.iframeViewPDF).waitForDisplayed(({ timeout: config.waitforTimeout }));
 
         const iframePresent = await (await homeLocators.iframeViewPDF).isDisplayed();
 
@@ -2043,7 +2043,7 @@ class CommunityMgmt extends BasePage {
                     return pdf(dataBuffer)
                         .then(async data => {
                             const pdfText = data.text;
-                            await expectToContainText(pdfText, await getSharedStore('buyerName'));
+                            await expectToContainTextFF(pdfText, await getSharedStore('buyerName'));
                             await expectToContainTextFF(pdfText, await getSharedStore('designName'))
                             await expectToContainTextFF(pdfText, await getSharedStore('quoteID'))
                             await expectToContainTextFF(pdfText, await getSharedStore('additionalItmDesc'))

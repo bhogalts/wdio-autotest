@@ -752,7 +752,7 @@ class AxiosAPI {
 
    async validateApiResponseStatus(api, status = 200) {
 
-      consoleError(api + " api response status " + await getSharedStore('apiResponseStatus') + " - time_ms: " + await getSharedStore('apiResponseTime'))
+      consoleError(api + " api status: " + await getSharedStore('apiResponseStatus') + " - response_time: " + await getSharedStore('apiResponseTime'))
 
       if (status)
          status = parseInt(status);
