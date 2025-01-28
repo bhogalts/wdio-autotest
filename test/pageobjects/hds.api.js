@@ -1774,7 +1774,7 @@ class AxiosAPI {
    }
 
    async quoteStatusUpdate(url = 'quote/statusupdate', dt, service) {
-      try {
+      //try {
 
          const rows = dt.hashes();
          // import qs from 'qs';
@@ -1814,18 +1814,19 @@ class AxiosAPI {
             await setSharedStore("apiResponseStatus", response.status);
             await markAPITestPassed(url + " api response message: " + JSON.stringify(response.data));
          } else {
+            consoleLog("cw quoteStatusUpdate() response: " + stringify(response))
             await markAPITestFailed(url + " api response: " + response.status + " response.data: " + JSON.stringify(response.data));
          }
 
-      } catch (error) {
-         consoleLog(url + "api error: " + stringify(error.response))
-         if (error.response) {
-            consoleError("error.res: " + stringify(error.response.data))
-            await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
-            await setSharedStore("apiResponseStatus", error.status);
-         }
-         throw new Error(stringify(error.response))
-      }
+      // } catch (error) {
+      //    consoleLog(url + "api error: " + stringify(error.response))
+      //    if (error.response) {
+      //       consoleError("error.res: " + stringify(error.response.data))
+      //       await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
+      //       await setSharedStore("apiResponseStatus", error.status);
+      //    }
+      //    throw new Error(stringify(error.response))
+      // }
    }
 
    async quotabilityValidation(url = 'quote/quotabilityvalidation', dt, scene) {
