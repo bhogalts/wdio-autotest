@@ -2588,7 +2588,7 @@ class HomePage extends BasePage {
       await waitForDisappear(await homeLocators.LoadingGif);
 
       await setSharedStore("CWDesignExtraName", await getTextOfElement(await homeLocators.deleteCWDesignExtraName));
-
+      await handleAlert("2591")
       await waitAndClick(await homeLocators.deleteCWDesignExtra, "Delete button in Counter & Wall Design Extra");
 
     } else if (srvOffering == "Flooring") {
@@ -5164,7 +5164,7 @@ class HomePage extends BasePage {
 
     const deleteWebElm = await getWebElement(await homeLocators.deleteFloorplanBtnStr, await getSharedStore("copyFloorPlanName"));
 
-    if (await deleteWebElm.isDisplayed({timeout: 2000})) {
+    if (await deleteWebElm.isDisplayed({ timeout: 2000 })) {
       await handleAlert("5163")
       await waitAndClick(await deleteWebElm, "Floorplan Delete button");
       await acceptTheAlert();
@@ -5189,7 +5189,7 @@ class HomePage extends BasePage {
   }
 
   async clickOnCopyStructureBtn() {
-    await pauseBrowser(2000)
+    await pauseBrowser(10000)
     await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await homeLocators.body_lnkCopyBtn, "Copy Structure/Details button")
 
@@ -5794,7 +5794,7 @@ class HomePage extends BasePage {
     }
   }
   async saveData() {
-
+    await handleAlert("5797")
     await waitAndClick(await homeLocators.koSaveBtn, 'Save Button');
     await waitForDisappear(await homeLocators.LoadingGif);
     //await pauseBrowser(1500);
