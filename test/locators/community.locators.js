@@ -741,7 +741,8 @@ export default {
 
     get prodZone01dd() { return $("(//select[contains(@data-bind,'')])[6]") },
     get prodZone03dd() { return $("(//select[contains(@data-bind,'')])[3]") },
-
+    get prodMissingLbl() { return $("//span[normalize-space()='Product: Selection is missing']") },
+    
     get selectGroutBtn() { return $("//button[normalize-space()='Select Grout']") },
     get groutSearchButton() { return $("#grout-search-button") },
     get GroutSelection() { return $("div[id='modalGroutSelection'] div[class='modal-body'] button:nth-child(1)") },  // click second grout colour   
@@ -762,6 +763,8 @@ export default {
     get buttonApplySearch() { return $("//button[@id='buttonApplySearch']//span[@class='glyphicon glyphicon-ok']") },
     get SC_overviewLink() { return $("#_ctl0_body_lnk_overview") },
     get trimInchesTxt() { return $("(//input[@placeholder='inches'])[1]") },
+    get trimInchesBlankInput() { return $("(//span[normalize-space()='Trim']/../../../td/input)[1]") },
+    
     get trimInches2Txt() { return $("(//input[@placeholder='inches'])[3]") },
     get CWDetailsLink() { return $("//li[@id='_ctl0_body_lvData_ctrl0_liCWDetails']//a") },
 
@@ -798,6 +801,7 @@ export default {
     get activeScenarioChk() { return $("label[for='chkActive']") },  // label[for='chkActive']
     get txtEffectiveDate() { return $("#txtEffectiveDate") },
 
-    get zone01SearchBtn() { return $("(//button[@title='Search'])[2]") },
+    get zone01SearchBtn() { return $(`//span[@data-bind="text: TakeoffName, attr: { 'data-takeoffid': TakeoffTypeID, 'data-productcategoryControl': ProductCategoryControl }"][normalize-space()='Zone 01 Full Field']/../../../td/button`) },
     get tabSearchProducts() { return $("#tabSearchProducts") }, /// zone01Search modal
+
 }

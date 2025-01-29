@@ -4670,18 +4670,17 @@ class HomePage extends BasePage {
     // if (await (await commLocator.roomValuesComputed0).isDisplayed) {
 
     if (await (await commLocator.Bath2TubSurroundsto7AFFIcon).isDisplayed()) {
+
       await handleAlert("4664")
-
       await waitAndClick(await commLocator.Bath2TubSurroundsto7AFFIcon, "Bath2TubSurroundsto7AFFIcon");
-      await handleAlert("4667")
 
+      await handleAlert("4667")
       await acceptTheAlert("4669");
+
     }
     await pauseBrowser();
-
     if (await (await commLocator.GourmetKitchenBacksplashIcon).isDisplayed()) {
       await handleAlert("4674")
-
       await waitAndClick(await commLocator.GourmetKitchenBacksplashIcon, "GourmetKitchenBacksplashIcon");
       await handleAlert("4677")
       await acceptTheAlert("4678");
@@ -4856,9 +4855,10 @@ class HomePage extends BasePage {
   }
 
   async addGroutAndProduct(dt) {
-    // try {
-    if (await (await commLocator.quotabilityMessageRed).isDisplayed()) {
+ 
+    if (await (await commLocator.quotabilityMessageRed).isDisplayed() ) {
 
+      //// Gathering Kitchen Link
       if (await (await commLocator.GatheringKitchenLinkAnc).isClickable()) {
         await waitAndClick(await commLocator.GatheringKitchenLinkAnc, "GatheringKitchenLink")
         await this.groutColorApplication('GatheringKitchenLink');
@@ -4875,7 +4875,7 @@ class HomePage extends BasePage {
 
         await this.groutColorApplication('KitchenBacksplashStd');
       }
-
+      ////// Bath 2 Tub Surrounds to 7 AFF  ath2TubSurroundsto7AFF
       if (await (await commLocator.Bath2TubSurroundsto7AFFAnc).isClickable()) {
         await waitAndClick(await commLocator.Bath2TubSurroundsto7AFFAnc, "Bath2TubSurroundsto7AFF Std link")
 
@@ -4888,28 +4888,23 @@ class HomePage extends BasePage {
     } else {
       console.log("quotabilityMessageRed not found");
     }
-    // } catch (error) {
-    //   console.error(error);
-    // }
+ 
   }
 
   async groutColorBath2Tub(application) {
 
     await (await homeLocators.LoadingGif).waitForDisplayed({ timeout: 8000 })
-
     await waitForDisappear(await homeLocators.LoadingGif);
     // consoleLog("prodZone01dd: " + await (await commLocator.prodZone01dd).isDisplayed())
     //consoleLog("prodZone03dd: " + await (await commLocator.prodZone03dd).isDisplayed())
 
+    //// if prodZone01 dropdown is displayed then select the first value
     if (await (await commLocator.prodZone01dd).isDisplayed())
       await selectBytheIndex(await commLocator.prodZone01dd, 1)
-
+    /// if prodZone03dd dropdown is displayed then select the first value
     if (await (await commLocator.prodZone03dd).isDisplayed())
       await selectBytheIndex(await commLocator.prodZone03dd, 1)
-
-    // select color for ZONE 01
-    // await this.selectGroutColor()
-
+   
     // zone01 product
 
     if (application === 'Bath2TubSurroundsto7AFF' && await (await commLocator.zone01SearchBtn).isDisplayed({ timeout: 3000 })) {
@@ -4926,6 +4921,15 @@ class HomePage extends BasePage {
       await waitAndClick(await commLocator.buttonApplySearch, "Apply product button");
     }
 
+    if (await (await commLocator.trimInchesBlankInput).isDisplayed({ timeout: 3000 })) {
+      // consoleLog("4935")
+      const inchTxt = await getValueOfElement(await commLocator.trimInchesBlankInput)
+
+      if (inchTxt === "") {
+     // consoleLog("4938")
+        await sendKeys(await commLocator.trimInchesBlankInput, "12", "trim Inches value 12");
+      }
+    }
     await this.selectGroutColor();
 
     await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
@@ -4983,6 +4987,8 @@ class HomePage extends BasePage {
     if ((await commLocator.buttonApplySearch).waitForClickable({ timeout: EXTRA_WAIT_FOR_TIMEOUT / 4 }))
       await waitAndClick(await commLocator.buttonApplySearch, "buttonApplySearch");
 
+    /// trim inches value get selected by default
+
     await this.selectGroutColor();
 
     if (await (await commLocator.trimInchesTxt).isDisplayed())
@@ -5001,7 +5007,7 @@ class HomePage extends BasePage {
   }
 
   async selectGroutColor() {
-    await waitAndClick(await commLocator.selectGroutBtn, "selectGrout button");
+    await waitAndClick(await commLocator.selectGroutBtn, "select Grout button");
     await waitAndClick(await commLocator.groutSearchButton, "search Grout button in Modal");
     await waitForDisappear(await commLocator.searchLoadingDiv);
     await waitAndClick(await commLocator.GroutSelection, "select second Grout color");
