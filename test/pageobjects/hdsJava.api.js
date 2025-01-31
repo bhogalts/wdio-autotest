@@ -801,7 +801,7 @@ class Axiosj_API {
             "buyerInfo": {
                "builderGRID": rows[0].globalBuilderReference,  //"Toll Brothers",
                "builderRegion": rows[0].globalBuilderRegion, //"NVR",
-               "designerEmail": "", 
+               "designerEmail": "",
                "floorPlanNumber": rows[0].builderFloorplanReferenceNumber, //"32Y44",
                "buyerInfoType": "Home Buyer",
                "designCompletionDate": rows[0].designCompletionDate,
@@ -927,9 +927,9 @@ class Axiosj_API {
       catch (error) {
          consoleError(url + " error: " + stringify(error.response))
          //consoleError("err.msg: " + JSON.stringify(error.response.data.message))
-
-         await markAPITestFailed(url + " api error: " + JSON.stringify(error.message) + "| " + JSON.stringify(error.response.data.message))
-
+         if (error.response) {
+            await markAPITestFailed(url + " api error: " + JSON.stringify(error.message) + " | " + JSON.stringify(error.response.data))
+         }
          await setSharedStore("apiResponseStatus", 500)
 
          throw new Error(stringify(error))
@@ -1716,7 +1716,7 @@ class Axiosj_API {
       await setSharedStore("apiResponseStatus", response.status);
       await setSharedStore("apiResponseTime", resTime);
       await expectResponseTimeToBeLessThanX(resTime, new data().getResTimeAllowed());
-      
+
    }
 
    /// end of the class
