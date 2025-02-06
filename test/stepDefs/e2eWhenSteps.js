@@ -191,4 +191,17 @@ When(/^user selects (.+) Date and Time and choose Active Scenario checkbox$/, as
 
 When(/^user clicks Copy button to submit page with given options$/, async function () {
   await homePage.copySubmitBtn();
-})   
+});
+
+When(/^User selects the quote status dropdown option as (.+) to update the status in Counter and Wall box$/, async function (quoteStatus) {
+  await homePage.clickQuoteStatusButton(quoteStatus);
+});
+
+When(/^User enters current date in the Quote Signed Date field and clicks the Save button$/, async function () {
+  await homePage.enterCurrentDate();
+  await homePage.cmdSaveSuccess();
+});
+
+When(/^User clicks the Save button$/, async function () {
+  await homePage.cmdSaveSuccess();
+});

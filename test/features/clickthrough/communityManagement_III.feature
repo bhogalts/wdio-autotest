@@ -285,38 +285,38 @@ Feature: HDS Community_Management_III Test-Suite
 	# 		| Westford 3s PH 2 |
 
 
-	@tc:2242 @clickthrough @Floorplan @wip
-	Scenario Outline: CM_III_18_Community_Floorplan_Copy_Floorplan_with_Counter_Wall_Option
+	@tc:2242 @clickthrough @Floorplan @wip1
+	Scenario Outline: CM_III_18_Community_Floorplan_Copy_Floorplan_with_Counter_Wall_Option_and_Delete_Floorplan
 		# Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		Given Open Floor Plans page under the Community Management menu for the Community_Id <Community_Id>
-		And User clicks on Floor Plans link under Community Management
-		When User clicks Copy button to copy floorplan to open dm__floorplan_copy page opens
-		When User selects <floorplanName> from the dropdown to copy flooplan with checking the Include Counter & Wall
+		When User clicks Copy button to open dm__floorplan_copy page and to copy the floorplan
+		When User selects <floorplanName> from the dropdown to copy floorplan with the Include Counter & Wall checked
 		And Copy button is clicked and accept the Alert to submit the page
+		Then delete the newly created floorplan
 		Examples:
 			| Community_Id | floorplanName    | IncludeCW |
 			| 4673         | Copy of Eastwood | true      |
 
 	@tc:2243 @clickthrough @floorplan @wip
-	Scenario Outline: CM_III_19_Community_Floorplan_Copy_Floorplan_Without_Counter_Wall_And_Copy_CW_Strucure_Details
+	Scenario Outline: CM_III_19_Community_Floorplan_Copy_Floorplan_Without_Counter_Wall_And_Copy_CW_Structure_Details
 		# Given HDS Home page is displayed
-		Given Communities page link under Community Management Menu is clicked
+		# Given Communities page link under Community Management Menu is clicked
 		Given Open Floor Plans page under the Community Management menu for the Community_Id <Community_Id>
-		When User clicks Copy button to copy floorplan to open dm__floorplan_copy page opens
-		When User selects <floorplanName> from the dropdown to copy flooplan without checking the Include Counter & Wall
+		When User clicks Copy button to open dm__floorplan_copy page and to copy the floorplan
+		When User selects <floorplanName> from the dropdown to copy floorplan without checking the Include Counter & Wall
 		And Copy button is clicked and accept the Alert to submit the page
 		When Edit button is clicked to open Plan Information page
 		Then Floorplan Number and Name are edited and page is saved
-		When User clicks on Sructure link under Counter & Wall button in Floor Plans page
-		When User clicks Copy Strucure-Details button in CW Structure Editor page to copy floorplan <floorplanCopy>
+		When User clicks on Structure link under Counter & Wall button in Floor Plans page
+		When User clicks Copy Structure-Details button in CW Structure Editor page to copy floorplan <floorplanCopy>
 		Examples:
-			| Community_Id | floorplanName    | IncludeCW | floorplanCopy |
-			| 4673         | Copy of Eastwood | false     | Eastwood      |
+			| Community_Id | floorplanName    | IncludeCW | floorplanCopy    |
+			| 4673         | Copy of Eastwood | false     | Copy of Eastwood |
 
-	@tc:2244 @clickthrough @floorplan @wip1
+	@tc:2244 @clickthrough @floorplan @wip
 	Scenario Outline: CM_III_20_Community_Floorplan_Delete_a_Floorplan
-		Given Communities page link under Community Management Menu is clicked
+		# Given Communities page link under Community Management Menu is clicked
 		Given Open Floor Plans page under the Community Management menu for the Community_Id <Community_Id>
 		When User clicks on Delete button to delete the floorplan
 		Examples:

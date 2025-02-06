@@ -96,7 +96,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with given attributes in datatable
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName              | BaseHomePrice | BuyerType  | CompleteByDate |
-			| Auto       | Byr       | Keelea Krear | --             | AutoCommunity_Source_ | 480000        | Home Buyer | 10/11/2023     |
+			| Auto       | Byr       | Keelea Krear | --             | AutoCommunity_Source_ | 480000        | Home Buyer | 12/13/2025     |
 
 	## CREATE Flooring_Design_Scenario
 	@E2E @EEC @copyAction @bvt
@@ -119,7 +119,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 
 	## CREATE CW Design Scenario
 	@E2E @EEC @copyAction @bvt @wip
-	Scenario Outline: EEC_13.1_CW_design_Scenario_Add_Required_Products_CW_takeoffs
+	Scenario Outline: EEC_13.1_CW_design_Scenario_Add_Required_Products_CW_Takeoffs
 		When the Show Quotability Status button is clicked in the CW Scenario Overview page
 		Then required products are added to CW takeoffs for WT areas given datatable and grout product is added to the takeOffs
 			# not used iin the test step
@@ -130,13 +130,13 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Then Show Quotability Status button disappears and Create Quote button appears in the CW Scenario Overview page
 
 	## CREATE CW Design Scenario
-	@E2E @EEC @copyAction @bvt @wip1
+	@E2E @EEC @copyAction @bvt @wip
 	Scenario Outline: EEC_13.2_Create_Quote_for_the_Buyer
 		When the create quote button is clicked in the Scenario overview page
 		Then verify the amount for the rooms are correct in the calculator breakdown
 
 	## non-Independent
-	@E2E @EEC11 @copyAction @buyerReport
+	@E2E @EEC @buyerReport
 	Scenario Outline: EEC_14_Buyer_Reports-Design_Summary_Buyer_Quote_Report
 		Given User clicks to The Buyer's Report page link
 		When User navigates to the report configuration page for Design Summary Buyer - Quote Report
@@ -148,7 +148,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Counter & Wall   | byr        | Westford 3s PH 2 |
 
 	## non-Independent
-	@E2E @EEC11 @copyAction @buyerReport
+	@E2E @EEC11 @buyerReport
 	Scenario Outline: EEC_15_Buyer_Reports-Preliminary_Design_Summary_Report
 		Given User clicks to The Buyer's Report page link
 		And User navigates to the report configuration page for Preliminary Design summary report
@@ -160,7 +160,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Counter & Wall   | byr        | Westford 3s PH 2 |
 
 	#releated test scenarios copy CW Scenario with available options
-	@E2E @EEC11 @copyAction @buyerReport @wip
+	@E2E @wip
 	Scenario Outline: EEC_16_Copy_Counter_&_Wall_Scenario_with_Set_Date_and_Time
 		Given open the CW scenerio details page for the buyer 205681 and store design details
 		When user click on the Copy button to create to a new scenario using Copy-Scenario
@@ -169,7 +169,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		When user clicks Copy button to submit page with given options
 		Then verify the new scenario is created with the same details as the source scenario
 
-	@E2E @EEC11 @copyAction @buyerReport @wip
+	@E2E @wip
 	Scenario Outline: EEC_17_Copy_Counter_&_Wall_Scenario_with_Job_Effective_Date_and_Time
 		Given open the CW scenerio details page for the buyer 205681 and store design details
 		When user click on the Copy button to create to a new scenario using Copy-Scenario
@@ -177,3 +177,51 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		And user selects Job Effective Date and Time and choose Active Scenario checkbox
 		When user clicks Copy button to submit page with given options
 		Then verify the new scenario is created with the same details as the source scenario
+
+	@E2E @wip1
+	Scenario Outline: EEC_18_Validate_Quote_Status_Update_Pending_to_Signed_To_Revision
+		Given Buyers Page link under Design Center Menu is clicked
+		And open buyer information page for the buyer_id <job_id> having a CW quote created
+		When User selects the quote status dropdown option as Signed to update the status in Counter and Wall box
+		And User enters current date in the Quote Signed Date field and clicks the Save button
+		Then validate counter and wall scenario editor page shows 'selections cannot be edited' message
+
+		When open buyer information page for the buyer_id <job_id> having a CW quote created
+		When User selects the quote status dropdown option as Revision to update the status in Counter and Wall box
+		And User clicks the Save button
+		Then validate counter and wall scenario editor page does not show 'selections cannot be edited' message
+		Examples:
+			| job_id |
+			| 206106 |
+
+	@E2E @wip
+	Scenario Outline: EEC_19_Validate_Quote_Status_Update_Cancelled
+		Given Buyers Page link under Design Center Menu is clicked
+		And open buyer information page for the buyer_id <job_id> having a CW quote created
+		When User selects the quote status dropdown option as Signed to update the status in Counter and Wall box
+		And User enters current date in the Quote Signed Date field and clicks the Save button
+		Then validate counter and wall scenario editor page shows 'selections cannot be edited' message
+
+		When open buyer information page for the buyer_id <job_id> having a CW quote created
+		When User selects the quote status dropdown option as Cancelled to update the status in Counter and Wall box
+		And User clicks the Save button
+		Then validate counter and wall scenario editor page does not show 'selections cannot be edited' message
+		Examples:
+			| job_id |
+			| 206106 |
+
+	@E2E @wip
+	Scenario Outline: EEC_19_Validate_Quote_Status_Update_Signed_To_Completed
+		Given Buyers Page link under Design Center Menu is clicked
+		And open buyer information page for the buyer_id <job_id> having a CW quote created
+		When User selects the quote status dropdown option as Signed to update the status in Counter and Wall box
+		And User enters current date in the Quote Signed Date field and clicks the Save button
+		Then validate counter and wall scenario editor page shows 'selections cannot be edited' message
+
+		When open buyer information page for the buyer_id <job_id> having a CW quote created
+		When User selects the quote status dropdown option as Completed to update the status in Counter and Wall box
+		And User enters current date in the Quote Signed Date field and clicks the Save button
+		Then validate counter and wall scenario editor page does not show 'selections cannot be edited' message
+		Examples:
+			| job_id |
+			| 206106 |

@@ -47,6 +47,10 @@ Given(/^Buyers Page link under Design Center Menu is clicked$/, async function (
   //  await homePage.openURL("dc__flooring_selector.aspx?FloDesSce__FlooringDesignScenarioID=379353&bResetColorScheme=1");
 });
 
+Given(/^open buyer information page for the buyer_id (.+) having a CW quote created$/, async function (jobId) {
+  await homePage.openURL(`/dc__buyer_editor.aspx?Job__iJobID=${jobId}`)
+});
+
 Given(/^Flooring Design Scenario page is opened for the Buyer$/, async function () {
   // await HomePage.clickingOnBuyersDC();
   await homePage.clickFlooringDesignScenario()

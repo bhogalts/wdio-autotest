@@ -234,7 +234,6 @@ export async function sendKeys(element, value, elementLabel = '') {
 }
 
 export async function sendKeysSetValue(element, value, elementLabel = '') {
-    // let eleStatus = false;
     try {
         await element.waitForClickable({ timeout: WAIT_FOR_TIMEOUT / 2 });
         await element.setValue(value); // setvalue clears the textbox
@@ -589,7 +588,7 @@ export async function markTestPassed_NoSS(elementLabel = '') {
 export async function markTestFailed(elementLabel, isScreenshot = true) {
     try {
         chaiExpect(false).to.be.true;
-        
+
         // if (isScreenshot)
         //     allureReporter.addStep(elementLabel, await getScreenshot(), 'failed');
 
@@ -963,7 +962,7 @@ export async function waitUntilElementIsClickable(element, elementLabel) {
     }
 }
 
-export function getDateCurrent() {
+export function getDateCurrent(sepSlash = false) {
     const today = new Date();
     const yyyy = today.getFullYear();
     let mm = today.getMonth() + 1; // Months start at 0!
@@ -971,7 +970,12 @@ export function getDateCurrent() {
 
     if (dd < 10) dd = '0' + dd;
     if (mm < 10) mm = '0' + mm;
-    return (yyyy % 2000) + "" + mm + "" + dd;  //230328
+
+    if (!sepSlash)
+        return (yyyy % 2000) + "" + mm + "" + dd;  //230328
+    else {
+        return `${mm}/${dd}/${yyyy}`  //13/11/2025
+    }
 }
 
 export function getDateTimeTZ() {
@@ -1263,6 +1267,7 @@ export async function getIdsfromQueryParams(str) {
     else
         return param;
 }
+
 async function waituntillPageLoadCompletes() {
     await browser.setTimeout({ script: 30000 })
     await browser.waitUntil(
@@ -1276,23 +1281,6 @@ async function waituntillPageLoadCompletes() {
     );
 }
 
-// export async function handleAlert() {
-//     consoleLog("1182L: " + await browser.getWindowHandles())
-
-//     //await browser.url('https://webdriver.io')
-//     await browser.on('dialog', async (dialog) => {
-//         console.log(dialog.message()) // outputs: "Hello Dialog"
-
-//         consoleLog(await browser.getWindowHandles())
-//         // await getTheWindowHandles()
-//         // await dialog.accept()
-//     })
-//     await browser.switchWindow((await browser.getWindowHandles())[0])
-//     // consoleLog("1205L: " + await browser.getWindowHandles())
-//     await acceptTheAlert('1193')
-//     // consoleLog("1207L: " + await browser.getWindowHandles())
-// }
-
 export async function handleAlert(str = '') {
     const winHandle = await browser.getWindowHandles();
     consoleLog(str + " handleAlert: " + winHandle[0])
@@ -1303,6 +1291,6 @@ export async function handleAlert(str = '') {
 
         await browser.switchWindow(winHandle[0]);
         //await dialog.accept()
-        //await acceptTheAlert("1195L handleAlert");
     })
+
 }

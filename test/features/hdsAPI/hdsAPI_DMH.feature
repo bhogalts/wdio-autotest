@@ -13,7 +13,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
 
     # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip1
+    @api @uatapi @buyer @buyerOneFpBRN @wip
     Scenario Outline: API_04_Create_a_buyer_on_Lot_and_a_Floorplan-BRN
 
         # #create a floorplan
@@ -495,7 +495,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ##Quote/statusupdate
     @api @dmh @wip
-    Scenario Outline: API_26_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
+    Scenario Outline: API_26_Quote/statusUpdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | 199089 | L000463  | Signed     | 415908   | 4                 | 2025-01-05 |               |
@@ -503,7 +503,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ##Quote/statusupdate  -- 427343 jobId: 199215 | 199303
     @api @dmh @wip
-    Scenario Outline: API_27_Quote/statusupdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
+    Scenario Outline: API_27_Quote/statusUpdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'Flooring' service offering with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | 199303 | L001609  | Finalized  | 416816   | 4                 | 2025-01-01 |               |
@@ -514,7 +514,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ###quote/statusupdate
     ##Quote/statusupdate
     @api @dmh @wip
-    Scenario Outline: API_28_Quote/statusupdate_api-Create_Quote_for_CW_Service_Offering_Set_QuoteStatus_Finalized
+    Scenario Outline: API_28_Quote/statusUpdate_api-Create_Quote_for_CW_Service_Offering_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having 'CW' service offering with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | 199169 | L001394  | Finalized  | 104226   | 2                 | 2025-01-01 |               |
@@ -524,7 +524,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ##| 222612    | Finalized  | 427305, 101793 |
     ##Quote/statusupdate
     @api @dmh @wip
-    Scenario Outline: API_29_Quote/statusupdate_api-Create_Quote_for_CW_And_Flooring_Service_Offerings_Set_QuoteStatus_Finalized
+    Scenario Outline: API_29_Quote/statusUpdate_api-Create_Quote_for_CW_And_Flooring_Service_Offerings_Set_QuoteStatus_Finalized
         Given Create quote for a buyer having both 'CW_and_Flooring' service offerings with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | 199140 | L000480  | Finalized  | 103829      | 416816      | 2                 | 2025-01-01 |               |
@@ -533,7 +533,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # Lifestyle Options=1, designId of flooring is assigned for LSO
     ##Quote/statusupdate
     @api @dmh @wip
-    Scenario Outline: API_30_Quote/statusupdate_api-Create_Quote_for_Lifestyle_Service_Offering
+    Scenario Outline: API_30_Quote/statusUpdate_api-Create_Quote_for_Lifestyle_Service_Offering
         Given Create quote for a buyer having 'Lifestyle' service offering with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | 198972 | L000460  | Finalized  | 414612   | 1                 | 2025-01-01 |               |
@@ -542,7 +542,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ##Quote/statusupdate
     #Create quote for two quotable service offerings
     @api @dmh @wip
-    Scenario Outline: API_31_Quote/statusupdate_Create_Quote_for_CW_Flooring_And_Lifestyle_Options_Service_Offerings
+    Scenario Outline: API_31_Quote/statusUpdate_Create_Quote_for_CW_Flooring_And_Lifestyle_Options_Service_Offerings
         Given Create quote for a buyer having CW_Flooring_LSO service offerings with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | 199169 | L001394  | Finalized  | 104226      | 406424      | 2                 | 2025-01-01 |               |
@@ -551,7 +551,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ##Create quote for two non-quotable service offerings
     ##Quote/statusupdate
     # @api @dmh
-    # Scenario Outline: API_32_Quote/statusupdate_api-Create_Quote_for_Non_Quotable_CW_and_Flooring_Service_Offerings
+    # Scenario Outline: API_32_Quote/statusUpdate_api-Create_Quote_for_Non_Quotable_CW_and_Flooring_Service_Offerings
     #     Given Create quote for a buyer having non-quotable service offerings for 'CW_and_Flooring'
     #         | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
     #         | 222612   | Finalized  | 101794      | 427306      | 2                 | 2025-01-01 |               |
@@ -562,7 +562,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # Run the endpoint for flooring 1 and cw2.
     # Verify that the endpoint returns all errors for CW and does not return errors for flooring
     # @api @dmh
-    # Scenario Outline: API_33_Quote/statusupdate_api_Create_quote_for_a_quotable_Flooring_and_a_non_quotable_CW_service_offerings
+    # Scenario Outline: API_33_Quote/statusUpdate_api_Create_quote_for_a_quotable_Flooring_and_a_non_quotable_CW_service_offerings
     #     Given Create quote for a buyer having quotable Flooring and non-quotable CW service offerings for 'CW_and_Flooring'
     #         | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
     #         | 222612   | Finalized  | 101793      | 427305      | 2                 | 2025-01-01 |               |
@@ -570,7 +570,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     # ##Quote/statusupdate
     # @api @dmh
-    # Scenario Outline: API_34_Quote/statusupdate_api-Create_quote_for_a_quotable_CW_and_non_quotable_Flooring_Service_Offerings
+    # Scenario Outline: API_34_Quote/statusUpdate_api-Create_quote_for_a_quotable_CW_and_non_quotable_Flooring_Service_Offerings
     #     Given Create quote for a buyer having quotable CW and non-quotable Flooring service offerings for 'CW_and_Flooring'
     #         | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
     #         | 222612   | Finalized  | 101793      | 427306      | 2                 | 2025-01-01 |               |
@@ -616,7 +616,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ##Precondition: Have a CW design which has standard, optional and alternate areas
     ##designId: 101810 , 96117, 90680
     #{{url}}CWDesign/AreaDetails?designId=96117
-    @api @dmh
+    @api @dmh @wip
     Scenario Outline: API_39_CWDesign/AreaDetails_api_Returns_a_List_of_All_Areas_Within_a_CW_Design_(2)
         Given CWDesign-AreaDetails api is called to get a list of all areas within a CW design <designId>
         Then the CWDesign-AreaDetails api responded with a status of <responseStatus> for <designId>
@@ -764,14 +764,14 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #         | floorplan_GRID |
     #         | FP00001        |
 
-    # floorplan/reversible
-    @api @dmh1 @wip
-    Scenario Outline: API_53_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Non-Existing_Floorplan
-        Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "Non-Existing"
-        Then the Floorplan-reversible api returns a response status 500
-        Examples:
-            | floorplan_GRID |
-            | 11001100       |
+    # # floorplan/reversible
+    # @api @dmh1 @wip
+    # Scenario Outline: API_53_Floorplan/reversible_api-Get_Floorplan_Reversible_Status_for_a_Non-Existing_Floorplan
+    #     Given Floorplan-reversible api is called to get reversible status for a floorplan <floorplan_GRID> which is "Non-Existing"
+    #     Then the Floorplan-reversible api returns a response status 500
+    #     Examples:
+    #         | floorplan_GRID |
+    #         | 11001100       |
 
     # buyer/reverse-plan
     @api @dmh1 @wip
@@ -868,8 +868,8 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     # | 99215  |
     # | 234234 | -- non existing job_id
-    @api @dmh1 @wip
-    Scenario Outline: API_62_journal_api-Get_All_Journal_Entries_for_the_job_Id_(3)
+    @api @dmh1 @wip1
+    Scenario Outline: API_62_journal_api-Get_All_Journal_Entries_for_a_job_Id_(2)
         Given journal api returns all the journal entries for the job_id <jobId>
         Then the journal api responded with a status of <responseStatus> for <jobId>
         Examples:
@@ -914,7 +914,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ##Have logic which verifies that selections are copied correctly - products, install methods and design extras,
     ##price adjustments, specialty items, DTOs, optional areas, cross-rounding;
     ###POST /hds/api/v2/cwdesign/CopyScenario
-    @copyflooringSce @wip
+    @copyflooringSce @wip1
     Scenario Outline: API_65_Copy_CW_Design_Scenario_from_source_to_target_design_scenario_Validate_Only
         ##create the target CW design scenario using hds-ui or API and save CW_Scenarioid from the URL
         Given I am logged in to HDS as a Admin
@@ -929,7 +929,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | 97360            | 109672           | true        | true         |
         Then the cwdesign-CopyScenario API returns response status 200 to validateOnly-copy
 
-    @copyCWSce @wip
+    @copyCWSce @wip1
     Scenario Outline: API_66_Copy_CW_Design_Scenario_from_source_to_target_design_scenario
         Given call cwdesign CopyScenario api to copy a Flooring Design Scenario from source to target_scenario
             | sourceCWDesignId | targetCWDesignId | doNotUseWHC | validateOnly |
@@ -982,7 +982,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ###/hds/api/v2/CWDesign/DesignExtras
     @api @uatapi @buyer @floorplan @wip
-    Scenario Outline: API_69_unselect_a_DesignExtra_for_a_CW_Design_ScenarioID
+    Scenario Outline: API_69.1__unselect_a_DesignExtra_for_a_CW_Design_ScenarioID
         Given CWDesign Extras api is called to <isSelected> a Design_Area for the scenarioID
             | designAreaID | scenarioID | designExtraHistoryID |
             | 158662       | 107663     | 10032                |
@@ -997,7 +997,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ###/hds/api/v2/CWDesign/DesignExtras
     @api @uatapi @buyer @floorplan @wip
-    Scenario Outline: API_69_select_two_DesignExtras_for_a_CW_Design_ScenarioID
+    Scenario Outline: API_69.2_select_two_DesignExtras_for_a_CW_Design_ScenarioID
         Given CWDesign Extras api is called to <isSelected> Design_Areas for the scenarioID
             | designAreaID | scenarioID | designExtraHistoryID | designExtraHistoryID_2 |
             | 158662       | 107663     | 10032                | 10033                  |

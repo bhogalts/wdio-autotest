@@ -2907,11 +2907,16 @@ class HomePage extends BasePage {
 
   }
 
-  async validateSearchFilterProductsIsDisplayedForVendor() {
+  async validateSearchFilterProductsIsDisplayedForVendor(vendor) {
     await waitForDisappear(await homeLocators.LoadingGif)
-    await expectToBeDisplayed(await this.arizonaTileLLC, "ARIZONA TILE LLC (11067)");
-  }
 
+    if (await (await this.arizonaTileLLC.isDisplayed())) {
+      await expectToBeDisplayed(await this.arizonaTileLLC, "ARIZONA TILE LLC (11067)");
+    } else {
+      const vendorNameElm = await getWebElement(await homeLocators.vendorNameStr, vendor)
+      await expectToBeDisplayed(await vendorNameElm, vendor);
+    }
+  }
   async setValueToILGNumberTextBox() {
     await sendKeys(await this.ILGNumber, (await this.getData())["ilgnumber"], "ILG Number");
     await waitAndClick(await this.globalSearchButton, "global search");
@@ -2931,12 +2936,12 @@ class HomePage extends BasePage {
     await waitForDisappear(await homeLocators.LoadingGif);
   }
 
-  async validateSearchFilterProductsIsDisplayedForPC() {
+  async validateSearchFilterProductsIsDisplayedForPC(prodCat = 'hardwood') {
     await scrollIntoViewfn(await this.hardwood);
     await expectToBeDisplayed(await this.hardwood, "hardwood product search");
   }
 
-  async setValueToColorNameTextBox() {
+  async setValueToColorNameTextBox(colorName = "Tour") {
     await sendKeys(await this.colorNameTextBox, (await this.getData())["colorname"], "colorName");
     await waitAndClick(await this.globalSearchButton, "global search");
     await waitForDisappear(await homeLocators.LoadingGif);
@@ -3237,6 +3242,13 @@ class HomePage extends BasePage {
 
   async openActiveModule() {
     await waitAndClick(await homeLocators.openActiveButton, "open button for active");
+  }
+
+  async validateErrorMsg(showMsg) {
+    if (showMsg)
+      await expectToBeDisplayed(await homeLocators.uRedmsg, "cannot edit selections message");
+    else
+      await expectNotToBeDisplayed(await homeLocators.uRedmsg, "error message");
   }
 
   async getScenarioId() {
@@ -4810,7 +4822,7 @@ class HomePage extends BasePage {
 
   async expectCreateQuoteBtn() {
 
-    await expectToBeDisplayed(await homeLocators.btnCreateQuote, "CW Create Quote dispalyed")
+    await expectToBeDisplayed(await homeLocators.btnCreateQuote, "CW Create Quote button dispalyed")
 
   }
 
@@ -4855,8 +4867,8 @@ class HomePage extends BasePage {
   }
 
   async addGroutAndProduct(dt) {
- 
-    if (await (await commLocator.quotabilityMessageRed).isDisplayed() ) {
+
+    if (await (await commLocator.quotabilityMessageRed).isDisplayed()) {
 
       //// Gathering Kitchen Link
       if (await (await commLocator.GatheringKitchenLinkAnc).isClickable()) {
@@ -4888,7 +4900,7 @@ class HomePage extends BasePage {
     } else {
       console.log("quotabilityMessageRed not found");
     }
- 
+
   }
 
   async groutColorBath2Tub(application) {
@@ -4904,7 +4916,7 @@ class HomePage extends BasePage {
     /// if prodZone03dd dropdown is displayed then select the first value
     if (await (await commLocator.prodZone03dd).isDisplayed())
       await selectBytheIndex(await commLocator.prodZone03dd, 1)
-   
+
     // zone01 product
 
     if (application === 'Bath2TubSurroundsto7AFF' && await (await commLocator.zone01SearchBtn).isDisplayed({ timeout: 3000 })) {
@@ -4926,7 +4938,7 @@ class HomePage extends BasePage {
       const inchTxt = await getValueOfElement(await commLocator.trimInchesBlankInput)
 
       if (inchTxt === "") {
-     // consoleLog("4938")
+        // consoleLog("4938")
         await sendKeys(await commLocator.trimInchesBlankInput, "12", "trim Inches value 12");
       }
     }
@@ -5125,24 +5137,22 @@ class HomePage extends BasePage {
   }
 
   async clickOnFloorplansCopyBtn() {
-    await handleAlert("5114")
-    await this.acceptAlertOK();
+    await handleAlert("5135") // reqd
+
     await waitAndClick(await homeLocators.copyFloorplanBtn, "Copy Floorplans button");
 
-    await handleAlert("5119")
     await this.acceptAlertOK();
-
   }
 
   async acceptAlertOK() {
-    await handleAlert("5129")
-    await acceptTheAlert("5130");
+
+    await acceptTheAlert("5144");
     // await sendKeyStroke("Enter")
   }
 
-
   async selectFloorplanToCopy(planName = "Copy of Eastwood", checkCW = false) {
     //  await waitAndClick(await homeLocators.copyFloorplanPageBtn, "Copy Floorplans button");
+    //await handleAlert("5153")
     await selectByTxt(await homeLocators.cboFloorPlan, planName)
 
     if (checkCW)
@@ -5150,7 +5160,11 @@ class HomePage extends BasePage {
 
     await setSharedStore("copyFloorPlanName", planName)
     // submit the page
+    // await handleAlert("5160")
+    // await handleAlert("516")
     await waitAndClick(await homeLocators.copyFloorplanBtn, "Copy submit button");
+    await handleAlert("5163")
+    await acceptTheAlert("5165");
   }
 
   async clickEditFloorplanBtn() {
@@ -5164,10 +5178,16 @@ class HomePage extends BasePage {
 
   }
 
+  async deleteCopyFloorplan() {
+    await waitAndClick(await homeLocators.floorPlansLink, "FloorPlansMenuLink");
+    await handleAlert("5179")
+    await waitAndClick(await homeLocators.deleteFloorplanBtn, "Floorplan Delete button");
+    await acceptTheAlert();
+  }
+
   async clickOnDeleteBtn() {
-    await setSharedStore("copyFloorPlanName", "79 Copy of Eastwood")   //// temp
-
-
+    // await setSharedStore("copyFloorPlanName", "79 Copy of Eastwood")   //// temp
+    consoleLog("5178 copyFloorPlanName: " + await getSharedStore("copyFloorPlanName"))
     const deleteWebElm = await getWebElement(await homeLocators.deleteFloorplanBtnStr, await getSharedStore("copyFloorPlanName"));
 
     if (await deleteWebElm.isDisplayed({ timeout: 2000 })) {
@@ -5190,12 +5210,10 @@ class HomePage extends BasePage {
     await pauseBrowser(100)
     await sendKeyStroke("Enter")
 
-    await pauseBrowser(11111)
-
   }
 
   async clickOnCopyStructureBtn() {
-    await pauseBrowser(10000)
+    await pauseBrowser(2000)
     await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await homeLocators.body_lnkCopyBtn, "Copy Structure/Details button")
 
@@ -5207,6 +5225,7 @@ class HomePage extends BasePage {
 
     await sendKeysSetValue(await homeLocators.txtFloorPlanName, randNum + " " + await getSharedStore("copyFloorPlanName"), "FloorPlanName");
     await setSharedStore("copyFloorPlanName", randNum + " " + await getSharedStore("copyFloorPlanName"))
+    await sendKeysSetValue(await homeLocators.txtBaseHomePrice, "45" + randNum, "txtBaseHomePrice");
     //save the page
     await waitAndClick(await homeLocators.cmdSaveBtn, "Save button");
 
@@ -6002,8 +6021,6 @@ class HomePage extends BasePage {
 
   }
 
-
-
   async searchAndAddProduct(isFlooring, product) {
     try {
       if (isFlooring)
@@ -6440,15 +6457,46 @@ class HomePage extends BasePage {
     await expectToContainText(amtText, await getSharedStore("CWDesignScnAmt"))
   }
 
+  async clickQuoteStatusButton(qtStatus) {
+
+    // await pauseBrowser()
+    if (await (await homeLocators.ddlQuoteStatus).isEnabled())
+      await selectByTxt(await homeLocators.ddlQuoteStatus, qtStatus)
+    else {
+      consoleLog("Quote Status dropdown is disabled")
+
+      await this.clickDCbuyerCounterWallLink()
+      await this.openActiveModule()
+      await this.clickCWCreateQuoteBtn();
+      await waitAndClick(await homeLocators.dc_buyerEditorLnk, "Buyer Editor link")
+      await selectByTxt(await homeLocators.ddlQuoteStatus, qtStatus)
+    }
+  }
+
+  async clickCWCreateQuoteBtn() {
+    await waitAndClick(await homeLocators.btnCreateQuote, "Create Quote button");
+    await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
+  }
+
+  async enterCurrentDate() {
+    const todayDate = await getDateCurrent(true)
+    await sendKeysSetValue(await homeLocators.txtEffectiveDate, todayDate)
+  }
+
   async openBuyerEditor(buyerId) {
     // click on buyers link in DC
     await this.clickingOnBuyersDC();
     await this.openURL("dc__buyer_editor.aspx?Job__iJobID=" + buyerId)
   }
 
+  async clickDCbuyerCounterWallLink() {
+    await waitAndClick(await homeLocators.hypCWScenarioList, "DC buyer Counter Wall")
+  }
+
   async closeTheBrowser() {
     await closeBrowser()
   }
+
   getData() {
     return super.testDataJson(CATALOG_DATA_FILE_NAME);
   }

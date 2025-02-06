@@ -50,47 +50,60 @@ Feature: HDS Product_Management_II Test-Suite
 	# 	And Write THRESHOLD  on Sales Description textbox and Searched
 
 	# 	#THRESHOLD
-	@tc:2115 @clickthrough @productManagement @wip
+	@tc:2115 @clickthrough @productManagement @wip1
 	Scenario: PM_II_06_Verify_Global_HDS_Catalog_Search_for_Style_Name
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
-		And Write ANTE on Style Name textbox and click Search button
-		And verify the search filter products according to the given keyword for Style Name
+		And Write <keyword> on Style Name textbox and click Search button
+		And verify the search filter products according to the given <keyword> for Style Name
+		Examples:
+			| keyword     |
+			| ABRANTES 12 |
 
-	@tc:2116 @clickthrough @bvt @productManagement @wip
+	@tc:2116 @clickthrough @bvt @productManagement @wip1
 	Scenario: PM_II_07_Verify_Global_HDS_Catalog_Search_for_Vendor
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
-		And Write ARIZONA TILE LLC (10182) on Vendor textbox and Searched
-		And verify the search filter products according to the given keyword for vendor
+		And Write <keyword> on Vendor textbox and Searched
+		And verify the search filter products according to the given <keyword> for vendor
+		Examples:
+			| keyword                  |
+			| ARIZONA TILE LLC (10182) |
 
 	@tc:2117 @clickthrough @productManagement @wip
 	Scenario: PM_II_08_Verify_Global_HDS_Catalog_Search_for_ILG_Number
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
-		And Write ILG-1001-10040 on ILG Number textbox and Searched
-		And verify the search filter products according to the given keyword for ILG Number
-
+		And Write <keyword> on ILG Number textbox and Searched
+		And verify the search filter products according to the given <keyword> for ILG Number
+		Examples:
+			| keyword        |
+			| ILG-1001-10040 |
 
 	@tc:2118 @clickthrough @productManagement @wip
 	Scenario: PM_II_09_Verify_Global_HDS_Catalog_Search_for_Product_Category
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
-		And Write hardwood on Product Category textbox and Searched
-		And verify the search filter products according to the given keyword for Product Category
+		And Write <keyword> on Product Category textbox and Searched
+		And verify the search filter products according to the given <keyword> for Product Category
+		Examples:
+			| keyword  |
+			| hardwood |
 
 	@tc:2119 @clickthrough @bvt @productManagement @wip1
 	Scenario: PM_II_10_Verify_Global_HDS_Catalog_Search_for_Color_Name
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
 		Then Global HDS Catalog Search List page is loaded
-		And Write TOUR on Color Name textbox and Searched
+		And Write TOURMALINE on Color Name textbox and Searched
 		And verify the search filter products according to the given keyword for Color Name
-
+		Examples:
+			| keyword    |
+			| TOURMALINE |
 	#Product Report
 	#88
 	@tc:21200 @clickthrough  @productManagement @wip
@@ -253,7 +266,7 @@ Feature: HDS Product_Management_II Test-Suite
 	# Change the ILG#. > First attempt - enter the same ILG# (logic should prevent it)
 	# > Second attempt - enter a new ILG#
 	# #can reverse the test order
-	@E2EP @productManagement @wip1 
+	@E2EP @productManagement @wip1
 	Scenario: PM_II_28_Edit_The_Product_With_The_Same_ILG_Product_No
 		Given Open the HDS only Product list using search "tan_teak"
 		When a product key, Product Line attribute is clicked an alert should appear and accepting alert, the ILG Product No value should be cleared
@@ -293,7 +306,7 @@ Feature: HDS Product_Management_II Test-Suite
 		Given the Delete button is clicked to delete installMethod and consfirm the alert to delete the record
 		Then the deleted installmethod is not listed in the page
 
-	# @tc:2125 @clickthrough @productManagement @regression @bvt
-	# Scenario: PM_II_27_Close_the_Browser
-	# 	Given close the browser window
+# @tc:2125 @clickthrough @productManagement @regression @bvt
+# Scenario: PM_II_27_Close_the_Browser
+# 	Given close the browser window
 

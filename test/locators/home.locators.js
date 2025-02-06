@@ -21,37 +21,30 @@ export default {
     get openSpecBtnElStr() {
         return "//td[contains(normalize-space(),'xx')]//parent::td/preceding-sibling::td/a"
     },
-
     get openButtonActive() {
         return $("//td[normalize-space()='Active']/parent::tr//a")
     },
     get upgradeAmntLbl() {
         return $("//td/span[text()='Active']/parent::td/preceding-sibling::td//span[@data-bind='text: TotalUpgradeAmount']")
     },
-
     get openButtonHypId() {
         return $("#_ctl0_body_grdData__ctl3_hypOpen")
     },
-
     get grdData() {
         return $("#_ctl0_body_grdData")
     },
-
     get cboFloorplanBuilderReference() {
         return $("//select[@name='_ctl0:body:cboFloorplanBuilderReference']");
     },
-
     get cboBuyerType() {
         return $("select[name='_ctl0:body:cboBuyerTypes']");
     },
-
     get btnPrintPrelim() {
         return $("#_ctl0_body_btnPrintPrelim");
     },
     get lblCommunity() {
         return $("#_ctl0_body_lblCommunity");
     },
-
     get signOutOfHDS() {
         return $("=Sign Out");
     },
@@ -228,7 +221,6 @@ export default {
     get disablePatternImg() {
         return $("//div[@id='disablePatternModal']//img");
     },
-
     get disableDefaultArea() {
         return $("//h4[text()='Disable Default Area']");
     },
@@ -274,7 +266,6 @@ export default {
     get addNewTakeOffButton() {
         return $('//a[text()=" Add New Take Off"]');
     },
-
     get addNewTakeOffBtn() {
         return $("(//button[@type='button'][normalize-space()='Add New Take Off'])[1]");
     },
@@ -320,7 +311,6 @@ export default {
     get hideDisableImagediv() {
         return $("//div[@id='disablePatternModal']//div[@class='modal-body']//div[2]");
     },
-
     get closeEditPatModalBtn() {
         return $("div[id='editPatternModal'] a[class='btn']");
     },
@@ -381,7 +371,6 @@ export default {
     get editHomesiteTitle() {
         return $("#editorType");
     },
-
     get openButton() {
         return $("(//button[@title='Open'][normalize-space()='Open'])[1]");
     },
@@ -443,11 +432,9 @@ export default {
     get erpModalSearchbttn() {
         return $("//*[@class='glyphicon glyphicon-search']");
     },
-
     get modalSearchBtn() {
         return $(".glyphicon.glyphicon-search");
     },
-
     get erpModalSearchtable() {
         return $("(//tbody)[21]");
     },
@@ -528,11 +515,9 @@ export default {
     get tableDesignExtra() {
         return $("#de-list-table");
     },
-
     get deletedDesignExtraName() {
         return ("//td[normalize-space()='xx']");  /// //td[normalize-space()='autoTest CW_DE_rqem']
     },
-
     get deleteCWDesignExtraName() {
         return $("(//td[contains(text(),'CW_DE')])[1]");
     },
@@ -566,7 +551,6 @@ export default {
     get areaTypesChk1() {
         return $("(//span[normalize-space()='Custom Area'])[1]/preceding-sibling::input");
     },
-
     get areaTypesChk2() {
         return $("(//span[normalize-space()='Fireplaces'])[1]/preceding-sibling::input");
     },
@@ -588,21 +572,18 @@ export default {
     get woodenSubfloorTileSqrChk() {
         return $("(//span[normalize-space()='Tile Square/Geometric'])[2]/preceding-sibling::input");
     },
-
     get edgeTypeLbl() {
         return $("(//label[normalize-space()='Edge Detail Types:'])[1]");  /// click and tab 1
     },
     get edgeTypeddTxt() {
         return $("(//option[normalize-space()='SF'])[1]");
     },
-
     get productCatTileChk() {
         return $("(//span[normalize-space()='Tile'])[1]/preceding-sibling::input");
     },
     get productCatTileSqrChk() {
         return $("(//span[normalize-space()='Tile Square/Geometric'])[1]/preceding-sibling::input");
     },
-
     get materialCostTxt() {
         return $('//input[contains(@data-bind,"value: MaterialCost")]'); // floor and cw
     },
@@ -630,7 +611,6 @@ export default {
     get actualLaborCostTxt() {
         return $('//input[contains(@data-bind,"value: ActualLaborCost")]');
     },
-
     get buttonSaveDesignExtra() {
         return $("#buttonSaveDesignExtra");
     },
@@ -643,7 +623,6 @@ export default {
     get greenSuccessAlertDiv() {
         return $("//div[contains(@class,'alert-success')]");
     },
-
     get redMessageDiv() {
         return $("//span[@data-notify='message']");
     },
@@ -665,7 +644,12 @@ export default {
     get CompleteQuoteDisplayed() {
         return $("//*[@id='searchResults']/div[2]/table[1]/tbody/tr[2]");
     },
-
+    get ddlQuoteStatus() {
+        return $("#_ctl0_body_ctlCounterWallQuoteInfo_ddlQuoteStatus");
+    },
+    get txtEffectiveDate() {
+        return $("#_ctl0_body_ctlCounterWallQuoteInfo_txtStatusDate");
+    },
     get CompleteQuoteDiv() {
         return $("div[class='grid']");
     },
@@ -705,7 +689,6 @@ export default {
     get productsLink() {  /// products Link in bread-crums
         return $("(//a[normalize-space()='Products'])[1]");
     },
-
     get importButton() {
         return $("//a[text()=' Import']");
     },
@@ -738,7 +721,6 @@ export default {
         //return $("//a[text()='Open Buyer Active Scenarios']");
         return $(`//div[contains(@data-bind,'foreach: ProductColors()')]//div[@data-bind="visible: Active() || (!Active() && !$root.showActive()), attr: { id: 'TempID_' + TemporaryID() }"][not(contains(@style,'display: none'))]//a[@title='Open Buyer Active Scenarios'][normalize-space()='Open Buyer Active Scenarios']`);
     },
-
     get globalHDSCatalogSearch() {
         return $("//a[text()='Global HDS Catalog Search']");
     },
@@ -772,7 +754,6 @@ export default {
     get ILGNumber() {
         return $("//input[@id='txtILGNumber']");
     },
-
     get ILGNumberColumnInTable() {
         return $("//tbody/tr[1]/td[8]/span");
     },
@@ -931,11 +912,9 @@ export default {
     get cboCommunity() {
         return $("#_ctl0_body_cboCommunity");
     },
-
     get h2ReportViewer() {
         return $("//h2//span[normalize-space()='Report Viewer']");
     },
-
     get roomValuesComputedTotal() {
         return $("h3[class='roomComputed value-content-area pull-right'] span[data-bind='text: roomValuesComputed']");
     },
@@ -945,7 +924,6 @@ export default {
     get btnLSOCreateQuote() {
         return $("#_ctl0__ctl0_body_body_btnCreateQuote")
     },
-
     get answerYes() {
         return $("#answerYes")
     },
@@ -1096,7 +1074,6 @@ export default {
     get searchGoBtn() {
         return $("//select[@id='areaTypeFilter']/following-sibling::span");
     },
-
     get standardArea() {
         return $("//span[text()= 'Gourmet Kitchen Backsplash']");
     },
@@ -1190,33 +1167,30 @@ export default {
     get copyFloorplanBtn() {
         return $('#_ctl0_body_hypCopy');
     },
-
     get editFloorplanBtnTxt() {
         return (`//td[normalize-space()='xx']/parent::tr//a[contains(@href,"dm__floorplan")]`);
     },
-    
+    get deleteFloorplanBtn() {
+        return $(`//td[normalize-space()='Copy of Copy of Eastwood']/parent::tr//a[normalize-space()='Delete']`);
+    },
     get deleteFloorplanBtnStr() {
         return (`//td[normalize-space()='xx']/parent::tr//td/a[2]`); /// //td[normalize-space()='151 Copy of Eastwood']/parent::tr//td/a[2]
     },
-
     get CWStructureLinkTxt() {
         return (`(//td[normalize-space()='xx']/parent::tr//button)[1]`);  //281 Copy of Eastwood
     },
-
     get body_lnkCopyBtn() {
         return $(`#_ctl0_body_lnkCopy`);
     },
-
     get txtFloorPlanNumber() {
         return $(`#_ctl0_body_txtPlanNumber`);
     },
-
     get txtFloorPlanName() {
         return $(`#_ctl0_body_txtPlanName`);
     },
-
-
-
+    get txtBaseHomePrice() {
+        return $(`#_ctl0_body_txtBaseHomePrice`);
+    },
     get CW_structureBtnTxt() {
         return (`//td[normalize-space()='Copy of Copy of Eastwood']/parent::tr//button[1]`);
     },
@@ -1226,7 +1200,6 @@ export default {
     get chkIncludeCW() {
         return $('#_ctl0_body_chkIncludeCW');
     },
-
     get flooringGroupLinkCM() {
         return $('//a[@href="/dm__group_editor.aspx?Is_Proposal=0"]');
     },
@@ -1239,7 +1212,6 @@ export default {
     get lifestyleOptionQuoteMsg() {
         return $("#_ctl0__ctl0_body_body_pnlHasNewLifestyleOptions");
     },
-
     get viewOptionsBtn() {
         return $('//input[@value="View Options"]');
     },
@@ -1312,7 +1284,6 @@ export default {
     get plan_lblAreas() {
         return $('#lblAreas');
     },
-
     get txtMaterialCost() {
         return $('#txtMaterialCost');
     },
@@ -1460,7 +1431,6 @@ export default {
     get takeOffModalCloseBtn() {
         return $("(//button[@data-bind='click: $root.closeApplyDialog'][normalize-space()='Close'])[1]");
     },
-
     get closeModalBtn() {
         return $("//button[@id='btnCloseHistoryDlg']");
     },
@@ -1580,7 +1550,6 @@ export default {
     get searchingloading() {
         return $(`.search-loading`)
     },
-
     get loadingProducts() {
         return $(`//span[contains(@data-bind,'Loading()')]`)
     },
@@ -1590,11 +1559,9 @@ export default {
     get productCatDd() {
         return $("(//select[contains(@data-bind,'disable: ProductCategoryID.Disabled,')])[1]")
     },
-
     get productVendorTxt() {
         return $('//input[contains(@data-bind,"value: Vendor")]')
     },
-
     get productLengthTxt() {
         return $('//input[contains(@data-bind,"value: ProductLength")]')
     },
@@ -1604,7 +1571,6 @@ export default {
     get productLineTxt() {
         return $('//input[contains(@data-bind,"value: ProductLine")]')
     },
-
     get ILG_ProdNumberTxt() {
         return $('//input[contains(@data-bind,"value: ILGProductNumber")]')
     },
@@ -1623,7 +1589,6 @@ export default {
     get productStyleTypeTxt() {
         return $('//input[contains(@data-bind,"value: StyleType")]')
     },
-
     get Flooring_SuitabilityChkbx() {
         return $(`//td[@data-bind="css: { 'imported-product': IsFlooringProductImported }"]/following-sibling::td/input`)  // click
     },
@@ -1657,11 +1622,9 @@ export default {
     get MiscMaterialCostTxt() {
         return $('(//input[contains(@data-bind,"value: MiscMaterialCost")])[6]')
     },
-
     get miscMaterialCostInput() {
         return $("//tbody/tr[2]/td[4]/div[2]/input[1]")
     },
-
 
     // save button #koSave
 
@@ -1683,23 +1646,18 @@ export default {
     get cboFlooringCategories() {
         return $('#cboFlooringCategories')
     },
-
     get cboCWCategories() {
         return $('#cboCWCategories')
     },
     get flooringVendorDd() {
         return $("//strong[normalize-space()='Vendor']/following-sibling::select")
     },
-
-
     get flooringVendorOptionDd() {
         return $("(//strong[normalize-space()='Vendor']/following-sibling::select/option[not(normalize-space()='NO PRODUCT')][not(normalize-space()='All Vendors')])[1]")
     },
     get showNoItemsFoundLbl() {
         return $(`//div[@data-bind='visible: ShowNoItemsFound']`)
     },
-
-
     get tan_teakPrdRd() {
         return ("(//table[@id='search-results-table']//span[contains(text(),'xx')])[1]/preceding-sibling::input")
         //return ("//span[contains(text(),'xx')]/preceding-sibling::input")
@@ -1710,11 +1668,9 @@ export default {
     get NSI_SellPriceTxt() {
         return $("//div[@class='added-product dirty-product']//input[@title='The NSI Sell Price should include any appropriate margin']")
     },
-
     get SellPriceTxt() {
         return $(`(//input[contains(@data-bind,"}, css: { 'ko-jq-error': InvalidPricePoint() }")])[2]`)
     },
-
     get NSI_SellPrice5() {
         return $("(//input[@title='The NSI Sell Price should include any appropriate margin'])[5]")
     },
@@ -1742,8 +1698,6 @@ export default {
     get tileGeomEditBtnRd() {
         return $(`(//a[@title='Edit'])[14]`)
     },
-
-
     get allColoursfirstChk() {
         return $(`(//div[contains(@class,'added-product')]//div[@class='col-md-4']//input[@type='checkbox'])[1]`)
     },
@@ -1783,42 +1737,33 @@ export default {
     get CW_noProductsChosenLbl() {
         return $(`//div[@id='cw_products']//span[contains(text(),'No products chosen.')][not(contains(@style,'display: none'))]`)
     },
-
     get editProductsFlrTakeOffBtn() {
         return $(`(//a[@title='Edit Products'])[2]`)
     },
     get CW_edit1Btn() {
         return $(`(//div[@id='cw_products']//a[@title='Edit'])[1]`)
     },
-
     get CW_editLastBtn() {
         return $(`(//div[@id='cw_products']//a[@title='Edit'])[last()-1]`)
     },
-
-
     get CW_venderSpn() {
         return $(`(//div[@id='cw_products']//span[contains(text(),'Vendor:')])[1]/following-sibling::span`)
     },
     get tileRecTan_TeakChk() {
         return $(`(//table[@class='applyproductstable']//span[contains(normalize-space(),'tan_teak')])/preceding-sibling::input`)
     },
-
-
     get tileRecTakeOffTypeChkLoc() {
         return (`(//span[@data-bind="text: Name, css: { 'standard-bold': Selected() == true, 'modal-disabled-text' : IsDisabled() == true}"][contains(normalize-space(),'Zone')])[xx]/parent::td/preceding-sibling::td/input`)
     },
-
     get tileRecTakeOffTypeZoneChkCount() {
         return $$(`(//span[@data-bind="text: Name, css: { 'standard-bold': Selected() == true, 'modal-disabled-text' : IsDisabled() == true}"][contains(normalize-space(),'Zone')])/parent::td/preceding-sibling::td/input`)
     },
     get tileRecTakeOffTypeZoneChk() {
         return $(`(//span[@data-bind="text: Name, css: { 'standard-bold': Selected() == true, 'modal-disabled-text' : IsDisabled() == true}"][contains(normalize-space(),'Zone 01')])[1]/parent::td/preceding-sibling::td/input`)
     },
-
     get buyerActiv() {
         return $(`(//td[contains(text(),'Active')])[25]`)
     },
-
     get overrideExistingChk() {
         return $(`//div[@class='pull-right']/child::input`)
     },
@@ -1828,7 +1773,6 @@ export default {
     get commTitleSmall() {
         return $(`//span[@id='_ctl0_body_lblHeading']//small`)
     },
-
     get ILG_PrdNoDivLoc() {
         return$(`(//div[contains(@id,'xx')])[1]`)  ////  `(//div[contains(@id,'ILG-1122-3344-55890')])[1]`
     },
@@ -1847,20 +1791,15 @@ export default {
     get readyforBuyersRadioButton1() {
         return $(`#_ctl0_body_ReadyforBuyersRadioButton1`)
     },
-
     get cboBuilder() {
         return $(`#cboBuilder`)
     },
-
     get reversePlanChkBox() {
         return $(`(//input[@type='checkbox'])[1]`)
     },
-
-
     get designSceAmtTxt() {
         return $(`(//input[@type='checkbox'])[1]`)
     },
-
     get viewDetailsBtn() {
         return $(`(//a[normalize-space()='View Details'])[1]`)
     },
@@ -1870,31 +1809,41 @@ export default {
     get cmdSave() {
         return $("#cmdSave")
     },
-
     get cmdSaveBtn() {
         return $("#_ctl0_body_cmdSave")
     },
-
     get installMethodOpenBtnStr() {
         return ("(//td[normalize-space()='xx']/parent::tr//td/a)[1]")
     },
     get installMethodDeleteBtnStr() {
         return ("(//td[normalize-space()='xx']/parent::tr//td/a)[2]")
     },
-
     get installMethodGridTxtStr() {
         return ("(//td[normalize-space()='xx']/parent::tr//td)[12]")
     },
-
     get stdProductNameLbl() {
         return $("(//span[@class='EditorLabel'][normalize-space()='Product:'])[last()]/..//span[2]")
     },
     get roomValuesComputedLbl() {
         return $("h3[class='roomComputed value-content-area pull-right'] span[data-bind='text: roomValuesComputed']")
-    }
-
-
-    //  get cw_tab() {
+    },
+    get hypCWScenarioList() {
+        return $("#hypCWScenarioList")
+    },
+    get uRedmsg() {
+        return $("#umsg")
+    },
+    get dc_buyerEditorLnk() {
+        return $("#_ctl0_body_lnk_dc__buyer_editor")
+    },
+    get floorPlansLink() {
+        return $("//a[normalize-space()='Floor Plans']")
+    },
+    get vendorNameStr() {
+        return ("//span[text()='xx']");
+      }
+    //  , get cw_tab() {
     //     return $("asdas")
     // },
+
 }

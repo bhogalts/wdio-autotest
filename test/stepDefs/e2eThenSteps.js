@@ -293,6 +293,17 @@ Then(/^verify the new scenario is created with the same details as the source sc
   await homePage.compareDesignScenario()
 })
 
+Then(/^validate counter and wall scenario editor page (.+) 'selections cannot be edited' message$/, async (showMsg) => {
+  await homePage.clickDCbuyerCounterWallLink();
+  await homePage.openActiveModule();
+  if (showMsg === 'shows') {
+    await homePage.validateErrorMsg(true);
+  } else
+    await homePage.validateErrorMsg(false);
+})
+
+
+
 // Then(/^xxxx$/, async () => {
 //   //ZZZZ
 // })

@@ -668,32 +668,32 @@ Then(/^verify the search filter products according to the given keyword for Styl
 Then(/^Write (.+) on Style Name textbox and click Search button$/, async function (cat) {
     await HomePage.setValueToStyleNameTextBox();
 })
-Then(/^verify the search filter products according to the given keyword for Style Name$/, async function () {
+Then(/^verify the search filter products according to the given (.+) for Style Name$/, async function (stlName) {
     await HomePage.validateSearchFilterProductsIsDisplayedForStyleName();
 })
 Then(/^Write (.+) on Vendor textbox and Searched$/, async function (prod) {
     await HomePage.setValueToVendorTextBox(prod);
 })
-Then(/^verify the search filter products according to the given keyword for vendor$/, async function () {
-    await HomePage.validateSearchFilterProductsIsDisplayedForVendor();
+Then(/^verify the search filter products according to the given (.+) for vendor$/, async function (vendor) {
+    await HomePage.validateSearchFilterProductsIsDisplayedForVendor(vendor);
 })
-Then(/^Write ILG-1001-10040 on ILG Number textbox and Searched$/, async function () {
-    await HomePage.setValueToILGNumberTextBox();
+Then(/^Write (.+) on ILG Number textbox and Searched$/, async function (prdNo) {
+    await HomePage.setValueToILGNumberTextBox(prdNo);
 })
-Then(/^verify the search filter products according to the given keyword for ILG Number$/, async function () {
-    await HomePage.validateILGNumberColumnInTable();
+Then(/^verify the search filter products according to the given (.+) for ILG Number$/, async function (ilgNo) {
+    await HomePage.validateILGNumberColumnInTable(ilgNo);
 })
-Then(/^Write hardwood on Product Category textbox and Searched$/, async function () {
-    await HomePage.setValueToProductCategoryTextBox();
+Then(/^Write (.+) on Product Category textbox and Searched$/, async function (prdCat) {
+    await HomePage.setValueToProductCategoryTextBox(prdCat);
 })
-Then(/^verify the search filter products according to the given keyword for Product Category$/, async function () {
-    await HomePage.validateSearchFilterProductsIsDisplayedForPC();
+Then(/^verify the search filter products according to the given (.+) for Product Category$/, async function (proCat) {
+    await HomePage.validateSearchFilterProductsIsDisplayedForPC(proCat);
 })
-Then(/^Write TOUR on Color Name textbox and Searched$/, async function () {
-    await HomePage.setValueToColorNameTextBox();
+Then(/^Write (.+) on Color Name textbox and Searched$/, async function (colorName) {
+    await HomePage.setValueToColorNameTextBox(colorName);
 })
-Then(/^verify the search filter products according to the given keyword for Color Name$/, async function () {
-    await HomePage.validateSearchFilterProductsIsDisplayedForCN();
+Then(/^verify the search filter products according to the given (.+) for Color Name$/, async function (colorName) {
+    await HomePage.validateSearchFilterProductsIsDisplayedForCN(colorName);
 })
 When(/^Product Types page link under Product Management Menu is clicked$/, async function () {
     await HomePage.clickingOnproductTypes();
@@ -1270,7 +1270,7 @@ Then(/^(.+) are displayed in the Community standard setup page$/, async function
 When(/^User clicks on Floor Plans link under Community Management$/, async function () {
     await HomePage.clickingOnFloorPlansCM();
 })
-When(/^User clicks Copy button to copy floorplan to open dm__floorplan_copy page opens$/, async function () {
+When(/^User clicks Copy button to open dm__floorplan_copy page and to copy the floorplan$/, async function () {
     await HomePage.clickOnFloorplansCopyBtn();
     await HomePage.expectPageTitle('Floor Plan Copy');
 })
@@ -1280,7 +1280,7 @@ When(/^Copy button is clicked and accept the Alert to submit the page$/, async f
     await HomePage.expectPageTitle('Floor Plan');
 })
 
-When(/^User selects (.+) from the dropdown to copy flooplan without checking the Include Counter & Wall$/, async function (planeName) {
+When(/^User selects (.+) from the dropdown to copy floorplan without checking the Include Counter & Wall$/, async function (planeName) {
     await HomePage.selectFloorplanToCopy(planeName);
 })
 
@@ -1288,23 +1288,22 @@ When(/^Edit button is clicked to open Plan Information page$/, async function ()
     await HomePage.clickEditFloorplanBtn();
 })
 
-When(/^User clicks on Sructure link under Counter & Wall button in Floor Plans page$/, async function () {
+When(/^User clicks on Structure link under Counter & Wall button in Floor Plans page$/, async function () {
     await HomePage.clickOnCWStructureLink();
 })
 
-When(/^User clicks Copy Strucure-Details button in CW Structure Editor page to copy floorplan (.+)$/, async function (floorplan) {
+When(/^User clicks Copy Structure-Details button in CW Structure Editor page to copy floorplan (.+)$/, async function (planeName) {
     await HomePage.clickOnCopyStructureBtn();
     await HomePage.expectPageTitle('Floor Plan Copy');
-    await HomePage.selectFloorplanToCopy(floorplan) 
-    await HomePage.expectPageTitle('Floorplan Structure Editor');  
+    await HomePage.selectFloorplanToCopy(planeName)
+    await HomePage.expectPageTitle('Floorplan Structure Editor');
 })
 
 When(/^User clicks on Delete button to delete the floorplan$/, async function () {
     await HomePage.clickOnDeleteBtn();
 })
 
-
-When(/^User selects (.+) from the dropdown to copy flooplan with checking the Include Counter & Wall$/, async function (planeName) {
+When(/^User selects (.+) from the dropdown to copy floorplan with the Include Counter & Wall checked$/, async function (planeName) {
     await HomePage.selectFloorplanToCopy(planeName, true);
 })
 
@@ -1621,4 +1620,7 @@ Given(/^validate the recalculated cost of the cw design scenario with JobId (.+)
     await HomePage.clickCWScenarioLink()
     await HomePage.validateCWDesignSceActiveAmt()
 });
+Then(/^delete the newly created floorplan$/, async function () {
+    await HomePage.deleteCopyFloorplan()
+})
 
