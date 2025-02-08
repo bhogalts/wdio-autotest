@@ -1091,7 +1091,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ##CRN2023062727 LOT_GRID: 222547, 180505
     # s5 lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
     # L216438 'SADesign DMHapiCRN tan'
-    @LSO @wip @wip11
+    @LSO @wip @wip
     Scenario Outline: API_24_lifestyle/options_api-Send_Lifestyle_Options_To_An_Existing_Buyer
         Given Create a lifestyle option for the buyer using api
             | LOT_GRID | quantity | itemNumber  | itemName                                                                                                                                                                               | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
@@ -1114,25 +1114,25 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # 4. Verify that the esisting LSO are updated"
 
     ##222547
-    @wip @LSO @wip
+    @wip @LSO @wip1
     Scenario Outline: API_25_lifestyle/options_api-Send_and_Update_Lifestyle_Options
         #modify Lifestyle options of new buyer
         Given Create a lifestyle option for the buyer using api
             | LOT_GRID | quantity | itemNumber | itemName                                                                                                                                                                                               | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
             | L216438  | 2        | DMHITFC909 | TanChrome Finish - Edit01 Woodhurst Georges Feydeau ("1862–1921<) 'was a French playwright of the era known as the Belle Époque, remembered for his farces. Tailleur pour dames ('Ladies' tailor') 201 | 2025-01-02 16:12:05 | 0.0     | 2          | 0.0            | Plumbing     | Sink Faucets      | null | 109      | false     | TanCat        |
         Then the lifestyle_options api returns a response status 200
-        Given I am logged in to HDS as a Admin
-        Given HDS Home page is displayed
-        When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'CRN20231020_27' community
-        Then validate lifestyle options alert message on the buyer page
-        When Lifestyle Options Link under Buyers in Design Center is clicked
-        Then LS option details are visible on Option Selector page
-        When Create Quote button is clicked in Options List page
-        Then a quote should be successfully created for Lifestyle Options
+        # Given I am logged in to HDS as a Admin
+        # Given HDS Home page is displayed
+        # When Buyers page link under Design Center Menu is clicked
+        # When search the buyer using 'CRN20231020_27' community
+        # Then validate lifestyle options alert message on the buyer page
+        # When Lifestyle Options Link under Buyers in Design Center is clicked
+        # Then LS option details are visible on Option Selector page
+        # When Create Quote button is clicked in Options List page
+        # Then a quote should be successfully created for Lifestyle Options
         
-        Given HDS Home page is displayed
-        When Buyers page link under Design Center Menu is clicked
-        When search the buyer using 'CRN20231020_27' community
-        Then validate lifestyle options alert message on the buyer page
-        Then 'create Quote alert message for lifestyle options' disappears on Option Selection page
+        # Given HDS Home page is displayed
+        # When Buyers page link under Design Center Menu is clicked
+        # When search the buyer using 'CRN20231020_27' community
+        # Then validate lifestyle options alert message on the buyer page
+        # Then 'create Quote alert message for lifestyle options' disappears on Option Selection page

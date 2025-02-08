@@ -4,7 +4,7 @@ import fs from 'fs'
 // const allureReporter = require('@wdio/allure-reporter').default
 import allureReporter from '@wdio/allure-reporter'
 
-import { waitAndClick, waitUntilElementIsDisplayed, pauseBrowser, waitForDisappear, getTheWindowHandles, consoleLog, consoleError, switchToIframe, expectToBeDisplayed, switchToNewWindow, switchToTheWindow } from "../helpers/customCommands.js";
+import { waitAndClick, waitUntilElementIsDisplayed, pauseBrowser, waitForDisappear, getTheWindowHandles, consoleLog, consoleError, switchToIframe } from "../helpers/customCommands.js";
 
 
 class QuotePage extends BasePage {
@@ -46,9 +46,9 @@ class QuotePage extends BasePage {
                 const handle = await browser.getWindowHandles()
                 consoleLog("H0: " + handle[0])
                 consoleLog("H1: " + handle[1])
-                //await switchToIframe(await this.iframeViewPDFdiv);
+                await switchToIframe(await this.iframeViewPDFdiv);
 
-                await browser.switchFrame(handle[0])
+               // await browser.switchFrame(handle[1])
                 consoleLog("inframe 50L: " + await browser.getWindowHandle())
 
                 await browser.switchFrame(null)
