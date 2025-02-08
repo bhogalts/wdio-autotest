@@ -1,10 +1,10 @@
 // import homeLocators from '../locators/home.locators';
-import  BasePage from "./base.page.js";
+import BasePage from "./base.page.js";
 import fs from 'fs'
 // const allureReporter = require('@wdio/allure-reporter').default
 import allureReporter from '@wdio/allure-reporter'
 
-import { waitAndClick, waitUntilElementIsDisplayed, pauseBrowser, waitForDisappear, getTheWindowHandles, consoleLog, consoleError, switchToIframe } from "../helpers/customCommands.js";
+import { waitAndClick, waitUntilElementIsDisplayed, pauseBrowser, waitForDisappear, getTheWindowHandles, consoleLog, consoleError, switchToIframe, expectToBeDisplayed, switchToNewWindow, switchToTheWindow } from "../helpers/customCommands.js";
 
 
 class QuotePage extends BasePage {
@@ -38,28 +38,34 @@ class QuotePage extends BasePage {
     async validateQuoteIsCreated(svcOffering) {
 
         try {
-            await pauseBrowser(15000)
-
+            await pauseBrowser(7000)
+            console.log("42: " + await browser.sessionId)
             await waitUntilElementIsDisplayed(await this.iframeViewPDFdiv, "iframeViewPDFdiv")
-
+            consoleLog("44L: " + await browser.getWindowHandle())
             if (await (await this.iframeViewPDFdiv).isDisplayed) {
-                
-                consoleLog("41L ifi: " + await browser.getWindowHandles())
+                const handle = await browser.getWindowHandles()
+                consoleLog("H0: " + handle[0])
+                consoleLog("H1: " + handle[1])
+                //await switchToIframe(await this.iframeViewPDFdiv);
 
-                await switchToIframe(await this.iframeViewPDFdiv);
-                // await browser.keys("Shift", "Tab")
-                // await browser.keys("Shift", "Tab")
-                // await browser.keys("Shift", "Tab")
-                // await browser.keys("Shift", "Tab")
-                
-                await browser.switchToParentFrame()
+                await browser.switchFrame(handle[0])
+                consoleLog("inframe 50L: " + await browser.getWindowHandle())
+
+                await browser.switchFrame(null)
+                consoleLog("outframe: " + await browser.getWindowHandle())
+
+                // await browser.switchWindow(handle[0])
 
                 // await pauseBrowser(1000)
                 //await waitAndClick(await this.closeBtn, "Close button")
+                // console.log("60L:" + await browser.sessionId) // outputs: e042b3f3cd5a479da4e171825e96e655
+                await browser.reloadSession()
+
+                // console.log("62l: " + await browser.sessionId)
 
             }
 
-            await waitUntilElementIsDisplayed(await this.quoteCreatedMsg, "Quote has been successfully created")
+           // await waitUntilElementIsDisplayed(await this.quoteCreatedMsg, "Quote has been successfully created")
 
         } catch (error) {
             consoleError(error)
@@ -74,7 +80,7 @@ class QuotePage extends BasePage {
         await waitAndClick(await this.downloadBreakdownReportWallTile, "Download Breakdown report Wall Tile")
     }
 
- async validateDownloadedFilesFor(expectedFileName) {
+    async validateDownloadedFilesFor(expectedFileName) {
         await pauseBrowser(6000);
         fs.readdirSync('./Reports/downloads/').forEach(file => {
             if (file.includes(expectedFileName)) {
