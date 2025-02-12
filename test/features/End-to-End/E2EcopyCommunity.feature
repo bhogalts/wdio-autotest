@@ -136,7 +136,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Then verify the amount for the rooms are correct in the calculator breakdown
 
 	## non-Independent
-	@E2E @EEC @buyerReport
+	@E2E @EEC @buyerReport @wip
 	Scenario Outline: EEC_14_Buyer_Reports-Design_Summary_Buyer_Quote_Report
 		Given User clicks to The Buyer's Report page link
 		When User navigates to the report configuration page for Design Summary Buyer - Quote Report
@@ -178,7 +178,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		When user clicks Copy button to submit page with given options
 		Then verify the new scenario is created with the same details as the source scenario
 
-	@E2E @wip1
+	@E2E @wip
 	Scenario Outline: EEC_18_Validate_Quote_Status_Update_Pending_to_Signed_To_Revision
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a CW quote created
@@ -195,7 +195,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| 206106 |
 
 	@E2E @wip
-	Scenario Outline: EEC_19_Validate_Quote_Status_Update_Cancelled
+	Scenario Outline: EEC_19_Validate_Quote_Status_to_Cancelled
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a CW quote created
 		When User selects the quote status dropdown option as Signed to update the status in Counter and Wall box
@@ -206,12 +206,13 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		When User selects the quote status dropdown option as Cancelled to update the status in Counter and Wall box
 		And User clicks the Save button
 		Then validate counter and wall scenario editor page does not show 'selections cannot be edited' message
+
 		Examples:
 			| job_id |
 			| 206106 |
 
 	@E2E @wip
-	Scenario Outline: EEC_19_Validate_Quote_Status_Update_Signed_To_Completed
+	Scenario Outline: EEC_20_Validate_Quote_Status_Update_Signed_To_Completed
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a CW quote created
 		When User selects the quote status dropdown option as Signed to update the status in Counter and Wall box
@@ -225,3 +226,4 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Examples:
 			| job_id |
 			| 206106 |
+

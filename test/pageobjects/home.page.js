@@ -6473,6 +6473,7 @@ class HomePage extends BasePage {
       await this.clickDCbuyerCounterWallLink()
       await this.openActiveModule()
       await this.clickCWCreateQuoteBtn();
+      await pauseBrowser()
       await waitAndClick(await homeLocators.dc_buyerEditorLnk, "Buyer Editor link")
       await selectByTxt(await homeLocators.ddlQuoteStatus, qtStatus)
     }
@@ -6480,7 +6481,7 @@ class HomePage extends BasePage {
 
   async clickCWCreateQuoteBtn() {
     await waitAndClick(await homeLocators.btnCreateQuote, "Create Quote button");
-    await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
+    await waitAndClick(await homeLocators.answerYes, "Create Quote answer Yes");
   }
 
   async enterCurrentDate() {
