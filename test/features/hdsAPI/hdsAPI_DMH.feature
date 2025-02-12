@@ -436,6 +436,48 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #         | builderReferenceNumber | builderRegionReference | builderFloorplanReferenceNumber | planName | planNumber | squareFootage | builderCommunityReferenceNumber |
     #         | BLD0001                | NC                     | BFP                             | PN       | PN         | 1600          | 2023040333                      |
     #     Then the floorplan api returns a response status 200
+    ##CRN2023062727 LOT_GRID: 222547, 180505
+    # s5 lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
+    # L216438 'SADesign DMHapiCRN tan'
+    @LSO @wip @wip
+    Scenario Outline: API_24_lifestyle/options_api-Send_Lifestyle_Options_To_An_Existing_Buyer
+        Given Create a lifestyle option for the buyer using api
+            | LOT_GRID | quantity | itemNumber  | itemName                                                                                                                                                                               | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
+            | L216438  | 1        | LSO_Item_07 | TanChrome Finish ? 0910 02 - Omega Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, farces. Tailleur pour dames (Ladies tailor) 183 | 2025-01-02 16:12:05 | 0.0     | 0          | 0.0            | Plumbing     | Bath Faucets      | null | 109      | false     | TanCat        |
+        Then the lifestyle_options api returns a response status 200
+    # Given I am logged in to HDS as a Admin
+    # Given HDS Home page is displayed
+    # When Buyers page link under Design Center Menu is clicked
+    # When search the buyer using 'CRN20231020_27' community
+    # Then validate lifestyle options alert message on the buyer page
+    # When Lifestyle Options Link under Buyers in Design Center is clicked
+    # Then LS option details are visible on Option Selector page
+    # When Create Quote button is clicked in Options List page
+    # Then a quote should be successfully created for Lifestyle Options
+    # Then 'create Quote alert message for lifestyle options' disappears on Option Selection page
+
+    # "1. Use above buyer
+    # 2. Run the endpoint with updated cost and quantity for the exiting option
+    # 3. Verify in the UI that a red bar message is displayed upon opening the buyer (message indicates that new LSO are added)
+    # 4. Verify that the esisting LSO are updated"
+
+    ##222547
+    @wip @LSO @wip1
+    Scenario Outline: API_25_lifestyle/options_api-Send_and_Update_Lifestyle_Options
+        #modify Lifestyle options of new buyer
+        Given Create a lifestyle option for the buyer using api
+            | LOT_GRID | quantity | itemNumber | itemName                                                                                                                                                                                               | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
+            | L216438  | 2        | DMHITFC909 | TanChrome Finish - Edit01 Woodhurst Georges Feydeau ("1862–1921<) 'was a French playwright of the era known as the Belle Époque, remembered for his farces. Tailleur pour dames ('Ladies' tailor') 201 | 2025-01-02 16:12:05 | 0.0     | 2          | 0.0            | Plumbing     | Sink Faucets      | null | 109      | false     | TanCat        |
+        Then the lifestyle_options api returns a response status 200
+        Given I am logged in to HDS as a Admin
+        Given HDS Home page is displayed
+        When Buyers page link under Design Center Menu is clicked
+        When search the buyer using 'CRN20231020_27' community
+        Then validate lifestyle options alert message on the buyer page
+        When Lifestyle Options Link under Buyers in Design Center is clicked
+        Then Lifestyle Option details are visible on Option Selector page
+        When Create Quote button is clicked in Options List page
+        Then a quote should be successfully created for the Lifestyle Options
 
 
     ##Quote/statusupdate
@@ -730,7 +772,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     #         | 11001100       |
 
     # buyer/reverse-plan
-    @api @dmh1 @wip
+    @api @dmh1 @wip1
     Scenario Outline: API_54_buyer/reverse-plan_api_To_Turn_the_"Reverse_Plan"_Flag_ON_for_a_Buyer
         Given buyer-reverse-plan API is called to turn the Reverse-Plan flag <reversePlanFlag> for the buyer with lot_grid <lotGRID>
         Then the buyer-reverse-plan api returns a response status 200 for lot_grid-<lotGRID>
@@ -914,7 +956,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ##### GET /hds/api/v2/CWDesign/DesignExtras?DesignAreaId=129585
     @api @uatapi @buyer @floorplan @wip
-    Scenario Outline: API_67_Get_Design_Extras_for_a_CW_Design_ScenarioID
+    Scenario Outline: API_68.0_Get_Design_Extras_for_a_CW_Design_ScenarioID
         Given CWDesign Extras api is called to get the details of a Design_Area <designAreaId>
         Then the CWDesign_designExtras api returns a response status 200 to designAreaId-<designAreaId>
         Examples:
@@ -923,7 +965,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ###/hds/api/v2/CWDesign/DesignExtras
     @api @uatapi @buyer @floorplan @wip
-    Scenario Outline: API_68_select_a_DesignExtra_for_a_CW_Design_ScenarioID
+    Scenario Outline: API_68.1_select_a_DesignExtra_for_a_CW_Design_ScenarioID
         Given CWDesign Extras api is called to <isSelected> a Design_Area for the scenarioID
             | designAreaID | scenarioID | designExtraHistoryID |
             | 158662       | 107663     | 10032                |
@@ -938,7 +980,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ###/hds/api/v2/CWDesign/DesignExtras
     @api @uatapi @buyer @floorplan @wip
-    Scenario Outline: API_69.1__unselect_a_DesignExtra_for_a_CW_Design_ScenarioID
+    Scenario Outline: API_69.1_unselect_a_DesignExtra_for_a_CW_Design_ScenarioID
         Given CWDesign Extras api is called to <isSelected> a Design_Area for the scenarioID
             | designAreaID | scenarioID | designExtraHistoryID |
             | 158662       | 107663     | 10032                |
@@ -981,7 +1023,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | 96087    |
 
     @api @wip
-    Scenario Outline: API_71_Get_the_Adjustments_applied_to_a_Flooring_Design
+    Scenario Outline: API_72_Get_the_Adjustments_applied_to_a_Flooring_Design
         Given FlooringDesign_adjustments api is called to get the Adjustments applied to a Design_Id <designId>
         Then the FlooringDesign_adjustments api returns a response status 200
         Examples:
@@ -991,7 +1033,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     #### adjustmentId is not passed for new an new adjustment --- thats why 0
     @api @wip
-    Scenario Outline: API_72_apply_Adjustment_to_a_room_of_a_Flooring_Design
+    Scenario Outline: API_73_apply_Adjustment_to_a_room_of_a_Flooring_Design
         Given FlooringDesign_adjustment api is called to add a new Adjustment to the room <roomGrid> of a Flooring_Design <designId>
         Then the FlooringDesign_adjustment api returns a response status 200
         Examples:
@@ -1001,7 +1043,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # #externalProductId
     @japiV2 @wip
     # Post /hds/api/v2/flooringdesign/adjustment
-    Scenario Outline: API_73_Modify_an_adjustment_of_a_Room_in_the_flooring_Design
+    Scenario Outline: API_74_Modify_an_adjustment_of_a_Room_in_a_flooring_design
         Given FlooringDesign_adjustment api is called to modify an Adjustment <adjustmentId> to a room <roomGrid> of a Flooring_Design <designId>
         Then the flooringdesign-adjustment api returns a response status 200 for designId-<designId>
         Examples:
@@ -1010,7 +1052,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ### Delete /hds/api/v2/flooringdesign/adjustments?designId=77D790F18-xxx&roomGRID=927417&adjustmentId=bd4d6179-xxx
     @japiV2 @wip
-    Scenario Outline: API_74_Delete_flooring_design_adjustment
+    Scenario Outline: API_75_Delete_a_flooring_design_adjustment
         Given an adjustment of a room is deleted using flooringDesign-adjustment api
             | designId | adjustmentId | roomGRID |
             | 427955   | 49204        | RM095258 |
@@ -1021,7 +1063,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
             | 427955   | 49204        |
 
     @apiV2 @wip
-    Scenario Outline: API_75_Get_additional_items_applied_to_a_flooring_design_2
+    Scenario Outline: API_76_Get_additional_items_applied_to_a_flooring_design_(2)
         Given call the flooring_additional-items api to get additional-items applied to the design_id <designId>
         Then the flooring_additional-items api returns a response status 200 for designId-<designId>
         Examples:
@@ -1031,21 +1073,21 @@ Feature: HDS-APIs UAT-DMH Test Suite
 
     ### {url}Selections?BuilderReferenceNumber=BLD0003&BuilderRegionReference=NVR&BuilderCommunityReferenceNumber=77800000&BuilderLotReferenceNumber=L-221236&PartialSelections=true&Lod=4
     @api @uatapi @selections @wip
-    Scenario Outline: API_77_Get_buyer_Selections_details_of_a_Lot_with_PRODUCT_DETAIL_LOD(4)
+    Scenario Outline: API_77_Get_Buyer_Selections_details_of_a_Lot_with_PRODUCT_DETAIL_LOD(4)
         Given get buyer selections data with the given LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
             | BLD0003                | NVR                    | 77800000                        | L-221238                  | 4   | true              | PRODUCT_DETAIL |
         Then selections api returns a response status 200
 
     @api @uatapi @selections @wip
-    Scenario Outline: API_78_Get_buyer_Selections_details_of_a_Lot_with_PRODUCT_DETAIL_LOD(4)_And_Partial_Upgrade_Enabled
+    Scenario Outline: API_78_Get_Buyer_Selections_details_of_a_Lot_with_PRODUCT_DETAIL_LOD(4)_And_Partial_Upgrade_Enabled
         Given get buyer selections data with the given LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD        |
             | BLD0003                | NVR                    | 77800000                        | L-221236                  | 4   | true              | PRODUCT_DETAIL |
         Then selections api returns a response status 200
 
     @api @uatapi @selections @wip
-    Scenario Outline: API_79_Get_buyer_Selections_details_of_a_Lot_with_ROOM_INFO(5)_And_Partial_Upgrade_Enabled
+    Scenario Outline: API_79_Get_Buyer_Selections_details_of_a_Lot_with_ROOM_INFO(5)_And_Partial_Upgrade_Enabled
         Given get buyer selections data with the given LOD
             | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | lod | partialSelections | UAT_LOD   |
             | BLD0003                | NVR                    | 77800000                        | L-221261                  | 5   | true              | ROOM_INFO |
@@ -1088,51 +1130,3 @@ Feature: HDS-APIs UAT-DMH Test Suite
         When Communities page link under Community Management Menu is clicked
         Then open new apitest community created using hds-api
 
-    ##CRN2023062727 LOT_GRID: 222547, 180505
-    # s5 lifestyle/options create Lifestyle options to new buyer -- LOT_GRID manual entry
-    # L216438 'SADesign DMHapiCRN tan'
-    @LSO @wip @wip
-    Scenario Outline: API_24_lifestyle/options_api-Send_Lifestyle_Options_To_An_Existing_Buyer
-        Given Create a lifestyle option for the buyer using api
-            | LOT_GRID | quantity | itemNumber  | itemName                                                                                                                                                                               | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
-            | L216438  | 1        | LSO_Item_07 | TanChrome Finish ? 0910 02 - Omega Woodhurst Georges Feydeau (1862–1921) was a French playwright of the era known as the Belle Époque, farces. Tailleur pour dames (Ladies tailor) 183 | 2025-01-02 16:12:05 | 0.0     | 0          | 0.0            | Plumbing     | Bath Faucets      | null | 109      | false     | TanCat        |
-        Then the lifestyle_options api returns a response status 200
-        # Given I am logged in to HDS as a Admin
-        # Given HDS Home page is displayed
-        # When Buyers page link under Design Center Menu is clicked
-        # When search the buyer using 'CRN20231020_27' community
-        # Then validate lifestyle options alert message on the buyer page
-        # When Lifestyle Options Link under Buyers in Design Center is clicked
-        # Then LS option details are visible on Option Selector page
-        # When Create Quote button is clicked in Options List page
-        # Then a quote should be successfully created for Lifestyle Options
-        # Then 'create Quote alert message for lifestyle options' disappears on Option Selection page
-
-    # "1. Use above buyer
-    # 2. Run the endpoint with updated cost and quantity for the exiting option
-    # 3. Verify in the UI that a red bar message is displayed upon opening the buyer (message indicates that new LSO are added)
-    # 4. Verify that the esisting LSO are updated"
-
-    ##222547
-    @wip @LSO @wip1
-    Scenario Outline: API_25_lifestyle/options_api-Send_and_Update_Lifestyle_Options
-        #modify Lifestyle options of new buyer
-        Given Create a lifestyle option for the buyer using api
-            | LOT_GRID | quantity | itemNumber | itemName                                                                                                                                                                                               | transactionDate     | deposit | buyerPrice | serviceBalance | categoryName | categoryGroupName | tag  | roomGrid | isUpgrade | componentName |
-            | L216438  | 2        | DMHITFC909 | TanChrome Finish - Edit01 Woodhurst Georges Feydeau ("1862–1921<) 'was a French playwright of the era known as the Belle Époque, remembered for his farces. Tailleur pour dames ('Ladies' tailor') 201 | 2025-01-02 16:12:05 | 0.0     | 2          | 0.0            | Plumbing     | Sink Faucets      | null | 109      | false     | TanCat        |
-        Then the lifestyle_options api returns a response status 200
-        # Given I am logged in to HDS as a Admin
-        # Given HDS Home page is displayed
-        # When Buyers page link under Design Center Menu is clicked
-        # When search the buyer using 'CRN20231020_27' community
-        # Then validate lifestyle options alert message on the buyer page
-        # When Lifestyle Options Link under Buyers in Design Center is clicked
-        # Then LS option details are visible on Option Selector page
-        # When Create Quote button is clicked in Options List page
-        # Then a quote should be successfully created for Lifestyle Options
-        
-        # Given HDS Home page is displayed
-        # When Buyers page link under Design Center Menu is clicked
-        # When search the buyer using 'CRN20231020_27' community
-        # Then validate lifestyle options alert message on the buyer page
-        # Then 'create Quote alert message for lifestyle options' disappears on Option Selection page

@@ -1841,7 +1841,11 @@ export default {
     },
     get vendorNameStr() {
         return ("//span[text()='xx']");
-      }
+    },
+    get formPost1() {
+        return $("(//form[@method='post'])[1]")
+    },
+
     //  , get cw_tab() {
     //     return $("asdas")
     // },

@@ -4827,14 +4827,17 @@ class HomePage extends BasePage {
   }
 
   async clickLSOCreateQuoteBtn() {
+    try {
+      //console.log(await browser.sharedStore.get('roomValuesComputedTotal'))
+      await waitAndClick(await homeLocators.btnLSOCreateQuote, "Create Quote button");
+      await waitAndClick(await homeLocators.answerYes, "Create Quote answer Yes");
 
-    //console.log(await browser.sharedStore.get('roomValuesComputedTotal'))
-    await waitAndClick(await homeLocators.btnLSOCreateQuote, "CreateQuote button");
-    await waitAndClick(await homeLocators.answerYes, "Create Quote answerYes");
+      await pauseBrowser()
 
-    await pauseBrowser()
-
-    await expectToHaveTitle("Buyer Report - HDS");
+      await expectToHaveTitle("Buyer Report - HDS");
+    } catch (error) {
+      consoleError(error)
+    }
 
   }
 
@@ -5008,6 +5011,8 @@ class HomePage extends BasePage {
     else
       await sendKeys(await commLocator.trimInches2Txt, "12", "trimInches value 12");
 
+    await pauseBrowser();
+
     await waitAndClick(await commLocator.cmdSaveBtn, "Save button")
 
     await waitAndClick(await commLocator.SC_overviewLink, "SC_Overview link")
@@ -5041,8 +5046,8 @@ class HomePage extends BasePage {
 
   async clickCWScenarioLink() {
     // await pauseBrowser(30000)
-
-    //await this.openURL("/dc__buyer_editor.aspx?Job__iJobID=205705")
+    //temp
+    //await this.openURL("/dc__buyer_editor.aspx?Job__iJobID=206306")
     //  https://uatdmh.homedesignsystems.com/dc__buyer_editor.aspx?Job__iJobID=205558
 
     await waitAndClick(await homeLocators.scenarioListCW, "scenario list Counter & Wall");

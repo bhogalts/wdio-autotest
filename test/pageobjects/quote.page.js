@@ -39,33 +39,29 @@ class QuotePage extends BasePage {
 
         try {
             await pauseBrowser(7000)
-            console.log("42: " + await browser.sessionId)
+            // console.log("42: " + await browser.sessionId)
             await waitUntilElementIsDisplayed(await this.iframeViewPDFdiv, "iframeViewPDFdiv")
-            consoleLog("44L: " + await browser.getWindowHandle())
+            // consoleLog("44L: " + await browser.getWindowHandle())
             if (await (await this.iframeViewPDFdiv).isDisplayed) {
-                const handle = await browser.getWindowHandles()
-                consoleLog("H0: " + handle[0])
-                consoleLog("H1: " + handle[1])
+                // const handle = await browser.getWindowHandles()
+              
                 await switchToIframe(await this.iframeViewPDFdiv);
 
-               // await browser.switchFrame(handle[1])
+                // await browser.switchFrame(handle[1])
                 consoleLog("inframe 50L: " + await browser.getWindowHandle())
 
-                await browser.switchFrame(null)
-                consoleLog("outframe: " + await browser.getWindowHandle())
+                // await browser.switchFrame(null)
+                // consoleLog("outframe: " + await browser.getWindowHandle())
 
                 // await browser.switchWindow(handle[0])
 
                 // await pauseBrowser(1000)
                 //await waitAndClick(await this.closeBtn, "Close button")
                 // console.log("60L:" + await browser.sessionId) // outputs: e042b3f3cd5a479da4e171825e96e655
-                await browser.reloadSession()
-
-                // console.log("62l: " + await browser.sessionId)
-
+                await browser.newWindow(await browser.getUrl())  // open new window to avoide session is deleted issue
             }
 
-           // await waitUntilElementIsDisplayed(await this.quoteCreatedMsg, "Quote has been successfully created")
+            await waitUntilElementIsDisplayed(await this.quoteCreatedMsg, "Quote has been successfully created")
 
         } catch (error) {
             consoleError(error)

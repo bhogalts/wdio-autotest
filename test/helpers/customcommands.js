@@ -1183,10 +1183,10 @@ export async function switchToParentWindow() {
 
 export async function switchToParentNoClosing() {
     try {
-        await browser.switchWindow((await browser.getWindowHandles())[0])
+        await browser.switchWindow(await browser.getWindowHandle())
 
     } catch (error) {
-        await browser.switchWindow((await browser.getWindowHandles())[0])
+        await browser.switchWindow(await browser.getWindowHandle())
         console.error(error)
     }
 }

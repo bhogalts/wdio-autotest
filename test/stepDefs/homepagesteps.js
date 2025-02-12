@@ -904,7 +904,7 @@ Then(/^'create Quote alert message for lifestyle options' disappears on Option S
     await HomePage.validateLSQuoteMessageDisaapeared();
 })
 
-Then(/^LS option details are visible on Option Selector page$/, async function () {
+Then(/^Lifestyle Option details are visible on Option Selector page$/, async function () {
     await HomePage.validateLSO_details();
 })
 

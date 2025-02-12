@@ -13,7 +13,7 @@ When(/^The create quote button is clicked in the Buyer Report page for (.+)$/, a
     await quotePage.createQuote();
 })
 
-Then(/^a quote should be successfully created for (.+)$/, async function (svcOffering) {
+Then(/^a quote should be successfully created for the (.+)$/, async function (svcOffering) {
     await quotePage.validateQuoteIsCreated(svcOffering);
 })
 

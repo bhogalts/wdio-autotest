@@ -1953,10 +1953,12 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleError("err.res " + JSON.stringify(error.response.data.message) + "\n" + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data.message))
-         await setSharedStore("apiResponseStatus", error.status);
-
+         consoleError("err.res: " + stringify(error.response))
+         if (error.response) {
+            consoleError("err.res " + JSON.stringify(error.response.data.message))
+            await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data.message))
+            await setSharedStore("apiResponseStatus", error.status);
+         }
          throw new Error(stringify(error))
       }
    }
@@ -2430,8 +2432,10 @@ class AxiosAPI {
 
       } catch (error) {
          consoleError("err.res " + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data.message))
-         await setSharedStore("apiResponseStatus", error.status);
+         if (error.response) {
+            await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
+            await setSharedStore("apiResponseStatus", error.status);
+         }
          throw new Error(stringify(error))
       }
    }
@@ -2470,9 +2474,11 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         await markAPITestFailed(url + " API response: " + (error.response) + " - " + JSON.stringify(error.response.message))
-         await setSharedStore("apiResponseStatus", error.status);
-
+         consoleError("err.res " + stringify(error.response))
+         if (error.response) {
+            await markAPITestFailed(url + " API response: " + (error.response) + " - " + JSON.stringify(error.response.message))
+            await setSharedStore("apiResponseStatus", error.status);
+         }
          // throw new APIException(error.status);
       }
    }
@@ -2520,10 +2526,11 @@ class AxiosAPI {
          await this.assertPostResponse(response, url);
 
       } catch (error) {
-         consoleError("err.res " + JSON.stringify(error.response.data.message)) //+ "\n" + stringify(error.response))
-         await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data.message))
-         await setSharedStore("apiResponseStatus", error.status);
-
+         if (error.response) {
+            consoleError("err.res " + JSON.stringify(error.response.data)) //+ "\n" + stringify(error.response))
+            await markAPITestFailed(url + " API response: " + error.response.status + " - " + JSON.stringify(error.response.data))
+            await setSharedStore("apiResponseStatus", error.status);
+         }
          throw new Error(stringify(error))
       }
    }
@@ -2585,9 +2592,10 @@ class AxiosAPI {
 
       } catch (error) {
          consoleError("err 2446L-- " + stringify(error.response))
-         // consoleError("err.res " + (error.message))
-         await markAPITestFailed(url + " API response: " + error.response.status + " - " + (error.message))
-         await setSharedStore("apiResponseStatus", error.status);
+         if (error.response) {
+            await markAPITestFailed(url + " API response: " + error.response.status + " - " + (error.message))
+            await setSharedStore("apiResponseStatus", error.status);
+         }
          throw new Error(stringify(error))
       }
    }
@@ -2631,10 +2639,9 @@ class AxiosAPI {
          }
 
       } catch (error) {
-         consoleError("err- " + stringify(error.response))
-         // consoleError("err.res " + (error.message))
+         consoleError("err.res: " + stringify(error.response))
          if (error.response) {
-            await markAPITestFailed(url + " API response: " + error.response.status + " - " + (error.message))
+            await markAPITestFailed(url + " API response: " + error.response.status + " - " + stringify(error.response.data))
             await setSharedStore("apiResponseStatus", error.status);
          }
          throw new Error(stringify(error))

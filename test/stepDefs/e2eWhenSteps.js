@@ -93,6 +93,7 @@ When(/^open Flooring Design Scenario list page of the Buyer$/, async function ()
 When(/^Color and grout, if Tile rooms present, are added to all rooms per following in datatable$/, async function (dt) {
   await communityMgmtPage.addDSColorGrout(dt);
 })
+
 When(/^the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page$/, async function () {
   await communityMgmtPage.openAddjustmentsTab();
 })
@@ -100,6 +101,7 @@ When(/^the Add New Adjustment button is clicked in the Adjustments tab in floori
 When(/^Additional items with price (.+) added to the flooring room editor page$/, async function (price) {
   await communityMgmtPage.addAddlItems(price)
 });
+
 When(/^Additional items have been added to the flooring room editor page$/, async function () {
   await communityMgmtPage.addAddlItems()
 });
@@ -113,9 +115,11 @@ When(/^Copy Utility link is clicked, Copy Utility page is opened$/, async functi
   await homePage.expectPageTitle('Data Management Community Copy - HDS');
 
 });
+
 When(/^A community is copied based on the following specifications in datatable$/, async function (dt) {
   await communityMgmtPage.copyCommunity(dt);
 })
+
 When(/^Counter & Wall link under Design Center is open for a new Scenario$/, async function () {
   await homePage.clickCWScenarioLink();
 })
@@ -127,12 +131,15 @@ When(/^Counter & Wall link under Design Center is open for a new Scenario$/, asy
 When(/^the Show Quotability Status button is clicked in the CW Scenario Overview page$/, async function () {
   await homePage.clickshowQuotabilityStatusButton();
 })
+
 When(/^the create quote button is clicked in the Scenario overview page$/, async function () {
   await communityMgmtPage.clickCreateQuoteBtn(true);
 })
+
 When(/^fill in the required values in the product info fields for the datatable$/, async function (dt) {
   await homePage.createProduct(dt)
 })
+
 When(/^a product key, Product Line attribute is clicked an alert should appear and accepting alert, the ILG Product No value should be cleared$/, async function () {
   await homePage.clickAKeyAttribute();
 })
@@ -141,17 +148,21 @@ When(/^User clicks CW tab and then 'Add Product' button in the Community standar
   await homePage.clickCWTab();
   await homePage.clickingOnAddProductBtnInStandardProducts()
 })
+
 When(/^Floor Plan link under Community Management menu is clicked and open Flooring takeOffs page$/, async function () {
   await communityMgmtPage.clickFloorPlanLink()
   await communityMgmtPage.openfloorTakOff()
 })
+
 When(/^Floor Plan link under Community Management menu is clicked and open CW Details takeOffs page$/, async function () {
   await homePage.clickingOnFloorPlansCM()
   await homePage.openCWDetailsPage()
 })
+
 When(/^edit products for Flooring TakeOffs for Entry room and Save the product$/, async function () {
   await communityMgmtPage.clickEditProductFlrBtn()
 })
+
 When(/^edit products for CW TakeOffs for Bath room and Save the product$/, async function () {
   await communityMgmtPage.clickEditProductCWBtn()
 })
@@ -165,13 +176,16 @@ When(/^Floor Plan link is clicked and CW Details page is opened$/, async functio
 When(/^CW Standard Products Tab is clicked$/, async function () {
   await homePage.clickCWTab();
 })
+
 When(/^Edit button for a product in Carpet is clicked$/, async function () {
   await homePage.clickFlrProductEditBtn();
 })
+
 When(/^CW tab is clicked and Community Standard setup page opens, click on Edit button of selected product$/, async function () {
   await homePage.clickCWTab();
   await homePage.clickCWProductEditBtn();
 })
+
 When(/^CW tab is clicked and Community Standard setup page opens, click Edit button for (.+) product$/, async function (prod) {
   await homePage.clickCWTab();
   await homePage.clickProductEdit1Btn(prod);
@@ -205,3 +219,5 @@ When(/^User enters current date in the Quote Signed Date field and clicks the Sa
 When(/^User clicks the Save button$/, async function () {
   await homePage.cmdSaveSuccess();
 });
+
+

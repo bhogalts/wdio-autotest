@@ -24,7 +24,6 @@ Given(/^create a community using hds-api for Taylor Morrison - NC subscriber$/, 
         await apiPage.createCommunity("community", dt);
 })
 
-
 Given(/^update community name of an ([^"].+) community using the api$/, async function (existingComm, dt) {
 
     if ((process.env.ENV).trim() == "UAT")
@@ -175,6 +174,7 @@ Given(/^create a buyer on the lot and floorplan BRN with given attributes$/, asy
         await apiPage.buyerActionLot('buyer', dt)
 
 })
+
 Given(/^create a buyer on the lot and floorplan with given attributes$/, async function (dt) {
 
     if ((process.env.ENV).trim() == "UAT")
@@ -286,7 +286,6 @@ Given(/^get buyer selections data with the given LOD$/, async function (dt) {
 
 })
 
-
 Given(/^Create a lifestyle option for the buyer using api$/, async function (dt) {
 
     await apiPage.lifestyleOptions('lifestyle/options', dt)
@@ -389,6 +388,7 @@ Given(/^HDS flooringdesign-ProductCategories API called to get Additional Items$
     await apiPage.flooringdesign_ProductCategories('flooringdesign/ProductCategories')
 
 })
+
 Given(/^CWDesign-AltAreas-update API called to select (.+) Alternate area (.+) to the design (.+)$/, async function (isSelected, groupHistoryId, designId) {
 
     await apiPage.CW_DesignAltAreasUpdate('CWDesign/AltAreas/update', isSelected, groupHistoryId, designId)
@@ -412,12 +412,12 @@ Given(/^cwdesign-crossrounding get the list of areas and their state in regards 
     await apiPage.cwdesign_getCrossrounding('cwdesign/crossrounding', designId)
 
 })
+
 Given(/^cwdesign-crossrounding get the list of areas and their crossrounding state for the design_id (.+)$/, async function (designId) {
     await apiPage.cwdesign_undoCrossrounding('cwdesign/undocrossrounding', designId)
     await apiPage.cwdesign_getCrossrounding('cwdesign/crossrounding', designId)
 
 })
-
 
 Given(/^cwdesign-applycrossrounding api to apply crossrounding for a design (.+) which has "([^"]*)?" cross-roundable areas$/, async function (designId, areas) {
 
@@ -437,20 +437,17 @@ Given(/^journal api returns all the journal entries for the job_id (.+)$/, async
 
 })
 
-
 Given(/^FlooringDesign_adjustment api is called to add a new Adjustment to the room (.+) of a Flooring_Design (.+)$/, async function (roomGrid, designId) {
 
     await apiPage.flooringDesign_adjustment('flooringDesign/adjustment', designId, roomGrid)
 
 })
 
-
 Given(/^FlooringDesign_adjustment api is called to modify an Adjustment (.+) to a room (.+) of a Flooring_Design (.+)$/, async function (adjustmentid, roomGrid, designId) {
 
     await apiPage.flooringDesign_adjustment('flooringDesign/adjustment', designId, roomGrid, adjustmentid)
 
 })
-
 
 Given(/^(.+) api is called to get the Adjustments applied to a Design_Id (.+)$/, async function (adjustments, designId) {
 
@@ -473,13 +470,11 @@ Given(/^make a call to CW_Design api to add a new design to a buyer with the giv
 
 // })
 
-
 Given(/^get metadata of cw_design_sourceDesignId (.+)$/, async function (sourceDesignId) {
 
     await jApiPage.CW_getDesignMetadata('cw/design', sourceDesignId)
 
 })
-
 
 Given(/^get the details of a community (.+)$/, async function (commGrid) {
 
@@ -558,11 +553,13 @@ Given(/^make a call to scenario api to Delete a scenario$/, async function (dt) 
     await jApiPage.deleteScenario('scenario', dt)
 
 })
+
 Given(/^make a request to Lot api to create a new lot for a community$/, async function (dt) {
 
     await jApiPage.createLot('lot', dt)
 
 })
+
 Given(/^make a request to Lot api to modify the lot$/, async function (dt) {
 
     await jApiPage.modifyLot('lot', dt)
@@ -628,7 +625,6 @@ Given(/^get diagram details of an area for a FloorplanDiagramID (.+) and RoomGra
     await jApiPage.floorplan_diagram0Details('diagram/flooring/floorplan-diagram', FloorplanDiagramID, RoomGraphID)
 
 })
-
 
 Given(/^call (.+) CopyScenario api to copy a (.+) Design Scenario from source to target_scenario$/, async function (service, flr, dt) {
     if (service == "flooringdesign")
@@ -729,7 +725,6 @@ Given(/^call the flooring_additional-item api to delete an additional-item of a 
     await jApiPage.del_flooring_additional_item('flooring/additional-item', dt)
 
 })
-
 
 Given(/^an adjustment of a room is deleted using flooringDesign-adjustment api$/, async function (dt) {
 

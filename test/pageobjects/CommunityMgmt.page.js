@@ -1636,8 +1636,6 @@ class CommunityMgmt extends BasePage {
         await setSharedStore('buyerName', rows[0].First_Name + ' ' + lastname) //autoTest Byr_asdf
 
         await this.saveBuyer();
-
-
     }
 
     async saveBuyer() {
@@ -1895,86 +1893,89 @@ class CommunityMgmt extends BasePage {
 
             // https://qa.homedesignsystems.com/BuyerReport.aspx?&quoteID=601170&jobID=187596&created=true&offeringID=4
 
-            await this.parseQuotePDF();
+            await this.downloadAndParseQuotePDF();
 
         } catch (error) {
             console.error(error)
-
         }
     }
 
-    async parseQuotePDF(CW_qoute = false) {
-        // try {
-        //console.log((await getTheWindowHandles()).length, 'config.timeout: ' + config.waitforTimeout)
-        await waitForDisappear(await homeLocators.LoadingGif, "loading div");
+    async downloadAndParseQuotePDF(CW_qoute = false) {
+        try {
+            //console.log((await getTheWindowHandles()).length, 'config.timeout: ' + config.waitforTimeout)
+            await waitForDisappear(await homeLocators.LoadingGif, "loading div");
 
-        await (await homeLocators.iframeViewPDF).waitForDisplayed(({ timeout: config.waitforTimeout }));
+            await (await homeLocators.iframeViewPDF).waitForDisplayed(({ timeout: config.waitforTimeout }));
 
-        const iframePresent = await (await homeLocators.iframeViewPDF).isDisplayed();
+            const iframePresent = await (await homeLocators.iframeViewPDF).isDisplayed();
 
-        await expectToBeDisplayed(await homeLocators.iframeViewPDF, "iframeViewPDF");
+            await expectToBeDisplayed(await homeLocators.iframeViewPDF, "iframeViewPDF");
 
-        console.log("parseQuotePDF() iframeViewPDFelm: " + iframePresent, "CW_Quote- " + CW_qoute + "1891 winHandle: " + await browser.getWindowHandles());
+            console.log("parseQuotePDF() iframeViewPDFelm: " + iframePresent, " CW_Quote- " + CW_qoute + " - 1917 winHandle: " + await browser.getWindowHandles());
 
-        if (iframePresent) {
-            await switchToIframe(await homeLocators.iframeViewPDF);
-            const pdfEmbed = await isElmDisplayed(await $("embed[type='application/pdf']"), "application pdf embeded");
+            if (iframePresent) {
+                await switchToIframe(await homeLocators.iframeViewPDF);
+                const pdfEmbed = await isElmDisplayed(await $("embed[type='application/pdf']"), "application pdf embeded");
 
-            console.log("iframeViewPDFelm | pdfEmbed : " + iframePresent + " | " + pdfEmbed, " CWQoute- " + CW_qoute + " 1897 winHandle: " + await browser.getWindowHandles());
+                console.log("iframeViewPDFelm | pdfEmbed : " + iframePresent + " | " + pdfEmbed, " CWQoute- " + CW_qoute + " 1925 winHandle: " + await browser.getWindowHandle());
 
-            if (pdfEmbed) {
-                //  await switchToParentNoClosing();
-                consoleLog("1901 winHandle: " + await browser.getWindowHandles())
+                if (pdfEmbed) {
+                    //  await switchToParentNoClosing();
+                    //consoleLog("1929 winHandle: " + await browser.getWindowHandles() + " buyerName- " + await getSharedStore('buyerName'));
 
-                // await (await $(".view-embedded-pdf")).shadow$("#download").click()
+                    // await (await $(".view-embedded-pdf")).shadow$("#download").click()
 
-                // await waitAndClick(await $("#_ctl0_body_lblHeading"), "heading text for tabbing"); ///  #umsg#umsg ==iframe div
-                //await waitAndClick(await homeLocators.iframeViewPDF, "heading text for tabbing");
+                    // await waitAndClick(await $("#_ctl0_body_lblHeading"), "heading text for tabbing"); ///  #umsg#umsg ==iframe div
+                    //await waitAndClick(await homeLocators.iframeViewPDF, "heading text for tabbing");
 
-                await pauseBrowser() // reqd
+                    await pauseBrowser() // reqd
 
-                for (let index = 0; index < 65; index++) {
-                    await sendKeyStroke('Tab');
-                    // await pauseBrowser(100);
-                }
-                await sendKeyStroke('Enter'); // hit download button
-                await pauseBrowser(2000); // required
+                    for (let index = 0; index < 65; index++) {
+                        await sendKeyStroke('Tab');
+                        // await pauseBrowser(100);
+                    }
+                    await sendKeyStroke('Enter'); // hit download button
+                    await pauseBrowser(2000); // required
 
-                let pdfFolder = '';
-                if (!CW_qoute) {
-                    pdfFolder = path.join(__dirname, '../../projDocs/flrQuote');
-                    //// C:\ILG\qa\hds-wdio-tests\projDocs\flrQuote
+                    let pdfFolder = '';
+                    if (!CW_qoute) {
+                        pdfFolder = path.join(__dirname, '../../projDocs/flrQuote');
+                        //// C:\ILG\qa\hds-wdio-tests\projDocs\flrQuote
+                    } else {
+                        pdfFolder = path.join(__dirname, '../../projDocs/cwQuote');
+                    }
+                    robot.typeString(pdfFolder); // 15 sec to type
+                    await pauseBrowser(2000);
+                    robot.keyTap('enter');
+                    await pauseBrowser(1000);
+
+                    robot.keyTap('S', 'alt');
+                    await pauseBrowser(5000); /// to allow pdf to download
+
+                    await browser.newWindow(await browser.getUrl())
+
+                    consoleLog("1963: " + await browser.getWindowHandle())
+
+                    await markTestPassed_NoSS("quote download completed");
+
                 } else {
-                    pdfFolder = path.join(__dirname, '../../projDocs/cwQuote');
+                    markTestFailed("-pdfEmbedNotFound-");
                 }
-                robot.typeString(pdfFolder); // 15 sec to type
-                await pauseBrowser(2000);
-                robot.keyTap('enter');
-                await pauseBrowser(1000);
-
-                robot.keyTap('S', 'alt');
-                await pauseBrowser(5000); /// to allow pdf to download
-
-                await markTestPassed_NoSS("quote download completed");
-
+            } else if (await waitUntilElementIsDisplayedTime(await $("body center h1"), 'h1', 45000)) {
+                if (await getTextOfElement(await $("body center h1")) == "504 Gateway Time-out")
+                    await markTestFailed("floorQuoteError - 504 Gateway Time-out");
+                else {
+                    await markTestFailed("-504-TimeoutNotFound-");
+                }
             } else {
-                markTestFailed("-pdfEmbedNotFound-");
+                //  console.log('pdf embed or 504 error not found')
+                markTestFailed("PDFquoteEmbed or 504-ErroNotFound");
             }
-        } else if (await waitUntilElementIsDisplayedTime(await $("body center h1"), 'h1', 45000)) {
-            if (await getTextOfElement(await $("body center h1")) == "504 Gateway Time-out")
-                await markTestFailed("floorQuoteError - 504 Gateway Time-out");
-            else {
-                await markTestFailed("-504-TimeoutNotFound-");
-            }
-        } else {
-            //  console.log('pdf embed or 504 error not found')
-            markTestFailed("PDFquoteEmbed or 504-ErroNotFound");
+        } catch (error) {
+            markTestFailed("-pdfEmbedNotFound-| catch_error: " + error)
+            console.log(error);
+            await switchToParentNoClosing();
         }
-        // } catch (error) {
-        //     markTestFailed("-pdfEmbedNotFound-| catch_error: " + error)
-        //     console.log(error);
-        //     await switchToParentNoClosing();
-        // }
     }
 
     async clickCreateQuoteBtn(cwQuote = false) {
