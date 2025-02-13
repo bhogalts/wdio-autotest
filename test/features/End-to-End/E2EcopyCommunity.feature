@@ -182,12 +182,12 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 	Scenario Outline: EEC_18_Validate_Quote_Status_Update_Pending_to_Signed_To_Revision
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a CW quote created
-		When User selects the quote status dropdown option as Signed to update the status in Counter and Wall box
-		And User enters current date in the Quote Signed Date field and clicks the Save button
+		When User selects Signed option in quote status dropdown to update the status in Counter and Wall
+		And User enters current date in the Quote Signed Date field for CW and clicks the Save button
 		Then validate counter and wall scenario editor page shows 'selections cannot be edited' message
 
 		When open buyer information page for the buyer_id <job_id> having a CW quote created
-		When User selects the quote status dropdown option as Revision to update the status in Counter and Wall box
+		When User selects Revision option in quote status dropdown to update the status in Counter and Wall
 		And User clicks the Save button
 		Then validate counter and wall scenario editor page does not show 'selections cannot be edited' message
 		Examples:
@@ -198,12 +198,12 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 	Scenario Outline: EEC_19_Validate_Quote_Status_to_Cancelled
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a CW quote created
-		When User selects the quote status dropdown option as Signed to update the status in Counter and Wall box
-		And User enters current date in the Quote Signed Date field and clicks the Save button
+		When User selects Signed option in quote status dropdown to update the status in Counter and Wall
+		And User enters current date in the Quote Signed Date field for CW and clicks the Save button
 		Then validate counter and wall scenario editor page shows 'selections cannot be edited' message
 
 		When open buyer information page for the buyer_id <job_id> having a CW quote created
-		When User selects the quote status dropdown option as Cancelled to update the status in Counter and Wall box
+		When User selects Cancelled option in quote status dropdown to update the status in Counter and Wall
 		And User clicks the Save button
 		Then validate counter and wall scenario editor page does not show 'selections cannot be edited' message
 
@@ -215,14 +215,14 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 	Scenario Outline: EEC_20_Validate_Quote_Status_Update_Signed_To_Completed
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a CW quote created
-		When User selects the quote status dropdown option as Signed to update the status in Counter and Wall box
-		And User enters current date in the Quote Signed Date field and clicks the Save button
+		When User selects Signed option in quote status dropdown to update the status in Counter and Wall
+		And User enters current date in the Quote Signed Date field for CW and clicks the Save button
 		Then validate counter and wall scenario editor page shows 'selections cannot be edited' message
 
 		When open buyer information page for the buyer_id <job_id> having a CW quote created
-		When User selects the quote status dropdown option as Completed to update the status in Counter and Wall box
-		And User enters current date in the Quote Signed Date field and clicks the Save button
-		Then validate counter and wall scenario editor page does not show 'selections cannot be edited' message
+		When User selects Completed option in quote status dropdown to update the status in Counter and Wall
+		And User enters current date in the Quote Signed Date field for CW and clicks the Save button
+		Then validate counter and wall scenario editor page shows 'selections cannot be edited' message
 		Examples:
 			| job_id |
 			| 206106 |

@@ -3232,7 +3232,6 @@ class HomePage extends BasePage {
   }
 
   async clickFlooringDesignScenario() {
-
     await waitAndClick(await this.flooringScenarioListLink, "flooring DesignScenario Link")
   }
 
@@ -3244,11 +3243,18 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.openActiveButton, "open button for active");
   }
 
-  async validateErrorMsg(showMsg) {
-    if (showMsg)
-      await expectToBeDisplayed(await homeLocators.uRedmsg, "cannot edit selections message");
-    else
-      await expectNotToBeDisplayed(await homeLocators.uRedmsg, "error message");
+  async validateErrorMsg(showMsg, service = "CW") {
+    if (service === "CW") {
+      if (showMsg)
+        await expectToBeDisplayed(await homeLocators.uRedmsg, "cannot edit selections red message for CW");
+      else
+        await expectNotToBeDisplayed(await homeLocators.uRedmsg, "error message");
+    } else {
+      if (showMsg)
+        await expectToBeDisplayed(await homeLocators.redUserMessage, "cannot edit selections red message for Flooring");
+      else
+        await expectNotToBeDisplayed(await homeLocators.redUserMessage, "error message");
+    }
   }
 
   async getScenarioId() {
@@ -6462,20 +6468,35 @@ class HomePage extends BasePage {
     await expectToContainText(amtText, await getSharedStore("CWDesignScnAmt"))
   }
 
-  async clickQuoteStatusButton(qtStatus) {
-
+  async clickCWquoteStatusDd(qtStatus) {
     // await pauseBrowser()
-    if (await (await homeLocators.ddlQuoteStatus).isEnabled())
-      await selectByTxt(await homeLocators.ddlQuoteStatus, qtStatus)
+    if (await (await homeLocators.ddlQuoteStatusCW).isEnabled())
+      await selectByTxt(await homeLocators.ddlQuoteStatusCW, qtStatus)
     else {
       consoleLog("Quote Status dropdown is disabled")
 
       await this.clickDCbuyerCounterWallLink()
       await this.openActiveModule()
       await this.clickCWCreateQuoteBtn();
-      await pauseBrowser()
+      await pauseBrowser() ///reqd
       await waitAndClick(await homeLocators.dc_buyerEditorLnk, "Buyer Editor link")
-      await selectByTxt(await homeLocators.ddlQuoteStatus, qtStatus)
+      await selectByTxt(await homeLocators.ddlQuoteStatusCW, qtStatus)
+    }
+  }
+
+  async clickFlquoteStatusDd(qtStatus) {
+    // await pauseBrowser()
+    if (await (await homeLocators.ddlQuoteStatusFl).isEnabled())
+      await selectByTxt(await homeLocators.ddlQuoteStatusFl, qtStatus)
+    else {
+      consoleLog("Quote Status dropdown is disabled")
+
+      await this.clickFlooringDesignScenario()
+      await this.clickOpenButtonforActive()
+      await this.clickCWCreateQuoteBtn();
+      await pauseBrowser() ///reqd
+      await waitAndClick(await homeLocators.dc_buyerEditorLnk, "Buyer Editor link")
+      await selectByTxt(await homeLocators.ddlQuoteStatusFl, qtStatus)
     }
   }
 
@@ -6484,9 +6505,12 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.answerYes, "Create Quote answer Yes");
   }
 
-  async enterCurrentDate() {
+  async enterCurrentDate(service) {
     const todayDate = await getDateCurrent(true)
-    await sendKeysSetValue(await homeLocators.txtEffectiveDate, todayDate)
+    if (service === "CW")
+      await sendKeysSetValue(await homeLocators.txtEffectiveDateCW, todayDate)
+    else
+      await sendKeysSetValue(await homeLocators.txtEffectiveDateFl, todayDate)
   }
 
   async openBuyerEditor(buyerId) {

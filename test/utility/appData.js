@@ -17,15 +17,18 @@ export default class appData {
         if (process.env.ENV)
             return process.env.ENV.trim()
         else
-          return process.env.ENV = "DMH"
-        //return process.env.ENV = "QA"
-        //return process.env.ENV = "STAGING"
-        
-        //return process.env.ENV = "UAT" // TollBros integration
-        //return process.env.ENV = "HDSAPIQA" // QAMAINT
-        //return process.env.ENV = "HDSJAVAV2DEV"  // v2 JAVA
-        // return process.env.ENV = "HDSJAVAUAT"
-       //return process.env.ENV = "HDSJAVADEV" // v1 java
+
+            //return process.env.ENV = "QA"
+            //return process.env.ENV = "STAGING"
+
+            // return process.env.ENV = "UAT" // TollBros integration
+
+            //return process.env.ENV = "HDSAPIQA" // QAMAINT
+
+            //return process.env.ENV = "HDSJAVAV2DEV"  // v2 JAVA
+            // return process.env.ENV = "HDSJAVAUAT"
+            // return process.env.ENV = "HDSJAVADEV" // v1 java
+        return process.env.ENV = "DMH"
 
     }
 

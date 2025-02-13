@@ -644,11 +644,17 @@ export default {
     get CompleteQuoteDisplayed() {
         return $("//*[@id='searchResults']/div[2]/table[1]/tbody/tr[2]");
     },
-    get ddlQuoteStatus() {
+    get ddlQuoteStatusCW() {
         return $("#_ctl0_body_ctlCounterWallQuoteInfo_ddlQuoteStatus");
     },
-    get txtEffectiveDate() {
+    get ddlQuoteStatusFl() {
+        return $("#_ctl0_body_ctlFlooringQuoteInfo_ddlQuoteStatus");
+    },
+    get txtEffectiveDateCW() {
         return $("#_ctl0_body_ctlCounterWallQuoteInfo_txtStatusDate");
+    },
+    get txtEffectiveDateFl() {
+        return $("#_ctl0_body_ctlFlooringQuoteInfo_txtStatusDate");
     },
     get CompleteQuoteDiv() {
         return $("div[class='grid']");
@@ -829,19 +835,12 @@ export default {
     get buyerStatusDD() {
         return $("#_ctl0_body_cboJobStatus");
     },
-    ///////////////////
-
     get flooringScenarioListLink() {
         return $('#hypFloorinhScenarioList');
     },
     get DesignScNewbtn() {
         return $('#_ctl0_body_hypNew');
     },
-
-
-
-    ///////////////
-
     get startDateBox() {
         return $("//input[@name='_ctl0:body:txtStartDate']");
     },
@@ -1833,6 +1832,10 @@ export default {
     get uRedmsg() {
         return $("#umsg")
     },
+    get redUserMessage() {
+        return $("#_ctl0_body_userMessage")
+    },
+    
     get dc_buyerEditorLnk() {
         return $("#_ctl0_body_lnk_dc__buyer_editor")
     },
@@ -1845,7 +1848,12 @@ export default {
     get formPost1() {
         return $("(//form[@method='post'])[1]")
     },
-
+    get hypFlooringSelections() {
+        return $("#hypFlooringSelections")
+    },
+    get hypCWSelections() {
+        return $("#hypCWSelections")
+    },
     //  , get cw_tab() {
     //     return $("asdas")
     // },

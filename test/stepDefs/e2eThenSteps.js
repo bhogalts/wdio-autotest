@@ -302,6 +302,15 @@ Then(/^validate counter and wall scenario editor page (.+) 'selections cannot be
     await homePage.validateErrorMsg(false);
 })
 
+Then(/^validate flooring scenario editor page (.+) 'selections cannot be edited' message$/, async (showMsg) => {
+  await homePage.clickFlooringDesignScenario();
+  await homePage.clickOpenButtonforActive();
+  if (showMsg === 'shows') {
+    await homePage.validateErrorMsg(true, "Flooring");
+  } else
+    await homePage.validateErrorMsg(false, "Flooring");
+})
+
 
 
 // Then(/^xxxx$/, async () => {

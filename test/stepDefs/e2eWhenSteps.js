@@ -207,12 +207,16 @@ When(/^user clicks Copy button to submit page with given options$/, async functi
   await homePage.copySubmitBtn();
 });
 
-When(/^User selects the quote status dropdown option as (.+) to update the status in Counter and Wall box$/, async function (quoteStatus) {
-  await homePage.clickQuoteStatusButton(quoteStatus);
+When(/^User selects (.+) option in quote status dropdown to update the status in Counter and Wall$/, async function (quoteStatus) {
+  await homePage.clickCWquoteStatusDd(quoteStatus);
 });
 
-When(/^User enters current date in the Quote Signed Date field and clicks the Save button$/, async function () {
-  await homePage.enterCurrentDate();
+When(/^User selects (.+) option in quote status dropdown to update the status in Flooring$/, async function (quoteStatus) {
+  await homePage.clickFlquoteStatusDd(quoteStatus);
+});
+
+When(/^User enters current date in the Quote Signed Date field for (.+) and clicks the Save button$/, async function (service) {
+  await homePage.enterCurrentDate(service);
   await homePage.cmdSaveSuccess();
 });
 
