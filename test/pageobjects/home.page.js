@@ -3023,7 +3023,6 @@ class HomePage extends BasePage {
 
     await scrollIntoViewfn(await $("input[name='_ctl0:body:txtMaterialWasteFactor']"))
     await sendKeys(await $("input[name='_ctl0:body:txtMaterialWasteFactor']"), rows[0].materialWasteFactor, "materialWasteFactor")
-
     await sendKeys(await $("#tbxLayAngle"), rows[0].layAngle, "layAngle")
 
     await waitAndClick(await homeLocators.cmdSave, "save button");
@@ -3032,27 +3031,27 @@ class HomePage extends BasePage {
     //  consoleLog("2994L " + await getSharedStore("txtInstallMethodName"))
   }
 
-  async deleteInstallMethod() {
+  async deleteInstallMethod(prodCat = 'Carpet') {
+    await selectByTxt(await homeLocators.cboViewsdd, prodCat)
 
     if (await getSharedStore("txtInstallMethodName")) {
       const installMethodDeleteBtn = await getWebElement(await homeLocators.installMethodDeleteBtnStr, await getSharedStore("txtInstallMethodName"))
 
       await scrollIntoViewfn(await installMethodDeleteBtn)
       await handleAlert("3036L")
-      await waitAndClick(await installMethodDeleteBtn, "installMethod record Delete Button")
+      await waitAndClick(await installMethodDeleteBtn, "Install Method Delete Button")
 
       //  await setSharedStore("installMethodDeleteBtn", await installMethodDeleteBtn)
-
       await acceptTheAlert()
-      await expectNotToBeDisplayed(await installMethodDeleteBtn, "installMethod record Delete Button")
+
+      await expectNotToBeDisplayed(await installMethodDeleteBtn, "Install Method Delete Button")
     }
   }
 
   async validateDeletedRecord() {
     if (await getSharedStore("txtInstallMethodName")) {
       const webElm = await getWebElement("//td[normalize-space()='xx']", await getSharedStore("txtInstallMethodName"))
-
-      await expectNotToBeDisplayed(await webElm)
+      await expectNotToBeDisplayed(await webElm, await getSharedStore("txtInstallMethodName"))
     } else
       await markAPITestFailed("txtInstallMethodName not found")
   }
@@ -3068,33 +3067,37 @@ class HomePage extends BasePage {
 
     await selectBytheIndex(await $("select[name='_ctl0:body:cboInstallMethodGroup']"), 1)  /// select the first
 
-    await sendKeys(await $("#tbxLayAngle"), 90, "layAngle")
+    if (await (await $("#tbxLayAngle").isDisplayed()))
+      await sendKeys(await $("#tbxLayAngle"), 90, "layAngle")
+
     await waitAndClick(await homeLocators.cmdSave, "save button");
 
   }
 
-  async modifyNewInstallMethodName(installStr) {
+  async modifyNewInstallMethodName(prodCat, installStr) {
+
+    // select the product category
+    await selectByTxt(await homeLocators.cboViewsdd, prodCat)
 
     const installMethodOpenBtn = await getWebElement(await homeLocators.installMethodOpenBtnStr, await getSharedStore("txtInstallMethodName"))
 
     await scrollIntoViewfn(await installMethodOpenBtn)
-    await waitAndClick(await installMethodOpenBtn, "installMethod record Open Button")
+    await waitAndClick(await installMethodOpenBtn, "Install Method information Open Button")
 
-    consoleLog("3002L " + installStr)
+    //consoleLog("3002L " + installStr)
 
     if (installStr === "name") {
       const txtInstallMethodName = await getSharedStore("txtInstallMethodName") + " edt" + randomNum()
-      await sendKeysSetValue(await $("input[name='_ctl0:body:txtInstallMethodName']"), txtInstallMethodName, txtInstallMethodName)
+      await sendKeysSetValue(await $("input[name='_ctl0:body:txtInstallMethodName']"), txtInstallMethodName, "InstallMethodName textbox")
       await setSharedStore("txtInstallMethodName", txtInstallMethodName)
-
-      await waitAndClick(await homeLocators.cmdSave, "save button");
 
     } else {
       await selectBytheIndex(await $("select[name='_ctl0:body:cboInstallMethodGroup']"), 2)  /// select the second group
-
-      await sendKeys(await $("#tbxLayAngle"), 90, "layAngle")
-      await waitAndClick(await homeLocators.cmdSave, "save button");
+      if (await (await $("#tbxLayAngle").isDisplayed()))
+        await sendKeys(await $("#tbxLayAngle"), 90, "layAngle")
     }
+
+    await waitAndClick(await homeLocators.cmdSave, "save button");
   }
 
   async storeInstallMethodGridId(str = "") {

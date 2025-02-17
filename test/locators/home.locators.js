@@ -1811,6 +1811,9 @@ export default {
     get cmdSaveBtn() {
         return $("#_ctl0_body_cmdSave")
     },
+    get cboViewsdd() {
+        return $("#_ctl0_body_cboViews")
+    },
     get installMethodOpenBtnStr() {
         return ("(//td[normalize-space()='xx']/parent::tr//td/a)[1]")
     },
@@ -1819,6 +1822,9 @@ export default {
     },
     get installMethodGridTxtStr() {
         return ("(//td[normalize-space()='xx']/parent::tr//td)[12]")
+    },
+    get cboProductCategory() {
+        return $("#cboProductCategory")
     },
     get stdProductNameLbl() {
         return $("(//span[@class='EditorLabel'][normalize-space()='Product:'])[last()]/..//span[2]")
@@ -1835,7 +1841,7 @@ export default {
     get redUserMessage() {
         return $("#_ctl0_body_userMessage")
     },
-    
+
     get dc_buyerEditorLnk() {
         return $("#_ctl0_body_lnk_dc__buyer_editor")
     },

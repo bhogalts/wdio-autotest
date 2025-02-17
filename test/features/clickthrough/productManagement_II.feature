@@ -50,7 +50,7 @@ Feature: HDS Product_Management_II Test-Suite
 	# 	And Write THRESHOLD  on Sales Description textbox and Searched
 
 	# 	#THRESHOLD
-	@tc:2115 @clickthrough @productManagement @wip1
+	@tc:2115 @clickthrough @productManagement @wip
 	Scenario: PM_II_06_Verify_Global_HDS_Catalog_Search_for_Style_Name
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -61,7 +61,7 @@ Feature: HDS Product_Management_II Test-Suite
 			| keyword     |
 			| ABRANTES 12 |
 
-	@tc:2116 @clickthrough @bvt @productManagement @wip1
+	@tc:2116 @clickthrough @bvt @productManagement @wip
 	Scenario: PM_II_07_Verify_Global_HDS_Catalog_Search_for_Vendor
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -94,7 +94,7 @@ Feature: HDS Product_Management_II Test-Suite
 			| keyword  |
 			| hardwood |
 
-	@tc:2119 @clickthrough @bvt @productManagement @wip1
+	@tc:2119 @clickthrough @bvt @productManagement @wip
 	Scenario: PM_II_10_Verify_Global_HDS_Catalog_Search_for_Color_Name
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -240,7 +240,7 @@ Feature: HDS Product_Management_II Test-Suite
 			| ServiceOffering |
 			| Counter & Wall  |
 
-	@tc:2130 @clickthrough @productManagement @wip1
+	@tc:2130 @clickthrough @productManagement @wip
 	Scenario Outline: PM_II_26_Verify_Product_Management_Install_Methods_Group_Page_Delete_Button_CW
 		# Given HDS Home page is displayed
 		Given the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
@@ -250,7 +250,7 @@ Feature: HDS Product_Management_II Test-Suite
 			| ServiceOffering |
 			| Counter & Wall  |
 
-	@tc:2131 @clickthrough @productManagement @wip1
+	@tc:2131 @clickthrough @productManagement @wip
 	Scenario Outline: PM_II_27_Verify_Product_Management_Install_Methods_Group_Page_delete_Button_Flooring
 		# Given HDS Home page is displayed
 		Given the <ServiceOffering> Install Methods Group link under Product Management Menu is clicked
@@ -266,16 +266,16 @@ Feature: HDS Product_Management_II Test-Suite
 	# Change the ILG#. > First attempt - enter the same ILG# (logic should prevent it)
 	# > Second attempt - enter a new ILG#
 	# #can reverse the test order
-	@E2EP @productManagement @wip1
+	@E2EP @productManagement @wip
 	Scenario: PM_II_28_Edit_The_Product_With_The_Same_ILG_Product_No
 		Given Open the HDS only Product list using search "tan_teak"
 		When a product key, Product Line attribute is clicked an alert should appear and accepting alert, the ILG Product No value should be cleared
 		Then saving the same ILG_Product_No should throw a validation
 
-	#Install Methods - modify name and group name - grid update
+	#Install Methods - create a new install method and modify name and group name - grid update
 	#94
 	@tc:2125 @clickthrough @productManagement @regression @wip
-	Scenario: PM_II_29_Verify_When_an_Install_Method_Name_and_Group_changes_the_GRID_also_updated
+	Scenario: PM_II_29_Create_a_New_Install_Method_for_Carpet_and_Verify_When_the_Name_and_Group_Mofifies_the_GRID_is_also_Updated
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When the New button is clicked in the Install Methods list page
@@ -283,30 +283,66 @@ Feature: HDS Product_Management_II Test-Suite
 		When entered the install method attributes for the <productCategory> product category and save the record
 			| productCategory | installMethodGroup | installMethodName | laborPremium | taxCost | materialWasteFactor | layAngle |
 			| Carpet          | 2                  | installMethod     | 10           | 1       | 10                  | 45       |
-		# # | Tile Rectangle  | 1                  | installMethod 	| 10           | 1       | 10                 | 45       |
 		Then a Grid_Id is generated for the install method record
 
-		When the Open button is clicked to modify the name of this installMethod and Save the record
+		When Install Method information page is opened for the <productCategory> and name of the Install Method is modified
 		Then new Grid_Id is generated for the install method record
 
-		When the Open button is clicked to modify the group of this installMethod and Save the record
+		When Install Method information page is opened for the <productCategory> and group of the Install Method is modified
 		Then third Grid_Id is generated for the install method record
 
-		When the Open button is clicked to modify the name and group of this installMethod to original values and Save the record
-		Then original Grid_Id be assigned back to the installMethod
+		When Open button is clicked to modify name and group of the Install Method to original values and Save the record
+		Then the original Grid_Id be assigned back to the Install Method
 		Examples:
-			| productCategory | Header2 |
-			| carpet          | Value2  |
+			| productCategory |
+			| Carpet          |
 
-	@tc:2125 @clickthrough @productManagement @regression @wip1
+	@tc:2125 @clickthrough @productManagement @regression @wip
 	Scenario: PM_II_30_Delete_an_Install_Method
-		# Given Install Methods page link under Product Management Menu is clicked
-		# When the New button is clicked in the Install Methods list page
-		# Then the install Methods Editor page is loaded
-		Given the Delete button is clicked to delete installMethod and consfirm the alert to delete the record
+		Given the Delete button is clicked to delete installMethod and confirm the alert to delete the record
 		Then the deleted installmethod is not listed in the page
 
-# @tc:2125 @clickthrough @productManagement @regression @bvt
-# Scenario: PM_II_27_Close_the_Browser
-# 	Given close the browser window
+	@tc:2125 @clickthrough @productManagement @regression @wip
+	Scenario: PM_II_31_Create_a_Non_Carpet_Install_Method_and_Verify_When_the_Name_and_Group_Mofifies_the_GRID_is_also_Updated
+		# Given HDS Home page is displayed
+		Given Install Methods page link under Product Management Menu is clicked
+		When the New button is clicked in the Install Methods list page
+		Then the install Methods Editor page is loaded
+		When entered the install method attributes for the <productCategory> product category and save the record
+			| productCategory | installMethodGroup | installMethodName | laborPremium | taxCost | materialWasteFactor | layAngle |
+			| Tile Rectangle  | 2                  | installMethod     | 7            | 2       | 5                   | 45       |
+		Then a Grid_Id is generated for the install method record
+
+		When Install Method information page is opened for the <productCategory> and name of the Install Method is modified
+		Then new Grid_Id is generated for the install method record
+
+		When Install Method information page is opened for the <productCategory> and group of the Install Method is modified
+		Then third Grid_Id is generated for the install method record
+
+		Then delete the Install Method and confirm the alert to delete the record for the <productCategory>
+		Examples:
+			| productCategory |
+			| Tile Rectangle  |
+
+	@tc:2125 @clickthrough @productManagement @regression @wip1
+	Scenario: PM_II_32_Create_a_Stone_Plank_Install_Method_and_Verify_When_the_Name_and_Group_Mofifies_the_GRID_is_also_Updated
+		# Given HDS Home page is displayed
+		Given Install Methods page link under Product Management Menu is clicked
+		When the New button is clicked in the Install Methods list page
+		Then the install Methods Editor page is loaded
+		When entered the install method attributes for the <productCategory> product category and save the record
+			| productCategory | installMethodGroup | installMethodName | laborPremium | taxCost | materialWasteFactor | layAngle |
+			| Stone Plank     | 2                  | installMethod     | 5            | 2       | 8                   | 45       |
+		Then a Grid_Id is generated for the install method record
+
+		When Install Method information page is opened for the <productCategory> and name of the Install Method is modified
+		Then new Grid_Id is generated for the install method record
+
+		When Install Method information page is opened for the <productCategory> and group of the Install Method is modified
+		Then third Grid_Id is generated for the install method record
+
+		Then delete the Install Method and confirm the alert to delete the record for the <productCategory>
+		Examples:
+			| productCategory |
+			| Stone Plank     |
 
