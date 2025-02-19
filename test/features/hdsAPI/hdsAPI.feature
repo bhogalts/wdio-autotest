@@ -523,9 +523,9 @@ Feature: HDS-APIs Test Suite
         # When Open the Buyer page to validate the details
         Then validate lifestyle options alert message on the buyer page
         When Lifestyle Options Link under Buyers in Design Center is clicked
-        Then LS option details are visible on Option Selector page
+        Then Lifestyle Option details are visible on Option Selector page
         When Create Quote button is clicked in Options List page
-        Then a quote should be successfully created for Lifestyle Options
+        Then a quote should be successfully created for the Lifestyle Options
         Then 'create Quote alert message for lifestyle options' disappears on Option Selection page
 
     # # "1. Use above buyer
@@ -547,9 +547,9 @@ Feature: HDS-APIs Test Suite
         # When Open the Buyer page to validate the details
         Then validate lifestyle options alert message on the buyer page
         When Lifestyle Options Link under Buyers in Design Center is clicked
-        Then LS option details are visible on Option Selector page
+        Then Lifestyle Option details are visible on Option Selector page
         When Create Quote button is clicked in Options List page
-        Then a quote should be successfully created for Lifestyle Options
+        Then a quote should be successfully created for the Lifestyle Options
         Then 'create Quote alert message for lifestyle options' disappears on Option Selection page
 
 

@@ -91,7 +91,7 @@ Feature: HDS Buyer Reports Test Suite
 		And User navigates to the buyer's scenario options selector Page for <Service_offering> Service Offering
 		And User navigates to the Buyer report page for <Service_offering>
 		When The create quote button is clicked in the Buyer Report page for <Service_offering>
-		Then a quote should be successfully created for <Service_offering>
+		Then a quote should be successfully created for the <Service_offering>
 		Examples:
 			| Service_offering | Buyer_Name | Community_Name   |
 			| Flooring         | Spec       | Westford 3s PH 2 |
@@ -104,7 +104,7 @@ Feature: HDS Buyer Reports Test Suite
 		And User navigates to the buyer's scenario options selector Page for <Service_offering> Service Offering
 		And User navigates to the Buyer report page for <Service_offering>
 		When The create quote button is clicked in the Buyer Report page for <Service_offering>
-		Then a quote should be successfully created for <Service_offering>
+		Then a quote should be successfully created for the <Service_offering>
 		Examples:
 			| Service_offering  | Buyer_Name | Community_Name   |
 			| Lifestyle Options | Spec       | Westford 3s PH 2 |
@@ -116,7 +116,7 @@ Feature: HDS Buyer Reports Test Suite
 		And User navigates to the buyer's scenario options selector Page for <Service_offering> Service Offering
 		And User navigates to the Buyer report page for <Service_offering>
 		When The create quote button is clicked in the Buyer Report page for <Service_offering>
-		Then a quote should be successfully created for <Service_offering>
+		Then a quote should be successfully created for the <Service_offering>
 		Examples:
 			| Service_offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | Spec       | Westford 3s PH 2 |
