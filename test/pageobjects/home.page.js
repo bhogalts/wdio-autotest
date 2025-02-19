@@ -3381,18 +3381,17 @@ class HomePage extends BasePage {
     else
       await waitAndClick(await this.firstTracerDiagram1, "!st tracer diagram");
 
-
     //switchToNewWindow("/dc__floorplan_viewer.aspx?subscriberID=75&quoteid=502463&roomGraphID=152429");
     // await this.closeTracerDiagrm();
   }
 
-
-
   async closeTracerDiagrm() {
-    await pauseBrowser(5000);
+    await pauseBrowser();
     //await expectToHaveTitle('Floor Plan Diagram Tracer');
-    await closePageWindow("Floor Plan Diagram Tracer"); //switch to new window with page title
+    await closePageWindow("Floor Plan Diagram Tracer", true); //switch to new window with page title
+  
     await pauseBrowser(500);
+    await browser.newWindow(await browser.getUrl())
   }
 
   async clickingOnCurrentQuoteLinkfor(Service_Offering) {
