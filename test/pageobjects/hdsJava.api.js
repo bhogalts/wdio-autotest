@@ -775,8 +775,8 @@ class Axiosj_API {
                Authorization: await this.getauthorizeToken()
             }
          };
-         const randnum = randomNum();
-         const buyerEmailID = randnum + rows[0].buyerEmailID//"autotestan@sogetthis.com"
+         const randnum = randomNum(9999, 1000);
+         const buyerEmailID = randnum + rows[0].buyerEmailID  //"3453byr@sogetthis.com"
          const ranText = randomText();
          const lotRefNo = (await getSharedStore("lotBuilderRefNumber")) ? await getSharedStore("lotBuilderRefNumber") : rows[0].lotBuilderReferenceNumber;
 
@@ -786,10 +786,10 @@ class Axiosj_API {
             "lastName": rows[0].lastName + rows[0].userType,
             "email": buyerEmailID,
             "login": buyerEmailID,
-            "phoneNumber": "919-801-4" + randnum,
+            "phoneNumber": "909-909-" + randnum,
             "address": {
-               "streetAddress": randnum + " Sierra 2025 Road",
-               "city": "Mammoth Lakes",
+               "streetAddress": randnum + " Summer Hill",
+               "city": "Cal Lakes",
                "state": "California",
                "zipCode": "93546"
             },
