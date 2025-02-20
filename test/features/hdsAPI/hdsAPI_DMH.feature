@@ -23,8 +23,8 @@ Feature: HDS-APIs UAT-DMH Test Suite
         # Then the floorplan api returns a response status 200
         # create a lot
         Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName           |
-            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240125_337                   | SA TM-NCR CRN241009_571 |
+            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber | communityName          |
+            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | CRN240125_337                   | DMH-APIs CRN240125_337 |
         Then the lot api returns a response status 200
         # create a buyer -- basePrice is optional
         Given create a buyer on the lot and floorplan BRN with given attributes

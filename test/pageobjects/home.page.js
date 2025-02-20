@@ -3389,7 +3389,7 @@ class HomePage extends BasePage {
     await pauseBrowser();
     //await expectToHaveTitle('Floor Plan Diagram Tracer');
     await closePageWindow("Floor Plan Diagram Tracer", true); //switch to new window with page title
-  
+
     await pauseBrowser(500);
     await browser.newWindow(await browser.getUrl())
   }
@@ -3493,7 +3493,7 @@ class HomePage extends BasePage {
 
         try {
           const handles = await browser.getWindowHandles();
-          consoleLog("3451L: " + handles.length)
+          consoleLog("3496L: " + handles)
 
           if (handles.length > 1) {
             // await browser.switchWindow(handles[1]);
@@ -3507,6 +3507,9 @@ class HomePage extends BasePage {
               allureReporter.addStep("Floor Plan Diagram Image Not Loaded, Alert text: " + await browser.getAlertText(), "failed");
             }
             else {
+              consoleLog("3510L " + handles[1])
+              await browser.switchWindow(handles[1]);
+
               await waitForDisplay(await this.floorImage, "floor image")
               await closePageWindow()
               allureReporter.addStep("Floor Plan Diagram Image Loaded", "passed");
@@ -3529,6 +3532,10 @@ class HomePage extends BasePage {
         console.log("case key-------------------- " + key)
         break;
     }
+  }
+
+  async validateImageLoaded() {
+    await waitForDisplay(await homeLocators.fpImgSrc, "floor image")
   }
 
   async clickingOnRoomLink(RoomName) {

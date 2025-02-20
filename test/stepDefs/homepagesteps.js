@@ -19,20 +19,16 @@ Given(/^HDS Home page is displayed$/, async function () {
 
     await HomePage.expectPageTitle('- HDS');
 })
-
 When(/^Buyer details page with job_Id (.+) is opened$/, async function (job_Id) {
     await HomePage.openURL('dc__buyer_editor.aspx?Job__iJobID=' + job_Id)
     await HomePage.expectPageTitle("HDS (QA) - Buyer Information - HDS")
 })
-
 When(/^validate the reverse plan flag is turned (.+) for the buyer with job_Id (.+)$/, async function (reversePlanFlag, job_Id) {
     await HomePage.validateReversPlan(reversePlanFlag)
 })
-
 When(/^Manage User link under Security Menu is clicked$/, async function () {
     await HomePage.getManageUsers();
 })
-
 Then(/^Manage Users page is loaded$/, async function () {
     await HomePage.expectPageTitle('Manage Users - HDS')
 })
@@ -81,20 +77,16 @@ When(/^New Edge Type Modal displayed$/, async function () {
 Then(/^Edge Types Edit Modal displayed$/, async function () {
     await HomePage.validateEdgeTypesEditModal();
 })
-
 Then(/^Close (.+) Modal$/, async function (modal) {
     await HomePage.CloseTheModal(modal);
 })
-
 Then(/^Close (.+) modal pop-up$/, async function (modal) {
     await HomePage.CloseModalWindow(modal);
 })
-
 Then(/^Close (.+) window$/, async function (page) {
     // console.log('modal ----------- ' + page)
     await HomePage.closeTheWindow(page);
 })
-
 When(/^the Edge type Disable button is clicked$/, async function () {
     await HomePage.clickDisableEdgeTypesButton();
 });
@@ -132,11 +124,9 @@ When(/^the Edit button is clicked in the site-level Logo Management page$/, asyn
 When(/^the Edit Builders button is clicked in the site-level Logo Management page$/, async function () {
     await HomePage.clickingONEditBuildersButtonInLogoManagement();
 })
-
 When(/^the Delete button is clicked in the site-level Logo Management page$/, async function () {
     await HomePage.clickDeleteLogoButtonInLogoManagement();
 })
-
 Then(/^the modal for creating new Area type is displayed in the site-level Area Type page$/, async function () {
     await HomePage.validateAddDefaultAreaPopUpIsDisplayed();
 })
@@ -197,7 +187,6 @@ When(/^the Delete button is clicked for a randomly selected Takeoff in the site-
 Then(/^the Modal for deleteing a take off is displayed in the site-level Assign Take Offs list page$/, async function () {
     await HomePage.validateDeleteModalAT();
 })
-
 When(/^the Disable button is clicked for a randomly selected Takeoff in the site-level Assign Take Offs list page$/, async function () {
     await HomePage.clickingOnDisableButtonAssignTakeOffs();
 })
@@ -231,7 +220,6 @@ When(/^the Edit button is clicked for a randomly selected Pattern in the site-le
 When(/^the Disable button is clicked for a randomly selected Pattern in the site-level Patterns list page$/, async function () {
     await HomePage.clickingOnDisableBtnInPatterns()
 })
-
 Then(/^the pattern editor Modal is displayed in the site-level patterns list page$/, async function () {
     await HomePage.validateEditPatternModalIsDisplayed();
 })
@@ -244,18 +232,15 @@ Then(/^the Copy Pattern Modal is displayed in the site-level patterns list page$
 Given(/^the (.+) is clicked for a randomly selected Pattern in the Patterns list page$/, async function (button) {
     await HomePage.clickingOnButtonsInPatterns(button);
 })
-
 When(/^the hide link is clicked in the modal displayed in the site-level (.+) page$/, async function (pattern) {
     await HomePage.clickingOnHideLinkInPatternModal(pattern);
 })
 When(/^the hide link is clicked in the (.+) modal$/, async function (pattern) {
     await HomePage.clickingOnHideLinkInPatternModal(pattern);
 })
-
 Then(/^the pattern image is not displayed in (.+) modal$/, async function (pattern) {
     await HomePage.validatePatternImgIsNotDisplayed(pattern);
 })
-
 When(/^the show link is clicked in the (.+) modal$/, async function (pattern) {
     await HomePage.clickingOnShowLinkInPatternModal(pattern);
 })
@@ -265,11 +250,9 @@ When(/^the show link is clicked in the modal displayed in the site-level (.+) pa
 Then(/^the pattern image is displayed in (.+) modal$/, async function (pattern) {
     await HomePage.validatePatternImgIsDisplayed(pattern);
 })
-
 Then(/^close (.+) Modal with click$/, async function (button) {
     await HomePage.closeModal(button);
 })
-
 When(/^the image is clicked in the Pattern Editor modal$/, async function () {
     await HomePage.clickingOnPatternUpdateImg();
 })
@@ -295,7 +278,6 @@ When(/^the 'Tracer' button is clicked for a randomly selected Pattern in the sit
 Then(/^A new window for editing CW Pattern tracer is opened from the Site-Admin Patterns page$/, async function () {
     await HomePage.validateNewWindowForEditingCWPatternTracerIsOpened();
 })
-
 When(/^Category Service Offering Next Page button is clicked the page count increases$/, async function () {
     await HomePage.clickNextPageButton()
 });
@@ -352,7 +334,6 @@ Then(/^Subscriber Settings page is loaded$/, async function () {
 //When(/^drop down install for (.+) clicked$/, async function(Service_Offering){
 //await HomePage.clickingOnSubscriberSettingsPageTab2(Service_Offering);
 //})
-
 When(/^the Global Settings Tab is clicked - (.+)$/, async function (service) {
     await HomePage.clicikingSubscriberSettingsGlobal(service);
 })
@@ -365,11 +346,9 @@ When(/^ERP New button clicked$/, async function () {
 When(/^the Modal search clicked and results are shown in the modal$/, async function () {
     await HomePage.clicikingERPModalSearchButton();
 })
-
 Then(/^ERP Modal is closed$/, async function () {
     await HomePage.closeERPSearchModal();
 })
-
 When(/^each ERP Branch Available Lists Displayed$/, async function () {
     await HomePage.valiadteAvailableBranches();
 })
@@ -398,14 +377,12 @@ When(/^Pattern Availability page link under Administration Menu is clicked$/, as
 Then(/^Pattern Availability page is loaded$/, async function () {
     await HomePage.expectPageTitle('Pattern Availability - HDS');
 })
-
 Then(/^Expand All button is clicked pattren images appear for every block$/, async function () {
     await HomePage.clickPattrenAvailabilityExpandAllBtn();
 })
 Then(/^Collapse All button is clicked pattren images disappear for every block$/, async function () {
     await HomePage.clickPattrenAvailabilityCollapseAllBtn();
 })
-
 When(/^Flooring Groups page link under Administration Menu is clicked$/, async function () {
     await HomePage.clickingOnFlooringGroups();
 })
@@ -434,7 +411,6 @@ Then(/^Diagram Colors page is loaded$/, async function () {
     await HomePage.expectPageTitle('Diagram Color Preferences - HDS');
     await HomePage.letLoadingDisappear()
 })
-
 When(/^About page link under Administration Menu is clicked$/, async function () {
     await HomePage.clickingOnAboutLink();
 })
@@ -451,11 +427,9 @@ Then(/^(.+) Design Extras page is loaded$/, async function (service) {
 When(/^Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page$/, async function () {
     await HomePage.clickingOnOpenButtonInCounterWallDesignExtras();
 })
-
 When(/^Open button is clicked for a randomly selected design Extra in (.+) Design Extras list page$/, async function (service) {
     await HomePage.clickingOnOpenButtonInCounterWallDesignExtras();
 })
-
 When(/^Space tree for the subscriber is clicked to expand to next level$/, async function () {
     const level2Div = false
     await HomePage.clickExpandSpaceTree(level2Div);
@@ -464,23 +438,19 @@ When(/^Space tree for the subscriber is clicked to expand to next level in (.+) 
     const level2Div = false
     await HomePage.clickExpandSpaceTree(level2Div);
 })
-
 Then(/^Space tree for next level is clicked to expand in (.+) Design Extras list page$/, async function (service) {
     await HomePage.clickExpandSpaceTree();
     await pauseBrowser(1000);
     await HomePage.clickCollapseSpaceTree();
 })
-
 Then(/^Space tree for next level is clicked to expand$/, async function () {
     await HomePage.clickExpandSpaceTree();
     await pauseBrowser(1000);
     await HomePage.clickCollapseSpaceTree();
 })
-
 Then(/^the design extra editor panel is displayed in the (.+) design extra page$/, async function (service) {
     await HomePage.valiadteDesignExtrasEditorPanelIsDisplayed();
 })
-
 When(/^the New button is clicked in the subscriber Design Extra list page for (.+)$/, async function (service) {
     await HomePage.clickingOnNewButtonInDECounterWall();
 })
@@ -488,19 +458,15 @@ When(/^the New button is clicked in the subscriber Design Extra list page for (.
 // When(/^the New button is clicked in the subscriber Design Extra list page$/, async function () {
 //     await HomePage.clickingOnNewButtonInDECounterWall();
 // })
-
 When(/^editor page for (.+) Design Extra are Saved with given attributes$/, async function (serviceOffering, dt) {
     await HomePage.createNewDesignExtra(serviceOffering, dt);
 })
-
 When(/^the Delete button is clicked for (.+) Design Extra from the list$/, async function (serviceOffering) {
     await HomePage.clickDeleteButtonInDECounterWall(serviceOffering)
 })
-
 Then(/^the deleted Design Extra is not displayed in the (.+) list$/, async (serviceOffering) => {
     await HomePage.expectDENotDisplayed(serviceOffering)
 })
-
 When(/^the product search button is clicked in the design Extra page$/, async function () {
 
 })
@@ -535,11 +501,9 @@ When(/^the Go button is clicked in the complete quote buyer page$/, async functi
 Then(/^Complete Quotes list for the Quotes displayed$/, async function () {
     await HomePage.validateCompleteQuoteIsDisplayed();
 })
-
 Then(/^click first View button in Complete Quotes list for westford 3s community$/, async function () {
     await HomePage.clickOnViewButton()
 })
-
 Then(/^Complete Quote\/Buyers page is loaded$/, async function () {
     await HomePage.expectPageTitle('Complete Quotes or Buyers - HDS');
 })
@@ -552,7 +516,6 @@ Then(/^Set Cut Off Dates page is loaded$/, async function () {
 When(/^Commission Forms page link under Accounting Menu is clicked$/, async function () {
     await HomePage.clickingOnCommissionForms();
 })
-
 Then(/^the Commission Forms list page under Accounting menu is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Commission Forms - HDS')
 })
@@ -634,7 +597,6 @@ Then(/^clicking on the Back button opens Details tab$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Product Editor - HDS');
     //await HomePage.letLoadingDisappear()
 })
-
 When(/^the 'Any Open Buyer Scenarios' link is clicked in the Details tab in Product Editor page$/, async function () {
     await HomePage.clickingOnAnyOpenBuyerScenariosInDetailsTab();
 })
@@ -749,25 +711,20 @@ When(/^the Open button for the first Install method is clicked in the Install me
 Then(/^the install Methods Editor page is loaded$/, async function () {
     await HomePage.expectPageTitle('Install Method Editor - HDS');
 })
-
 Then(/^(.+) Grid_Id is generated for the install method record$/, async function (str) {
     await HomePage.storeInstallMethodGridId(str)
     await HomePage.validateNewInstallMethodGrid()
 })
-
 Then(/^the original Grid_Id be assigned back to the Install Method$/, async function () {
     await HomePage.storeInstallMethodGridId()
     await HomePage.validateOrgInstallMethodGrid()
 })
-
 Then(/^close the browser window$/, async function () {
     await HomePage.closeTheBrowser()
 })
-
 When(/^the deleted installmethod is not listed in the page$/, async function () {
     await HomePage.validateDeletedRecord();
 })
-
 When(/^the New button is clicked in the Install Methods list page$/, async function () {
     await HomePage.clickingOnNewButtonInInstallMethods();
 })
@@ -777,7 +734,6 @@ When(/^entered the install method attributes for the (.+) product category and s
 // When(/^the Open button is clicked to modify the (.+) of this installMethod and Save the record$/, async function (installStr) {
 //     await HomePage.modifyNewInstallMethodName(installStr);
 // })
-
 When(/^Install Method information page is opened for the (.+) and (.+) of the Install Method is modified/, async function (cat, installStr) {
     await HomePage.modifyNewInstallMethodName(cat, installStr);
 })
@@ -787,7 +743,6 @@ When(/^Install Method information page is opened for the (.+) and (.+) of the In
 When(/^Open button is clicked to modify name and group of the Install Method to original values and Save the record$/, async function () {
     await HomePage.modifyNewInstallMethodNameOriginal();
 })
-
 When(/^the Delete button is clicked to delete installMethod and confirm the alert to delete the record$/, async function () {
     await HomePage.deleteInstallMethod();
 })
@@ -795,7 +750,6 @@ Then(/^delete the Install Method and confirm the alert to delete the record for 
     await HomePage.deleteInstallMethod(prdCat);
     await HomePage.validateDeletedRecord();
 })
-
 When(/^the View button is clicked in the Install Method Editor page$/, async function () {
     await HomePage.clickingOnViewButtonInInstallmethodsEDitorPage();
 })
@@ -873,52 +827,40 @@ When(/^Buyers page link under Design Center Menu is clicked$/, async function ()
 When(/^Buyers page link under Design Center Menu is clicked to (.+)$/, async function (service) {
     await HomePage.clickingOnBuyersDC(service);
 })
-
 When(/^the buyer is searched using (.+)$/, async function (byrName) {
     await HomePage.searchBuyer(byrName.replace(/['"]+/g, ''));
 })
-
 When(/^search the buyer using (.+) community dropdown list$/, async function (comStr) {
     await HomePage.selectCommunity(comStr.replace(/['"]+/g, ''));
 })
-
 When(/^search the buyer using (.+) community$/, async function (comStr) {
     await HomePage.selectCommunityText(comStr.replace(/['"]+/g, ''));
 })
-
 When(/^Open the Buyer page to validate the details$/, async function () {
     await HomePage.openBuyer();
 })
-
 Then(/^validate buyer type on the buyer details page$/, async function () {
     await HomePage.validateBuyerType();
 })
-
 Then(/^validate lifestyle options alert message on the buyer page$/, async function () {
     await HomePage.openBuyerPage();
 })
-
 When(/^Open the Buyer details page and floorplan BRN$/, async function () {
     await HomePage.openBuyer();
     await HomePage.validateFP_BRN()
 })
-
 When(/^Lifestyle Options Link under Buyers in Design Center is clicked$/, async function () {
     await HomePage.clickifestyleOptionsLinkBuyer();
 })
-
 When(/^Create Quote button is clicked in Options List page$/, async function () {
     await HomePage.clickLSOCreateQuoteBtn();
 })
-
 Then(/^'create Quote alert message for lifestyle options' disappears on Option Selection page$/, async function () {
     await HomePage.validateLSQuoteMessageDisaapeared();
 })
-
 Then(/^Lifestyle Option details are visible on Option Selector page$/, async function () {
     await HomePage.validateLSO_details();
 })
-
 Then(/^click on Print Preliminary Quote button$/, async function () {
     await HomePage.clickPrintPreliminaryQuoteBtn()
 })
@@ -1004,7 +946,6 @@ When(/^The active (.+) design scenario is opened$/, async function (Service_Offe
         await HomePage.clickOpenButtonCWService_OfferingDS();
 
 })
-
 When(/^user clicks on the Selections link under the Flooring link in the Design Center Menu$/, async function () {
     await HomePage.clickingOnSelectionsFl_DC();
 })
@@ -1020,12 +961,11 @@ When(/^the Print preliminary Quote button in the design scenario or option selec
 When(/^the Calculator Breakdown Report button is clicked in the Buyer's flooring selector page for Flooring$/, async function () {
     await HomePage.clickingOnCalculatorBreakdownReportButtonForFlooring();
 })
-
 When(/^the link for the first diagram listed is clicked in the Buyer's flooring selector page$/, async function () {
     await HomePage.clickingOnFirstTracerDiagramForBuyers();
 })
 
-Then(/^A new window for displaying tracer diagram selected from Buyer's flooring selector page: (.+) is loaded$/, async function (Page_Title) {
+Then(/^a new window with page title (.+) to display tracer diagrams is loaded$/, async function (Page_Title) {
     await HomePage.validatePageTitle(Page_Title)
 })
 When(/^the link for the room named (.+) is clicked in the Flooring Selector page$/, async function (RoomName) {
@@ -1043,7 +983,6 @@ When(/^the (.+) tab is clicked in the flooring room editor page$/, async functio
 Then(/^the panel for the (.+) is displayed in the flooring room editor page$/, async function (Tab) {
     await HomePage.validatePanelForTabIsDisplayed(Tab);
 })
-
 When(/^the Add New Item button is clicked in the Additional Items tab of the flooring room editor page$/, async function () {
     await HomePage.clickingOnAddNewItemBtn();
 })
@@ -1147,7 +1086,6 @@ When(/^the Change layout button is clicked in the CW design scenario details pag
 Then(/^the layout selection modal is displayed in the CW scenario details page$/, async function () {
     await HomePage.validateChangeLayoutModalIsDisplayed();
 })
-
 When(/^the Select Grout button is clicked in the CW design scenario details page$/, async function () {
     await HomePage.clickingOnSelectGroutBtn();
 })
@@ -1190,15 +1128,12 @@ When(/^Communities page link under Community Management Menu is clicked$/, async
 When(/^User opens community named (.+)$/, async function (community_Name) {
     await HomePage.setValueToCommunitiesSearchBox(community_Name);
 })
-
 When(/^open button is clicked for community named (.+)$/, async function (community_Name) {
     await HomePage.communitiesSearchBox(community_Name);
 })
-
 When(/^User search and opens a community named (.+)$/, async function (Community_Name) {
     await HomePage.searchAndOpenCommunity(Community_Name);
 })
-
 Then(/^Community info page is loaded$/, async function () {
     await HomePage.expectPageTitle('Community Editor - HDS');
 })
@@ -1285,39 +1220,31 @@ When(/^User clicks Copy button to open dm__floorplan_copy page and to copy the f
     await HomePage.clickOnFloorplansCopyBtn();
     await HomePage.expectPageTitle('Floor Plan Copy');
 })
-
 When(/^Copy button is clicked and accept the Alert to submit the page$/, async function () {
     await HomePage.clickOnFloorplansCopyBtn();
     await HomePage.expectPageTitle('Floor Plan');
 })
-
 When(/^User selects (.+) from the dropdown to copy floorplan without checking the Include Counter & Wall$/, async function (planeName) {
     await HomePage.selectFloorplanToCopy(planeName);
 })
-
 When(/^Edit button is clicked to open Plan Information page$/, async function () {
     await HomePage.clickEditFloorplanBtn();
 })
-
 When(/^User clicks on Structure link under Counter & Wall button in Floor Plans page$/, async function () {
     await HomePage.clickOnCWStructureLink();
 })
-
 When(/^User clicks Copy Structure-Details button in CW Structure Editor page to copy floorplan (.+)$/, async function (planeName) {
     await HomePage.clickOnCopyStructureBtn();
     await HomePage.expectPageTitle('Floor Plan Copy');
     await HomePage.selectFloorplanToCopy(planeName)
     await HomePage.expectPageTitle('Floorplan Structure Editor');
 })
-
 When(/^User clicks on Delete button to delete the floorplan$/, async function () {
     await HomePage.clickOnDeleteBtn();
 })
-
 When(/^User selects (.+) from the dropdown to copy floorplan with the Include Counter & Wall checked$/, async function (planeName) {
     await HomePage.selectFloorplanToCopy(planeName, true);
 })
-
 Then(/^Community Floor Plans list page is loaded$/, async function () {
     //  await HomePage.expectPageTitle('Floor Plans - HDS');
     await HomePage.expectPageTitle('Floor Plans - HDS')
@@ -1359,7 +1286,6 @@ Then(/^click the Homesite edit button to validate lot details$/, async function 
     await HomePage.clickHomesiteEditButton();
     await HomePage.validateHomesitePageDetails();
 })
-
 When(/^the Edit button for the first homesite listed in the commmunity Homesite setup page is clicked$/, async function () {
     await HomePage.clickingOnEditButtonInHomesiteSetupPageCM();
 })
@@ -1367,7 +1293,6 @@ Then(/^the Community Homesite Editor page is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Homesite Information - HDS');
     await HomePage.unsavedAlert();
 })
-
 When(/^the New button is clicked in the commmunity Homesite setup page$/, async function () {
     await HomePage.clickingOnNewBtnInHomesiteSetupCM();
 })
@@ -1497,42 +1422,33 @@ When(/^the 'Structure' option in the Counter & Wall dropdown of the first floorp
 Then(/^the community Counter and Wall structure page for the floor plan is loaded$/, async function () {
     await HomePage.expectPageTitle('Floorplan Structure Editor - HDS')
 })
-
 Given(/^Expand All Rooms button is clicked in the community CW structure page$/, async function () {
     await HomePage.clickingOnExpandAllRoomsBtn();
 })
 Given(/^clicked Kitchen room expand button in the community CW structure page$/, async function () {
     await HomePage.clickOnKitchenRoomExpandBtn();
 })
-
 Given(/^expand button is clicked for bath room in the community CW structure page$/, async function () {
     await HomePage.clickOnBathRoomExpandBtn();
 })
-
 When(/^expand button is clicked for Entry room in the community CW structure page$/, async function () {
     await HomePage.clickOnRoomExpandBtn();
 })
-
 When(/^expand button is clicked for Entry Room in the community CW Details page$/, async function () {
     await HomePage.clickOnFirstRoomExpandBtn();
 })
-
 When(/^room description is modified with some dummy text$/, async function () {
     await HomePage.editRoomDesc();
 })
-
 When(/^Allowance value is modified for the room$/, async function () {
     await HomePage.editRoomAllowance();
 })
-
 Then(/^click on Save-All button to save the data and a success message appears successfully$/, async function () {
     await HomePage.cmdSaveSuccess();
 })
-
 Then(/^the success message appears and the data is successfully saved$/, async function () {
     await HomePage.cmdSaveSuccess();
 })
-
 When(/^the copy button for the area displayed is clicked in the community CW structure page$/, async function () {
     await HomePage.clickingOnCopyBtnAreaInCWStructre();
 })
@@ -1573,11 +1489,9 @@ When(/^the collapse All button is clicked in the CW community details page$/, as
 Then(/^all the rooms in the CW community details page are collapsed$/, async function () {
     await HomePage.validateAllTheRoomsAreCollapsedDetails();
 })
-
 Then(/^Floorplan Number and Name are edited and page is saved$/, async function () {
     await HomePage.editFloorPlanNo();
 })
-
 When(/^the View Options button is clicked in the community LSO (.+) page$/, async function (link) {
     await HomePage.clickingOnViewOptionsBtnInLSOPage(link);
 })
@@ -1587,34 +1501,27 @@ Then(/^the options table is displayed in the community LSO (.+) page$/, async fu
 When(/^the history button in the community product setup product editor page is clicked$/, async function () {
     await HomePage.clickingOnHistoryBtnProductSetupProductEditorPage();
 })
-
 Then(/^the history modal for the selected Product of the community product setup is loaded$/, async function () {
     await HomePage.validateHistoryModalProductSetupPage();
 })
-
 Then(/^the Report Viewer is successfully generated$/, async function () {
     await buyersReportsPage.validateReportViewer();
 })
-
 Then(/^validate the updated amount for the flooring design scenario$/, async function () {
     await HomePage.clickFlooringDesignScenario()
     await HomePage.validateDesignSceAmt();
 })
-
 Then(/^validate the updated amount for the CW design scenario$/, async function () {
     await HomePage.clickCWScenarioLink()
     await HomePage.validateCWDesignSceAmt();
 })
-
 Then(/^validate the room details for the flooring design scenario$/, async function () {
     await HomePage.clickOpenButtonforActive()
     await HomePage.expectPageTitle("Flooring Selector - HDS")
 })
-
 Then(/^get the current upgrade cost for the CW Design Scenario$/, async function () {
     await HomePage.clickOpenButtonforActive()
 })
-
 When(/^the misc material cost of the product (.+) on Product Editor page is modified and Saved$/, async function (product) {
     await HomePage.clickingOnProductsList();
     await HomePage.searchProduct(product)
@@ -1623,7 +1530,6 @@ When(/^the misc material cost of the product (.+) on Product Editor page is modi
 
     await HomePage.modifyProductMiscPrice()
 })
-
 Given(/^validate the recalculated cost of the cw design scenario with JobId (.+)$/, async function (buyerId) {
     // click on buyers link in DC
     await HomePage.clickingOnBuyersDC();
@@ -1635,3 +1541,9 @@ Then(/^delete the newly created floorplan$/, async function () {
     await HomePage.deleteCopyFloorplan()
 })
 
+Given(/^Open the hds DC__external_viewer page for a CW Scenario$/, async function () {
+    await HomePage.openURL("https://hds.interiorlogicgroup.com/dc__external_cw_viewer.aspx?ScenarioID=97912&AreaIDs=100794,100795,100796,100797,100798,100799,100800,100801,100802,100803,100804&ui=on")
+})
+Then(/^validate the images are dispalyed correctly$/, async function () {
+    await HomePage.validateImageLoaded()
+})

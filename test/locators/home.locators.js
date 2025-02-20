@@ -1860,6 +1860,9 @@ export default {
     get hypCWSelections() {
         return $("#hypCWSelections")
     },
+    get fpImgSrc() {
+        return $("(//img[@class='output-image'][contains(@src,'data:image/png;base64')])[1]")
+    },
     //  , get cw_tab() {
     //     return $("asdas")
     // },

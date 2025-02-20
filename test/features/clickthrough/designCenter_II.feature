@@ -8,7 +8,7 @@ Feature: HDS Design_Center_II Test-Suite
 
 	# # Buyers - Open - CW - Open
 	# # Buyers - Open - Flooring - Open
-	@tc:2163 @clickthrough @bvt @designCenter @wip1
+	@tc:2163 @clickthrough @bvt @designCenter @wip
 	Scenario Outline: DC_II_17_Verify_DC_ServiceOffering(2)_Open_a_Design_Scenario
 		Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked to <Service_Offering>
@@ -185,8 +185,8 @@ Feature: HDS Design_Center_II Test-Suite
 	# 	| Service_Offering | Buyer_Status | Community_Name   |
 	# 	| Counter          | Pending  | Westford 3s PH 2 |
 
-	@tc:2153 @clickthrough @bvt @designCenter
-	Scenario Outline: DC_II_28_Verify_DC_Buyers_Flooring_Open_TracerDiagram_link
+	@tc:2153 @clickthrough @bvt @designCenter @wip1
+	Scenario Outline: DC_II_28_Verify_DC_Buyers_Flooring_Open_Diagram_Tracer_link
 		# Given HDS Home page is displayed
 		Given Buyers page link under Design Center Menu is clicked
 		When a buyer with the given attributes is opened, Name: <Community_Name> and Status: <Buyer_Status>
@@ -194,11 +194,13 @@ Feature: HDS Design_Center_II Test-Suite
 		#And The active Flooring design scenario is opened if Svc Offering is Flooring or CW
 		And The active Flooring design scenario is opened
 		And the link for the first diagram listed is clicked in the Buyer's flooring selector page
-		Then A new window for displaying tracer diagram selected from Buyer's flooring selector page: <Page_Title> is loaded
+		Then a new window with page title <Page_Title> to display tracer diagrams is loaded
 		#	And Close <Page_Title> window
 		Examples:
 			| Service_Offering | Buyer_Status | Community_Name   | Page_Title                |
 			| Flooring         | Pending      | Westford 3s PH 2 | Floor Plan Diagram Tracer |
+
+	
 
 
 
