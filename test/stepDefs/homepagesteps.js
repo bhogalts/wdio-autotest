@@ -6,6 +6,7 @@ import HomePage from "../pageObjects/home.page.js";
 import quotePage from '../pageObjects/quote.page.js'
 import data from "../utility/appData.js";
 const envUrl = new data().getUrl();
+const getExtViewerURL = new data().getExtViewerURL();
 
 Then(/^The appropriate settings pertaining to the (.+) should be validated$/, async function (subscriber) {
     //console.log("subscriber is" + subscriber)
@@ -1540,10 +1541,47 @@ Given(/^validate the recalculated cost of the cw design scenario with JobId (.+)
 Then(/^delete the newly created floorplan$/, async function () {
     await HomePage.deleteCopyFloorplan()
 })
+Given(/^open the DC__external_viewer page for a CW Scenario$/, async function () {
+    await HomePage.openURL(getExtViewerURL.dc_ext_cw_viewer_url)
+    await HomePage.expectPageTitle("CW Diagram External Viewer")
+})
+Given(/^open the DC__external_viewer page for a CW Scenario with column display and image size$/, async function () {
+    await HomePage.openURL(getExtViewerURL.dc_ext_cw_viewer_column_display_url)
+    await HomePage.expectPageTitle("CW Diagram External Viewer")
+})
+Given(/^open the DC__external_floorplan_viewer page for a flooring scenario$/, async function () {
+    await HomePage.openURL(getExtViewerURL.dc_ext_fp_viewer_url)
+    await HomePage.expectPageTitle("Floor Plan Diagram Tracer")
+})
+Given(/^open the DC__external_floorplan_viewer page for a Flooring Scenario having anchors$/, async function () {
+    await HomePage.openURL(getExtViewerURL.dc_ext_fp_viewer_url)
+    await HomePage.expectPageTitle("Floor Plan Diagram Tracer")
+})
+Given(/open the DC__external_floorplan_multi_viewer page for a Flooring Scenario$/, async function () {
+    await HomePage.openURL(getExtViewerURL.dc_ext_fp_multi_viewer_url)
+    await pauseBrowser(20000)
+    await HomePage.expectPageTitle("Floor Plan Diagram Multi Viewer")
+})
+Then(/^validate the image dispalyed correctly in (.+) page$/, async function (title) {
+    const isImgCntReqd = false
+    await HomePage.validateImageLoaded(title, isImgCntReqd)
+})
+Then(/^validate the images dispalyed correctly in (.+) page$/, async function (title) {
+    await HomePage.validateImageLoaded(title)
+})
 
-Given(/^Open the hds DC__external_viewer page for a CW Scenario$/, async function () {
-    await HomePage.openURL("https://hds.interiorlogicgroup.com/dc__external_cw_viewer.aspx?ScenarioID=97912&AreaIDs=100794,100795,100796,100797,100798,100799,100800,100801,100802,100803,100804&ui=on")
+Then(/^validate the image dispalyed correctly in (.+) page having anchors$/, async function (title) {
+    const isImgCntReqd = false
+    await HomePage.validateImageLoaded(title, isImgCntReqd)
 })
-Then(/^validate the images are dispalyed correctly$/, async function () {
-    await HomePage.validateImageLoaded()
+Then(/^validate the images dispalyed correctly in (.+) page with display anchors$/, async function (title) {
+    await HomePage.validateImageLoaded(title)
 })
+
+
+// Then(/^validate the image dispalyed correctly in Floor Plan Diagram Tracer page$/, async function () {
+//     await HomePage.validateImageLoaded()
+// })
+// Then(/^validate the image dispalyed correctly in Floor Plan Diagram Tracer page having anchors$/, async function () {
+//     await HomePage.validateImageLoaded()
+// })

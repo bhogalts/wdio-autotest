@@ -1544,10 +1544,14 @@ export default {
     get PDFEmbedPlayer() {
         return $('body > embed')
     },
-
-    /// createNewProduct
     get searchingloading() {
         return $(`.search-loading`)
+    },
+    get loadingData() {
+        return $(`#LoadingData`)
+    },
+    get loadingDataCnt() {
+        return $$(`#LoadingData`)
     },
     get loadingProducts() {
         return $(`//span[contains(@data-bind,'Loading()')]`)
@@ -1863,6 +1867,9 @@ export default {
     get fpImgSrc() {
         return $("(//img[@class='output-image'][contains(@src,'data:image/png;base64')])[1]")
     },
+    get fpImgSrcArr() {
+        return $$("//img[@class='output-image'][contains(@src,'data:image/png;base64')]")
+    }
     //  , get cw_tab() {
     //     return $("asdas")
     // },

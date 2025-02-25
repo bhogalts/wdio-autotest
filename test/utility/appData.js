@@ -12,7 +12,7 @@ export default class appData {
     }
 
     getEnv() {
-        consoleLog("15L ENV: " + process.env.ENV)
+        consoleLog("process ENV: " + process.env.ENV)
 
         if (process.env.ENV)
             return process.env.ENV.trim()
@@ -23,12 +23,12 @@ export default class appData {
 
             // return process.env.ENV = "UAT" // TollBros integration
 
-            //return process.env.ENV = "HDSAPIQA" // QAMAINT
+            // return process.env.ENV = "HDSAPIQA" // QAMAINT
 
             //return process.env.ENV = "HDSJAVAV2DEV"  // v2 JAVA
             // return process.env.ENV = "HDSJAVAUAT"
             // return process.env.ENV = "HDSJAVADEV" // v1 java
-        return process.env.ENV = "DMH"
+            return process.env.ENV = "DMH"
 
     }
 
@@ -160,6 +160,15 @@ export default class appData {
         return { username, password }
     }
 
+    getExtViewerURL() {
+        return {
+            "dc_ext_cw_viewer_url": "https://hds.interiorlogicgroup.com/dc__external_cw_viewer.aspx?ScenarioID=97912&AreaIDs=100794,100795,100796,100797,100798,100799,100800,100801,100802,100803,100804&ui=on",
+            "dc_ext_fp_viewer_url": "https://hds.interiorlogicgroup.com/dc__external_floorplan_viewer.aspx?subscriberID=53&fdsid=421265&roomGraphID=188556&signature=on&buyer=on",
+            "dc_ext_fp_viewer_with_anchors_url": "https://hds.interiorlogicgroup.com/dc__external_floorplan_viewer.aspx?subscriberID=53&fdsid=421265&roomGraphID=188556&roomgrid=927417",
+            "dc_ext_fp_multi_viewer_url": "https://hds.interiorlogicgroup.com/dc__external_floorplan_multi_viewer.aspx?SubscriberID=110&FloorPlanIDs=40426,40431,40441,40449,40443,40446,40448,40444,40440,40445,40442,40447&reversed=0&ui=on",
+            "dc_ext_cw_viewer_column_display_url": "https://hds.interiorlogicgroup.com/dc__external_cw_viewer.aspx?ScenarioID=95849&AreaIDs=92650,92652,92593&&scale=80&text=100&headline=100&colmax=4&columns=3&ui=on",
+        }
+    }
     getComment2k() {
         return ` 2048 aLorem ipsum odor amet, consectetuer adipiscing elit. Suscipit commodo luctus suscipit potenti pulvinar vehicula. Mus pharetra fringilla sagittis; placerat fringilla metus natoque. Penatibus rutrum venenatis arcu quam egestas blandit. Phasellus elementum auctor velit faucibus imperdiet ante molestie varius. Gravida condimentum faucibus platea aptent eu.
 

@@ -1122,9 +1122,10 @@ class Axiosj_API {
          }
       }
       catch (error) {
-         consoleError(url + " res: " + stringify(error.response))
-         consoleError(url + " res.msg: " + JSON.stringify(error.response.data))
-
+         if (error.response) {
+            consoleError(url + " res: " + stringify(error.response))
+            consoleError(url + " res.msg: " + JSON.stringify(error.response.data))
+         }
          throw new Error(stringify(error))
       }
    }
@@ -1150,9 +1151,10 @@ class Axiosj_API {
       }
 
       catch (error) {
+         if (error.response) {
          consoleError(url + " res: " + stringify(error.response))
          consoleError(url + " res.msg: " + JSON.stringify(error.response.data))
-
+         }
          throw new Error(stringify(error))
       }
    }

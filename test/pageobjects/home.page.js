@@ -68,7 +68,8 @@ import {
   closeBrowser,
   doubleClickOnElement,
   consoleError,
-  handleAlert
+  handleAlert,
+  expectToBeGreaterThanZero
 
 } from "../helpers/customCommands.js";
 
@@ -3534,14 +3535,35 @@ class HomePage extends BasePage {
     }
   }
 
-  async validateImageLoaded() {
-    await waitForDisplay(await homeLocators.fpImgSrc, "floor image")
+  async validateImageLoaded(pageTitle, isImgCount = true) {
+    await pauseBrowser(12000)
+
+    if (await (await homeLocators.loadingData).isDisplayed({ timeout: 4000 })) {
+      consoleLog("3542L:" + (await homeLocators.loadingDataCnt).length)
+      await waitForDisappear(await homeLocators.loadingData, "Loading Data")
+    }
+    let imgCount = 0;
+    // print all image sources
+    for await (const img of await homeLocators.fpImgSrcArr) {
+      // console.log(await img.getAttribute('src'))
+      imgCount = imgCount + 1;
+    }
+    consoleLog("img-count " + imgCount)
+
+    await expectToBeDisplayed(await homeLocators.fpImgSrc, pageTitle + " image")
+
+    if (isImgCount) {
+      const imgcount = (await homeLocators.fpImgSrcArr).length
+
+      await expectToBeGreaterThanZero(await imgcount, "floorplan image-count " + imgCount)
+    }
+
   }
 
-  async clickingOnRoomLink(RoomName) {
-    if (RoomName == "Whole House Carpet") {
+  async clickingOnRoomLink(roomName) {
+    if (roomName == "Whole House Carpet") {
       await waitAndClick(await this.wholeHouseCarpet, "whole house carpet");
-    } else if (RoomName == "diningroom") {
+    } else if (roomName == "diningroom") {
       await waitAndClick(await this.diningroomLink, "dining room Link");
     }
   }
@@ -5302,6 +5324,7 @@ class HomePage extends BasePage {
 
   async expectPageTitle(title) {
     /// HDS (QA) - Product List - HDS
+
     if (await (await homeLocators.LoadingGif).isDisplayed())
       await waitForDisappear(await homeLocators.LoadingGif)
 
