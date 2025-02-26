@@ -3887,7 +3887,7 @@ class HomePage extends BasePage {
   async setValueToCommunitiesSearchBox(communityName = "Westford 3s PH 2") {
 
     /// temp only to validate the test
-    //await setSharedStore("commTitleSmall", "3Jun_31May E2Ecopy Westford_3s_PH_2")
+    //await setSharedStore("commTitleSmall", "dnea_26Feb Westford_3s_PH_2")
 
     if (!(await urlContainStr("dm__standard_product_editor"))) {
       const strComm = await getSharedStore("commTitleSmall")
@@ -6031,9 +6031,9 @@ class HomePage extends BasePage {
     if (await getSharedStore("HDS_product_name")) {
       let elm;
       if (isFlr) {
-        elm = await getWebElement("(//*[contains(text(),'xx')])[1]", await getSharedStore("HDS_product_name"))
+        elm = await getWebElement("//*[contains(text(),'xx')]", await getSharedStore("HDS_product_name"))
       } else {
-        elm = await getWebElement("(//*[contains(text(),'xx')])[2]", await getSharedStore("HDS_product_name"))
+        elm = await getWebElement("//*[contains(text(),'xx')]", await getSharedStore("HDS_product_name"))
       }
 
       consoleLog("5509L elm---" + await elm.isDisplayed())

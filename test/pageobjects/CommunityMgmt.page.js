@@ -245,7 +245,8 @@ class CommunityMgmt extends BasePage {
         return $("//a[normalize-space()='Flooring Group Setup']")
     }
     get flooringBtn() {
-        return $("tr[class='yellow-highlight'] div:nth-child(1)")
+        return $("#_ctl0_body_lvData_ctrl0_btnFlooring")
+        // //$("tr[class='yellow-highlight'] div:nth-child(1)")
         // return $("//a[@id='_ctl0_body_lvData_ctrl0_btnFlooring']")
     }
     get flooringTakeOffLnk() {
@@ -1331,6 +1332,7 @@ class CommunityMgmt extends BasePage {
         try {
             let str;
             await waitAndClick(await this.flooringBtn, "flooring button");
+
             if (await $("//td[contains(normalize-space(),'Copy of ')]/parent::tr").isDisplayed()) {
                 str = await getAttributeValue(await $("//td[contains(normalize-space(),'Copy of ')]/parent::tr"), "id")
 

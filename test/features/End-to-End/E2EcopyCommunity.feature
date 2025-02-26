@@ -6,11 +6,11 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Given I am logged in to HDS as a Admin
 
 	@E2E @EEC @copyAction @bvt @wip
-	Scenario Outline: EEC_01_Open_A_Community_Having_Counter_&_Wall_Setup_Under_Taylor-Morrison-Raleigh_Subscriber
+	Scenario Outline: EEC_01_Open_A_Community_Having_Counter_&_Wall_Setup_Ready
 		Given Open a Community "Westford 3s PH 2" using Search in Communities list page under Community Management menu
 
 	@E2E @EEC @Store
-	Scenario Outline: EEC_02_Store_the_Data_From_the_Community_Info_Page_for_Different_Tabs(6)_for_Source_Community
+	Scenario Outline: EEC_02_Store_the_Data_From_the_Community_Info_Page_for_Different_Tabs(6)_of_Source_Community
 		When the tab <CommunityTab> is clicked in the Community Home page
 		Then Store the data from the Community info page for different Tabs <CommunityTab>
 		Examples:
@@ -23,22 +23,22 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Service Offerings |
 
 	@E2E @EEC @Store
-	Scenario Outline: EEC_03_Store_the_Values_for_Standard_Setup_Page_for_Source_Community
+	Scenario Outline: EEC_03_Store_the_Values_for_Standard_Setup_Page_of_Source_Community
 		Then Store the values for Standard Setup page
 
 	@E2E @EEC @Store @wip
-	Scenario Outline: EEC_04_Store_the_Values_for_Floor_Plan_Alternate_Room_Configuration_Pages_for_Source_Community
+	Scenario Outline: EEC_04_Store_the_Values_for_Floor_Plan_Alternate_Room_Configuration_Pages_of_Source_Community
 		Then Store the values for Floor Plans page
 		Then Store the values for Floor Plans Alternate Room Configurtions page
 		Then Store the values for Flooring Control page
 
 	@E2E @EEC @Store
-	Scenario Outline: EEC_05_Store_Values_for_Counter_and_Wall_Structure_and_Details_Pages_for_Source_Community
+	Scenario Outline: EEC_05_Store_Values_for_Counter_and_Wall_Structure_and_Details_Pages_of_Source_Community
 		Then store CW Structure page areas from the source community
 		Then store CW Details page areas from the source community
 
 	@E2E @EEC @Store @wip
-	Scenario Outline: EEC_06_Store_Values_for_Flooring_Extras_Rules_Page_for_Source_Community
+	Scenario Outline: EEC_06_Store_Values_for_Flooring_Extras_Rules_Page_of_Source_Community
 		Then store Flooring Extras Rules List from the source community
 
 	#copyUtility function
@@ -66,7 +66,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Service Offerings | Service Offerings:           |
 
 	@E2E @EEC @copyValidate
-	Scenario Outline: EEC_09_Compare_Copied_Community_Attributes_on_Different_Pages
+	Scenario Outline: EEC_09_Compare_Copied_Community_Attributes_on_the_Different_Community_Pages
 		Given open copied Community "copy" using Search in Communities list page
 		Then compare Copied Community Standard Setup page data
 		Then validate Copied Community Floor Plan page data
@@ -79,7 +79,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 
 	## Create Homesite for copied community
 	@E2E @EEC @copyAction @bvt
-	Scenario Outline: EEC_10_Create_Homesite_For_The_Community
+	Scenario Outline: EEC_10_Create_A_Homesite_Lot_For_The_Community
 		Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes in datatable
@@ -119,7 +119,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 
 	## CREATE CW Design Scenario
 	@E2E @EEC @copyAction @bvt @wip
-	Scenario Outline: EEC_13.1_CW_design_Scenario_Add_Required_Products_CW_Takeoffs
+	Scenario Outline: EEC_13.1_CW_Design_Scenario_Add_Required_Products_CW_Takeoffs
 		When the Show Quotability Status button is clicked in the CW Scenario Overview page
 		Then required products are added to CW takeoffs for WT areas given datatable and grout product is added to the takeOffs
 			# not used iin the test step
@@ -131,7 +131,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 
 	## CREATE CW Design Scenario
 	@E2E @EEC @copyAction @bvt @wip
-	Scenario Outline: EEC_13.2_Create_Quote_for_the_Buyer
+	Scenario Outline: EEC_13.2_Create_Counter_and_Wall_Quote_for_the_Design_Scenario
 		When the create quote button is clicked in the Scenario overview page
 		Then verify the amount for the rooms are correct in the calculator breakdown
 

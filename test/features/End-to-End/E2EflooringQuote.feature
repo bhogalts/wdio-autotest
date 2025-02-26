@@ -24,7 +24,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| E2Eflooring    | CID          | Tan_builders01 | a             | 1                   |
 
 	@E2E @EE02 @bvt @wip
-	Scenario Outline: EE02_Community_lifestyle_Options_Add_Cuttoff_Date_Information
+	Scenario Outline: EE02_Community_Lifestyle_Options_Add_Cuttoff_Date_Information
 		# Given <community_name> community info page is opened and Standard Setups menu link is clicked
 		Then Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'
 	# Examples:
@@ -147,7 +147,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	## CREATE BUYER
 	@E2E @EE09 @bvt @wip
-	Scenario Outline: EE10_Create_New_Buyer_on_The_Lot
+	Scenario Outline: EE10_Create_A_New_Buyer_on_The_Lot
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with given attributes in datatable
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName | BaseHomePrice | BuyerType  | CompleteByDate |
@@ -158,7 +158,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 	#### CORNEAL | CARIBBEAN BLUE || 200658 | 208483
 	## CREATE Flooring Design scenrio
 	@E2E @EE09 @bvt @wip
-	Scenario Outline: EE11_Create_New_Flooring_Design_Scenario_For_The_Buyer
+	Scenario Outline: EE11_Create_A_New_Flooring_Design_Scenario_For_The_Buyer
 		# Given Open the buyer details page of the Buyer Id 200658
 		Given Flooring Design Scenario page is opened for the Buyer
 		When a new flooring design scenario is created with optional and alternate rooms with given attributes in datatable
@@ -174,7 +174,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	# #if no value passed to color and grout-->they are picked randomly
 	@E2E @EE10 @bvt @wip
-	Scenario Outline: EE12_Add_Additional_Items_Added_To_Flooring_Room_Editor_Page
+	Scenario Outline: EE12_Add_Additional_Items_Added_To_The_Flooring_Room_in_Editor_Page
 		When Additional items with price 250 added to the flooring room editor page
 		Then Additional Items on the Design Scenario page is confirmed
 
@@ -184,7 +184,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then an Adjustment of -350 is applied with a reason of Builder Discount to the room
 
 	@E2E @EE12 @bvt @wip
-	Scenario Outline: EE14_Validate_View_Quote_Report_Entries_For_The_Design_Scenario
+	Scenario Outline: EE14_Create_Flooring_Quote_For_The_Design_Scenario
 		#Given Buyers Page link under Design Center Menu is clicked
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario
 		Then Check the attributes on the downloaded quote: QuoteID, TotalAmount, Additional item attributes
@@ -206,7 +206,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| 206354 |
 
 	@E2E @wip1
-	Scenario Outline: EEC_19_Validate_Flooring_Quote_Status_to_Cancelled
+	Scenario Outline: EEC_19_Validate_Flooring_Quote_Status_Set_to_Cancelled
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created
 		When User selects Signed option in quote status dropdown to update the status in Flooring

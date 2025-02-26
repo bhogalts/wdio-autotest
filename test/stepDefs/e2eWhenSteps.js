@@ -149,7 +149,7 @@ When(/^User clicks CW tab and then 'Add Product' button in the Community standar
   await homePage.clickingOnAddProductBtnInStandardProducts()
 })
 
-When(/^Floor Plan link under Community Management menu is clicked and open Flooring takeOffs page$/, async function () {
+When(/^Floor Plan link under Community Management menu is clicked and Flooring takeOffs page is opened$/, async function () {
   await communityMgmtPage.clickFloorPlanLink()
   await communityMgmtPage.openfloorTakOff()
 })
