@@ -1331,6 +1331,10 @@ export default {
     get allowanceComparisonModal() {
         return $("//h4[text()='Allowance Comparison']");
     },
+    get allowanceTotalLbl1() {
+        return $("(//td[@class='total'][normalize-space()='Total'])[1]");
+    },
+    
     get editRuleBtn() {
         return $('//button[@title="Edit Rules"]');
     },
@@ -1870,6 +1874,7 @@ export default {
     get fpImgSrcArr() {
         return $$("//img[@class='output-image'][contains(@src,'data:image/png;base64')]")
     }
+
     //  , get cw_tab() {
     //     return $("asdas")
     // },

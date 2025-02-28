@@ -20,8 +20,8 @@ Feature: HDS Community_Management_III Test-Suite
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Allowance Comparison
-	@tc:2226 @clickthrough @bvt @communityManagement @wip
-	Scenario Outline: CM_III_02_Verify_Community_FloorPlan_FlooringTakeOffs_AllowanceComparison
+	@tc:2226 @clickthrough @bvt @communityManagement @wip1
+	Scenario Outline: CM_III_02_Verify_Community_FloorPlan_Flooring_Take_Offs_Allowance_Comparison
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -36,7 +36,7 @@ Feature: HDS Community_Management_III Test-Suite
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Edit Rule
 	@tc:2227 @clickthrough @communityManagement
-	Scenario Outline: CM_III_03_Verify_Community_FloorPlan_FlooringTakeOffs_editRule
+	Scenario Outline: CM_III_03_Verify_Community_FloorPlan_Flooring_Take_Offs_editRule
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -51,7 +51,7 @@ Feature: HDS Community_Management_III Test-Suite
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Add Takeoff
 	@tc:2228 @clickthrough @communityManagement @wip
-	Scenario Outline: CM_III_04_Verify_Community_FloorPlan_FlooringTakeOffs_Add_TakeOff
+	Scenario Outline: CM_III_04_Verify_Community_FloorPlan_Flooring_Take_Offs_Add_Take_Off
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -66,7 +66,7 @@ Feature: HDS Community_Management_III Test-Suite
 	# CM - Open - Floor Plans  -  - Flooring Take off - Alternate room configuration page
 	#19
 	@tc:2229 @clickthrough @bvt @communityManagement
-	Scenario Outline: CM_III_05_Verify_Community_FloorPlan_FlooringTakeOffs_Alternate_Room_Configuration_page
+	Scenario Outline: CM_III_05_Verify_Community_FloorPlan_Flooring_Take_Offs_Alternate_Room_Configuration_page
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -94,7 +94,7 @@ Feature: HDS Community_Management_III Test-Suite
 	#CM - Open - Floor Plans  -  - Window Treatmnt - import temlate
 	#165
 	@tc:2232 @clickthrough @communityManagement
-	Scenario Outline: CM_III_07_Verify_Community_FloorPlan_Window_Treatment_ImportTemplate
+	Scenario Outline: CM_III_07_Verify_Community_FloorPlan_Window_Treatment_Import_Template
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
@@ -285,7 +285,7 @@ Feature: HDS Community_Management_III Test-Suite
 	# 		| Westford 3s PH 2 |
 
 
-	@tc:2242 @clickthrough @Floorplan @wip1
+	@tc:2242 @clickthrough @Floorplan @wip
 	Scenario Outline: CM_III_18_Community_Floorplan_Copy_Floorplan_with_Counter_Wall_Option_and_Delete_Floorplan
 		# Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked

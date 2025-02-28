@@ -1113,9 +1113,6 @@ class HomePage extends BasePage {
   get allowanceComaparisonBtn() {
     return $("//button[text()='Allowance Comparison']");
   }
-  get allowanceComparisonModal() {
-    return $("//h4[text()='Allowance Comparison']");
-  }
   get editRuleBtn() {
     return $('//button[@title="Edit Rules"]');
   }
@@ -5514,13 +5511,13 @@ class HomePage extends BasePage {
 
   async clickingOnAllowanceComaparisonBtn() {
     await waitAndClick(await this.allowanceComaparisonBtn, "allowance comparision button");
+
   }
 
   async validateAllowanceComparisonModalIsDisplayed() {
-    await expectToBeDisplayed(
-      await this.allowanceComparisonModal,
-      "allowance comparision modal"
-    );
+    await expectToBeDisplayed(await homeLocators.allowanceComparisonModal, "allowance comparision modal");
+
+    await expectToBeDisplayed(await homeLocators.allowanceTotalLbl1, "allowance total label 1");
   }
 
   async clickingOnEditRuleBtn() {
