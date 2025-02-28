@@ -29,7 +29,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 	@E2E @EEC @Store @wip
 	Scenario Outline: EEC_04_Store_the_Values_for_Floor_Plan_Alternate_Room_Configuration_Pages_of_Source_Community
 		Then Store the values for Floor Plans page
-		Then Store the values for Floor Plans Alternate Room Configurtions page
+		Then store the values for Floor Plans Alternate Room Configurations page
 		Then Store the values for Flooring Control page
 
 	@E2E @EEC @Store
@@ -71,7 +71,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Then compare Copied Community Standard Setup page data
 		Then validate Copied Community Floor Plan page data
 		Then validate Copied Community Flooring TakeOff page data
-		Then validate Copied Community Floor Plans Alternate Room Configurtions page
+		Then validate Copied Community Floor Plans Alternate Room Configurations page
 		Then validate Copied Community Flooring Control page data
 		Then validate CW Structure page areas from the source community
 		Then validate CW Details page areas from the source community
@@ -104,7 +104,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		## open buyer info page
 		Given Flooring Design Scenario page is opened for the Buyer
 		When a new flooring design scenario is created with given attributes in datatable
-			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio | createOptionalRooms |
+			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenario | createOptionalRooms |
 			| AutoTstReactivateQt | Flr_DS               | ds notes testing comments 122 | true                | false               |
 
 	## CREATE CW Design Scenario
@@ -159,21 +159,21 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Service_offering | Buyer_Name | Community_Name   |
 			| Counter & Wall   | byr        | Westford 3s PH 2 |
 
-	#releated test scenarios copy CW Scenario with available options
+	#related test scenarios copy CW Scenario with available options
 	@E2E @wip
 	Scenario Outline: EEC_16_Copy_Counter_&_Wall_Scenario_with_Set_Date_and_Time
-		Given open the CW scenerio details page for the buyer 205681 and store design details
+		Given open the CW scenario details page for the buyer 205681 and store design details
 		When user click on the Copy button to create to a new scenario using Copy-Scenario
-		And User enters the name for new CW scenerio
+		And User enters the name for new CW scenario
 		And user selects Set Date and Time and choose Active Scenario checkbox
 		When user clicks Copy button to submit page with given options
 		Then verify the new scenario is created with the same details as the source scenario
 
 	@E2E @wip
 	Scenario Outline: EEC_17_Copy_Counter_&_Wall_Scenario_with_Job_Effective_Date_and_Time
-		Given open the CW scenerio details page for the buyer 205681 and store design details
+		Given open the CW scenario details page for the buyer 205681 and store design details
 		When user click on the Copy button to create to a new scenario using Copy-Scenario
-		And User enters the name for new CW scenerio
+		And User enters the name for new CW scenario
 		And user selects Job Effective Date and Time and choose Active Scenario checkbox
 		When user clicks Copy button to submit page with given options
 		Then verify the new scenario is created with the same details as the source scenario
@@ -206,7 +206,6 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		When User selects Cancelled option in quote status dropdown to update the status in Counter and Wall
 		And User clicks the Save button
 		Then validate counter and wall scenario editor page does not show 'selections cannot be edited' message
-
 		Examples:
 			| job_id |
 			| 206106 |

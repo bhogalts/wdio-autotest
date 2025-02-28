@@ -107,7 +107,7 @@ Given(/^Open the HDS only Product list$/, async function () {
   await homePage.clickOpenButton('Open product button')
 })
 
-Given(/^open the CW scenerio details page for the buyer (.+) and store design details$/, async function (jobId) {
+Given(/^open the CW scenario details page for the buyer (.+) and store design details$/, async function (jobId) {
   await homePage.openURL(`/dc__buyer_editor.aspx?Job__iJobID=${jobId}`)
   //await homePage.openURL("/designcenter/buyers/cw/overview.aspx?ScenarioID=123099");
   await homePage.clickCWScenarioLink()

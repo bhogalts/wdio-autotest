@@ -133,7 +133,7 @@ Then(/^store CW Details page areas from the source community$/, async () => {
   await homePage.storeCnWDetailsAreas()
 })
 
-Then(/^Store the values for Floor Plans Alternate Room Configurtions page$/, async () => {
+Then(/^store the values for Floor Plans Alternate Room Configurations page$/, async () => {
   await homePage.storeAltRoomConfigurationLists()
 })
 Then(/^store Flooring Extras Rules List from the source community$/, async () => {
@@ -156,7 +156,7 @@ Then(/^validate Copied Community Flooring Control page data$/, async () => {
 Then(/^validate Copied Community Flooring TakeOff page data$/, async () => {
   await homePage.compareFloorTakeOffData()
 })
-Then(/^validate Copied Community Floor Plans Alternate Room Configurtions page$/, async () => {
+Then(/^validate Copied Community Floor Plans Alternate Room Configurations page$/, async () => {
   await homePage.compareAltRoomConfigurationLists()
 })
 
@@ -310,7 +310,6 @@ Then(/^validate flooring scenario editor page (.+) 'selections cannot be edited'
   } else
     await homePage.validateErrorMsg(false, "Flooring");
 })
-
 
 
 // Then(/^xxxx$/, async () => {

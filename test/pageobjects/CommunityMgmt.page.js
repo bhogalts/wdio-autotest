@@ -81,8 +81,6 @@ class CommunityMgmt extends BasePage {
     get commContenth2span() {
         return $("span[id='_ctl0_body_lblHeading'] small");
     }
-
-
     get WHCEfficiencyRdBtn() {
         return $("//input[@id='_ctl0_body_WHCEfficiencyRadioButton1']");  // WHCEfficiencyRadioButton yes option
     }
@@ -375,8 +373,6 @@ class CommunityMgmt extends BasePage {
     get altRoomPageTitle() {
         return $("#_ctl0_body_lblHeading");
     }
-
-
     ///////
     get altRoomtxtbx5() {
         return $("#_ctl0_body_List__ctl5_txtRoom");
@@ -795,8 +791,6 @@ class CommunityMgmt extends BasePage {
     set(NSISellPricetxt3) {
         return this.NSISellPricetxt3 = NSISellPricetxt3;
     }
-
-
     get() {
         return this.NSISellPricetxt4;
     }
@@ -964,6 +958,7 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await $("(//input[@id='chkUseHDS'])[2]"))
 
     }
+    
     async contactSetup(designName) {
 
         // await pauseBrowser(33333)
@@ -1086,6 +1081,7 @@ class CommunityMgmt extends BasePage {
         await sendKeysSetValue(await this.roomsSF6TxtBx, rows[4].Sqr_Footage)
         // await sendKeysSetValue(await this.roomsSF7TxtBx, rows[5].Sqr_Footage)
     }
+    
     async setCWSpecifications(dt) {
         let rows = dt.hashes();
     }
@@ -1328,6 +1324,7 @@ class CommunityMgmt extends BasePage {
         await waitForDisappear(await this.LoadingGif);
         await waitAndClick(await this.aSaveBtn, "Save Button")
     }
+    
     async openfloorTakOff() {
         try {
             let str;
@@ -1661,7 +1658,7 @@ class CommunityMgmt extends BasePage {
 
             await selectBytheIndex(await $("(//select[@name='_ctl0:body:cboDesigner'])[1]"), 1)
 
-            if (rows[0].Set_Active_Scenerio)
+            if (rows[0].Set_Active_Scenario)
                 await waitAndClick(await this.activeScenarioChk, "Use as Active Scenario Checkbox")
 
             await sendKeys(await this.desgScnNotesTxtarea, desgName + " " + rows[0].Design_Scenario_Comments + ' ' + randTxt, "designScenario Comments")
@@ -1727,6 +1724,7 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await $("(//a[normalize-space()='Whole House Carpet'])[1]"));
         await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblHeading")), "Room Editor")
     }
+    
     async openAddjustmentsTab() {
         this.iniWHCPrice = (await getTextOfElement(await $("tbody tr:nth-child(2) td:nth-child(5)"))).replace('$', '').replace(',', '') /// $40,724
         await setSharedStore('iniWHCPrice', this.iniWHCPrice)
@@ -2064,6 +2062,7 @@ class CommunityMgmt extends BasePage {
             console.error(error)
         }
     }
+    
     async comparePDFQuoteText(quoteID = 0) {
         try {
 

@@ -26,9 +26,9 @@ export default class appData {
             // return process.env.ENV = "HDSAPIQA" // QAMAINT
 
             //return process.env.ENV = "HDSJAVAV2DEV"  // v2 JAVA
-            // return process.env.ENV = "HDSJAVAUAT"
-            // return process.env.ENV = "HDSJAVADEV" // v1 java
-            return process.env.ENV = "DMH"
+            //return process.env.ENV = "HDSJAVAUAT"
+        // return process.env.ENV = "HDSJAVADEV" // v1 java
+        return process.env.ENV = "DMH"
 
     }
 
@@ -46,6 +46,8 @@ export default class appData {
             return titleJsonData["HDS_HDSJAVADEV_PageTitle"]
         } else if (env === 'UAT') {
             return titleJsonData["HDS_DMH_UAT_PageTitle"]
+        } else if (env === 'HDSJAVAUAT') {
+            return titleJsonData["HDS_HDSJAVAUAT_PageTitle"]
         } else if (env === 'HDSAPIQA') {
             return titleJsonData["HDS_QAMAINT_PageTitle"]
         }
@@ -134,6 +136,11 @@ export default class appData {
             return {
                 hdsBaseUrl: jsonData["HDS_QAMAINT"],
                 apiBaseUrl: jsonData["HDS_JAVA_API_DEV"],
+            }
+        } else if (env === 'HDSJAVAUAT') {
+            return {
+                hdsBaseUrl: jsonData["HDS_DMH_UAT"],
+                apiBaseUrl: jsonData["HDS_JAVA_API_UAT"],
             }
         } else if (env === 'HDSJAVAV2DEV') {
             return {

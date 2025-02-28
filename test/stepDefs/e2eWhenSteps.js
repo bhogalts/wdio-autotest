@@ -195,7 +195,7 @@ When(/^user click on the Copy button to create to a new scenario using Copy-Scen
   await homePage.clickCWCopyBtn();
 })
 
-When(/^User enters the name for new CW scenerio$/, async function () {
+When(/^User enters the name for new CW scenario$/, async function () {
   await homePage.enterNewCWName();
 })
 

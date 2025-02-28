@@ -13,8 +13,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
             | Tile Rectangle   | Autotest Holly | ProdLine auto | ILG-1122-3344-55   | 9909         | tan_teak   | Glass         | FIELD RECTANGLE |
         Then save the page details clicking Save button
 
-
-    # Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW )
+    # Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW)
     @E2EP @wip
     Scenario: EEP_02_Set_the_Product_as_a_Standard_Product_for_Flooring_Service_Offering
         Given Communities page link under Community Management Menu is clicked
@@ -27,7 +26,7 @@ Feature: HDS Product_Management End-to-End Test-Suite
             | Community_Name |
             | e2ecopy        |
 
-    # Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW )
+    # Test: Set this product as a standard product (both Flooring and CW). Set it as a standard product to a take-off (both flooring and CW)
     @E2EP @wip
     Scenario: EEP_03_Set_the_Product_as_a_Standard_Product_For_CW_Service_Offering
         Given Communities page link under Community Management Menu is clicked

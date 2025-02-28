@@ -1483,7 +1483,6 @@ class HomePage extends BasePage {
     await waitAndClick(await this.managerUsers, "Manage Users Link");
   }
 
-
   async validateProductDetails(subsciber) {
     await waitAndClick(await this.detailsTab, "Details");
 
@@ -1817,6 +1816,7 @@ class HomePage extends BasePage {
         break;
     }
   }
+
   async CloseModalWindow(modal) {
     modal = modal.replace(/^"(.+(?="$))"$/, '$1');  // leading and ending double quotes removed
     //console.log('modal quotes removed ----------- ' + modal)
@@ -1838,6 +1838,7 @@ class HomePage extends BasePage {
     }
 
   }
+
   async goBackToPreviousPage() {
     await handleAlert("1841")
     await waitAndClick(await homeLocators.goBackbutton, "Back button")
@@ -2177,10 +2178,12 @@ class HomePage extends BasePage {
     //await waitForDisappear(await homeLocators.LoadingGif)
     await waitAndClick(await homeLocators.openProdBtn, "open button");
   }
+
   async clickingOnCategoryServiceOffering() {
     if (!(await urlContainStr('SiteAdministration/CategoryServiceOffering.aspx')))
       await waitAndClick(await this.categoryServiceOffering, "Category service offering");
   }
+
   async clickOnNewBtnCatServOffering() {
     await waitAndClick(await homeLocators.CatSrvOfferingAddNewBtn, "Category service offering New button");
   }
@@ -2426,6 +2429,7 @@ class HomePage extends BasePage {
     }
 
   }
+
   async saveDEEditor() {
     await waitAndClick(await homeLocators.buttonSaveDesignExtra, "buttonSaveDesignExtra");
     ////  div[role='alert']
@@ -2584,6 +2588,7 @@ class HomePage extends BasePage {
     await waitForDisappear(await homeLocators.LoadingGif);
     await waitAndClick(await homeLocators.NewDesignExtra, "New button in Counter & Wall Design Extra");
   }
+
   async clickDeleteButtonInDECounterWall(srvOffering) {
     if (srvOffering == "Counter & Wall") {
       await waitForDisappear(await homeLocators.LoadingGif);
@@ -2639,6 +2644,7 @@ class HomePage extends BasePage {
       await expectToBeDisplayed(await homeLocators.spaceTreeDiv, "spaceTreeDiv")
 
   }
+
   async clickCollapseSpaceTree() {
     await scrollIntoViewfn(await homeLocators.spacesCollapseDE)
     await waitAndClick(await homeLocators.spacesCollapseDE, "spaces tree expand icon")
@@ -2657,7 +2663,6 @@ class HomePage extends BasePage {
       await markTestPassed("accept alert")
     }
   }
-
 
   async clickingOnCancelButton() {
     await waitForDisappear(await homeLocators.LoadingGif);
@@ -2754,6 +2759,7 @@ class HomePage extends BasePage {
   async clickSearchGoBtn() {
     await waitAndClick(await homeLocators.searchGo, "search Go button");
   }
+
   async clickingOnImportButtonInProductList() {
     await waitAndClick(await this.importButton, "Import button");
   }
@@ -2918,6 +2924,7 @@ class HomePage extends BasePage {
       await expectToBeDisplayed(await vendorNameElm, vendor);
     }
   }
+
   async setValueToILGNumberTextBox() {
     await sendKeys(await this.ILGNumber, (await this.getData())["ilgnumber"], "ILG Number");
     await waitAndClick(await this.globalSearchButton, "global search");
@@ -3310,7 +3317,6 @@ class HomePage extends BasePage {
     }
   }
 
-
   async searchPendingCommunity(buyerStatus, communityName) {
 
     await selectByTxt(await this.buyerStatusDD, buyerStatus, "Status dropdown");
@@ -3444,7 +3450,6 @@ class HomePage extends BasePage {
     await waitForDisappear(await homeLocators.LoadingGif)
 
   }
-
 
   async clickOnOpenButtonInActiveFlooringService() {
     await waitAndClick(await this.openButton_DS, "open Design Scenerio button");
@@ -3755,6 +3760,7 @@ class HomePage extends BasePage {
     await waitForDisappear(await homeLocators.LoadingGif)
     await expectToBeDisplayed(await this.changeLayoutModal, "change layout modal");
   }
+
   async clickingOnSelectGroutBtn() {
     await waitAndClick(await this.selectGroutBtn, "select grout button");
   }
@@ -4153,9 +4159,7 @@ class HomePage extends BasePage {
     for (let i = 84; i <= 102; i += 2) {
       let loc = (commLocator.CW19Bath2Values_xx).replace('xx', i);
       await expectToBeEqual(await getValueOfElement(await $(`${loc}`)), await browser.sharedStore.get(`CW19Bath2Values_${i}`))
-
     }
-
   }
 
   async storeCnWStructureAreas() {
@@ -4217,6 +4221,7 @@ class HomePage extends BasePage {
     }
 
   }
+
   async storeFloorPlans() {
     //await pauseBrowser(15000)  /// temp debug
 
@@ -4277,7 +4282,6 @@ class HomePage extends BasePage {
     }
 
   }
-
 
   async compareFloorTakeOffData() {
     try {
@@ -4404,6 +4408,7 @@ class HomePage extends BasePage {
     await setSharedStore("altRoomConfigurationLists", (await commLocator.altRoomConfigurationLists).length);
 
   }
+
   async compareAltRoomConfigurationLists() {
     try {
       await waitAndClick(await commLocator.altRoomConfigBtn, "alternateRoomConfiguration button")
@@ -4480,7 +4485,6 @@ class HomePage extends BasePage {
       console.error(error);
     }
   }
-
 
   async stroreflrStandardsValues() {
 
@@ -5150,6 +5154,7 @@ class HomePage extends BasePage {
         await waitAndClick(await homeLocators.chkShowNoProductsChosen_flr)
     }
   }
+
   async clickingOnEditBtnInStandardProducts() {
     await waitAndClick(await this.editButton, "edit button in Community Standards Setup list page");
   }
@@ -5309,6 +5314,7 @@ class HomePage extends BasePage {
   async clickHomesiteEditButton() {
     await waitAndClick(await homeLocators.openButtonBCW, "homesite edit button");
   }
+
   async validateHomesitePageDetails() {
 
     await waitForDisappear(await homeLocators.LoadingGif)
@@ -5318,6 +5324,7 @@ class HomePage extends BasePage {
     //await expectToBeDisplayed(await getTextOfElement(await homeLocators.editHomesiteTitle));
     await markTestPassed("lot details")
   }
+
   async clickingOnEditButtonInHomesiteSetupPageCM() {
     await waitAndClick(await this.editButton2, "edit button in homesite setup page");
   }
@@ -5597,15 +5604,16 @@ class HomePage extends BasePage {
     await waitAndClick(await commLocator.CWStructureKitchenbtn, "CWStructureKitchen button")
     await waitForDisappear(await commLocator.LoadingGif);
   }
+
   async clickOnRoomExpandBtn() {
     await waitAndClick(await commLocator.CWStructure2ndbtn, "CWStructureEntryRoom button")
     await waitForDisappear(await commLocator.LoadingGif);
   }
+
   async clickOnFirstRoomExpandBtn() {
     await waitAndClick(await commLocator.CWEntryExpandIcon, "CWDetailsEntryRoom button")
     await waitForDisappear(await commLocator.LoadingGif);
   }
-
 
   async editRoomDesc() {
 
@@ -5791,8 +5799,6 @@ class HomePage extends BasePage {
   }
 
   async createProduct(dt) {
-
-
     try {
       const row = dt.hashes();
 
@@ -5861,6 +5867,7 @@ class HomePage extends BasePage {
       console.error(error);
     }
   }
+
   async saveData() {
     await handleAlert("5797")
     await waitAndClick(await homeLocators.koSaveBtn, 'Save Button');
@@ -5897,7 +5904,6 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.productsLink, "Products link")
     /// product list open with atest keyword in search testbox
   }
-
 
   async clickAKeyAttribute() {
     try {
@@ -5968,7 +5974,6 @@ class HomePage extends BasePage {
   }
 
   async addstandardProductToCW(product) {
-
     //try {
     product = product.replace(/^"(.+(?="$))"$/, '$1')
     await this.searchAndAddProduct(false, product);  // false for CW
@@ -6006,6 +6011,7 @@ class HomePage extends BasePage {
     await this.clickSaveStandardsBtn(true);
 
   }
+
   async clickNoProductChosen(srv = 'Flooring') {
 
     await (await homeLocators.LoadingGif)
@@ -6117,6 +6123,7 @@ class HomePage extends BasePage {
     await waitAndClick(await homeLocators.tileGeomEditBtnRd, "tile Geometric EditBtnRd")
 
   }
+
   async clickProductEdit1Btn(prod) {
     await setSharedStore("ProductVendorNameReplaced", await getTextOfElement(await homeLocators.CW_venderSpn, "CW Vender label"));
 
@@ -6127,6 +6134,7 @@ class HomePage extends BasePage {
 
     //await pauseBrowser(25000)
   }
+
   async selectNonHDSVendor(product) {
 
     const vendor = (await getSharedStore("ProductVendorNameReplaced")) ? await getSharedStore("ProductVendorNameReplaced") : "NO PRODUCT"
@@ -6294,7 +6302,6 @@ class HomePage extends BasePage {
     }
   }
 
-
   async clickFlrProductEditBtn() {
     await waitForDisappear(await homeLocators.LoadingGif);
 
@@ -6326,7 +6333,6 @@ class HomePage extends BasePage {
     else
       await expectToBeTrue(!(isElSlcted), 'NotreadyforBuyersRadioButton')
   }
-
 
   async validateIfDisabled() {
     await expectToBeDisabled(await homeLocators.cboBuilder, "Builder HDS Name field")

@@ -24,7 +24,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| E2Eflooring    | CID          | Tan_builders01 | a             | 1                   |
 
 	@E2E @EE02 @bvt @wip
-	Scenario Outline: EE02_Community_Lifestyle_Options_Add_Cuttoff_Date_Information
+	Scenario Outline: EE02_Community_Lifestyle_Options_Add_Cut_Off_Date_Information
 		# Given <community_name> community info page is opened and Standard Setups menu link is clicked
 		Then Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'
 	# Examples:
@@ -102,7 +102,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| dummy_Community_Id |
 			| 5536               |
 
-	## CW not a part of this test- Tarina
+	## CW not a part of this test-suite - Tarina
 	# @E2E @EE06
 	# Scenario Outline: EE07_Floor_Plan_With_CW_Structure_Specifications
 	# 	Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
@@ -135,7 +135,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	## create homesite create lot
 	@E2E @EE08 @bvt @wip
-	Scenario Outline: EE09_Create_Homesite_For_The_Community
+	Scenario Outline: EE09_Create_A_Homesite_Lot_For_The_Community
 		Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes in datatable
@@ -162,7 +162,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		# Given Open the buyer details page of the Buyer Id 200658
 		Given Flooring Design Scenario page is opened for the Buyer
 		When a new flooring design scenario is created with optional and alternate rooms with given attributes in datatable
-			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenerio | createOptionalRooms |
+			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenario | createOptionalRooms |
 			| AutoTstReactivateQt | Flr dScenario        | ds notes testing comments 122 | true                | true                |
 		When Color and grout, if Tile rooms present, are added to all rooms per following in datatable
 			| Prod_Category_of_Rooms | color      | grout | colorIndex |
@@ -190,7 +190,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		Then Check the attributes on the downloaded quote: QuoteID, TotalAmount, Additional item attributes
 
 	@E2E @wip1
-	Scenario Outline: EEC_18_Validate_Flooring_Quote_Status_Update_Pending_to_Signed_To_Revision
+	Scenario Outline: EEC_15_Validate_Flooring_Quote_Status_Update_Pending_to_Signed_To_Revision
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created
 		When User selects Signed option in quote status dropdown to update the status in Flooring
@@ -206,7 +206,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| 206354 |
 
 	@E2E @wip1
-	Scenario Outline: EEC_19_Validate_Flooring_Quote_Status_Set_to_Cancelled
+	Scenario Outline: EEC_16_Validate_Flooring_Quote_Status_Set_to_Cancelled
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created
 		When User selects Signed option in quote status dropdown to update the status in Flooring
@@ -222,7 +222,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| 206354 |
 
 	@E2E @wip1
-	Scenario Outline: EEC_20_Validate_Flooring_Quote_Status_Update_Signed_To_Completed
+	Scenario Outline: EEC_17_Validate_Flooring_Quote_Status_Update_Signed_To_Completed
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created
 		When User selects Signed option in quote status dropdown to update the status in Flooring
