@@ -1334,7 +1334,7 @@ export default {
     get allowanceTotalLbl1() {
         return $("(//td[@class='total'][normalize-space()='Total'])[1]");
     },
-    
+
     get editRuleBtn() {
         return $('//button[@title="Edit Rules"]');
     },
@@ -1818,6 +1818,18 @@ export default {
     },
     get cmdSaveBtn() {
         return $("#_ctl0_body_cmdSave")
+    },
+    get btnBG_chevron() {
+        return $("#btnBG_chevron")
+    },
+    get btnBG_basketweavemosaic() {
+        return $("#btnBG_basketweavemosaic")
+    },
+    get dmBGPatternBtn() {
+        return $("#dmBGPatternBtn")
+    },
+    get cboSuitability() {
+        return $("#_ctl0_body_cboSuitability")
     },
     get cboViewsdd() {
         return $("#_ctl0_body_cboViews")

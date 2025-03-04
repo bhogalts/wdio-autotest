@@ -274,7 +274,7 @@ Feature: HDS Product_Management_II Test-Suite
 
 	#Install Methods - create a new install method and modify name and group name - grid update
 	#94
-	@tc:2125 @clickthrough @productManagement @regression @wip
+	@tc:2125 @clickthrough @productManagement @regression @wip1
 	Scenario: PM_II_29_Create_a_New_Install_Method_for_Carpet_and_Verify_When_the_Name_and_Group_Mofifies_the_GRID_is_also_Updated
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
@@ -285,22 +285,22 @@ Feature: HDS Product_Management_II Test-Suite
 			| Carpet          | 2                  | installMethod     | 10           | 1       | 10                  | 45       |
 		Then a Grid_Id is generated for the install method record
 
-		When Install Method information page is opened for the <productCategory> and name of the Install Method is modified
+		When Install Method information page is opened for the <productCategory> and <suitability>, and the name of the Install Method is modified
 		Then new Grid_Id is generated for the install method record
 
-		When Install Method information page is opened for the <productCategory> and group of the Install Method is modified
+		When Install Method information page is opened for the <productCategory> and <suitability>, and the group of the Install Method is modified
 		Then third Grid_Id is generated for the install method record
 
 		When Open button is clicked to modify name and group of the Install Method to original values and Save the record
 		Then the original Grid_Id be assigned back to the Install Method
 		Examples:
-			| productCategory |
-			| Carpet          |
+			| productCategory | suitability |
+			| Carpet          | Flooring    |
 
 	@tc:2125 @clickthrough @productManagement @regression @wip
 	Scenario: PM_II_30_Delete_an_Install_Method
-		Given the Delete button is clicked to delete installMethod and confirm the alert to delete the record
-		Then the deleted installmethod is not listed in the page
+		Given the Delete button is clicked to delete Install Method and confirm the alert to delete the record
+		Then the deleted Install Method is not listed in the page
 
 	@tc:2125 @clickthrough @productManagement @regression @wip
 	Scenario: PM_II_31_Create_a_Non_Carpet_Install_Method_and_Verify_When_the_Name_and_Group_Mofifies_the_GRID_is_also_Updated
@@ -313,18 +313,18 @@ Feature: HDS Product_Management_II Test-Suite
 			| Tile Rectangle  | 2                  | installMethod     | 7            | 2       | 5                   | 45       |
 		Then a Grid_Id is generated for the install method record
 
-		When Install Method information page is opened for the <productCategory> and name of the Install Method is modified
+		When Install Method information page is opened for the <productCategory> and <suitability>, and the name of the Install Method is modified
 		Then new Grid_Id is generated for the install method record
 
-		When Install Method information page is opened for the <productCategory> and group of the Install Method is modified
+		When Install Method information page is opened for the <productCategory> and <suitability>, and the group of the Install Method is modified
 		Then third Grid_Id is generated for the install method record
 
-		Then delete the Install Method and confirm the alert to delete the record for the <productCategory>
+		Then delete the Install Method and confirm the alert to delete the record for the <productCategory> and <suitability>
 		Examples:
-			| productCategory |
-			| Tile Rectangle  |
+			| productCategory | suitability    |
+			| Tile Rectangle  | Counter & Wall |
 
-	@tc:2125 @clickthrough @productManagement @regression @wip1
+	@tc:2125 @clickthrough @productManagement @regression @wip
 	Scenario: PM_II_32_Create_a_Stone_Plank_Install_Method_and_Verify_When_the_Name_and_Group_Mofifies_the_GRID_is_also_Updated
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
@@ -335,14 +335,14 @@ Feature: HDS Product_Management_II Test-Suite
 			| Stone Plank     | 2                  | installMethod     | 5            | 2       | 8                   | 45       |
 		Then a Grid_Id is generated for the install method record
 
-		When Install Method information page is opened for the <productCategory> and name of the Install Method is modified
+		When Install Method information page is opened for the <productCategory> and <suitability>, and the name of the Install Method is modified
 		Then new Grid_Id is generated for the install method record
 
-		When Install Method information page is opened for the <productCategory> and group of the Install Method is modified
+		When Install Method information page is opened for the <productCategory> and <suitability>, and the group of the Install Method is modified
 		Then third Grid_Id is generated for the install method record
 
-		Then delete the Install Method and confirm the alert to delete the record for the <productCategory>
+		Then delete the Install Method and confirm the alert to delete the record for the <productCategory> and <suitability>
 		Examples:
-			| productCategory |
-			| Stone Plank     |
+			| productCategory | suitability |
+			| Stone Plank     | Flooring    |
 

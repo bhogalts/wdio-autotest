@@ -3030,13 +3030,21 @@ class HomePage extends BasePage {
     await sendKeys(await $("input[name='_ctl0:body:txtMaterialWasteFactor']"), rows[0].materialWasteFactor, "materialWasteFactor")
     await sendKeys(await $("#tbxLayAngle"), rows[0].layAngle, "layAngle")
 
+    /// click the background image
+    if (await (await homeLocators.dmBGPatternBtn).isDisplayed()) {
+      await waitAndClick(await homeLocators.dmBGPatternBtn, "background image button")
+      await waitAndClick(await homeLocators.btnBG_basketweavemosaic, "btnBG_basketweavemosaic")
+    }
     await waitAndClick(await homeLocators.cmdSave, "save button");
     await setSharedStore("txtInstallMethodName", txtInstallMethodName)
 
     //  consoleLog("2994L " + await getSharedStore("txtInstallMethodName"))
   }
 
-  async deleteInstallMethod(prodCat = 'Carpet') {
+  async deleteInstallMethod(prodCat = 'Carpet', suitability = 'Flooring') {
+    // select the product suitability
+    await selectByTxt(await homeLocators.cboSuitability, suitability)
+
     await selectByTxt(await homeLocators.cboViewsdd, prodCat)
 
     if (await getSharedStore("txtInstallMethodName")) {
@@ -3062,7 +3070,13 @@ class HomePage extends BasePage {
   }
 
   async modifyNewInstallMethodNameOriginal() {
+
+    // consoleLog("3069L " + await getSharedStore("txtInstallMethodName"))
+
     const installMethodOpenBtn = await getWebElement(await homeLocators.installMethodOpenBtnStr, await getSharedStore("txtInstallMethodName"))
+
+    await pauseBrowser(1000)
+
     await waitAndClick(await installMethodOpenBtn, "installMethod record Open Button")
 
     const txtInstallMethodName = (await getSharedStore("txtInstallMethodName")).split(" edt");
@@ -3079,8 +3093,9 @@ class HomePage extends BasePage {
 
   }
 
-  async modifyNewInstallMethodName(prodCat, installStr) {
-
+  async modifyNewInstallMethodName(prodCat, suitability, installStr) {
+    // select the product suitability
+    await selectByTxt(await homeLocators.cboSuitability, suitability)
     // select the product category
     await selectByTxt(await homeLocators.cboViewsdd, prodCat)
 
@@ -3101,6 +3116,11 @@ class HomePage extends BasePage {
       if (await (await $("#tbxLayAngle").isDisplayed()))
         await sendKeys(await $("#tbxLayAngle"), 90, "layAngle")
     }
+    /// click the background image
+    if (await (await homeLocators.dmBGPatternBtn).isDisplayed()) {
+      await waitAndClick(await homeLocators.dmBGPatternBtn, "background image button")
+      await waitAndClick(await homeLocators.btnBG_chevron, "btnBG_chevron")
+    }
 
     await waitAndClick(await homeLocators.cmdSave, "save button");
   }
@@ -3111,10 +3131,10 @@ class HomePage extends BasePage {
 
     const installMethodGridTxt = await getTextOfElement(await installMethodGridTxtElm)
     await expectToBeNotEmpty(await installMethodGridTxt, "installMethodGrid")
+
     if (str === "a") {
       await setSharedStore("installMethodGridId_org", await installMethodGridTxt)
       await setSharedStore("installMethodGridId", await installMethodGridTxt)
-
     } else
       await setSharedStore("installMethodGridIdNew", await installMethodGridTxt)
 
@@ -3123,16 +3143,10 @@ class HomePage extends BasePage {
   }
 
   async validateNewInstallMethodGrid() {
-
-    // consoleLog("3041L installMethodGridIdnew: " + await getSharedStore("installMethodGridIdNew"))
-    // consoleLog("3042L installMethodGridIdnew: " + await getSharedStore("installMethodGridId"))
-
     await expectToNotBeEqual(await getSharedStore("installMethodGridIdNew"), await getSharedStore("installMethodGridId"))
   }
 
   async validateOrgInstallMethodGrid() {
-    // consoleLog("3068L " + await getSharedStore("installMethodGridIdNew"))
-    // consoleLog("3069L " + await getSharedStore("installMethodGridId_org"))
     await expectToBeEqual(await getSharedStore("installMethodGridIdNew"), await getSharedStore("installMethodGridId_org"))
   }
 

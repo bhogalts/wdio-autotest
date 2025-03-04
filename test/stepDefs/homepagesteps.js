@@ -3,7 +3,7 @@ import { pauseBrowser, urlContainStr, } from "../helpers/customCommands.js";
 import buyersPage from "../pageObjects/buyers.page.js";
 import buyersReportsPage from "../pageObjects/buyers.reports.page.js";
 import HomePage from "../pageObjects/home.page.js";
-import quotePage from '../pageObjects/quote.page.js'
+import quotePage from "../pageObjects/quote.page.js";
 import data from "../utility/appData.js";
 const envUrl = new data().getUrl();
 const getExtViewerURL = new data().getExtViewerURL();
@@ -723,7 +723,7 @@ Then(/^the original Grid_Id be assigned back to the Install Method$/, async func
 Then(/^close the browser window$/, async function () {
     await HomePage.closeTheBrowser()
 })
-When(/^the deleted installmethod is not listed in the page$/, async function () {
+When(/^the deleted Install Method is not listed in the page$/, async function () {
     await HomePage.validateDeletedRecord();
 })
 When(/^the New button is clicked in the Install Methods list page$/, async function () {
@@ -732,23 +732,17 @@ When(/^the New button is clicked in the Install Methods list page$/, async funct
 When(/^entered the install method attributes for the (.+) product category and save the record$/, async function (productCategory, dt) {
     await HomePage.createNewInstallMethod(productCategory, dt);
 })
-// When(/^the Open button is clicked to modify the (.+) of this installMethod and Save the record$/, async function (installStr) {
-//     await HomePage.modifyNewInstallMethodName(installStr);
-// })
-When(/^Install Method information page is opened for the (.+) and (.+) of the Install Method is modified/, async function (cat, installStr) {
-    await HomePage.modifyNewInstallMethodName(cat, installStr);
+When(/^Install Method information page is opened for the (.+) and (.+), and the (.+) of the Install Method is modified/, async function (cat, suitability, installStr) {
+    await HomePage.modifyNewInstallMethodName(cat, suitability, installStr);
 })
-// When(/^the Open button is clicked to modify the name and group of this installMethod to original values and Save the record$/, async function () {
-//     await HomePage.modifyNewInstallMethodNameOriginal();
-// })
 When(/^Open button is clicked to modify name and group of the Install Method to original values and Save the record$/, async function () {
     await HomePage.modifyNewInstallMethodNameOriginal();
 })
-When(/^the Delete button is clicked to delete installMethod and confirm the alert to delete the record$/, async function () {
+When(/^the Delete button is clicked to delete Install Method and confirm the alert to delete the record$/, async function () {
     await HomePage.deleteInstallMethod();
 })
-Then(/^delete the Install Method and confirm the alert to delete the record for the (.+)$/, async function (prdCat) {
-    await HomePage.deleteInstallMethod(prdCat);
+Then(/^delete the Install Method and confirm the alert to delete the record for the (.+) and (.+)$/, async function (prdCat, suitability) {
+    await HomePage.deleteInstallMethod(prdCat, suitability);
     await HomePage.validateDeletedRecord();
 })
 When(/^the View button is clicked in the Install Method Editor page$/, async function () {

@@ -4,7 +4,7 @@
   "version": "2.0.0",
   "description": "WDIO V9 framework",
   "author": "Tanvir",
-"scripts": {
+  "scripts": {
     "test": "npx wdio run wdio.conf.ts",
     "testondocker": "npx wdio run wdio.docker.conf.js",
     "test:clickthrough": "npx wdio run wdio.conf.ts --cucumberOpts.tagExpression='@clickthrough'",
@@ -41,16 +41,15 @@
     "test:HDS": "npx wdio run wdio.conf.ts --spec .\\test\\features\\End-to-End\\E2EcopyCommunity.feature  .\\test\\features\\clickthrough\\administrationMenu_I.feature .\\test\\features\\clickthrough\\administrationMenu_II.feature .\\test\\features\\clickthrough\\siteAdministrationMenu_I.feature    .\\test\\features\\clickthrough\\siteAdministrationMenu_II.feature .\\test\\features\\reports\\buyerReports.feature  .\\test\\features\\clickthrough\\productManagement_I.feature   .\\test\\features\\clickthrough\\designCenter_I.feature      .\\test\\features\\clickthrough\\productManagement_II.feature   .\\test\\features\\clickthrough\\designCenter_II.feature .\\test\\features\\clickthrough\\designCenter_III.feature .\\test\\features\\clickthrough\\accounting.feature  .\\test\\features\\clickthrough\\designCenter_IV.feature .\\test\\features\\End-to-End\\E2EflooringQuote.feature  .\\test\\features\\clickthrough\\communityManagement_I.feature  .\\test\\features\\End-to-End\\E2EproductManagement.feature  .\\test\\features\\clickthrough\\communityManagement_II.feature .\\test\\features\\clickthrough\\siteAdministrationMenu_III.feature   .\\test\\features\\clickthrough\\communityManagement_III.feature",
     "generatetestresults": "allure serve"
   },
-
   "devDependencies": {
-    "@wdio/allure-reporter": "^9.2.14",
-    "@wdio/cli": "^9.4.1",
-    "@wdio/cucumber-framework": "^9.3.1",
+    "@wdio/allure-reporter": "^9.10.1",
+    "@wdio/cli": "^9.10.1",
+    "@wdio/cucumber-framework": "^9.10.1",
     "@wdio/junit-reporter": "^9.2.14",
     "@wdio/local-runner": "^9.4.1",
     "@wdio/shared-store-service": "^9.4.1",
     "@wdio/visual-service": "^6.2.2",
-    "allure-commandline": "^2.32.0",
+    "allure-commandline": "^2.32.2",
     "axios": "^1.7.9",
     "chai": "^5.1.2",
     "chai-as-promised": "^8.0.1",
@@ -66,7 +65,6 @@
     "wdio-rerun-service": "^2.0.7",
     "wdio-wait-for": "^3.0.11"
   },
-  
   "dependencies": {
     "fs-extra": "^11.2.0"
   }
