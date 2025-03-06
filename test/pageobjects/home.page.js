@@ -4729,27 +4729,25 @@ class HomePage extends BasePage {
       await markAPITestFailed("Show quotability button not displayed");
   }
 
-  async addCWareWithPlusIconClick() {
+  async addCWareaWithPlusIconClick() {
     /// upgrade amount is 0 then add OPTIONAL AREAS - 
     // if (await (await commLocator.roomValuesComputed0).isDisplayed) {
 
     if (await (await commLocator.Bath2TubSurroundsto7AFFIcon).isDisplayed()) {
-
-      await handleAlert("4664")
+      await handleAlert("4738")
       await waitAndClick(await commLocator.Bath2TubSurroundsto7AFFIcon, "Bath2TubSurroundsto7AFFIcon");
-
-      await handleAlert("4667")
-      await acceptTheAlert("4669");
-
+      await acceptTheAlert("4740");
     }
-    await pauseBrowser();
+
+    await pauseBrowser(2000);
+
     if (await (await commLocator.GourmetKitchenBacksplashIcon).isDisplayed()) {
+    
       await handleAlert("4674")
       await waitAndClick(await commLocator.GourmetKitchenBacksplashIcon, "GourmetKitchenBacksplashIcon");
-      await handleAlert("4677")
+      //await handleAlert("4677")
       await acceptTheAlert("4678");
     }
-    // await pauseBrowser()
 
     if (await (await commLocator.btnIncompleteAreas).isDisplayed({ timeout: 10000 }))
       await expectToBeDisplayed(await commLocator.btnIncompleteAreas, "IncompleteAreas button");
@@ -5099,7 +5097,7 @@ class HomePage extends BasePage {
   async clickCWScenarioLink() {
     // await pauseBrowser(30000)
     //temp
-    //await this.openURL("/dc__buyer_editor.aspx?Job__iJobID=206306")
+    //await this.openURL("/dc__buyer_editor.aspx?Job__iJobID=206680")
     //  https://uatdmh.homedesignsystems.com/dc__buyer_editor.aspx?Job__iJobID=205558
 
     await waitAndClick(await homeLocators.scenarioListCW, "scenario list Counter & Wall");

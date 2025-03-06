@@ -111,11 +111,11 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 	@E2E @EEC @copyAction @bvt @wip
 	Scenario Outline: EEC_13.0_Create_New_Counter_&_Wall_Design_Scenario_and_Add_Areas_to_the_Design
 		## open buyer info page
-		When Counter & Wall link under Design Center is open for a new Scenario
-		Then New Counter & Wall Design scenario is created with the following attributes in datatable
+		When Counter & Wall link under Design Center is open for a new scenario
+		Then a new Counter & Wall scenario is created with the given attributes in datatable
 			| scenario_Name | designer_name | effective_Date | is_Active_Scenario |
 			| CW_DS         | Keelea Krear  | current date   | true               |
-		Then an area is added to the design using the plus sign the Incomplete Area button appears and reload the page
+		Then an area is added to the design clicking the plus-sign icon, the Incomplete Area button appears and reload the page
 
 	## CREATE CW Design Scenario
 	@E2E @EEC @copyAction @bvt @wip

@@ -34,7 +34,7 @@ When(/^Flooring products with the given attributes in datatable are added as sta
 
 When(/^EdgeType_Tab is clicked and 1-4inch Round edge_type option is selected$/, async function () {
   await communityMgmtPage.selectEdgeType()
-})
+});
 
 When(/^A pad product with the given attributes in datatable is added as a standard$/, async function (productTable) {
   await communityMgmtPage.padProductSetup(productTable);
@@ -75,15 +75,15 @@ When(/^the given Allowances for floor plan are added for each Area in the CW det
 When(/^Homesite Setup link is clicked in the design center community menu$/, async function () {
   await homePage.clickingOnHomesiteSetupDC();
   await homePage.clickingOnNewButtonInHomesites();
-})
+});
 
 When(/^a new flooring design scenario is created with optional and alternate rooms with given attributes in datatable$/, async function (dt) {
   await communityMgmtPage.createFloorDesignScenario(dt);
-})
+});
 
 When(/^a new flooring design scenario is created with given attributes in datatable$/, async function (dt) {
   await communityMgmtPage.createFloorDesignScenario(dt);
-})
+});
 
 When(/^open Flooring Design Scenario list page of the Buyer$/, async function () {
   await homePage.clickFlooringDesignScenario()
@@ -92,11 +92,11 @@ When(/^open Flooring Design Scenario list page of the Buyer$/, async function ()
 
 When(/^Color and grout, if Tile rooms present, are added to all rooms per following in datatable$/, async function (dt) {
   await communityMgmtPage.addDSColorGrout(dt);
-})
+});
 
 When(/^the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page$/, async function () {
   await communityMgmtPage.openAddjustmentsTab();
-})
+});
 
 When(/^Additional items with price (.+) added to the flooring room editor page$/, async function (price) {
   await communityMgmtPage.addAddlItems(price)
@@ -118,90 +118,86 @@ When(/^Copy Utility link is clicked, Copy Utility page is opened$/, async functi
 
 When(/^A community is copied based on the following specifications in datatable$/, async function (dt) {
   await communityMgmtPage.copyCommunity(dt);
-})
+});
 
-When(/^Counter & Wall link under Design Center is open for a new Scenario$/, async function () {
+When(/^Counter & Wall link under Design Center is open for a new scenario$/, async function () {
   await homePage.clickCWScenarioLink();
 })
 
-// When(/^an area is added to the design using the plus sign the Incomplete Area button appears and reload the page$/, async function () {
-//   await homePage.addCWareWithPlusIconClick();
-// })
-
 When(/^the Show Quotability Status button is clicked in the CW Scenario Overview page$/, async function () {
   await homePage.clickshowQuotabilityStatusButton();
-})
+});
 
 When(/^the create quote button is clicked in the Scenario overview page$/, async function () {
   await communityMgmtPage.clickCreateQuoteBtn(true);
-})
+});
 
 When(/^fill in the required values in the product info fields for the datatable$/, async function (dt) {
   await homePage.createProduct(dt)
-})
+});
 
 When(/^a product key, Product Line attribute is clicked an alert should appear and accepting alert, the ILG Product No value should be cleared$/, async function () {
   await homePage.clickAKeyAttribute();
-})
+});
 
 When(/^User clicks CW tab and then 'Add Product' button in the Community standard setup page$/, async function () {
   await homePage.clickCWTab();
   await homePage.clickingOnAddProductBtnInStandardProducts()
-})
+});
 
 When(/^Floor Plan link under Community Management menu is clicked and Flooring takeOffs page is opened$/, async function () {
   await communityMgmtPage.clickFloorPlanLink()
   await communityMgmtPage.openfloorTakOff()
-})
+});
 
 When(/^Floor Plan link under Community Management menu is clicked and open CW Details takeOffs page$/, async function () {
   await homePage.clickingOnFloorPlansCM()
   await homePage.openCWDetailsPage()
-})
+});
 
 When(/^edit products for Flooring TakeOffs for Entry room and Save the product$/, async function () {
   await communityMgmtPage.clickEditProductFlrBtn()
-})
+});
 
 When(/^edit products for CW TakeOffs for Bath room and Save the product$/, async function () {
   await communityMgmtPage.clickEditProductCWBtn()
-})
+});
 
 When(/^Floor Plan link is clicked and CW Details page is opened$/, async function () {
   await homePage.clickingOnFloorPlansCM()
   await homePage.openCWDetailsPage()
   await communityMgmtPage.expand19Bath2Area()
-})
+});
 
 When(/^CW Standard Products Tab is clicked$/, async function () {
   await homePage.clickCWTab();
-})
+});
 
 When(/^Edit button for a product in Carpet is clicked$/, async function () {
   await homePage.clickFlrProductEditBtn();
-})
+});
 
 When(/^CW tab is clicked and Community Standard setup page opens, click on Edit button of selected product$/, async function () {
   await homePage.clickCWTab();
   await homePage.clickCWProductEditBtn();
-})
+});
 
 When(/^CW tab is clicked and Community Standard setup page opens, click Edit button for (.+) product$/, async function (prod) {
   await homePage.clickCWTab();
   await homePage.clickProductEdit1Btn(prod);
-})
+});
 
 When(/^user click on the Copy button to create to a new scenario using Copy-Scenario$/, async function () {
   await homePage.clickCWCopyBtn();
-})
+});
 
 When(/^User enters the name for new CW scenario$/, async function () {
   await homePage.enterNewCWName();
-})
+});
 
 When(/^user selects (.+) Date and Time and choose Active Scenario checkbox$/, async function (current) {
   await homePage.selectActiveScenario(current);
-})
+});
 
 When(/^user clicks Copy button to submit page with given options$/, async function () {
   await homePage.copySubmitBtn();
