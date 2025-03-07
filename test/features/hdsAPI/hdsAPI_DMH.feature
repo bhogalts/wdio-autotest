@@ -917,7 +917,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
         ##create the target CW design scenario using hds-ui or API and save CW_Scenarioid from the URL
         Given I am logged in to HDS as a Admin
         Given New button is clicked in CW design scenario list page the Buyer Id 195857
-        Then New Counter & Wall Design scenario is created with the following attributes in datatable
+        Then a new Counter & Wall scenario is created with the given attributes in datatable
             | scenario_Name | designer_name | effective_Date | is_Active_Scenario |
             | CW_DSce       | HDS Juliet    | current date   | true               |
         Then save the CW design scenerio id from url query params
