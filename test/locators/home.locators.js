@@ -1885,6 +1885,9 @@ export default {
     },
     get fpImgSrcArr() {
         return $$("//img[@class='output-image'][contains(@src,'data:image/png;base64')]")
+    },
+    get alertSuccessDiv() {
+        return $(".alert.alert-success");
     }
 
     //  , get cw_tab() {

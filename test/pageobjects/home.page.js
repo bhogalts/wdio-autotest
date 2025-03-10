@@ -2692,10 +2692,11 @@ class HomePage extends BasePage {
 
   async clickOnViewButton() {
 
+    await pauseBrowser(3000)
     await scrollIntoViewfn(await commLocator.quotesViewBtn)
     await waitAndClick(await commLocator.quotesViewBtn, "view button"); ////first button for westford 3s community
 
-    await switchToNewWindow("BuyerReportPopup");
+    await switchToNextWindowArray();
     /// in new tab
     await waitAndClick(await commLocator.backButton, "close window button");
     await switchToParentWindow()
@@ -2870,7 +2871,7 @@ class HomePage extends BasePage {
 
   async validateSearchFilterProductsIsDisplayedForSN() {
     await pauseBrowser(10000)  /// 10 sec wait required
-    await assertTextPresentOnElement(await getTextOfElement(await this.styleNumberColumnInTable), (await this.getData())["stylenumber"])
+    await expectToContainText(await getTextOfElement(await this.styleNumberColumnInTable), (await this.getData())["stylenumber"])
   }
 
   async setValueToStyleTypeTextBox() {
@@ -2899,7 +2900,7 @@ class HomePage extends BasePage {
   async validateSearchFilterProductsIsDisplayedForStyleName() {
 
     if (await this.styleNameCoumnInTable)
-      await assertTextPresentOnElement(await getTextOfElement(await this.styleNameCoumnInTable), (await this.getData())["stylename"])
+      await expectToContainText(await getTextOfElement(await this.styleNameCoumnInTable), (await this.getData())["stylename"])
     else {
       await markAPITestFailed("styleNameCoumnInTable - not present")
     }
@@ -4742,7 +4743,7 @@ class HomePage extends BasePage {
     await pauseBrowser(2000);
 
     if (await (await commLocator.GourmetKitchenBacksplashIcon).isDisplayed()) {
-    
+
       await handleAlert("4674")
       await waitAndClick(await commLocator.GourmetKitchenBacksplashIcon, "GourmetKitchenBacksplashIcon");
       //await handleAlert("4677")

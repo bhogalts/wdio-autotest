@@ -616,7 +616,7 @@ When(/^Global HDS Catalog Search List page link under Product Management Menu is
 Then(/^Global HDS Catalog Search List page is loaded$/, async function () {
     await HomePage.expectPageTitle('Global HDS Catalog Search - HDS');
 })
-Then(/^verify the search filter products according to the given keyword for Style Number$/, async function () {
+Then(/^verify the searched products according to F70ACCE Style Number$/, async function () {
     await HomePage.validateSearchFilterProductsIsDisplayedForSN();
 })
 Then(/^Write F70ACCE on Style Number textbox and Searched$/, async function () {
