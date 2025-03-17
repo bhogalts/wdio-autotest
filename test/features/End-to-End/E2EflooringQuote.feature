@@ -91,7 +91,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| dummy_Community_Id |
 			| 6186               |
 
-	@E2E @EE05 @bvt @wip
+	@E2E @EE05 @bvt @wip1
 	Scenario Outline: EE06_Floor_Plan_With_Alternate_Room_Configurations
 		Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 		#When Alternate rooms are added to the floor plans
@@ -189,7 +189,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario
 		Then Check the attributes on the downloaded quote: QuoteID, TotalAmount, Additional item attributes
 
-	@E2E @wip1
+	@E2E @wip
 	Scenario Outline: EEC_15_Validate_Flooring_Quote_Status_Update_Pending_to_Signed_To_Revision
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created
@@ -205,7 +205,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| job_id |
 			| 206354 |
 
-	@E2E @wip1
+	@E2E @wip
 	Scenario Outline: EEC_16_Validate_Flooring_Quote_Status_Set_to_Cancelled
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created
@@ -221,7 +221,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| job_id |
 			| 206354 |
 
-	@E2E @wip1
+	@E2E @wip
 	Scenario Outline: EEC_17_Validate_Flooring_Quote_Status_Update_Signed_To_Completed
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created

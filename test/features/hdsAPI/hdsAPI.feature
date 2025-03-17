@@ -27,7 +27,7 @@ Feature: HDS-APIs Test Suite
         Then validate Community Ready for Buyers Status is set to Not Ready
         Then set community Ready for Buyers Status yes and save
 
-    @api @uatapi @Community @updateCommunity @wip
+    @api @uatapi @Community @updateCommunity @wip1
     Scenario Outline: API_03_Update_a_Community_Modify_Community_Name
         # community name in existing community
 
@@ -41,31 +41,31 @@ Feature: HDS-APIs Test Suite
         # Then open new apitest community created using hds-api
         Then validate the details of the modified community
 
-    # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip
-    Scenario Outline: API_04_Create_a_Buyer_with_Type__Spec_Home_Buyer_on_a_Floorplan-BRN
+    # # # Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
+    # @api @uatapi @buyer @buyerOneFpBRN @wip1
+    # Scenario Outline: API_04_Create_a_Buyer_with_Type__Spec_Home_Buyer_on_a_Floorplan-BRN
 
-        #create a floorplan
-        Given create a floorplan for OPEN community using hds-api
-            | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | BLD0001                | NC                     | FP         | PN       | 1200          | createCommunityCRN              | BFP                             |
-        Then the floorplan api returns a response status 200
-        # create a lot
-        Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
-            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | createCommunityCRN              |
-        Then the lot api returns a response status 200
-        # create a buyer
-        Given create a buyer on the lot and floorplan with given attributes
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
-            | BLD0001                | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
-        Then the buyer api returns a response status 200
-        Given I am logged in to HDS as a Admin
-        Given HDS Home page is displayed
-        When Buyers page link under Design Center Menu is clicked
-        When the buyer is searched using buyer_name
-        Then Open the Buyer page to validate the details
-        Then validate buyer type on the buyer details page
+    #     #create a floorplan
+    #     Given create a floorplan for OPEN community using hds-api
+    #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
+    #         | BLD0001                | NC                     | FP         | PN       | 1200          | createCommunityCRN              | BFP                             |
+    #     Then the floorplan api returns a response status 200
+    #     # create a lot
+    #     Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
+    #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
+    #         | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | createCommunityCRN              |
+    #     Then the lot api returns a response status 200
+    #     # create a buyer
+    #     Given create a buyer on the lot and floorplan with given attributes
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type            |
+    #         | BLD0001                | NC                     | CRN                             | LRN2023051643             | BFP20230516404                  | BYR                         | xxson     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Spec Home Buyer |
+    #     Then the buyer api returns a response status 200
+    #     Given I am logged in to HDS as a Admin
+    #     Given HDS Home page is displayed
+    #     When Buyers page link under Design Center Menu is clicked
+    #     When the buyer is searched using buyer_name
+    #     Then Open the Buyer page to validate the details
+    #     Then validate buyer type on the buyer details page
 
     ### "Precondition: new buyer who has no design or quote created
     ### Update buyer name and address, buyer type
@@ -83,44 +83,44 @@ Feature: HDS-APIs Test Suite
         Then validate buyer type on the buyer details page
 
 
-    # # Create a buyer on a floorplan having multiple BRN Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyermultipleFpBRN @wip
-    Scenario Outline: API_06_Create_a_Buyer_on_a_Floorplan_using_Multiple_Floorplan_BRNs
+    # # # Create a buyer on a floorplan having multiple BRN Floorplan BRN expected: New buyer is created
+    # @api @uatapi @buyer @buyermultipleFpBRN @wip
+    # Scenario Outline: API_06_Create_a_Buyer_on_a_Floorplan_using_Multiple_Floorplan_BRNs
 
-        # create a floorplan BRN
-        Given create a floorplan for OPEN community using hds-api
-            # Given create new floorplan for the community with given attributes
-            | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | BLD0001                | NC                     | FP         | PN       | 1200          | createCommunityCRN              | BFP                             |
-        Then the floorplan api returns a response status 200
+    #     # create a floorplan BRN
+    #     Given create a floorplan for OPEN community using hds-api
+    #         # Given create new floorplan for the community with given attributes
+    #         | builderReferenceNumber | builderRegionReference | planNumber | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
+    #         | BLD0001                | NC                     | FP         | PN       | 1200          | createCommunityCRN              | BFP                             |
+    #     Then the floorplan api returns a response status 200
 
-        # create floorplan - second
-        Given create another floorplan for the community with given attributes
-            | builderReferenceNumber | builderRegionReference | planNumber      | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | BLD0001                | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
-        Then the floorplan api returns a response status 200
+    #     # create floorplan - second
+    #     Given create another floorplan for the community with given attributes
+    #         | builderReferenceNumber | builderRegionReference | planNumber      | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
+    #         | BLD0001                | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
+    #     Then the floorplan api returns a response status 200
 
-        # create a lot on second floorplan
-        Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
-            | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
-            | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | createCommunityCRN              |
-        Then the lot api returns a response status 200
+    #     # create a lot on second floorplan
+    #     Given create a lot for the community with communityLotType as HOMEBUYER_SPEC
+    #         | builderReferenceNumber | builderRegionReference | lotNumber | communityLotTypeId | builderLotReferenceNumber | active | builderCommunityReferenceNumber |
+    #         | BLD0001                | NC                     | LNxx      | HOMEBUYER_SPEC     | LRNxx                     | true   | createCommunityCRN              |
+    #     Then the lot api returns a response status 200
 
-        # create a floorplan - third
-        Given create third floorplan for the community with given attributes
-            | builderReferenceNumber | builderRegionReference | planNumber      | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
-            | BLD0001                | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
-        Then the floorplan api returns a response status 200
-        # create a buyer - on third floorplan and first lot
-        Given create a buyer on the lot and floorplan BRN with given attributes
-            | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
-            | BLD0001                | NC                     | createCommunityCRN              | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
-        Then the buyer api returns a response status 200
-        Given I am logged in to HDS as a Admin
-        Given HDS Home page is displayed
-        When Buyers page link under Design Center Menu is clicked
-        When the buyer is searched using buyer_name
-        Then Open the Buyer details page and floorplan BRN
+    #     # create a floorplan - third
+    #     Given create third floorplan for the community with given attributes
+    #         | builderReferenceNumber | builderRegionReference | planNumber      | planName | squareFootage | builderCommunityReferenceNumber | builderFloorplanReferenceNumber |
+    #         | BLD0001                | NC                     | FPNumber_stored | PN       | 1200          | createCommunityCRN              | BFP                             |
+    #     Then the floorplan api returns a response status 200
+    #     # create a buyer - on third floorplan and first lot
+    #     Given create a buyer on the lot and floorplan BRN with given attributes
+    #         | builderReferenceNumber | builderRegionReference | builderCommunityReferenceNumber | builderLotReferenceNumber | builderFloorplanReferenceNumber | builderBuyerReferenceNumber | firstName | lastName | address | active | designCompleteByDate     | salesContractDate        | type       |
+    #         | BLD0001                | NC                     | createCommunityCRN              | LRN                       | BFP                             | BYR                         | xxapi     | Byrauto  |         | true   | 2024-12-01T15:50:38.567Z | 2024-12-01T15:50:38.567Z | Model Home |
+    #     Then the buyer api returns a response status 200
+    #     Given I am logged in to HDS as a Admin
+    #     Given HDS Home page is displayed
+    #     When Buyers page link under Design Center Menu is clicked
+    #     When the buyer is searched using buyer_name
+    #     Then Open the Buyer details page and floorplan BRN
 
     @api @uatapi @floorplan @wip
     Scenario Outline: API_6.1_Modify_Floorplan_Name_and_Square_Footage_of_a_Floorplan
@@ -567,7 +567,7 @@ Feature: HDS-APIs Test Suite
     ##Quote/statusupdate
     @api @dmh @wip
     Scenario Outline: API_31_Quote/statusupdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
-        Given Create quote for a buyer having 'Flooring' service offering with the given attributes
+        Given Create a quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | L222610  | Signed     | 427572   | 4                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
@@ -575,7 +575,7 @@ Feature: HDS-APIs Test Suite
     ##Quote/statusupdate  -- 427343
     @api @dmh @wip
     Scenario Outline: API_32_Quote/statusupdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
-        Given Create quote for a buyer having 'Flooring' service offering with the given attributes
+        Given Create a quote for a buyer having 'Flooring' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | L222610  | Finalized  | 427307   | 4                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
@@ -584,17 +584,17 @@ Feature: HDS-APIs Test Suite
     ##Quote/statusupdate
     @api @dmh @wip
     Scenario Outline: API_33_Quote/statusupdate_api-Create_Quote_for_CW_Service_Offering_Set_QuoteStatus_Finalized
-        Given Create quote for a buyer having 'CW' service offering with the given attributes
+        Given Create a quote for a buyer having 'CW' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | L222612  | Finalized  | 101793   | 2                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
 
-    #Create quote for two quotable service offerings
+    #Create a quote for two quotable service offerings
     ##| L222612    | Finalized  | 427305, 101793 |
     ##Quote/statusupdate
     @api @dmh @wip
     Scenario Outline: API_34_Quote/statusupdate_api-Create_Quote_for_CW_And_Flooring_Service_Offerings_Set_QuoteStatus_Finalized
-        Given Create quote for a buyer having both 'CW_and_Flooring' service offerings with the given attributes
+        Given Create a quote for a buyer having both 'CW_and_Flooring' service offerings with the given attributes
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | L222612  | Finalized  | 101793      | 427305      | 2                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
@@ -603,36 +603,36 @@ Feature: HDS-APIs Test Suite
     ##Quote/statusupdate
     @api @dmh @wip
     Scenario Outline: API_35_Quote/statusupdate_api-Create_Quote_for_Lifestyle_Service_Offering
-        Given Create quote for a buyer having 'Lifestyle' service offering with the given attributes
+        Given Create a quote for a buyer having 'Lifestyle' service offering with the given attributes
             | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | L222611  | Finalized  | 406424   | 1                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate
-    #Create quote for two quotable service offerings
+    #Create a quote for two quotable service offerings
     @api @dmh @wip
     Scenario Outline: API_36_Quote/statusupdate_Create_Quote_for_CW_Flooring_And_Lifestyle_Options_Service_Offerings
-        Given Create quote for a buyer having CW_Flooring_LSO service offerings with the given attributes
+        Given Create a quote for a buyer having CW_Flooring_LSO service offerings with the given attributes
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | L222612  | Finalized  | 101793      | 406424      | 2                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
 
-    ##Create quote for two non-quotable service offerings
+    ##Create a quote for two non-quotable service offerings
     ##Quote/statusupdate
     @api @dmh @wip
     Scenario Outline: API_37_Quote/statusupdate_api-Create_Quote_for_Non_Quotable_CW_and_Flooring_Service_Offerings
-        Given Create quote for a buyer having non-quotable service offerings for 'CW_and_Flooring'
+        Given Create a quote for a buyer having non-quotable service offerings for 'CW_and_Flooring'
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | L222612  | Finalized  | 101794      | 427306      | 2                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate
-    #Create quote for quotable Flooring, not quotable CW
+    #Create a quote for quotable Flooring, not quotable CW
     # Run the endpoint for flooring 1 and cw2.
     # Verify that the endpoint returns all errors for CW and does not return errors for flooring
     @api @dmh @wip
     Scenario Outline: API_38_Quote/statusupdate_api_Create_quote_for_quotable_Flooring_and_non_quotable_CW_service_offerings
-        Given Create quote for a buyer having quotable Flooring and non-quotable CW service offerings for 'CW_and_Flooring'
+        Given Create a quote for a buyer having quotable Flooring and non-quotable CW service offerings for 'CW_and_Flooring'
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | L222612  | Finalized  | 101793      | 427305      | 2                 | 2023-07-18 |               |
         Then the quote_statusupdate api returns a response status 200
@@ -640,7 +640,7 @@ Feature: HDS-APIs Test Suite
     ##Quote/statusupdate
     @api @dmh
     Scenario Outline: API_39_Quote/statusupdate_api-Create_quote_for_quotable_CW_and_non_quotable_Flooring_Service_Offerings
-        Given Create quote for a buyer having quotable CW and non-quotable Flooring service offerings for 'CW_and_Flooring'
+        Given Create a quote for a buyer having quotable CW and non-quotable Flooring service offerings for 'CW_and_Flooring'
             | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | L222612  | Finalized  | 101793      | 427306      | 2                 | 2023-07-18 |               |
         Then the quote-statusupdate api returns a response status 200

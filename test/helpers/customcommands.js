@@ -38,6 +38,10 @@ async function getScreenshot() {
     await browser.saveScreenshot(`./Reports/screenshots/${moment().format('DD-MMM-YYYY-HH-mm-ss')}.png`);
 }
 
+async function take_screenshot() {
+    await browser.takeScreenshot();
+}
+
 export async function closePageWindow(title = "", isClose = true) {
     const handles = await browser.getWindowHandles();
     try {
@@ -441,7 +445,7 @@ export async function expectToBeEnabled(element, elementLabel) {
     let status = false;
     try {
         status = await expect(element).toBeEnabled();
-        allureReporter.addStep(elementLabel + ' is enabled', "", 'passed');
+        allureReporter.addStep(elementLabel + ' is enabled', await take_screenshot(), 'passed');
     } catch (Error) {
         allureReporter.addStep(elementLabel + ' is not enabled', await getScreenshot(), 'failed');
         throw new ElementNotFoundError(elementLabel + ' element is not enabled');
@@ -485,11 +489,12 @@ export async function expectToBeDisplayed(element, elementLabel = '') {
     try {
         await element.waitForDisplayed({ timeout: WAIT_FOR_TIMEOUT / 2 })
         await expect(element).toBeDisplayed();
-        allureReporter.addStep(elementLabel + ' is displayed ' + new Date().getTime(), await getScreenshot(), 'passed');
+
+        allureReporter.addStep(elementLabel + ' is displayed ' + new Date().getTime(), await take_screenshot(), 'passed');
+
     } catch (error) {
         allureReporter.addStep(elementLabel + ' is not displayed', await getScreenshot(), 'failed');
         throw new ElementNotFoundError('error: ' + error.message)
-
     }
 }
 
@@ -506,24 +511,20 @@ export async function expectToBeGreaterThanZero(val, str) {
 export async function expectToBeEmpty(element, elementLabel) {
     try {
         chaiExpect(element).to.be.empty
-        allureReporter.addStep(elementLabel + ' is empty', await getScreenshot(), 'passed');
+        allureReporter.addStep(elementLabel + ' is empty', await take_screenshot(), 'passed');
     } catch (error) {
         allureReporter.addStep(elementLabel + ' is not empty - error: ' + error, "", 'failed');
         throw new ElementNotFoundError('error: ' + error.message)
-
     }
 }
 
 export async function expectToBeNotEmpty(element, elementLabel) {
     try {
-
         chaiExpect(element).to.not.empty
-
-        allureReporter.addStep(elementLabel + ' is not empty', await getScreenshot(), 'passed');
+        allureReporter.addStep(elementLabel + ' is not empty', await take_screenshot(), 'passed');
     } catch (error) {
         allureReporter.addStep(elementLabel + ' is empty - error: ' + error, await getScreenshot(), 'failed');
         throw new ElementNotFoundError('error: ' + error.message)
-
     }
 }
 
@@ -535,18 +536,17 @@ export async function expectToHaveNonZero(val) {
     } catch (error) {
         allureReporter.addStep(+ error, "", 'failed');
         throw new ElementNotFoundError('error: ' + error.message)
-
     }
 }
 
 export async function expectResponseTimeToBeLessThanX(responseTime, allowedTime = 7000) {
     try {
-        await chaiExpect(responseTime).to.be.lessThan(allowedTime);
-        await allureReporter.addStep("responseTime: " + responseTime + "ms", "", 'passed');
+        chaiExpect(responseTime).to.be.lessThan(allowedTime);
+        allureReporter.addStep("responseTime: " + responseTime + "ms", "", 'passed');
 
     } catch (error) {
         // console.error(error + " | responseTime: " + responseTime + "ms")
-        allureReporter.addStep("responseTime " + error, "", 'failed');
+        allureReporter.addStep("ResponseTime " + error, "", 'failed');
         throw ("responseTime " + error)
     }
 }
@@ -624,7 +624,7 @@ export async function markAPITestFailed(elementLabel = '') {
 export async function expectNotToBeDisplayed(element, elementLabel) {
     try {
         await expect(element).not.toBeDisplayed();
-        allureReporter.addStep(elementLabel + ' - not displayed as expected', await getScreenshot(), 'passed');
+        allureReporter.addStep(elementLabel + ' - not displayed as expected', await take_screenshot(), 'passed');
     } catch (error) {
         allureReporter.addStep(elementLabel + ' is present', await getScreenshot(), 'failed');
         throw new ElementNotFoundError('error: ' + error.message)
@@ -654,7 +654,7 @@ export async function expectToNotToHaveText(title) {
 export async function expectToContainText(text, textPart) {
     try {
         chaiExpect(text).to.include(textPart);
-        allureReporter.addStep(text + " displayed | " + new Date().getTime(), await getScreenshot(), 'passed');
+        await allureReporter.addStep(text + " displayed | " + new Date().getTime(), await take_screenshot(), 'passed');
 
     } catch (error) {
         allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
@@ -666,11 +666,10 @@ export async function expectToContainText(text, textPart) {
 export async function expectToNotToContainText(text, strPart) {
     try {
         chaiExpect(text).to.not.include(strPart);
-        allureReporter.addStep(strPart + " is not displayed as expected", await getScreenshot(), 'passed');
+        allureReporter.addStep(strPart + " is not displayed as expected", await take_screenshot(), 'passed');
     } catch (error) {
         allureReporter.addStep('expectToNotToContainText, error.message: ' + error, "", 'failed');
         throw (error.message)
-
     }
 }
 
@@ -681,7 +680,6 @@ export async function expectToNotToContainTextF(text, strPart) {
     } catch (error) {
         allureReporter.addStep('error.message: ' + error, "", 'failed');
         throw (error)
-
     }
 }
 
@@ -702,7 +700,6 @@ export async function expectStatusContains(status, str) {
     } catch (error) {
         allureReporter.addStep('expectStatusToContain, error.message: ' + error.message, await getScreenshot(), 'failed');
         throw new ElementNotFoundError('error: ' + error.message)
-
     }
 }
 
@@ -713,7 +710,6 @@ export async function expectToBeEqual(title, str) {
     } catch (error) {
         allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');
         throw new ElementNotFoundError('error: ' + error.message)
-
     }
 }
 
@@ -745,7 +741,6 @@ export async function expectToBeFalse(boolVal) {
     } catch (error) {
         allureReporter.addStep(boolVal + ' | error.message: ' + error.message, await getScreenshot(), 'failed');
         throw new ElementNotFoundError('error: ' + error.message)
-
     }
 }
 
@@ -1030,7 +1025,7 @@ export async function waitUntilElementIsEnabled(element, elementLabel, wait = (2
 export async function isElmDisplayed(elm, elementLabel = '') {
     try {
         if (await elm.isDisplayed()) {
-            allureReporter.addStep(elementLabel + ' - element displayed | ' + new Date().getTime(), "", 'passed');
+            allureReporter.addStep(elementLabel + ' - element displayed | ' + new Date().getTime(), await take_screenshot(), 'passed');
             return true;
         }
         else

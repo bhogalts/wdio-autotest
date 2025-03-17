@@ -958,7 +958,7 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await $("(//input[@id='chkUseHDS'])[2]"))
 
     }
-    
+
     async contactSetup(designName) {
 
         // await pauseBrowser(33333)
@@ -1003,9 +1003,10 @@ class CommunityMgmt extends BasePage {
     }
 
     async openFloorPlans(commID) {
-        // try {
 
-        let comm = await getSharedStore('CommunityName');
+     //    await setSharedStore('CommunityName', "pyqk_17Mar E2Ecopy Westford_3s_PH_2");  // temp .. to test only
+
+        const comm = await getSharedStore('CommunityName');
 
         if (!(await urlContainStr('dm__floorplan_list'))) {
 
@@ -1020,11 +1021,6 @@ class CommunityMgmt extends BasePage {
 
             await this.clickFloorPlanLink();
         }
-
-        // } catch (error) {
-        //     console.error(error);
-        // }
-
     }
 
     async openFloorPlansLinkForCommId(commID) {
@@ -1081,7 +1077,7 @@ class CommunityMgmt extends BasePage {
         await sendKeysSetValue(await this.roomsSF6TxtBx, rows[4].Sqr_Footage)
         // await sendKeysSetValue(await this.roomsSF7TxtBx, rows[5].Sqr_Footage)
     }
-    
+
     async setCWSpecifications(dt) {
         let rows = dt.hashes();
     }
@@ -1324,7 +1320,7 @@ class CommunityMgmt extends BasePage {
         await waitForDisappear(await this.LoadingGif);
         await waitAndClick(await this.aSaveBtn, "Save Button")
     }
-    
+
     async openfloorTakOff() {
         try {
             let str;
@@ -1724,7 +1720,7 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await $("(//a[normalize-space()='Whole House Carpet'])[1]"));
         await expectToContainText(await getTextOfElement(await $("#_ctl0_body_lblHeading")), "Room Editor")
     }
-    
+
     async openAddjustmentsTab() {
         this.iniWHCPrice = (await getTextOfElement(await $("tbody tr:nth-child(2) td:nth-child(5)"))).replace('$', '').replace(',', '') /// $40,724
         await setSharedStore('iniWHCPrice', this.iniWHCPrice)
@@ -2062,7 +2058,7 @@ class CommunityMgmt extends BasePage {
             console.error(error)
         }
     }
-    
+
     async comparePDFQuoteText(quoteID = 0) {
         try {
 

@@ -292,37 +292,37 @@ Given(/^Create a lifestyle option for the buyer using api$/, async function (dt)
 
 })
 
-Given(/^Create quote for a buyer having (.+) service offering with the given attributes$/, async function (service, dt) {
+Given(/^Create a quote for a buyer having (.+) service offering with the given attributes$/, async function (service, dt) {
 
     await apiPage.quoteStatusUpdate('quote/statusupdate', dt, service)
 
 })
 
-Given(/^Create quote for a buyer having both (.+) service offerings with the given attributes$/, async function (service, dt) {
+Given(/^Create a quote for a buyer having both (.+) service offerings with the given attributes$/, async function (service, dt) {
 
     await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
 
-Given(/^Create quote for a buyer having non-quotable service offerings for (.+)$/, async function (service, dt) {
+Given(/^Create a quote for a buyer having non-quotable service offerings for (.+)$/, async function (service, dt) {
 
     await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
 
-Given(/^Create quote for a buyer having quotable Flooring and non-quotable CW service offerings for (.+)$/, async function (service, dt) {
+Given(/^Create a quote for a buyer having quotable Flooring and non-quotable CW service offerings for (.+)$/, async function (service, dt) {
 
     await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
 
-Given(/^Create quote for a buyer having quotable CW and non-quotable Flooring service offerings for (.+)$/, async function (service, dt) {
+Given(/^Create a quote for a buyer having quotable CW and non-quotable Flooring service offerings for (.+)$/, async function (service, dt) {
 
     await apiPage.quoteStatusUpdate_Fr_CW('quote/statusupdate', dt, service)
 
 })
 
-Given(/^Create quote for a buyer having CW_Flooring_LSO service offerings with the given attributes$/, async function (dt) {
+Given(/^Create a quote for a buyer having CW_Flooring_LSO service offerings with the given attributes$/, async function (dt) {
 
     await apiPage.quoteStatusUpdate_Fr_CW_LS('quote/statusupdate', dt)
 

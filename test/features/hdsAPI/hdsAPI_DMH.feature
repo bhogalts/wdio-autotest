@@ -494,7 +494,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ##Quote/statusupdate
     @api @dmh @wip
     Scenario Outline: API_26_Quote/statusUpdate_api-Create_Quote_for_Flooring_Service_Offering_Set_QuoteStatus_Signed
-        Given Create quote for a buyer having 'Flooring' service offering with the given attributes
+        Given Create a quote for a buyer having 'Flooring' service offering with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | 199089 | L000463  | Signed     | 415908   | 4                 | 2025-01-05 |               |
         Then the quote_statusupdate api returns a response status 200
@@ -502,7 +502,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ##Quote/statusupdate  -- 427343 jobId: 199215 | 199303
     @api @dmh @wip
     Scenario Outline: API_27_Quote/statusUpdate_api-Create_quote_for_Flooring_Service_Offering_Set_QuoteStatus_Finalized
-        Given Create quote for a buyer having 'Flooring' service offering with the given attributes
+        Given Create a quote for a buyer having 'Flooring' service offering with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | 199303 | L001609  | Finalized  | 416816   | 4                 | 2025-01-01 |               |
         Then the quote_statusupdate api returns a response status 200
@@ -513,17 +513,17 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ##Quote/statusupdate
     @api @dmh @wip
     Scenario Outline: API_28_Quote/statusUpdate_api-Create_Quote_for_CW_Service_Offering_Set_QuoteStatus_Finalized
-        Given Create quote for a buyer having 'CW' service offering with the given attributes
+        Given Create a quote for a buyer having 'CW' service offering with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | 199169 | L001394  | Finalized  | 104226   | 2                 | 2025-01-01 |               |
         Then the quote_statusupdate api returns a response status 200
 
-    #Create quote for two quotable service offerings
+    #Create a quote for two quotable service offerings
     ##| 222612    | Finalized  | 427305, 101793 |
     ##Quote/statusupdate
     @api @dmh @wip
     Scenario Outline: API_29_Quote/statusUpdate_api-Create_Quote_for_CW_And_Flooring_Service_Offerings_Set_QuoteStatus_Finalized
-        Given Create quote for a buyer having both 'CW_and_Flooring' service offerings with the given attributes
+        Given Create a quote for a buyer having both 'CW_and_Flooring' service offerings with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | 199140 | L000480  | Finalized  | 103829      | 416816      | 2                 | 2025-01-01 |               |
         Then the quote_statusupdate api returns a response status 200
@@ -532,36 +532,36 @@ Feature: HDS-APIs UAT-DMH Test Suite
     ##Quote/statusupdate
     @api @dmh @wip
     Scenario Outline: API_30_Quote/statusUpdate_api-Create_Quote_for_Lifestyle_Service_Offering
-        Given Create quote for a buyer having 'Lifestyle' service offering with the given attributes
+        Given Create a quote for a buyer having 'Lifestyle' service offering with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId | serviceOfferingId | signedOn   | designerEmail |
             | 198972 | L000460  | Finalized  | 414612   | 1                 | 2025-01-01 |               |
         Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate
-    #Create quote for two quotable service offerings
+    #Create a quote for two quotable service offerings
     @api @dmh @wip
     Scenario Outline: API_31_Quote/statusUpdate_Create_Quote_for_CW_Flooring_And_Lifestyle_Options_Service_Offerings
-        Given Create quote for a buyer having CW_Flooring_LSO service offerings with the given attributes
+        Given Create a quote for a buyer having CW_Flooring_LSO service offerings with the given attributes
             | JobId  | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
             | 199169 | L001394  | Finalized  | 104226      | 406424      | 2                 | 2025-01-01 |               |
         Then the quote_statusupdate api returns a response status 200
 
-    ##Create quote for two non-quotable service offerings
+    ##Create a quote for two non-quotable service offerings
     ##Quote/statusupdate
     # @api @dmh
     # Scenario Outline: API_32_Quote/statusUpdate_api-Create_Quote_for_Non_Quotable_CW_and_Flooring_Service_Offerings
-    #     Given Create quote for a buyer having non-quotable service offerings for 'CW_and_Flooring'
+    #     Given Create a quote for a buyer having non-quotable service offerings for 'CW_and_Flooring'
     #         | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
     #         | 222612   | Finalized  | 101794      | 427306      | 2                 | 2025-01-01 |               |
     #     Then the quote_statusupdate api returns a response status 200
 
     ##Quote/statusupdate
-    #Create quote for quotable Flooring, not quotable CW
+    #Create a quote for quotable Flooring, not quotable CW
     # Run the endpoint for flooring 1 and cw2.
     # Verify that the endpoint returns all errors for CW and does not return errors for flooring
     # @api @dmh
     # Scenario Outline: API_33_Quote/statusUpdate_api_Create_quote_for_a_quotable_Flooring_and_a_non_quotable_CW_service_offerings
-    #     Given Create quote for a buyer having quotable Flooring and non-quotable CW service offerings for 'CW_and_Flooring'
+    #     Given Create a quote for a buyer having quotable Flooring and non-quotable CW service offerings for 'CW_and_Flooring'
     #         | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
     #         | 222612   | Finalized  | 101793      | 427305      | 2                 | 2025-01-01 |               |
     #     Then the quote_statusupdate api returns a response status 200
@@ -569,7 +569,7 @@ Feature: HDS-APIs UAT-DMH Test Suite
     # ##Quote/statusupdate
     # @api @dmh
     # Scenario Outline: API_34_Quote/statusUpdate_api-Create_quote_for_a_quotable_CW_and_non_quotable_Flooring_Service_Offerings
-    #     Given Create quote for a buyer having quotable CW and non-quotable Flooring service offerings for 'CW_and_Flooring'
+    #     Given Create a quote for a buyer having quotable CW and non-quotable Flooring service offerings for 'CW_and_Flooring'
     #         | LOT_GRID | DMH_Status | designId_CW | designId_Fr | serviceOfferingId | signedOn   | designerEmail |
     #         | 222612   | Finalized  | 101793      | 427306      | 2                 | 2025-01-01 |               |
     #     Then the quote-statusupdate api returns a response status 200

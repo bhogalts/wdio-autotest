@@ -21,14 +21,14 @@ export default class appData {
             //return process.env.ENV = "QA"
             //return process.env.ENV = "STAGING"
 
-            // return process.env.ENV = "UAT" // TollBros integration
+            //return process.env.ENV = "UAT" // TollBros integration
 
             // return process.env.ENV = "HDSAPIQA" // QAMAINT
 
             //return process.env.ENV = "HDSJAVAV2DEV"  // v2 JAVA
             //return process.env.ENV = "HDSJAVAUAT"
-        // return process.env.ENV = "HDSJAVADEV" // v1 java
-        return process.env.ENV = "DMH"
+            // return process.env.ENV = "HDSJAVADEV" // v1 java
+            return process.env.ENV = "DMH"
 
     }
 
@@ -153,9 +153,13 @@ export default class appData {
                 hdsBaseUrl: jsonData["HDS_QAMAINT"],
                 apiBaseUrl: jsonData["HDS_API_QA"],
             }
+        } else if (env === 'HDSAPIPROD') {
+            return {
+                hdsBaseUrl: jsonData["HDS_PROD"],
+                apiBaseUrl: jsonData["HDS_API_PROD"],
+            }
         }
     }
-
     getCredentials() {
         let username, password
         credData.Admin.forEach(admin => {

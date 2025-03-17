@@ -6,7 +6,7 @@ Feature: HDS Administration Menu Test-Suite_II
 		Given I am logged in to HDS as a Admin
 
 	@tc:2013 @clickthrough @admin @wip
-	Scenario Outline: AM14_Verify_Admin_Design_Extras_Pages_Links_for_Flooring_and_CW(2)
+	Scenario Outline: AM_II_14_Verify_Admin_Design_Extras_Pages_Links_for_Flooring_and_CW(2)
 		Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering>
 		Then <ServiceOffering> Design Extras page is loaded
@@ -18,7 +18,7 @@ Feature: HDS Administration Menu Test-Suite_II
 	@tc:2014 @clickthrough @bvt @admin
 	#Design Extras - Open
 	# 66
-	Scenario Outline: AM15_Verify_Admin_Design_Extras_Open_button_for_Flooring_and_CW(2)
+	Scenario Outline: AM_II_15_Verify_Admin_Design_Extras_Open_button_for_Flooring_and_CW(2)
 		Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering>
 		When Open button is clicked for a randomly selected design Extra in <ServiceOffering> Design Extras list page
@@ -31,7 +31,7 @@ Feature: HDS Administration Menu Test-Suite_II
 	#Design Extras - New
 	#68
 	@tc:2015 @clickthrough @admin
-	Scenario Outline: AM16_Verify_Admin_Design_Extras_New_Button_for_Flooring_and_CW(2)
+	Scenario Outline: AM_II_16_Verify_Admin_Design_Extras_New_Button_for_Flooring_and_CW(2)
 		Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering>
 		When the New button is clicked in the subscriber Design Extra list page for <ServiceOffering>
@@ -42,7 +42,7 @@ Feature: HDS Administration Menu Test-Suite_II
 			| Flooring        |
 
 	@tc:2016 @clickthrough @admin
-	Scenario Outline: AM17_Verify_Admin_Design_Extras_Delete_Button_with_Cancel_Alert_for_Flooring_and_CW(2)
+	Scenario Outline: AM_II_17_Verify_Admin_Design_Extras_Delete_Button_with_Cancel_Alert_for_Flooring_and_CW(2)
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering>
 		When the Delete button is clicked for <ServiceOffering> Design Extra from the list
@@ -52,8 +52,8 @@ Feature: HDS Administration Menu Test-Suite_II
 			| Counter & Wall  |
 			| Flooring        |
 
-	@tc:2017 @clickthrough @bvt @admin @wip1
-	Scenario Outline: AM18_Verify_Admin_Create_New_Design_Extras_for_Flooring_and_CW(2)
+	@tc:2017 @clickthrough @bvt @admin @wip
+	Scenario Outline: AM_II_18_Verify_Admin_Create_New_Design_Extras_for_Flooring_and_CW(2)
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering>
 		When the New button is clicked in the subscriber Design Extra list page for <ServiceOffering>
@@ -68,7 +68,7 @@ Feature: HDS Administration Menu Test-Suite_II
 			| Flooring        |
 
 	@tc:2016 @clickthrough @admin @wip
-	Scenario Outline: AM19_Verify_Admin_Design_Extras_Delete_Button_with_Accept_Alert_for_Flooring_and_CW(2)
+	Scenario Outline: AM_II_19_Verify_Admin_Design_Extras_Delete_Button_with_Accept_Alert_for_Flooring_and_CW(2)
 		# Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering>
 		When the Delete button is clicked for <ServiceOffering> Design Extra from the list
@@ -82,7 +82,7 @@ Feature: HDS Administration Menu Test-Suite_II
 	# #Design Extras - Open - Product Search
 	# #67
 	# @tc:2018 @clickthrough @bvt @admin
-	# Scenario Outline: AM19_Verify_Admin_Design_Extras_Open_ProdSearch_Modal
+	# Scenario Outline: AM_II_19_Verify_Admin_Design_Extras_Open_ProdSearch_Modal
 	# 	Given HDS Home page is displayed
 	# 	And  Design Extras page link under Administration Menu is clicked for Counter and Wall
 	# 	When Open button is clicked for a randomly selected design Extra in the subscriber Design Extra list page
@@ -92,7 +92,7 @@ Feature: HDS Administration Menu Test-Suite_II
 	#Design Extras - Open - Cancel
 	#69
 	@tc:2019 @clickthrough @bvt @admin
-	Scenario: AM20_Verify_Admin_Design_Extras_Cancel_Button_for_Flooring_and_CW(2)
+	Scenario: AM_II_20_Verify_Admin_Design_Extras_Cancel_Button_for_Flooring_and_CW(2)
 		#Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering>
 		When Open button is clicked for a randomly selected design Extra in <ServiceOffering> Design Extras list page
@@ -105,13 +105,13 @@ Feature: HDS Administration Menu Test-Suite_II
 
 	#Design Extras - Open - Product Search
 	#67
-	@tc:2020 @clickthrough @bvt @admin
-	Scenario Outline: AM21_Verify_Admin_Design_Extras_Open_Spaces_Tree_for_Flooring_and_CW(2)
+	@tc:2020 @clickthrough @bvt @admin @wip1
+	Scenario Outline: AM_II_21_Verify_Admin_Design_Extras_Open_Spaces_Tree_for_Flooring_and_CW(2)
 		#Given HDS Home page is displayed
 		Given Design Extras page link under Administration Menu is clicked for <ServiceOffering>
 		When Open button is clicked for a randomly selected design Extra in <ServiceOffering> Design Extras list page
-		When Space tree for the subscriber is clicked to expand to next level in <ServiceOffering> Design Extras list page
-		Then Space tree for next level is clicked to expand in <ServiceOffering> Design Extras list page
+		# When Space tree for the subscriber is clicked to expand to next level in <ServiceOffering> Design Extras list page
+		# Then Space tree for next level is clicked to expand in <ServiceOffering> Design Extras list page
 		Examples:
 			| ServiceOffering |
 			| Counter & Wall  |

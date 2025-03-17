@@ -38,7 +38,7 @@ Feature: HDS-APIs Integrations Test-Suite
 
 
     ## Create a buyer on a floorplan using only one Floorplan BRN expected: New buyer is created
-    @api @uatapi @buyer @buyerOneFpBRN @wip
+    @api @uatapi @buyer @buyerOneFpBRN @wip1
     Scenario Outline: API_05_Modify_a_Buyer_From_Spec_Home_Buyer_to_Spec_Home
         # update a buyer
         Given call buyer api to update buyer_name, address, buyer_type and base_price
@@ -498,14 +498,14 @@ Feature: HDS-APIs Integrations Test-Suite
 
     ## Create a community in Taylor Morrison - NC subscriber - Expected 403 Forbiddon error
     @api @uatapi @community @wip1
-    Scenario Outline: API_Attempt_to_create_a_community_for_Taylor_Morrison_NC_subscriber
+    Scenario Outline: API_33_Attempt_to_create_a_community_for_Taylor_Morrison_NC_subscriber
         Given create a community using hds-api for Taylor Morrison - NC subscriber
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | BLD0001                | NC                     | Comm apitest  | CRN                             |
         Then Communities api returns a response status 403
 
     @api @uatapi @Community @updateCommunity @wip1
-    Scenario Outline: API_Create_a_community_and_Modify_Community-name
+    Scenario Outline: API_34_Create_a_community_and_Modify_Community-name
         Given create a community using hds-api
             | builderReferenceNumber | builderRegionReference | communityName | builderCommunityReferenceNumber |
             | BLD0003                | NVR                    | Comm apitest  | CRN                             |
