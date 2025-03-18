@@ -1657,7 +1657,7 @@ class CommunityMgmt extends BasePage {
             if (rows[0].Set_Active_Scenario)
                 await waitAndClick(await this.activeScenarioChk, "Use as Active Scenario Checkbox")
 
-            await sendKeys(await this.desgScnNotesTxtarea, desgName + " " + rows[0].Design_Scenario_Comments + ' ' + randTxt, "designScenario Comments")
+            await sendKeys(await this.desgScnNotesTxtarea, desgName + " " + rows[0].Design_Scenario_Comments + ' ' + randTxt, "designScenario Comments- community: " + await getSharedStore('CommunityName'))
             // next button
             await waitAndClick(await this.desgScnNextFinishBtn, "designScenario Next Button")
 
@@ -1671,16 +1671,16 @@ class CommunityMgmt extends BasePage {
             await waitAndClick(await this.desgScnNextFinishBtn, "design scenario Finish button")
 
             await setSharedStore("flrDesignSceName", desgName);
-            await this.newDesignScenario(desgName);
+            // await this.newDesignScenario(desgName);
 
         } catch (err) {
             console.error(err)
         }
     }
 
-    async newDesignScenario(title) {
+    async newDesignScenario(title="") {
 
-        await expectToContainText(await getTextOfElement(await this.h2DSTitle), title)
+        await expectToContainText(await getTextOfElement(await this.h2DSTitle), await getSharedStore("flrDesignSceName") || title)
     }
 
     async addDSColorGrout(dt) {

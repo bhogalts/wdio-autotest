@@ -323,6 +323,9 @@ Then(/^validate flooring scenario editor page (.+) 'selections cannot be edited'
     await homePage.validateErrorMsg(false, "Flooring");
 })
 
+Then(/^flooring design scenario successfully created with the given attributes$/, async () => {
+  await communityMgmtPage.newDesignScenario()
+});
 
 // Then(/^xxxx$/, async () => {
 //   //ZZZZ

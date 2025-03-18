@@ -106,6 +106,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		When a new flooring design scenario is created with given attributes in datatable
 			| Buyer_Name          | Design_Scenario_Name | Design_Scenario_Comments      | Set_Active_Scenario | createOptionalRooms |
 			| AutoTstReactivateQt | Flr_DS               | ds notes testing comments 122 | true                | false               |
+		Then flooring design scenario successfully created with the given attributes
 
 	## CREATE CW Design Scenario
 	@E2E @EEC @copyAction @bvt @wip

@@ -654,7 +654,7 @@ export async function expectToNotToHaveText(title) {
 export async function expectToContainText(text, textPart) {
     try {
         chaiExpect(text).to.include(textPart);
-        await allureReporter.addStep(text + " displayed | " + new Date().getTime(), await take_screenshot(), 'passed');
+        allureReporter.addStep(text + " displayed | " + new Date().getTime(), await take_screenshot(), 'passed');
 
     } catch (error) {
         allureReporter.addStep('expectToContainText, error.message: ' + error.message, await getScreenshot(), 'failed');

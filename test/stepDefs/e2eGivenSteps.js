@@ -52,7 +52,7 @@ Given(/^open buyer information page for the buyer_id (.+) having a (.+) quote cr
 });
 
 Given(/^Flooring Design Scenario page is opened for the Buyer$/, async function () {
-  // await HomePage.clickingOnBuyersDC();
+  // await homePage.clickingOnBuyersDC();
   await homePage.clickFlooringDesignScenario()
   await homePage.clickDesignScNewbtn()
 });

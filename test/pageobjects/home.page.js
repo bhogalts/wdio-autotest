@@ -3255,6 +3255,7 @@ class HomePage extends BasePage {
   }
 
   async clickFlooringDesignScenario() {
+    //await pauseBrowser(32000)
     await waitAndClick(await this.flooringScenarioListLink, "flooring DesignScenario Link")
   }
 
@@ -3299,7 +3300,7 @@ class HomePage extends BasePage {
     await waitAndClick(await $(`${loc}`), "open button");
   }
 
-  async searchCommunity(Community_Name = "Westford 3s PH 2") {
+  async searchCommunity(Community_Name = "") {
 
     await sendKeys(await homeLocators.searchBox, Community_Name, "communities search box");
     await waitAndClick(await this.searchGo, "Search Go button");
@@ -3902,7 +3903,7 @@ class HomePage extends BasePage {
 
   }
 
-  async setValueToCommunitiesSearchBox(communityName = "Westford 3s PH 2") {
+  async setValueToCommunitiesSearchBox(communityName = "") {
 
     /// temp only to validate the test
     //await setSharedStore("commTitleSmall", "dnea_26Feb Westford_3s_PH_2")
@@ -3913,11 +3914,11 @@ class HomePage extends BasePage {
 
       if (strComm)
         await sendKeys(await this.searchBox, strComm, "communityName");
-      else {
-        if ((process.env.ENV).trim() == "DMH")
-          communityName = "Westford 3s PH 2"
-        await sendKeys(await this.searchBox, communityName, "communityName");
-      }
+      // else {
+      //   if ((process.env.ENV).trim() == "DMH")
+      //     communityName = "Westford 3s PH 2"
+      //   await sendKeys(await this.searchBox, communityName, "communityName");
+      // }
 
       await waitAndClick(await this.searchGo, "search go");
       //await waitForDisappear(await homeLocators.LoadingGif);
