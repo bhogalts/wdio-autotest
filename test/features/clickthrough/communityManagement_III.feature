@@ -20,7 +20,7 @@ Feature: HDS Community_Management_III Test-Suite
 			| Westford 3s PH 2 |
 
 	#CM - Open - Floor Plans  -  - Flooring Take off - Allowance Comparison
-	@tc:2226 @clickthrough @bvt @communityManagement @wip1
+	@tc:2226 @clickthrough @bvt @communityManagement @wip
 	Scenario Outline: CM_III_02_Verify_Community_FloorPlan_Flooring_Take_Offs_Allowance_Comparison
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -255,7 +255,7 @@ Feature: HDS Community_Management_III Test-Suite
 	#164
 	@tc:2240 @clickthrough @communityManagement @wip
 	Scenario Outline: CM_III_16_Verify_Community_FloorPlan_CW_Details_Page_ExpandAll_and_CollpseAll_Rooms
-		#Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When User opens community named <Community_Name>
 		And User clicks on Floor Plans link under Community Management
@@ -283,11 +283,9 @@ Feature: HDS Community_Management_III Test-Suite
 	# 	Examples:
 	# 		| Community_Name   |
 	# 		| Westford 3s PH 2 |
-
-
 	@tc:2242 @clickthrough @Floorplan @wip
 	Scenario Outline: CM_III_18_Community_Floorplan_Copy_Floorplan_with_Counter_Wall_Option_and_Delete_Floorplan
-		# Given HDS Home page is displayed
+		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		Given Open Floor Plans page under the Community Management menu for the Community_Id <Community_Id>
 		When User clicks Copy button to open dm__floorplan_copy page and to copy the floorplan
@@ -322,4 +320,3 @@ Feature: HDS Community_Management_III Test-Suite
 		Examples:
 			| Community_Id |
 			| 4673         |
-

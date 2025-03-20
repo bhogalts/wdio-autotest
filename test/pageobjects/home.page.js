@@ -5241,6 +5241,8 @@ class HomePage extends BasePage {
     await handleAlert("5179")
     await waitAndClick(await homeLocators.deleteFloorplanBtn, "Floorplan Delete button");
     await acceptTheAlert();
+
+    await expectNotToBeDisplayed(await homeLocators.deleteFloorplanBtn, "Floorplan Delete button");
   }
 
   async clickOnDeleteBtn() {
@@ -5248,9 +5250,10 @@ class HomePage extends BasePage {
     consoleLog("5178 copyFloorPlanName: " + await getSharedStore("copyFloorPlanName"))
     const deleteWebElm = await getWebElement(await homeLocators.deleteFloorplanBtnStr, await getSharedStore("copyFloorPlanName"));
 
-    if (await deleteWebElm.isDisplayed({ timeout: 2000 })) {
+    if (await (await deleteWebElm).isDisplayed({ timeout: 2000 }) || await (await homeLocators.deleteAncBtnInYellowDiv).isDisplayed({ timeout: 2000 })) {
       await handleAlert("5163")
-      await waitAndClick(await deleteWebElm, "Floorplan Delete button");
+      await deleteWebElm.isDisplayed() ? (await waitAndClick(await deleteWebElm, "Floorplan Delete button")) : await waitAndClick(await homeLocators.deleteAncBtnInYellowDiv)
+      
       await acceptTheAlert();
 
       await expectNotToBeDisplayed(await deleteWebElm, await getSharedStore("copyFloorPlanName") + " Floorplan");

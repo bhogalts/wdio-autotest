@@ -1172,8 +1172,8 @@ export default {
     get deleteFloorplanBtn() {
         return $(`//td[normalize-space()='Copy of Copy of Eastwood']/parent::tr//a[normalize-space()='Delete']`);
     },
-    get deleteFloorplanBtnStr() {
-        return (`//td[normalize-space()='xx']/parent::tr//td/a[2]`); /// //td[normalize-space()='151 Copy of Eastwood']/parent::tr//td/a[2]
+    get deleteAncBtnInYellowDiv() {
+        return $(`tr[class='yellow-highlight'] a[class='btn btn-xs btn-danger']`);
     },
     get CWStructureLinkTxt() {
         return (`(//td[normalize-space()='xx']/parent::tr//button)[1]`);  //281 Copy of Eastwood
