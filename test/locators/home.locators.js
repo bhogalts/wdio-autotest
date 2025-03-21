@@ -905,6 +905,9 @@ export default {
     get insertNewBtn() {
         return $("#_ctl0_body_btInsertNew");
     },
+    get h2StrongSpan() {
+        return $("h2 strong span");
+    },
     get h2Smallspan() {
         return $("span[data-bind='with: scenario']");
     },
@@ -1118,7 +1121,7 @@ export default {
     get searchProductsModal() {
         return $("//h4[text()='Search Products']");
     },
-    get commmunitiesCM() {
+    get communitiesCM() {
         return $("//a[@href='/communitymanagement/community/list.aspx']");
     },
     get communitySetupPanel() {
@@ -1171,6 +1174,9 @@ export default {
     },
     get deleteFloorplanBtn() {
         return $(`//td[normalize-space()='Copy of Copy of Eastwood']/parent::tr//a[normalize-space()='Delete']`);
+    },
+    get deleteFloorplanBtnStr() {
+        return (`//td[normalize-space()='xx']/parent::tr//td/a[2]`); /// //td[normalize-space()='151 Copy of Eastwood']/parent::tr//td/a[2]
     },
     get deleteAncBtnInYellowDiv() {
         return $(`tr[class='yellow-highlight'] a[class='btn btn-xs btn-danger']`);
@@ -1806,6 +1812,12 @@ export default {
     },
     get designSceAmtTxt() {
         return $(`(//input[@type='checkbox'])[1]`)
+    },
+    get copyCWAreaBtn() {
+        return $("(//button[@title='Copy Counter & Wall Area'])[1]")
+    },
+    get unSavedChanges() {
+        return $("div[class='unsavedChanges'] div strong")
     },
     get viewDetailsBtn() {
         return $(`(//a[normalize-space()='View Details'])[1]`)

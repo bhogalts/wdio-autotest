@@ -24,7 +24,7 @@ Feature: HDS Community_Management_II Test-Suite
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
 		And User clicks on Homesite Link under Community Management
-		When the Edit button for the first homesite listed in the commmunity Homesite setup page is clicked
+		When the Edit button for the first homesite listed in the community Homesite setup page is clicked
 		Then the Community Homesite Editor page is loaded
 		Examples:
 			| Community_Name   |
@@ -32,13 +32,13 @@ Feature: HDS Community_Management_II Test-Suite
 
 	#CM - Open - Homesites   - New
 	@tc:2207 @clickthrough @communityManagement @wip1
-	Scenario Outline: CM_II_03_Verify_New_Button_Click_to_Open_Commmunity_Homesite_Setup_page
+	Scenario Outline: CM_II_03_Verify_New_Button_Click_to_Open_Community_Homesite_Setup_page
 		CM_II_03_Verify_Community_Homesite_Setup_New_Button_Click
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
 		When open button is clicked for community named <Community_Name>
 		And User clicks on Homesite Link under Community Management
-		And the New button is clicked in the commmunity Homesite setup page
+		And the New button is clicked in the community Homesite setup page
 		Then the Community Homesite Editor page is loaded
 		Examples:
 			| Community_Name   |

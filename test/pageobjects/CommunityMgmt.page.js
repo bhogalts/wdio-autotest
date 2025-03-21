@@ -864,7 +864,7 @@ class CommunityMgmt extends BasePage {
     async uncheckOpenCommunity(comm = "copyutility") {
 
         for (let index = 0; index < 90; index++) {
-            await waitAndClick(await homeLocators.commmunitiesCM, "commmunities link in CommMgmt");
+            await waitAndClick(await homeLocators.communitiesCM, "communities link in CommMgmt");
             await selectByTxt(await $("#_ctl0_body_cboViews"), "Closed Communities")
 
             await sendKeys(await this.searchPhraseTxt, comm);

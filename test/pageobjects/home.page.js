@@ -224,9 +224,11 @@ class HomePage extends BasePage {
   get editLogoModaldiv() {
     return $("//div[@data-bind='foreach: logoarray']");
   }
-
   get isProcessingdiv() {
     return $('//div[@data-bind="visible: IsProcessing()"]');
+  }
+  get isProcessing9div() {
+    return $('(//div[@data-bind="visible: IsProcessing()"])[9]');
   }
   get isProcessingSpanxx() {
     return ("(//span[@data-bind='visible: IsProcessing()'])[xx]");
@@ -1005,7 +1007,7 @@ class HomePage extends BasePage {
   get searchProductsModal() {
     return $("//h4[text()='Search Products']");
   }
-  get commmunitiesCM() {
+  get communitiesCM() {
     return $("//a[@href='/communitymanagement/community/list.aspx']");
   }
   get communitySetupPanel() {
@@ -1649,7 +1651,7 @@ class HomePage extends BasePage {
       case 'CopyingArea':
         await scrollIntoViewfn(await this.closeSecBtn);
         await waitAndClick(await this.closeSecBtn, "RoomCopy modal Close button");
-        await this.unsavedAlert();
+        await this.unSavedAlert();
         break;
 
       case 'ImportWindowTreatementTemplate':
@@ -3306,6 +3308,14 @@ class HomePage extends BasePage {
     await waitAndClick(await this.searchGo, "Search Go button");
   }
 
+
+  async searchCommunityAndOpen(Community_Name = "") {
+
+    await sendKeys(await homeLocators.searchBox, Community_Name, "communities search box");
+    await waitAndClick(await this.searchGo, "Search Go button");
+
+    await this.clickingOnOpenButtonInDCCommunities();
+  }
   async setStatusValueToBuyers(communityName, buyerStatus) {
 
     // if ((process.env.ENV).trim() == "DMH")
@@ -3837,7 +3847,7 @@ class HomePage extends BasePage {
 
     if (!(await urlContainStr("dm__standard_product_editor"))) {
       //await waitForDisappear(await homeLocators.LoadingGif);
-      await waitAndClick(await this.commmunitiesCM, "commmunities link in Community Management");
+      await waitAndClick(await this.communitiesCM, "communities link in Community Management");
     }
   }
 
@@ -4333,7 +4343,7 @@ class HomePage extends BasePage {
     //await waitAndClick(await homeLocators.extraRulesSubFloorOpen3Btn, "extraRulesSubFloor third Open button") // 3rd Open
     //await this.extraFlooringRulesValues(3);
 
-    // await waitAndClick(await homeLocators.commmunitiesCM, "commmunities Comm Mgmt link")
+    // await waitAndClick(await homeLocators.communitiesCM, "communities Comm Mgmt link")
     // } catch (error) {
     //   consoleError(error);
     // }
@@ -5253,7 +5263,7 @@ class HomePage extends BasePage {
     if (await (await deleteWebElm).isDisplayed({ timeout: 2000 }) || await (await homeLocators.deleteAncBtnInYellowDiv).isDisplayed({ timeout: 2000 })) {
       await handleAlert("5163")
       await deleteWebElm.isDisplayed() ? (await waitAndClick(await deleteWebElm, "Floorplan Delete button")) : await waitAndClick(await homeLocators.deleteAncBtnInYellowDiv)
-      
+
       await acceptTheAlert();
 
       await expectNotToBeDisplayed(await deleteWebElm, await getSharedStore("copyFloorPlanName") + " Floorplan");
@@ -5361,21 +5371,22 @@ class HomePage extends BasePage {
     await waitForDisappear(await homeLocators.LoadingGif);
   }
 
-  async unsavedAlert() {
+  async unSavedAlert() {
 
     await this.unSavedData()
-
+    await handleAlert("5369L")
     await this.open();
-    await handleAlert("5179L") //// reqd for QAmaint
+    await handleAlert("5371l") //// reqd for QAmaint
     await acceptTheAlert();
-    await acceptTheAlert();
+    //await acceptTheAlert();
   }
 
   async unSavedData() {
-
-    if (await (await $("div[class='unsavedChanges'] div strong").isDisplayed())) {
+    if (await (await homeLocators.unSavedChanges).isDisplayed()) {
       if (await (await homeLocators.cmdSave).isClickable())
         await waitAndClick(await homeLocators.cmdSave)
+    } else {
+      consoleLog("5382L: unSavedData() div not displayed")
     }
   }
 
@@ -5667,10 +5678,11 @@ class HomePage extends BasePage {
       allwanceVal = (allwanceVal > 0) ? 0 : 1;
       await sendKeysSetValue(await commLocator.CW1EntryExpandAllowancesTextbox, allwanceVal);
 
+      await waitAndClick(await homeLocators.h2StrongSpan, "h2StrongSpan");
+      
     }
     else
       await skiptheStep("CW1EntryExpandAllowancesTextbox not displayed")
-
   }
 
   async clickOnBathRoomExpandBtn() {
@@ -5680,14 +5692,18 @@ class HomePage extends BasePage {
 
   async clickingOnCopyBtnAreaInCWStructre() {
     //await waitForDisappear(await homeLocators.LoadingGif)
-    await pauseBrowser(4000);  /// reqd 
-    await waitForDisappear(await this.isProcessingdiv);
+    await pauseBrowser(2000);  /// reqd 
+    await this.unSavedData()
+
+    consoleLog("5683L: " + await this.isProcessing9div.isDisplayed())
+    await waitForDisappear(await this.isProcessing9div);
     await pauseBrowser(1000);
     await waitForDisappear(await this.loadingTakeOffs);
 
-    await setSharedStore("isCWareaCcopyBtnEnabled", (await (await $("(//button[@title='Copy Counter & Wall Area'])[1]").isEnabled())))
+    const isCWareaCcopyBtnEnabled = await (await homeLocators.copyCWAreaBtn).isEnabled();
+    await setSharedStore("isCWareaCcopyBtnEnabled", isCWareaCcopyBtnEnabled)
 
-    if (await (await $("(//button[@title='Copy Counter & Wall Area'])[1]").isEnabled()))
+    if (isCWareaCcopyBtnEnabled)
       await waitExtraAndClick(await this.copyCWArea, "Copy CW area in CW structure", EXTRA_WAIT_FOR_TIMEOUT / 2);
     else {
       await markTestFailed("Copy CW area in CW structure is disabled")
@@ -5747,7 +5763,7 @@ class HomePage extends BasePage {
 
   async validateAllTheRoomsAreCollapsed() {
     await expectToBeDisplayed(await this.roomCollapseIcon, "All Rooms collapse Icons");
-    await this.unsavedAlert();
+    await this.unSavedAlert();
   }
 
   async clickingOnAddNewRoomBtnCWStrucutrePage() {
@@ -6075,7 +6091,6 @@ class HomePage extends BasePage {
   }
 
   async cmdSaveSuccess(elmName = "Save button") {
-
     await waitAndClick(await homeLocators.cmdSave, elmName);
     await waitForDisappear(await homeLocators.isProcessingdiv, "Saving div");
 

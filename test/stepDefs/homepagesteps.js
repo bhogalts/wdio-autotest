@@ -1121,7 +1121,7 @@ When(/^Communities page link under Community Management Menu is clicked$/, async
     await HomePage.clickingOnCommunitiesCMLink();
 })
 When(/^User opens community named (.+)$/, async function (community_Name) {
-    await HomePage.setValueToCommunitiesSearchBox(community_Name);
+    await HomePage.searchCommunityAndOpen(community_Name);
 })
 When(/^open button is clicked for community named (.+)$/, async function (community_Name) {
     await HomePage.communitiesSearchBox(community_Name);
@@ -1281,14 +1281,14 @@ Then(/^click the Homesite edit button to validate lot details$/, async function 
     await HomePage.clickHomesiteEditButton();
     await HomePage.validateHomesitePageDetails();
 })
-When(/^the Edit button for the first homesite listed in the commmunity Homesite setup page is clicked$/, async function () {
+When(/^the Edit button for the first homesite listed in the community Homesite setup page is clicked$/, async function () {
     await HomePage.clickingOnEditButtonInHomesiteSetupPageCM();
 })
 Then(/^the Community Homesite Editor page is loaded$/, async function () {
     await HomePage.expectPageTitle('HDS (QA) - Homesite Information - HDS');
-    await HomePage.unsavedAlert();
+    await HomePage.unSavedAlert();
 })
-When(/^the New button is clicked in the commmunity Homesite setup page$/, async function () {
+When(/^the New button is clicked in the community Homesite setup page$/, async function () {
     await HomePage.clickingOnNewBtnInHomesiteSetupCM();
 })
 When(/^User clicks on Copy Utilities Link under Community Management$/, async function () {
@@ -1423,7 +1423,7 @@ Given(/^Expand All Rooms button is clicked in the community CW structure page$/,
 Given(/^clicked Kitchen room expand button in the community CW structure page$/, async function () {
     await HomePage.clickOnKitchenRoomExpandBtn();
 })
-Given(/^expand button is clicked for bath room in the community CW structure page$/, async function () {
+Given(/^expand button is clicked for Bathroom in the community CW structure page$/, async function () {
     await HomePage.clickOnBathRoomExpandBtn();
 })
 When(/^expand button is clicked for Entry room in the community CW structure page$/, async function () {

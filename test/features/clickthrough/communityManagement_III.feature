@@ -147,7 +147,7 @@ Feature: HDS Community_Management_III Test-Suite
 		And User clicks on Floor Plans link under Community Management
 		#	And User navigates to the Community CW structure page for floor plan named testPlan2
 		And the 'Structure' option in the Counter & Wall dropdown of the first floorplan listed in the floor plans page is clicked
-		When expand button is clicked for bath room in the community CW structure page
+		When expand button is clicked for Bathroom in the community CW structure page
 		And the copy button for the area displayed is clicked in the community CW structure page
 		Then the modal for copying area is displayed in the community CW structure page
 		Then Close "CopyingArea" Modal
