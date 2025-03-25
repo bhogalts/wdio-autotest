@@ -7,14 +7,14 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	## Create Community
 	@E2E @EE01 @bvt @wip
-	Scenario Outline: EE01_Create_a_New_Community_with_CW_and_Lifestyle_Services
+	Scenario Outline: EEF_01_Create_a_New_Community_with_CW_and_Lifestyle_Service_Offerings
 		Given HDS Home page is displayed
 		Given Open Community_Home_Page by clicking Communities link under Community Management menu
 		When New button clicked to create new community and community information page
 		When create community with <community_name>, <community_id>, a Builder HDS Name
 		Then verify 'Community Status' checkbox to 'Include in Open Communities' is Checked
-		Then Community Ready for Buyers Status - Set to Ready
-		Then CW Suppression flag - Set to Inactive if it is not set already
+		Then set 'Community Ready for Buyers Status' to Ready
+		And CW Suppression flag - Set to Inactive if it is not set already
 		Then validate 'Use The Whole House Carpet Efficiency Mode' option selected at 'yes'
 		When Contact Setup tab is opened, <designer_name> Designer and Project Manager are selected
 		When Service Offerings page is opened, set 'Counter & Wall' and 'Lifestyle' community services to 'Required'
@@ -24,7 +24,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| E2Eflooring    | CID          | Tan_builders01 | a             | 1                   |
 
 	@E2E @EE02 @bvt @wip
-	Scenario Outline: EE02_Community_Lifestyle_Options_Add_Cut_Off_Date_Information
+	Scenario Outline: EEF_02_Community_Lifestyle_Options_Add_Cut_Off_Date_Information
 		# Given <community_name> community info page is opened and Standard Setups menu link is clicked
 		Then Community lifestyle options: Add and Save cuttoff info, display order '1' and select 'Appliances'
 	# Examples:
@@ -33,7 +33,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	### Add Flooring Standard Products
 	@E2E @EE02 @bvt @wip
-	Scenario Outline: EE03_Add_Flooring_Standard_Products_To_the_Community
+	Scenario Outline: EEF_03_Add_Flooring_Standard_Products_To_the_Community
 		Given <community_name> community info page is opened and Standard Setups menu link is clicked
 		#Given to avoid 'No Default Standard Edge Type Has Been Set' warning, set standard for default edge type for the community
 		When Flooring products with the given attributes in datatable are added as standards
@@ -53,7 +53,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	# CREATE FLOORPLAN and CREATE ROOMS : Community Management > Floor Plans
 	@E2E @EE03 @bvt @wip
-	Scenario Outline: EE04_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms_to_the_Floor_Plan
+	Scenario Outline: EEF_04_Create_New_Floor_Plan_For_The_Community_And_Add_Rooms_to_the_Floor_Plan
 		Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 		When New floor plan for the community is created and Save with the given attributes in datatable
 			| Floor_Plan_No | Floor_Plan_Name | Floor_Plan_SF |
@@ -75,7 +75,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 	#### takeOff_Amount = SF/width
 	## Create Flooring TakeOffs
 	@E2E @EE04 @bvt @wip
-	Scenario Outline: EE05_Create_Flooring_TakeOffs_and_Add_Alternate_Rooms
+	Scenario Outline: EEF_05_Create_Flooring_Take_Offs_and_Add_Alternate_Rooms
 		Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 		Then Apply the Products for rooms in the floorplan and Save Flooring take-off amounts for the rooms
 			| Rooms      | Prod_Category         | Stnd_Width | takeOff_Amount |
@@ -86,13 +86,13 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| Bathroom   | Carpet                | -          | 20             |
 			| Livingroom | Tile Square/Geometric | -          | 40             |
 		When Alternate rooms are added to the floor plans
-		Then Product Control by Area for floor plan is saved for the TakeOffs
+		Then Product Control by Area for floor plan is saved for the Take-Offs
 		Examples:
 			| dummy_Community_Id |
 			| 6186               |
 
-	@E2E @EE05 @bvt @wip1
-	Scenario Outline: EE06_Floor_Plan_With_Alternate_Room_Configurations
+	@E2E @EE05 @bvt @wip
+	Scenario Outline: EEF_06_Floor_Plan_Make_Alternate_Room_Configuration_Bedroom_to_Guestroom
 		Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 		#When Alternate rooms are added to the floor plans
 		When Alternate Room Configurations clicked and configure the Non Standard Room
@@ -104,7 +104,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	## CW not a part of this test-suite - Tarina
 	# @E2E @EE06
-	# Scenario Outline: EE07_Floor_Plan_With_CW_Structure_Specifications
+	# Scenario Outline: EEF_07_Floor_Plan_With_CW_Structure_Specifications
 	# 	Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 	# 	When Structure in Counter and Wall for floor plan is added with the given specifications
 	# 		| Room_Name  | Room_Type | Area_Name       | Area_Type | Standard_Pattern | Alt_Area_type |
@@ -121,7 +121,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	# @E2E @EE07
 	# #Note: null value for a parameter means default selections are kept
-	# Scenario Outline: EE08_Add_Allowances_and_Take_Off_Amounts_For_The_Floor_Plan
+	# Scenario Outline: EEF_08_Add_Allowances_and_Take_Off_Amounts_For_The_Floor_Plan
 	# 	Given Floor Plans page in Communities menu under Community Management menu is opened <dummy_Community_Id>
 	# 	When the given Allowances for floor plan are added for each Area in the CW details page
 	# 		| Room_Name | Area_Name     | Allowance_Base | Allowance_Extra |
@@ -135,7 +135,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	## create homesite create lot
 	@E2E @EE08 @bvt @wip
-	Scenario Outline: EE09_Create_A_Homesite_Lot_For_The_Community
+	Scenario Outline: EEF_09_Create_A_Homesite_Lot_For_The_Community
 		Given Floor Plans page under the Community Management menu is opened <dummy_Community_Id>
 		When Homesite Setup link is clicked in the design center community menu
 		Then a new homesite is created with the given attributes in datatable
@@ -147,7 +147,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	## CREATE BUYER
 	@E2E @EE09 @bvt @wip
-	Scenario Outline: EE10_Create_A_New_Buyer_on_The_Lot
+	Scenario Outline: EEF_10_Create_A_New_Buyer_on_The_Lot
 		Given Buyers Page link under Design Center Menu is clicked and new Buyer button is clicked
 		Then a new Buyer is created with given attributes in datatable
 			| First_Name | Last_Name | DesignerName | HomeSiteNumber | PlanName | BaseHomePrice | BuyerType  | CompleteByDate |
@@ -158,7 +158,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 	#### CORNEAL | CARIBBEAN BLUE || 200658 | 208483
 	## CREATE Flooring Design scenrio
 	@E2E @EE09 @bvt @wip
-	Scenario Outline: EE11_Create_A_New_Flooring_Design_Scenario_For_The_Buyer
+	Scenario Outline: EEF_11_Create_A_New_Flooring_Design_Scenario_For_The_Buyer
 		# Given Open the buyer details page of the Buyer Id 200658
 		Given Flooring Design Scenario page is opened for the Buyer
 		When a new flooring design scenario is created with optional and alternate rooms with given attributes in datatable
@@ -174,23 +174,23 @@ Feature: HDS Flooring End-to-End Test-Suite
 
 	# #if no value passed to color and grout-->they are picked randomly
 	@E2E @EE10 @bvt @wip
-	Scenario Outline: EE12_Add_Additional_Items_Added_To_The_Flooring_Room_in_Editor_Page
+	Scenario Outline: EEF_12_Add_Additional_Items_Added_To_The_Flooring_Room_in_Editor_Page
 		When Additional items with price 250 added to the flooring room editor page
 		Then Additional Items on the Design Scenario page is confirmed
 
 	@E2E @EE11 @bvt @wip
-	Scenario Outline: EE13_Apply_Adjustments_to_The_Room_With_a_Reason
+	Scenario Outline: EEF_13_Apply_Adjustments_to_The_Room_With_a_Reason
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
 		Then an Adjustment of -350 is applied with a reason of Builder Discount to the room
 
 	@E2E @EE12 @bvt @wip
-	Scenario Outline: EE14_Create_Flooring_Quote_For_The_Design_Scenario
+	Scenario Outline: EEF_14_Create_Flooring_Quote_For_The_Design_Scenario
 		#Given Buyers Page link under Design Center Menu is clicked
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario
 		Then Check the attributes on the downloaded quote: QuoteID, TotalAmount, Additional item attributes
 
-	@E2E @wip
-	Scenario Outline: EEC_15_Validate_Flooring_Quote_Status_Update_Pending_to_Signed_To_Revision
+	@E2E @wip1
+	Scenario Outline: EEF_15_Validate_Flooring_Quote_Status_Update_Pending_to_Signed_To_Revision
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created
 		When User selects Signed option in quote status dropdown to update the status in Flooring
@@ -205,8 +205,8 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| job_id |
 			| 206354 |
 
-	@E2E @wip
-	Scenario Outline: EEC_16_Validate_Flooring_Quote_Status_Set_to_Cancelled
+	@E2E @wip1
+	Scenario Outline: EEF_16_Validate_Flooring_Quote_Status_Set_to_Cancelled
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created
 		When User selects Signed option in quote status dropdown to update the status in Flooring
@@ -221,8 +221,8 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| job_id |
 			| 206354 |
 
-	@E2E @wip
-	Scenario Outline: EEC_17_Validate_Flooring_Quote_Status_Update_Signed_To_Completed
+	@E2E @wip1
+	Scenario Outline: EEF_17_Validate_Flooring_Quote_Status_Update_Signed_To_Completed
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created
 		When User selects Signed option in quote status dropdown to update the status in Flooring

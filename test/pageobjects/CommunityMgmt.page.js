@@ -1335,14 +1335,14 @@ class CommunityMgmt extends BasePage {
                 if (str > 0) {
                     let elm = (await getWebElement(commLocators.flooringTakeOffStr, str))
                     if (await (await elm).isDisplayed())
-                        await waitAndClick(await (await getWebElement(commLocators.flooringTakeOffStr, str)), "flooring takeOffs link " + str);
+                        await waitAndClick(await (await getWebElement(commLocators.flooringTakeOffStr, str)), "flooring take-offs link " + str);
                     else
-                        await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring takeOffs link 0 | " + str + " notfound ")
+                        await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring take-offs link 0 | " + str + " notfound ")
                 } else
-                    await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring takeOffs link 0")
+                    await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring take-offs link 0")
 
             } else {
-                await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring takeOffs link 0")
+                await waitAndClick(await commLocators.flooringTakeOffLnk, "flooring take-offs link 0")
             }
 
             (await (await homeLocators.LoadingGif)).waitForDisplayed({ timeout: 2000 })

@@ -7,7 +7,7 @@ Given(/^Open Community_Home_Page by clicking Communities link under Community Ma
   await homePage.expectPageTitle('HDS (QA) - Communities List - HDS')
 });
 
-Given(/^Open a Community (.+) using Search in Communities list page under Community Management menu$/, async function (commName) {
+Given(/^Open (.+) Community using the Search in Communities list page$/, async function (commName) {
   await homePage.clickingOnCommunitiesCMLink()
   await homePage.expectPageTitle('HDS (QA) - Communities List - HDS')
   await homePage.setValueToCommunitiesSearchBox(commName.trim().replace(/^"(.+(?="$))"$/, '$1'))

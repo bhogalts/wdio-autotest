@@ -36,9 +36,8 @@ Then(/^The Flooring Rooms page is Saved$/, async function () {
   await communityMgmtPage.saveRoomStandards();
 });
 
-Then(/^Community Ready for Buyers Status - Set to Ready$/, async function () {
+Then(/^set 'Community Ready for Buyers Status' to Ready$/, async function () {
   await communityMgmtPage.communityReady();
-
 });
 
 Then(/^set community Ready for Buyers Status yes and save$/, async function () {
@@ -54,7 +53,7 @@ Then(/^Apply the Products for rooms in the floorplan and Save Flooring take-off 
   await communityMgmtPage.takeOffsSetup(productTable);
 });
 
-Then(/^Product Control by Area for floor plan is saved for the TakeOffs$/, async function () {
+Then(/^Product Control by Area for floor plan is saved for the Take-Offs$/, async function () {
   await communityMgmtPage.productControl();
 });
 

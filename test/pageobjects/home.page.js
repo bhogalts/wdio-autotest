@@ -3924,11 +3924,11 @@ class HomePage extends BasePage {
 
       if (strComm)
         await sendKeys(await this.searchBox, strComm, "communityName");
-      // else {
-      //   if ((process.env.ENV).trim() == "DMH")
-      //     communityName = "Westford 3s PH 2"
-      //   await sendKeys(await this.searchBox, communityName, "communityName");
-      // }
+      else {
+        // if ((process.env.ENV).trim() == "DMH")
+        //   communityName = "Westford 3s PH 2"
+        await sendKeys(await this.searchBox, communityName, "communityName");
+      }
 
       await waitAndClick(await this.searchGo, "search go");
       //await waitForDisappear(await homeLocators.LoadingGif);

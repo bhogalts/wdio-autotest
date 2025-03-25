@@ -7,7 +7,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 
 	@E2E @EEC @copyAction @bvt @wip
 	Scenario Outline: EEC_01_Open_A_Community_Having_Counter_&_Wall_Setup_Ready
-		Given Open a Community "Westford 3s PH 2" using Search in Communities list page under Community Management menu
+		Given Open "Westford 3s PH 2" Community using the Search in Communities list page
 
 	@E2E @EEC @Store
 	Scenario Outline: EEC_02_Store_the_Data_From_the_Community_Info_Page_for_Different_Tabs(6)_of_Source_Community
