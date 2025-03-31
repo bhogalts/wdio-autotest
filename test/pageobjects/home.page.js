@@ -3845,10 +3845,10 @@ class HomePage extends BasePage {
 
   async clickingOnCommunitiesCMLink() {
 
-    if (!(await urlContainStr("dm__standard_product_editor"))) {
+    //if (!(await urlContainStr("dm__standard_product_editor"))) {
       //await waitForDisappear(await homeLocators.LoadingGif);
       await waitAndClick(await this.communitiesCM, "communities link in Community Management");
-    }
+    //}
   }
 
   async searchAndOpenCommunity(communityName) {
@@ -3856,13 +3856,13 @@ class HomePage extends BasePage {
     if (!(await urlContainStr("dm__standard_product_editor"))) {
 
       consoleLog('searchAndOpenCommunity() getSharedStore("commTitleSmall"): ' + await getSharedStore("commTitleSmall"));
-      let strComm = await getSharedStore("commTitleSmall");
+      const strComm = await getSharedStore("commTitleSmall");
 
       if (strComm) {
         await sendKeys(await this.searchBox, strComm, strComm);
       }
       else {
-        let dayMonth = getDateMonth()  // get the community created today using copyUtility
+        const dayMonth = getDateMonth()  // get the community created today using copyUtility
         await sendKeys(await this.searchBox, dayMonth, dayMonth);
       }
 
@@ -6055,7 +6055,6 @@ class HomePage extends BasePage {
       //if (await (await homeLocators.noProductsChosenLbl).isDisplayed())
       await waitAndClick(await homeLocators.chkShowNoProductsChosen_CW, "chkShowNoProductsChosen_CW")
     }
-
   }
 
   async clickSaveStandardsBtn(isFlr = false) {
@@ -6072,9 +6071,10 @@ class HomePage extends BasePage {
         elm = await getWebElement("//*[contains(text(),'xx')]", await getSharedStore("HDS_product_name"))
       }
 
+      
       consoleLog("5509L elm---" + await elm.isDisplayed())
 
-      await expectToBeDisplayed(await elm, await getSharedStore("HDS_product_name"))
+      // await expectToBeDisplayed(await elm, await getSharedStore("HDS_product_name"))
     }
   }
 

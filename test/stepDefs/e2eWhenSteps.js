@@ -159,7 +159,7 @@ When(/^edit products for Flooring TakeOffs for Entry room and Save the product$/
   await communityMgmtPage.clickEditProductFlrBtn()
 });
 
-When(/^edit products for CW TakeOffs for Bath room and Save the product$/, async function () {
+When(/^edit products for CW TakeOffs for Bathroom is clicked and Save the product$/, async function () {
   await communityMgmtPage.clickEditProductCWBtn()
 });
 
