@@ -15,7 +15,7 @@ Feature: HDS Java-V1-APIs Test Suite
 
     # {{HDS_API_URL}}/hds/api/v1/community/{{comGrid}}
     # ("comGrid", "COM00002")
-    @japi @wip1
+    @japi @wip
     Scenario Outline: JAPI_03_get_details_of_a_community
         Given get the details of a community <communityGrid>
         Then get-community api returns response status of 200 for communityGrid <communityGrid>
@@ -106,8 +106,8 @@ Feature: HDS Java-V1-APIs Test Suite
         Then validate the details of the new CW-design
 
     # cw/design with name 255 chars, limit is 256
-    @japi @wip
-    Scenario Outline: JAPI_13_CW_Design_with_Design_Name_With_255_Characters
+    @japi @wip1
+    Scenario Outline: JAPI_13_Create_CW_Design_with_a_Design_Name_having_255_Characters
         Given make a call to CW_Design api to add a new design to a buyer with the given attributes
             | userEmail             | sourceDesignId | comment | designName                                                                                                                                                                                                                                                      |
             | buyer1@esprittest.com | 88015          | comment | Lorem ipsum dolor s!t amet consectetur adip? iscing elit Maecenas pulvinar ut arcu id tristique Sed &c velit odio Vestibulum ante ipsum primis i_> faucibs orci luctus et ultrices posuere cubilia curae Phasellus sem nulla suscipit a augue at pharetra pe255 |
@@ -250,7 +250,7 @@ Feature: HDS Java-V1-APIs Test Suite
         Then delete-scenario api returns a response status 200
 
     # {{HDS_API_URL}}/hds/api/v1/scenario/{{scenarioId}}/price
-    @japi @buyergp @wip1
+    @japi @buyergp @wip
     Scenario Outline: JAPI_27_get_Scenario_Price_of_a_Flooring_Scenario
         Given get Scenario Price of scenarioId <scenarioId>
         Then scenario-price api returns response status of 200 for scenarioId <scenarioId>
