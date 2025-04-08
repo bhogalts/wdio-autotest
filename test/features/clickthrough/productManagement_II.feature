@@ -25,7 +25,7 @@ Feature: HDS Product_Management_II Test-Suite
 	# 	   And click on Export Button to export the product to the spreadsheet
 
 	#F70ACCE
-	@tc:2113 @clickthrough @productManagement @wip1
+	@tc:2113 @clickthrough @productManagement @wip
 	Scenario: PM_II_03_Verify_Global_HDS_Catalog_Search_for_Style_Number
 		# Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -34,7 +34,7 @@ Feature: HDS Product_Management_II Test-Suite
 		And verify the searched products according to F70ACCE Style Number
 
 	###Style_Type
-	@tc:2114 @clickthrough @bvt @productManagement @wip1
+	@tc:2114 @clickthrough @bvt @productManagement @wip
 	Scenario: PM_II_04_Verify_Global_HDS_Catalog_Search_for_Style_Type
 		Given HDS Home page is displayed
 		When Global HDS Catalog Search List page link under Product Management Menu is clicked
@@ -275,7 +275,7 @@ Feature: HDS Product_Management_II Test-Suite
 	#Install Methods - create a new install method and modify name and group name - grid update
 	#94
 	@tc:2125 @clickthrough @productManagement @regression @wip
-	Scenario: PM_II_29_Create_a_New_Install_Method_for_Carpet_and_Verify_When_the_Name_and_Group_Mofifies_the_GRID_is_also_Updated
+	Scenario: PM_II_29_Create_a_New_Install_Method_for_Carpet_and_Verify_When_the_Name_and_Group_Modifies_the_GRID_is_also_Updated
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When the New button is clicked in the Install Methods list page
@@ -302,8 +302,8 @@ Feature: HDS Product_Management_II Test-Suite
 		Given the Delete button is clicked to delete Install Method and confirm the alert to delete the record
 		Then the deleted Install Method is not listed in the page
 
-	@tc:2125 @clickthrough @productManagement @regression @wip
-	Scenario: PM_II_31_Create_a_Non_Carpet_Install_Method_and_Verify_When_the_Name_and_Group_Mofifies_the_GRID_is_also_Updated
+	@tc:2125 @clickthrough @productManagement @regression @wip1
+	Scenario: PM_II_31_Create_a_Non_Carpet_Install_Method_and_Verify_When_the_Name_and_Group_Modifies_the_GRID_is_also_Updated
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When the New button is clicked in the Install Methods list page
@@ -325,7 +325,7 @@ Feature: HDS Product_Management_II Test-Suite
 			| Tile Rectangle  | Counter & Wall |
 
 	@tc:2125 @clickthrough @productManagement @regression @wip
-	Scenario: PM_II_32_Create_a_Stone_Plank_Install_Method_and_Verify_When_the_Name_and_Group_Mofifies_the_GRID_is_also_Updated
+	Scenario: PM_II_32_Create_a_Stone_Plank_Install_Method_and_Verify_When_the_Name_and_Group_Modifies_the_GRID_is_also_Updated
 		# Given HDS Home page is displayed
 		Given Install Methods page link under Product Management Menu is clicked
 		When the New button is clicked in the Install Methods list page

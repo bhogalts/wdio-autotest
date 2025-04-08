@@ -1711,6 +1711,9 @@ export default {
     get tileGeomEditBtnRd() {
         return $(`(//a[@title='Edit'])[14]`)
     },
+    get tileMeshEditBtn() {
+        return $(`//div[@id='2-ILG-1040-10859-560844']//a[@title='Edit']`)
+    },
     get allColoursfirstChk() {
         return $(`(//div[contains(@class,'added-product')]//div[@class='col-md-4']//input[@type='checkbox'])[1]`)
     },
