@@ -755,6 +755,17 @@ export async function expectToContainTextFF(title, text) {
     }
 }
 
+export async function expectNotToBeNullorEmpty(str) {
+    /// expectToContainText with no screenshot or text
+    try {
+        chaiExpect(str).to.not.empty;
+        allureReporter.addStep(str + " is dispalyed", "", 'passed');
+    } catch (error) {
+        allureReporter.addStep('error: ' + error.message, '', 'failed');
+        throw (error.message)
+    }
+}
+
 export async function expectPromiseToContainText(title, text) {
     try {
         chaiExpect(title).to.eventually.contain(text);

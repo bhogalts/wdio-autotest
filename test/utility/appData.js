@@ -12,24 +12,20 @@ export default class appData {
     }
 
     getEnv() {
-        consoleLog("process ENV: " + process.env.ENV)
+        consoleLog("15L process ENV: " + process.env.ENV)
 
         if (process.env.ENV)
             return process.env.ENV.trim()
         else
-
             //return process.env.ENV = "QA"
             //return process.env.ENV = "STAGING"
-
             //return process.env.ENV = "UAT" // TollBros integration
-
             // return process.env.ENV = "HDSAPIQA" // QAMAINT
-
             //return process.env.ENV = "HDSJAVAV2DEV"  // v2 JAVA
             //return process.env.ENV = "HDSJAVAUAT"
-            // return process.env.ENV = "HDSJAVADEV" // v1 java
-            return process.env.ENV = "DMH"
-
+            //return process.env.ENV = "HDSJAVADEV" // v1 java qaMaint
+            // return process.env.ENV = "DMH"  ///for DMH api and hds-app
+            return process.env.ENV = "DSSDEV"
     }
 
     getPageTitle() {
@@ -147,8 +143,7 @@ export default class appData {
                 hdsBaseUrl: jsonData["HDS_QAMAINT"],
                 apiBaseUrl: jsonData["HDS_JAVA_V2_API_DEV"],
             }
-        }
-        else if (env === 'HDSAPIQA') {
+        } else if (env === 'HDSAPIQA') {
             return {
                 hdsBaseUrl: jsonData["HDS_QAMAINT"],
                 apiBaseUrl: jsonData["HDS_API_QA"],
@@ -158,8 +153,13 @@ export default class appData {
                 hdsBaseUrl: jsonData["HDS_PROD"],
                 apiBaseUrl: jsonData["HDS_API_PROD"],
             }
+        } else if (env === 'DSSDEV') {
+            return {
+                apiBaseUrl: jsonData["DSS_API_DEV"]
+            }
         }
     }
+
     getCredentials() {
         let username, password
         credData.Admin.forEach(admin => {
