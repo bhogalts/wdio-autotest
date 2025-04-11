@@ -24,8 +24,8 @@ export default class appData {
             //return process.env.ENV = "HDSJAVAV2DEV"  // v2 JAVA
             //return process.env.ENV = "HDSJAVAUAT"
             //return process.env.ENV = "HDSJAVADEV" // v1 java qaMaint
-            // return process.env.ENV = "DMH"  ///for DMH api and hds-app
-            return process.env.ENV = "DSSDEV"
+            //return process.env.ENV = "DSSDEV"
+            return process.env.ENV = "DMH"  ///for DMH api and hds-app
     }
 
     getPageTitle() {

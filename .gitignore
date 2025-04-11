@@ -368,7 +368,7 @@ test/helpers/exercise.js
 test/helpers/pdf-parse.js
 projDocs/cwQuote/*.pdf
 test/rerun.sh
-rerun
+results/rerun/
 
 projDocs/flrQuote/*
 
