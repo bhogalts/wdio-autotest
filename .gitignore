@@ -365,3 +365,19 @@ test/helpers/mssql.js
 test/helpers/exercise.js
 
 
+test/helpers/pdf-parse.js
+projDocs/cwQuote/*.pdf
+test/rerun.sh
+rerun
+
+projDocs/flrQuote/*
+
+test/pageobjects/simple.js
+test/data/api/hdsAPI.json
+test/data/api/hdsExtAPI.json
+test/data/api/dmhUATAPI.json
+test/data/api/dmhUATAPI.json
+test/utility/jwtScript.js
+test/data/api/hdsExtAPI.json
+test/data/api/hdsJ_API.json
+test/data/api/hdsJavaAPIv2.json

@@ -177,7 +177,7 @@ export const config: WebdriverIO.Config = {
     // If you are using Cucumber you need to specify the location of your step definitions.
     cucumberOpts: {
         // <string[]> (file/dir) require files before executing features
-        require: ['./test/stepDefs/*.*'],
+        require: ['./test/stepDefs/*/*.*'],
         // <boolean> show full backtrace for errors
         backtrace: false,
         // <string[]> ("extension:module") require files with the given EXTENSION after requiring MODULE (repeatable)
@@ -319,7 +319,7 @@ export const config: WebdriverIO.Config = {
         if (error) {
             await browser.takeScreenshot();
         }
-        //  await browser.pause(3000)
+        //await browser.pause(3000)
     },
     /**
      *

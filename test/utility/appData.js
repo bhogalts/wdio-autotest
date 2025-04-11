@@ -24,12 +24,11 @@ export default class appData {
             //return process.env.ENV = "UAT" // TollBros integration
 
             // return process.env.ENV = "HDSAPIQA" // QAMAINT
-
-            //return process.env.ENV = "HDSJAVAV2DEV"  // v2 JAVA
+            //return process.env.ENV = "HDSJAVAV2DEV"  // v2 JAVA qamaint
             //return process.env.ENV = "HDSJAVAUAT"
-            // return process.env.ENV = "HDSJAVADEV" // v1 java
-            return process.env.ENV = "DMH"
-
+            //return process.env.ENV = "HDSJAVADEV" // v1 java qaMaint
+            //return process.env.ENV = "DSSDEV" java services
+            return process.env.ENV = "DMH"  ///for DMH api and hds-app
     }
 
     getPageTitle() {
