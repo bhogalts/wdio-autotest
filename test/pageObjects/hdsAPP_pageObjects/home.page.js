@@ -3846,14 +3846,14 @@ class HomePage extends BasePage {
   async clickingOnCommunitiesCMLink() {
 
     //if (!(await urlContainStr("dm__standard_product_editor"))) {
-      //await waitForDisappear(await homeLocators.LoadingGif);
-      await waitAndClick(await this.communitiesCM, "communities link in Community Management");
+    //await waitForDisappear(await homeLocators.LoadingGif);
+    await waitAndClick(await this.communitiesCM, "communities link in Community Management");
     //}
   }
 
   async searchAndOpenCommunity(communityName) {
 
-    
+
     if (!(await urlContainStr("dm__standard_product_editor"))) {
 
       consoleLog('searchAndOpenCommunity() getSharedStore("commTitleSmall"): ' + await getSharedStore("commTitleSmall"));
@@ -4366,9 +4366,10 @@ class HomePage extends BasePage {
       await waitAndClick(await homeLocators.flooringExtraRules, "FlooringExtraRulesList link")
 
       await waitAndClick(await homeLocators.goBackbutton, "Back button")
-
+      // if (await await homeLocators.extraRulesSubFloorOpen2Btn.isDisplayed()) {
       await waitAndClick(await homeLocators.extraRulesSubFloorOpen2Btn, "extraRulesSubFloor second Open button") // 2nd Open
       await expectToContainTextFF(await getTextOfElement(await homeLocators.plan_lblAreas), "Copy of")
+      // }
       await this.compareExtraFlooringRulesValues(2);
       await waitAndClick(await homeLocators.flooringExtraRules, "FlooringExtraRulesList link")
 
@@ -5672,15 +5673,19 @@ class HomePage extends BasePage {
     await await homeLocators.isProcessingdiv.isDisplayed({ timeout: 2000 })
     await waitForDisappear(await homeLocators.isProcessingdiv)
 
-    if (await await commLocator.CW1EntryExpandAllowancesTextbox.isDisplayed()) {
+    if (await (await commLocator.CW1EntryExpandAllowancesTextbox).isDisplayed()) {
 
-      let allwanceVal = await getValueOfElement(await commLocator.CW1EntryExpandAllowancesTextbox)
-      consoleLog("5191L- " + allwanceVal)
+      let allwanceVal = parseInt(await getValueOfElement(await commLocator.CW1EntryExpandAllowancesTextbox))
+      consoleLog("5679L- " + allwanceVal)
       allwanceVal = (allwanceVal > 0) ? 0 : 1;
-      await sendKeysSetValue(await commLocator.CW1EntryExpandAllowancesTextbox, allwanceVal);
 
+      await pauseBrowser(1000)
+      await doubleClickOnElement(await commLocator.CW1EntryExpandAllowancesTextbox)
+
+      await sendKeyStroke(`${allwanceVal}`)
+      // await sendKeysSetValue(await commLocator.CW1EntryExpandAllowancesTextbox, allwanceVal);
       await waitAndClick(await homeLocators.h2StrongSpan, "h2StrongSpan");
-      
+
     }
     else
       await skiptheStep("CW1EntryExpandAllowancesTextbox not displayed")
@@ -6072,7 +6077,6 @@ class HomePage extends BasePage {
         elm = await getWebElement("//*[contains(text(),'xx')]", await getSharedStore("HDS_product_name"))
       }
 
-      
       consoleLog("5509L elm---" + await elm.isDisplayed())
 
       // await expectToBeDisplayed(await elm, await getSharedStore("HDS_product_name"))
@@ -6155,7 +6159,7 @@ class HomePage extends BasePage {
   async clickTileMeshEditBtn() {
     await waitAndClick(await homeLocators.tileMeshEditBtn, "tile Geometric EditBtnRd")
   }
-  
+
   async clickProductEdit1Btn(prod) {
     await setSharedStore("ProductVendorNameReplaced", await getTextOfElement(await homeLocators.CW_venderSpn, "CW Vender label"));
 

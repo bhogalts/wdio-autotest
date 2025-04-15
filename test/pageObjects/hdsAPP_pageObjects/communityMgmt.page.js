@@ -1,4 +1,4 @@
-import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, elmIsChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName, expectToBeGreaterThanZero, getTheWindowHandles, handleAlert, markTestPassed_NoSS, consoleError } from "../../helpers/customCommands.js";
+import { sendKeys, waitAndClick, expectToHaveTitle, selectOptionDD, elmIsChecked, waitUntilElementIsDisplayed, expectToContainText, getTextOfElement, selectByTxt, pauseBrowser, waitForDisappear, sendKeyStroke, acceptTheAlert, expectToBeDisplayed, isElmDisplayed, getTheURL, urlContainStr, selectBytheIndex, markTestPassed, getValueOfElement, assertEquals, switchToIframe, switchToParentNoClosing, waitUntilElementIsDisplayedTime, markTestFailed, scrollIntoViewfn, expectToContainTextFF, waitForDisplay, isElmSelected, setSharedStore, getWebElement, getSharedStore, randomIntFromInterval, getAttributeValue, consoleLog, getDateCurrent, sendKeysSetValue, getDummyName, expectToBeGreaterThanZero, getTheWindowHandles, handleAlert, markTestPassed_NoSS, consoleError, executeJS } from "../../helpers/customCommands.js";
 import { default as commLocators } from "../../locators/community.locators.js";
 import homeLocators from "../../locators/home.locators.js";
 import BasePage from "./base.page.js";
@@ -1243,9 +1243,9 @@ class CommunityMgmt extends BasePage {
             await waitAndClick(await commLocators.commReadyRdBtn, "CommunityReady Radio button");
             await waitAndClick(await commLocators.commReadyRdBtn, "CommunityReady Radio button"); /// reqd
         }
-        else
+        else {
             await markTestFailed("CommunityReady Radio Btn not visible")
-
+        }
     }
 
     async CWSuppressionDeactivate() {
@@ -1447,14 +1447,14 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await commLocators.cmdSaveBtn, "Save button")
 
         await expectToBeDisplayed(await homeLocators.greenSuccessAlertDiv, "green success alert")
-        await pauseBrowser()   
+        await pauseBrowser()
 
         await waitAndClick(await homeLocators.greenXBtn, "close X button")
-        await pauseBrowser()   
+        await pauseBrowser()
 
         // await pauseBrowser(45000)
         //  await waitForDisappear(await homeLocators.LoadingGif)
-      
+
         try {
             await expectToBeDisplayed(await el, "product take-Off")
         } catch (error) {
@@ -1938,6 +1938,10 @@ class CommunityMgmt extends BasePage {
 
                     await pauseBrowser() // reqd
 
+                    // await waitAndClick(await homeLocators.h2StrongSpan, "h2StrongSpan")    //// cant be used
+
+                    //await executeJS(`$("#_ctl0_body_launchPdfButton").focus()`)
+
                     for (let index = 0; index < 65; index++) {
                         await sendKeyStroke('Tab');
                         // await pauseBrowser(100);
@@ -1947,10 +1951,10 @@ class CommunityMgmt extends BasePage {
 
                     let pdfFolder = '';
                     if (!CW_qoute) {
-                        pdfFolder = path.join(__dirname, '../../projDocs/flrQuote');
+                        pdfFolder = path.join(__dirname, '../../../projDocs/flrQuote');
                         //// C:\ILG\qa\hds-wdio-tests\projDocs\flrQuote
                     } else {
-                        pdfFolder = path.join(__dirname, '../../projDocs/cwQuote');
+                        pdfFolder = path.join(__dirname, '../../../projDocs/cwQuote');
                     }
                     robot.typeString(pdfFolder); // 15 sec to type
                     await pauseBrowser(2000);
@@ -1988,8 +1992,8 @@ class CommunityMgmt extends BasePage {
 
     async clickCreateQuoteBtn(cwQuote = false) {
 
-        // await this.openURL("/dc__buyer_editor.aspx?Job__iJobID=205705")
-        // await this.openURL("designcenter/buyers/cw/overview.aspx?ScenarioID=123231")
+        // await this.openURL("/dc__buyer_editor.aspx?Job__iJobID=207168")
+        // await this.openURL("/designcenter/buyers/cw/overview.aspx?ScenarioID=127679")
 
         try {
             //console.log(await getSharedStore('roomValuesComputedTotal'))
@@ -2043,7 +2047,7 @@ class CommunityMgmt extends BasePage {
 
     async convertPDFtoText(quoteID = 0) {
         try {
-            const pdfFolder = path.join(__dirname, '../../projDocs/flrQuote')   //Quote_601268 C:\ILG\qa\hds-wdio-tests\projDocs\flrQuote
+            const pdfFolder = path.join(__dirname, '../../../projDocs/flrQuote')   //Quote_601268 C:\ILG\qa\hds-wdio-tests\projDocs\flrQuote
 
             fs.readdirSync(pdfFolder).forEach(file => {
                 if (file.indexOf(quoteID) > 0) {
@@ -2074,9 +2078,8 @@ class CommunityMgmt extends BasePage {
     async comparePDFQuoteText(quoteID = 0) {
         try {
 
-            consoleLog("2055L")
-
-            const pdfFolder = path.join(__dirname, '../../projDocs/cwQuote')   //Quote_601268 
+            const pdfFolder = path.join(__dirname, '../../../projDocs/cwQuote')   //Quote_601268 
+            consoleLog("2078L pdfFolder: " + pdfFolder)
 
             fs.readdirSync(pdfFolder).forEach(file => {
                 if (file.indexOf(quoteID) > 0) {
@@ -2129,9 +2132,20 @@ class CommunityMgmt extends BasePage {
         await waitAndClick(await commLocators.cmdCopy, "Copy button")
         await waitForDisplay(await commLocators.lblConfirmMessage, 'ConfirmMessage')
 
-        await setSharedStore("CommunityName", this.copyCommunityName);
-        await setSharedStore("commTitleSmall", this.copyCommunityName);
+        await this.set_shared_comm();
         consoleLog("Copy Community fn: " + await getSharedStore("CommunityName"));
+    }
+
+    async set_shared_comm(commName = "") {
+        if (this.copyCommunityName) {
+            await setSharedStore("CommunityName", this.copyCommunityName);
+            await setSharedStore("commTitleSmall", this.copyCommunityName);
+        } else {
+            await setSharedStore("CommunityName", commName);
+            await setSharedStore("commTitleSmall", commName);
+        }
+
+        // consoleLog("2145L: " + await getSharedStore("CommunityName"))
     }
 
     getDateMonth() {

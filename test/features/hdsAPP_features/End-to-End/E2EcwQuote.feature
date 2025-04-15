@@ -42,11 +42,12 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Then store Flooring Extras Rules List from the source community
 
 	#copyUtility function
-	@E2E @EEC @copyAction @bvt
-	Scenario Outline: EEC_07_Copy_A_Community_Having_Counter_&_Wall_Service_Enabled
-		#Given open copied Community "Westford 3s PH 2" using Search in Communities list page
+	@E2E @EEC @copyAction @bvt @wip
+	Scenario Outline: EEC_07_Copy_Utility_Copy_a_Community_Having_Counter_&_Wall_Service_Enabled
+		# Given set Community name copied yeyj_14Apr E2Ecopy Westford_3s_PH_2
+		# Given open copied Community 'yeyj_14Apr E2Ecopy Westford_3s_PH_2' using Search in Communities list page
 		When Copy Utility link is clicked, Copy Utility page is opened
-		When A community is copied based on the following specifications in datatable
+		When A community is copied based on the given specifications in datatable
 			| Source_Comm      | Available_Products | FloorPlans | Create_New_Comm | New_Comm_name             | New_Comm_Id |
 			| Westford 3s PH 2 | true               | true       | true            | Westford 3s Copy MonthDay | TstID1      |
 		Then open copied Community "copy" using Search in Communities list page
@@ -65,7 +66,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 			| Contact Setup     | Add New Contact              |
 			| Service Offerings | Service Offerings:           |
 
-	@E2E @EEC @copyValidate
+	@E2E @EEC @copyValidate @wip
 	Scenario Outline: EEC_09_Compare_Copied_Community_Attributes_on_the_Different_Community_Pages
 		Given open copied Community "copy" using Search in Communities list page
 		Then compare Copied Community Standard Setup page data
@@ -131,7 +132,7 @@ Feature: HDS Copy Community and CW End-To-End Test-Suite
 		Then Show Quotability Status button disappears and Create Quote button appears in the CW Scenario Overview page
 
 	## CREATE CW Design Scenario
-	@E2E @EEC @copyAction @bvt @wip
+	@E2E @EEC @copyAction @bvt @wip1
 	Scenario Outline: EEC_13.2_Create_Counter_and_Wall_Quote_for_the_Design_Scenario
 		When the create quote button is clicked in the Scenario overview page
 		Then verify the amount for the rooms are correct in the calculator breakdown

@@ -116,7 +116,7 @@ When(/^Copy Utility link is clicked, Copy Utility page is opened$/, async functi
 
 });
 
-When(/^A community is copied based on the following specifications in datatable$/, async function (dt) {
+When(/^A community is copied based on the given specifications in datatable$/, async function (dt) {
   await communityMgmtPage.copyCommunity(dt);
 });
 

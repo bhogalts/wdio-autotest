@@ -19,6 +19,10 @@ Given(/^open copied Community (.+) using Search in Communities list page$/, asyn
   await homePage.setValueToCommunitiesSearchBoxCopy(commName.trim().replace(/^"(.+(?="$))"$/, '$1'))
 });
 
+Given(/^set Community name copied (.+)$/, async function (commName) {
+  await communityMgmtPage.set_shared_comm(commName);
+});
+
 Given(/^(.+) community info page is opened and Standard Setups menu link is clicked$/, async function (commName) {
   await communityMgmtPage.openCommunityEditPage(commName);
 });
