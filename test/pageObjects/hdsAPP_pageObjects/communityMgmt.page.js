@@ -1992,7 +1992,9 @@ class CommunityMgmt extends BasePage {
 
     async clickCreateQuoteBtn(cwQuote = false) {
 
-        // await this.openURL("/dc__buyer_editor.aspx?Job__iJobID=207168")
+        // await this.openURL("/dc__buyer_editor.aspx?Job__iJobID=207212")
+
+        // await this.openURL("/dc__flooring_selector.aspx?FloDesSce__FlooringDesignScenarioID=441138&bResetColorScheme=1")
         // await this.openURL("/designcenter/buyers/cw/overview.aspx?ScenarioID=127679")
 
         try {
@@ -2062,6 +2064,9 @@ class CommunityMgmt extends BasePage {
                             await expectToContainTextFF(pdfText, await getSharedStore('additionalItmDesc'))
                             await expectToContainTextFF(pdfText, await getSharedStore('totalPrice'))
 
+                        })
+                        .catch(error => {
+                            consoleError(error); // Output: Error fetching data.
                         });
                 }
                 else

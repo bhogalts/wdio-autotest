@@ -258,7 +258,6 @@ export async function clearTextBox(element) {
 }
 
 export async function sendTab(element) {
-
     try {
         await element.waitForExist()
         await browser.keys('Tab');
@@ -268,9 +267,8 @@ export async function sendTab(element) {
 }
 
 export async function sendKeyStroke(value, str = '') {
-    //"Enter"
-    try {
-        await browser.keys(value);
+        try {
+        await browser.keys(value);  //"Enter"
     } catch (error) {
         throw new ElementNotFoundError(str + ' error msg: ' + error.message)
     }
