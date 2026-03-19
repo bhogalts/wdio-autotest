@@ -5,7 +5,8 @@
   "description": "WDIO V9 framework",
   "author": "Tanvir",
   "scripts": {
-    "test": "npx wdio run wdio.conf.ts",
+    "test": "cross-env NODE_ENV=test npx wdio run wdio.conf.ts",
+    "test:env": "cross-env ENV=QA npx wdio run wdio.conf.ts",
     "testondocker": "npx wdio run wdio.docker.conf.js",
     "test:clickthrough": "npx wdio run wdio.conf.ts --cucumberOpts.tagExpression='@clickthrough'",
     "test:reports": "npx wdio run wdio.conf.ts --spec .\\test\\features\\hdsAPP_features\\reports\\buyerReports.feature",
@@ -54,6 +55,7 @@
     "axios": "^1.7.9",
     "chai": "^5.1.2",
     "chai-as-promised": "^8.0.1",
+    "cross-env": "^10.1.0",
     "dotenv": "^16.4.7",
     "file-regex": "^3.1.0",
     "flatted": "^3.3.2",

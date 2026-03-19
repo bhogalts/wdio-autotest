@@ -3,10 +3,22 @@ import fs from 'fs';
 import fsextra from 'fs-extra';
 import path from 'path';
 
-// import data from "./test/utility/appData.js"
+// environment configuration
+import dotenv from 'dotenv';
+dotenv.config();
+
+import AppData from './test/utility/appData.js';
 import * as custCommands from './test/helpers/customCommands.js'
-const baseUrl = 'https://uatdmh.homedesignsystems.com/';
-// const v2apiEndPoint = 'https://HDSAPI-QA.interiorlogicgroup.com/hds/api/v2/';
+
+// determine baseUrl from environment file or appData fallback
+const appConfig = new AppData();
+const envUrls = appConfig.getUrl() || {};
+const defaultBaseUrl = envUrls.hdsBaseUrl || 'https://uatdmh.homedesignsystems.com/';
+const baseUrl = process.env.BASE_URL || defaultBaseUrl;
+
+// allow overrides for browser and parallelism
+const browserName = process.env.BROWSER || 'chrome';
+const maxInst = parseInt(process.env.MAX_INSTANCES || '4', 10);
 
 // const appUrl = new data().getUrl()
 
@@ -23,7 +35,7 @@ console.log("25L __dirname: " + __dirname);
 
 const downloadDir = path.join(__dirname, './Reports/downloads')
 
-const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results', './projDocs/flrQuote', './projDocs/cwQuote', './logs']
+const folderPaths = ['./Reports/downloads', './Reports/screenshots', './allure-report', './allure-results', './projDocs/flrQuote', './projDocs/cwQuote', './logs', './results/rerun']
 
 export const config: WebdriverIO.Config = {
     //
@@ -72,17 +84,17 @@ export const config: WebdriverIO.Config = {
     // and 30 processes will get spawned. The property handles how many capabilities
     // from the same test should run tests.
     //
-    maxInstances: 4,
+    maxInstances: maxInst,
     //
     // If you have trouble getting all important capabilities together, check out the
     // Sauce Labs platform configurator - a great tool to configure your capabilities:
     // https://saucelabs.com/platform/platform-configurator
     //
     capabilities: [{
-        browserName: 'chrome',
+        browserName: browserName,
         'goog:chromeOptions': {
             args: [
-                'headless',
+                //'headless',
                 'disable-gpu',
                 'start-maximized'
             ]
@@ -193,7 +205,7 @@ export const config: WebdriverIO.Config = {
         // <boolean> hide source uris
         source: true,
         // <boolean> fail if there are any undefined or pending steps
-        strict: false,
+        strict: true,
         // <string> (expression) only execute the features or scenarios with tags matching the expression
         tagExpression: '',
         // <number> timeout for step definitions

@@ -186,7 +186,7 @@ Feature: HDS Community_Management_III Test-Suite
 			| Community_Name   |
 			| Westford 3s PH 2 |
 
-	@tc:2234 @clickthrough @communityManagement @wip
+	@tc:2234 @clickthrough @communityManagement @wip1
 	Scenario Outline: CM_III_12_Verify_Community_CW_Floorplan_Structure_Page_Edit_Description_Save_All
 		# Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -202,7 +202,7 @@ Feature: HDS Community_Management_III Test-Suite
 
 	#CM - Open - Floor Plans  -  - CW Structure -Copy Structure/Detail
 	#163
-	@tc:2239 @clickthrough @communityManagement @wip
+	@tc:2239 @clickthrough @communityManagement @wip11
 	Scenario Outline:  CM_III_13_Verify_Community_FloorPlan_CW_Details_Page_and_modify_Entryroom_allowance
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -220,7 +220,7 @@ Feature: HDS Community_Management_III Test-Suite
 
 	# #CM - Open - Floor Plans  -  - CW Structure - Expand All Rooms
 	# #149
-	@tc:2236 @clickthrough @bvt @communityManagement @wip
+	@tc:2236 @clickthrough @bvt @communityManagement @wip1
 	Scenario Outline: CM_III_14_Verify_Community_FloorPlan_CW_Structure_Page_ExpandAllRooms_and_CollapseAllRooms
 		#Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -253,7 +253,7 @@ Feature: HDS Community_Management_III Test-Suite
 	# 		| Westford 3s PH 2 |
 	#CM - Open - Floor Plans  -  - CW Details - Expand All Rooms
 	#164
-	@tc:2240 @clickthrough @communityManagement @wip
+	@tc:2240 @clickthrough @communityManagement @wip1
 	Scenario Outline: CM_III_16_Verify_Community_FloorPlan_CW_Details_Page_ExpandAll_and_CollpseAll_Rooms
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -283,7 +283,7 @@ Feature: HDS Community_Management_III Test-Suite
 	# 	Examples:
 	# 		| Community_Name   |
 	# 		| Westford 3s PH 2 |
-	@tc:2242 @clickthrough @Floorplan @wip
+	@tc:2242 @clickthrough @Floorplan @wip1
 	Scenario Outline: CM_III_18_Community_Floorplan_Copy_Floorplan_with_Counter_Wall_Option_and_Delete_Floorplan
 		Given HDS Home page is displayed
 		Given Communities page link under Community Management Menu is clicked
@@ -296,7 +296,7 @@ Feature: HDS Community_Management_III Test-Suite
 			| Community_Id | floorplanName    | IncludeCW |
 			| 4673         | Copy of Eastwood | true      |
 
-	@tc:2243 @clickthrough @floorplan @wip
+	@tc:2243 @clickthrough @floorplan @wip1
 	Scenario Outline: CM_III_19_Community_Floorplan_Copy_Floorplan_Without_Counter_Wall_And_Copy_CW_Structure_Details
 		# Given HDS Home page is displayed
 		# Given Communities page link under Community Management Menu is clicked
@@ -312,7 +312,7 @@ Feature: HDS Community_Management_III Test-Suite
 			| Community_Id | floorplanName    | IncludeCW | floorplanCopy    |
 			| 4673         | Copy of Eastwood | false     | Copy of Eastwood |
 
-	@tc:2244 @clickthrough @floorplan @wip
+	@tc:2244 @clickthrough @floorplan @wip1
 	Scenario Outline: CM_III_20_Community_Floorplan_Delete_a_Floorplan
 		# Given Communities page link under Community Management Menu is clicked
 		Given Open Floor Plans page under the Community Management menu for the Community_Id <Community_Id>

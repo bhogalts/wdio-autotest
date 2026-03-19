@@ -183,13 +183,13 @@ Feature: HDS Flooring End-to-End Test-Suite
 		When the Add New Adjustment button is clicked in the Adjustments tab in flooring room editor page
 		Then an Adjustment of -350 is applied with a reason of Builder Discount to the room
 
-	@E2E @EE12 @bvt @wip
+	@E2E @EE12 @bvt @wip1
 	Scenario Outline: EEF_14_Create_Flooring_Quote_For_The_Design_Scenario
-		#Given Buyers Page link under Design Center Menu is clicked
+		# Given Buyers Page link under Design Center Menu is clicked
 		When User clicks on the create quote button to download quote from the flooring selector page for the active design scenario
 		Then Check the attributes on the downloaded quote: QuoteID, TotalAmount, Additional item attributes
 
-	@E2E @wip1
+	@E2E @wip
 	Scenario Outline: EEF_15_Validate_Flooring_Quote_Status_Update_Pending_to_Signed_To_Revision
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created
@@ -205,7 +205,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| job_id |
 			| 206354 |
 
-	@E2E @wip1
+	@E2E @wip
 	Scenario Outline: EEF_16_Validate_Flooring_Quote_Status_Set_to_Cancelled
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created
@@ -221,7 +221,7 @@ Feature: HDS Flooring End-to-End Test-Suite
 			| job_id |
 			| 206354 |
 
-	@E2E @wip1
+	@E2E @wip
 	Scenario Outline: EEF_17_Validate_Flooring_Quote_Status_Update_Signed_To_Completed
 		Given Buyers Page link under Design Center Menu is clicked
 		And open buyer information page for the buyer_id <job_id> having a Flooring quote created

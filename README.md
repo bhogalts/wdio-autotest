@@ -39,6 +39,14 @@ npm test -- --feature='featureFileName
 
 # Configuring the tests
 
+Environment variables are now supported; create a `.env` file (see `.env.example`) at the project root with values for `BASE_URL`, `ENV`, `BROWSER`, `MAX_INSTANCES`, etc.  The configuration loader reads these values automatically using `dotenv`. You can also pass overrides on the command line using `cross-env`, e.g.:
+
+```bash
+npm run test:env        # uses ENV=QA from .env
+cross-env ENV=UAT npx wdio run wdio.conf.ts
+cross-env BROWSER=firefox MAX_INSTANCES=8 npm test
+```
+
 All the test / framework configurations are provided in wdio.conf.ts file within the framework. Any test/framework related configuration change have to be done here. Below are some sample configuraitons .
 
 1) To run tests on different browsers , we need to update below setting in wdio.conf.ts file.

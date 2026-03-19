@@ -1,8 +1,13 @@
 var allure           = require('allure-commandline')
+require('dotenv').config(); // load .env
 const fsextra        = require('fs-extra')
 const path           = require('path')
 const fs             = require('fs')
-var baseUrl          = 'https://qa.homedesignsystems.com';
+
+// allow operator to override by environment
+var baseUrl          = process.env.BASE_URL || 'https://qa.homedesignsystems.com';
+var baseUrlapi       = process.env.BASE_URL_API || 'https://api-uat.homedesignsystems.com/';
+
 const commands       = require('./test/helpers/customcommands.js')
 const pactum         = require('pactum');
 const { clear } = require('console');
@@ -11,9 +16,9 @@ const response       = pactum.response;
 const folderPaths    = ['./Reports/downloads','./Reports/screenshots','./allure-report','./allure-results']
 global.downloadDir   = path.join(__dirname, './Reports/downloads')
 
-let testBrowser      = 'chrome';
+let testBrowser      = process.env.BROWSER || 'chrome';
+var maxInstances     = parseInt(process.env.MAX_INSTANCES || '3', 10);
 var browserService   = 'geckodriver';
-var baseUrlapi       = 'https://api-uat.homedesignsystems.com/';
 
 if(testBrowser === 'firefox'){
     browserService = 'geckodriver'
@@ -28,9 +33,9 @@ exports.config = {
     exclude: [
         // 'path/to/excluded/files'
     ],
-    maxInstances: 3,
+    maxInstances: maxInstances,
     capabilities: [{
-        maxInstances:4,
+        maxInstances: maxInstances,
         browserName: testBrowser,
         'goog:chromeOptions': {
             // to run chrome headless the following flags are required
@@ -88,7 +93,7 @@ exports.config = {
         // <string[]> (name) specify the profile to use
         profile: [],
         // <boolean> fail if there are any undefined or pending steps
-        strict: false,
+        strict: true,
         // <string> (expression) only execute the features or scenarios with tags matching the expression
         tagExpression: '',
         // <number> timeout for step definitions
